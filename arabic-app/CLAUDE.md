@@ -24026,6 +24026,53 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
 
 ### v488: GitHub has `playwright-core` only
 `package.json` installs `playwright-core`, not `playwright`; this machine has both, so a tool that asks for `playwright` passes here and fails there («Cannot find module 'playwright'», v488's first run, 51 minutes in). Tools and checks use `require('playwright-core')` and pass `executablePath: process.env.CHROMIUM_PATH`. To try GitHub's condition here: a `NODE_PATH` folder that holds `playwright-core` alone.
+## v491-MOD — the small model says how sure it is, and offers the word's office where the rules leave it open; the desk for the owner's file (2026-12-24)
+
+Branch `tmp/mod491`, scratch `…/scratchpad/mod491/`. No training: the net is the student s6 of v377-ML (int8 per channel), now packed with two heads. `reader.html`: `Harekele377`, `Office491`; the same lines stand in `tools/ml/second_page377.js` (a unit test holds them equal).
+
+**1 · The desk (`tools/llm/edu_intake.py ZIP --out DIR`)** for `edu2_sonuc.zip` of the fourth Colab round. It unpacks as data (names, sizes and count are checked first), says whether the run is whole, works the verdict out anew from the answers and holds it against the notebook's own,
+gives every figure its Wilson interval, reads office, state and sign alone (`edu_second`), sorts the wrong lines by kind, runs the gate (`edu_gate`) and writes a blind sheet of 60 lines for the teacher (the key lies in another folder). `edu_test.jsonl` stays closed, the bar does not move.
+Exit 0 read, 2 not the file, 3 another verdict than the notebook's, 4 an unfinished run. `--selftest`: 15 checks on made-up zips. The rule engine as «model» gives 55.0 % and 91.0 / 5.5, copying the old line 58.5 % and 84.0 / 13.5, as known before.
+
+**2 · Three states for a vowelling of the model.** `p` is the lowest letter probability of the model's own reading. A whole line from .9 («emin / sure»), dots from .7 to .9 («oldukça emin / fairly sure»), dashes and «؟» below («emin değil / not sure»). Each has its words in the legend, in the label of the word and in the detail.
+Fitted on one half of the sentences, read on the other; 19,764 open words of the open sets, after the page's offers and the counts of the books:
+
+| | fit | read | share of the read half |
+|---|---|---|---|
+| sure | 96.7 % | 96.5 % (95.8–97.1) | 39.8 % |
+| fairly sure | 85.5 % | 84.8 % (83.4–86.3) | 24.6 % |
+| not sure | 71.5 % | 70.6 % (69.0–72.2) | 35.6 % |
+
+- **Below .7 the model's word stays on the page.** The plan was to put the page's own word back. That word is right in 36.6 % of these places, the model's in 70.6 %: open words shown right would fall from 84.4 to 72.3 %. So the doubt is shown on the word, and the page's own guess is given on a tap.
+- **Short typed examples are weaker** (read half): 87.8 / 66.3 / 39.9 %. «Sure» does not reach 92 % there.
+
+**3 · The word's office (`Office491`, sentence lab).** The worker returns `r`: each word's likeliest office with its calibrated probability (temperature 1.5135). It becomes ONE more offer, «… olabilir (dil modeli)», only where the word is open, p ≥ .9, the office is not on the card yet and it is no bare class (noun, verb, particle).
+The khabar of kāna and of inna is a khabar. Where both name the same office, one line says so. The words «dil modeli / language model» are there because the card has an older chip «🧠 model: …», which is the learner trained on the shelf.
+- **What the learner wrote is not contradicted.** The model reads bare words. Where the vowels are written, an offer whose case is not the one written (`CaseEngine.claim`) is not made. Role DEV typed with vowels: 45 of 54 offers right without the rule, 45 of 50 with it.
+- **A recognised verse or ḥadīth gets nothing**, and the model is not asked: ornate brackets and pause marks, the words that bring it in («قال تعالى»), `IqtibasEngine.RECEIVED`, and the shelf's sentences that carry a verse or belong to a ḥadīth. **The app holds no Qurʾān text**: a verse typed without a mark, which is not on the shelf, is not recognised (36 of the 820 of role DEV were).
+
+Open nouns whose right office is first or offered, and how often a new offer is right. The page's cards, the offices from the worker in the browser:
+
+| set | open nouns | before | after | new offers right (nouns) | on every graded word |
+|---|---|---|---|---|---|
+| role DEV, first half of the sūras | 1,029 | 74.9 | 80.2 | 54 / 58 | 54 / 58 |
+| **role DEV, second half (read)** | 1,292 | 78.9 | **83.3** | **57 / 61 = 93.4 %** (84.3–97.4) | 57 / 62 |
+| the same, typed with vowels | 731 | 81.1 | 84.5 | 25 / 28 | 25 / 28 |
+| retired role set | 2,157 | 78.3 | 82.3 | **88 / 102 = 86.3 %** (78.3–91.6) | 88 / 105 |
+| the same, typed with vowels | 1,176 | 80.2 | 82.7 | 31 / 40 | 31 / 41 |
+| owner DEV (fiqh) | 311 | 76.2 | 85.5 | 29 / 30 | 29 / 30 |
+| ḥadīth: open371 · hadith372dev | 137 · 26 | 69.3 · 61.5 | 73.0 · 65.4 | 5 / 5 · 1 / 1 | 5 / 5 · 1 / 1 |
+
+- Certain and likely cards with an offer: 0. No line, tier or first answer of the engine moves.
+- **Missed:** on the retired set a new offer is right in 86 %, not 90 %; typed with vowels 78 %. The limit was not moved after these were read (.95 would still miss there: 57 of 64, and the read half of DEV would reach 81.3 % only).
+- Where the model names the engine's own office, that office is right in 92–99 %.
+- Rights: `tools/ml/role_rights.py` → `research/ft-model/role-rights-v491.txt`. The office head learned from the shelf, the owner's lines and public-domain books; the DEV labels were only counted against.
+- The figures belong to the page of v490. The engine's branch of v491 moves which words are open: read them again after the merge.
+
+**4 · The files.** `net-ad47414896.bin` 25,037,127 bytes (+18,494; heads diac and role), `worker-991e4d3b63.js` 15,501. A first load is 29.3 MB. Whoever has the older model keeps it: `MODEL377.was` names the older net and worker, the lab goes on with them and says the new part's size (25 MB); it is fetched on a tap, then the older one is deleted. Nothing is fetched by itself.
+- After a change in `ft_web.js` or `harekele_worker.js`: `python3 tools/ml/web/pack_web.py worker`. A new net: `pack_web.py net --trial DIR --was` (`--was` only after a release: it must name the files the last release shipped). Then `--check`.
+- The worker against Python, 418 rows, 6,732 words: vowelled forms 0 differ; offices 8 differ, all below .5; 27 words fall on the other side of .9 (rounding of the int8 kernels). So the office figures are read in the browser (`worker_run.js --raw`).
+
 ## v490 — the dictionaries before the guess (2026-12-24)
 
 - **The store** (`content/rules/mujam380.json`, built by `tools/mujam380.py`). A reading of the twelve books on their own pages found six serious faults of the EXTRACTION, none of the books. They are mended in the builder

@@ -28898,7 +28898,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.quiet = [q.tokens.map(t => t.s.full).join(' '), had.chapters.flatMap(c => c.sentences).find(q => q.tokens.length > 5).tokens.map(t => stripAr(t.s.full)).join(' '), 'قال تعالى إن الله مع الصابرين'].map(t => { const z = lab(t, 'tr'); return z.box + z.add.join(''); }).join('|'); o.asked = ask - n; o.loud = Office491.quiet(J) || Office491.quiet('ذهب الولد'); return o; });
     if (r.rule !== 'hal - - fail= - - - khabar= mubtada - - mudafIlayh nat') throw new Error('the rule: ' + r.rule);
     const n = r.tr.t.filter(x => x === 'open').length; if (!n || !r.first || !r.plain) throw new Error(JSON.stringify(r));
-    r.tr.t.forEach((t, i) => { if (t === 'open' ? !/olabilir \(model\)$/.test(r.tr.add[i]) || !/^تَوْكِيدٌ may be tawkīd \(model\)$/.test(r.en.add[i]) : r.tr.add[i] || r.en.add[i]) throw new Error('word ' + i + ': ' + JSON.stringify([t, r.tr.add[i], r.en.add[i]])); });
+    r.tr.t.forEach((t, i) => { if (t === 'open' ? !/olabilir \(dil modeli\)$/.test(r.tr.add[i]) || !/^تَوْكِيدٌ may be tawkīd \(language model\)$/.test(r.en.add[i]) : r.tr.add[i] || r.en.add[i]) throw new Error('word ' + i + ': ' + JSON.stringify([t, r.tr.add[i], r.en.add[i]])); });
     if (r.low.add.join('') || !/ekleyeceği bir görev yok/.test(r.low.box) || !new RegExp('Model, ' + n + ' açık').test(r.tr.box)) throw new Error(JSON.stringify([r.low, r.tr.box]));
     if (r.quiet !== '||' || r.asked || r.loud) throw new Error('the received text: ' + JSON.stringify([r.quiet, r.asked, r.loud]));
   });
