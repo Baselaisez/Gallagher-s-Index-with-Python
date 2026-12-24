@@ -23911,6 +23911,12 @@ The engines read their lexicon from STORIES in package order, so one new story a
 - **The standing check** `tools/old_readings378.js` (suite: one sentence in forty; `OLD378=all`: the whole shelf): the sentences of `content/eval/shelf_old.json` read with that shelf's stories alone and with all. A changed answer needs a verdict in `content/eval/old_readings_judged.json`; its `known` list (words the order by use lost) can only become shorter. After a release, write the new shelf into `shelf_old.json` and empty `records`.
 - **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله» has its seat (since v380-RUL) but is vowelled أَدْخِلْهُ for أُدْخِلْهُ.
 
+### v488 gate (2026-12-23): what the first full run taught
+- The 88 new stories grew the lexicon, and a grown lexicon turns the ORDER of homographs. Thirty checks went red; every loss on an older story was mended in the engine (v380-QWD, v380-RUL, v381-HOM), and only counts proved record by record against v487 moved their pins (each pin names its new records).
+- `WujuhEngine.maOf488`: the page's reader of «مَا» asks `MaEngine` for the letter of time («آخِرُ وَقْتِهَا مَا لَمْ …»), the exception («مَا خَلَا») and «بَعْدَ مَا»; switch `offMaLam488`. 1,151 of 1,350 agree (older stories: five gained, none lost).
+- `RootFinder.orderNouns378` and `NounLexicon.order378`: when another SENSE of the same written word takes the key, the maṣdar mark stays (كَفّ «refraining» / «the palm»).
+- The Sarf lab's passive of Form I goes by the ROOT'S BASE before it asks `MaqsudEngine.majhul` (v380-MAJ; twin `LabFormI` in `qissa_core/.../tasrif/passive.py`, cells from the books in `qissa_core/tests/majhul380.json`); older notes in this file that say it comes straight from `majhul` are superseded.
+
 ### v380-RUL: readings the grown shelf had lost
 Blocks `v380-RUL` in `reader.html`; checks of the same name in the suite.
 - **(d) A name written like a common noun with «ال»** (الْفَتْح the man, فَتْح; at most five glossaries hold the name, ten times as many the noun, same vowels) gives the UNMARKED word to the noun; the marked word keeps the name. Off: `RootFinder.offCommon380` before the index is built. Twin: `NounLexicon.common380`, 0 differences on 1,130,121 questions.
