@@ -13658,7 +13658,10 @@ class RootFinder {
     // the memo hands out a copy and keeps its own untouched
     const copy = r => r ? { ...r, cell: r.cell && typeof r.cell === "object" ? { ...r.cell } : r.cell } : r;
     if (this._fcMemo.has(key)) return copy(this._fcMemo.get(key));
-    const r = this._fromCorpusWalk(word, idx, prefer, this.walkCandidates(word, idx), pron);   /* (wave 136) */
+    const c380 = this.walkCandidates(word, idx); let r = this._fromCorpusWalk(word, idx, prefer, c380, pron);   /* (wave 136) */
+    /* >>> v380-RUL (f) bare «يقربه» is يُقَرِّبُهُ: a verb on فَعُلَ takes no object («فَعُلَ: وَلَا يَتَعَدَّى الْبَتَّةَ», al-Mumtiʿ l. 1019; Ibn ʿAqīl l. 7406), so the muḍāriʿ with its pronoun goes to another verb of these letters, where there is one. Switch RootFinder.offFaula380 <<< */
+    if (!this.offFaula380 && pron && r && r.cell && /^(mudari|majzum|mansub)$/.test(r.cell.tense) && LazimEngine.faula(r.lemma) && !/[\u064B-\u0652\u0670]/.test(key)) {
+      const s = this._fromCorpusWalk(word, idx, prefer, c380.filter(v => !LazimEngine.faula(v.lemma)), pron); if (s && s.cell && /^(mudari|majzum|mansub)$/.test(s.cell.tense)) r = s; }
     if (this._fcMemo.size > 6000) this._fcMemo.clear();
     this._fcMemo.set(key, copy(r));
     return r;
@@ -13879,6 +13882,10 @@ class RootFinder {
     if (!this.offMaj373) for (const [b, v] of m) { const t = v.twin337; if (!t || v.pos !== "propn" || !t.verbal) continue; const hc = held373.get(b + "|" + String(v.lemma || "").normalize("NFC")) || [0, 0];
       if (hc[1] > hc[0]) { t.twin337 = v; t.alts = v.alts; delete v.twin337; delete v.alts; m.set(b, t); } }
     if (use378) this.orderNouns378(m, weak, use378);
+    /* >>> v380-RUL (d) «يُبْنَى عَلَى الفتح», typed bare: one story brought the man الْفَتْح and the noun فَتْح, which ten times as many glossaries hold, lost its article's form to him. A name of at most five glossaries that is a common noun
+       with «ال», vowel for vowel (not الصِّدِّيق, صَدِيق), gives the UNMARKED word to that noun; the word with its marks keeps the name. Python twin: NounLexicon.common380. Switch RootFinder.offCommon380 (before the index is built) <<< */
+    if (!this.offCommon380) for (const [b, v] of m) { if (v.pos !== "propn" || !b.startsWith("ال")) continue; const c = m.get(b.slice(2)); if (!c || c.viaPlural || !/^(noun|adj)/.test(c.pos || "")) continue; const h = (k, q) => held373.get(k + "|" + String(q.lemma || "").normalize("NFC")) || [0, 0], n = h(b, v)[0], q = h(b.slice(2), c)[1];
+      if (n <= 5 && q >= 10 * Math.max(1, n) && String(v.lemma).normalize("NFC").replace(/^[اٱ]ل\u0652?/, "") === String(c.lemma).normalize("NFC")) Object.defineProperty(v, "common380", { value: c, enumerable: false, configurable: true }); }
     for (let i = 0; i < of378.length; i += 2) of378[i + 1].gloss = this.topGloss378(gl378, of378[i], of378[i + 1].lemma) || of378[i + 1].gloss;
     // a plural is a WEAK key: أُسُود (the lions) and أَسْوَد (black) bare to the
     // same letters, and the first entry walked was taking the word — so a
@@ -13915,6 +13922,7 @@ class RootFinder {
     const hit = this._nfcMemo136.get(key);
     if (hit !== undefined) return hit && hit.fresh ? { ...hit.val } : (hit ? hit.val : hit);
     let r = this._nounFromCorpus0(word);
+    if (r && r.common380 && !/[\u064B-\u0652\u0670]/.test(key)) r = r.common380;   /* v380-RUL (d) */
     if (r && this.noun378 && r.alts && !r.viaPlural && /^[وفبك]?ال/.test(stripAr(key)) && String(r.lemma || "").normalize("NFC") === "مِثْل") r = r.alts.find(a => String(a.lemma || "").normalize("NFC") === "مَثَل") || r;   /* (v378-FIX) «الْمَثَلُ» is the proverb: مِثْل stays annexed and takes no article (al-Mufaṣṣal p. 116: «غير ومثل وشبه» are sunk in vagueness and stay annexed) */
     /* (wave 193) the written vowels choose among look-alikes that share no index key (بِنُونِ، فَبِذٰلِكَ، مُشَابِهَةٌ، ثَمَّ) */
     if (r && !r.viaPlural && !r.viaDual) { try { const r193 = this._vowelAlt193(word, r); if (r193) r = r193; } catch (e) {} }
@@ -14294,6 +14302,9 @@ class RootFinder {
   static plain380(b, lemma){ const idx = this.corpusIndex(), a = this.bareIndex().get(b) || [], N = this._st378 && this._st378.idx === idx ? this._st378.n : null; if (!N) return false; let n = 0; for (const i of a) if (idx[i].lemma === lemma) n = Math.max(n, N.get(idx[i].lex) || 0);
     return a.some(i => { const m = idx[i].m.mudari, k = N.get(idx[i].lex) || 0; return k >= 10 && 2 * k >= n && Array.isArray(m) && m.some((f, q) => ![1, 4, 7, 10].includes(q) && f && stripAr(String(f)).replace(/[^ء-يٱ]/g, "") === b); }); }   /* a second verb, about as often told, has these letters as its full present */
   static _find(word, prefer = null){
+    if (/^[وفبك]?ال/.test(String(word || ""))) { const e = this.nounIndex().get(String(word).replace(/^[وفبك](?=ال)/, "")), c = e && e.common380; if (c && c.root) return { root: c.root, via: "corpus", lemma: c.lemma, weak: false, wazn: null }; }   /* v380-RUL (d): «الملك», «الفتح» have the article, so they are the noun and not مَلَكَ, فَتَحَ */
+    /* >>> v380-RUL (e) bare «أبا» is أَب in naṣb («وارفع بواو وانصبن بالألف», Alfiyya, the five nouns), never the verb أَبَى, which is written with the yāʾ. Switch RootFinder.offAba380 <<< */
+    if (!this.offAba380 && /^[وف]?أبا$/.test(String(word || "").normalize("NFC"))) { const n = this.nounFromCorpus("أب"); if (n && n.root && String(n.lemma || "").normalize("NFC") === "أَب".normalize("NFC")) return { root: n.root, via: "corpus", lemma: n.lemma, weak: true, wazn: null }; }
     const hit = this.fromCorpus(word, prefer);   /* (wave 112) the whole-word walk hears the sentence's tense preference */
     if (hit) {
       /* (wave 31h) the whole-word walk matches LOOSELY through formCandidates, which peels بِ/لِ/كَ too: بِنَاءُ reached

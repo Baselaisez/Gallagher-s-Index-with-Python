@@ -28144,6 +28144,19 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(r.c) !== J(['عَادَى/majzum', 'عَادَى/majzum', 'أَدْخَلَ/mudari', 'أَحْسَنَ/mudari', 'أَكْرَمَ/mudari', 'أَرْسَلَ/mudari'].map(n)) || r.c0.some(x => !/mazi$/.test(x)) || J(r.k) !== J(r.k0) || r.k[0] !== n('أَعَادَ/mazi')) throw new Error('لم: ' + J(r));
     if (r.b !== 'jarr,nat,true') throw new Error('الثاني: ' + J(r));
   });
+  await check('v380-RUL — four readings the grown shelf had lost: a name of few glossaries that is a common noun with «ال» gives the UNMARKED word to that noun («الفتح» is فَتْح, not the man الْفَتْح); bare «أبا» is أَب in naṣb («وَارْفَعْ بِوَاوٍ وَانْصِبَنَّ بِالْأَلِفْ», the Alfiyya), never أَبَى; a verb on فَعُلَ takes no object («وَلَا يَتَعَدَّى الْبَتَّةَ», al-Mumtiʿ l. 1019), so «يقربه» is يُقَرِّبُهُ; the marked and the plain words stay, and each switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); RootFinder._nfcMemo136 && RootFinder._nfcMemo136.clear(); };
+      const L = w => N((RootFinder.find(w) || {}).lemma), M = w => N((RootFinder.nounFromCorpus(w) || {}).lemma), idx = RootFinder._nouns;
+      const sw = (k, g, re) => { const was = RootFinder[k]; RootFinder[k] = true; if (re) RootFinder._nouns = null; cl(); try { return g(); } finally { RootFinder[k] = was; if (re) RootFinder._nouns = idx; cl(); } };
+      const d = () => ['الفتح', 'بالفتح', 'الملك'].map(w => M(w) + '|' + L(w)), dk = () => ['الْفَتْحُ', 'الصديق', 'المثنى', 'الحسن', 'فتح'].map(M), e = () => ['أبا', 'وأبا'].map(L), ek = () => ['أبى', 'أباه', 'أب'].map(L), f = () => ['يقربه', 'يبعدها'].map(L), fk = () => ['يقرب', 'يبعد', 'يكرمه', 'يقربون'].map(L);
+      RootFinder.nounIndex(); cl(); o.d = d(); o.dk = dk(); o.d0 = sw('offCommon380', d, 1); o.dk0 = sw('offCommon380', dk, 1); o.e = e(); o.ek = ek(); o.e0 = sw('offAba380', e); o.ek0 = sw('offAba380', ek); o.f = f(); o.fk = fk(); o.f0 = sw('offFaula380', f); o.fk0 = sw('offFaula380', fk);
+      o.v = ['وإن أبا بكر وعمر منهم', 'يبنى على الفتح'].map(t => DabtEngine.vowel(t, 'full').words.map(x => N(x.out)).join(' ')); return o; });
+    const J = JSON.stringify, n = a => a.map(x => x.normalize('NFC')), same = (a, b) => J(a) === J(n(b));
+    if (!same(r.d, ['فَتْح|فَتْح', 'فَتْح|فَتْح', 'مَلِك|مَلِك']) || !same(r.d0, ['الْفَتْح|', 'الْفَتْح|', 'الْمَلِك|']) || J(r.dk) !== J(r.dk0) || !same(r.dk.slice(0, 2), ['الْفَتْح', 'الصِّدِّيق'])) throw new Error('الفتح: ' + J(r));
+    if (!same(r.e, ['أَب', 'أَب']) || !same(r.e0, ['أَبَى', 'أَبَى']) || J(r.ek) !== J(r.ek0)) throw new Error('أبا: ' + J(r));
+    if (!same(r.f, ['قَرَّبَ', 'أَبْعَدَ']) || !same(r.f0, ['قَرُبَ', 'بَعُدَ']) || J(r.fk) !== J(r.fk0)) throw new Error('يقربه: ' + J(r));
+    if (!same(r.v, ['وَإِنَّ أَبَا بَكْرٍ وَعُمَرَ مِنْهُمْ', 'يُبْنَى عَلَى الْفَتْحِ'])) throw new Error('harakat: ' + J(r));
+  });
   // <<< v380-RUL END
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));

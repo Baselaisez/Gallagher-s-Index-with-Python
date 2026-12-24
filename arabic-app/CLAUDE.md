@@ -23909,4 +23909,12 @@ The engines read their lexicon from STORIES in package order, so one new story a
 - **A gloss that calls the word a maṣdar where the oldest does not is not taken by use**: engines read «(masdar)» in the gloss, so it changes readings.
 - **Measure of the index**: processor time of the first build in a fresh node, runs in turn. The median is noisy when other jobs run; compare the least.
 - **The standing check** `tools/old_readings378.js` (suite: one sentence in forty; `OLD378=all`: the whole shelf): the sentences of `content/eval/shelf_old.json` read with that shelf's stories alone and with all. A changed answer needs a verdict in `content/eval/old_readings_judged.json`; its `known` list (words the order by use lost) can only become shorter. After a release, write the new shelf into `shelf_old.json` and empty `records`.
-- **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله», «لم أكرمه», «لم أعاده»: a first person of Form IV with a pronoun is read as a past behind «لم».
+- **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله» has its seat (since v380-RUL) but is vowelled أَدْخِلْهُ for أُدْخِلْهُ.
+
+### v380-RUL: readings the grown shelf had lost
+Blocks `v380-RUL` in `reader.html`; checks of the same name in the suite.
+- **(d) A name written like a common noun with «ال»** (الْفَتْح the man, فَتْح; at most five glossaries hold the name, ten times as many the noun, same vowels) gives the UNMARKED word to the noun; the marked word keeps the name. Off: `RootFinder.offCommon380` before the index is built. Twin: `NounLexicon.common380`, 0 differences on 1,130,121 questions.
+- **(e) Bare «أبا»** is أَب in naṣb, never أَبَى. Off: `offAba380`. «أباه» still gives أَبَى.
+- **(f) A verb on فَعُلَ takes no object** (al-Mumtiʿ l. 1019), so a bare muḍāriʿ with a pronoun goes to another verb of these letters. Off: `offFaula380`.
+- **Shelf typed bare**, the 155 sentences that hold a changed word (2,693 words): 8 won, 5 lost, 0 newly certain and wrong. Lost: «الكوفي», «الباقر» (usul-munifa 31), «طيب», «وأبوة» (izhar 37), «الملك» as doer (musa-wal-khadir 4:s3).
+- **Known and open**: «أوسع» before a noun is still read as the verb أَوْسَعَ (two stories each).
