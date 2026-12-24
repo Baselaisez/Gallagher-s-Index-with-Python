@@ -13,7 +13,7 @@ ALI = ("عَلِيِّ بْنِ عَاصِمٍ", "ʿAlī ibn ʿĀṣim", "Ali b.
 US = ("عَلِيٍّ وَهُشَيْمٍ", "ʿAlī and Hushaym", "Ali ile Hüşeym"); SH = ("الشَّيْخِ", "the old man", "yaşlı adam"); IK = ("عِكْرِمَةَ", "ʿIkrima", "İkrime"); PPL = ("النَّاسِ", "the people there", "oradakiler")
 KU = ("الْكُوفَةِ", "Kūfa", "Kûfe"); THOUS = ("الْآلَافِ", "the thousands", "binler"); IA = ("ابْنِ عَبَّاسٍ", "Ibn ʿAbbās", "İbn Abbas"); WHO = ("«مَنْ»", "«one who»", "«men»"); WHAT = ("«مَا»", "«what»", "«mâ»")
 DEAD = ("الشَّيْخِ مَنْصُورٍ", "the shaykh Manṣūr", "Şeyh Mansûr")
-TITLES = [{"ar": "هُشَيْمٌ وَابْنُ عَاصِمٍ فِي الطَّرِيقِ إِلَى الْكُوفَةِ", "en": "Hushaym and Ibn ʿĀṣim on the Road to Kūfa", "tr": "Hüşeym ile İbn Âsım Kûfe Yolunda"}]
+TITLES = [{"ar": "هُشَيْمٌ وَابْنُ عَاصِمٍ فِي الطَّرِيقِ", "en": "Hushaym and Ibn ʿĀṣim on the Road", "tr": "Hüşeym ile İbn Âsım Yolda"}]
 def QULTU(pre=(), p=":", after=False):
     return VERB("فَقُلْتُ" if pre else "قُلْتُ", "qala", "mtu", g=["hollow-verbs"], pre=pre, cl=QALA_W, p=p)
 def TAWSI(ar="", en="", tr=""):

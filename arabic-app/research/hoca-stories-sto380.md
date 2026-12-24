@@ -11,7 +11,7 @@ Hocam, bu dokuz metin **kitabın kendi lafzıdır**. Hikâyeden bir şey çıkar
 | Hulle | Ömer ve Hulle | İbn Kuteybe, Uyûnü'l-ahbâr 1:118 |
 | Ezher | Mansûr ile Ezher (iki bölüm) | İbn Abdirabbih, el-Ikdü'l-ferîd 1:216 |
 | Bahçe | İbn Ca'fer ile Hizmetçi | İbşîhî, el-Müstatraf s. 170 |
-| Hüşeym | Hüşeym ile İbn Âsım Kûfe Yolunda | Hatîb el-Bağdâdî, er-Rihle no. 73, s. 173–175 |
+| Hüşeym | Hüşeym ile İbn Âsım Yolda | Hatîb el-Bağdâdî, er-Rihle no. 73, s. 173–175 |
 | İbn Abbas | İbn Abbas Kapıda | İbn Abdilber, Câmiu beyâni'l-ilm no. 507, 1:365–366 |
 | Kuş | Tarla Kuşu ve Üç Öğüt | Demîrî, Hayâtü'l-hayevân 2:327 |
 
