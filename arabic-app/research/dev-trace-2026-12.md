@@ -2734,3 +2734,13 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - Tried here: 535 taps (quiet, 3×, 4× and 6× slowed, under load, in pages already used and in pages opened anew): **none lost. The cause is NOT known.** The lines that carry the drill's button and its state are the same as in v487.
 - Not re-run on the same commit to make the red go away. The check now writes, when it fails, where the tap went and what the sheet did meanwhile (proved by taking the button's handler away); what it asks is unchanged. This push starts two new whole runs.
 - The site is still v486; the owner is told not to upload yet.
+
+## 2026-12-24 06:46 UTC — v488 green on GitHub twice, 804 of 804 each; the owner may upload
+
+- 05:35 entry pushed with the nakil report; runs on eb43ac375545c1b70cf27edd52cfc72fb7d55b69 started
+- correction: the entry headed 05:35 was written and pushed at 05:31 UTC.
+- 06:22 scheduled trace: both runs on eb43ac37 (51518427313 push, 51518439770 pull request) still in progress; no agent, no job, no owner's message. This entry waits for their end (a push beside them would start a further run).
+- **06:30 and 06:40: both runs on eb43ac37 green: 804 of 804 in each** (51518427313 push, 51518439770 pull request). Over the five runs that did not lack a package or lacked it elsewhere the nakil tap was lost once (51505049039); its cause is still NOT known and stays on v489's list.
+- The page is the one gated here at 02:10 and stamped at 02:20 (qissa-v488); since then only tools, one check's report, notes and this trace have changed.
+- The owner is now told that he may upload v488, with the steps and the known losses. The site is v486 until he presses the button.
+**Running:** nothing. **Waiting on people:** the upload; the logo (1, 2, 3); ElevenLabs' image terms; the Colab run of today; the hoca's sheets; his word on the new design.
