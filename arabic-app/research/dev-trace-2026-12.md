@@ -2715,3 +2715,22 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **Known losses in v488, not hidden:** «وعمر», «فتح», «يقربه», «أوسع» typed bare (three mended on tmp/worse380); four words lost by the 01:11 mend («كون», «الناس», «الغيب», «الكتاب» at one place each).
 **The owner:** no message since 21:24 UTC on 23 Dec. He was told in Turkish that v488 most likely misses 06:00 and that nothing is to be uploaded before main says so.
 **Waiting on people:** the logo (1, 2 or 3); two voice pages; ElevenLabs' image terms; his Colab run of 24 Dec (the LLM kit already sent); the hoca's sheets; the wrong authored lines named by QWD and FED; the rest as in the last entry.
+
+## 2026-12-24 04:22 UTC — scheduled trace: v488 pushed; its first run on GitHub red on a missing package, mended; the second run in progress
+
+- 02:52 v488 PUSHED: eac874c9 → 06b82a10 (release 55b6be19, launch test 0a0a8bed, trace). GitHub's runs 51495367331 (queued) and 51495356031 (in progress) at 02:53; a look is scheduled for 03:56. The owner is told not to upload before main says so. The before/after sheet of the design and the nine new covers were sent to him (both for v489).
+- 02:56 the night's work ends here, as the owner said (06:00 in Turkey). No agent and no heavy job is running.
+- 03:46 v488's first run on GitHub (push, 51495367331) RED: one check of the suite, «v374-QWD — the rules of the finished line», with «Cannot find module 'playwright'»: a tool asked for the package this machine has and GitHub has not. No fault of the app. Mended in four tools (playwright-core), run here with GitHub's packages alone: green. Pushed 647e412cf539a7649258c2cd9c14bf75b0905976 at 03:59; the page is unchanged, so the whole suite was not run again here. My own miss: the suite here ran with more packages than GitHub's.
+
+**Running:** GitHub's two runs on 647e412c (51505036565 push, 51505049039 pull request), in progress at 04:22; a look is scheduled for 05:02. No agent and no job on this machine.
+**Not merged, not pushed (v489):** the branches named in the entry of 02:22; nothing of them changed since.
+**The site:** still v486. The owner is told not to upload v488 before main says so.
+**The owner:** no message since 21:24 UTC on 23 Dec. **Waiting on people:** as in the entry of 02:22 (logo 1/2/3, ElevenLabs' image terms, his Colab run, the hoca's sheets), and now also his word on the new design (sheet sent at 02:53).
+
+## 2026-12-24 05:35 UTC — v488 on GitHub: one run green, one red on another check; the cause is not proven, the word «upload» is withheld
+
+- 04:55 the push run on 647e412c (51505036565): **804 of 804 green**, the check that asked for `playwright` among them.
+- 05:07 the pull-request run on the same commit (51505049039): **803 of 804, RED** on «the nakil drill is walkable»: the tap on a bab opened nothing in 10 s. The checks around it ran at their usual speed, so «a slow machine» does not explain it. The same check had passed in the three other runs of v488.
+- Tried here: 535 taps (quiet, 3×, 4× and 6× slowed, under load, in pages already used and in pages opened anew): **none lost. The cause is NOT known.** The lines that carry the drill's button and its state are the same as in v487.
+- Not re-run on the same commit to make the red go away. The check now writes, when it fails, where the tap went and what the sheet did meanwhile (proved by taking the button's handler away); what it asks is unchanged. This push starts two new whole runs.
+- The site is still v486; the owner is told not to upload yet.
