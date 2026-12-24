@@ -144,6 +144,9 @@
       return { f: W.map((ch, j) => ch + (K[j] < 0 ? '' : mk[K[j]])).join('').normalize('NFC'), p: lo }; });
   }
 
+  // (v491) the likeliest class of a head's word and its probability scaled by the head's temperature (ft_calib.scale); null when the word had none
+  function best(q, labels, T) { if (!q) return null; const g = q.map(x => Math.log(Math.max(x, 1e-6)) / T), m = Math.max(...g), r = g.map(x => Math.exp(x - m)), k = argmax(r); return [labels[k], r[k] / r.reduce((a, b) => a + b, 0)]; }
+
   // as a reader writes it: the head has one class for «sukūn» and «no mark», so the sukūn is written back (tashkil_silver.dress, letter for letter)
   function dress(v) { const L = []; for (const ch of v.normalize('NFC')) if (/[\u064B-\u0652\u0670]/.test(ch) && L.length) L[L.length - 1][1] += ch; else L.push([ch, '']);
     const n = L.length, out = []; L.forEach(([c, m], i) => { if (!m && i && !'اآٱىإة'.includes(c)) { const pm = L[i - 1][1], nx = L[i + 1]; if (nx && nx[0] === 'ى' && !nx[1]) { out.push(c); return; }
@@ -151,6 +154,6 @@
         if (!long && !(nx && nx[0] === 'ا' && !nx[1] && !(c === 'و' && i + 2 === n)) && !(c === 'ل' && 'اٱل'.includes(L[i - 1][0]) && nx && nx[1].includes('\u0651'))) m = '\u0652'; }
       out.push(c + m); }); return out.join('').normalize('NFC'); }
 
-  const API = { loadVocab, wordpiece, charMap, Pieces, feeds, softmax, argmax, readRow, forms, counted, stem, dress };
+  const API = { loadVocab, wordpiece, charMap, Pieces, feeds, softmax, argmax, readRow, best, forms, counted, stem, dress };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.FtWeb = API;
 })(typeof self !== 'undefined' ? self : this);

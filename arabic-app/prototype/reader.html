@@ -2491,6 +2491,12 @@
   .hk377 p { margin: 0; flex: 1 1 100%; } .hk377 progress { flex: 1 1 160px; accent-color: var(--accent); }
   .hk377d { color: var(--ink-soft); }
   .dabt-w.hk377w { text-decoration: underline dotted 2px var(--lvl4, var(--accent)); text-underline-offset: .45em; }
+  .dabt-w.hk377w.hk-s { text-decoration-style: solid; } .dabt-w.hk377w.hk-n { text-decoration-style: dashed; }   /* (v491) how sure the model is: a whole line, dots, dashes with «؟» */
+  .hk-q { font: 700 .6em/1 var(--ui-font); color: var(--lvl4, var(--accent)); margin-inline-start: .15rem; vertical-align: super; text-decoration: none; display: inline-block; }
+  .hk377 .hk491l { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
+  .hk491l span { text-decoration: underline dotted 2px var(--lvl4, var(--accent)); text-underline-offset: .35em; } .hk491l .hk-s { text-decoration-style: solid; } .hk491l .hk-n { text-decoration-style: dashed; }
+  .hk377d b { color: var(--ink); } .hk377d small { display: block; }
+  .yq-m491 { margin: var(--s2) 0 0; padding: var(--s1) var(--s3); border-inline-start: 2px dotted var(--lvl4); font: var(--t-sm)/var(--lh-body) var(--ui-font); color: var(--ink); } .yq-m491 [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-lg); }
   .dabt-w s { color: var(--danger); font-size: .7em; margin-inline-start: .25rem; opacity: .85; }
   .dabt-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin: var(--s2) 0 var(--s3); }
   .dabt-legend i { display: inline-block; width: 1.1rem; height: 3px; vertical-align: middle; margin-inline-end: .3rem; border-radius: 2px; }
@@ -20975,7 +20981,7 @@ function* jumlaGen367(){
   const lang = state.uiLang === "tr" ? "tr" : "en";
   let h = verifyMarkHtml(null);   // (v338) a typed sentence is the engine's reading, and says so
   if (tv368) h += Typed368.note(tv368, lang);
-  const yqT = []; let yqOn = false; try { Yaqin369.css(); yqOn = true; h += Yaqin369.SUM_HOLD; } catch (e) { yqOn = false; }   // (v369) the certainty of each reading: one summary line here, filled when the last card is read
+  const yqT = [], yq491 = []; let yqOn = false; try { Yaqin369.css(); yqOn = true; h += Yaqin369.SUM_HOLD; } catch (e) { yqOn = false; }   // (v369) the certainty of each reading: one summary line here, filled when the last card is read
   const tv369 = tv368 && tv368.w && tv368.w.length === rows.length ? tv368 : tv368 ? { text: tv368.text } : null;
   const st = sentenceType(rows);
   if (st) h += `<p class="conj-known"><span lang="ar">${SENT_TYPE_LBL[st].ar}</span> — ${SENT_TYPE_LBL[st][lang]}</p>`;
@@ -21123,7 +21129,7 @@ function* jumlaGen367(){
     // the office) badged OUTSIDE the line.
     let mb = null; try { mb = Murib.line(rows, i); } catch (e) {}
     yield { h, rows, i };   /* (v368-S) the word's line (up to 0.2 s at 4× CPU where a concealed doer is read: TaqdirEngine.ghosts) and its card's reasons in two tasks; same calls, same order */
-    let yq = null; if (yqOn && mb) { try { yq = Yaqin369.card(rows, i, mb, tv369); yqT.push(yq.tier); } catch (e) { yq = null; } }   // (v369) certain / likely / open, with the other readings
+    let yq = null; if (yqOn && mb) { try { yq = Yaqin369.card(rows, i, mb, tv369); yqT.push(yq.tier); } catch (e) { yq = null; } } yq491.push(yq);   // (v369) certain / likely / open, with the other readings
     h += `<li class="vrow${r.sure ? "" : " guess"}"${yq ? Yaqin369.liAttrs(yq) : ""}>
       <div class="vhead"><span class="vn">${i + 1}</span>
         <span class="vw${yq ? Yaqin369.cls(yq.tier) : ""}" lang="ar" dir="rtl">${escapeAttr(tv368 ? Imla377.text(r.w) : r.w)}</span>${yq && yq.tier !== "certain" && (yq.tier === "open" || yq.alts.length) ? Yaqin369.chip(lang) : ""}${
@@ -21147,6 +21153,7 @@ function* jumlaGen367(){
   if (rd) h += `<div class="vread"><span class="vr-lbl">${ui().readLbl}</span>
     <p>${rd.text}</p>${rd.why ? `<p class="vnote">${rd.why}</p>` : ""}</div>`;
   h += `<p class="sarf-note">${ui().jumlaHonest}</p>`;
+  try { Office491.at = { s: conjState.jumla, w: rows.map(r => String(r.w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "")), y: yq491 }; } catch (e) {}   // (v491) what the model may add to: the words and their cards
   return h;
 }
 function renderJumlaOut(pre){
@@ -59226,14 +59233,15 @@ button.dabt-w.yq-likely, button.dabt-w.yq-open { text-decoration-line: underline
 /* (v377-ML) THE LATE FILES OF THE MODELS (tools/ml/web/pack_web.py writes this list; --check proves it). They belong to the hosted copy only: the
    one-file reader, the APK and the test suite never ask for one. Each is named by its content and kept by the page in the cache «qissa-model»,
    which no update empties; a file of an older name goes when its successor is in. */
-const MODEL377 = {"second":["model/second-977513ef90.bin",988614],"net":["model/net-19a6d8a152.bin",25018633],"rt":["model/rt-88c54205b3.bin",3792479],"ort":["model/ort-559822fa5b.js",76975],"worker":["model/worker-e015c74cff.js",14904],"books":["model/books-3d86a9a077.bin",388907]};
+const MODEL377 = {"second":["model/second-977513ef90.bin",988614],"net":["model/net-ad47414896.bin",25037127],"rt":["model/rt-88c54205b3.bin",3792479],"ort":["model/ort-559822fa5b.js",76975],"worker":["model/worker-991e4d3b63.js",15501],"books":["model/books-3d86a9a077.bin",388907],"was":{"net":["model/net-19a6d8a152.bin",25018633],"worker":["model/worker-e015c74cff.js",14904]}};
 const Files377 = {
   can(){ return Late374.on && /^https?:$/.test(location.protocol) && typeof DecompressionStream === "function"; },
   saver(){ const c = navigator.connection; return !!(c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || ""))); },
   async cache(){ try { return window.caches ? await caches.open("qissa-model") : null; } catch (e) { return null; } },
-  async has(...ks){ const c = await this.cache(); if (!c) return false; for (const k of ks) if (!(await c.match(MODEL377[k][0]).catch(() => null))) return false; return true; },
+  at(k){ return k.startsWith("was.") ? (MODEL377.was || {})[k.slice(4)] : MODEL377[k]; },   // (v491) «was.net»: the file of the release before, which a device may still hold
+  async has(...ks){ const c = await this.cache(); if (!c) return false; for (const k of ks) if (!this.at(k) || !(await c.match(this.at(k)[0]).catch(() => null))) return false; return true; },
   // the bytes of one file: from the device, else from the site (told as they come), and then kept
-  async get(k, on, signal){ const [n, size] = MODEL377[k], c = await this.cache(), hit = c && await c.match(n).catch(() => null); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === size) { if (on) on(size); return b; } }
+  async get(k, on, signal){ const [n, size] = this.at(k), c = await this.cache(), hit = c && await c.match(n).catch(() => null); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === size) { if (on) on(size); return b; } }
     const r = await fetch(n, { signal }); if (!r.ok || !r.body) throw new Error(n + " " + r.status); const u = new Uint8Array(size), rd = r.body.getReader(); let at = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; if (at + value.length > size) throw new Error("not the file " + n); u.set(value, at); at += value.length; if (on) on(at); } if (at !== size) throw new Error("cut off " + n);
     if (c) { try { await c.put(n, new Response(u, { headers: { "content-type": /\.js$/.test(n) ? "text/javascript" : "application/octet-stream" } })); const stem = "/model/" + k + "-"; for (const q of await c.keys()) if (q.url.includes(stem) && !q.url.endsWith(n)) await c.delete(q); } catch (e) {} }
@@ -59264,12 +59272,17 @@ const Kutub377 = {
    tools/ml/sinav.py's: H2 over listed() with the books' counts. A story's own text never comes here. */
 const Harekele377 = {
   w: null, st: "off", got: 0, ctl: null, memo: new Map(), want: null, idle: 0, KEYS: ["net", "rt", "books", "ort", "worker"],
-  mb(){ return (this.KEYS.reduce((a, k) => a + MODEL377[k][1], 0) / 1e6).toFixed(0); },
+  // (v491) a device that holds the files of the release before goes on with them: they give the vowels, not the office. The new ones come only when the learner asks; then the old ones go (Files377.get).
+  old: false, need: null, keys(old = this.old){ return this.KEYS.map(k => old && MODEL377.was && MODEL377.was[k] ? "was." + k : k); },
+  mb(ks = this.keys()){ return (ks.reduce((a, k) => a + Files377.at(k)[1], 0) / 1e6).toFixed(0); },
+  // what is on the device: the whole new set, the whole old one, or neither; need = the new files that would have to be fetched
+  async look(){ this.kept = false; this.need = null; const N = this.keys(false), miss = []; for (const k of N) if (!(await Files377.has(k))) miss.push(k); this.need = miss.length ? miss : null;
+    if (!miss.length) { this.old = false; this.kept = true; } else if (MODEL377.was && await Files377.has(...this.keys(true))) this.old = this.kept = true; else this.old = false; this.paint(); },
   can(){ return !!(MODEL377.net && MODEL377.books) && Files377.can() && typeof Worker === "function" && typeof WebAssembly === "object"; },
   bare(v){ return v.words.map(x => String(x && x.w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "")); },
   async open(){ if (this.w || this.st === "get" || this.st === "prep") return; const C = this.ctl = new AbortController(); this.st = "get"; this.got = 0; this.paint();
-    try { const at = {}, on = k => n => { at[k] = n; const g = Object.values(at).reduce((a, b) => a + b, 0); if (g - this.got > 2e5) { this.got = g; this.paint(); } }, B = {}; for (const k of this.KEYS) B[k] = await Files377.get(k, on(k), C.signal);
-      this.st = "prep"; this.paint(); await Kutub377.take(B.books); await new Promise((ok, no) => { const w = this.w = new Worker(MODEL377.worker[0], { type: "module" }); w.onerror = e => no(new Error(e.message || "worker"));
+    try { const at = {}, on = k => n => { at[k] = n; const g = Object.values(at).reduce((a, b) => a + b, 0); if (g - this.got > 2e5) { this.got = g; this.paint(); } }, B = {}; for (const k of this.keys()) B[k.replace("was.", "")] = await Files377.get(k, on(k), C.signal);
+      this.st = "prep"; this.paint(); await Kutub377.take(B.books); await new Promise((ok, no) => { const w = this.w = new Worker(Files377.at(this.keys()[4])[0], { type: "module" }); w.onerror = e => no(new Error(e.message || "worker"));
         w.onmessage = e => { const m = e.data; if (m.k === "ready") { this.ms = m.ms; ok(); } else if (m.k === "read") { this.memo.set(m.id, m); if (this.memo.size > 60) this.memo.delete(this.memo.keys().next().value); this.busy = null; this.paint(); } else if (m.id) { this.busy = null; this.memo.set(m.id, { f: [], why: m.why }); this.paint(); } else no(new Error(m.why)); };
         w.postMessage({ k: "open", net: B.net, rt: B.rt }, [B.net, B.rt]); });
       this.st = "on"; }
@@ -59278,34 +59291,74 @@ const Harekele377 = {
   close(){ if (this.w) this.w.terminate(); this.w = null; this.busy = null; this.st = "off"; },
   // the readings the page itself has for each open word, its own first: the model chooses among them when its own is close (CLOSE nats: sinav.py)
   offers(v){ return v.words.map(x => x && x.tier === "open" ? [x.out || x.w, ...(x.alts || [])].map(String) : null); }, CLOSE: 3.5,
-  ask(v){ const W = this.bare(v), O = this.offers(v), id = W.join(" ") + "|" + O.map(x => x ? x.join() : "").join("|"); if (this.memo.has(id)) return this.memo.get(id); if (this.busy !== id) { this.busy = id; this.w.postMessage({ k: "read", id, words: W, offers: O, t: this.CLOSE, counts: Kutub377.counts(W, O), raw: this.raw }); clearTimeout(this.idle); this.idle = setTimeout(() => { this.close(); this.paint(); }, 6e5); } return null; },
+  send(id, m){ if (this.memo.has(id)) return this.memo.get(id); if (this.busy !== id) { this.busy = id; this.w.postMessage(Object.assign({ k: "read", id }, m())); clearTimeout(this.idle); this.idle = setTimeout(() => { this.close(); this.paint(); }, 6e5); } return null; },
+  ask(v){ const W = this.bare(v), O = this.offers(v); return this.send(W.join(" ") + "|" + O.map(x => x ? x.join() : "").join("|"), () => ({ words: W, offers: O, t: this.CLOSE, counts: Kutub377.counts(W, O), raw: this.raw })); },
+  // (v491) how sure the model is of a word: p, the lowest of its letters' probabilities. Cut on half of the open sets' sentences and read on the other half (9,770 open words, after the page's offers and the
+  // books' counts): from .9 on 96 in 100 are right, from .7 on 85, below that 71. The page's own word would be right 37 times in 100 there, so the model's still stands, but it says that it is not sure.
+  CUT: [.9, .7], OF: [96, 85, 71], sure(p){ return p >= this.CUT[0] ? 0 : p >= this.CUT[1] ? 1 : 2; },
   // the words shown: the page's own, and the model's where the page leaves the word open
   // a mark the learner typed is not contradicted: where the model reads the letter another way, the page's word stays
   fits(w, s){ const L = t => Imla377.text(String(t || "").normalize("NFC")).match(/[^\u064B-\u0652\u0670][\u064B-\u0652\u0670]*/g) || [], a = L(w), b = L(s); return a.length === b.length && a.every((x, i) => [...x.slice(1)].every(c => b[i].includes(c))); },
-  mix(v, m){ return v.words.map((x, i) => x && x.tier === "open" && m.f[i] && this.fits(x.w, m.s[i]) ? { o: m.f[i], s: Imla377.text(m.s[i]), by: "model" } : { o: x ? x.out || x.w : "", by: "page" }); },
-  async forget(){ this.close(); try { const c = await Files377.cache(); for (const k of this.KEYS) await c.delete(MODEL377[k][0]); } catch (e) {} this.kept = false; this.paint(); },
-  paint(){ const out = document.getElementById("dabtOut"), v = out && out.__v; if (!out || !v || conjState.dabtMode !== "full" || !out.querySelector(".dabt-line") || !this.can()) return; const U = ui(), E = escapeAttr, n = v.words.filter(x => x && x.tier === "open").length;
-    let el = document.getElementById("hk377"); if (!el) { el = document.createElement("div"); el.id = "hk377"; el.className = "hk377"; const at = out.querySelector(".dabt-legend"); if (at) at.before(el); else out.appendChild(el);
-      el.addEventListener("click", e => { const b = e.target.closest("[data-hk]"); if (!b) return; const k = b.dataset.hk; if (k === "go") this.open(); else if (k === "x" && this.ctl) this.ctl.abort(); else if (k === "del") this.forget(); }); }
-    if (this.kept === undefined) { this.kept = false; Files377.has(...this.KEYS).then(x => { if (x) { this.kept = true; this.paint(); } }); }
-    const b = (k, t) => `<button type="button" class="btn" data-hk="${k}">${E(t)}</button>`, del = this.kept ? b("del", U.h377Del.replace("{mb}", this.mb())) : ""; let h = "", m = null;
-    if (this.st === "on") { m = n ? this.ask(v) : null; h = !n ? `<p>${E(U.h377None)}</p>` : !m ? `<p>${E(U.h377Read)}</p>` : m.why ? `<p>${E(U.h377Bad)}</p>` : `<p><b>${E(U.h377Done.replace("{n}", this.mix(v, m).filter(y => y.by === "model").length))}</b> ${E(U.h377Note)}</p>`; h += del; }
+  mix(v, m){ return v.words.map((x, i) => x && x.tier === "open" && m.f[i] && this.fits(x.w, m.s[i]) ? { o: m.f[i], s: Imla377.text(m.s[i]), by: "model", c: this.sure(m.p[i]) } : { o: x ? x.out || x.w : "", by: "page" }); },
+  async forget(){ this.close(); try { const c = await Files377.cache(); for (const k of new Set([...this.keys(true), ...this.keys(false)])) await c.delete(Files377.at(k)[0]); } catch (e) {} this.kept = undefined; this.old = false; this.paint(); },
+  /* the box of the model in a lab: T = { ask, on } (what the lab says before, and once the model is open). It says the size before anything is fetched. */
+  box(el, n, T){ const U = ui(), E = escapeAttr, b = (k, t) => `<button type="button" class="btn" data-hk="${k}">${E(t)}</button>`, del = this.kept ? b("del", U.h377Del.replace("{mb}", this.mb())) : "", no = Files377.saver(); let h = "";
+    if (!el.__hk) { el.__hk = true; el.className = "hk377"; el.addEventListener("click", e => { const q = e.target.closest("[data-hk]"); if (!q) return; const k = q.dataset.hk; if (k === "go") this.open(); else if (k === "new") { this.close(); this.old = this.kept = false; this.open(); } else if (k === "x" && this.ctl) this.ctl.abort(); else if (k === "del") this.forget(); }); }
+    if (this.kept === undefined) this.look();
+    const next = this.old && this.need && !no ? `<p><small>${E(U.h491New.replace("{mb}", this.mb(this.need)))}</small></p>` + b("new", U.h377Load.replace("{mb}", this.mb(this.need))) : "";
+    if (this.st === "on") h = T.on + next + del;
     else if (this.st === "get") h = `<p>${E(U.h377Get.replace("{a}", (this.got / 1e6).toFixed(0)).replace("{mb}", this.mb()))}</p><progress max="100" value="${Math.round(100 * this.got / (this.mb() * 1e6))}"></progress>` + b("x", U.o349Cancel);
     else if (this.st === "prep") h = `<p>${E(U.h377Prep)}</p>`;
-    else { const no = !this.kept && Files377.saver(); h = (this.st === "bad" ? `<p>${E(U.h377Bad)}</p>` : "") + `<p>${E((n ? U.h377Ask : U.h377None).replace("{n}", n))}</p>` + (!n ? "" : no ? `<p>${E(U.h377Saver)}</p>` : `<p><small>${E(this.kept ? U.h377Kept : U.h377Size.replace("{mb}", this.mb()))}</small></p>` + b("go", this.kept ? U.h377Use : U.h377Load.replace("{mb}", this.mb())) + del); }
+    else { const mb = this.need ? this.mb(this.need) : this.mb(); h = (this.st === "bad" ? `<p>${E(U.h377Bad)}</p>` : "") + `<p>${E((n ? T.ask : U.h377None).replace("{n}", n))}</p>` + (!n ? "" : !this.kept && no ? `<p>${E(U.h377Saver)}</p>` : `<p><small>${E(this.kept ? U.h377Kept : U.h377Size.replace("{mb}", mb))}</small></p>` + (T.use === false ? "" : b("go", this.kept ? U.h377Use : U.h377Load.replace("{mb}", mb))) + next + del); }
     if (this.st === "get" && el.dataset.st === "get") { el.querySelector("p").textContent = U.h377Get.replace("{a}", (this.got / 1e6).toFixed(0)).replace("{mb}", this.mb()); el.querySelector("progress").value = 100 * this.got / (this.mb() * 1e6); }   /* in place: the button keeps the focus */
     else if (el.__h !== h) { el.innerHTML = el.__h = h; const p = el.querySelector("p"); if (p && this.st !== "off") p.setAttribute("role", "status"); }
-    el.dataset.st = this.st;
-    const M = m && !m.why ? this.mix(v, m) : null; out.querySelectorAll(".dabt-w").forEach(b => { const i = +b.dataset.i, y = M && M[i]; if (y && y.by === "model") { b.classList.add("hk377w"); b.firstChild.nodeValue = y.s; b.title = U.h377Word; b.setAttribute("aria-label", y.s + " — " + U.h377Word); } });
-    if (M) { const d = out.querySelector(".dabt-detail .dd-w"), i = conjState.dabtPick; if (d && M[i] && M[i].by === "model" && !d.nextElementSibling?.classList.contains("hk377d")) d.insertAdjacentHTML("afterend", `<div class="hk377d">${E(U.h377Word)}: <span lang="ar" dir="rtl">${E(M[i].s)}</span></div>`); } },
+    el.dataset.st = this.st; },
+  paint(){ try { Office491.paint(); } catch (e) {} const out = document.getElementById("dabtOut"), v = out && out.__v; if (!out || !v || conjState.dabtMode !== "full" || !out.querySelector(".dabt-line") || !this.can()) return; const U = ui(), E = escapeAttr, n = v.words.filter(x => x && x.tier === "open").length;
+    let el = document.getElementById("hk377"); if (!el) { el = document.createElement("div"); el.id = "hk377"; const at = out.querySelector(".dabt-legend"); if (at) at.before(el); else out.appendChild(el); }
+    const m = this.st === "on" && n ? this.ask(v) : null, M = m && !m.why ? this.mix(v, m) : null, C = [0, 0, 0]; if (M) for (const y of M) if (y.by === "model") C[y.c]++;
+    this.box(el, n, { ask: U.h377Ask, on: !n ? `<p>${E(U.h377None)}</p>` : !m ? `<p>${E(U.h377Read)}</p>` : m.why ? `<p>${E(U.h377Bad)}</p>`
+      : `<p><b>${E(U.h377Done.replace("{n}", C[0] + C[1] + C[2]))}</b> ${E(U.h377Note)}</p><p class="hk491l">${C.map((c, k) => c ? `<span class="hk-${"sdn"[k]}">${E(U.h491Sure[k])}: ${c}</span>` : "").join("")}</p>` });
+    if (!M) return; const pick = conjState.dabtPick; out.querySelectorAll(".dabt-w").forEach(b => { const y = M[+b.dataset.i]; if (!y || y.by !== "model") return; const t = U.h377Word + ": " + U.h491Sure[y.c]; b.classList.add("hk377w", "hk-" + "sdn"[y.c]); b.firstChild.nodeValue = y.s; b.title = t; b.setAttribute("aria-label", y.s + " — " + t);
+      if (y.c === 2 && !b.querySelector(".hk-q")) b.insertAdjacentHTML("beforeend", `<span class="hk-q" aria-hidden="true">${"؟"}</span>`); });
+    const d = out.querySelector(".dabt-detail .dd-w"), y = M[pick]; if (!d || !y || y.by !== "model" || d.nextElementSibling?.classList.contains("hk377d")) return; const own = v.words[pick], o = Imla377.out(own);
+    d.insertAdjacentHTML("afterend", `<div class="hk377d">${E(U.h377Word)}: <span lang="ar" dir="rtl">${E(y.s)}</span> <b>${E(U.h491Sure[y.c])}</b><small>${E(U.h491Of.replace("{n}", this.OF[y.c]))}${y.c === 2 && o ? ` ${E(U.h491Own)} <span lang="ar" dir="rtl">${E(o)}</span>` : ""}</small></div>`); },
 };
 Object.assign(L.en, { h377Ask: "{n} words here are still open. A small language model can suggest their vowels. It works on this device; your text is not sent anywhere.", h377Size: "One download of {mb} MB; it stays on this device and then works offline.", h377Load: "Download the model — {mb} MB", h377Kept: "The model is already on this device.", h377Use: "Suggest with the model",
-  h377Saver: "Data-saver is on, so the model is not downloaded.", h377Get: "Downloading the model… {a} of {mb} MB", h377Prep: "Preparing the model…", h377Read: "The model is reading the sentence…", h377Done: "The model suggests the vowels of {n} open words.", h377Note: "They are underlined with dots: a suggestion, not a ruling. The rules' own words are unchanged.",
-  h377None: "No word here is open: the model is not needed.", h377Bad: "The model could not be started here. The page works without it.", h377Del: "Remove the model ({mb} MB)", h377Word: "the model's suggestion, not certain" });
+  h377Saver: "Data-saver is on, so the model is not downloaded.", h377Get: "Downloading the model… {a} of {mb} MB", h377Prep: "Preparing the model…", h377Read: "The model is reading the sentence…", h377Done: "The model suggests the vowels of {n} open words.", h377Note: "They are underlined: a suggestion, not a ruling. The line shows how sure the model is. The rules' own words are unchanged.",
+  h377None: "No word here is open: the model is not needed.", h377Bad: "The model could not be started here. The page works without it.", h377Del: "Remove the model ({mb} MB)", h377Word: "the model's suggestion",
+  h491Sure: ["sure", "fairly sure", "not sure"], h491Of: "In our test, about {n} of 100 such words were right.", h491Own: "The page's own guess:", h491New: "This device has the earlier model. The new one also reads a word's office in the sentence lab: {mb} MB to download; the earlier one is then removed." });
 Object.assign(L.tr, { h377Ask: "Burada {n} kelime hâlâ açık. Küçük bir dil modeli harekelerini önerebilir. Model bu cihazda çalışır; yazdığınız metin hiçbir yere gönderilmez.", h377Size: "Bir kez {mb} MB indirilir; bu cihazda kalır, sonra internetsiz çalışır.", h377Load: "Modeli indir — {mb} MB", h377Kept: "Model bu cihazda hazır.", h377Use: "Modelle öner",
-  h377Saver: "Veri tasarrufu açık, bu yüzden model indirilmez.", h377Get: "Model indiriliyor… {a} / {mb} MB", h377Prep: "Model hazırlanıyor…", h377Read: "Model cümleyi okuyor…", h377Done: "Model, {n} açık kelimenin harekelerini öneriyor.", h377Note: "Altı noktalı kelimeler öneridir, hüküm değildir. Kaidelerin kendi kelimeleri değişmedi.",
-  h377None: "Burada açık kelime yok: modele gerek kalmadı.", h377Bad: "Model burada başlatılamadı. Sayfa onsuz da çalışır.", h377Del: "Modeli sil ({mb} MB)", h377Word: "modelin önerisi, kesin değil" });
+  h377Saver: "Veri tasarrufu açık, bu yüzden model indirilmez.", h377Get: "Model indiriliyor… {a} / {mb} MB", h377Prep: "Model hazırlanıyor…", h377Read: "Model cümleyi okuyor…", h377Done: "Model, {n} açık kelimenin harekelerini öneriyor.", h377Note: "Altı çizili kelimeler öneridir, hüküm değildir. Çizgi, modelin ne kadar emin olduğunu gösterir. Kaidelerin kendi kelimeleri değişmedi.",
+  h377None: "Burada açık kelime yok: modele gerek kalmadı.", h377Bad: "Model burada başlatılamadı. Sayfa onsuz da çalışır.", h377Del: "Modeli sil ({mb} MB)", h377Word: "modelin önerisi",
+  h491Sure: ["emin", "oldukça emin", "emin değil"], h491Of: "Denememizde böyle 100 kelimeden yaklaşık {n} tanesi doğruydu.", h491Own: "Sayfanın kendi tahmini:", h491New: "Bu cihazda önceki model var. Yenisi, cümle laboratuvarında kelimenin görevini de okur: {mb} MB indirilir, önceki o zaman silinir." });
 { const D377 = renderDabtOut; renderDabtOut = function () { D377.apply(this, arguments); try { Harekele377.paint(); } catch (e) {} }; }
+/* THE WORD'S OFFICE FROM THE SAME MODEL (v491). In the sentence lab, once the learner has opened the model: a word whose office the rules leave open may get ONE more offer,
+   under the engine's own answer and named as the model's. Only at .9 or more (the head's own temperature), only an office the card does not offer yet, never one of the three bare classes.
+   Certain and likely words are not touched, the cards' text is the engines' alone, and a verse or a ḥadīth that is recognised gets nothing. What taught the office head: research/ft-model/role-rights-v491.txt. */
+const Office491 = {
+  MIN: .9, NOT: /^(?:noun|verb|particle)$/, at: null,
+  kin(r){ return /^khabar/.test(r || "") ? "khabar" : r; },   // the khabar of kāna or inna is a khabar: no second office
+  offer(y, r){ if (!y || y.tier !== "open" || !r || !(r[1] >= this.MIN) || this.NOT.test(r[0]) || !Yaqin369.ROLE_LBL[r[0]]) return null; if (this.kin(r[0]) === this.kin(y.role)) return { role: r[0], same: true };
+    return y.alts.some(a => this.kin(a.role) === this.kin(r[0])) ? null : { role: r[0], same: false }; },
+  // the received text: its marks and the words that bring it in, the pieces the rhetoric lab holds, and every sentence of the shelf that carries a verse or belongs to a ḥadīth
+  b(t){ return Joy376.bare(t).replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/[^\u0621-\u064A ]/g, " ").replace(/\s+/g, " ").trim(); }, _q: null,
+  known(){ if (this._q) return this._q; const V = Verse379.data(), Q = []; if (!V) return Q; for (const st of STORIES) { const all = /quran|hadith|deeds-are|tafsir/i.test(st.id); for (const ch of st.chapters || []) { const x = all ? null : Verse379.ids(st, ch); if (all || (x && x.size)) for (const s of ch.sentences || []) if (all || x.has(s.id)) Q.push(" " + this.b(s.tokens.map(t => t.s.full).join(" ")) + " "); } }
+    for (const r of IqtibasEngine.RECEIVED) if (/quran|hadith/.test(r.sub || "")) Q.push(" " + this.b(r.text) + " "); return this._q = Q; },
+  quiet(t){ if (Joy376.sacred(t) || /[\u06D6-\u06ED]/.test(t)) return true; const x = " " + this.b(t) + " "; if (x.trim().split(" ").length < 3) return this.known().includes(x); return this.known().some(q => q.includes(x) || (q.trim().split(" ").length > 2 && x.includes(q))); },
+  paint(){ const out = document.getElementById("jumlaOut"), a = this.at, H = Harekele377; if (!out || !a || a.s !== conjState.jumla || !H.can()) return; const L = [...out.querySelectorAll("li[data-yq]")], sum = out.querySelector(".yq-sum"); if (!sum || L.length !== a.y.filter(Boolean).length) return;
+    const n = a.y.filter(y => y && y.tier === "open").length; if (!n) return; if (a.q === undefined) { if (!BODY341.ready()) { BODY341.wait(() => this.paint(), undefined, "office491"); return; } a.q = this.quiet(a.s); } if (a.q) return;
+    const U = ui(), E = escapeAttr, tr = state.uiLang === "tr" ? 2 : 1; let el = document.getElementById("of491"); if (!el) { el = document.createElement("div"); el.id = "of491"; sum.after(el); }
+    const m = H.st === "on" && !H.old ? H.send("o|" + a.w.join(" "), () => ({ words: a.w })) : null; let k = 0; const O = m && m.r ? a.y.map((y, i) => this.offer(y, m.r[i])) : []; for (const o of O) if (o && !o.same) k++;
+    H.box(el, n, { ask: H.old ? U.o491Old : U.o491Ask, use: !H.old, on: H.old ? `<p>${E(U.o491Old)}</p>` : !m ? `<p>${E(U.h377Read)}</p>` : !m.r ? `<p>${E(U.h377Bad)}</p>` : `<p><b>${E((k ? U.o491Done : U.o491None).replace("{n}", k))}</b> ${E(k ? U.o491Note : "")}</p>` });
+    let j = 0; a.y.forEach((y, i) => { if (!y) return; const li = L[j++], o = O[i]; if (!o || li.querySelector(".yq-m491")) return; const R = Yaqin369.ROLE_LBL[o.role], at = li.querySelector(".yq-alts");
+      if (o.same) { if (at) at.insertAdjacentHTML("beforeend", `<div class="yq-m491">${E(U.o491Same)}</div>`); return; }
+      (at || li.querySelector(".murib-x")).insertAdjacentHTML("afterend", `<p class="yq-m491"><span lang="ar" dir="rtl">${E(R[0])}</span> ${E(U.o491May.replace("{r}", R[tr]))}</p>`); }); },
+};
+Object.assign(L.en, { o491Ask: "The office of {n} words here is still open. A small language model can add one more offer where it is sure. It works on this device; your text is not sent anywhere.", o491Old: "The model on this device reads vowels only. The new one also reads a word's office.",
+  o491Done: "The model adds an office to {n} open words.", o491Note: "In our test, about 9 of 10 such offers were right. The engine's own answers are unchanged.", o491None: "The model has no office to add here.", o491May: "may be {r} (model)", o491Same: "The model names the same office." });
+Object.assign(L.tr, { o491Ask: "Burada {n} kelimenin görevi hâlâ açık. Küçük bir dil modeli, emin olduğu yerde bir görev daha önerebilir. Model bu cihazda çalışır; yazdığınız metin hiçbir yere gönderilmez.", o491Old: "Bu cihazdaki model yalnız harekeleri okur. Yenisi kelimenin görevini de okur.",
+  o491Done: "Model, {n} açık kelimeye bir görev daha önerdi.", o491Note: "Denememizde böyle 10 öneriden yaklaşık 9'u doğruydu. Motorun kendi cevapları değişmedi.", o491None: "Modelin burada ekleyeceği bir görev yok.", o491May: "{r} olabilir (model)", o491Same: "Model de aynı görevi söylüyor." });
+{ const J491 = renderJumlaOut; renderJumlaOut = function () { J491.apply(this, arguments); try { Office491.paint(); } catch (e) {} }; }
 // ── v377-ML END
 // ── v369-D BEGIN · compact cards with pictures (CLAUDE.md «v369-D»). The door's card is small — a strip shows three and the edge of a
 // fourth — a square picture, the Arabic title under it, one quiet line. The pictures are flat drawings of a place or a thing (never a
