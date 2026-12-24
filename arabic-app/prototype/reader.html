@@ -1567,6 +1567,8 @@
   table.conj th.person { font-family: var(--ar-font); font-size: .95rem; letter-spacing: 0; text-transform: none; text-align: right; }
   table.conj td { padding: .35rem .5rem; text-align: center; border-bottom: 1px solid var(--line); }
   table.conj td.hl { background: var(--accent-soft); border-radius: 8px; color: var(--accent); font-weight: 600; }
+  .word.lahn491 { text-decoration: underline dotted var(--accent) 2px; text-underline-offset: .38em; }   /* (v491-STA) a mistake quoted on purpose */
+  .tales491 { display: grid; gap: var(--s2); justify-items: start; margin: var(--s3) 0; }
   .sarf-note { font-size: .85rem; color: var(--ink-soft); font-family: var(--ui-font); margin-top: .6rem; }
 
   /* ---------- i'rab ---------- */
@@ -5022,7 +5024,7 @@ Object.assign(L.tr, {
 });
 Object.assign(L.en, {
   library:"Library", libSub:"Read, listen, and learn — stories and your own uploads",
-  stories:"stories", readLbl:"read", fromThisStory:"— from this story", bookLines342: n => `The books' own words — ${n} line${n === 1 ? "" : "s"}, each with its place`,
+  stories:"stories", readLbl:"read", fromThisStory:"— from this story", lahn491:"Quoted as it was said, mistake and all.", tale491:"A tale about this rule", bookLines342: n => `The books' own words — ${n} line${n === 1 ? "" : "s"}, each with its place`,
   accessFree:"Free story", accessUpload:"Your upload · machine-analyzed",
   accessPremium:"★ Premium", chaptersWord:"chapters", backLib:"← Library",
   sayWord:"Pronounce this word",
@@ -5047,7 +5049,7 @@ Object.assign(L.en, {
 });
 Object.assign(L.tr, {
   library:"Kütüphane", libSub:"Oku, dinle, öğren — hikâyeler ve kendi yüklemeleriniz",
-  stories:"hikâye", readLbl:"okundu", fromThisStory:"— bu hikâyeden", bookLines342: n => `Kitapların kendi sözleri — ${n} satır, her biri yeriyle`,
+  stories:"hikâye", readLbl:"okundu", fromThisStory:"— bu hikâyeden", lahn491:"Bu söz, hatasıyla birlikte söylendiği gibi aktarıldı.", tale491:"Bu kuralın hikâyesi", bookLines342: n => `Kitapların kendi sözleri — ${n} satır, her biri yeriyle`,
   accessFree:"Ücretsiz hikâye", accessUpload:"Yüklemeniz · makine analizi",
   accessPremium:"★ Premium", chaptersWord:"bölüm", backLib:"← Kütüphane",
   sayWord:"Bu kelimeyi seslendir",
@@ -5859,6 +5861,7 @@ function renderStory(open362){
       w.dataset.ti = ti; // the playback highlight maps a character offset back to this
       // A token inside an idiom is tinted so the span reads as one unit.
       if (phraseAt(sen, ti)) w.classList.add("in-phrase");
+      if (Lahn491.tok(tok)) w.classList.add("lahn491");
       const entry = GLOSSARY[tok.lex];
       if (mode380 === "medium") {
         // Interlinear: the word above, its meaning directly beneath it, so the
@@ -7424,6 +7427,7 @@ function gameScopeBanner(){
   </div>`;
 }
 function runQuiz(cfg){
+  Lahn491.sift(cfg.items);   /* (v491-STA) the last wall: whoever drew the round, a quoted mistake is no answer key */
   // combo counts CONSECUTIVE right answers (drawn in the dock since v376-GAM); it survives a resume because it
   // lives in G with the round, and it resets on the first miss — the little
   // 🔥 chip is feedback, not score, so it renders only from 2 up.
@@ -7755,8 +7759,22 @@ function modelPredictFor(sen, ti){
    or stories for the lemma pools) are visited in random order until the round has what it needs and a few dozen more
    for the distractors, within a time budget — and (3) finishes itself under Quiet in idle slices, so the second round
    draws from the whole pool. The items are the same objects the old builders made; only when they are made changed. */
+/* (v491-STA) A MISTAKE QUOTED ON PURPOSE. The grammarians' jokes turn on one wrong ending («بِدِرْهَمَانِ», «إِنَّ أَبِينَا هَلَكَ»). Such a word stands as it was said, its token carries
+   `lahn: true` with a line on the right form (lahnNote), and no question may have it for its answer: every drawer of questions asks here, and so do the counts and audits that learn
+   from the shelf. Python twin: qissa_core/lahn491.py. */
+const Lahn491 = {
+  tok(t){ return !!(t && t.lahn); },
+  quoted(sen, i){ return !!(sen && sen.tokens && this.tok(sen.tokens[i])); },
+  any(sen){ return !!(sen && sen.tokens && sen.tokens.some(t => t && t.lahn)); },
+  // a question about ONE word is dropped when that word is the quoted mistake; a question about a whole sentence when the sentence holds one
+  asks(it){ if (!it) return false; if (it.it && it.it !== it) return this.asks(it.it); if (this.tok(it.tok)) return true; if (!it.sen || !it.sen.tokens) return false;
+    return typeof it.ti === "number" ? this.quoted(it.sen, it.ti) || (typeof it.mi === "number" && this.quoted(it.sen, it.mi)) : this.any(it.sen); },
+  // in place, from the n-th item on: a round's list keeps growing while it is played
+  sift(xs, n){ for (let i = xs.length - 1; i >= (n || 0); i--) if (this.asks(xs[i])) xs.splice(i, 1); return xs; },
+  html(t){ return this.tok(t) ? `<p class="sarf-note lahn491"><b>${ui().lahn491}</b> ${t.lahnNote ? NoteText379.inline(T(t.lahnNote)) : ""}</p>` : ""; },
+};
 class GamePool {
-  constructor(id, cfg){ this.id = id; this.units = cfg.units; this.scan = cfg.scan; this.minSample = cfg.minSample || 48; this.budget = cfg.budget || 40; this._c = { scope: null }; }
+  constructor(id, cfg){ this.id = id; this.units = cfg.units; this.scan = (u, out, c) => { const n = out.length; try { cfg.scan(u, out, c); } finally { Lahn491.sift(out, n); } }; this.minSample = cfg.minSample || 48; this.budget = cfg.budget || 40; this._c = { scope: null }; }
   static scope(){ return (typeof CUR !== "undefined" && CUR && !GAME_SCOPE_FALLBACK) ? CUR.id : "__lib"; }
   static chapters(){ return gameStories().flatMap(st => (st.chapters || []).map(ch => ({ st, ch }))); }
   _state(){ const sc = GamePool.scope(); if (this._c.scope !== sc) this._c = { scope: sc, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() }; return this._c; }
@@ -7912,7 +7930,7 @@ function wajhTagged(){
   const out = [];
   gameStories().forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => {
     const note = sen.tokens.flatMap(t => t.grammar || []).find(g => WAJH_TAGS.includes(g));
-    if (note) out.push({ sen, note });
+    if (note && !Lahn491.any(sen)) out.push({ sen, note });
   })));
   return out;
 }
@@ -7935,7 +7953,7 @@ function wajhTaggedRefs(){
   const out = [];
   gameStories().forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => {
     const note = sen.tokens.flatMap(t => t.grammar || []).find(g => WAJH_TAGS.includes(g));
-    if (note) out.push({ st, ch, sen, note });
+    if (note && !Lahn491.any(sen)) out.push({ st, ch, sen, note });
   })));
   return out;
 }
@@ -8033,7 +8051,7 @@ function hamzaItems(){
           sen.tokens.length >= 3)
         items.push({ sen, ti, tok: t, inna: b === "إن", st });
     }))));
-  return items;
+  return Lahn491.sift(items);
 }
 function startHamza(){
   const items = Pick376.round(hamzaItems(), 8);   /* (v376-GAM) */
@@ -8179,7 +8197,7 @@ function tahlilSentences(need){
     items.forEach(it => { if (!by.has(it.sen)) by.set(it.sen, []); by.get(it.sen).push(it); });
     return [...by.values()].filter(l => l.length >= 3).map(l => l.sort((a, b) => a.ti - b.ti)); };
   if (typeof need === "number") { const g = group(roleItems(Math.max(need, 60))); if (g.length) return g; }   /* (wave 142) a round needs ONE sentence with three roles: the sampled chapters usually hold it */
-  return group(roleItems());
+  return group(Lahn491.sift(roleItems().slice()));
 }
 function startTahlil(){
   const pools = tahlilSentences(1);
@@ -9539,6 +9557,7 @@ sheetInner.addEventListener("toggle", e => {
   }
 }, true);   // <details> toggle does not bubble
 sheetInner.addEventListener("click", e => {
+  const tale491 = e.target.closest("[data-tale491]"); if (tale491) { const st = STORIES.find(s => s.id === tale491.dataset.tale491); if (st) { closeSheet(); openStory(st); } return; }
   const lab = e.target.closest("[data-note-lab]");
   if (lab) { conjState.lab = lab.dataset.noteLab; openConjugator(); return; }
   const b = e.target.closest("[data-note-save]");
@@ -13752,7 +13771,7 @@ class RoleEngine {
     { id: "jarr",    re: /مَجْرُور|جَارٌّ|حَرْفُ جَرٍّ/,     en: "jarr",            tr: "cer" },
   ];
   static of(tok){
-    if (!tok.irab || !tok.irab.ar) return null;
+    if (!tok.irab || !tok.irab.ar || tok.lahn) return null;   /* (v491-STA) a quoted mistake holds no office to ask, to learn or to count */
     // sarf commentary is not syntax: «اسْمُ فَاعِلٍ مِنْ رَكِبَ» inside a
     // hal's i'rab must not read as the fa'il role — blank the sarf phrases
     // before the role regexes run (the ML trains on these labels).
@@ -14138,7 +14157,7 @@ class RootFinder {
       const gl = st.glossary || {};
       Object.keys(gl).forEach(lex => {
         const e = gl[lex];
-        if (!e || !e.gloss || e.pos === "verb") return;
+        if (!e || !e.gloss || e.pos === "verb" || e.lahn) return;   /* (v491-STA) `lahn`: a word made up for a joke is no word of the language */
         const K378 = known378 ? known378.get(lex) : null;
         if (K378) for (const q of K378) { const a = q.e; if (a.lemma !== e.lemma || a.root !== e.root || a.pos !== e.pos || a.plural !== e.plural || a.gloss.en !== e.gloss.en || a.gloss.tr !== e.gloss.tr) continue;
           if (q.hc) q.hc[q.pn]++; if (q.g) q.g[q.gi + 1]++; if (q.u) { q.u[1][0]++; if (q.u[0].last !== st) { q.u[0].n++; q.u[0].last = st; } }
@@ -14293,7 +14312,7 @@ class RootFinder {
   }
   /* (wave 194) every non-verb glossary entry of the shelf by its head word's letters (the hamza seats folded) — the homographs the one-answer index cannot hold */
   static homographs194(b){
-    if (!this._homo194) { const m = new Map(); (typeof STORIES === "undefined" ? [] : STORIES).forEach(st => { const gl = st.glossary || {}; Object.keys(gl).forEach(lex => { const e = gl[lex]; if (!e || !e.gloss || !e.lemma || (e.pos && /verb/.test(e.pos))) return; const kb = stripAr(String(e.lemma).split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); if (!kb) return; const arr = m.get(kb) || []; if (!arr.some(x => String(x.lemma) === String(e.lemma))) { const gtxt = (e.gloss.en || "") + " " + (e.gloss.tr || ""); arr.push({ lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos, verbal: /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt), via: "corpus" }); m.set(kb, arr); } }); }); this._homo194 = m; }
+    if (!this._homo194) { const m = new Map(); (typeof STORIES === "undefined" ? [] : STORIES).forEach(st => { const gl = st.glossary || {}; Object.keys(gl).forEach(lex => { const e = gl[lex]; if (!e || e.lahn || !e.gloss || !e.lemma || (e.pos && /verb/.test(e.pos))) return; const kb = stripAr(String(e.lemma).split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); if (!kb) return; const arr = m.get(kb) || []; if (!arr.some(x => String(x.lemma) === String(e.lemma))) { const gtxt = (e.gloss.en || "") + " " + (e.gloss.tr || ""); arr.push({ lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos, verbal: /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt), via: "corpus" }); m.set(kb, arr); } }); }); this._homo194 = m; }
     return this._homo194.get(String(b || "").replace(/[أإآ]/g, "ا")) || [];
   }
   /* (v333 · audit A58) the noun behind a joiner, a jarr letter and the article (وَلِلرَّجُلِ، فَبِالْقَلَمِ) is the noun behind the jarr letter and
@@ -23747,7 +23766,7 @@ const Illa346 = {
       cls: 0, clsBy: {}, proofN: 0, proofBy: {}, proofContra: {}, proofLex: {}, proofBad: [], lexN: 0, lexContra: 0, lexBad: [] };
     const W61 = new Map(), D61 = [], core61 = x => SignEngine.bare(SignEngine.stripProclitic(SignEngine.nfc(x || ""))).replace(/^[وف](?=..)/, "");   // the written word, its conjunction / jarr letter off
     for (const st of STORIES) for (const ch of st.chapters || []) for (const sen of ch.sentences || []) sen.tokens.forEach((t, ti) => {
-      if (!t.irab || !t.irab.ar) return; out.n++;
+      if (!t.irab || !t.irab.ar || Lahn491.tok(t)) return; out.n++;
       let c = null; try { c = this.chain(t, { sen, ti, st }); } catch (e) { c = null; }
       const n = c ? Math.min(5, c.steps.length) : 0; out.hist[n]++;
       const nf = c ? c.steps.length : 0; nw.histFull[nf] = (nw.histFull[nf] || 0) + 1;
@@ -25167,6 +25186,7 @@ function openWord(tok, el, tab, ctx){
       ${phEntry.note ? `<div class="pb-note">${T(phEntry.note)}</div>` : ""}
     </div>`;
   }
+  if (mode === "word" || mode === "irab") html += Lahn491.html(tok);   // (v491-STA) said before anything else: this ending is quoted, not taught
   if (mode === "word" || mode === "irab") html += Sila365.sheetHtml(tok);   // (v365-M) a set expression / the verb's preposition this word belongs to
   if (mode === "word") {
     // (v338) the sheet's order: the meaning in this text first, then the word's build (wazn, root, form) — blocks moved, not rewritten
@@ -25466,6 +25486,8 @@ function renderNote(gid){
     html += `<p class="mlabel">${ui().mistakes}</p>`;
     g.mistakes.forEach(m => html += `<div class="mistake">${NoteText379.sideHtml(m, "wrong")}${NoteText379.sideHtml(m, "right")}<div class="why">${NoteText379.inline(T(m.why))}</div></div>`);
   }
+  /* (v491-STA) the tale whose point is this very rule: its words open this note, and the note opens it */
+  { const ts = (g.tales || []).map(id => STORIES.find(s => s.id === id)).filter(s => s && s !== CUR); if (ts.length) html += `<p class="mlabel">${ui().tale491}</p><div class="tales491">${ts.map(s => `<button type="button" class="btn" data-tale491="${s.id}"><bdi lang="ar" dir="rtl">${s.title.ar}</bdi> · <bdi>${escapeAttr(T(s.title))}</bdi></button>`).join("")}</div>`; }
   // Words and verb paradigms were already reviewable; the topics themselves
   // were not. Bound by delegation on sheetInner, because renderNote's output is
   // inlined in three different views.
@@ -25495,7 +25517,7 @@ const Here380 = {
   pick(gid, st, at){ const g = GRAMMAR[gid]; if (!g || !st || !st.chapters || storyLocked(st)) return [];
     const L = x => stripAr(x).replace(/[^ء-ي]/g, ""), old = (g.examples || []).filter(x => x.src === st.id).map(x => L(x.ar)), n = this.N - old.length; if (n < 1) return [];
     const chs = st.chapters, now = at ? chs.findIndex(c => (c.sentences || []).includes(at)) : -1, c = [];
-    chs.slice(0, now < 0 ? undefined : now + 1).forEach(ch => (ch.sentences || []).forEach(sen => { const ts = sen.tokens || []; if (ts.length < 3 || ts.length > this.LONG) return; const hit = ts.find(t => t.grammar && t.grammar[0] === gid);
+    chs.slice(0, now < 0 ? undefined : now + 1).forEach(ch => (ch.sentences || []).forEach(sen => { const ts = sen.tokens || []; if (ts.length < 3 || ts.length > this.LONG) return; const hit = !Lahn491.any(sen) && ts.find(t => t.grammar && t.grammar[0] === gid);
       if (hit && T(sen.translation)) c.push({ sen, hit, ch, r: sen === at ? 1 : 0, k: ts.length }); }));
     c.sort((a, b) => a.r - b.r || a.k - b.k); const out = []; let quiet = null;   // the costly questions are asked only down to the sentence that answers
     for (const x of c) { if (out.length === n) break; x.w = L(x.hit.s.full); if ((out.length && x.r) || out.some(y => y.w === x.w)) continue; if (old.length) { const a = L(this.text(x.sen)); if (old.some(o => o.includes(a) || a.includes(o))) continue; }
@@ -53601,7 +53623,7 @@ function kindsPusher(out, seen){
 const KINDS_POOL = new GamePool("kinds", { minSample: 40, units: () => gameStories().concat([{ __seeds: true }]), scan: (u, out, c) => {
   const tmp = []; const push = kindsPusher(tmp, c.seen); const nfc = x => String(x || "").normalize("NFC"); const L = IsmKindsEngine.L;
   if (u.__seeds) { for (const [w, k, o] of IsmKindsEngine.SEEDS) push(w, null, o || {}); }
-  else for (const e of Object.values(u.glossary || {})) { if (!e || !/^(noun|propn)/.test(e.pos || "") || /pron/.test(e.pos || "")) continue; const lemma = nfc(String(e.lemma || "").split(/[()\s]/)[0]); if (/[ًٌٍ]/.test(lemma)) continue; push(lemma, e.gloss, { pos: e.pos }); }
+  else for (const e of Object.values(u.glossary || {})) { if (!e || e.lahn || !/^(noun|propn)/.test(e.pos || "") || /pron/.test(e.pos || "")) continue; const lemma = nfc(String(e.lemma || "").split(/[()\s]/)[0]); if (/[ًٌٍ]/.test(lemma)) continue; push(lemma, e.gloss, { pos: e.pos }); }
   tmp.forEach(it => { const opts = it.opts.some(x => x[0] === it.right) ? it.opts : it.opts.slice(0, 3).concat([[it.right, (L[it.right] || {}).ar || it.right]]); const f = { ...it, opts: opts.slice(0, 4) }; if (f.opts.some(x => x[0] === f.right) && f.opts.length >= 3) out.push(f); });
 } });
 function kindsItems(need){ return KINDS_POOL.items(need); }
@@ -54490,7 +54512,7 @@ class Emsile359 {
   static attest(){
     if (this._att) return this._att; const best = {};
     for (const st of STORIES) { const lv = +st.level || 9; for (const ch of (st.chapters || [])) for (const sn of (ch.sentences || [])) (sn.tokens || []).forEach((t, ti) => {
-      if (!t.irab || !t.irab.ar || !/ضمير|مستتر/.test(this.bare(t.irab.ar))) return; let rd = []; try { rd = DamirEngine.read(t.s.full) || []; } catch (e) { return; }
+      if (Lahn491.tok(t) || !t.irab || !t.irab.ar || !/ضمير|مستتر/.test(this.bare(t.irab.ar))) return; let rd = []; try { rd = DamirEngine.read(t.s.full) || []; } catch (e) { return; }
       for (const r of rd) for (const s of r.seats) { const key = r.kind.k + ":" + s + (r.note === "hidden" ? ":h" : ""); if (!this.attOk(t, key)) continue;
         const score = (st.access === "premium" ? 1e6 : 0) + lv * 1000 + t.irab.ar.length, cur = best[key];   // a free story first: its word opens for every learner
         if (!cur || score < cur.score) best[key] = { score, ref: [st.id, ch.n !== undefined ? ch.n : ch.chapter, sn.id, ti, this.N(t.s.full)] }; } }); }
@@ -55385,6 +55407,7 @@ function clozeItems(){
         // and the distractors. Mixing them let a verb be offered against three
         // particles, which gives the answer away by shape alone.
         if (!CLOZE_POS.includes(e.pos)) return;
+        if (Lahn491.quoted(sen, ti)) return;                 // (v491-STA) nor a mistake that is only quoted
         if (phraseAt(sen, ti)) return;                       // do not gut an idiom
         const bucket = byPos[e.pos] || [];
         // Cheap admission gate; the exact pool is cut in clozePool() below.
@@ -56185,7 +56208,7 @@ function chapterCheckItems(st, ch){
   const mean = [];
   ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => {
     const e = st.glossary[tok.lex];
-    if (!e || !e.level || !e.lemma || !CLOZE_POS.includes(e.pos) || !gl(e) || phraseAt(sen, ti)) return;
+    if (!e || !e.level || !e.lemma || !CLOZE_POS.includes(e.pos) || !gl(e) || phraseAt(sen, ti) || Lahn491.quoted(sen, ti)) return;
     if (cz && tok.lex === cz.tok.lex) return;
     const g0 = gl(e), w0 = words(g0), seen = new Set([g0]);
     const pool = [];
@@ -63077,7 +63100,7 @@ const Pick376 = {
   order(units){ return shuffle(units.slice()).map(u => [u, this.far((u.st || u).level) + Math.random() * .9]).sort((a, b) => a[1] - b[1]).map(x => x[0]); },   // which chapters a sampled pool reads first
   // a round: the pool shuffled and put in heaps by distance from the learner's level; the nearest heaps are joined until three rounds' worth of
   // sentences is there (or a small level would ask the same eight every time), then drawn in shuffled order. `hard` is asked only of what is drawn.
-  round(items, n){ const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
+  round(items, n){ items = Lahn491.sift(items.slice()); const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
     for (const it of shuffle(items.slice())) { const f = this.far(this.lvl(it)); if (!heaps.has(f)) heaps.set(f, []); heaps.get(f).push(it); }
     const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen)) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
     if (my && my < 6 && n >= 4) take((heaps.get(1) || []).filter(it => this.lvl(it) === my + 1), Math.floor(n / 4));   // a quarter of the round reaches one level up: the way to the next level is counted there
@@ -63111,7 +63134,7 @@ const Place378 = {
   // one question at a level: the kinds take turns; a sentence of a verse, a ḥadīth, a gap in its vowels or more than fourteen words is not asked
   make(lv, kind){ const s = this.s, near = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5].map(d => lv + d).filter(x => x > 0 && x < 7);
     for (const l of near) for (const st of shuffle(STORIES.filter(x => x.level === l && BODY341.ready(x.id) && this.FROM.test(x.id))).slice(0, 6)) {
-      const sens = shuffle((st.chapters || []).flatMap(ch => ch.sentences)).filter(sen => sen.tokens.length >= 3 && sen.tokens.length <= 14 && !s.used.has(sen) && this.plain(sen) && !Pick376.hard(sen) && !Joy376.sacred(sen.tokens.map(t => t.s.full).join(" ")));
+      const sens = shuffle((st.chapters || []).flatMap(ch => ch.sentences)).filter(sen => sen.tokens.length >= 3 && sen.tokens.length <= 14 && !s.used.has(sen) && !Lahn491.any(sen) && this.plain(sen) && !Pick376.hard(sen) && !Joy376.sacred(sen.tokens.map(t => t.s.full).join(" ")));
       for (const sen of sens.slice(0, 40)) { const q = kind === "role" ? this.role(st, sen) : this.word(st, sen, l); if (q) { s.used.add(sen); return Object.assign(q, { st, sen, lv: l }); } } }
     return null; },
   role(st, sen){ const out = []; ROLE_POOL.scan({ st, ch: { sentences: [sen] } }, out); if (!out.length) return null; const it = out[Math.floor(Math.random() * out.length)], tr = state.uiLang === "tr", nm = r => `<span lang="ar" dir="rtl">${r.ar}</span> ${tr ? r.tr : r.en}`, right = ROLE_BY_KEY[it.key];
@@ -63182,9 +63205,9 @@ function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x 
 // which is analysed, with exactly one bearer of the office and no other line that names it, is asked. FSRS then spaces it like any card.
 const Slip378 = {
   FROM: ["gRole", "gCase", "gSign", "gDuel"], q: null,
-  key(t){ if (!t || !t.irab || !t.irab.ar || !NOMINAL_POS.includes(t.pos)) return ""; const a = t.irab.ar, h = ROLE_KEYS.filter(r => r.re.test(a) && !(r.not && r.not.test(a)) && !(r.inner && r.inner.test(a))); return h.length === 1 ? h[0].k : ""; },
+  key(t){ if (!t || Lahn491.tok(t) || !t.irab || !t.irab.ar || !NOMINAL_POS.includes(t.pos)) return ""; const a = t.irab.ar, h = ROLE_KEYS.filter(r => r.re.test(a) && !(r.not && r.not.test(a)) && !(r.inner && r.inner.test(a))); return h.length === 1 ? h[0].k : ""; },
   // the one index asked about, or -1 where the sentence cannot be asked with certainty
-  at(sen, k){ const ts = sen.tokens, r = ROLE_BY_KEY[k]; if (!r || ts.length < 3 || ts.length > 12 || !ts.every(t => t.irab && t.irab.ar) || Pick376.hard(sen) || Joy376.sacred(ts.map(t => t.s.full).join(" "))) return -1; const i = ts.findIndex(t => this.key(t) === k);
+  at(sen, k){ const ts = sen.tokens, r = ROLE_BY_KEY[k]; if (!r || ts.length < 3 || ts.length > 12 || Lahn491.any(sen) || !ts.every(t => t.irab && t.irab.ar) || Pick376.hard(sen) || Joy376.sacred(ts.map(t => t.s.full).join(" "))) return -1; const i = ts.findIndex(t => this.key(t) === k);
     return i >= 0 && !ts.some((t, j) => { if (j === i) return false; const a = t.irab.ar; return this.key(t) === k || (r.re.test(a) && !(r.not && r.not.test(a)) && !/مُسْتَتِر/.test(a)); }) ? i : -1; },
   add(cfg, it, G){ if (!Fx376.get().slip || !this.FROM.includes(Quest376.games().get(cfg.restart)) || !it.sen) return; const k = this.key(it.sen.tokens[it.ti]), r = ROLE_BY_KEY[k]; if (!r) return; const now = Date.now(); let c = state.deck.find(x => x.type === "slip" && x.k === k);
     if (!c) { if (deckFull()) return; c = { type: "slip", k, lex: "slip:" + k, lemma: r.ar, bare: stripAr(r.ar), gloss: { en: r.en, tr: r.tr }, srs: { due: now + DAY, ivl: 0 } }; state.deck.push(c); }
@@ -63234,7 +63257,7 @@ function openMasala378(st){ if (bodyGate341(() => openMasala378(st))) return; co
 const Build378 = {
   s: null, N: 3,
   w(t){ return t.s.full; },
-  fit(sen){ const ts = sen.tokens; return ts.length >= 3 && ts.length <= 7 && !!sen.translation && !!T(sen.translation) && new Set(ts.map(this.w)).size > 2 && !Pick376.hard(sen) && !Joy376.sacred(Chap376.text(sen)) && !/["«»“”﴿]/.test(Chap376.text(sen)); },
+  fit(sen){ const ts = sen.tokens; return ts.length >= 3 && ts.length <= 7 && !Lahn491.any(sen) && !!sen.translation && !!T(sen.translation) && new Set(ts.map(this.w)).size > 2 && !Pick376.hard(sen) && !Joy376.sacred(Chap376.text(sen)) && !/["«»“”﴿]/.test(Chap376.text(sen)); },
   pool(st, ch){ if (/quran|hadith|deeds-are|tafsir/i.test(st.id)) return []; return (ch ? [ch] : st.chapters || []).flatMap(c => c.sentences).filter(s => this.fit(s)); },
   btn(st, ch){ return this.pool(st, ch).length >= this.N ? `<button class="btn" data-bd378>${ui().bd378Go}</button>` : ""; },
   bind(st, ch, back){ const b = sheetInner.querySelector("[data-bd378]"); if (b) b.addEventListener("click", () => this.open(st, ch, back)); },
@@ -63488,7 +63511,7 @@ const Easy379 = {
     if (verb) { const z = L.slice(-1), i = /[ايو]/.test(z) ? -1 : k.lastIndexOf(z), tail = i > 0 ? k.slice(i + 1) : "w" + (k.match(/(ون|ين|وا|ن)?(ها|هما|هم|ه|كم|ك|نا|ني)?$/) || [""])[0], t = /مُضَارِع/.test(ir) ? "p" + b[pro ? 1 : 0] : /أَمْر/.test(ir) ? "a" : /مَاض/.test(ir) ? "m" : ""; return t ? [t, pro, tail, end].join("|") : null; }
     const tail = k.startsWith(L) ? k.slice(L.length) : k === L.replace(/ه$/, "ت") ? "" : null; return tail === null || (tail && tail !== "ا") ? null : ["n", pro, al, /ه$/.test(L) ? "f" : "", end].join("|"); },
   words(st){ const c = this._w || (this._w = new Map()); const prog = state.progress[st.id] || {}, n = Object.keys(prog).length, h = c.get(st.id); if (h && h.n === n) return h.v; const v = [];
-    (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => { if (!senRead(prog, sen, ch, st)) return; sen.tokens.forEach(t => { const e = st.glossary[t.lex]; if (!e || !e.lemma || !e.gloss || !/^(noun|verb)$/.test(e.pos)) return; const sh = this.shape(t, e); if (sh) v.push({ w: t.s.full, lex: t.lex, e, sh }); }); })); c.set(st.id, { n, v }); return v; },
+    (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => { if (!senRead(prog, sen, ch, st)) return; sen.tokens.forEach(t => { const e = st.glossary[t.lex]; if (Lahn491.tok(t) || !e || !e.lemma || !e.gloss || !/^(noun|verb)$/.test(e.pos)) return; const sh = this.shape(t, e); if (sh) v.push({ w: t.s.full, lex: t.lex, e, sh }); }); })); c.set(st.id, { n, v }); return v; },
   fit(st, ch, sen){ const x = Verse379.ids(st, ch), t = this.text(sen); return !!(x && !x.has(sen.id) && sen.translation && T(sen.translation) && sen.tokens.length >= 3 && sen.tokens.length <= 14 && !Joy376.sacred(t) && !/(^| )(?:[وفبلت]?ا?لله|اللهم|[وفبل]?(?:ال)?رب(?:ي|نا|ك|كم|كما|ه|هم|ها|هما)?|[وفبل]?ا?لرحمن)( |$)/.test(sen.tokens.map(k => this.bare(k.s.full)).join(" "))); },
   // the wrong choices of a gap, two or three; null where the gap would not be safe
   gap(st, ch, sen, ti, src){ const t = sen.tokens[ti], e = st.glossary[t.lex]; if (!e || !e.lemma || !e.gloss || !/^(noun|verb)$/.test(e.pos) || !this.fit(st, ch, sen) || phraseAt(sen, ti)) return null; const sh = this.shape(t, e); if (!sh) return null;
@@ -63506,7 +63529,7 @@ const Easy379 = {
     for (const it of [...all.filter(it => fade.has(it.tok.lex)), ...rest]) { if (out.length >= n) break; if (seen.has(it.sen)) continue; const st = STORIES.find(s => s.id === it.storyId), ch = st && st.chapters.find(c => c.sentences.includes(it.sen)), easy = ch && this.gap(st, ch, it.sen, it.ti);
       if (easy) { seen.add(it.sen); out.push({ ...it, easy, fading: fade.has(it.tok.lex) }); } } return out; },
   // the three questions after a chapter: a gap, a meaning, and the word's office — at level 1 only among offices whose names the steps have shown, else one more meaning
-  check(st, ch){ const out = [], used = new Set(), V = Verse379.ids(st, ch), cand = shuffle(ch.sentences.flatMap(sen => sen.tokens.map((tok, ti) => ({ sen, tok, ti, entry: st.glossary[tok.lex] }))).filter(x => x.entry && x.entry.level && x.entry.lemma && x.entry.gloss));
+  check(st, ch){ const out = [], used = new Set(), V = Verse379.ids(st, ch), cand = shuffle(ch.sentences.flatMap(sen => sen.tokens.map((tok, ti) => ({ sen, tok, ti, entry: st.glossary[tok.lex] }))).filter(x => !Lahn491.tok(x.tok) && x.entry && x.entry.level && x.entry.lemma && x.entry.gloss));
     for (const x of cand) { const easy = this.gap(st, ch, x.sen, x.ti); if (easy) { out.push({ kind: "cloze", ...x, easy }); used.add(x.tok.lex); break; } }
     const mean = () => { for (const x of cand) { if (used.has(x.tok.lex) || !/^(noun|verb)$/.test(x.entry.pos) || phraseAt(x.sen, x.ti) || !this.gl(x.entry) || !V || V.has(x.sen.id) || Joy376.sacred(this.text(x.sen)) || !this.shape(x.tok, x.entry)) continue; const pool = [], g0 = this.gl(x.entry), here = new Set(x.sen.tokens.map(t => t.lex));
         for (const [lex, e] of shuffle(Object.entries(st.glossary))) { const g = e.lemma && e.level && e.pos === x.entry.pos && e.gloss ? this.gl(e) : ""; if (!g || g === g0 || here.has(lex) || this.FUNC.has(this.bare(e.lemma)) || this.near(e, x.entry) || pool.some(p => this.gl(p) === g || this.near(p, e))) continue; pool.push({ lex, ...e }); if (pool.length === 3) break; }

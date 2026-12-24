@@ -38,6 +38,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import iarab_prompt as P  # noqa: E402
+sys.path.insert(0, str(ROOT)); from qissa_core.lahn491 import any_in as lahn491   # (v491-STA) a sentence that quotes a mistake on purpose teaches it: it stays out  # noqa: E402
 
 SEED = "v372-LLM"
 BIG = 3000
@@ -75,6 +76,7 @@ def shelf():
         for cf in sorted((pdir / "chapters").glob("*.json"), key=lambda x: (len(x.stem), x.stem)):
             ch = json.loads(cf.read_text(encoding="utf-8"))
             for sen in ch.get("sentences", []):
+                if lahn491(sen): continue
                 toks = sen.get("tokens", [])
                 words = []
                 for t in toks:
