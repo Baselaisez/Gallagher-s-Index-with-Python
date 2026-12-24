@@ -48,4 +48,14 @@ class Strict(unittest.TestCase):
         for p, er in no: self.assertFalse(G.second_half(p, er, WORDS), p)
 
 
+    def test_a_job_or_a_tie_no_engine_names_is_not_confirmed(self):
+        neg, nahy, verb = "حَرْفُ نَفْيٍ، لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ.", "«لَا» النَّاهِيَةُ، حَرْفُ نَهْيٍ وَجَزْمٍ، لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ.", "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ."
+        ok = [("«لَا» نَافِيَةٌ لَا عَمَلَ لَهَا.", neg, "particle"), ("لَا النَّاهِيَةُ حَرْفُ نَهْيٍ وَجَزْمٍ.", nahy, "particle"), ("فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ.", verb, "verb"), ("حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ.", neg, "particle"), ("مَجْرُورٌ بِالْيَاءِ.", "اسْمٌ، مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ.", "majrur")]
+        no = [("«لَا» النَّاهِيَةُ: حَرْفُ نَهْيٍ وَجَزْمٍ.", neg, "particle"), ("«لَا» حَرْفُ نَفْيٍ.", nahy, "particle"), ("الْفَاءُ عَاطِفَةٌ، وَ«لَا» حَرْفُ نَفْيٍ.", neg, "particle"), ("مَجْرُورٌ بِالْكَسْرَةِ — مُتَعَلِّقٌ بِخَضَعَ.", "اسْمٌ مَجْرُورٌ.", "majrur"),
+              ("نَعْتٌ لِـ«مُحَمَّدُ» مَرْفُوعٌ.", "نَعْتٌ مَرْفُوعٌ.", "nat"), ("فِعْلٌ مَاضٍ نَاقِصٌ.", verb, "verb"), ("مَجْرُورٌ بِالْأَلِفِ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ.", "اسْمٌ، مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ.", "majrur"), ("فِعْلٌ مَاضٍ فِي مَحَلِّ جَرٍّ.", verb, "verb")]
+        for p, e, er in ok: self.assertTrue(G.confirmed(p, e, er), p)
+        for p, e, er in no: self.assertFalse(G.confirmed(p, e, er), p)
+
+    def test_likely_is_not_certain(self): self.assertFalse(gate("Fâildir ve merfûdur; alâmeti damme.", 1, tier="likely")[0])
+
 if __name__ == "__main__": unittest.main()

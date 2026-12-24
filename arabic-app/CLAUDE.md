@@ -23907,9 +23907,14 @@ At real size (Qwen3-0.6B) only the bundle before it (80910aed…) was tried: mem
 written on the machine and copied to Drive (`--mirror`), so a Drive that refuses every write does not stop the training (tried: it ends with exit code 5 and says what to do); two files come out, a small `edu2_sonuc.zip` to send and the large one with the
 adapter; the exam's time is measured without the loading. **Known**: 6 TRAIN rows of the hadith iʿrāb read مِنْ as a noun, wrongly; `iarab_train.py --with-engine` changes nothing on this data, because `edu_sft.py` writes no «engine» field.
 
-**3 · The gate for iʿrāb lines** (`edu_gate.py`; unit tests `tools/ml/tests/test_edu_gate.py`, 30 bad lines refused, 7 good ones pass): **in its present form not yet measured on the whole of DEV.** The strict gate offers a line only when
-the engine CONFIRMS its office and state and the line names no other office, no other state and no denial, in Arabic, Turkish or English. It was repaired after a first DEV run, because a line with a turned case still passed it (6.7 %). On the first 3,000 DEV lines,
-which were also used for the repair, turned cases pass 0 of 107 and turned roles 2 of 60 that had passed before; the price is that only 44 % of the right «why» answers are confirmed. Passing does not mean right, and a refusal does not mean wrong.
+**3 · The gate for iʿrāb lines** (`edu_gate.py`; figures `research/llm/edu-gate-v376.txt`; unit tests `tools/ml/tests/test_edu_gate.py`). *Plain* refuses what an engine contradicts: it lets 93.5 % of the authored lines through, and 86 % of the lines copied from
+the same word in another story, of which 25 % are wrong. *Strict* passes only what the engine's own line SAYS: office (engine «certain»), state, sign, a particle's job, a tie to another word, a verb's place; no other office, state or denial, in Arabic, Turkish or English. Of
+4,449 lines with a turned case it passes none, of 2,829 with a turned sign none. **It is for choosing training rows, not for showing a line to a student**: on the half of DEV it was not built on, 9.2 % of the copied lines it passes are still wrong by the exam's count (most of them
+only say less than the authored line), and it confirms 18.5 % of the right ones.
+
+**3b · The exam's count understates the rule engine** (`tools/llm/edu_second.py`, `research/llm/edu-second-v376.txt`). «Wrong» there also covers the governor, the word class and the clauses, and silence about them. On office, state and sign alone the engine is right in 91.0 % of
+the exam's 200 iʿrāb questions (wrong 5.5 %), not in 55.0 % (42.0 %); copying the old line 84.0 %, not 58.5 %. The bar does not move, but «better than the engine» is said only after this second reading. The plan for the day after the run, for each condition of the bar:
+`research/llm/day-after-v376.md`. `research/llm/certain-against-authored-v376.tsv`: 25 DEV words where a certain engine line and the authored line disagree; in 9 of them the muʿrib gives a kasra to a diptote that stands there with a fatḥa (مِصْرَ), in 2 to the dual يَدَيِ.
 
 **4 · Exercises and the hint ladder** (`tools/llm/edu_ex.py`; unit tests `tools/ml/tests/test_edu_ex.py`). The engines give the facts and the answer key, a model may only word them. A fact is CONFIRMED when Yaqin369 calls the office «certain» in a
 line that does not hedge, CaseEngine and that line name the same state, and the word carries the sign named: 511 of 5,681 DEV words; against the authored lines 480 offices agree, 4 differ (those words are left out: the authored line decides). The
