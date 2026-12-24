@@ -23056,7 +23056,7 @@ const Illa346 = {
     }
     // 3 · who governs it
     if (kase) {
-      const g = this.governor(r, tok, ctx, kase);
+      const g = r.lm357 ? null : this.governor(r, tok, ctx, kase);   /* (v380-AMIL) «مَجْرُورٌ لَفْظًا مَرْفُوعٌ مَحَلًّا»: the extra letter governs the wording alone, and the iʿrāb step below says so; a governor of the jarr between «it must be marfūʿ» and that step would contradict it */
       if (g) add("governor", both((u, l) => u[g.t].replace("{v}", u.illaGovV[kase]).replace("{g}", g.w ? this.B(g.w) : "").replace("{kind}", g.kind ? u[g.kind] || "" : "")), g.w ? { ar: g.w, en: "", tr: "" } : null, g.w || "");
     }
     // (v361-N) the follower's place: «it follows X, which is …» — X's state from X's own chain; a follower whose line is silent takes it, marked deduced

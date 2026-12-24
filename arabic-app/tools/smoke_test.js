@@ -22152,7 +22152,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (F.verbObj.p.length !== 2 || F.verbObj.p[0].kind !== 'hid' || !r.hostSame || !/^role,bina,irab,built$/.test(F.verbObj.host)) throw new Error('two pronouns in one word, the host unchanged: ' + J([F.verbObj.host, F.verbObj.p.map(p => p.k), r.hostSame]));
     // the follower's place and the sign the class gives
     const fo = F.follower; if (!fo || !/follow:[^|]*tâbidir; o mahallen mansub/.test(fo.hostTr) || !/follow:[^|]*follows «[^»]+», which is manṣūb \(naṣb\) by its place \(maḥallan\)/.test(fo.hostEn)) throw new Error('the follower: ' + J(fo));
-    const sl = F.signless; if (!sl || !/^role,family,irab\*/.test(sl.host) || !/irab\*:«[^»]+» mu'rabdır — müfred isim: merfû hâlinde alâmeti damme; i'rabı lafzî: hareke son harfte okunur\. \(satır alâmeti yazmıyor; kelimenin çeşidi veriyor\)/.test(sl.hostTr)
+    const sl = F.signless; if (!sl || !/^role,family,governor,irab\*/.test(sl.host) /* (v380-AMIL) the doer's verb is named now: «الْإِنْسَانُ» ← «يَتَلَفَّظُ» */ || !/irab\*:«[^»]+» mu'rabdır — müfred isim: merfû hâlinde alâmeti damme; i'rabı lafzî: hareke son harfte okunur\. \(satır alâmeti yazmıyor; kelimenin çeşidi veriyor\)/.test(sl.hostTr)
       || !/\(the line does not write the sign; the word's class gives it\)/.test(sl.hostEn)) throw new Error('the sign-less line: ' + J(sl));
     // SignEngine's alif fix
     const c = r.cls; if (c.baynama !== 'sahih' || c.baadama !== 'sahih' || c.sayaha !== 'sahih' || c.ardina !== 'sahih' || c.thaniha !== 'manqus' || c.kala === 'maqsur' || c.dunya !== 'maqsur' || c.fata !== 'maqsur' || c.kilahuma !== 'muthanna') throw new Error('SignEngine.classify: ' + J(c));
