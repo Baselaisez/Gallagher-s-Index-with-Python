@@ -80,8 +80,33 @@ class StoreTest(unittest.TestCase):
     def test_inferred_only_on_request(self):
         said, more = self.m.governs("قَصَدَ"), self.m.governs("قَصَدَ", inferred=True)
         self.assertTrue(all(f.attested for f in said))
-        self.assertIn("لِ", more.values)              # Mukhtār 254 «وَقَصَدَ لَهُ»: printed after the verb, not stated as a rule
-        self.assertGreater(len(more), len(said))
+        self.assertGreater(len(more), len(said))      # «مُتَعَدٍّ», read off an object that follows it
+        self.assertNotIn("لِ", more.values)           # (v490) a preposition that only stands behind the verb is no word on its government
+
+    # ---- what the reading of the twelve books found wrong in the extraction (v490)
+
+    def test_no_inferred_preposition_and_no_plural_across_a_gap(self):
+        self.assertEqual([e.lemma for e in self.m.entries for f in e.facts if f.kind == "prep" and not f.attested], [])
+        for noun, other in (("خَلّ", "أَخِلَّاء"), ("سُور", "سُوَر"), ("دَارَة", "دَوَائِر"), ("آل", "آلَات"), ("سَاج", "سَاجَات")):
+            self.assertNotIn(other, self.m.plurals(noun).values)      # of خَلِيل، سُورَة، دَائِرَة، آلَة، سَاجَة
+
+    def test_the_verb_that_keeps_its_waw_stands_apart(self):
+        self.assertEqual(self.m.bab("ع و ج", "عَوِجَ").values, ("4",))   # Miṣbāḥ 2:435 «عَوِجَ الْعُودُ … مِنْ بَابِ تَعِبَ»
+        self.assertNotIn("4", self.m.bab("ع و ج", "عَاجَ").values)
+        self.assertNotIn("4", self.m.bab("م ي ل", "مَالَ").values)
+        self.assertIn("4", self.m.bab("خ و ف", "خَافَ").values)          # the hollow verbs that are of that bāb keep it
+        self.assertIn("4", self.m.bab("ن و م", "نَامَ").values)
+
+    def test_no_verb_out_of_prose(self):
+        for root, verb in (("ه ذ ن", "هَذَنَ"), ("ه ذ ه", "هَذِهَ"), ("ذ ل ك", "ذَلَكَ"), ("و ل م", "وَلَمَ"), ("ن ح ن", "نَحَنَ")):
+            self.assertEqual(len(self.m.bab(root, verb)), 0, verb)
+        third = [f for f in self.m.bab("ز ع م", "زَعَمَ") if f.value == "3"]
+        self.assertEqual([f.confirmed for f in third], [False])          # Miṣbāḥ 1:253 alone; the Dīwān's witness was a line of verse
+
+    def test_a_unit_noun_ends_in_ta(self):
+        units = [(e.lemma, f.value) for e in self.m.entries for f in e.facts if f.kind == "unit_noun"]
+        self.assertGreater(len(units), 150)
+        self.assertEqual([u for u in units if not M.bare(u[0]).endswith("ة")], [])
 
     # ---- the file
 

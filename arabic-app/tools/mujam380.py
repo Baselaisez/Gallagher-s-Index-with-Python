@@ -40,7 +40,7 @@ NOTE = ("What twelve classical lexica say of a word, one entry a lemma, each fac
         "qissa_core/core_grammar/sarf/mujam380.py reads it). Not wired into the page. Witness: book letter, [volume:]page[-page], grade (none = the author "
         "says it, v = his printed vowels show it, i = inferred by the extraction: no proof), ~ = his print does not vowel the word (or the form it names) fully; then ¦note¦quote. "
         "Note «by bab» on a masdar of R: he names the model verb only, which by his own preface (p. 9) gives the masdar too. "
-        "bab: 1 nasara, 2 daraba, 3 fataha, 4 samia, 5 hasuna, 6 hasiba. gender: m, f, both; f~m mostly feminine, both>f either, the feminine better. The dump's "
+        "bab: 1 nasara, 2 daraba, 3 fataha, 4 samia, 5 hasuna, 6 hasiba. unit_noun: the lemma is the unit noun, the value its collective. gender: m, f, both; f~m mostly feminine, both>f either, the feminine better. The dump's "
         "vowels of M and B look machine-made in part: a lone «v» of theirs is weak. Two voices that share no value of an exclusive kind = khilaf; F and its commentary H are one voice.")
 
 
@@ -146,6 +146,56 @@ def other_vowels(r):
     return "like " + r["model"].strip()
 
 
+# ---- what an independent reading of the twelve books found wrong in the extraction (v490). Every line was read on its page.
+# the bāb printed there is another verb's of the same article: (book, volume, page, lemma)
+NOT_ITS_BAB = {("G", 356, "فَرَشَ"), ("G", 284, "ضَلَعَ"), ("G", 441, "نَتُجَ"), ("M1", 7, "أَخِذَ"), ("M1", 74, "تَرَجَ"), ("M1", 155, "حَنَا"), ("M1", 211, "ذَوِيَ"), ("M2", 408, "عَزَلَ"),
+               ("M2", 433, "عَنَقَ"), ("M2", 486, "فَاضَ"), ("M2", 576, "مَغِصَ"), ("M2", 592, "نَتَفَ"), ("M2", 613, "نَعَشَ")}
+# no headword at all: prose, a line of verse or a heading of the Dīwān al-adab
+NOT_A_VERB = {("D2", 139, "هَذَنَ"), ("D2", 157, "غَنَمَ"), ("D2", 183, "مَعَنَ"), ("D2", 197, "نَحَنَ"), ("D2", 199, "زَعَمَ"), ("D2", 204, "سَفَنَ"), ("D2", 218, "ذَلَكَ"), ("D2", 222, "هَذَهَ"),
+              ("D2", 256, "هَذِهَ"), ("D3", 248, "وَحَدَ"), ("D3", 256, "وَلَمَ"), ("D4", 219, "أَعُلَ")}
+NOT_ITS_PLURAL = {("سَاج", "سَاجَات")}      # of سَاجَة; ten more were stitched across «…», and no inferred plural is taken from such a quote
+# the verb that keeps its wāw or yāʾ (عَوِجَ يَعْوَجُ عَوَجًا فَهُوَ أَعْوَجُ), entered under the hollow one
+SOUND = {("عَاجَ", "ع و ج"), ("كَاعَ", "ك و ع"), ("حَاصَ", "ح و ص"), ("حَارَ", "ح و ر"), ("حَالَ", "ح و ل"), ("خَاصَ", "خ و ص"), ("خَافَ", "خ ي ف"), ("جَادَ", "ج ي د"), ("جَافَ", "ج و ف"),
+         ("سَادَ", "س و د"), ("شَاهَ", "ش و ه"), ("عَارَ", "ع و ر"), ("مَالَ", "م ي ل"), ("هَاشَ", "ه و ش")}
+MARKS = "[\u064b-\u0652]*"
+
+
+def place(r):
+    c = CODE[r["book"]]
+    return c + (str(r["vol"]) if BOOKS[c][6] and r["vol"] else ""), r["page"], nfc(r["lemma"] or "")
+
+
+def ends_in_ta(word):
+    return re.search("ة" + MARKS + "$", nfc(word or "")) is not None
+
+
+def mend(r, left):
+    """a row as the check of v490 leaves it, or None: the words of the books are not touched, only what the extraction made of them"""
+    k, v = r["kind"], r["value"]
+    if place(r) in NOT_A_VERB:
+        left["no headword (prose, verse, heading)"] += 1; return None
+    if k in ("bab", "past_vowel") and place(r) in NOT_ITS_BAB:
+        left["the bab of another verb"] += 1; return None
+    if k == "prep" and r["confidence"] == "inferred":        # one in seven is an adjunct of place or time, or a cross-reference: no word on government
+        left["preposition, inferred"] += 1; return None
+    if k == "plural" and r["confidence"] == "inferred" and "…" in r["quote"] or k == "plural" and (nfc(r["lemma"]), nfc(v)) in NOT_ITS_PLURAL:
+        left["plural, inferred across a gap"] += 1; return None
+    if k == "unit_noun" and not ends_in_ta(r["lemma"]):       # the lemma is always the unit noun, the value its collective
+        return {**r, "lemma": v, "value": r["lemma"]} if ends_in_ta(v) else {**r, "kind": "plural"}
+    if (nfc(r["lemma"] or ""), display_root(r["root"])) in SOUND:
+        c1, w, c3 = display_root(r["root"]).split()
+        letter = c1 + "\u064e" + w + "\u064e" + c3                                    # عَوَج
+        if k == "bab" and r.get("bab", BAB.get(v.get("bab") if isinstance(v, dict) else None)) == 4 or k == "masdar" and re.fullmatch(letter + MARKS, nfc(str(v))) or \
+                k == "sifa" and re.match("أَ" + c1 + "\u0652" + w + "\u064e" + c3, nfc(str(v))):
+            left["(moved: the verb that keeps its waw or ya)"] += 1
+            return {**r, "lemma": c1 + "\u064e" + w + "\u0650" + c3 + "\u064e"}
+    return r
+
+
+def mended(rs, left):
+    return [x for x in (mend(r, left) for r in rs) if x]
+
+
 def facts_of(r, left):
     """a row → (kind, value) or None"""
     k, v = r["kind"], r["value"]
@@ -172,7 +222,7 @@ def facts_of(r, left):
 def build(folder):
     left, rows = collections.Counter(), collections.defaultdict(list)
     pairs, lahn = [], []
-    for r in rows_of(folder, "verbs-a") + rows_of(folder, "verbs-b"):
+    for r in mended(rows_of(folder, "verbs-a") + rows_of(folder, "verbs-b"), left):
         if r["kind"] in ("faala_afala", "faala2_afala"):
             v = r["value"]
             pairs.append({"root": display_root(r["root"]), "first": v.get("form1") or v.get("form2"), "fourth": v["form4"], "rel": v["relation"], "w": ref(r, note=note_of(r))})
@@ -180,7 +230,7 @@ def build(folder):
         kv = facts_of(r, left)
         if kv:
             rows["verb"].append((display_root(r["root"]), nfc(r["lemma"] or ""), False, kv, r))
-    for r in rows_of(folder, "nouns") + rows_of(folder, "plurals-c"):
+    for r in mended(rows_of(folder, "nouns") + rows_of(folder, "plurals-c"), left):
         kv = facts_of(r, left)
         if kv:
             rows["noun"].append((display_root(r["root"]), nfc(r["lemma"]), r.get("root_by") == "lookup", kv, r))
