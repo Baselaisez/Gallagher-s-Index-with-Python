@@ -2,7 +2,7 @@
  "version": 1,
  "status": "induced",
  "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
- "trained_on": 783,
+ "trained_on": 784,
  "gate": {
   "min_support": 12,
   "min_confidence": 0.6,
@@ -12,8 +12,8 @@
   "plurality_support": 24
  },
  "default": "فَعْل",
- "cv_accuracy": 0.5313,
- "cv_baseline": 0.4866,
+ "cv_accuracy": 0.5472,
+ "cv_baseline": 0.4872,
  "rules": [
   {
    "if": {
@@ -66,8 +66,8 @@
     "transitive": "no"
    },
    "then": "فُعُول",
-   "support": 80,
-   "confidence": 0.5,
+   "support": 81,
+   "confidence": 0.494,
    "kind": "plurality"
   },
   {
@@ -77,8 +77,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 72,
-   "confidence": 0.472,
+   "support": 73,
+   "confidence": 0.466,
    "kind": "plurality"
   },
   {
@@ -108,8 +108,8 @@
     "mudari": "a"
    },
    "then": "فَعْل",
-   "support": 105,
-   "confidence": 0.762,
+   "support": 106,
+   "confidence": 0.764,
    "kind": "majority"
   },
   {
@@ -138,8 +138,8 @@
     "mazi": "a"
    },
    "then": "فَعْل",
-   "support": 322,
-   "confidence": 0.655,
+   "support": 323,
+   "confidence": 0.656,
    "kind": "majority"
   },
   {
@@ -168,8 +168,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 114,
-   "confidence": 0.36,
+   "support": 115,
+   "confidence": 0.357,
    "kind": "plurality"
   },
   {
