@@ -33,13 +33,14 @@ def fact(r: Mapping[str, Any]) -> Dict[str, Any]:
                    or _fold(lem)[:1] != b0 or b[1] == b0 and lem[:1] == b[1] and len(lem) < len(b)))
     te = str(r.get("tense") or "")
     m = t("^(mudari|mansub|majzum|majhulMudari|majhulMansub|majhulMajzum)", te) if te else t("^[يتنا][َُ]", w[2:] if joined else w)
-    return {"w": w, "b": b, "m": m, "c": b[1:] if joined else b, "j": b0 if joined else "", "verb": k.startswith("verb") and not r.get("kindNoun"),
+    return {"w": w, "b": b, "amr": te.startswith("amr"), "m": m, "c": b[1:] if joined else b, "j": b0 if joined else "", "verb": k.startswith("verb") and not r.get("kindNoun"),
             "noun": k.startswith("noun"), "stop": t("[.؛:!؟]", p), "comma": t("[،,•]", p)}
 
 
 class Shart:
     NEG = "^(لا|لم|لن|ما|قد|سوف|ليس)$"
-    KANA = "^(كان|كانت|كنت|كنتم|كنا|كانوا|كانا|كانتا|يكن|تكن|يكون|تكون|اكن|نكن|يكونوا|تكونوا|ليس)$"
+    KANA = "^(كان|كانت|كنت|كنتم|كنا|كانوا|كانا|كانتا|يكن|تكن|يكون|تكون|اكن|نكن|يكونوا|تكونوا|يك|تك|اك|نك|ليس)$"
+    JAZIM = "^(ان|من|متي|مهما|اينما|حيثما|ايما)$"
     SUB = ("^[وف]?[لبك]?(الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللواتي|لذين|ما|مما|عما|فيما|كما|من|ممن|عمن|ان|انه|انها|انهم|انك|اني|لانه|لانها|لان|كي|حتي|"
            "حيث|اذ|حين|يوم|بعدما|قبلما|ريثما|طالما|مثلما|كانه|كانها|الا|لكن)$")
     SHOWN = "^(نحو|مثل|اي|كقولك|كقوله|كقولهم|كقول|قوله|قولك)$"
@@ -151,6 +152,14 @@ class Shart:
             while lo - 1 > s and not F[lo - 1]["stop"] and not F[lo - 1]["comma"] and t(self.NEG, F[lo - 1]["c"]):
                 lo -= 1
             h, q = F[lo], F[lo - 1]
+            if "v490" not in self.off:
+                if x["verb"] and x["amr"] and x["j"] == "ف":   # «فَأَدُّوهَا»: a command never stands as a condition
+                    return {"tool": c, "shart": s, "at": j, "lo": j, "how": "fa"}
+                if (x["verb"] and (q["verb"] or q["c"] == "عاد") and not q["comma"] and lo == j and not x["j"]
+                        and (t("^(?:خال|ظن|حسب|راي|وجد|زعم)(?:ه|ها|هم|ك|ني)$", q["c"]) and x["m"]
+                             or lo - 1 != s and (q["j"] or lo > 1 and F[lo - 2]["c"] == "ثم") and not x["m"]
+                             and any(y["verb"] and not y["j"] and not y["m"] for y in F[j + 1:]))):
+                    continue
             if x["b"] == "فصاعدا":
                 continue
             if x["j"] == "ف" and not x["verb"] or x["verb"] and h["j"] == "ف" and lo < j:
@@ -190,7 +199,14 @@ class Shart:
         if not k:
             k = next((x for x in cands if x["how"] == "comma"), None) or next((x for x in cands if x["how"] != "faVerb"), cands[0])
         bare = k["how"] == "bare"
-        if bare and (self.needs(F, s, k["lo"]) or owes(k) and self.ind(F[k["lo"] - 1]) and mud(k)):
+        last = ("last" not in self.off and k["lo"] < k["j"] and t("^(لا|لم)$", F[k["lo"]]["c"]) and len(cands) == 1 and not F[k["lo"]]["j"]
+                and not any(y["verb"] for y in F[k["j"] + 1:]))
+        if bare and not last and (self.needs(F, s, k["lo"]) or owes(k) and self.ind(F[k["lo"] - 1]) and mud(k)):
+            return None
+        v, b = F[k["j"]], F[c - 1] if c else None
+        if ("v490" not in self.off and k["how"] != "faVerb" and t(self.JAZIM, F[c]["c"]) and v["m"] and not F[s]["m"]
+                and t("ُ(?:هُ|هَا|هُمْ|كَ|نِي)?$|ونَ$|انِ$", v["w"]) and not t("ْ(?:هُ|كُمُ?)$", v["w"])
+                and (F[c]["c"] == "من" or b and b["noun"] and not b["stop"] and not b["comma"] and not F[c]["j"])):
             return None
         return {"tool": c, "shart": s, "at": k["j"], "lo": k["lo"], "how": "only" if bare and owes(k) else "mud" if bare and mud(k) else k["how"]}
 
