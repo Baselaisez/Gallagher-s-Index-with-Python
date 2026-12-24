@@ -30,7 +30,8 @@ const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-np-z]\d+|a
 const isPage = r => /text\/html/.test(r.headers.get('content-type') || '');
 const addFile = (d, n) => fetch(n).then(r => { if (!r.ok || isPage(r)) throw new TypeError('not a file ' + n); return d.put(n, r); });
 // one file of an install, whole. A stored one must read as what it is (its first bytes: /*b375*/ or Q375), else its plain copy is kept beside it
-const whole = (d, n) => (n === plain(n) ? addFile(d, n) : fetch(n).then(r => r.ok ? r.clone().arrayBuffer().then(b => { const h = String.fromCharCode(...new Uint8Array(b, 0, 8)); if (!/^(\/\*b375\*|Q375)/.test(h)) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || addFile(d, plain(n)))));
+const reads = r => r.clone().arrayBuffer().then(b => b.byteLength > 8 && /^(\/\*b375\*|Q375)/.test(String.fromCharCode(...new Uint8Array(b, 0, 8))));
+const whole = (d, n) => (n === plain(n) ? addFile(d, n) : fetch(n).then(r => r.ok ? reads(r).then(ok => { if (!ok) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || addFile(d, plain(n)))));
 /* (v491-SPD) AN UPDATE SENDS ONLY WHAT CHANGED. tools/delta.js, at release time, writes here which file of the build before each new one comes from
    ({} : it has not run, every file is fetched whole), and puts delta/<old hash>-<new hash>.bin on the host: the runs both share, and the text that is new. A
    delta is gzip INSIDE the file, so no header of the host's is needed. The old file is taken from the offline cache, the new one is put together from the two,
@@ -155,10 +156,13 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (HASHED.test(new URL(req.url).pathname)) {
-    event.respondWith(caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res && res.ok && !isPage(res)) c.put(req, res.clone());
-      return res;
-    }))));
+    // (v491-SPD) a stored form whose plain copy lies here is made from it, not fetched; and one that arrives as noise (a host that lost its label) is
+    // handed to the page, which then asks for the plain name — but it is never kept: every start after it would have met the noise again
+    const n = req.url.slice(new URL('./', self.location.href).href.length), b = n !== plain(n);
+    event.respondWith(caches.open(DATA).then(c => c.match(req).then(async hit => { if (hit) return hit;
+      if (b && await c.match(plain(n))) { try { await rebuilt(c, n); const made = await c.match(req); if (made) return made; } catch (e) {} }
+      const res = await fetch(req); if (res && res.ok && !isPage(res)) { const copy = res.clone(); if (!b) c.put(req, copy); else event.waitUntil(reads(copy).then(ok => ok && c.put(req, copy)).catch(() => {})); }
+      return res; })));
     return;
   }
   event.respondWith(
