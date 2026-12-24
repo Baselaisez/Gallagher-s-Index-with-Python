@@ -8005,7 +8005,7 @@ if (!CHROME) {
         tagged: toks.filter(t => (t.grammar || []).includes('aqsam-al-qasr')).length,
         jumal: ch.sentences.map(s => (s.jumal || []).length),
         k1: kindOf(q1), k2: kindOf(q2), k3: kindOf(q3),
-        n0: q0.length, nGuard: qGuard.length,
+        n0: q0.length, nGuard: qGuard.map(f => [f.maqsur, f.alayh].map(x => (x || []).join('+')).join('|')).join(';'),
         docN: Object.keys(QasrEngine.DOC).length,
         maHouse: maHouse && maHouse.kind,
         maManar: maManar && maManar.kind,
@@ -8028,8 +8028,9 @@ if (!CHROME) {
     if (!/الْمَوْصُوفِ عَلَى الصِّفَةِ/.test(r.k3 || ''))
       throw new Error('مَا زَيْدٌ إِلَّا كَاتِبٌ: the propn before the illa is the mawsuf: ' + r.k3);
     if (r.n0 !== 0) throw new Error('a plain jumla opens no qasr frame: ' + r.n0);
-    if (r.nGuard !== 0)
-      throw new Error('the illa pairs with the NEAREST negation — the Manar definitional frame opens none: ' + r.nGuard);
+    // (v379-BAL) before: no frame at all. The sentence IS a qasr by its «لَا … إِلَّا»: «وثانيها النفي والاستثناء» (al-Sakkākī p. 288), «ومنها النفي والاستثناء» (al-Īḍāḥ 3:23); what must not happen is the pairing with «مَا»: one frame, its limbs after the nearest negation
+    if (r.nGuard !== '6+7|9')
+      throw new Error('the illa pairs with the NEAREST negation — one frame, «يُنَالُ الْمُرَادُ» confined to «بِالطَّلَبِ», nothing from the Manar «مَا»: ' + r.nGuard);
     if (r.docN < 8) throw new Error('the QasrEngine doctrine table: ' + r.docN);
     if (r.maHouse !== 'particle')
       throw new Error('مَا فِي الدَّارِ: the frame ma is the negation, a particle: ' + r.maHouse);
@@ -11382,7 +11383,10 @@ if (!CHROME) {
       const open = async (re, sel) => { const ok = await page.evaluate((src) => { const st = STORIES.find(s => s.id === 'talkhis-al-miftah'); if (!CUR || CUR.id !== st.id) openStory(st); const re = new RegExp(src); const c = [...document.querySelectorAll('.jml-chip')].find(x => re.test((x.closest('.sentence') || {}).textContent || '')); if (!c) return false; c.click(); return true; }, re.source); if (!ok) throw new Error('no chip for ' + re.source); await page.waitForSelector('.sheet.show ' + sel, { state: 'attached', timeout: 10000 }); };
       await open(/اللَّطِيفُ الْخَبِيرُ/, '.bd-tashabuh-al-atraf');
       const r1 = await page.evaluate(() => ({ arcs: document.querySelectorAll('.sheet .bd-arc').length, doors: [...document.querySelectorAll('.sheet .bayan-doors .door.lit')].map(d => d.dataset.door), agree: !!document.querySelector('.sheet .badi .ts-agree.ok'), jn: document.querySelectorAll('.sheet .jn-svg').length, sj: document.querySelectorAll('.sheet .sj-frame').length, fits: document.documentElement.scrollWidth <= window.innerWidth + 1 }));
-      if (r1.arcs !== 2 || !r1.doors.includes('bd') || !r1.doors.includes('lf') || !r1.agree || r1.jn < 1 || r1.sj < 1 || !r1.fits) throw new Error('6:103 sheet: ' + JSON.stringify(r1));
+      if (r1.arcs !== 2 || !r1.doors.includes('bd') || !r1.doors.includes('lf') || !r1.agree || r1.jn !== 0 /* v379-BAL: «تدركه … يدرك» is one verb twice and «الأبصار» one word twice, no jinas: the sheet is silent */ || r1.sj < 1 || !r1.fits) throw new Error('6:103 sheet: ' + JSON.stringify(r1));
+      /* v379-BAL: and the panel still finds one where the books do: al-Subkī 2:284 on 30:55 */
+      const r1b = await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = jinasHtml(SentenceAnalyzer.analyze('وَيَوْمَ تَقُومُ السَّاعَةُ يُقْسِمُ الْمُجْرِمُونَ مَا لَبِثُوا غَيْرَ سَاعَةٍ'), {}); return { svg: d.querySelectorAll('.jn-svg').length, pair: (d.querySelector('.jn-pair') || {}).textContent || '', may: !!d.querySelector('.jn-may, .jn-if') }; });
+      if (r1b.svg !== 1 || !/السَّاعَةُ/.test(r1b.pair) || !/سَاعَةٍ/.test(r1b.pair) || r1b.may) throw new Error('the jinas of 30:55: ' + JSON.stringify(r1b));
       await page.evaluate(() => closeSheet()); await page.waitForTimeout(300);
       await open(/حِقْفٌ وَغُصْنٌ/, '.bd-laff-nashr');
       const r2 = await page.evaluate(() => ({ ties: document.querySelectorAll('.sheet .bd-laff .bd-tie').length, x: document.querySelectorAll('.sheet .bd-laff .bd-tie-x').length, agree: !!document.querySelector('.sheet .badi .ts-agree.ok') }));
@@ -28326,6 +28330,76 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length || r.low.length || r.unread || r.nuh || r.harakat < 1000 || r.waqf < 1000 || r.V < 1000) throw new Error(JSON.stringify(r).slice(0, 600));
   });
   // <<< v379-BEG
+  // >>> v379-BAL (the balāgha course's first ladder, and what a likeness, a metaphor, a jinās must show before the page says it)
+  const K379 = async fn => { const was = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const keep = await page.evaluate(() => { const r = localStorage.getItem('qissa-like379'); localStorage.removeItem('qissa-like379'); window.__k379b = { lang: state.uiLang, lv: state.myLevel };
+      window.__lk379 = { ok: () => Like379.G.o.findIndex(x => x.ok), tap: i => document.querySelector(`.sheet.show [data-o="${i}"]`).click(), next: () => document.getElementById('il379Next').click(), it: () => Like379.G.q[Like379.G.i], over: () => !!document.getElementById('il379Go'), still: () => document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }), looks: it => it.k === 'see' || it.k === 'names' }; return r; });
+    try { return await page.evaluate(fn); } finally { await page.evaluate(r => { if (r === null) localStorage.removeItem('qissa-like379'); else localStorage.setItem('qissa-like379', r); state.uiLang = window.__k379b.lang; state.myLevel = window.__k379b.lv; Like379.G = null; closeSheet(); }, keep); await page.setViewportSize(was); } };
+  await check('v379-BAL — the likeness steps, walked at 390×844 in both languages: one right option of two to four, all in sight with «Continue» in reach; the four names of the books stand in step 2 with al-Sakkākī\'s own words; the Qur\'an line is in no question; nothing is scored', async () => {
+    const r = await K379(async () => { const bad = [], X = window.__lk379, w = ms => new Promise(r => setTimeout(r, ms)), key = () => ['qissa-elo', 'qissa-xp', 'qissa-deck', 'qissa-today'].map(k => localStorage.getItem(k)).join('|'), k0 = key(); let n = 0, names = 0, quran = 0; const texts = {}, longest = {};
+      const S = Like379.data().sentences; for (const st of Like379.data().steps) if (st.end.quran) { quran++; if (Object.values(S).some(s => s.st === st.end.quran.st && s.ch === st.end.quran.ch && s.sen === st.end.quran.sen)) bad.push('a Qur\'an line in a question'); }
+      const Q = Like379.data().steps.filter(x => x.quiet), V = Like379.data().verses; if (Q.length !== 1 || Q[0].items.some(x => x.k !== 'see' || !V[x.s] || !x.book) || Like379.data().steps.some(x => !x.quiet && x.items.some(y => V[y.s]))) bad.push('the quiet step');
+      for (const l of ['tr', 'en']) { state.uiLang = l; for (const st of Like379.data().steps) { Like379.open(); if (!document.querySelector('.lk-src')) bad.push(l + ': the path page does not say whose the sentences are'); Like379.play(st.id); let g = 0; while (!X.over() && g++ < 40) { const it = X.it(), at = `${l} ${st.id} ${Like379.G.i} ${it.k}`; X.still();
+        const bar = document.getElementById('tabbar').getBoundingClientRect().top || 844, R = e => e.getBoundingClientRect(), text = () => { const c = sheetInner.cloneNode(true); return c.textContent; };
+        if (it.k === 'names') { names++; if (document.querySelectorAll('.lk-names li').length !== 4 || !document.querySelector('.lk-names li.later small') || !/355/.test(text())) bad.push(at + ': the names'); }
+        if (!X.looks(it)) { n++; Like379.G.o.sort((a, b) => (a.ok ? 1 : 0) - (b.ok ? 1 : 0)); Like379.draw(); X.still();   // the worst order, not a lucky one: the right option last
+          const os = [...document.querySelectorAll('.sheet.show [data-o]')], o = Like379.G.o; if (o.filter(x => x.ok).length !== 1 || os.length < 2 || os.length > 4 || new Set(os.map(b => b.textContent)).size !== os.length) bad.push(at + ': options'); if (os.some(b => R(b).height < 44 || R(b).bottom > bar + 1)) bad.push(at + ': an option is out of sight'); X.tap(X.ok()); await w(5); X.still();
+          const dk = document.querySelector('.dock376.ok'), rt = document.querySelector('.sheet.show [data-o].right'); if (it.o) { texts[l] = (texts[l] || 0) + 1; const L = o.map(x => x[l].length); longest[l] = (longest[l] || 0) + (L[o.findIndex(x => x.ok)] === Math.max(...L)); } if (!it.o && it.k !== 'part' && document.querySelectorAll('.sheet.show [data-o] .lk-tr').length !== os.length) bad.push(at + ': an option without its translation'); if (dk && it.o && dk.querySelector('.d-t span').textContent === S[it.s][l]) bad.push(at + ': the right answer gets no reason');
+          if (!dk) bad.push(at + ': the right one was refused'); else if (R(rt).bottom > R(dk).top + 1) bad.push(at + ': the answer bar covers the right option'); }
+        const nx = document.getElementById('il379Next'), q = R(nx); if (q.height < 44 || q.bottom > bar + 1) bad.push(at + ': continue ' + Math.round(q.bottom)); if (/undefined|\{\w\}/.test(text())) bad.push(at + ': text'); if (sheetInner.scrollWidth > sheetInner.clientWidth + 17) bad.push(at + ': wide'); X.next(); await w(5); }
+        if (!X.over() || !document.querySelector('.il-st [lang="ar"]') || !Like379.load()[st.id] || /undefined|\{\w\}/.test(sheetInner.textContent)) bad.push(l + ' ' + st.id + ': the end'); } localStorage.removeItem('qissa-like379'); }
+      for (const l in texts) if (longest[l] * 2 > texts[l]) bad.push(`the right option is the longest in ${longest[l]} of ${texts[l]} (${l})`);
+      return { n, names, quran, texts, bad, same: key() === k0 }; });
+    if (r.n < 40 || r.names !== 2 || r.quran < 1 || r.texts.tr < 8 || r.bad.length || !r.same) throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BAL — a wrong answer gets its own reason, then an easier question of two choices where there is one, then the first question again; whoever misses everything reaches the end; the card stands on the practice page from level 2 on, and the closing sentence opens its story', async () => {
+    const r = await K379(async () => { const o = { bad: [] }, X = window.__lk379, w = ms => new Promise(r => setTimeout(r, ms)); state.uiLang = 'tr'; let miss = 0;
+      for (const st of Like379.data().steps) { Like379.open(); Like379.play(st.id); let g = 0; while (!X.over() && g++ < 80) { const it = X.it(); if (!X.looks(it)) { const i = X.ok() === 0 ? 1 : 0, first = !it.easy && !it.again, many = Like379.G.o.length > 2; X.tap(i); miss++; const t = document.querySelector('.dock376.no .d-t span'); if (!t || t.textContent.length < 6 || t.textContent.length > 130 || /undefined|\{/.test(t.textContent)) o.bad.push(st.id + ' ' + it.k + ': the line «' + (t && t.textContent) + '»');
+          if (first) { const e = Like379.G.q[Like379.G.i + 1]; if (many && (!e || !e.easy || e.k !== it.k)) o.bad.push(st.id + ' ' + it.k + ': no easier one'); if (e && e.easy && !st.items.slice(0, Like379.G.at + 1).some(x => x.s === e.s)) o.bad.push(st.id + ' ' + it.k + ': the easier one asks a line not shown yet'); if (e && e.easy && (e.x || e.o.filter(x => !x.ok)).length !== 1) o.bad.push(st.id + ' ' + it.k + ': the easier one has not two choices'); if (!Like379.G.q.slice(Like379.G.i + 1).some(x => x.again && x.k === it.k && x.s === it.s)) o.bad.push(st.id + ' ' + it.k + ': does not come back'); } } X.next(); }
+        if (!X.over()) o.bad.push(st.id + ': never ends'); }
+      o.miss = miss; localStorage.removeItem('qissa-like379'); for (const l of [1, 2, 4]) { state.myLevel = l; openGames(); const b = document.getElementById('lk379Hub'); o['l' + l] = !!b && b.getBoundingClientRect().height >= 44; }
+      document.getElementById('lk379Hub').click(); o.path = document.querySelectorAll('.il-path [data-lk]').length; Like379.play('parca'); let g = 0; while (!X.over() && g++ < 40) { if (document.querySelector('.sheet.show [data-o]')) X.tap(X.ok()); X.next(); }
+      const e = Like379.data().sentences[Like379.data().steps[1].end.s]; document.getElementById('il379Story').click(); await w(600); o.story = !!CUR && CUR.id === e.st && !document.querySelector('.sheet.show'); return o; });
+    if (r.bad.length || r.miss < 40 || r.l1 || !r.l2 || !r.l4 || r.path !== 5 || !r.story) throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BAL — a likeness and a metaphor are said by their books\' conditions: the tool, the image, the proof; a lion that is a lion, a king\'s sun, «towards Mecca», «a good loan» are none; what only fits says «possible»; each rule has its off-switch', async () => {
+    const r = await page.evaluate(() => { const bad = [], ts = t => TashbihEngine.readText(t).frames, mj = t => MajazEngine.readText(t).frames.filter(f => ['istiara', 'makniyya'].includes(f.kind));
+      const none = (n, F, L) => L.forEach(t => { const f = F(t); if (f.length) bad.push(n + ' said of: ' + t); }), one = (n, F, t, sure) => { const f = F(t)[0]; if (!f || f.sure !== sure) bad.push(n + ' ' + (f ? 'sure=' + f.sure : 'missing') + ': ' + t); };
+      none('tashbih', ts, ['ذَهَبَ نَحْوَ مَكَّةَ', 'عَلِمْتُ زَيْدًا عَالِمًا', 'يُقْرِضُ اللهَ قَرْضًا حَسَنًا', 'قَالَ مِثْلَ مَا قَالَ أَبُوهُ', 'كَثِيرٌ مِنَ النَّاسِ فِي السُّوقِ', 'كَلْبُ الرَّاعِي نَائِمٌ', 'كَانَ زَيْدٌ عَالِمًا', 'لَدَى أَسَدٍ شَاكِي السِّلَاحِ مُقَذَّفٍ']);
+      one('tashbih', ts, 'السَّفِينَةُ كَالْمَدِينَةِ', true); one('tashbih', ts, 'حَتَّى صَارَ الْحَدِيدُ كَالنَّارِ', true); one('tashbih', ts, 'كَأَنَّهُ أَسَدٌ', true); one('tashbih', ts, 'وَهِيَ تَمُرُّ مَرَّ السَّحَابِ', false);
+      none('istiara', mj, ['رَأَى الرَّجُلُ أَسَدًا كَبِيرًا', 'خَرَجَ الْأَسَدُ مِنَ الْغَابَةِ', 'قَالَ الْأَسَدُ لِلثَّعْلَبِ تَعَالَ', 'ضَحِكَ الْوَلَدُ', 'قَتَلَ الذِّئْبُ الشَّاةَ', 'يَدُ الرَّجُلِ', 'طَلَعَتِ الشَّمْسُ', 'رَأْسُ الشَّهْرِ', 'نَامَ اللَّيْلَ كُلَّهُ', 'كَأَنَّهُ أَسَدٌ يَرْمِي']);
+      ['رَأَيْتُ أَسَدًا يَرْمِي', 'رَأَيْتُ أَسَدًا فِي الْحَمَّامِ', 'عِنْدِي أَسَدٌ', 'ضَحِكَ الرَّوْضُ', 'قَتَلَ الْبُخْلَ وَأَحْيَا السَّمَاحَ', 'يَدُ الدَّهْرِ', 'زَارَنِي الْبَدْرُ'].forEach(t => one('istiara', mj, t, false));
+      const ms = t => MajazEngine.readText(t).frames.filter(f => f.kind === 'mursal').map(f => f.alaqa + (f.sure ? '!' : '?')).join();
+      [['فَتَحْرِيرُ رَقَبَةٍ مُؤْمِنَةٍ', 'juziyya!'], ['وَيُنَزِّلُ لَكُمْ مِنَ السَّمَاءِ رِزْقًا', 'musabbabiyya!'], ['فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللهِ', 'musabbabiyya!'], ['أَبْعَدَ اللهُ وَجْهَهُ عَنِّي', 'juziyya!'], ['مَسَحَ رَقَبَتَهُ', ''], ['قَرَأَ الْوَلَدُ الْقُرْآنَ', ''], ['أَكَلَ الرَّجُلُ الْخُبْزَ عِنْدَ النَّارِ', ''], ['غَسَلَ وَجْهَهُ', '']].forEach(([t, w]) => { if (ms(t) !== w) bad.push('mursal ' + t + ': ' + ms(t)); });
+      TashbihEngine.WEIGH379 = MajazEngine.WEIGH379 = false; const off = [ts('عَلِمْتُ زَيْدًا عَالِمًا').length, mj('ضَحِكَ الرَّوْضُ').length]; TashbihEngine.WEIGH379 = MajazEngine.WEIGH379 = true;
+      const u = ui(), h = tashbihHtml(TashbihEngine.readText('وَهِيَ تَمُرُّ مَرَّ السَّحَابِ').rows, { always: true }), s = tashbihHtml(TashbihEngine.readText('السَّفِينَةُ كَالْمَدِينَةِ').rows, { always: true }); return { bad, off, may: h.includes(u.ts379May), sure: !s.includes('ts-may'), kaf: (d => { d.innerHTML = s; return [...d.querySelectorAll('.ts-list .ts-w')].map(x => x.textContent.trim()).join('|') + '#' + d.querySelector('.ts-bihi .ts-word').textContent; })(document.createElement('div')) }; });
+    if (r.bad.length || !r.off[0] || r.off[1] || !r.may || !r.sure || r.kaf !== 'السَّفِينَةُ|الْمَدِينَةِ|كَ|—#الْمَدِينَةِ') throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BAL — the qasr: the denial with «إلا», «إنما» and the joining «لا / بل», each with its two limbs; the restricted is what stands last after «إنما»; «غير» only «possible»; a condition with «وإلا», an exception from a said group and a plain «لا» are none; the added routes have their off-switch', async () => {
+    const r = await page.evaluate(() => {
+      const one = s => { const rows = SentenceAnalyzer.analyze(s), w = k => k.map(i => rows[i].w).join(' '); return QasrEngine.read(rows).map(f => (f.sure === false ? '?' : '') + w(f.maqsur) + '|' + w(f.alayh)).join(';') || '-'; };
+      const yes = ['إِنَّمَا زَيْدٌ كَاتِبٌ', 'إِنَّمَا ضَرَبَ زَيْدٌ عَمْرًا', 'إِنَّمَا لَكَ هَذَا', 'زَيْدٌ شَاعِرٌ لَا كَاتِبٌ', 'زَيْدٌ شَاعِرٌ لَا عَمْرٌو', 'مَا زَيْدٌ كَاتِبًا بَلْ شَاعِرٌ', 'لَيْسَ فِي الدَّارِ إِلَّا زَيْدٌ'].map(one);
+      const no = ['لَا رَيْبَ فِيهِ', 'جَاءَ زَيْدٌ لَا يَضْحَكُ', 'قَامَ الْقَوْمُ إِلَّا زَيْدًا', 'فَإِنْ جَاءَ صَاحِبُهَا وَإِلَّا تَصَدَّقَ بِهَا', 'رَأَيْتُ رَجُلًا غَيْرَ زَيْدٍ', 'لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ'].map(one);
+      const may = one('مَا زَيْدٌ غَيْرُ شَاعِرٍ'); QasrEngine.QASR379 = false; let off; try { off = one('إِنَّمَا زَيْدٌ كَاتِبٌ'); } finally { QasrEngine.QASR379 = true; }
+      return { yes, no, may, off };
+    });
+    const want = ['زَيْدٌ|كَاتِبٌ', 'ضَرَبَ زَيْدٌ|عَمْرًا', 'لَكَ|هَذَا', 'زَيْدٌ|شَاعِرٌ', 'شَاعِرٌ|زَيْدٌ', 'زَيْدٌ|شَاعِرٌ', 'فِي الدَّارِ|زَيْدٌ'];
+    if (want.some((w, i) => r.yes[i] !== w) || r.no.some(x => x !== '-') || !r.may.startsWith('?') || r.off !== '-') throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BAL — the fasl and the khabar: «إنّ» after a request and the unjoined «قال» are read as the missing letter; one emphasis is talabi, two or more inkari; words said after «قال», an answer of «لما», a chain of narrators, «له» and «الليل» are none; each has its off-switch', async () => {
+    const r = await page.evaluate(() => { const an = s => SentenceAnalyzer.analyze(s), w = s => WaslEngine.fasl379(an(s)).map(f => f.key + ':' + f.pieces.map(q => q.idx)).join() || '-', k = s => KhabarEngine379.read(an(s)).map(f => f.key + ':' + f.pieces.map(q => q.idx)).join() || '-';
+      const o = { fasl: ['لَا تَخَفْ إِنِّي مَعَكَ', 'قَالَتِ الْأَرْنَبُ اخْرُجْ إِلَيْنَا قَالَ فِي بَيْتِهِ يُؤْتَى الْحَكَمُ', 'قَالَ إِنَّ زَيْدًا قَائِمٌ', 'اعْلَمْ إِنَّ زَيْدًا قَائِمٌ', 'لَمَّا قَالُوا هَذَا قَالَ زَيْدٌ لَا', 'قَالَ حَدَّثَنَا زَيْدٌ قَالَ جَاءَ عَمْرٌو'].map(w),
+        khabar: ['عَبْدُ اللهِ قَائِمٌ', 'إِنَّ عَبْدَ اللهِ قَائِمٌ', 'إِنَّ عَبْدَ اللهِ لَقَائِمٌ', 'إِنَّ لَهُ مَالًا', 'إِنَّ اللَّيْلَ طَوِيلٌ', 'إِنَّمَا زَيْدٌ قَائِمٌ', 'وَاللهُ يَعْلَمُ', 'إِنْ تَدْرُسْ تَنْجَحْ'].map(k) };
+      KhabarEngine379.ON = false; WaslEngine.FASL379 = false; try { o.off = [k('إِنَّ عَبْدَ اللهِ قَائِمٌ'), WaslEngine.read(an('لَا تَخَفْ إِنِّي مَعَكَ')).length]; } finally { KhabarEngine379.ON = true; WaslEngine.FASL379 = true; }
+      return o; });
+    if (r.fasl.join(' ') !== 'faslInna:1,2 faslQala:0,4 - - - -' || r.khabar.join(' ') !== '- talabi:0 inkari:0,3 talabi:0 talabi:0 - - -' || r.off.join() !== '-,0') throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BAL — two words of one root are no jinas and a common word said twice is no radd: the sentence sheet is silent on them; «sure» needs two meanings and a place of the figure', async () => {
+    const r = await page.evaluate(() => { const j = t => JinasEngine.readText(t).frames.filter(f => !f.faint).map(f => f.sub + (f.sure ? '!' : '?')), d = t => RaddEngine.read(SentenceAnalyzer.analyze(t), {}).filter(f => !f.faint).map(f => f.kind2 + (f.sure ? '!' : '?'));
+      return { root: j('كَتَبَ الْكَاتِبُ كِتَابًا'), offer: j('حدق الآجال آجال * والهوى للمرء قتال').join(), vow: j('تلقاني فحياني * بوجه بَشْرُهُ بِشْر').join(), same: j('جَاءَ الْقَوْمُ وَقَالَ قَوْمٌ'), plain: j('ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ وَرَجَعَ إِلَى الْبَيْتِ'), radd: d('قَالَ الرَّجُلُ لِلْوَلَدِ مَا قَالَ'), none: d('جَاءَ زَيْدٌ وَذَهَبَ عَمْرٌو إِلَى السُّوقِ') }; });
+    if (r.root.length || r.same.length || r.plain.length || r.radd.length || r.none.length || r.offer !== 'tamm?' || r.vow !== 'muharraf?') throw new Error(JSON.stringify(r));
+  });
+  // <<< v379-BAL
   // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
   await check('v378-FIX — «سَارَّ» is not «سَارَ»: the shadda on the last letter stays in LazimEngine\'s key, so a verb with an object does not lend its row to one without; «سِرْتُ وَالنِّيلَ» keeps its mafʿūl maʿah, the praise verbs جَلَّ and عَزَّ are still passed over, and a lemma typed bare reads both rows; the older key (`keep378 = false`) mixes them', async () => {
     const r = await page.evaluate(() => { const E = LazimEngine, line = () => { const R = SentenceAnalyzer.analyze('سِرْتُ وَالنِّيلَ.'); return String((Murib.line(R, 1) || {}).ar || ''); };

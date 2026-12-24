@@ -595,6 +595,15 @@ def load_first379():
     return json.dumps({k: d[k] for k in ("v", "words", "dem", "forms", "steps")}, ensure_ascii=False, separators=(",", ":"))
 
 
+def load_like379():
+    """(v379-BAL) content/likeness_steps.json: the balāgha course's first ladder (likeness), ONE JSON string, parsed on its first opening."""
+    p = ROOT / "content/likeness_steps.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps({k: d[k] for k in ("v", "sentences", "verses", "steps")}, ensure_ascii=False, separators=(",", ":"))
+
+
 def load_alfiyya():
     """(v352-A) content/rules/alfiyya.json — the Alfiyya's verses cut by script from Ibn ʿAqīl's Sharḥ (tools/ledger/aqil_alfiyya.py).
     Shipped compact: the verses joined to a grammar note (the «Elfiye» cards, the «beyti bul» round's items) and, for the round's
@@ -766,6 +775,7 @@ def main():
         # (v379-BEG) the beginners' first steps — one lazy string (the last body slice on the hosted copy), read by Ilk379
         js("FIRST379", load_first379()),
         js("VERSE379", (ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8")),   # (v379-BEG) sentences that hold a verse: ids
+        js("LIKE379", load_like379()),   # (v379-BAL)
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
         # (v371-S) the Ḥurūf al-Maʿānī course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open

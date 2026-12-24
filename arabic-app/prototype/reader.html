@@ -2405,7 +2405,7 @@
   .mj-alaqa { fill: var(--role-jarr, var(--irab-ink)); }
   .mj-bar { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 3 3; }
   .mj-qar { fill: var(--danger); font-size: 12px; }
-  .ts-chip.mj-guess { border-style: dotted; color: var(--lvl3); }
+  .ts-chip.mj-guess { border-style: dotted; color: var(--lvl3); } .ts-may { margin: var(--s2) 0; font-size: var(--t-sm); line-height: 1.5; color: var(--ink-soft); }
   .mj-ist .ts-chip { background: var(--bg); }
   .mj-minhu { border-color: var(--accent); } .mj-lahu { border-color: var(--lvl3); }
   .mj-minhu [lang="ar"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
@@ -2421,10 +2421,10 @@
   .ts-shape-chip { border-style: dashed; }
   .ts-rank-chip { border-color: var(--irab-ink); }
   .ts-rank-chip.ts-rank-ala { border-color: var(--accent); background: var(--accent-soft); }
-  .ts-rank rect { fill: var(--bg); stroke: var(--irab-ink); stroke-width: .8; }
+  .ts-rank rect { fill: var(--bg, var(--panel));   /* (v379-BAL) --bg exists only in the reading tints: elsewhere the pill was black */ stroke: var(--irab-ink); stroke-width: .8; }
   .ts-rank text { fill: var(--irab-ink); font-size: 11px; direction: rtl; }
   .ts-rank.ts-rank-ala rect { fill: var(--accent-soft); stroke: var(--accent); }
-  .ts-ta rect { fill: var(--bg); stroke: var(--lvl2); stroke-width: .8; stroke-dasharray: 3 2; }
+  .ts-ta rect { fill: var(--bg, var(--panel)); stroke: var(--lvl2); stroke-width: .8; stroke-dasharray: 3 2; }
   .ts-ta text { fill: var(--lvl2); font-size: 11px; direction: rtl; }
   .ts-num circle { fill: var(--accent); }
   .ts-num text { fill: #fff; font-size: 10px; font-family: var(--ui-font); font-weight: 600; }
@@ -2457,6 +2457,10 @@
   .ts-mushabbah .ts-dot { background: var(--accent); } .ts-bihi .ts-dot { background: var(--lvl3); } .ts-adat .ts-dot { background: var(--irab-ink); } .ts-wajh .ts-dot { background: var(--lvl2); }
   .ts-w { font-family: var(--ar-font); font-size: var(--t-lg); } .ts-w i { color: var(--ink-soft); font-style: normal; }
   .ts-r { display: grid; gap: 1px; } .ts-r .ar { font-family: var(--ar-font); color: var(--irab-ink); font-size: var(--t-md); } .ts-r .x { font-size: var(--t-xs); color: var(--ink-soft); }
+  /* (v379-BAL) the SVG words' own direction and size no longer reach the list rows; the bridge's words keep to their box, the whole sentence stands under it */
+  .ts-list .ts-row { direction: ltr; } .ts-svg .ts-wajh { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+  .mj-svg .ts-word.mj-murw { font-size: 16px; } .mj-svg .ts-wajh.mj-qar { fill: var(--danger); font-size: 14px; }
+  .mj-says { margin: var(--s2) 0; display: grid; gap: var(--s1); font-size: var(--t-sm); line-height: 1.5; } .mj-says > div { display: grid; grid-template-columns: 5.4rem 1fr; gap: var(--s2); align-items: baseline; } .mj-says dt [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); } .mj-says dd { margin: 0; }
   .ts-agree { font-size: var(--t-sm); font-weight: 600; margin: var(--s2) 0; } .ts-agree.ok { color: var(--ok); } .ts-agree.bad { color: var(--danger); }
   /* ---- the DABT lab: the engine writes the endings; every word wears the colour of its source ---- */
   .conj-lab textarea { font-family: var(--ar-font); font-size: 1.35rem; line-height: 1.9; text-align: right; direction: rtl;
@@ -3966,6 +3970,24 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 .easy379 { margin: 0 0 var(--s3); text-align: center; font: 500 var(--t-md)/1.55 var(--ui-font); color: var(--ink-soft); }
 @media (prefers-reduced-motion: no-preference) { .fx376 .il-pics button.right { animation: hit376 var(--dur-slow) var(--ease); } }
 /* ==== v379-BEG END ==== */
+/* ==== v379-BAL BEGIN · the likeness steps: the first steps' screen (v379-BEG), with a sentence's parts marked by colour and by a line of its own shape */
+.lk379 .il-w { font-size: 2.4rem; line-height: 1.75; } .lk379 .il-g { font-size: var(--t-md); }
+.lk-thing, .lk-tool, .lk-image, .lk-point { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: .34em; text-decoration-skip-ink: none; }
+.lk-thing { text-decoration-color: var(--ok); } .lk-image { text-decoration-color: var(--accent); text-decoration-style: double; } .lk-tool { text-decoration-color: var(--gold); text-decoration-style: wavy; text-decoration-thickness: 2px; } .lk-point { text-decoration-color: var(--ink-soft); text-decoration-style: dashed; }
+.lk-key { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.5; color: var(--ink-soft); } .lk-key > span { white-space: nowrap; } .lk-key [lang="ar"] { font-size: 1.35em; color: var(--ink); }
+.lk-two { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); width: 100%; max-width: 320px; margin: 0 auto; direction: rtl; } .lk-mid { font: 400 2.2rem/1.5 var(--ar-font); color: var(--ink-soft); }
+.lk-plain { margin: var(--s4) 0 0; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--t-md); line-height: 1.5; } .lk-plain b { display: block; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); }
+.il379 .opts.lk-ws.lk-tx button { padding: var(--s3) var(--s4); font: 500 var(--t-md)/1.45 var(--ui-font); text-align: start; } .il379 .opts.lk-ws:not(.lk-tx) button { padding-inline: var(--s2); }
+.il379 .opts.lk-four { display: grid; grid-template-columns: repeat(3, 1fr); } .lk-four .lk-long { grid-column: 1 / -1; order: 1; }
+.lk-names { list-style: none; margin: var(--s2) 0 0; padding: 0; } .lk-names li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s3); min-height: 48px; border-bottom: 1px solid var(--line); } .lk-names li.later { border-bottom-style: dashed; color: var(--ink-soft); }
+.lk379 .lk-names [lang="ar"] { font-size: 1.35rem; line-height: 1.6; } .lk-nt b { font: 600 var(--t-md)/1.4 var(--ui-font); } .lk-nt small { display: block; font-size: var(--t-sm); line-height: 1.4; } .lk379 :is(.il-w:has(~ .lk-names)) { font-size: 1.9rem; }
+.lk-bk { margin: var(--s3) 0; font-size: var(--t-sm); line-height: 1.5; } .lk-bk p { margin: 0; } .lk379 .lk-bk p[lang="ar"] { font: 400 1.3rem/1.65 var(--ar-font); } .lk-bk small { display: block; font-size: var(--t-sm); color: var(--ink-soft); }
+.lk-did { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s2); font-size: var(--t-md); line-height: 1.5; } .lk-did li { display: flex; align-items: center; gap: var(--s2); } .lk-did svg { flex: none; width: 18px; height: 18px; color: var(--ok); } .lk-hard { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s3); }
+.lk379 .il-st .il-w { font-size: 1.9rem; } .lk-q { border-style: dashed; }
+.lk-tr { display: block; margin-top: var(--s2); font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); } .lk-src { margin-top: var(--s4); font-size: var(--t-sm); }
+/* the names screen is longer than the phone: it fades out above the button, so one sees that it goes on; at its end the text stands clear of the fade */
+.lk379:has(.lk-bk) .end-foot376::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 44px; margin-bottom: 1px; background: linear-gradient(to bottom, transparent, var(--panel)); pointer-events: none; } .lk379 .lk-bk { margin-bottom: 40px; }
+/* ==== v379-BAL END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -4497,13 +4519,13 @@ const L = {
         tahqiqDabtTitle:"the engine's dabt beside the stored one", tahqiqDabtHint:"The endings were stripped from this sentence and written back by the rules alone. Red marks a word where the engine's ending differs from the text as authored; a dotted underline is a word the rules left undecided.",
         tahqiqDabtScore:"{a}/{n} endings rebuilt exactly",
         majazTab:"Majaz", majazIntro:"Type a sentence and the engine looks for a word moved off its meaning: the clue the surface carries (a stacked kaf, a place asked, a season that «grows», the books' own pairs) is claimed; a borrowed likeness is only ever offered as a candidate.", majazPh:"a majaz…",
-        majazLbl:"the word moved off its meaning", majazNone:"the engine finds no majaz the surface can point at — that is not a ruling that the words are literal: a majaz whose clue is knowledge of the two things stays unseen", majazHint:"The literal on the right, the intended on the left; the arch is the 'alaqa, the red bar the qarina. Where only knowledge of the two things tells, the engine says candidate.",
+        majazLbl:"the word moved off its meaning", majazNone:"the engine finds no majaz the surface can point at — that is not a ruling that the words are literal: a majaz whose clue is knowledge of the two things stays unseen", majazHint:"The literal on the right, the intended on the left; the arch is the 'alaqa, the red bar the qarina. Where only knowledge of the two things tells, the engine says «possible».",
         majazAgree:"the engine's reading agrees with the authored majaz", majazDisagree:"the engine does NOT read the authored majaz — a question for the author or the engine", majazAuthoredOnly:"authored — the engine finds no surface clue", majazShortlist:"the 'alaqas a mursal may carry:", majazSix:"the six kinds by the sensory and the mental",
         kinayaTab:"Kinaya", kinayaIntro:"Type a sentence and the engine looks for a kinaya by its SHAPE: a quality annexed to a thing (كَثِيرُ الرَّمَادِ), a quality seated on a place or a garment of someone's (الْمَجْدُ بَيْنَ ثَوْبَيْهِ), marks with no head noun, a definition by exclusion. What is MEANT is knowledge — the chapter's own rungs climb the ladder; the engine only names the kind and runs the pronoun test.", kinayaPh:"a kinaya…", kinayaLbl:"the said and the meant", kinayaNone:"the engine finds no kinaya the shape can point at — that is not a ruling that the wording means only what it says: what is meant is knowledge", kinayaHint:"The ladder climbs from the said (foot) over the rungs the chapter names to the meant (top). No rung: a near kinaya; rungs: a far one, and Sakkaki's name follows their count. A pronoun folded into the wording is lit.", kinayaAgree:"the engine's reading agrees with the authored kinaya", kinayaDisagree:"the engine does NOT read the authored kinaya — a question for the author or the engine", kinayaAuthoredOnly:"authored — the engine finds no shape", kinayaRung:"rungs", kinayaTibaq:"and the tibaq the surface holds", kinayaCorpus:"the chapters' own kinayas and tibaqs — with their authored rungs", badiLbl:"two contraries in one sentence", badiNone:"no tibaq the surface or the stored table can point at", badiHint:"Two poles: the tibaq of affirmation pairs a stored contrary with its opposite; the tibaq of negation is one word denied and affirmed. Two nouns, two verbs, two particles, or one of each.", badiAgree:"the engine's reading agrees with the authored tibaq", badiDisagree:"the engine does NOT read the authored tibaq", badiAuthoredOnly:"authored — the pair is not in the engine's table", taqdirBtn:"the taqdir — the words the sentence carries unwritten: the concealed pronoun, the estimated governor, the dropped mudaf", doorsLbl:"the doors of the bayan this sentence opens", ghostLegend:"dashed: a word the i'rab restores — never written on the page", majazSixHint:"Which of the three — the lent word's thing, the thing meant, the jamiʿ — is sensed and which is reasoned? Tap a cell to read its aya in the engine.",
         badiLbl:"the figures of the badiʿ, as the engines read them", badiCount:"counterparts", badiTab:"Badiʿ",
         badiIntro:"Type a sentence and the badiʿ engines read its figures: the figures of MEANING off the surface and the stored tables (the tibaq, the muqabala, muraʿat al-nazir, tashabuh al-atraf, the irsad, the muzawaja, the ʿaks, the rujuʿ; the mushakala, the tawriya, the istikhdam and the summed laff wa-nashr take their word from a chapter's frame), the figures of WORDING by letter comparison (the jinas) and by the pausal letter (the sajʿ).",
         badiPh:"e.g. يُحْيِي وَيُمِيتُ", badiSeedsMeaning:"the figures of meaning — seeds", badiSeedsJinas:"the jinas — seeds", badiSeedsSaj:"the sajʿ — seeds",
-        jinasLbl:"two words alike in sound, letter by letter", jinasNone:"no jinas the letters can show", jinasHint:"The upper row is the first word, the lower the second; a lit cell is a shared letter, a marked cell the letter that differs. The kind is what the letters say — complete, vowels-only, one letter more, one letter changed (near or far), reversed — and the ishtiqaq is what the roots say.",
+        jinasLbl:"two words alike in sound, letter by letter", jinasNone:"the engine finds no jinas here. One word used in two senses, and a jinas made of two words, it mostly cannot see", jinasMay:"possible: the letters fit, the meaning is for you to weigh", jinasNear:"Alike in letters. Whether it is a jinas, the meaning decides (it asks for two meanings, close to each other):", jinasHint:"The upper row is the first word, the lower the second; a lit cell is a shared letter, a marked cell the letter that differs. The kind is what the letters say — complete, vowels-only, one letter more, one letter changed (near or far), reversed — and the ishtiqaq is what the roots say.",
         jinasMore:"…and {n} more pairs of one root (the ishtiqaq the prose lives on)", jinasRoot:"root",
         sajLbl:"prose that agrees at the pause", sajNone:"no clauses agreeing at the pause", sajHint:"The clauses are cut where a joined verb, a joined particle or a fresh mubtada opens; each clause's last word is ringed, and the rhyme letter is lifted out. The kind follows the wazn of the two fawasil; the length note follows the Talkhis: equal clauses are the finest, a longer second is allowed, a much shorter second is held ugly.", sajTwo:"two letters agree",
         learnTab:"Learning", learnIntro:"Everything else in the Atolye is an exact rule. What stands here is STATISTICAL — learned from the stories themselves — and is measured against a held-out slice before it may speak. Wherever it does, the 🧠 badge says so.",
@@ -4949,13 +4971,13 @@ const L = {
         tahqiqDabtTitle:"motorun zabtı, kayıtlı zabtın yanında", tahqiqDabtHint:"Bu cümlenin sonları silindi ve yalnız kaidelerle geri yazıldı. Kırmızı, motorun sonunun metnin yazıldığı hâlinden ayrıştığı kelimedir; noktalı çizgi kaidelerin kararsız bıraktığı kelime.",
         tahqiqDabtScore:"{n} sondan {a}'i tam olarak yeniden kuruldu",
         majazTab:"Mecaz", majazIntro:"Bir cümle yazın; motor mânâsından kaydırılmış kelimeyi arar: yüzeyin taşıdığı karîne (üst üste kâf, sorulan bir yer, «bitiren» bir mevsim, kitapların kendi çiftleri) iddia edilir; ödünç alınmış bir benzetme yalnız aday olarak sunulur.", majazPh:"bir mecaz…",
-        majazLbl:"mânâsından kaydırılmış kelime", majazNone:"motor, yüzeyin işaret edebileceği bir mecaz bulmuyor — bu, sözün hakikat olduğu hükmü değildir: karînesi iki şeyin bilgisi olan mecaz görünmez kalır", majazHint:"Sağda hakikat, solda murâd; kemer alâka, kırmızı çizgi karînedir. Yalnız iki şeyin bilgisinin söyleyebildiği yerde motor aday der.",
+        majazLbl:"mânâsından kaydırılmış kelime", majazNone:"motor, yüzeyin işaret edebileceği bir mecaz bulmuyor — bu, sözün hakikat olduğu hükmü değildir: karînesi iki şeyin bilgisi olan mecaz görünmez kalır", majazHint:"Sağda hakikat, solda murâd; kemer alâka, kırmızı çizgi karînedir. Yalnız iki şeyin bilgisinin söyleyebildiği yerde motor «olabilir» der.",
         majazAgree:"motorun okuyuşu müellifin mecazıyla uyuşuyor", majazDisagree:"motor müellifin mecazını OKUMUYOR — müellife yahut motora bir soru", majazAuthoredOnly:"müellif yazmış — motor yüzeyde karîne bulamıyor", majazShortlist:"mürselin taşıyabileceği alâkalar:", majazSix:"hissî ve aklî itibariyle altı kısım",
         kinayaTab:"Kinâye", kinayaIntro:"Bir cümle yazın; motor kinâyeyi ŞEKLİNDEN arar: bir şeye muzâf bir vasıf (كَثِيرُ الرَّمَادِ), birinin mekânına yahut elbisesine oturtulmuş bir vasıf (الْمَجْدُ بَيْنَ ثَوْبَيْهِ), mevsûfsuz alâmetler, hasr yoluyla bir tarif. KASTEDİLEN bilgidir — merdiveni bölümün kendi basamakları çıkar; motor yalnız kısmı söyler ve zamir testini yapar.", kinayaPh:"bir kinâye…", kinayaLbl:"söylenen ve kastedilen", kinayaNone:"motor, şeklin işaret edebileceği bir kinâye bulmuyor — bu, sözün yalnız söylediğini kastettiği hükmü değildir: kastedilen bilgidir", kinayaHint:"Merdiven söylenenden (alt) bölümün adlandırdığı basamaklardan kastedilene (üst) çıkar. Basamak yoksa yakın kinâye; varsa uzak, ve Sekkâkî'nin adı sayıyı izler. Söze katlanmış zamir yakılır.", kinayaAgree:"motorun okuyuşu müellifin kinâyesiyle uyuşuyor", kinayaDisagree:"motor müellifin kinâyesini OKUMUYOR — müellife yahut motora bir soru", kinayaAuthoredOnly:"müellif yazmış — motor bir şekil bulamıyor", kinayaRung:"basamak", kinayaTibaq:"ve yüzeyin taşıdığı tıbâk", kinayaCorpus:"bölümlerin kendi kinâye ve tıbâkları — müellifin basamaklarıyla", badiLbl:"bir cümlede iki zıt", badiNone:"yüzeyin yahut yerleşik tablonun işaret edebileceği bir tıbâk yok", badiHint:"İki kutup: îcâb tıbâkı yerleşik bir zıddı karşıtıyla eşler; selb tıbâkı bir kelimenin nefyedilip isbat edilmesidir. İki isim, iki fiil, iki harf yahut birer tane.", badiAgree:"motorun okuyuşu müellifin tıbâkıyla uyuşuyor", badiDisagree:"motor müellifin tıbâkını OKUMUYOR", badiAuthoredOnly:"müellif yazmış — çift motorun tablosunda yok", taqdirBtn:"takdir — cümlenin yazmadan taşıdığı kelimeler: gizli zamir, takdîrî âmil, düşen muzâf", doorsLbl:"bu cümlenin açtığı beyan kapıları", ghostLegend:"kesik çizgili: i'râbın geri koyduğu, sayfaya hiç yazılmayan kelime", majazSixHint:"Üçünden — ödünç kelimenin şeyi, kastedilen, câmi — hangisi hissî, hangisi aklî? Bir hücreye dokun, âyetini motorda oku.",
         badiLbl:"bedî' sanatları, motorların okuduğu gibi", badiCount:"mukâbil", badiTab:"Bedî'",
         badiIntro:"Bir cümle yazın; bedî' motorları sanatlarını okur: MÂNEVÎ sanatlar yüzeyden ve yerleşik tablolardan (tıbâk, mukâbele, mürâât-ı nazîr, teşâbüh-i etrâf, irsâd, müzâvece, aks, rücû; müşâkele, tevriye, istihdâm ve icmâlî leff ü neşr kelimesini bir bâbın çerçevesinden alır), LAFZÎ sanatlar harf karşılaştırmasıyla (cinas) ve vakıf harfiyle (seci).",
         badiPh:"örn. يُحْيِي وَيُمِيتُ", badiSeedsMeaning:"mânevî sanatlar — örnekler", badiSeedsJinas:"cinas — örnekler", badiSeedsSaj:"seci — örnekler",
-        jinasLbl:"seste birbirine benzeyen iki lafız, harf harf", jinasNone:"harflerin gösterebileceği bir cinas yok", jinasHint:"Üst sıra birinci kelime, alt sıra ikincisi; yanan hücre ortak harf, işaretli hücre farklı harf. Kısım harflerin söylediğidir — tâm, yalnız hareke, bir harf fazla, bir harf değişik (yakın yahut uzak), ters — iştikâk ise köklerin söylediği.",
+        jinasLbl:"seste birbirine benzeyen iki lafız, harf harf", jinasNone:"motor burada bir cinas bulmuyor. Aynı kelimenin iki ayrı mânâda gelişini ve iki kelimeden kurulan cinası çoğunlukla göremez", jinasMay:"olabilir: harfler uyuyor, mânâyı sen tart", jinasNear:"Harfçe benzer. Cinas olup olmadığına mânâ hükmeder (iki ayrı mânâ ve yakın yer ister):", jinasHint:"Üst sıra birinci kelime, alt sıra ikincisi; yanan hücre ortak harf, işaretli hücre farklı harf. Kısım harflerin söylediğidir — tâm, yalnız hareke, bir harf fazla, bir harf değişik (yakın yahut uzak), ters — iştikâk ise köklerin söylediği.",
         jinasMore:"…ve tek kökten {n} çift daha (nesrin üzerinde yaşadığı iştikâk)", jinasRoot:"kök",
         sajLbl:"vakıfta birleşen nesir", sajNone:"vakıfta birleşen cümle yok", sajHint:"Cümleler atıflı bir fiil, atıflı bir harf yahut yeni bir mübtedâ açıldığında kesilir; her cümlenin son kelimesi halkalanır ve revî harfi dışarı alınır. Kısım iki fâsılanın veznine göre; uzunluk notu Telhîs'e göre: eşit cümleler en güzeli, uzun ikinci câiz, çok kısa ikinci çirkin sayılır.", sajTwo:"iki harf birleşir",
         learnTab:"Öğrenme", learnIntro:"Atölyedeki her şey kesin bir kuraldır. Buradakiler İSTATİSTİKÎDİR — hikâyelerin kendisinden öğrenilmiştir — ve konuşmadan önce ayrılmış bir dilime karşı ölçülür. Konuştukları her yerde 🧠 rozeti bunu söyler.",
@@ -20916,10 +20938,10 @@ function* jumlaGen367(){
     const span = idxs => idxs.map(ix => escapeAttr(rows[ix].w)).join(" ");
     h += `<div class="shart-frame qs-frame"><div class="sf-head"><span class="sf-adat" lang="ar">الْقَصْرُ</span>
       <span class="sf-title">${U.qasrFrame}</span></div>
-      <div class="sf-row"><span class="sf-piece"><small>${U.qasrMaqsur}</small> <b lang="ar" dir="rtl">${span(f.maqsur)}</b></span>
-      <span class="sf-arrow">←</span>
-      <span class="sf-piece"><small>${U.qasrAlayh}</small> <b lang="ar" dir="rtl">${span(f.alayh)}</b></span></div>
-      <p class="vnote">${f.hadd[lang]}</p>${
+      <div class="sf-row">${f.maqsur.length ? `<span class="sf-piece"><small>${U.qasrMaqsur}</small> <b lang="ar" dir="rtl">${span(f.maqsur)}</b></span>
+      <span class="sf-arrow">←</span>` : ""}
+      ${f.alayh.length ? `<span class="sf-piece"><small>${U.qasrAlayh}</small> <b lang="ar" dir="rtl">${span(f.alayh)}</b></span>` : `<span class="sf-piece"><small>${U.qasrAlayh}</small> ${U.qs379Last}</span>`}</div>
+      <p class="vnote">${f.hadd[lang]}</p>${f.route ? `<p class="vnote"><span lang="ar" dir="rtl">${f.route.ar}</span> — ${f.route[lang]}${f.sure === false ? ` <span class="ts-chip mj-guess">${U.ts379May}</span>` : ""}</p>` : ""}${
       f.kind ? `<p class="vnote sf-nukta">✦ ${f.kind.ar} — ${f.kind[lang]}</p>` : ""}
       <p class="vnote">${U.qasrAddr} ${f.addressee.map(x => `${x.ar} — ${x[lang]}`).join(" · ")}</p></div>`;
   });
@@ -20957,6 +20979,13 @@ function* jumlaGen367(){
     h += `<div class="shart-frame wasl-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
       <span class="sf-title">${U.waslFrame}</span></div>${
       f.pieces.length ? `<div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">←</span>`)}</div>` : ""}
+      <p class="vnote">${f.doctrine[lang]}</p></div>`;
+  });
+  /* (v379-BAL) how firmly the statement is said: the emphases, counted */
+  KhabarEngine379.read(rows).forEach(f => {
+    const piece = p => `<span class="sf-piece"><small>${p.lbl[lang]}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[p.idx].w)}</b> <span class="sf-n">#${p.idx + 1}</span></span>`;
+    h += `<div class="shart-frame wasl-frame kh379"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+      <span class="sf-title">${ui().kh379Frame}</span></div><div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">+</span>`)}</div>
       <p class="vnote">${f.doctrine[lang]}</p></div>`;
   });
   const rough = roughGloss(rows, lang);
@@ -39132,7 +39161,7 @@ class TashbihEngine {
   static BALIGH = new Set(["حاتم", "مسك", "دينار", "دنانير", "عنم", "لجين", "لؤلؤ", "برد", "اقاح", "أقاح", "اقاحي", "فضة", "ياقوت", "در", "درر", "جوهر", "غزال", "ظبي", "طود",
     "اسد", "أسد", "بحر", "بدر", "قمر", "شمس", "نور", "سيف", "غيث", "جبل", "ليث", "نجم", "ذهب", "ورد", "حرير", "ملح", "سراج", "روضة", "غول", "طود", "ظلمة", "شيطان", "ملك", "ثعلب", "ذئب", "كلب", "حمار", "بغل", "فرس", "سبع"]);
   static LBL = {
-    mushabbah: { ar: "الْمُشَبَّهُ", en: "the mushabbah — what is likened", tr: "müşebbeh — benzetilen" },
+    mushabbah: { ar: "الْمُشَبَّهُ", en: "the mushabbah — what is likened", tr: "müşebbeh — benzeyen" },
     bihi:      { ar: "الْمُشَبَّهُ بِهِ", en: "the mushabbah bihi — what it is likened to", tr: "müşebbehün bih — kendisine benzetilen" },
     adat:      { ar: "أَدَاةُ التَّشْبِيهِ", en: "the adat — the tool of likening", tr: "teşbih edatı" },
     wajh:      { ar: "وَجْهُ الشَّبَهِ", en: "the wajh al-shabah — the shared meaning", tr: "vech-i şebeh — ortak mânâ" },
@@ -39666,6 +39695,7 @@ class TashbihEngine {
         frames.push({ adat: null, adatKind: null, adatText: "", mushabbah: cluster(mAt).filter(j => j < i), bihi: cluster(i), wajh: wajhAfter(Math.max(...cluster(i)), cluster(mAt)) || [] });
       }
     }
+    this.weigh379(rows, frames, { k, rule, isNoun, isVerb, cluster });   /* (v379-BAL) */
     frames.forEach(f => {
       f.mursal = f.adat !== null && f.adatKind !== "tashabuh"; f.mufassal = f.wajh.length > 0;
       f.baligh = !f.mursal && !f.mufassal && !["idafa", "mafulMutlaq"].includes(f.adatKind || "");
@@ -39706,6 +39736,58 @@ class TashbihEngine {
     if (sep.length >= 2 && !frames.some(f => f.taaddud === "malfuf")) sep.forEach(f => { if (!f.taaddud) f.taaddud = "mafruq"; });
     return frames;
   }
+  /* ==== v379-BAL: WHAT IS A LIKENING, AND HOW SURE ==== The rules, each from its book:
+     · the tool is a letter, a noun or a verb by which the likeness is reached — «اسما كان أو فعلا أو حرفا» (al-Dasūqī 3:145): the kāf, كأن, مثل and their kin. Where the parts cannot be read off the words
+       (verse, bare script), the spoken tool still says «a likening»: a LOOSE frame gives the tool and the word after it and leaves the likened thing to the reader;
+     · كأن is of likening where its predicate is a thing (كأن زيدا أسد); where it is a doing the older view hears doubt in it, and it may be mere supposing in both («وللشك إذا كان مشتقا … والحق أنه قد
+       يستعمل للظن», al-Isfarāyīnī, al-Aṭwal 2:176): so كأن is sure only before a thing;
+     · «وقد يذكر فعل ينبئ عنه» — علمت for the near, حسبت for the far (al-Subkī 2:69): a verb of the heart tells of a likening only when its second object is a THING. «جعل فوقهم سحابا», «يعلمون الناس السحر» are none;
+     · تمر مر السحاب: the tool dropped, the maṣdar annexed. «يقرض قرضا حسنا» is a maṣdar described, no likening;
+     · نحو after a verb of going is «towards», مثل ما / مثل أن say «the same as».
+     What fails its rule is not said at all. `sure` true: tool, image and likened thing all read. false: possible. Off-switch: TashbihEngine.WEIGH379 = false. */
+  static WEIGH379 = true;
+  static OWNED379 = new Set(["ظلمة", "نور", "ملح", "ملك", "سيف", "فرس", "كلب", "حمار", "بغل", "سبع", "جبل", "شيطان", "سراج", "ورد", "حرير", "جوهر", "ذئب", "ثعلب", "روضة", "نجم"]);   // annexed, these are most often simply owned: كلب الراعي
+  static weigh379(rows, frames, c){
+    if (!this.WEIGH379) return frames;
+    const { k, rule, isNoun, isVerb, cluster } = c, W = i => rows[i] ? (rows[i].w || "").normalize("NFC") : "", b = i => rows[i] ? this.bare(rows[i].w).replace(/[أإآ]/g, "ا") : "", lem = i => { try { return MajazEngine.lemmaOf(rows[i]); } catch (e) { return this.core(rows[i].w); } };
+    const thing = i => !!rows[i] && isNoun(rows[i]) && (this.BALIGH.has(lem(i)) || this.BALIGH.has(this.core(W(i))) || (() => { try { return IstiaraEngine.HISSI.has(lem(i)); } catch (e) { return false; } })());
+    const root = i => { try { return JinasEngine.rootOf(rows[i]) || ""; } catch (e) { return ""; } };
+    const drop = f => {
+      const i = f.adat, hb = f.bihi.length ? Math.min(...f.bihi) : -1;
+      const im = b(f.bihi.find(j => isNoun(rows[j])) ?? hb); if (/^[وفبلك]?(غير|سوى|بعض|كل)$/.test(im)) return true;                       // «غير مجذوذ» is no image
+      if (f.adat === null && f.mushabbah.length && Math.min(...f.mushabbah) === hb + 1 && MajazEngine.MARK379.test(b(hb + 1).replace(/ى$/, "ي"))) return true;   // أسد شاكي السلاح: the lion's own naʿt, an istiʿāra
+      if (f.baligh && /^و/.test(im) && !/^و/.test(lem(f.bihi[0]).replace(/[أإآ]/g, "ا"))) return true;                                        // «لدينار … ودرهم»: a second item of a list
+      if (f.adatKind === "qulub") { const v = b(i); return !thing(f.bihi.find(j => isNoun(rows[j])) ?? -1) || /^[وف]?(ي|ت|ن|ا)?(ُ)?علمون?$/.test(v) && /عَ?لِّ|عَلَّ/.test(W(i)) || rows.slice(Math.max(...f.mushabbah, i) + 1, hb).some(x => (x.kind || "") === "particle"); }
+      if (f.adatKind === "ism") { if (/^[وف]?نحو$/.test(b(i))) return k(i) !== "raf"; return /^(ما|ان|من|ذلك|هذا|ذا)$/.test(b(i + 1)); }
+      if (f.adatKind === "mafulMutlaq" || f.masdarAt !== undefined) { const m = f.masdarAt ?? -1; return /ً|اً/.test(W(m)) || /ً/.test(W(hb)) || (!/^ال/.test(b(hb)) && /ا$/.test(b(hb)) && !/[ِ]/.test(W(hb))); }
+      if (f.adatKind === "idafa") return this.OWNED379.has(lem(f.bihi[0])) || this.OWNED379.has(this.core(W(f.bihi[0])));
+      return false; };
+    for (let q = frames.length - 1; q >= 0; q--) if (drop(frames[q])) frames.splice(q, 1);
+    // ---- the loose frames: the tool is spoken, the parts are not all read
+    const taken = i => frames.some(f => f.adat === i || f.masdarAt === i || f.bihi.includes(i)), LT = JinasEngine.LIGHT379, add = (o, bi) => { if (bi >= rows.length || !rows[bi]) return; frames.push(Object.assign({ adat: null, adatKind: "harf", adatText: "", mushabbah: [], bihi: [bi], wajh: [], loose: true }, o)); };
+    const known = w => { try { return !!DabtEngine.lex(w); } catch (e) { return false; } };
+    const cites = rows.some((r, j) => /^[وف]?[بلك]?(ال|لل)?(تسمية|مرسل|مجاز|اسم|قسم|نوع|ضرب|شرط|صفة|باب|حكم|لفظ|قوله|قولك|يسمى|تشبيه)$/.test(b(j)));   // the kāf of an example in a book of rules: «فالمرسل كاليد في النعمة»
+    // the tool words named, not used («أداة التشبيه الكاف وكأن ومثل»); and the kāf of example: it opens the words with nothing before it to be likened, or a list of three and more hangs on it («فالواحد الحسي كالحمرة والخفاء وطيب …»)
+    const names = rows.some((r, j) => /^[وف]?(الكاف|اداة|أداة|ادوات|أدوات)$/.test(b(j)));
+    const example = i => { if (i === 0) return true; let n = 0; for (let k = i + 1; k < rows.length && k <= i + 9; k++) if (/^و(ال)?..+/.test(b(k)) && isNoun(rows[k])) n++; return n >= 2; };
+    for (let i = 0; i < rows.length && !names; i++) { if (taken(i)) continue; const x = b(i), nx = b(i + 1);
+      if (/أ/.test(this.bare(W(i))) && /^[وف]?كان(ما|ني|نا|ه|ها|هم|هن|هما|ك|كم|كن)?$/.test(x)) { const pr = !/^[وف]?كان(ما)?$/.test(x); let j = i + 1; while (rows[j] && (rows[j].kind || "") === "particle" && j < i + 3) j++; add({ adat: i, adatText: /ما$/.test(x) ? "كَأَنَّمَا" : "كَأَنَّ", mushPron: pr }, j); continue; }
+      const kf = W(i).match(/^([وف][ً-ٰ]?)?ك[ً-ٰ]?(.+)$/); if (kf && !cites && !/^ك[ُِ]/.test(W(i).replace(/^[وف][ً-ٰ]?(?=ك)/, ""))) { const rest = kf[2], rb = this.bare(rest), al = /^ال../.test(rb);
+        if (rb.length >= 3 && !/^(ما|ذا|ذلك|ذا|ل|لا|ان)/.test(rb.replace(/^[أإ]/, "ا")) && !LT.has(rb.replace(/^ال/, "")) && !isVerb(rows[i]) && !this.CATEGORY.test(rb) && !/^(قول|بيت|حديث|مثال|تاب|لام|لمة|ثير|بير|ريم|اذب|اتب|افر|تف|رسي|سب)/.test(rb) && (al ? !/^[وف]?ال?ك/.test(rb) : known(rest) && !known(kf[1] ? W(i).slice(kf[1].length) : W(i)) || /^مثل/.test(rb)))
+          { if (/^مثل/.test(rb) || !example(i)) add({ adat: i, adatText: "كَ" }, /^مثل/.test(rb) ? i + 1 : i); continue; } }
+      if (/^[وف]?مثل$/.test(x) && !/مَثَل/.test(W(i)) && rows[i + 1] && !/^(ما|ان|من|ذلك|هذا|ذا|الذي|الذين)$/.test(nx) && isNoun(rows[i + 1]) && !rows[i + 1].pk) { add({ adat: i, adatKind: "ism", adatText: W(i) }, i + 1); continue; }
+      if (/^[وف]?كما$/.test(x) && rows[i + 1] && isVerb(rows[i + 1]) && root(i + 1) && rows.some((r, j) => j < i && (isVerb(r) || isNoun(r)) && root(j) === root(i + 1))) { add({ adat: i, adatText: "كَمَا" }, i + 1); continue; }   // نثرتهم … كما نثرت فوق العروس الدراهم
+      if (isVerb(rows[i]) && !/^(ان|انه|انها|انهم|ما|ام|لو)$/.test(nx) && /^[وف]?(ت|ي|ن|ا)?(خال|خلت|خلته|خلتها|تخال|يخال|اخال|حسبت|حسبته|حسبتها|تحسبه|تحسبها|تحسبهم|يحسبه|يحسبها|يحسبهم)$/.test(x)) { let j = i + 1; while (rows[j] && !(j > i + 1 && isNoun(rows[j]) && (thing(j) || /ا$/.test(b(j)) || /ً/.test(W(j))))) j++; if (rows[j] && j <= i + 4) add({ adat: i, adatKind: "qulub", adatText: W(i), qulubNear: false }, j); continue; }
+      // the maṣdar of an earlier word of doing, annexed: رقصت … رقص القلوص; يصعدن … صعود البرق
+      if (isNoun(rows[i]) && !/^[وف]?[بلك]?ال/.test(x) && !/ً|ا$/.test(W(i)) && !BadiEngine.enc(rows[i]) && x.length >= 2 && !fusedJ(i) && rows[i + 1] && /^ال/.test(b(i + 1)) && isNoun(rows[i + 1]) && root(i).length >= 3 && !LT.has(lem(i)) && rows.some((r, j) => j < i && i - j <= 6 && isVerb(r) && root(j) === root(i)) && (() => { try { return DabtEngine.masdarShape(rows[i].w) || /masdar/.test(String(((DabtEngine.lex(rows[i].w) || {}).gloss || {}).en || "")); } catch (e) { return false; } })()) { add({ adatKind: "mafulMutlaq", masdarAt: i }, i + 1); continue; }
+      // «ما أنت إلا البدر»: the restriction, then a stock image
+      if (/^الا$/.test(x) && thing(i + 1) && !fusedJ(i + 1) && rows.slice(0, i).some(r => /^[وف]?(ما|ان|هل|ليس|ليست|لست)$/.test(this.bare(r.w).replace(/[أإآ]/g, "ا"))) && !rows.slice(Math.max(0, i - 3), i).some(isVerb)) add({ adatKind: null }, i + 1);
+    }
+    function fusedJ(q){ try { return QawaidEngine.fused(rows[q]) || !!rows[q].afterJarr; } catch (e) { return false; } }
+    frames.forEach(f => { if (f.loose) { f.sure = false; return; } const j = f.bihi.find(q => isNoun(rows[q])), kn = /^كَأَنّ/.test(f.adatText || "");
+      f.sure = !!f.bihi.length && (f.mushabbah.length > 0 || !!f.mushPron) && !f.tamthilPossible && ["harf", "masdar", "shabbaha", "ism", null].includes(f.adatKind) && (!kn || thing(j ?? -1)) && (f.adatKind !== null || thing(j ?? -1)); });
+    return frames; }
+  /* ==== end v379-BAL ==== */
   static readText(text){
     let rows = []; try { rows = SentenceAnalyzer.analyze((text || "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim()) || []; } catch (e) { rows = []; }
     return { rows, frames: this.read(rows) };
@@ -39733,9 +39815,11 @@ class TashbihEngine {
                   "النَّحْوُ فِي الْكَلَامِ كَالْمِلْحِ فِي الطَّعَامِ", "كَأَنَّ النُّجُومَ بَيْنَ دُجَاهَا سُنَنٌ لَاحَ بَيْنَهُنَّ ابْتِدَاعٌ", "تَشْبِيهُ الْحُجَّةِ بِالشَّمْسِ", "شُبِّهَتِ السُّنَّةُ بِالنُّورِ"];
 }
 // the diagram: the two ends as boxes, the adat as the arc between them, the wajh beneath
+// (v379-BAL) a kāf written onto the image's word is the TOOL and not part of the image: «كَالْمَدِينَةِ» is shown as «كَ» and «الْمَدِينَةِ», as the course teaches it. The frame's indices stay as they are
+function tashbihWords379(rows, f, idx){ return idx.map(j => { const w = (rows[j] && rows[j].w || "").normalize("NFC"); return j === f.adat && f.adatText === "كَ" ? w.replace(/^(?:[وف][\u064B-\u0652]*)?ك[\u064B-\u0652]*(?=[\u0621-\u064A])/, "") : w; }).join(" "); }
 function tashbihSvg(rows, f, lang){
   const E = escapeAttr, L = TashbihEngine.LBL;
-  const txt = idx => idx.length ? idx.map(j => (rows[j].w || "").normalize("NFC")).join(" ") : "—";
+  const txt = idx => idx.length ? tashbihWords379(rows, f, idx) : "—";
   const mush = txt(f.mushabbah), bihi = txt(f.bihi), wajh = f.wajh.length ? txt(f.wajh) : "";
   const adat = f.adat !== null ? f.adatText : "";
   const W = 560, H = 200;
@@ -39767,6 +39851,7 @@ function tashbihHtml(rows, opts){
     + (f.taaddud && L[f.taaddud] ? `<span class="ts-chip ts-shape-chip"><span lang="ar">${L[f.taaddud].ar}</span> ${E((L[f.taaddud][lang] || L[f.taaddud].en).split(" — ")[1] || "")}</span>` : "")
     + (f.tamthil ? `<span class="ts-chip ts-shape-chip"><span lang="ar">${L.tamthil.ar}</span> ${E((L.tamthil[lang] || L.tamthil.en).split(" — ")[1] || "")}</span>` : "");
   // the wajh's divisions the SURFACE cannot settle — printed as a shortlist, with the note
+  const may = f => f.sure === false ? `<p class="ts-may"><span class="ts-chip mj-guess">${u.ts379May}</span> ${f.loose ? u.ts379Loose : u.ts379Weigh}</p>` : "";   /* (v379-BAL) */
   const wajhDoc = () => `<div class="ts-doc"><div class="qw-head"><span lang="ar" class="ar">أَقْسَامُ وَجْهِ الشَّبَهِ</span> ${u.tsDocTitle}</div>
     <p class="ref-intro">${u.tsDocHint}</p>
     <ul class="ts-doclist">${TashbihEngine.WAJH_DOC.map(d => `<li><span lang="ar" class="ar">${d.ar}</span><span class="x">${E(d[lang] || d.en)}</span></li>`).join("")}</ul>
@@ -39783,12 +39868,12 @@ function tashbihHtml(rows, opts){
   const agree = o.sen ? TashbihEngine.agree(o.sen, frames) : null;
   const rows2 = f => [["mushabbah", f.mushabbah], ["bihi", f.bihi], ["adat", f.adat === null ? [] : [f.adat]], ["wajh", f.wajh]].map(([key, idx]) => `<li class="ts-row ts-${key}">
       <span class="ts-dot" aria-hidden="true"></span>
-      <span class="ts-w" lang="ar" dir="rtl">${idx.length ? E(f.text(idx)) : "<i>—</i>"}</span>
+      <span class="ts-w" lang="ar" dir="rtl">${idx.length ? E(key === "adat" && f.adatText === "كَ" ? "كَ" : tashbihWords379(rows, f, idx)) : "<i>—</i>"}</span>
       <span class="ts-r"><span class="ar" lang="ar">${L[key].ar}</span><span class="x">${E(L[key][lang] || L[key].en)}${key === "adat" && f.adatKind ? ` · <span lang="ar">${L[f.adatKind].ar}</span>` : ""}</span></span>
     </li>`).join("");
   const note = GRAMMAR["arkan-al-tashbih"] ? `<button class="qw-note" data-note="arkan-al-tashbih" title="${E(T(GRAMMAR["arkan-al-tashbih"].title))}">§</button>` : "";
   return `<div class="tashbih"><div class="qw-head"><span lang="ar" class="ar">أَرْكَانُ التَّشْبِيهِ</span> ${u.tashbihLbl} ${note}</div>
-    ${frames.map(f => `<div class="ts-frame">${tashbihSvg(rows, f, lang)}<div class="ts-kinds">${kinds(f)}</div><ul class="ts-list">${rows2(f)}</ul></div>`).join("")}
+    ${frames.map(f => `<div class="ts-frame">${f.loose ? "" : tashbihSvg(rows, f, lang)}${may(f)}${f.loose ? "" : `<div class="ts-kinds">${kinds(f)}</div>`}<ul class="ts-list">${rows2(f)}</ul></div>`).join("")}
     ${agree ? `<p class="ts-agree ${agree.ok ? "ok" : "bad"}">${agree.ok ? u.tashbihAgree : u.tashbihDisagree}</p>` : ""}
     <p class="ref-intro">${u.tashbihHint}</p>${o.always ? wajhDoc() : ""}</div>`;
 }
@@ -39827,6 +39912,73 @@ class MajazEngine {
     { head: /^نهر$/, pred: /^(جار|جاري)$/, alaqa: "makaniyya", haqiqa: { en: "the river-bed itself runs", tr: "nehir yatağının kendisi akar" }, murad: { en: "the water runs IN the river — «جَرَى مَاءُ النَّهْرِ»", tr: "nehirde su akar — «جَرَى مَاءُ النَّهْرِ»" } },
     { verb: /^بنى$/, fail: /^(امير|أمير)$/, alaqa: "sababiyyaAqli", haqiqa: { en: "the commander built it with his own hands", tr: "emîr onu kendi eliyle yaptı" }, murad: { en: "the workmen built it BECAUSE the commander ordered — «بَنَتِ الْفَعَلَةُ الْمَدِينَةَ بِسَبَبِ أَمْرِ الْأَمِيرِ»", tr: "emîr emrettiği İÇİN işçiler yaptı — «بَنَتِ الْفَعَلَةُ الْمَدِينَةَ بِسَبَبِ أَمْرِ الْأَمِيرِ»" } },
   ];
+  /* ==== v379-BAL: THE ISTIʿARA ASKS FOR ITS PROOF ==== A lion in a story is a lion. The Talkhīṣ: an istiʿāra needs a qarīna that keeps the word from its own meaning, and in a verb «مدار قرينتها … على
+     الفاعل؛ نحو: نطقت الحال بكذا، أو المفعول؛ نحو: قتل البخل وأحيا السماحا» (al-Subkī 2:173). So
+     (a) a stock image (أسد, بدر, بحر …) stays only where a deed or a mark OF PEOPLE stands on it: أسدا يرمي, أسد شاكي السلاح, بدر يزور; where the sentence spells the likeness out it is a tashbīh, not this;
+     (b) a verb of living beings whose doer has no life in it (ضحك الروض, بكت السماء), and a verb of killing, feeding, clothing, planting whose object is a meaning (قتل البخل);
+     (c) a limb given to time, death, night, a virtue or a vice (يد الدهر, عين الشمس is a name and stays out).
+     All three are POSSIBLE, never sure: a figure of speech is settled by who speaks and to whom. Off-switch: MajazEngine.WEIGH379 = false. */
+  static WEIGH379 = true;
+  /* the books' own mursal examples that PAIRS lacked: [clue, word, how far apart at most, ʿalāqa, meanings]; the word is said only beside its clue. */
+  static MURSAL379 = [
+    [/^(تحرير|اعتاق|اعتق|حرر)$/, /^رقبة$/, 2, "juziyya", { en: "the neck", tr: "boyun" }, { en: "the whole person, the slave set free: a part named for the whole (al-Subkī 2:133)", tr: "insanın tamamı, âzat edilen köle: parça söylenmiş, bütün murat edilmiş (Sübkî 2:133)" }],
+    [/^(انزل|نزل)$/, /^رزق$/, 4, "musabbabiyya", { en: "the provision", tr: "rızık" }, { en: "the rain that brings it: the result named for its cause (al-Sakkākī, Miftāḥ p. 366)", tr: "onu getiren yağmur: netice söylenmiş, sebebi murat edilmiş (Sekkâkî, Miftâh s. 366)" }, /^سماء$/],
+    [/^(اكل|ياكل|ياكلون|تاكلون)$/, /^نارا?$/, 4, "musabbabiyya", { en: "fire", tr: "ateş" }, { en: "the wealth of orphans, which leads to it: the result named for its cause (al-Subkī 2:136)", tr: "ona götüren yetim malı: netice söylenmiş, sebebi murat edilmiş (Sübkî 2:136)" }, /^(بطون|طون|بطن)$/],
+    [/^استعذ$/, /^قرا$/, 3, "musabbabiyya", { en: "you have recited", tr: "okuduğunda" }, { en: "when you WISH to recite: the deed named for the wish that causes it; the proof is the fāʾ of «فاستعذ» (al-Sakkākī, Miftāḥ p. 366)", tr: "okumak İSTEDİĞİNDE: iş söylenmiş, ona sebep olan irâde murat edilmiş; delil «فاستعذ»deki fâ'dır (Sekkâkî, Miftâh s. 366)" }],
+    [/^ابعد$/, /^وجه$/, 2, "juziyya", { en: "the face", tr: "yüz" }, { en: "the whole person: a part named for the whole (Ibn al-Athīr, al-Mathal al-sāʾir 2:73)", tr: "kişinin tamamı: parça söylenmiş, bütün murat edilmiş (İbnü'l-Esîr, el-Meselü's-sâir 2:73)" }, /^الله$/],
+  ];
+  static DEED379 = /^(رمى|خطب|كتب|تكلم|ضحك|ابتسم|تبسم|بسم|بكى|سلم|عانق|قبل|زار|كلم|اعطى|جاد|وهب|لبس|قاتل|طعن|غنى|نطق|وعد|قرا|درس|افتى|حارب|بارز|جادل|علم|سقى|مدح|صلى|حكم|نظم)$/;
+  static MARK379 = /^(شاكي|شاكى|مقذف|باسم|باسمة|زائر|زائرة|ضاحك|ضاحكة|كاتب|خطيب|كريم|جواد|سخي|عالم|فصيح|راكب|لابس|رامي|رام|مسلح|متكلم|ناطق|عانق|كحيل)$/;
+  static HALL379 = /^(حمام|مسجد|مدرسة|مجلس|منبر|سوق|درس|محراب|معركة|قلعة)$/;
+  static SKY379 = /^(شمس|بدر|قمر|هلال|بحر|غيث|كوكب)$/;
+  static HUMAN379 = /^(مشى|زار|شافه|كلم|خاطب|سال|سلم|عانق|صافح|جاد|ضحك|تبسم|ابتسم|قبل|خطب|وعد|لبس|بخل|جفا|هجر)$/;
+  static ALIVE379 = /^(قرى|ضحك|ابتسم|تبسم|بسم|بكى|نطق|تكلم|غنى|رقص|نام|تنفس|شكا|اشتكى|صاح|نادى|خجل|غضب|عانق|همس|سهر|تثاءب|كشر|عض|افترس)$/;
+  static ONTO379 = /^(قتل|احيا|امات|اطعم|سقى|كسا|البس|ذاق|اذاق|اشترى|باع|شرب|اكل|غرس|زرع|بذر|هدم|كسر|عانق|طلق|ذبح|دفن|رضع|حلب|ركب)$/;
+  static NATURE379 = /^(سماء|ارض|روض|روضة|رياض|زهر|زهرة|ازهار|غمام|سحاب|برق|رعد|ريح|رياح|نسيم|ليل|صبح|صباح|فجر|نهار|شمس|بدر|قمر|نجوم|نجم|بحر|نهر|جبل|جبال|قبر|دار|ديار|قلم|سيف|سيوف|رمح|حال|زمان|دهر|ايام|موت|منية|منايا|حرب|دنيا|دمع|عود|كاس|زجاجة|شيب|غصن|اغصان|شجر|شجرة|نور|انوار)$/;
+  static MEANING379 = /^(بخل|كرم|سماح|سماحة|جود|جهل|علم|فقر|غنى|ذل|عز|مجد|هم|هموم|حزن|شوق|هوى|حب|موت|منية|جوع|خوف|باس|عذاب|هدى|ضلالة|ضلال|كفر|ايمان|حق|باطل|صبر|ندى|احسان|عدل|ظلم|فتنة|رجاء|امل|عداوة|حسد|حقد|نوم|امن|مدح|ثناء|معروف)$/;
+  static LIMB379 = /^(دهر|زمان|زمن|ايام|ليالي|ليل|صبح|فجر|صباح|موت|منية|منايا|حوادث|حرب|مجد|هدى|جود|ندى|كرم|عدل|ظلم|ذل|هوى|شوق|حسد|جهل|علم|فتنة|شباب|صبا|شيب|دنيا|حق|باطل|ملام|شك|يقين|سماح|ظلام|دجى|فراق|بين|نوار|زهر|نرجس|روض|ربيع)$/;
+  static weigh379(rows, frames, c){
+    if (!this.WEIGH379) return frames;
+    const { rule, isNoun, isVerb, inTashbih } = c, H = w => String(w || "").replace(/[أإآ]/g, "ا"), W = i => (rows[i].w || "").normalize("NFC");
+    const names = i => { const a = H(this.lemmaOf(rows[i])), b = H(this.core(W(i))), x = b.replace(/(هما|هم|هن|ها|ه|كم|ك|نا|ي)$/, ""); return [a, b, x, x.replace(/ت$/, "ة")]; }, is = (i, re) => !!rows[i] && names(i).some(n => re.test(n));
+    const vl = i => { const a = H(this.bare(rows[i].lemma || "")), b = H(this.bare(W(i))).replace(/^[وف]/, ""); return [a, b.replace(/ت$/, ""), b.replace(/ت$/, "ى"), b.replace(/ا$/, "ى"), b]; }, isV = (i, re) => isVerb(rows[i]) && vl(i).some(n => re.test(n));
+    for (const [clue, word, far, alaqa, haqiqa, murad, also] of this.MURSAL379) rows.forEach((r, i) => {
+      const hit = (j, re) => !!rows[j] && (is(j, re) || vl(j).some(n => re.test(n))); if (!hit(i, word) || frames.some(f => f.word === i)) return;
+      for (let j = Math.max(0, i - far); j <= Math.min(rows.length - 1, i + far); j++) if (j !== i && (word.source === "^قرا$" ? j > i : j < i) && hit(j, clue) && (!also || rows.some((x, k) => k !== i && Math.abs(k - i) <= far && hit(k, also)))) {
+        for (let q = frames.length - 1; q >= 0; q--) if (!frames[q].received && (frames[q].word === j || (frames[q].qarina || []).includes(i))) frames.splice(q, 1);
+        frames.push({ word: i, kind: "mursal", alaqa, qarina: [j], sure: true, received: true, haqiqa, murad }); return; } });
+    const beast = rows.some((r, j) => isV(j, /^(قال|سال|اجاب)$/));                        // the animals of a fable talk: a talking lion is the story's own
+    /* العنقاء is certain only where it is SEEN (رأيت العنقاء); عنقا (a neck, a pace) is another word, and «by the ʿanqāʾ» may be the bird of the tale itself */
+    for (let q = frames.length - 1; q >= 0; q--) { const f = frames[q]; if (f.kind !== "istiara" || !f.sure || !IstiaraEngine.NONEXISTENT.test(this.core(W(f.word))) && !IstiaraEngine.NONEXISTENT.test(this.lemmaOf(rows[f.word]))) continue;
+      if (!/ء/.test(W(f.word))) frames.splice(q, 1); else if (!(f.qarina || []).some(j => isV(j, /^(راى|لقي|صاد|ابصر|اصطاد)$/))) f.sure = false; }
+    for (let q = frames.length - 1; q >= 0; q--) { const f = frames[q]; if (f.kind !== "istiara" || f.tabaiyya || f.sure) continue;
+      if (!TashbihEngine.BALIGH.has(this.lemmaOf(rows[f.word])) && !TashbihEngine.BALIGH.has(this.core(W(f.word)))) continue;
+      const near = [f.word - 2, f.word - 1, f.word + 1, f.word + 2, ...(f.qarina || [])].filter(j => rows[j] && j !== f.word), proof = near.filter(j => isV(j, this.DEED379) || (isNoun(rows[j]) && is(j, this.MARK379)));
+      const at = f.word, home = rows[at - 1] && /^[وف]?(عندي|عندنا|لدي|لدينا|بيتي|بيتنا)$/.test(H(this.bare(W(at - 1)))), place = [1, 2, 3].find(d => rows[at + d] && isNoun(rows[at + d]) && this.HALL379.test(names(at + d)[1]) && rows.slice(at + 1, at + d + 1).some(x => (x.kind || "") === "particle"));   // عندي أسد; رأيت أسدا في الحمام: no lion is kept there
+      if (home) proof.push(at - 1); else if (place) proof.push(at + place);
+      if (!proof.length || beast) { frames.splice(q, 1); continue; }
+      f.qarina = [...new Set(proof)]; }
+    if (beast) return frames;
+    for (let q = frames.length - 1; q >= 0; q--) { const f = frames[q]; if (f.kind !== "aqli") continue;
+      if (/^[وف]?ال/.test(this.bare(W(f.word))) && /َ$/.test(W(f.word))) frames.splice(q, 1);                                                   // نام الليلَ كله: the ending says «time», no doer
+      else if (f.alaqa !== "zamaniyya" && (f.qarina || []).some(j => isV(j, this.ALIVE379)) && is(f.word, this.NATURE379)) frames.splice(q, 1); }     // بكت السماء is read below, as possible
+    const has = i => frames.some(f => f.word === i || (f.qarina || []).includes(i));
+    rows.forEach((r, i) => { if (!isVerb(r) || has(i)) return;
+      const next = [i + 1, i + 2, i + 3].filter(j => rows[j] && isNoun(rows[j]) && !rows[j].pk && !rows.slice(i + 1, j).some(x => ((x.kind || "") === "particle" && !BadiEngine.enc(x) && !/^(علي|الي|عن|من|في|ب|ل|مع)(ه|ها|هم|هن|هما|ك|كم|نا|ي)$/.test(H(this.bare(x.w)).replace(/ى/g, "ي"))) || isVerb(x)) && (j <= i + 2 || (rows[i + 1].kind || "") === "particle"));
+      const doer = next.find(j => is(j, this.NATURE379) && !rows[j].afterJarr && !/[َِ]$/.test(W(j)) && !/^(maful|jarr|zarf|mudafIlayh)$/.test(rule(j))), before = i > 0 && isNoun(rows[i - 1]) && is(i - 1, this.NATURE379) && ["mubtada", "innaIsm", "kanaIsm"].includes(rule(i - 1)) ? i - 1 : undefined, d = isV(i, this.ALIVE379) ? (doer ?? before) : undefined;
+      if (d !== undefined && !has(d)) { frames.push({ word: i, kind: "istiara", alaqa: "mushabaha", qarina: [d], sure: false, tabaiyya: true,
+          haqiqa: { en: "the deed of a living being", tr: "canlı bir varlığın işi" }, murad: { en: "a state of that thing which looks like the deed; the proof is the doer, which has no life", tr: "o şeyin, bu işe benzeyen bir hâli; delil, canı olmayan fâildir" } }); return; }
+      const sky = isV(i, this.HUMAN379) ? next.find(j => is(j, this.SKY379) && !rows[j].afterJarr && !inTashbih(j)) : undefined;
+      if (sky !== undefined && !has(sky)) { frames.push({ word: sky, kind: "istiara", alaqa: "mushabaha", qarina: [i], sure: false,
+          haqiqa: { en: "the thing itself (" + this.bare(W(sky)) + ")", tr: "şeyin kendisi (" + this.bare(W(sky)) + ")" }, murad: { en: "a person likened to it, its name borrowed; the proof is the deed, which people do", tr: "ona benzetilen bir kişi, adı ödünç alınmış; delil, insanların yaptığı bu iştir" } }); return; }
+      if (isV(i, this.ONTO379)) { const o = next.find(j => is(j, this.MEANING379) && !rows[j].afterJarr && !["fail", "naib"].includes(rule(j))); if (o !== undefined && !has(o)) frames.push({ word: i, kind: "istiara", alaqa: "mushabaha", qarina: [o], sure: false, tabaiyya: true,
+          haqiqa: { en: "the deed done to a body", tr: "bir bedene yapılan iş" }, murad: { en: "what is done to a meaning and looks like it; the proof is the object, which is no body", tr: "bir mânâya yapılan, ona benzeyen iş; delil, cismi olmayan mef'ûldür" } }); } });
+    rows.forEach((r, i) => { if (!isNoun(r) || has(i) || !rows[i + 1] || !isNoun(rows[i + 1]) || has(i + 1) || rows[i + 1].pk || /^[وف]?[بلك]?ال/.test(this.bare(W(i))) || /[ًٌٍ]/.test(W(i)) || BadiEngine.enc(r)) return;
+      if (!names(i).some(n => [...this.BODY].some(z => H(z) === n)) || !is(i + 1, this.LIMB379) || /^(راس|وجه|قلب|صدر|نفس|عين)$/.test(names(i)[1]) && /^(ليل|نهار|صبح|شهر|زمان|حق|علم|حرب)$/.test(names(i + 1)[1])) return;   // وجه النهار, عين الحق: names by now
+      frames.push({ word: i + 1, kind: "makniyya", alaqa: "mushabaha", qarina: [i], sure: false,
+        haqiqa: { en: this.bare(W(i + 1)) + " has no " + this.bare(W(i)), tr: this.bare(W(i + 1)) + ": böyle bir uzvu yoktur" }, murad: { en: "it is likened to a living being whose limb is named; the image is hidden, its mark spoken", tr: "uzvu anılan bir canlıya benzetilmiş; müşebbehün bih gizli, alâmeti söylenmiş" } }); });
+    return frames; }
+  /* ==== end v379-BAL ==== */
   static BODY = new Set(["افراس", "أفراس", "فرس", "رواحل", "راحلة", "جناح", "اجنحة", "أجنحة", "مخالب", "مخلب", "انياب", "أنياب", "ريش", "عنان", "سرج",
     "يد", "ايد", "أيد", "عين", "اعين", "أعين", "لسان", "السن", "ألسن", "اصابع", "أصابع", "اصبع", "أصبع", "انامل", "أنامل", "راس", "رأس", "وجه", "قدم", "رجل", "جناح", "مخلب", "ناب", "ظفر", "اظفار", "أظفار", "كف", "عنق", "قلب", "صدر", "فم", "اذن", "أذن", "ذراع", "ساق"]);
   // the received mursal pairs — the books' own examples, each with its 'alaqa
@@ -40061,6 +40213,7 @@ class MajazEngine {
           murad: { en: "a thing of the hidden bihi's, affirmed for the mushabbah — no reality by sense or reason", tr: "gizli bihe ait bir şey, müşebbeh için isbat edilmiş — hissen ve aklen gerçekliği yok" } });
       });
     });
+    this.weigh379(rows, frames, { rule, isNoun, isVerb, inTashbih });   /* (v379-BAL) */
     frames.forEach(f => { f.text = idx => idx.map(j => (rows[j].w || "").normalize("NFC")).join(" "); });
     try { IstiaraEngine.annotate(rows, frames, d); } catch (e) {}
     return frames;
@@ -40101,6 +40254,10 @@ class MajazEngine {
 }
 // the bridge: the literal on the right, the intended on the left, the 'alaqa as the arch between,
 // the qarina as the bar under the literal
+// (v379-BAL) what fits the bridge's box: the first clause, in at most three lines of 22 letters; the whole sentence is printed under the drawing (majazSays379)
+function majazShort379(s){ const out = [""]; for (const w of String(s).split(/ — |; |, /)[0].split(" ")) { const k = out.length - 1; if (!out[k] || (out[k] + " " + w).length <= 22) out[k] = (out[k] + " " + w).trim(); else out.push(w); } if (out.length > 3) { out.length = 3; out[2] = out[2].slice(0, 20) + "…"; } return out; }
+function majazSays379(f, h, lang){ const E = escapeAttr, L = MajazEngine.LBL, haq = (h && h.haqiqa) || f.haqiqa || {}, mur = (h && h.murad) || f.murad || {};
+  return `<dl class="mj-says">${[[L.haqiqa, haq], [L.murad, mur]].filter(([, x]) => x[lang] || x.en).map(([l, x]) => `<div><dt><span lang="ar" dir="rtl">${l.ar}</span></dt><dd>${E(x[lang] || x.en)}</dd></div>`).join("")}</dl>`; }
 function majazSvg(rows, f, h, lang){
   const E = escapeAttr, L = MajazEngine.LBL;
   const word = (rows[f.word] && rows[f.word].w || "").normalize("NFC");
@@ -40108,14 +40265,14 @@ function majazSvg(rows, f, h, lang){
   const al = f.alaqa ? (MajazEngine.alaqaDoc(f.alaqa) || L[f.alaqa] || null) : null;
   const alAr = al ? al.ar : (f.kind === "ziyada" ? "زِيَادَةُ حَرْفٍ" : f.kind === "nuqsan" ? "حَذْفُ كَلِمَةٍ" : "—");
   const qar = f.qarina.length ? f.text(f.qarina) : "—";
+  const short = majazShort379(mur[lang] || mur.en || "");
   const W = 560, H = 210;
   return `<svg class="ts-svg mj-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(word + ' — ' + alAr)}" direction="rtl">
     <g class="ts-end mj-haq"><rect x="340" y="96" width="200" height="62" rx="14"/>
-      <text class="ts-word" x="440" y="124" text-anchor="middle">${E(word)}</text>
-      <text class="ts-shape" x="440" y="146" text-anchor="middle">${E((haq[lang] || haq.en || "").slice(0, 34))}</text>
+      <text class="ts-word" x="440" y="135" text-anchor="middle">${E(word)}</text>
       <text class="ts-lbl" x="440" y="180" text-anchor="middle">${L.haqiqa.ar}</text><text class="ts-sub" x="440" y="198" text-anchor="middle">${E((L.haqiqa[lang] || L.haqiqa.en).split(" — ")[0])}</text></g>
     <g class="ts-end mj-mur"><rect x="20" y="96" width="200" height="62" rx="14"/>
-      <text class="ts-word mj-murw" x="120" y="132" text-anchor="middle">${E((mur[lang] || mur.en || "").slice(0, 40))}</text>
+      ${short.map((s, i) => `<text class="ts-word mj-murw" x="120" y="${127 + 5 - (short.length - 1) * 9.5 + i * 19}" text-anchor="middle">${E(s)}</text>`).join("")}
       <text class="ts-lbl" x="120" y="180" text-anchor="middle">${L.murad.ar}</text><text class="ts-sub" x="120" y="198" text-anchor="middle">${E((L.murad[lang] || L.murad.en).split(" — ")[0])}</text></g>
     <path class="ts-arc ${f.sure ? "" : "ts-dashed"}" d="M 340 112 C 305 30, 255 30, 220 112" fill="none"/>
     <text class="ts-adat mj-alaqa" x="280" y="42" text-anchor="middle">${E(alAr)}</text>
@@ -40130,10 +40287,11 @@ function majazHtml(rows, opts){
   const hs = o.sen && o.sen.majaz ? (Array.isArray(o.sen.majaz) ? o.sen.majaz : [o.sen.majaz]) : [];
   // the AUTHORED frames the engine missed are drawn too — the answer key is the content, the engine is graded on it
   hs.forEach(h => { if (!frames.some(f => f.word === h.word)) frames.push({ word: h.word, kind: h.kind, alaqa: h.alaqa || null, qarina: h.qarina || [], sure: false, authoredOnly: true, haqiqa: h.haqiqa, murad: h.murad, text: idx => idx.map(j => (rows[j] && rows[j].w || "").normalize("NFC")).join(" ") }); });
-  if (!frames.length) return o.always ? `<p class="qw-none">${u.majazNone}</p>` : "";
+  if (!frames.length) return o.always ? `<p class="qw-none">${u.majazNone}</p><p class="ref-intro mj-few">${u.mj379Few}</p>` : "";
   const agree = o.sen ? MajazEngine.agree(o.sen, frames.filter(f => !f.authoredOnly)) : null;
-  const chips = f => [L[f.kind] || null, f.authoredOnly ? null : (f.sure ? L.sure : L.guess)].filter(Boolean).map(x => `<span class="ts-chip ${x === L.guess ? "mj-guess" : ""}"><span lang="ar">${x.ar}</span> ${E((x[lang] || x.en).split(" — ")[0])}</span>`).join("")
+  const chips = f => [L[f.kind] || null, f.authoredOnly ? null : f.sure ? L.sure : MajazEngine.WEIGH379 ? null : L.guess].filter(Boolean).map(x => `<span class="ts-chip ${x === L.guess ? "mj-guess" : ""}"><span lang="ar">${x.ar}</span> ${E((x[lang] || x.en).split(" — ")[0])}</span>`).join("")
     + (f.alaqa && MajazEngine.alaqaDoc(f.alaqa) ? `<span class="ts-chip ts-shape-chip"><span lang="ar">${MajazEngine.alaqaDoc(f.alaqa).ar}</span> ${E(MajazEngine.alaqaDoc(f.alaqa)[lang] || MajazEngine.alaqaDoc(f.alaqa).en)}</span>` : "")
+    + (!f.authoredOnly && !f.sure && MajazEngine.WEIGH379 ? `<span class="ts-chip mj-guess">${u.ts379May}</span>` : "")   /* (v379-BAL) «مُرَشَّحٌ» is also a KIND of metaphor: a guess says «possible» */
     + (f.authoredOnly ? `<span class="ts-chip mj-guess">${u.majazAuthoredOnly}</span>` : "");
   // the ISTIʿARA badges — solid when the surface settled it, dashed when the chapter names it and the engine only shows it
   const chip = (x, cls) => x ? `<span class="ts-chip ${cls || ""}"><span lang="ar">${x.ar}</span> ${E((x[lang] || x.en).split(" — ")[0])}</span>` : "";
@@ -40161,12 +40319,12 @@ function majazHtml(rows, opts){
       (mn.length ? `<span class="ts-chip mj-minhu"><span lang="ar">${L.mulaimMinhu.ar}: ${E(w(mn))}</span> ${E((L.mulaimMinhu[lang] || L.mulaimMinhu.en))}</span>` : "") +
       (lh.length ? `<span class="ts-chip mj-lahu"><span lang="ar">${L.mulaimLahu.ar}: ${E(w(lh))}</span> ${E((L.mulaimLahu[lang] || L.mulaimLahu.en))}</span>` : "") + `</div>`;
   };
-  const shortlist = f => (f.kind === "istiara" || f.kind === "makniyya" || (f.kind === "mursal" && !f.sure)) ? `<p class="ref-intro">${u.majazShortlist} <span lang="ar">${(typeof ALAQAT !== "undefined" ? ALAQAT : []).slice(0, 8).map(a => a.ar).join(" · ")}</span></p>` : "";
+  const shortlist = f => f.kind !== "mursal" && !f.sure && MajazEngine.WEIGH379 ? (f.kind === "takhyiliyya" ? "" : `<p class="ref-intro">${u.mj379Proof}</p>`) : (f.kind === "istiara" || f.kind === "makniyya" || (f.kind === "mursal" && !f.sure)) ? `<p class="ref-intro">${u.majazShortlist} <span lang="ar">${(typeof ALAQAT !== "undefined" ? ALAQAT : []).slice(0, 8).map(a => a.ar).join(" · ")}</span></p>` : "";
   const note = GRAMMAR["haqiqa-majaz"] ? `<button class="qw-note" data-note="haqiqa-majaz" title="${E(T(GRAMMAR["haqiqa-majaz"].title))}">§</button>` : "";
   return `<div class="tashbih majaz"><div class="qw-head"><span lang="ar" class="ar">الْحَقِيقَةُ وَالْمَجَازُ</span> ${u.majazLbl} ${note}</div>
-    ${frames.map(f => { const h = hs.find(x => x.word === f.word); return `<div class="ts-frame mj-frame">${majazSvg(rows, f, h, lang)}<div class="ts-kinds">${chips(f)}</div>${istBadges(f, h)}${mulaimChips(f, h)}${f.taqdir ? `<p class="bab-line" lang="ar" dir="rtl">التَّقْدِيرُ: ${E(f.taqdir)} ${E((rows[f.word] && rows[f.word].w) || "")}</p>` : ""}${shortlist(f)}</div>`; }).join("")}
+    ${frames.map(f => { const h = hs.find(x => x.word === f.word); return `<div class="ts-frame mj-frame">${majazSvg(rows, f, h, lang)}${majazSays379(f, h, lang)}<div class="ts-kinds">${chips(f)}</div>${istBadges(f, h)}${mulaimChips(f, h)}${f.taqdir ? `<p class="bab-line" lang="ar" dir="rtl">التَّقْدِيرُ: ${E(f.taqdir)} ${E((rows[f.word] && rows[f.word].w) || "")}</p>` : ""}${shortlist(f)}</div>`; }).join("")}
     ${agree ? `<p class="ts-agree ${agree.ok ? "ok" : "bad"}">${agree.ok ? u.majazAgree : u.majazDisagree}</p>` : ""}
-    <p class="ref-intro">${u.majazHint}</p></div>`;
+    <p class="ref-intro">${u.majazHint}</p>${o.always ? `<p class="ref-intro mj-few">${u.mj379Few}</p>` : ""}</div>`;
 }
 // ---------- the kinaya ladder and the tibaq poles (design wave 18) ----------
 function kinayaLadderSvg(rows, f, h, lang){
@@ -40318,18 +40476,22 @@ function jinasAlignSvg(f, lang){
 }
 function jinasHtml(rows, opts){
   const o = opts || {}, lang = state.uiLang === "tr" ? "tr" : "en", u = ui(), E = escapeAttr, L = JinasEngine.LBL;
-  let frames = []; try { frames = JinasEngine.read(rows, o.sen ? { sen: o.sen } : undefined); } catch (e) { frames = []; }
+  let frames = []; try { frames = JinasEngine.read(rows, o.sen || o.seats ? { sen: o.sen, seats: o.seats } : undefined); } catch (e) { frames = []; }
   /* (v334-C · audit C06) the line the shelf has framed: the authored jinās settles what the letters left a candidate */
   const authored = o.sen && o.sen.badi ? (Array.isArray(o.sen.badi) ? o.sen.badi : [o.sen.badi]).filter(h => h && h.kind === "jinas" && Array.isArray(h.pair)) : [];
-  frames.forEach(f => { const h = authored.find(x => x.pair[0] === f.pair[0] && x.pair[1] === f.pair[1] && (!x.sub || x.sub === f.sub)); if (h) { f.sure = true; f.book = true; f.ifMeaning = false; } });
+  frames.forEach(f => { const h = authored.find(x => x.pair[0] === f.pair[0] && x.pair[1] === f.pair[1] && (!x.sub || x.sub === f.sub)); if (h) { f.sure = true; f.book = true; f.ifMeaning = false; f.faint = false; } });
+  /* (v379-BAL) a pair the letters alone brought up is drawn on no sentence; the lab names it in one line, with why it is not called a jinas */
+  const faint = o.always ? frames.filter(f => f.faint) : []; frames = frames.filter(f => !f.faint).sort((a, b) => (b.sure ? 1 : 0) - (a.sure ? 1 : 0));
+  const near = faint.length ? `<p class="ref-intro jn-near">${u.jinasNear} ${faint.slice(0, 5).map(f => `<span lang="ar" dir="rtl">${E(rows[f.pair[0]].w)} / ${E(rows[f.pair[1]].w)}</span>${f.weigh === "one-root" ? ` (${E(u.jinasRoot)})` : ""}`).join(", ")}.</p>` : "";
+  if (!frames.length && near) return `<div class="tashbih jinas"><p class="qw-none">${u.jinasNone}</p>${near}</div>`;
   if (!frames.length) return o.always ? `<p class="qw-none">${u.jinasNone}</p>` : "";
   const chip = (x, cls) => x ? `<span class="ts-chip ${cls || ""}"><span lang="ar">${x.ar}</span> ${E(String(x[lang] || x.en).split(" — ")[0])}</span>` : "";
   const note = GRAMMAR["jinas"] ? `<button class="qw-note" data-note="jinas" title="${E(T(GRAMMAR["jinas"].title))}">§</button>` : "";
   const shown = frames.slice(0, 4);
   return `<div class="tashbih jinas"><div class="qw-head"><span lang="ar" class="ar">الْجِنَاسُ</span> ${u.jinasLbl} ${note}</div>
     ${shown.map(f => `<div class="ts-frame jn-frame"><div class="jn-pair" lang="ar" dir="rtl">${badiPoleHtml(rows, f.pair[0])}<span class="bd-vs" aria-hidden="true">≈</span>${badiPoleHtml(rows, f.pair[1])}</div>${jinasAlignSvg(f, lang)}
-      <div class="ts-kinds">${chip(L.jinas)}${chip(L[f.sub], f.sure ? "" : "mj-guess")}${f.kind2 && L[f.kind2] ? chip(L[f.kind2], "ts-shape-chip") : (f.sub2 ? chip(L[f.sub2], "ts-shape-chip") : "")}${f.root ? `<span class="ts-chip ts-shape-chip"><span lang="ar">${E(f.root.split("").join(" "))}</span> ${E(u.jinasRoot)}</span>` : ""}${f.muzdawij ? chip(L.muzdawij, "ts-rank-chip") : ""}${f.ifMeaning ? chip(L.ifMeaning, "mj-guess jn-if") : ""}${f.book ? chip(L.book, "ts-rank-chip jn-book") : ""}</div></div>`).join("")}
-    ${frames.length > shown.length ? `<p class="ref-intro">${u.jinasMore.replace("{n}", frames.length - shown.length)}</p>` : ""}
+      <div class="ts-kinds">${chip(L.jinas)}${chip(L[f.sub], f.sure ? "" : "mj-guess")}${f.kind2 && L[f.kind2] ? chip(L[f.kind2], "ts-shape-chip") : (f.sub2 ? chip(L[f.sub2], "ts-shape-chip") : "")}${f.root ? `<span class="ts-chip ts-shape-chip"><span lang="ar">${E(f.root.split("").join(" "))}</span> ${E(u.jinasRoot)}</span>` : ""}${f.muzdawij ? chip(L.muzdawij, "ts-rank-chip") : ""}${f.ifMeaning ? chip(L.ifMeaning, "mj-guess jn-if") : ""}${f.sure || f.ifMeaning || !JinasEngine.WEIGH379 ? "" : `<span class="ts-chip mj-guess jn-may">${E(u.jinasMay)}</span>`}${f.book ? chip(L.book, "ts-rank-chip jn-book") : ""}</div></div>`).join("")}
+    ${near}${frames.length > shown.length ? `<p class="ref-intro">${u.jinasMore.replace("{n}", frames.length - shown.length)}</p>` : ""}
     <p class="ref-intro">${u.jinasHint}</p></div>`;
 }
 // the sajʿ: the two clauses, the fawasil ringed, the rhyme letter lifted out
@@ -40353,7 +40515,7 @@ function* bayanHas350(rows, sen, has){
   yield; try { if (!has.mj) has.mj = MajazEngine.read(rows).length > 0; } catch (e) {}
   yield; try { if (!has.kn) has.kn = KinayaEngine.read(rows).length > 0; } catch (e) {}
   yield; try { if (!has.bd) has.bd = BadiEngine.read(rows, { sen }).length > 0; } catch (e) {}
-  yield; try { has.lf = JinasEngine.read(rows).some(f => f.sub !== "ishtiqaq" || f.muzdawij) || SajEngine.read(rows).length > 0; } catch (e) {}
+  yield; try { has.lf = JinasEngine.read(rows, { seats: sen }).some(f => !f.faint && (f.sub !== "ishtiqaq" || f.muzdawij)) || SajEngine.read(rows).length > 0; } catch (e) {}
 }
 function bayanDoorsHtml(rows, sen, has0){
   const u = ui();
@@ -40679,7 +40841,7 @@ function openIrabSheet(sen){
       let has = null, hg = null;
       return L(() => bayanDoorsHtml(R(), sen, has), b => { if (!Warm341.sheet379(b)) return false; if (!rows) { R(); return false; }
           if (!hg) { has = {}; hg = bayanHas350(rows, sen, has); } return !!hg.next().done; })   /* a cold sheet: the shelf's warm-up in slices (the bare index alone was a 1.4-s task at 4×), the reading, then the doors */ + L(() => tashbihHtml(R(), { sen })) + L(() => majazHtml(R(), { sen })) + L(() => kinayaHtml(R(), { sen })) + L(() => badiHtml(R(), { sen, late: L }))
-        + L(() => jinasHtml(R(), {}) + sajHtml(R(), { sen }) + arudHtml({ sen }) + tripletHtml(sen)); })()}
+        + L(() => jinasHtml(R(), { seats: sen }) + sajHtml(R(), { sen }) + arudHtml({ sen }) + tripletHtml(sen)); })()}
     ${Late350.mark(() => tahqiqHtml(sen), () => Warm341.dabt379(), bindL)}
     ${topics.length ? `<div class="ref-group">${ui().sheetTopics}</div>
       <div class="sheet-topics">${topics.map(g =>
@@ -41094,6 +41256,7 @@ class KinayaEngine {
       let shape = false; try { shape = DabtEngine.sifaShape(r, r.w); } catch (e) {}
       const q = SifaEngine.isQuality(r.w) || (() => { try { const e = DabtEngine.lex(r.w); return !!e && (/sifa mushabbaha|adjective|\(adj|sighat mubalagha|colour|tafdil/i.test(String((e.gloss || {}).en || "")) || e.pos === "adj"); } catch (e) { return false; } })();   /* (v334-C · C10) the lexicon's own «adj» (نَقِيّ) */
       if (shape && q) return true;
+      if (/^(طاهر|نقي)$/.test(cw(i))) return true;   // (v379-BAL) the books' own two, «فلان طاهر الذيل», «نقي الثوب»: a glossary that calls طَاهِر only «clean, pure» must not hide it
       /* (v334-C · audit C10) the same shape the intro names, one road wider: a word whose SCALE is a quality's (a sifa
          mushabbaha, an intensive, an active or passive participle — جَبَانُ، نَؤُومُ، مَهْزُولُ، طَاهِرُ) is the quality the
          idafa annexes, when the lexicon calls it a quality, or does not know it at all (a known plain noun on such a
@@ -42377,10 +42540,22 @@ class RaddEngine {
       if (j && j.sub === "ishtiqaq") kind2 = "mulhaq"; else if (same) kind2 = "tikrar"; else if (j) kind2 = "jinas";
       if (!kind2) return;
       frames.push({ kind: "radd-ajuz", kind2, pair: [i, last], at: seat(q), atAlt: alts(q), verse: n >= 6, sure: true, why: "seat", jinas: j || null }); });
+    this.weigh379(rows, frames, o);
     frames.forEach(f => { f.text = idx => (Array.isArray(idx) ? idx : [idx]).map(q => (rows[q] && rows[q].w || "").normalize("NFC")).join(" "); f.note = "radd-al-ajuz"; });
     return frames;
   }
-  static readText(text, sen){ let rows = []; try { rows = SentenceAnalyzer.analyze((text || "").normalize("NFC").replace(/[«»،.:!؟*]/g, " ").trim()) || []; } catch (e) { rows = []; } return { rows, frames: this.read(rows, { sen }) }; }
+  /* ==== v379-BAL ==== the same word at the close is not yet the figure: the Talkhīṣ asks for the two words at SET places («أن يجعل أحد اللفظين المكررين أو المتجانسين أو الملحقين بهما فى أول الفقرة، والآخر فى آخرها» in prose, al-Subkī 2:293; in verse the last word
+     of the line and a place the poet chose). SURE: the shelf's own frame; or a line whose misraʿ mark is printed, the word no everyday word, and the same word or its jinas. All else is possible (sure: false),
+     an everyday word, or a partner standing in no such place, `faint`. Off-switch: JinasEngine.WEIGH379 = false. */
+  static weigh379(rows, frames, o){ if (!JinasEngine.WEIGH379) return frames; const cm = SajEngine.cutsOf(rows, { sen: o.sen || o.seats, cuts: o.cuts, hemi: o.hemi });
+    const own = o.sen && Array.isArray(o.sen.badi) ? o.sen.badi.filter(h => h && h.kind === "radd-ajuz" && Array.isArray(h.pair)) : [];
+    const light = q => { const b = JinasEngine.bare(rows[q].w), c = b.replace(/^[وف]/, ""); return [b, c, c.replace(/^ال/, "")].some(x => JinasEngine.LIGHT379.has(x)); };
+    frames.forEach(f => { const [i, j] = f.pair, book = own.some(h => h.pair[0] === i && h.pair[1] === j), l = light(i) || light(j) || JinasEngine.bare(rows[j].w).length < 3;
+      f.sure = book || (cm.hemi >= 0 && i <= cm.hemi && !l && f.kind2 !== "mulhaq" && !(f.jinas && f.jinas.faint && f.kind2 === "jinas")); f.faint = !f.sure && (l || !(cm.hemi >= 0 || i === frames[0].pair[0] && f.at === "sadr-awwal")); });
+    return frames; }
+  /* ==== end v379-BAL ==== */
+  static readText(text, sen){ if (JinasEngine.WEIGH379) { const mk = SajEngine.marksOf(text); let rows = []; try { rows = SentenceAnalyzer.analyze(mk.text) || []; } catch (e) { rows = []; } const o = rows.length === mk.text.split(/\s+/).length ? { sen, cuts: mk.cuts, hemi: mk.hemi } : { sen }; return { rows, frames: this.read(rows, o) }; }
+    let rows = []; try { rows = SentenceAnalyzer.analyze((text || "").normalize("NFC").replace(/[«»،.:!؟*]/g, " ").trim()) || []; } catch (e) { rows = []; } return { rows, frames: this.read(rows, { sen }) }; }
   static SEEDS = ["وَتَخْشَى النَّاسَ وَاللهُ أَحَقُّ أَنْ تَخْشَاهُ", "اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا", "سَرِيعٌ إِلَى ابْنِ الْعَمِّ يَلْطِمُ وَجْهَهُ وَلَيْسَ إِلَى دَاعِي النَّدَى بِسَرِيعِ"];
 }
 
@@ -42559,9 +42734,54 @@ class JinasEngine {
           frames.push({ kind: "jinas", sub: "murakkab", kind2: mafruq ? "mafruq" : "mutashabih", pair: pr, first: [i, i + 1], second: [j], a: two, b: bw(j),
             align: two.split("").map((c, k) => [c, bw(j)[k], c === bw(j)[k]]), muzdawij: j === i + 2 || i === j + 1, sure: true,
             text: idx => (Array.isArray(idx) ? idx : [idx]).map(q => (rows[q] && rows[q].w || "").normalize("NFC")).join(" "), note: "jinas" }); } } }
+    try { this.weigh379(rows, frames, o); } catch (e) {}
     return frames;
   }
-  static readText(text){ let rows = []; try { rows = SentenceAnalyzer.analyze((text || "").normalize("NFC").replace(/[«»،.:!؟*]/g, " ").trim()) || []; } catch (e) { rows = []; } return { rows, frames: this.read(rows) }; }
+  /* ==== v379-BAL: HOW SURE A JINAS IS ==== The letters alone called a jinas on every fifth plain story sentence. What the books ask for beyond the letters:
+     · two MEANINGS — «وحقيقته أن يكون اللفظ واحدا والمعنى مختلفا … وما عداه فليس من التجنيس الحقيقي في شيء» (Ibn al-Athīr, al-Mathal al-sāʾir 1:262); one word said twice in one meaning «ليس من التجنيس في
+       شيء» (1:267, on «رسوما … في الرسوم»); two words of one root are derivation, «لفظهما واحد ومعناهما واحد» (3:198) — the Talkhīṣ joins them to the jinas (mulḥaq), it does not call them one;
+     · a place where the ear meets both — the Talkhīṣ names the pair that stands side by side (muzdawij); its examples sit side by side or on the two pauses;
+     · «لا تجد تجنيسا مقبولا … حتى يكون المعنى هو الذي طلبه» (al-Jurjānī, Asrār al-balāgha p. 11): the letters cannot decide that, so nothing here is more than a reading of letters, roots and seats.
+     SURE (a) the shelf's own frame; (b) two words of two KNOWN roots, or one form as verb and as noun, in such a seat, of one measure where one letter parts them. POSSIBLE the same with a root
+     unknown. Everything else is `faint`: kept for the labs and the book's frames, drawn on no sentence. Off-switch: JinasEngine.WEIGH379 = false. */
+  static WEIGH379 = true;
+  static RECEIVED379 = [["ساعه", "ساعه", 1], ["سبا", "نبا"]];   // the Talkhīṣ's own two (al-Subkī 2:284, 2:291): the letters could not settle them, the book did
+  static LIGHT379 = new Set("كان كانت كون يكون ليس قال قالت يقول قول كل كلا بعض غير سوي مثل بين قبل بعد عند لدي مع فوق تحت امام خلف حين اذ اذا هذا هذه ذلك تلك الذي التي الذين هو هي هم انا انت نحن من ما كما لما انما اي ايها يا نعم لا الا لكن ثم او ان لو قد هل اله الله اب ابي ابن بن شيء".split(" "));
+  static weigh379(rows, frames, o){
+    if (!this.WEIGH379) return frames;
+    const cm = SajEngine.cutsOf(rows, { sen: o.sen || o.seats, cuts: o.cuts, hemi: o.hemi }), isC = r => BadiEngine.isContent(r) && !/^pron/.test(r.pk || "");
+    const ends = new Set(); let last = rows.length - 1; while (last > 0 && !isC(rows[last])) last--; ends.add(last); cm.cuts.forEach(c => { let q = c - 1; while (q > 0 && !isC(rows[q])) q--; ends.add(q); });
+    const light = q => { const b = this.bare(rows[q].w), c = b.replace(/^[وف]/, ""); return [b, c, c.replace(/^[بلك]/, ""), c.replace(/^ال/, "")].some(x => this.LIGHT379.has(x) || this.LIGHT379.has(x.replace(/(هما|كما|هم|هن|كم|نا|ها|ه|ك|ي)$/, ""))); };
+    const cons = x => x.replace(/[اويءئؤىه]/g, "").replace(/(.)\1/g, "$1");
+    frames.forEach(f => { if (f.book) return;
+      const al = q => /^[وف]?[بلك]?(ال|لل)/.test(this.bare(rows[q].w)); if (this.RECEIVED379.some(([x, y, art]) => f.a === x && f.b === y && (!art || al(f.pair[0]) !== al(f.pair[1])))) { f.sure = true; f.faint = false; f.weigh = "received"; return; }
+      const [i, j] = f.pair, a = f.a || "", b = f.b || "", ra = this.rootOf(rows[i]), rb = this.rootOf(rows[j]);
+      if (f.sub === "murakkab") { f.sure = a.length >= 5; f.faint = !f.sure; return; }
+      const voc = q => { const w = (rows[q].w || "").normalize("NFC"), L = (w.match(/[ء-ي]/g) || []).length, V = (w.match(/[ً-ْ]/g) || []).length; return V * 2 >= L; };
+      const mustawfa = f.sub === "tamm" && f.kind2 === "mustawfa" && !f.ifMeaning && voc(i) && voc(j) && a.length >= 3, tarsal = f.sub === "ishtiqaq" && f.kind2 !== "shibh-ishtiqaq";
+      const oneRoot = tarsal || (!mustawfa && !!ra && ra === rb) || (f.sub === "tamm" && !mustawfa);
+      const akin = !oneRoot && !mustawfa && !(ra && rb) && (cons(a) === cons(b) || (a.slice(0, 3) === b.slice(0, 3) && Math.min(a.length, b.length) >= 3));   // a root unknown and the consonants one: most often one word in two endings
+      const near = j - i <= 2, seat = near || (ends.has(i) && ends.has(j));
+      const oneLetter = /^(mudari|lahiq|muharraf)$/.test(f.sub), wazn = !oneLetter || f.sub === "muharraf" || SajEngine.wazn(rows[i].w) === SajEngine.wazn(rows[j].w);
+      const two = !oneRoot && !akin && !light(i) && !light(j) && Math.min(a.length, b.length) >= 3;
+      f.sure = two && seat && wazn && (mustawfa || (!!ra && !!rb));
+      // possible, never sure: one word begins the other and what is left is no ending of the language (الهوى / الهوان, القنا / القنابل); two nouns of one skeleton whose own vowels differ (الحَمَام / حِمَام)
+      const [sh, lg] = a.length < b.length ? [a, b] : [b, a], sh0 = sh.replace(/[اي]$/, ""), rest = lg.startsWith(sh0) ? lg.slice(sh0.length).replace(/^[اي](?=.)/, "") : "";
+      const grown = akin && j - i <= 4 && !light(i) && !light(j) && sh.length >= 3 && rest.length > 0 && !/^(ه|ها|هم|هن|هما|ك|كم|نا|ي|ت|تم|وا|ون|ين|ان|ات|ا|يه|ني|و)$/.test(rest);
+      const encN = q => this.bare(BadiEngine.enc(rows[q]) || "").length;
+      const inner = (q, n) => ((rows[q].w || "").normalize("NFC").match(/[ء-ي][ً-ْ]*/g) || []).slice(0, encN(q) ? -encN(q) : undefined).slice(-n, -1).map(z => z.slice(1).replace(/[ّْ]/g, "")).join("-");   // the word's own vowels: without «ال», the first letter's clitic and the case ending
+      const turned = f.sub === "muharraf" && voc(i) && voc(j) && BadiEngine.isNoun(rows[i]) && BadiEngine.isNoun(rows[j]) && a === b && a.length >= 3 && !light(i) && inner(i, a.length) !== inner(j, a.length);
+      // the tāmm of one part of speech would be silent as a whole kind: it is OFFERED where «ال» alone sets the two apart and they stand close or close a line (حدق الآجال آجال; the Talkhīṣ's الساعة … ساعة); a plain
+      // repetition mostly keeps the form it had. What the Talkhīṣ joins to the jinas (one root, two words: فأقم … القيم) stays with the lab's line of near pairs: seen from the letters it is every «كاتب … كتاب»
+      const again = f.sub === "tamm" && a === b && a.length >= 3 && BadiEngine.isNoun(rows[i]) && BadiEngine.isNoun(rows[j]) && !light(i) && !light(j) && !BadiEngine.enc(rows[i]) && !BadiEngine.enc(rows[j]) && al(i) !== al(j) && (j - i <= 4 || ends.has(j));
+      f.offer = !f.sure && again; if (f.offer) f.ifMeaning = true;
+      f.faint = !f.sure && !(two && wazn && (seat || (oneLetter && j - i <= 5))) && !grown && !turned && !f.offer;
+      f.weigh = oneRoot ? "one-root" : akin ? "akin" : !two ? "light" : !seat ? "far" : f.sure ? "sure" : "root-unknown"; });
+    return frames;
+  }
+  /* ==== end v379-BAL ==== */
+  static readText(text){ if (this.WEIGH379) { const mk = SajEngine.marksOf(text); let rows = []; try { rows = SentenceAnalyzer.analyze(mk.text) || []; } catch (e) { rows = []; } const o = rows.length === mk.text.split(/\s+/).length ? { cuts: mk.cuts, hemi: mk.hemi } : {}; return { rows, frames: this.read(rows, o) }; }
+    let rows = []; try { rows = SentenceAnalyzer.analyze((text || "").normalize("NFC").replace(/[«»،.:!؟*]/g, " ").trim()) || []; } catch (e) { rows = []; } return { rows, frames: this.read(rows) }; }
   static SEEDS = ["وَجِئْتُكَ مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ", "وَيَوْمَ تَقُومُ السَّاعَةُ يُقْسِمُ الْمُجْرِمُونَ مَا لَبِثُوا غَيْرَ سَاعَةٍ", "فَأَقِمْ وَجْهَكَ لِلدِّينِ الْقَيِّمِ", "وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ", "رَجُلٌ أَمْكَنَهُ طَلَبُ الْعِلْمِ فَلَمْ يَطْلُبْهُ", "الْجُزْءُ الَّذِي لَا يَتَجَزَّى"];
 }
 
@@ -46286,8 +46506,8 @@ class TaqdimEngine {
 class QasrEngine {
   static DOC = {
     hadd:   { ar: "تَخْصِيصُ شَيْءٍ بِشَيْءٍ بِطَرِيقٍ مَخْصُوصٍ",
-              en: "QASR: confining one thing to another by a specific route — here the first route, negation + exception",
-              tr: "KASR: bir şeyi bir şeye husûsî bir yolla tahsis etmek — burada ilk yol: nefiy + istisnâ" },
+              en: "QASR: confining one thing to another by a specific route",
+              tr: "KASR: bir şeyi bir şeye husûsî bir yolla tahsis etmek" },
     sifaMawsuf: { ar: "قَصْرُ الصِّفَةِ عَلَى الْمَوْصُوفِ",
               en: "the ATTRIBUTE confined to its bearer: no one else holds it — لَا إِلَهَ إِلَّا اللهُ, مَا فِي الدَّارِ إِلَّا زَيْدٌ; plentiful, and truly haqiqi at times",
               tr: "SIFATIN mevsûfa kasrı: onu başkası taşımaz — لَا إِلَهَ إِلَّا اللهُ, مَا فِي الدَّارِ إِلَّا زَيْدٌ; çoktur ve bazen hakikaten vâkidir" },
@@ -46305,7 +46525,54 @@ class QasrEngine {
     tayin:  { ar: "قَصْرُ تَعْيِينٍ", en: "TAYIN — the addressee was UNDECIDED between the two: the qasr appoints one",
               tr: "TAYİN kasrı — muhatap ikisi arasında KARARSIZDI: kasr birini tayin eder" },
   };
-  static read(rows){
+  /* >>> v379-BAL: the other routes, by the conditions of the bāb (al-Subkī 1:397–418; al-Īḍāḥ 3:21–46; al-Sakkākī 299). Off-switch: QasrEngine.QASR379.
+     1  نفي + استثناء: every negation (مَا لَا إِنْ لَمْ لَنْ لَيْسَ لَمَّا, and هَلْ that denies), wherever its clause begins; غَيْر and سِوَى stand for إِلَّا («وغير كإلا فى إفادة القصرين», 1:418)
+     2  إِنَّمَا: what the sentence is confined to stands LAST («وفى إنما يؤخر المقصور عليه», 1:417; «نزل القيد الأخير … منزلة المستثنى», al-Sakkākī 299). Where the last limb is not plain, the frame says only that
+     3  العطف: «زيد شاعر لا كاتب», «ما زيد كاتبا بل شاعر» (1:397). The word after لَا is a single noun in the case of its partner, and nothing was denied before it («شرط المنفي بلا أن لا يكون منفيا قبلها بغيرها», al-Īḍāḥ 3:31)
+     The fourth, taqdīm, is TaqdimEngine's. */
+  static QASR379 = true;
+  static ROUTE = {
+    nafy: { ar: "النَّفْيُ وَالِاسْتِثْنَاءُ", en: "the route: a denial and an exception. What stands after the exception is what the sentence is confined to", tr: "yolu: nefiy ve istisnâ. İstisnâ edatından sonra gelen, kendisine tahsis edilendir" },
+    innama: { ar: "إِنَّمَا", en: "the route: إِنَّمَا. What the sentence is confined to always stands last: إِنَّمَا ضَرَبَ زَيْدٌ عَمْرًا is «Zayd struck none but ʿAmr»", tr: "yolu: إِنَّمَا. Kendisine tahsis edilen hep sonda durur: إِنَّمَا ضَرَبَ زَيْدٌ عَمْرًا «Zeyd yalnız Amr'ı dövdü» demektir" },
+    atf: { ar: "الْعَطْفُ", en: "the route: joining. One of two is affirmed and the other denied in plain words, with لَا or بَلْ", tr: "yolu: atıf. İkisinden biri açıkça söylenir, öteki لَا yahut بَلْ ile açıkça reddedilir" },
+  };
+  static read(rows){ const a = this.read1(rows); if (!this.QASR379) return a; a.forEach(f => { f.route = this.ROUTE.nafy; }); try { return this.more379(rows, a); } catch (e) { return a; } }
+  static more379(rows, first){
+    const N = rows.length, raw = i => (rows[i] && rows[i].w || "").normalize("NFC"), B = i => stripAr(raw(i)).replace(/[^ء-ي]/g, ""), b = i => B(i).replace(/^[وف](?=..)/, ""), noun = i => !!rows[i] && rows[i].kind === "noun", verb = i => !!rows[i] && rows[i].kind === "verb";
+    const range = (x, y) => { const o = []; for (let k = x; k <= y; k++) o.push(k); return o; }, base = { hadd: this.DOC.hadd, strengths: [this.DOC.haqiqi, this.DOC.idafi], addressee: [this.DOC.ifrad, this.DOC.qalb, this.DOC.tayin] };
+    const name = i => !!rows[i] && (!!rows[i].alam || (rows[i].pk || "") === "pron" || /^(انا|أنا|نحن|انت|أنت|انتم|أنتم|هو|هي|هم|هن)$/.test(b(i)) || !!(noun(i) && typeof RootFinder !== "undefined" && /propn/.test((RootFinder.nounFromCorpus(rows[i].w) || {}).pos || "")));
+    const end = i => { const m = raw(i).match(/[\u064B-\u0650\u0652](?=[^\u0621-\u064A]*$|[اىو]$)/g); return m ? m[m.length - 1] : ""; }, cas = i => ({ "\u064C": "n", "\u064F": "n", "\u064B": "a", "\u064E": "a", "\u064D": "g", "\u0650": "g" })[end(i)] || "", tan = i => /[\u064B-\u064D]/.test(end(i));
+    const kindOf = (m, al) => { const s = this, k0 = al[0]; if (m.some(verb)) return (noun(k0) || name(k0)) && !SentenceAnalyzer.fusedJarr(b(k0)) && (rows[k0].pk || "") !== "jarr" ? s.DOC.sifaMawsuf : null;   // a deed is an attribute of its doer: «ما ضرب إلا زيد»
+      const jr = ks => ks.some(k => SentenceAnalyzer.fusedJarr(b(k)) || (rows[k].pk || "") === "jarr"), x = m.some(name), y = al.some(name); return (y && !x) || (jr(m) && !x) ? s.DOC.sifaMawsuf : x && !y ? s.DOC.mawsufSifa : null; };
+    const NEG = i => { const w = b(i), k = rows[i].pk || ""; if (w === "ما") return rows[i].kind !== "noun"; if (w === "ان" || w === "إن") { if (/ّ/.test(raw(i)) || !rows[i + 1]) return false; if (/[ً-ْ]/.test(raw(i + 1)) ? k !== "nafy" && !/^(هو|هي|هم|هن|انت|أنت|انتم|أنتم|انا|أنا|نحن)$/.test(b(i + 1)) : !(verb(i + 1) || name(i + 1))) return false; let v = 0; for (let q = i + 1; q < N && q <= i + 6; q++) { if (b(q) === "إلا" || b(q) === "الا") return v < 2 && !/^و/.test(B(q)); if (verb(q)) v++; } return false; } return /^(لا|لم|لن|ليس|ليست|ليسوا|لست|لسنا|لما|هل)$/.test(w) || /^(ألا|الا)$/.test(w) && /أَلَّا/.test(raw(i)); };
+    // where the last limb ends: at the next clause (فَ with a verb or a word that opens one; وَ with a verb, unless the limb is itself a clause)
+    const stop = e => { const cl = /^(ان|أن|ما|من|الذي|التي|الذين)$/.test(b(e + 1)); for (let k = e + 2; k < N; k++) if ((/^ف(?!ي)/.test(B(k)) && B(k).length > 2 && (verb(k) || rows[k].kind === "particle" || /^ف(من|ما|هو|هي|هم|عند|اذا|إذا|لما|ان|إن|انت|أنت)$/.test(B(k)))) || (!cl && /^و/.test(B(k)) && B(k).length > 2 && (verb(k) || /^و(هو|هي|هم|لا|لم|ما|من|اذا|إذا|انما|إنما)$/.test(B(k)))) || /^(حتى|ثم|لان|لأن)$/.test(b(k))) return k - 1; return N - 1; };
+    const out = first.filter(f => !/^و/.test(B(f.illa)) && NEG(f.neg) && !range(f.neg + 1, f.illa - 1).some(NEG)); out.forEach(f => { f.alayh = range(f.illa + 1, stop(f.illa)); f.kind = kindOf(f.maqsur, f.alayh) || f.kind; });
+    // 1 — a denial further in, the other denials, and غَيْر / سِوَى
+    if (!out.length) for (let e = 1; e < N - 1; e++) { const w = b(e), il = w === "إلا" || (w === "الا" && !/أَ/.test(raw(e))), gh = /^(غير|سوى)$/.test(w); if ((!il && !gh) || /^[وف]/.test(B(e))) continue;
+      let n = -1; for (let k = e - 1; k >= 0; k--) if (NEG(k)) { n = k; break; } if (n < 0 || n >= e - 1) continue;
+      if (b(n) === "لما" && !verb(n + 1)) continue;
+      // هَلْ denies only before an exception; غَيْر is an exception where what stands before it could not do without it: a verb or a subject whose place it fills, never a noun it describes
+      if (gh && (b(n) === "هل" || e - n > 4 || (noun(e - 1) && !name(e - 1) && cas(e - 1) === cas(e)) || SentenceAnalyzer.fusedJarr(b(e)) || (rows[e - 1].pk || "") === "jarr")) continue;
+      const al = range(e + 1, stop(e)), mq = range(n + 1, e - 1); out.push(Object.assign({ neg: n, illa: e, maqsur: mq, alayh: al, kind: kindOf(mq, al), route: this.ROUTE.nafy, sure: !gh }, base)); break; }
+    // 2 — إِنَّمَا
+    for (let i = 0; i < N - 2; i++) { if (!/^(انما|إنما)$/.test(b(i)) || /أَ/.test(raw(i))) continue; const z = stop(i), more = z < N - 1 && /^(حتى|لان|لأن)$/.test(b(z + 1));   // «إنما قلنا كذا لأن …»: the reason is the last limb
+      const w = range(i + 1, z); if (w.length < 2) continue; let s = -1; const jr = k => (rows[k].pk || "") === "jarr", pre = k => SentenceAnalyzer.fusedJarr(b(k)) || /^(بِ|لِ)/.test(raw(k)) && cas(k) === "g" || (rows[k].pk || "") === "jarr", mud = k => noun(k) && !tan(k) && !/(ه|هم|ها|هما|هن|كم|كما)$/.test(b(k)) && !/^ال/.test(b(k)) && noun(k + 1) && cas(k + 1) === "g" && !pre(k + 1);
+      // the last limb: a noun with its iḍāfa, its joined partner of the same case, or the jarr before it. A clause inside (أَنْ, الَّذِي, a second verb) leaves it open
+      const deep = w.slice(1).some(k => verb(k) || /^(ان|أن|إن|الذي|التي|الذين|من|ما|كما|لو)$/.test(b(k)) && !(b(k) === "من" && jr(k)));
+      if (!deep && !more) { s = z; while (s > i + 2 && (mud(s - 1) || (/^و/.test(B(s)) && noun(s) && noun(s - 1) && cas(s) && cas(s) === cas(s - 1)) || (noun(s) && noun(s - 1) && cas(s) && cas(s) === cas(s - 1) && tan(s) === tan(s - 1) && /^ال/.test(b(s)) === /^ال/.test(b(s - 1)) && !name(s)))) s--; if (s > i + 1 && jr(s - 1)) s--;
+        // open where the vowels are missing, and where a jarr stands on an indefinite noun: it may describe that noun and belong to it
+        if (s <= i + 1 || (noun(s) && !cas(s) && w.length > 2) || (pre(s) && noun(s - 1) && (tan(s - 1) || (!cas(s - 1) && w.length > 2)))) s = -1; }
+      const mq = s < 0 ? [] : range(i + 1, s - 1), al = s < 0 ? [] : range(s, z); out.push(Object.assign({ neg: -1, illa: -1, at: i, maqsur: mq, alayh: al, kind: al.length ? kindOf(mq, al) : null, route: this.ROUTE.innama, sure: true }, base)); break; }
+    // 3 — the joining: لَا after an affirmation, بَلْ after a denial, one single noun after either
+    for (let i = 2; i < N - 1; i++) { const la = B(i) === "لا", bal = B(i) === "بل"; if (!la && !bal) continue; const y = i + 1; if (!noun(y) || !cas(y) || SentenceAnalyzer.fusedJarr(b(y)) || (la && !tan(y) && !name(y) && !/^ال/.test(b(y))) || (y + 1 < N && !/^[وف]/.test(B(y + 1)))) continue;
+      let h = 0; for (let k = i - 1; k >= 0; k--) if (/^(و|ف)/.test(B(k)) && verb(k)) { h = k; break; } const den = range(h, i - 1).filter(NEG); if (la ? den.length : den.length !== 1) continue;
+      let q = -1; for (let k = i - 1; k >= h; k--) if (noun(k) && (name(y) ? name(k) : !name(k)) && (la ? cas(k) === cas(y) : true)) { q = k; break; } if (q < 0 || (!name(y) && /^ال/.test(b(q)) !== /^ال/.test(b(y)))) continue;
+      const al = la ? [q] : [y], mq = range(la ? h : den[0] + 1, i - 1).filter(k => k !== q); if (!mq.length) continue; out.push(Object.assign({ neg: la ? i : den[0], illa: -1, at: i, maqsur: mq, alayh: al, denied: la ? y : q, kind: name(y) ? this.DOC.sifaMawsuf : mq.some(name) ? this.DOC.mawsufSifa : null, route: this.ROUTE.atf, sure: true }, base)); break; }
+    return out;
+  }
+  /* <<< v379-BAL */
+  static read1(rows){
     const out = [];
     const bare = w => stripAr(w || "").replace(/[^ء-ي]/g, "").replace(/^[وف]/, "");
     // the negation opener: ما or لا at the head (or behind a joining letter)
@@ -46600,7 +46867,43 @@ class WaslEngine {
       en: "THUMMA joins with a PAUSE between the deeds — دَخَلَ زَيْدٌ ثُمَّ خَرَجَ عَمْرٌو: Zayd entered, and after a while Amr left. Same two deeds, one letter apart from the fa — the interval is the letter's own meaning.",
       tr: "ثُمَّ, iki fiili araya MÜHLET koyarak bağlar — دَخَلَ زَيْدٌ ثُمَّ خَرَجَ عَمْرٌو: Zeyd girdi, bir süre sonra Amr çıktı. Aynı iki fiil, fâ'dan tek harf farkla — aradaki süre, harfin kendi mânâsıdır." },
   };
-  static read(rows){
+  /* >>> v379-BAL: the FASL, where the missing letter is itself the lesson. Two places whose sign stands on the page:
+     · «إنّ» after a request, with no letter before it: «واعلمْ أنَّ مِنْ شأنِ «إنَّ» إِذا جاءتْ على هذا الوجهِ، أَن تُغْني غَناء «الفاءِ» العاطِفةِ» (al-Jurjānī, Dalāʾil al-iʿjāz p. 273; p. 316 with 22:1 and 31:17);
+     · «قال» after another's words, with no letter before it: «مَفصولاً غيرَ معطوف … فكأنه قيل … فما قال» (Dalāʾil p. 240, on 51:25–28; al-Īḍāḥ 3:122).
+     Silent: «إنّ» after a verb of saying (it opens the words said), after an oath, «قال» as the answer of لَمَّا / إِذَا / مَنْ or inside a chain of narrators. Off-switch: WaslEngine.FASL379 = false. */
+  static FASL379 = true;
+  static FASL = {
+    inna: { ar: "الْفَصْلُ — إِنَّ تُغْنِي غَنَاءَ الْفَاءِ",
+      en: "No letter stands between the request and what follows. إِنَّ alone ties them: what comes after it is the reason for the request. Al-Jurjani: here إِنَّ does the work of the fa.",
+      tr: "İstekle ardından gelen arasında harf yok. İkisini yalnız إِنَّ bağlar: ondan sonrası isteğin sebebidir. Cürcânî: إِنَّ burada fânın işini görür." },
+    qala: { ar: "الْفَصْلُ — جَوَابُ سُؤَالٍ مُقَدَّرٍ",
+      en: "قَالَ stands without wa or fa. The listener asks in his mind «and what did he say then?», and this sentence answers. An answer is not joined to its question. Al-Jurjani reads the Qur'an's unjoined قَالَ this way.",
+      tr: "قَالَ vâvsız ve fâsız gelmiş. Dinleyen içinden «peki o ne dedi?» diye sorar, bu cümle cevap verir. Cevap soruya atfedilmez. Cürcânî, Kur'an'daki atıfsız قَالَ'yi böyle açıklar." },
+  };
+  static fasl379(rows){
+    const out = [], L = (en, tr) => ({ en, tr }), N = rows.length, raw = i => rows[i] ? (rows[i].w || "").normalize("NFC") : "", b = i => rows[i] ? this.bare(rows[i].w).replace(/[أإآ]/g, "ا") : "";
+    const verb = i => !!rows[i] && (rows[i].kind || "").startsWith("verb"), SAY = /^[وف]?(قال|قالت|قالا|قالوا|قلت|قلنا|قل|يقول|تقول|يقولون|تقولون|اقول|نقول|قيل|قولوا|قولي|فقال)(ه|ها|هم|لي|له|لك)?$/;
+    const amr = i => verb(i) && rows[i].cell && rows[i].cell.tense === "amr", nahy = i => b(i).replace(/^[وف]/, "") === "لا" && verb(i + 1) && /^[تي]/.test(b(i + 1)) && (/^majzum/.test(((rows[i + 1].cell || {}).tense) || "") || (rows[i].pk || "") === "nahy" || /(ْ|[^ن]وا|[^ن]ي)$/.test(raw(i + 1)) );
+    for (let i = 1; i < N; i++) {
+      // إنّ after a request
+      if (/^إِ?ن[\u064B-\u0650]?\u0651/.test(raw(i)) && /^ان(ي|ني|ا|نا|ه|ها|هم|هما|هن|ك|كم|كما)?$/.test(b(i)) && b(i + 1) !== "ما" && !/ما$/.test(b(i)) && i >= 2) {
+        if (SAY.test(b(i - 1)) || /^(والله|بالله|تالله|بلى|نعم|كلا|الا|حيث|اذ)$/.test(b(i - 1)) || (/^(الله|اللهِ)$/.test(b(i - 1)) && /^و/.test(b(i - 1)))) continue;
+        let q = -1; for (let k = i - 1; k >= 0 && k >= i - 8; k--) { if (amr(k) || nahy(k)) { q = nahy(k) ? k + 1 : k; break; } if (verb(k) && !(k > 0 && nahy(k - 1))) break; if (/^(ان|لو|اذا|لما|من)$/.test(b(k)) && k < i - 1 && !/^مِ/.test(raw(k))) break; }
+        if (q >= 0 && !SAY.test(b(q)) && !/^(اعلم|اعلموا|اعلمي|واعلم|واعلموا|اشهد|اشهدوا)$/.test(b(q)) && !(q === i - 1 && /^(قل|اقسم)$/.test(b(q)))) out.push({ key: "faslInna", ar: this.FASL.inna.ar, doctrine: this.FASL.inna, pieces: [{ lbl: L("the request", "istek"), idx: q }, { lbl: L("the reason, with no letter before it", "sebep, önünde harf yok"), idx: i }] });
+      }
+      // «قال» after another's words
+      if (/^قَ?ال(َتْ?|ُوا|َا|َتِ)?/.test(raw(i)) && /^(قال|قالت|قالوا|قالا)$/.test(b(i)) && verb(i)) {
+        let s = -1; for (let k = i - 2; k >= 0; k--) if (/^[وف]?(قال|قالت|قالوا|قالا|قلت|قلنا|سال|سالت|سالوا|سئل|نادى|نادت)(ه|ها|هم|ني|نا)?$/.test(b(k)) && verb(k)) { s = k; break; }
+        if (s < 0) continue; const before = rows.slice(0, i).map((x, k) => b(k));
+        if (before.some(x => /^[وف]?(لما|اذا|كلما|حين|حينما|عندما|بينما|بينا|من|عمن|ممن|فيمن|لو|لولا|ان|ثنا|انبا|حدثنا|اخبرنا|حدثني|اخبرني|عن|سمعت|روي|روى)$/.test(x)) || /^(ثم|قد|الذي|التي|الذين|حتى|كما|ما|اذ|و)$/.test(b(i - 1)) || /^(قال|قالت|قالوا)$/.test(b(i - 1))) continue;
+        if (b(s).replace(/^[وف]/, "") === b(i) && i - s < 4) continue;
+        out.push({ key: "faslQala", ar: this.FASL.qala.ar, doctrine: this.FASL.qala, pieces: [{ lbl: L("the first words", "ilk söz"), idx: s }, { lbl: L("the answer, unjoined", "cevap, atıfsız"), idx: i }] });
+      }
+    }
+    return out; }
+  static read(rows){ const a = this.read1(rows); if (!this.FASL379) return a; try { return a.concat(this.fasl379(rows)); } catch (e) { return a; } }
+  /* <<< v379-BAL */
+  static read1(rows){
     const out = [];
     const L = (en, tr) => ({ en, tr });
     const isVerb = r => r && (r.kind || "").startsWith("verb");
@@ -46648,6 +46951,33 @@ class WaslEngine {
     return out;
   }
 }
+/* >>> v379-BAL: how firmly a statement is said. al-Sakkākī p. 170 names the three (ابتدائي، طلبي، إنكاري) and p. 171 tells them by one sentence in three forms: «فقولهم عبد الله قائم إخبار عن قيامه وقولهم إن عبد الله قائم
+   جواب عن سؤال سائل، وقولهم إن عبد الله لقائم جواب عن إنكار منكر»; so al-Īḍāḥ 1:69. What counts as an emphasis: «(إن) المكسورة الهمزة، والقسم، ونونا التوكيد، ولام الابتداء …» (al-Dasūqī 1:368); قد is not in his list and is not counted.
+   The engine counts the written words. For whom they were said it cannot see: the books themselves know the plain hearer addressed as a doubter. A sentence without any is not marked. Off-switch: KhabarEngine379.ON = false. */
+class KhabarEngine379 {
+  static ON = true;
+  static DOC = {
+    talabi: { ar: "خَبَرٌ طَلَبِيٌّ", en: "One word of emphasis: said so to someone who is unsure and wants to know. Al-Sakkaki: «إن عبد الله قائم» answers a question.", tr: "Bir pekiştirme var: kararsız olup öğrenmek isteyene böyle söylenir. Sekkâkî: «إن عبد الله قائم» bir soruya cevaptır." },
+    inkari: { ar: "خَبَرٌ إِنْكَارِيٌّ", en: "Two or more words of emphasis: said so to someone who denies it. Al-Sakkaki: «إن عبد الله لقائم» answers a denier.", tr: "İki veya daha çok pekiştirme var: inkâr edene böyle söylenir. Sekkâkî: «إن عبد الله لقائم» inkâr edene cevaptır." },
+  };
+  static LBL = { inna: { en: "إِنَّ", tr: "إِنَّ" }, qasam: { en: "the oath", tr: "yemin" }, lam: { en: "the lam of emphasis", tr: "pekiştirme lâmı" }, nun: { en: "the nun of emphasis", tr: "pekiştirme nûnu" } };
+  static read(rows){
+    if (!this.ON) return []; const out = [], N = rows.length, raw = i => (rows[i].w || "").normalize("NFC").replace(/[«»،.:!؟]/g, ""), b = i => stripAr(rows[i].w || "").replace(/[^ء-ي]/g, "");
+    const verb = i => (rows[i].kind || "").startsWith("verb"), noun = i => (rows[i].kind || "").startsWith("noun");
+    const lam = i => { const w = raw(i), x = b(i); if (!/^لَ./.test(w) || x.length < 3 || /^(لها|لهم|لهن|لهما|لكم|لكن|لكما|لنا|لما|لمن|ليس|ليست|ليت|لعل|لقد|لدى|لدي|لولا|لوما|لست|لسنا|ليسوا)/.test(x)) return false;
+      if (/^ل(في|على|علي|من|عند)$/.test(x)) return true; if (verb(i)) return /^لَ[أيتن]/.test(w) && !/^[أاوفي]?ل[^ ]*$/.test((stripAr(rows[i].lemma || "") || "x")); 
+      if (!noun(i)) return false; const lem = stripAr(rows[i].lemma || "").replace(/^ال/, ""); return !/^ل/.test(lem) && !!lem && /[ٌُ]$|ُونَ$|ٌّ?$/.test(w) && x.slice(1).length >= 2; };
+    const nun = i => verb(i) && /نَّ$|ن[َ]?ّ[َ]?$/.test(raw(i)) && /^[لو]?[ل]?[أايتن]/.test(b(i)) && !/ن$/.test(stripAr(rows[i].lemma || "")) && b(i).length >= 5;
+    for (let i = 0; i < N; i++) { const w = raw(i); let P = null;
+      if (/^[وف]?[َ]?إِن[َِ]?ّ/.test(w) && !/ما$/.test(b(i))) P = [{ lbl: this.LBL.inna, idx: i }]; else if (/^(وَ|[وف]?َ?تَ)اللّ?َ?ّ?[َٰ]*هِ$/.test(w)) P = [{ lbl: this.LBL.qasam, idx: i }]; else continue;
+      let k = i + 1; for (; k < N && k <= i + 9; k++) { if (/^[وف]?[َ]?إِن[َِ]?ّ/.test(raw(k))) { if (P.length === 1 && k === i + 1) { P.push({ lbl: this.LBL.inna, idx: k }); continue; } break; }
+        if (k > i + 1 && /^[وف]/.test(b(k)) && verb(k) && !/^[وف]/.test(stripAr(rows[k].lemma || ""))) break; if (/^(قال|قالت|قالوا|فقال|ثم|حتى|اذا|إذا|الذي|التي|الذين)$/.test(b(k))) break;
+        if (lam(k)) { P.push({ lbl: this.LBL.lam, idx: k }); if (nun(k)) P.push({ lbl: this.LBL.nun, idx: k }); k++; break; } }
+      if (P[0].lbl === this.LBL.qasam && P.length === 1) continue;   // an oath whose answer is not read: silence
+      const key = P.length > 1 ? "inkari" : "talabi"; out.push({ key, n: P.length, ar: this.DOC[key].ar, doctrine: this.DOC[key], pieces: P }); i = Math.max(i, P[P.length - 1].idx); }
+    return out; }
+}
+/* <<< v379-BAL */
 // ---------- الاستفهام: the question, read as a frame ----------------------
 // The Talkhis's istifham bab is surface-exact at its core: the HAMZA serves
 // tasdiq (did the nisba happen?) AND tasawwur (WHICH one?), and what is
@@ -52895,7 +53225,7 @@ function startBadi(){
 let JINAS_CACHE = { scope: null, items: null };
 const JINAS_SEED_MEMO144 = new Map();
 function jinasPush32(C, text, ref){ let r; try { if (!ref && JINAS_SEED_MEMO144.has(text)) r = JINAS_SEED_MEMO144.get(text); else { r = JinasEngine.readText(text); if (!ref) JINAS_SEED_MEMO144.set(text, r); } } catch (e) { return 0; } let n = 0;   /* (wave 144) a seed read once serves every scope */
-  const pick = ref ? [r.frames.find(x => x.sub !== "ishtiqaq") || (C.corpusN < 12 ? r.frames[0] : null)].filter(Boolean) : r.frames;
+  const pick = ref ? [JinasEngine.WEIGH379 ? r.frames.find(x => x.sure && !x.faint) || r.frames.find(x => !x.faint && !x.offer) : r.frames.find(x => x.sub !== "ishtiqaq") || (C.corpusN < 12 ? r.frames[0] : null)].filter(Boolean) : r.frames;   /* (v379-BAL) the round asks about no pair the weighing left faint */
   pick.forEach(f => { const k = f.a + "|" + f.b; if (C.seen.has(k)) return; C.seen.add(k); C.items.push({ text, sen: ref ? ref.sen : null, ref: ref ? senRef32(ref.st, ref.ch, ref.sen) : null, f, sub: f.sub }); n++; if (ref) C.corpusN++; });
   return n; }
 function jinasItems(need){
@@ -54540,7 +54870,7 @@ function openGames(){
   };
   const gHead = (ar, label) => `<div class="game-group"><span class="ar" lang="ar">${ar}</span>${label}</div>`;
   sheetInner.innerHTML = `<div class="tabs"><button class="on">${ui().games}</button></div>
-    ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
+    ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${Like379.hubHtml() /* (v379-BAL) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
     ${gHead("مُفْرَدَات", ui().gGroupVocab)}
     ${gCard("gMatch", "🀄", ui().match, ui().matchDesc, fadeLine)}
     ${gCard("gCloze", "✏️", ui().clozeGame, ui().clozeDesc, fadeLine)}
@@ -55457,6 +55787,7 @@ function hubTaskHtml(){
 function bindHubTask(){
   Quest376.bind();   /* (v376-GAM) */
   Ilk379.hubBind();   /* (v379-BEG) */
+  Like379.hubBind();   /* (v379-BAL) */
   const b = document.getElementById("hubReco");
   if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) g.click(); });
 }
@@ -62223,6 +62554,8 @@ Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy
   jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{n}/{t} bölüm okundu", jy376Next: "Sonraki bölüm",
   jy376L: "{l}. seviyeye doğru", jy376LNone: "{l}. seviyeden bir şey oku ya da cevapla: 14 günde {m} cevap ve %{q} doğru, hazır olduğunu gösterir.", jy376LHave: "14 günde {l}. seviyeden {n}/{m} cevap, %{p} doğru (gereken: %{q}).", jy376LOk: "14 günde {l}. seviyeden {n} cevap, %{p} doğru: denemeye hazırsın." });
 /* ==== v376-GAM END ==== */
+Object.assign(L.en, { kh379Frame: "How firmly it is said", mj379Few: "Most metaphors (istiʿāra) it cannot find yet: where it is silent, there may still be one.", qs379Last: "the last part of this sentence", ts379May: "possible", ts379Loose: "The word of likeness is spoken; which two things it joins is for you to find in the sentence.", ts379Weigh: "The form fits a likeness; the meaning decides.", mj379Proof: "The proof (qarīna) is the word beside it. Whether it is meant so, the context decides." });   /* (v379-BAL) */
+Object.assign(L.tr, { kh379Frame: "Haberin pekiştirilmesi", mj379Few: "İstiarelerin çoğunu henüz bulamaz: sustuğu yerde yine de bir istiare olabilir.", qs379Last: "bu cümlenin son parçası", ts379May: "olabilir", ts379Loose: "Benzetme sözü söylenmiş; hangi iki şeyi bağladığını cümlede sen bul.", ts379Weigh: "Şekli teşbihe uyuyor; hükmü mânâ verir.", mj379Proof: "Karînesi yanındaki sözdür. Öyle kastedilip kastedilmediğine bağlam hükmeder." });
 /* ==== v377-ART BEGIN ==== */
 // The pictures: painted scenes that live in their own files (prototype/pictures/, tools/picture.py) and are asked for only when the screen that
 // shows them is open and its words are on it. None in the one-file reader, in the APK or on data-saver: there every place keeps what is drawn without it.
@@ -62489,6 +62822,89 @@ const Ilk379 = {
     this.G = null; return out; },
 };
 /* ==== v379-BEG END ==== */
+/* ==== v379-BAL BEGIN · the likeness steps (content/likeness_steps.json → LIKE379)
+   The balāgha course's first ladder, for a reader of level 2 on. One screen pattern with the first steps (v379-BEG): Ilk379's frame, classes and rules are used as they are; what is new stands
+   here. Each step goes from seeing a likeness in a story line, to naming its parts, to choosing, to the plain sentence and what is lost with it. No score, no clock; one key, `qissa-like379`. */
+Object.assign(L.en, { lk379T: "Likeness", lk379Sub: "How a sentence shows one thing through another. Balāgha, from its first step.", lk379Hub: "Balāgha, step by step", lk379See: "Look and read", lk379Not: "This one is no likeness", lk379Names: "Their names in your books", lk379Tool: "Which word says «like»?", lk379Thing: "What is being described?", lk379Image: "What is it likened to?", lk379Point: "In what are they alike?",
+  lk379Pick: "Which one is a likeness?", lk379Spoken: "Which one says in what the two are alike?", lk379Plain: "Say it plainly: what happened?", lk379PlainS: "Say it plainly", lk379Lost: "What is lost in the plain sentence?", lk379Share: "What do the two share?", lk379KThing: "what is described", lk379KTool: "«like»", lk379KImage: "its picture", lk379KPoint: "what they share",
+  lk379WThing: "{w} is what the sentence describes.", lk379WTool: "{w} only joins the two: it says «like».", lk379WImage: "{w} is the picture, what the thing is likened to.", lk379WPoint: "{w} says in what the two are alike.", lk379WSpoken: "Here the point is left out: finding it is up to you.", lk379Aya: "From the Qurʾān ({r})", lk379Bare: "Which one says it more strongly?", lk379WBare: "Here كَ still stands between the two: he is only «like» the lion.", lk379OBare: "كَ is gone: as if he were the lion himself.", lk379PlainL: "Plain", lk379Easy: "First, one with two choices.", lk379Did: "What you did here", lk379D1: "saw a likeness in a story line", lk379D2: "named its parts", lk379D3: "said it plainly, and saw what is lost", lk379Q: "From the Qurʾān ({r}), as the story of Nūḥ tells it", lk379Book: "From the books", lk379Hard: "These were harder. Read them once more:",
+  lk379Src: "The sentences come from this library's stories. Kalīla, Ibn Baṭṭūṭa and Dhū l-Qarnayn are told in our own simple words, with our vowels. The stories of the prophets are al-Nadwī's text with the vowels of the print. Two lines of step 3 and the two of Zayd in step 4 are al-Jurjānī's (Asrār al-balāgha, pp. 92, 240 and 246); most of their vowels are ours." });
+Object.assign(L.tr, { lk379T: "Benzetme", lk379Sub: "Cümle bir şeyi başka bir şeyle nasıl gösterir? Belâgatin ilk basamağı.", lk379Hub: "Adım adım belâgat", lk379See: "Bak ve oku", lk379Not: "Bu bir benzetme değil", lk379Names: "Kitaplardaki adları", lk379Tool: "Hangi söz «gibi» diyor?", lk379Thing: "Anlatılan ne?", lk379Image: "Neye benzetiliyor?", lk379Point: "Hangi yönden benziyorlar?",
+  lk379Pick: "Hangisi bir benzetme?", lk379Spoken: "Hangisi ortak yönü söylüyor?", lk379Plain: "Benzetmesiz söyle: Ne oldu?", lk379PlainS: "Benzetmesiz söyle", lk379Lost: "Benzetme kalkınca ne kayboluyor?", lk379Share: "İkisinin ortak yönü ne?", lk379KThing: "anlatılan", lk379KTool: "«gibi»", lk379KImage: "benzetildiği şey", lk379KPoint: "ortak yön",
+  lk379WThing: "{w}: cümlenin anlattığı şey.", lk379WTool: "{w} yalnız ikisini bağlar: «gibi» der.", lk379WImage: "{w}: onun benzetildiği şey.", lk379WPoint: "{w}: hangi yönden benzediklerini söylüyor.", lk379WSpoken: "Burada ortak yön söylenmemiş: bulmak sana kalmış.", lk379Aya: "Kur'an'dan ({r})", lk379Bare: "Hangisi daha kuvvetli söylüyor?", lk379WBare: "Burada كَ hâlâ arada: Zeyd yalnız aslan «gibi».", lk379OBare: "كَ kalkmış: sanki Zeyd aslanın kendisi.", lk379PlainL: "Benzetmesiz", lk379Easy: "Önce iki seçenekli bir soru.", lk379Did: "Bu adımda", lk379D1: "bir hikâye cümlesinde benzetmeyi gördün", lk379D2: "parçalarını ayırdın", lk379D3: "benzetmesiz söyledin ve neyin kaybolduğunu gördün", lk379Q: "Kur'an'dan ({r}), Nûh kıssasında geçtiği gibi", lk379Book: "Kitaplardan", lk379Hard: "Bunlar daha zordu. Bir kez daha oku:",
+  lk379Src: "Cümleler bu kütüphanenin hikâyelerindendir. Kelîle, İbn Battûta ve Zülkarneyn hikâyeleri bizim sade sözlerimizle, bizim harekemizle anlatılmıştır. Peygamber kıssaları Nedvî'nin metnidir, harekesi baskınındır. 3. basamağın iki, 4. basamağın Zeyd'li iki cümlesi Cürcânî'nindir (Esrârü'l-belâğa, s. 92, 240 ve 246); harekelerinin çoğu bizdendir." });
+const Like379 = {
+  KEY: "qissa-like379", _d: undefined, G: null,
+  data(){ if (this._d === undefined) { if (typeof LIKE379 !== "string") return null; try { this._d = JSON.parse(LIKE379); } catch (e) { this._d = null; } } return this._d; },
+  load(){ try { return (JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}).done || {}; } catch (e) { return {}; } },
+  save(id, miss){ const d = this.load(); d[id] = { d: todayKey(), n: ((d[id] || {}).n || 0) + 1, miss }; try { localStorage.setItem(this.KEY, JSON.stringify({ done: d })); } catch (e) {} },
+  lang(){ return state.uiLang === "tr" ? "tr" : "en"; },
+  next(){ const D = this.data(), d = this.load(); return D ? D.steps.find(s => !d[s.id]) || null : null; },
+  sen(k){ const D = this.data(); return D.sentences[k] || D.verses[k]; },   // a verse stands in the quiet step only
+  has(k, r){ return this.sen(k).p.some(p => p.r === r); },
+  word(k, r){ return (this.sen(k).p.find(p => p.r === r) || {}).t || ""; },
+  // the sentence with its parts marked: a colour AND a line of its own shape, so the colour is never the only sign
+  line(k, mark, gap){ const s = this.sen(k); return s.p.map((p, i) => { const t = p.r && mark && (mark === true || mark.includes(p.r)) ? `<span class="lk-${p.r}">${p.t}</span>` : p.t; return (i && !s.p[i - 1].j ? " " : "") + t; }).join(""); },
+  key(k, only){ const U = ui(), n = { thing: "lk379KThing", tool: "lk379KTool", image: "lk379KImage", point: "lk379KPoint" }; return `<p class="lk-key">${this.sen(k).p.filter(p => p.r && (!only || only.includes(p.r))).map(p => `<span><span class="lk-${p.r}">${Ilk379.ar(p.t)}</span> ${U[n[p.r]]}</span>`).join("")}</p>`; },
+  stem(k, mark, sub){ return Ilk379.big(this.line(k, mark)) + `<p class="il-g">${escapeAttr(sub || this.sen(k)[this.lang()])}</p>`; },
+  opts(it){ const r = it.k === "part" ? [it.ask, ...it.x].map(x => ({ r: x })) : it.o ? it.o.map(x => Object.assign({}, x)) : [it.s, ...it.x].map(x => ({ s: x })); if (!it.o) r[0].ok = true; return shuffle(r); },
+  why(it, o){ const U = ui(), l = this.lang(); if (it.o) return Ilk379.mix(o.why[l]); if (it.k === "part") return U["lk379W" + o.r[0].toUpperCase() + o.r.slice(1)].replace("{w}", Ilk379.ar(this.word(it.s, o.r))); return it.k === "bare" ? U.lk379WBare : it.k === "spoken" ? U.lk379WSpoken : Ilk379.mix(this.sen(o.s).no[l]); },
+  // the easier question of the same kind: two choices only; for a part, the same part in an EARLIER line of the step where there is one (a later line may hold what was not taught yet). A question that had two choices already is only asked again later
+  easier(it, o){ const base = { ph: "half", easy: 1 }; if (it.o) return it.o.length < 3 ? null : Object.assign(base, { k: it.k, s: it.s, plain: it.plain, o: it.o.filter(x => x.ok || x.en !== o.en).slice(0, 3).filter((x, i, a) => x.ok || a.findIndex(y => !y.ok) === i) });
+    if (it.k !== "part") return it.x.length < 2 ? null : Object.assign(base, { k: it.k, s: it.s, x: it.x.filter(x => x !== o.s).slice(0, 1) });
+    const s = shuffle([...new Set(this.G.st.items.slice(0, this.G.at).map(x => x.s))]).find(x => x !== it.s && this.has(x, it.ask) && this.has(x, o.r)); return !s && it.x.length < 2 ? null : Object.assign(base, { k: "part", s: s || it.s, ask: it.ask, x: [o.r] }); },
+  open(){ if (bodyGate341(() => this.open())) return; const D = this.data(); if (!D) return; const U = ui(), l = this.lang(), d = this.load(), nx = this.next(); this.G = null; sheetInner.classList.remove("fx376");
+    sheetInner.innerHTML = `<section class="il379 lk379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.back2)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.lk379T}<small>${U.lk379Sub}</small></h3>
+      <ol class="il-path">${D.steps.map((s, i) => `<li class="${d[s.id] ? "done" : s === nx ? "next" : ""}"><button type="button" data-lk="${s.id}"><i aria-hidden="true">${d[s.id] ? IconSet.svg("check", true) : i + 1}</i><span class="il-t"><b>${escapeAttr(s[l])}</b><small>${Ilk379.mix(s.aim[l])}</small></span><em>${d[s.id] ? U.il379Done : U.il379Min.replace("{n}", s.min)}</em></button></li>`).join("")}</ol><p class="il-n lk-src">${U.lk379Src}</p>
+      <div class="end-foot376 one"><button class="btn primary" type="button" id="il379Go">${U.il379Start.replace("{s}", escapeAttr((nx || D.steps[0])[l]))}</button></div></section>`;
+    document.getElementById("il379Back").addEventListener("click", () => openGames()); document.getElementById("il379Go").addEventListener("click", () => this.play((nx || D.steps[0]).id));
+    sheetInner.querySelectorAll("[data-lk]").forEach(b => b.addEventListener("click", () => this.play(b.dataset.lk))); showSheet(); Ilk379.top("il379H"); },
+  play(id){ const st = this.data().steps.find(s => s.id === id); if (!st) return; const q = st.items.map(x => Object.assign({}, x)); this.G = { st, q, i: 0, n: q.length, at: 0, log: [], hard: new Set(), pick: -1, o: null }; this.draw(); },
+  ask(it){ const U = ui(); return it.k === "part" ? U[{ tool: "lk379Tool", thing: "lk379Thing", image: "lk379Image", point: "lk379Point" }[it.ask]] : U[{ pick: "lk379Pick", spoken: "lk379Spoken", bare: "lk379Bare", plain: ["zill", "sama", "sabr"].includes(it.s) ? "lk379PlainS" : "lk379Plain", lost: "lk379Lost", share: "lk379Share" }[it.k]]; },
+  draw(){ const G = this.G, it = G.q[G.i]; if (!it) return this.end(); const U = ui(), l = this.lang(), s = this.sen(it.s), done = G.pick >= 0, frame = (...a) => Ilk379.frame.apply(this, a).replace('class="il379"', 'class="il379 lk379"'); sheetInner.classList.remove("fx376");
+    if (it.k === "see") { const two = it.pics && s.pic ? `<div class="lk-two">${s.pic.map((m, i) => `<span class="il-pic${Door369.cls(m)}" aria-hidden="true"></span>`).join(`<span class="lk-mid" lang="ar" dir="rtl" aria-hidden="true">كَ</span>`)}</div>` : "";
+      sheetInner.innerHTML = frame(`${two}${this.stem(it.s, true)}${s.no ? "" : this.key(it.s)}${!s.ref && Ilk379.voice(this.line(it.s)) ? `<div class="il-v">${Ilk379.voice(this.line(it.s))}</div>` : ""}${it.note ? `<p class="il-n">${Ilk379.mix(it.note[l])}</p>` : ""}${it.book ? `<p class="lk-src">${escapeAttr(it.book[l])}</p>` : ""}`,
+        `<div class="end-foot376 one"><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>`, s.no ? U.lk379Not : s.ref ? U.lk379Aya.replace("{r}", s.ref) : U.lk379See); return this.bind(); }
+    if (it.k === "names") { sheetInner.innerHTML = frame(`${this.stem(it.s, true)}<ul class="lk-names">${it.rows.map(r => `<li class="${this.has(it.s, r.r) ? "" : "later"}"><span class="lk-nt"><b>${escapeAttr(r[l])}</b> <span lang="ar" dir="rtl">${r.ar}</span>${this.has(it.s, r.r) ? "" : `<small>${escapeAttr(it.later[l])}</small>`}</span><span class="lk-nw" lang="ar" dir="rtl">${this.has(it.s, r.r) ? `<span class="lk-${r.r}">${this.word(it.s, r.r)}</span>` : "؟"}</span></li>`).join("")}</ul>
+      <div class="lk-bk"><p lang="ar" dir="rtl">${it.book.ar}</p><p>${escapeAttr(it.book[l])}</p><small>${escapeAttr(it.book.from[l])}</small></div>`, `<div class="end-foot376 one"><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>`, U.lk379Names); return this.bind(); }
+    const o = G.o || (G.o = this.opts(it)), right = o.findIndex(y => y.ok), ar = !it.o;
+    const tip = it.easy ? U.lk379Easy : it.again ? U.il379Back : "";
+    const all = it.k === "plain" || it.k === "lost" || it.k === "share", stem = it.k === "pick" || it.k === "spoken" || it.k === "bare" ? "" : this.stem(it.s, all || done) + (it.k === "lost" ? `<p class="lk-plain"><b>${U.lk379PlainL}</b> ${escapeAttr(it.plain[l])}</p>` : "");
+    const cls = i => done ? (i === right ? "right" : i === G.pick ? "wrongpick" : "dim379") : "", mark = i => done && (i === right || i === G.pick) ? ` data-mark="${i === right ? U.il379Yes : U.il379No}"` : "";
+    const tx = y => it.k === "part" ? this.word(it.s, y.r) : it.o ? escapeAttr(y[l]) : this.line(y.s, done) + (done ? `<small class="lk-tr" lang="${l}" dir="ltr">${escapeAttr(this.sen(y.s)[l])}</small>` : "");
+    const list = `<div class="opts il-ws lk-ws${ar ? it.k === "part" && o.length < 4 && !o.some(y => this.word(it.s, y.r).length > 22) ? o.length === 3 ? " il-three" : " il-two" : o.length === 4 ? " lk-four" : "" : " lk-tx"}">${o.map((y, i) => `<button type="button"${ar ? ` lang="ar" dir="rtl"` : ""} data-o="${i}" class="${cls(i)}${it.k === "part" && o.length === 4 && this.word(it.s, y.r).length > 16 ? " lk-long" : ""}"${mark(i)}${done ? " disabled" : ""}>${tx(y)}</button>`).join("")}</div>`;
+    const ok = G.pick === right, dock = done ? `<div class="dock376 ${ok ? "ok" : "no"}">${Joy376.icon(ok)}<div class="d-t" role="status"><b>${ok ? U.il379Yes : U.il379No}</b><span>${ok ? this.say(it) : this.why(it, o[G.pick])}</span></div><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>` : "";
+    const y = sheet.scrollTop; sheetInner.innerHTML = frame(stem + list, dock, this.ask(it), tip); sheetInner.classList.toggle("fx376", done && Fx376.get().fx); this.bind(done ? y : -1); },
+  say(it){ const l = this.lang(), s = this.sen(it.s); if (it.k === "part") return this.why(it, { r: it.ask }); if (it.o) { const y = it.o.find(x => x.ok); return y.why ? Ilk379.mix(y.why[l]) : escapeAttr(s[l]); } if (it.k === "bare") return Ilk379.mix(ui().lk379OBare); return this.why({ k: "part", s: it.s }, { r: it.k === "spoken" ? "point" : this.has(it.s, "tool") ? "tool" : "image" }); },
+  bind(y){ const $ = id => document.getElementById(id), G = this.G; $("il379Back").addEventListener("click", () => this.open()); const n = $("il379Next");
+    if (n) n.addEventListener("click", () => { const it = G.q[G.i]; G.i++; if (!it.easy && !it.again) G.at++; G.pick = -1; G.o = null; this.draw(); });
+    sheetInner.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => this.answer(+b.dataset.o)));
+    if (y >= 0) { sheet.scrollTop = y; const d = sheetInner.querySelector(".dock376"), r = sheetInner.querySelector("[data-o].right");   // a long reason makes the bar high: the right option must stay in sight above it
+      if (d && r) { const c = r.getBoundingClientRect().bottom + 6 - (sheet.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(d).bottom) || 0) - d.offsetHeight); if (c > 0) sheet.scrollTop = y + Math.ceil(c); }
+      if (n) n.focus({ preventScroll: true }); } else Ilk379.top("il379H"); },
+  answer(i){ const G = this.G, it = G.q[G.i], o = G.o; if (G.pick >= 0) return; G.pick = i; const ok = !!o[i].ok; G.log.push({ k: it.k, s: it.s, ok }); Joy376.feel(ok, null, 1);
+    if (!ok) { G.hard.add(it.s); if (!it.easy && !it.again) { const e = this.easier(it, o[i]); if (e) G.q.splice(G.i + 1, 0, e); G.q.splice(Math.min(G.i + 4, G.q.length), 0, Object.assign({}, it, { again: 1 })); } }
+    this.draw(); },
+  // the quiet step ends quietly: the verses once more under each other, no praise, no sound
+  endQuiet(){ const st = this.G.st, U = ui(), l = this.lang(); this.save(st.id, []);
+    sheetInner.innerHTML = `<section class="il379 lk379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.il379Path)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${escapeAttr(st[l])}<small>${escapeAttr(st.end.say[l])}</small></h3>
+      ${st.items.map(x => `<div class="il-st lk-q"><h4>${this.sen(x.s).ref}</h4>${this.stem(x.s, false)}</div>`).join("")}
+      <div class="dock-pad376"></div><div class="end-foot376 one"><button class="btn primary" type="button" id="il379Go">${U.il379Path}</button></div></section>`;
+    ["il379Back", "il379Go"].forEach(i => document.getElementById(i).addEventListener("click", () => this.open())); Ilk379.top("il379H"); },
+  end(){ if (this.G.st.quiet) return this.endQuiet(); const G = this.G, U = ui(), l = this.lang(), st = G.st, e = st.end, s = this.sen(e.s); this.save(st.id, [...G.hard]); const nx = this.next(), hard = [...G.hard].slice(0, 3); Joy376.feel(true, null, 1, true);
+    const quiet = (h, x, sub) => `<div class="il-st lk-q"><h4>${h}</h4>${Ilk379.big(x.ar)}<p class="il-g">${escapeAttr(x[l])}</p>${sub ? `<p>${escapeAttr(sub)}</p>` : ""}</div>`;
+    sheetInner.innerHTML = `<section class="il379 lk379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.il379Path)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.il379End.replace("{s}", escapeAttr(st[l].replace(/«/g, "‹").replace(/»/g, "›")))}<small>${hard.length ? U.lk379Hard : U.lk379Did}</small></h3>
+      ${hard.length ? `<ul class="lk-hard">${hard.map(k => `<li>${this.stem(k, true)}</li>`).join("")}</ul>` : `<ul class="lk-did">${["lk379D1", "lk379D2", "lk379D3"].map(k => `<li>${IconSet.svg("check", true)} ${U[k]}</li>`).join("")}</ul>`}${st.name ? `<p class="il-n">${Ilk379.mix(st.name[l])}</p>` : ""}
+      <div class="il-st"><h4>${U.il379Story}</h4>${this.stem(e.s, true)}<p>${Ilk379.mix(e.say[l])}</p><button class="btn" type="button" id="il379Story">${U.il379Read}</button></div>${e.quran ? quiet(U.lk379Q.replace("{r}", e.quran.ref), e.quran) : ""}${e.book ? quiet(U.lk379Book, e.book, e.book.from[l]) : ""}
+      <div class="dock-pad376"></div><div class="end-foot376${nx ? "" : " one"}"><button class="btn primary" type="button" id="il379Go">${nx ? U.il379NextStep.replace("{s}", escapeAttr(nx[l])) : U.il379Path}</button>${nx ? `<button class="btn" type="button" id="il379Enough">${U.il379Enough}</button>` : ""}</div></section>`;
+    const $ = id => document.getElementById(id); $("il379Back").addEventListener("click", () => this.open()); $("il379Go").addEventListener("click", () => nx ? this.play(nx.id) : this.open()); if (nx) $("il379Enough").addEventListener("click", () => { closeSheet(); });
+    $("il379Story").addEventListener("click", () => jumpTo(s.st, s.sen, null, s.ch)); Ilk379.top("il379H"); },
+  // the card on the practice page, under the first steps': from level 2 on
+  hubHtml(){ const D = this.data(), U = ui(), l = this.lang(); if (!D || !(state.myLevel >= 2)) return ""; const nx = this.next(), n = D.steps.filter(s => this.load()[s.id]).length;
+    return `<button class="hub-reco il-hub" type="button" id="lk379Hub"><span class="hr-i" lang="ar">كَ</span><span class="hr-main"><span class="hr-k">${nx ? U.lk379Hub : U.il379Again} · ${n}/${D.steps.length}</span><span class="hr-t">${U.lk379T}</span><span class="hr-d">${nx ? `${escapeAttr(nx[l])} · ${U.il379Min.replace("{n}", nx.min)}` : U.lk379Sub}</span></span><span class="hr-go">${IconSet.svg("play", true)}</span></button>`; },
+  hubBind(){ const b = document.getElementById("lk379Hub"); if (b) b.addEventListener("click", () => this.open()); },
+};
+/* ==== v379-BAL END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
