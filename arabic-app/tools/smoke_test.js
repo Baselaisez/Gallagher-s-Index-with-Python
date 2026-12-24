@@ -3705,13 +3705,14 @@ if (!CHROME) {
       const exp = EloModel.expected(1200, EloModel.itemRating(3));
       state.elo = { vocab: 1200, sarf: 1200, nahw: 1200, adad: 1200, balagha: 1200 };   // every area the model tracks — a reset that drops one leaves NaN for a later check (CI, v218)
       localStorage.removeItem('qissa-elo');
-      return { before, up, down, tgt, exp, weakestWorks: !!EloModel.weakest() };
+      state.elo.nahw = 1100; state.elo.sarf = 1150; const weakestWorks = EloModel.weakest() === 'nahw'; state.elo.nahw = state.elo.sarf = 1200;   // (v380-ID) a science still at 1200 is not tried yet and is no longer named: two that moved are compared
+      return { before, up, down, tgt, exp, weakestWorks };
     });
     if (!(r.up > r.before)) throw new Error('a correct answer must raise the rating');
     if (!(r.down < r.up)) throw new Error('wrong answers must lower the rating');
     if (r.tgt < 1 || r.tgt > 6) throw new Error('target level out of range: ' + r.tgt);
     if (Math.abs(r.exp - 0.5) > 0.001) throw new Error('1200 vs L3 (1200) must be a coin flip, got ' + r.exp);
-    if (!r.weakestWorks) throw new Error('weakest() returned nothing');
+    if (!r.weakestWorks) throw new Error('weakest() does not name the lowest of two tried sciences');
   });
 
   await check('the coach reads the whole state and offers one next action', async () => {
@@ -16837,14 +16838,16 @@ if (!CHROME) {
 
   await check('v317 — the map of the sciences (handoff 8): the progress page shows one bar per Elo area read live from state.elo, marks the weakest, and its button starts a drill in that very area — balāgha included', async () => {
     const r = await page.evaluate(() => {
-      const keep = { ...state.elo }; const out = [];
-      for (const weak of EloModel.AREAS) {
+      const keep = { ...state.elo }, keepP = state.progress, SK = GameFactory.supplyKnown, st0 = STORIES.find(s => storyParsed148(s)); const out = [];
+      // (v380-ID) the button follows the hub's pick, and the hub passes over a science whose exercise cannot be played yet: here a few sentences are read and every exercise has its questions
+      state.progress = { [st0.id]: Object.fromEntries(st0.chapters.flatMap(c => c.sentences.map(s => [progKey(s, c, st0), 1])).slice(0, 6)) }; GameFactory.supplyKnown = () => null;
+      try { for (const weak of EloModel.AREAS) {
         EloModel.AREAS.forEach(a => { state.elo[a] = a === weak ? 1001 : 1250; });
         openStats();
         const rows = [...document.querySelectorAll('.sheet.show .em-row')].map(e => [e.dataset.area, +e.querySelector('.em-n').textContent, e.classList.contains('weak')]);
         out.push({ weak, rows, go: (document.getElementById('eloMapGo') || {}).dataset.area, game: typeof COACH_GAME[weak] });
-      }
-      Object.assign(state.elo, keep); closeSheet(); return out;
+      } } finally { state.progress = keepP; GameFactory.supplyKnown = SK; Object.assign(state.elo, keep); }
+      closeSheet(); return out;
     });
     for (const o of r) {
       if (o.rows.length !== 5 || o.rows.some(([a, n, w]) => n !== (a === o.weak ? 1001 : 1250) || w !== (a === o.weak))) throw new Error('the bars: ' + JSON.stringify(o));
@@ -18785,7 +18788,7 @@ if (!CHROME) {
       r = await page.evaluate(() => {
         const K = ['qissa-lvlev', 'qissa-lvlsug', 'qissa-chq', 'qissa-mylevel'], keep = {}; K.forEach(k => { keep[k] = localStorage.getItem(k); });
         const keepLv = state.myLevel, keepDeck = JSON.stringify(state.deck), keepLang = state.uiLang, keepSort = state.libSort, keepSortK = localStorage.getItem('qissa-libsort'), keepToday = localStorage.getItem('qissa-today'), keepTodayS = JSON.stringify(state.today), out = {};
-        const T0 = todayKey(), setLog = a => localStorage.setItem('qissa-lvlev', JSON.stringify(a)), ans = (lv, n, c, d) => Array.from({ length: n }, (_, i) => ({ d: d || T0, lv, ok: i < c ? 1 : 0, k: 'game' }));
+        const T0 = todayKey(), setLog = a => localStorage.setItem('qissa-lvlev', JSON.stringify(a)), ans = (lv, n, c, d) => Array.from({ length: n }, (_, i) => ({ d: d || T0, lv, ok: i < c ? 1 : 0, k: 'text' }));
         try {
           state.uiLang = 'tr'; state.myLevel = 2; localStorage.setItem('qissa-mylevel', '2'); localStorage.removeItem('qissa-lvlsug'); localStorage.removeItem('qissa-chq');
           setLog(ans(3, 11, 11)); out.e11 = LevelEv344.estimate();
@@ -18799,7 +18802,7 @@ if (!CHROME) {
           localStorage.removeItem('qissa-chq'); setLog([]);
           const st3 = STORIES.find(s => s.level === 3); state.deck = [{ id: 'word:x344', type: 'word', lex: 'x344', ctx: { story: st3.id, sen: 's1' } }];
           for (let i = 0; i < 12; i++) grade(state.deck[0], 'good'); out.rev = LevelEv344.byLevel()[3];
-          out.quizHook = /LevelEv344\.add\("game", cfg\.lvl\(it\)/.test(runQuiz.toString()) && /!cfg\.chq/.test(runQuiz.toString());
+          out.quizHook = /LevelEv344\.add\("text", LevelEv344\.reads380\(cfg, it, area65\)/.test(runQuiz.toString()) && /!cfg\.chq/.test(runQuiz.toString());
           // three days running
           setLog(ans(3, 14, 13)); localStorage.removeItem('qissa-lvlsug'); out.day1 = LevelEv344.suggestion();
           const sg = JSON.parse(localStorage.getItem('qissa-lvlsug')); sg.days[dayShift344(T0, -1)] = 3; sg.days[dayShift344(T0, -2)] = 2; localStorage.setItem('qissa-lvlsug', JSON.stringify(sg)); out.brk = LevelEv344.suggestion();
@@ -27904,7 +27907,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       Quest376.answer({ restart: startRoleGame }, { html: '<span lang="ar">مُضَافٌ إِلَيْهِ</span> · muzâfun ileyh' }, true, 5); Quest376.answer({ restart: startRoleGame }, { html: '<span lang="ar">مُضَافٌ إِلَيْهِ</span> · muzâfun ileyh' }, true, 1); openGames(); o.done = document.querySelectorAll('#quest376 li.done').length;
       Fx376.set('quest', false); openGames(); o.off = !document.getElementById('quest376'); Fx376.set('quest', true);
       const ms = Cards376.all(); o.cards = ms.length; state.progress = {}; openStats(); o.on0 = document.querySelectorAll('#pgCards376 .card376.on').length; const st = ms[0]; openStory(st); await new Promise(r => setTimeout(r, 300)); st.chapters.forEach(c => c.sentences.forEach(s => markRead(s, c))); openStoryEnd(st); o.got = !!document.getElementById('got376'); openStats(); o.on1 = [...document.querySelectorAll('#pgCards376 .card376.on')].map(x => x.dataset.card376).join() === st.id; o.all = document.querySelectorAll('#pgCards376 .card376').length;
-      state.myLevel = 2; localStorage.setItem('qissa-lvlev', JSON.stringify(Array.from({ length: 9 }, (_, i) => ({ d: todayKey(), lv: 3, ok: i ? 1 : 0, k: 'game' })))); openStats(); const nx = document.querySelector('#next376 [role=progressbar]'); o.path = nx && [nx.getAttribute('aria-valuenow'), nx.getAttribute('aria-valuemax')].join('/');
+      state.myLevel = 2; localStorage.setItem('qissa-lvlev', JSON.stringify(Array.from({ length: 9 }, (_, i) => ({ d: todayKey(), lv: 3, ok: i ? 1 : 0, k: 'text' })))); openStats(); const nx = document.querySelector('#next376 [role=progressbar]'); o.path = nx && [nx.getAttribute('aria-valuenow'), nx.getAttribute('aria-valuemax')].join('/');
       const s2 = STORIES.find(s => s.level <= 2 && s.chapters.length > 3); openStory(s2); await new Promise(r => setTimeout(r, 300)); const c0 = s2.chapters[0]; c0.sentences.forEach(s => markRead(s, c0)); openChapterEnd(s2, c0); const ce = document.getElementById('chapterEnd'), chips = ce.querySelector('.se-chips'), a = ce.querySelector('.se-actions'); o.ce = [ce.querySelectorAll('.ch-path376 s.ok').length, a.compareDocumentPosition(chips) & 4 ? 'actions first' : 'words first', !!ce.querySelector('[data-ce-next]'), ce.querySelectorAll('.btn.primary').length, Math.round(ce.getBoundingClientRect().width) >= 350];
       const T0 = Joy376.feel; let fe = 0; Joy376.feel = () => { fe++; }; const cc = STORIES.filter(s => s.chapters && s.chapters[0] && s.chapters.length > 1 && s.chapters[0].sentences.length < 12 && !storyLocked(s)).map(s => [s, s.chapters[0]]), qs = cc.find(x => Chap376.calm(x[0], x[1])), pl = cc.find(x => !Chap376.calm(x[0], x[1]));
       o.quiet = []; for (const x of [qs, pl]) { openStory(x[0]); flushStoryRender(); for (let i = 0; i < 40 && !storyEl.querySelector(`.ch-end[data-ch="${chN(x[1])}"]`); i++) await new Promise(r => setTimeout(r, 50)); x[1].sentences.forEach(s => markRead(s, x[1])); fe = 0; const d = storyEl.querySelector(`.ch-end[data-ch="${chN(x[1])}"]`); d.classList.remove('fresh376'); Chap376.fresh(x[0], x[1]); openChapterEnd(x[0], x[1]); o.quiet.push(fe, d.classList.contains('fresh376'), sheetInner.classList.contains('fx376')); } Joy376.feel = T0; openStory(s2); await new Promise(r => setTimeout(r, 300)); openChapterEnd(s2, c0);
@@ -27917,7 +27920,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         if (my < 6 ? c[my] !== 36 || c[my + 1] !== 12 : c[6] !== 48) o.bad.push(nm + my + ' ' + JSON.stringify(c)); }
       state.myLevel = 0; o.none = Pick376.round(roleItems(), 8).length; const s1 = { tokens: [{ s: { full: 'جَاءَ' } }] }, s2 = { tokens: [{ s: { full: 'جاء' } }] }, s3 = { tokens: [{ s: { full: 'حَدَّثَنَا' } }, { s: { full: 'زَيْدٌ' } }] };
       const few = Pick376.round([{ sen: s1, a: 1 }, { sen: s1, a: 2 }, { sen: s2 }, { sen: s3 }], 3); o.few = [few.length, new Set(few.map(x => x.sen)).size]; o.first = Pick376.round([{ sen: s2 }, { sen: s3 }, { sen: s1 }], 1)[0].sen === s1; o.short = Pick376.round([{ sen: s1, a: 1 }, { sen: s1, a: 2 }], 8).length;
-      let cap = null; const R = runQuiz; runQuiz = c => { cap = c; }; state.myLevel = 2; startRoleGame(); runQuiz = R; o.rated = cap.items.every(it => cap.lvl(it) === Pick376.story(it.sen).level); openGames(); const h = document.getElementById('hubReco'); o.hub = !!h && (h.dataset.game === 'gCloze') === h.textContent.includes(ui().hubRecoDesc);
+      let cap = null; const R = runQuiz; runQuiz = c => { cap = c; }; state.myLevel = 2; startRoleGame(); runQuiz = R; o.rated = cap.items.every(it => cap.lvl(it) === Pick376.story(it.sen).level); openGames(); const h = document.getElementById('hubReco'); o.hub = !!h && (h.dataset.game === 'gCloze' && hubRecoPick().why === 'weak') === h.textContent.includes(ui().hubRecoDesc);   /* (v380-ID) the card gives the reason: this one only where the science is the weakest */
       } finally { CUR = cur; } return o; });
     if (r.bad.length || r.none !== 8 || String(r.few) !== '3,3' || !r.first || r.short !== 2 || !r.rated || !r.hub) throw new Error(JSON.stringify(r));
   });
@@ -27954,7 +27957,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const fin = st => { const p = state.progress[st.id] = {}; st.chapters.forEach(c => c.sentences.forEach(s => { p[progKey(s, c, st)] = 1; })); }; const L1 = STORIES.filter(s => s.level === 1), L2 = STORIES.filter(s => s.level === 2); L1.forEach(fin); fin(L2[0]);
       const look = () => { openRihle378(); const ts = [...sheetInner.querySelectorAll('.rh-st')]; return { n: ts.length, cls: ts.map(t => t.classList.contains('here') ? 'h' : t.classList.contains('past') ? 'p' : '-').join(''), check: ts.map(t => +!!t.querySelector('.rh-mark svg')).join(''), read: ts.slice(0, 3).map(t => t.querySelector('small').textContent.replace(/^Seviye \d · /, '')).join('|'), prim: sheetInner.querySelectorAll('.btn.primary').length, over: sheetInner.scrollWidth > sheetInner.clientWidth + 1, clash: ts.filter(t => { const m = t.querySelector('.rh-mark').getBoundingClientRect(), l = t.querySelector('.rh-pl').getBoundingClientRect(), b = t.getBoundingClientRect(); return !(l.left >= m.right || l.right <= m.left || l.top >= m.bottom || l.bottom <= m.top) || l.left < b.left /* (v488 gate) two boxes clash when they overlap on BOTH axes: since v377-ART the name stands under the mark on a painted city */ || l.right > b.right || l.bottom > b.bottom + 1; }).length, lab: ts.every(t => t.getAttribute('aria-label').length > 12) }; };
       const S0 = typeof Scene377 !== 'undefined' ? Scene377 : undefined, P0 = Joy376.pic0; Joy376.pic0 = () => ''; o.bare = look(); Joy376.pic0 = (n, x) => `<img alt="" width="${x.w}" height="${x.h}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`; o.pic = look(); Joy376.pic0 = P0; o.want = `${L1.length}/${L1.length} okundu|geçildi · 1/${L2.length} okundu|${STORIES.filter(s => s.level === 3).length} hikâye açık`;
-      const nx = Rihle378.next(); o.next = nx.k === 'read' && nx.st === lessonStory().st && nx.st.level === 3; localStorage.setItem('qissa-lvlev', JSON.stringify(Array.from({ length: 12 }, () => ({ d: todayKey(), lv: 4, ok: 1, k: 'game' })))); o.up = Rihle378.next().k + Rihle378.next().lv; openRihle378(); document.getElementById('rh378Go').click(); o.moved = state.myLevel === 4 && sheetInner.querySelector('.rh-st.here').dataset.lv === '4';
+      const nx = Rihle378.next(); o.next = nx.k === 'read' && nx.st === lessonStory().st && nx.st.level === 3; localStorage.setItem('qissa-lvlev', JSON.stringify(Array.from({ length: 12 }, () => ({ d: todayKey(), lv: 4, ok: 1, k: 'text' })))); o.up = Rihle378.next().k + Rihle378.next().lv; openRihle378(); document.getElementById('rh378Go').click(); o.moved = state.myLevel === 4 && sheetInner.querySelector('.rh-st.here').dataset.lv === '4';
       openStats(); o.none = document.querySelector('#pgWeek378 .wk-none') !== null; o.card = document.querySelectorAll('#pgRihle378 .rh-st').length; const now = Date.now(), card = (l, reps, days) => ({ type: 'word', lex: l, lemma: l, bare: l, gloss: { tr: 'x; note', en: 'x' }, srs: { reps, seen: now - days * 864e5, S: 2, D: 5, due: now + 9e8, ivl: 2, lapses: 0 } }); state.deck = [card('قَلَمٌ', 1, 0), card('بَيْتٌ', 0, 0), card('نَهْرٌ', 2, 9)];
       Week378.note('s', L1[0].id); Week378.note('r', 'gRole|فَاعِل'); Week378.note('r', 'gRole|فَاعِل'); Week378.note('r', 'gRole|خَبَر'); const old = dayShift344(todayKey(), -9); localStorage.setItem('qissa-week378', JSON.stringify(Week378.log().concat([[old, 's', L1[1].id, 1]]))); const s = Week378.sum(); o.sum = [s.sts.length, s.ws.map(c => c.lex).join(), s.rs.map(x => x.join()).join('|')].join(';'); openStats(); const t = document.getElementById('pgWeek378').textContent; o.txt = t.includes('قَلَمٌ') && !t.includes('بَيْتٌ') && !t.includes('note') && t.includes('فَاعِل') && !/kaçır|geçen hafta|eksik|daha az/i.test(t);
       localStorage.setItem('qissa-week378', '{"bad":1}'); o.bad = Week378.sum().sts.length === 0;
@@ -28376,6 +28379,68 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       bar().click(); await wait(80); const s2 = SENTENCE_FLAT.find(x => x.ch === ch && x.sen === ch.sentences[1]).sec; o.back = [CUR.id, !bar(), vis(s2), JSON.stringify(state.progress) === p, sheet.classList.contains('show')]; jumpTo(c.id, k.sentences[0].id, 0, k.n); closeSheet(); renderLibrary(); o.lib = [!bar(), state.lastRead === a.id]; jumpTo(c.id, k.sentences[0].id, 0, k.n); closeSheet(); o.fromLib = [!bar(), state.lastRead === a.id]; storyEl.querySelector('.sentence .word').click(); o.own = state.lastRead === c.id;
       openStory(a); jumpTo(c.id, k.sentences[0].id, 0, k.n); closeSheet(); Read380.story(c); o.fin = [Next378.done(c), state.lastRead === a.id, continueStory() === a, !!bar()]; closeSheet(); return o; });
     if (r.go.join('|') !== 'kalila-02-al-tabl|al-asad-wa-al-far|true|true|← Dön: Aslan ile Fare, 2. bölüm|true|true' || r.en.join('|') !== '1|← Back to The Lion and the Mouse, chapter 2' || !r.two || r.long.join() !== 'true,true,true,true,true,true' || r.back.join() !== 'al-asad-wa-al-far,true,true,true,false' || r.lib.join() !== 'true,true' || r.fromLib.join() !== 'true,true' || !r.own || r.fin.join() !== 'true,true,true,true') throw new Error(JSON.stringify(r)); } finally { await page.setViewportSize(was); }
+  });
+  // <<< v380-ID
+  // >>> v380-ID — the app's advice rests on the right evidence; a finished story read without its vowels
+  // every state key these checks touch is put back; the page's own functions are used as they stand
+  const ID380 = fn => page.evaluate(`(async () => { const keep = {}; for (let i = 0; i < localStorage.length; i++) keep[localStorage.key(i)] = localStorage.getItem(localStorage.key(i));
+      const s = {}; for (const k of ['elo', 'eloHist', 'eloItems', 'progress', 'deck', 'myLevel', 'libSort', 'uiLang', 'lastRead', 'mode', 'layer', 'today', 'xp']) if (k in state) s[k] = JSON.parse(JSON.stringify(state[k] === undefined ? null : state[k]));
+      try { return await (${fn})(); } finally { Object.assign(state, s); localStorage.clear(); for (const k in keep) localStorage.setItem(k, keep[k]); closeSheet(); renderLibrary(); } })()`);
+  const same380 = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(what + ': ' + JSON.stringify(got) + ' instead of ' + JSON.stringify(want)); };
+  await check('v380-ID — the two iʿrāb games and their share of the quick tour: an ending is naḥw at its own text\'s level, a mistake counts for its note\'s science at the note\'s level; in 40 rounds of «find the mistake» for level 2 fewer than one in ten stands above level 3', async () => {
+    const r = await ID380(() => { const o = {}, R = runQuiz, caps = []; state.myLevel = 2; runQuiz = c => { caps.push(c); };
+      try { startHarakat(); const h = caps.pop(); o.end = [h.area, h.items.length > 3 && h.items.every(it => h.lvl(it) === Pick376.story(it.sen).level)];
+        let n = 0, hi = 0; for (let i = 0; i < 40; i++) { startSpot(); const c = caps.pop(); c.items.forEach(it => { n++; if (c.lvl(it) > 3) hi++; }); if (!i) o.spot = c.items.every(it => c.lvl(it) === GRAMMAR[it.noteId].level && c.area(it) === (/^(sarf|emsile)$/.test(GRAMMAR[it.noteId].group) ? 'sarf' : /^(nahw|awamil)$/.test(GRAMMAR[it.noteId].group) ? 'nahw' : 'balagha')); }
+        o.n = n; o.hi = hi; startHizli(); const z = caps.pop(); o.tour = z.items.every(x => x.k === 'spot' ? z.area(x) === Spot380.area(x.it) && z.lvl(x) === x.it.st.level : z.area(x) === 'nahw'); } finally { runQuiz = R; } return o; });
+    same380([r.end, r.spot, r.tour, r.n], [['nahw', true], true, true, 320], 'science and level'); if (r.hi * 10 >= r.n) throw new Error('above level 3: ' + r.hi + ' of ' + r.n); console.log('      v380-ID: above level 3: ' + r.hi + ' of ' + r.n);
+  });
+  await check('v380-ID — a science not tried yet is never «the weakest»: a new learner is told so in the hub, the coach and the map; a level 1 learner with 40 right answers in four sciences is never sent to balāgha; the three places name one exercise, and balāgha has the same one in all of them', async () => {
+    const r = await ID380(() => { const o = {}; state.uiLang = 'en'; state.myLevel = 1; state.deck = []; state.eloHist = []; state.eloItems = {}; const zero = () => EloModel.AREAS.forEach(a => { state.elo[a] = 1200; }); zero(); const U = ui(), body = () => sheetInner.textContent;
+      o.none = [EloModel.weakest(), hubRecoPick().why]; openGames(); o.hub = [document.getElementById('hubReco').textContent.includes(U.rc380New), document.getElementById('hubReco').textContent.includes(U.hubRecoDesc)];
+      openStats(); o.map = [document.querySelectorAll('.em-new380').length, document.querySelectorAll('.em-row.weak').length, body().includes(U.mapWeak), document.getElementById('eloMapGo').textContent === U.mapGo380.replace('{a}', U.coachAreas[document.getElementById('eloMapGo').dataset.area]), sheetInner.scrollWidth <= sheetInner.clientWidth + 1];
+      for (let i = 0; i < 40; i++) EloModel.update(['vocab', 'sarf', 'nahw', 'adad'][i % 4], 1, true);
+      const c = coachPlan({}); o.forty = [EloModel.weakest() === 'balagha', hubRecoPick().weak === 'balagha', c.area === 'balagha', c.act === 'game' && c.area !== hubRecoPick().weak && !fadingWords(3).length]; openStats(); o.one = [document.querySelectorAll('.em-new380').length, document.querySelector('.em-row[data-area="balagha"] .em-n').textContent];
+      state.elo.balagha = 1000; let hit = ''; const W = startWajh; startWajh = () => { hit = 'wajh'; }; try { openStats(); document.getElementById('eloMapGo').click(); } finally { startWajh = W; } o.same = [hubRecoPick().gid, hubRecoPick().why, hit];
+      // the weakest of the tried ones stands above the start value and others are untried: it keeps its mark, and the map sends where the hub does
+      Object.assign(state.elo, { vocab: 1200, sarf: 1240, nahw: 1212, adad: 1200, balagha: 1200 }); state.eloHist = []; openStats(); const mg = document.getElementById('eloMapGo'), hp = hubRecoPick(); o.above = [document.querySelector('.em-row.weak').dataset.area, hp.weak !== 'nahw', mg.dataset.area === hp.weak, mg.textContent === U.mapGo380.replace('{a}', U.coachAreas[hp.weak])];
+      // a damaged store: the door still opens, and what is no number is not «tried»
+      state.elo.balagha = null; o.hurt = [null, {}, [null]].map(h => { state.eloHist = h; try { renderLibrary(); return EloModel.tried('balagha'); } catch (e) { return String(e); } }); state.eloHist = []; EloModel.update('balagha', 3, true); o.hurt.push(state.elo.balagha > 1200); return o; });
+    same380(r, { none: [null, 'new'], hub: [true, false], map: [5, 0, false, true, true], forty: [false, false, false, false], one: [1, '–'], same: ['gWajh', 'weak', 'wajh'], above: ['nahw', true, true, true], hurt: [false, false, false, true] }, 'not tried yet');
+  });
+  await check('v380-ID — the reading level rests on answers about a sentence: a rhyme, a form or a note\'s mistake is not counted, a question harder than its text neither, the meaning of a whole sentence counts at the text\'s level; the suggestion goes one step at a time, says which answers it rests on, and never down because easier texts went well', async () => {
+    const r = await ID380(() => { const o = {}, L = LevelEv344, T0 = todayKey(), sen = l => STORIES.find(s => s.level === l && storyParsed148(s)).chapters[0].sentences[0]; state.uiLang = 'en';
+      o.counts = [[{ lvl: () => 6 }, { sen: sen(5) }, 'balagha'], [{ lvl: () => 4 }, { lex: 'x' }, 'sarf'], [{ lvl: () => 2 }, { k: 'spot', it: { st: { level: 2 } } }, 'nahw'], [{ lvl: () => 4 }, { sen: sen(2) }, 'nahw'], [{ lvl: () => 3 }, { sen: sen(4) }, 'vocab'], [{ lvl: () => 5, reads: () => true }, { sen: sen(2) }, 'nahw']].map(([c, i, a]) => L.reads380(c, i, a));
+      localStorage.setItem('qissa-lvlev', '[]'); let cap = null; const R = runQuiz; runQuiz = c => { cap = c; }; state.myLevel = 2; try { startSpot(); } finally { runQuiz = R; } runQuiz(cap); sheetInner.querySelector('.opts [data-o]').click(); o.spot = L.log().length;
+      const ans = (lv, n, c) => Array.from({ length: n }, (_, i) => ({ d: T0, lv, ok: i < c ? 1 : 0, k: 'text' })), say = (my, log, at) => { state.myLevel = my; localStorage.setItem('qissa-lvlev', JSON.stringify(log)); localStorage.removeItem('qissa-chq'); localStorage.setItem('qissa-lvlsug', JSON.stringify({ my, days: { [dayShift344(T0, -1)]: at, [dayShift344(T0, -2)]: at } })); const s = L.suggestion(); return s && [s.lv, s.from || 0]; };
+      o.up = say(2, ans(6, 14, 14), 6); o.line = [L.html().includes(ui().lv380Step.replace('{l}', 3)), L.evidenceLine(L.suggestion()).includes('6')]; o.next = say(2, ans(3, 14, 13), 3); o.easy = say(4, ans(1, 30, 30), 1); o.down = say(4, ans(1, 30, 30).concat(ans(4, 14, 5)), 1);
+      // «Switch» moves one level and the three days start again: nothing more the same day, the next step after two more days
+      say(2, ans(6, 14, 14), 6); openDoorSettings340(); document.getElementById('lvSugGo').click(); o.step = [state.myLevel, L.suggestion(), L.html()]; const d3 = JSON.parse(localStorage.getItem('qissa-lvlsug')); d3.days[dayShift344(T0, -1)] = d3.days[dayShift344(T0, -2)] = 6; localStorage.setItem('qissa-lvlsug', JSON.stringify(d3)); o.later = L.suggestion().lv;
+      o.old = say(2, ans(6, 14, 14).map(e => ({ ...e, k: 'game' })), 6);   // answers from before v380: a rhyme or a table of forms may be among them
+      say(2, ans(6, 14, 14), 6); const d4 = JSON.parse(localStorage.getItem('qissa-lvlsug')); d4.keep = { lv: 6, my: 2, at: T0 }; localStorage.setItem('qissa-lvlsug', JSON.stringify(d4)); o.no = L.suggestion();   // a «Keep mine» from before v380
+      return o; });
+    same380(r, { counts: [0, 0, 0, 0, 3, 2], spot: 0, up: [3, 6], line: [true, true], next: [3, 0], easy: null, down: [3, 1], step: [3, null, ''], later: 4, old: null, no: null }, 'the reading level');
+  });
+  await check('v380-ID — a finished story is read without its vowels: the button stands at the foot and on the end sheet of a finished story only; the words stand bare, a sentence with a verse keeps every vowel, «Show the vowels» turns one sentence there and back; nothing of the reader\'s settings, progress or scores moves, and a reading dial or another opening ends it', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    try {
+      const r = await ID380(async () => { const o = {}; state.uiLang = 'en'; 
+        const st = STORIES.find(s => AYAT380.q[s.id] && Bare380.scanned(s) && !storyLocked(s) && storyParsed148(s) && storyStats(s).total < 40), bad = STORIES.find(s => s.id === 'al-kafiya'), sync = window.__QISSA_RENDER_SYNC; window.__QISSA_RENDER_SYNC = true;
+        try { state.mode = 'easy'; state.progress = {}; openStory(st); o.unread = !!storyEl.querySelector('[data-bare380]');
+          const p0 = state.progress[st.id] = {}; st.chapters.forEach(c => c.sentences.forEach(s => { p0[progKey(s, c, st)] = 1; })); openStory(st); o.done = Next378.done(st); o.foot = !!storyEl.querySelector('.story-end-cta [data-bare380]'); openStoryEnd(st); const b = sheetInner.querySelector('.se-actions [data-bare380]'); o.sheet = !!b && b.textContent === ui().bare380; o.fit = sheetInner.scrollWidth <= sheetInner.clientWidth + 1;
+          o.books = Bare380.scanned(bad);
+          const snap = () => JSON.stringify([state.mode, state.layer, state.underlines, state.progress, state.elo, state.deck, localStorage.getItem('qissa-lvlev'), localStorage.getItem('qissa-mode'), localStorage.getItem('qissa-layer')]), was = snap(); b.click(); await new Promise(f => setTimeout(f, 100));
+          const secs = [...storyEl.querySelectorAll('.sentence')], sens = st.chapters.flatMap(c => c.sentences.map(s => ({ c, s }))); let bare = 0, kept = 0, wrong = 0;
+          secs.forEach((sec, i) => { const k = Bare380.keeps(st, sens[i].c, sens[i].s), w = [...sec.querySelectorAll('.word')].map(x => x.textContent), want = sens[i].s.tokens.map(t => t.s[k ? 'full' : 'bare']); if (w.join('|') !== want.join('|') || !!sec.querySelector('.peek') === k || !sec.querySelector('.trans').hidden) wrong++; if (k) kept++; else bare++; });
+          o.text = [secs.length === sens.length, bare > 0, kept > 0, wrong]; o.strip = [storyEl.querySelectorAll('.bare380').length, storyEl.querySelector('.bare380 span').textContent === ui().bare380Verse, document.documentElement.scrollWidth <= innerWidth + 1, !!storyEl.querySelector('.story-end-cta [data-bare380]')]; { const h = getComputedStyle(storyEl.querySelector('.bare380 .peek'), '::after'); o.tap = [parseFloat(h.height) >= 44, h.position]; const f = document.activeElement; o.focus = [!!f.closest('.bare380'), (document.getElementById(f.getAttribute('aria-describedby')) || {}).textContent === ui().bare380Verse, scrollY]; }
+          const i = secs.findIndex((x, j) => !Bare380.keeps(st, sens[j].c, sens[j].s)), p = secs[i].querySelector('.peek'), txt = () => [...secs[i].querySelectorAll('.word')].map(x => x.textContent).join(' '), of = k => sens[i].s.tokens.map(t => t.s[k]).join(' '); p.click(); const a = [txt() === of('full'), p.textContent === ui().bare380Hide]; p.click(); o.turn = a.concat(txt() === of('bare'), p.textContent === ui().bare380Show);
+          o.same = snap() === was; storyEl.querySelector('.bare380 button').click(); o.focusBack = document.activeElement.closest('.sentence') === storyEl.querySelector('.sentence'); o.back = [Bare380.id, storyEl.querySelectorAll('.bare380').length, storyEl.querySelector('.word').textContent === sens[0].s.tokens[0].s[state.layer]];
+          Bare380.start(st); openStory(st); o.open = Bare380.id; Bare380.start(st); const l0 = state.layer; document.querySelector('.controls .seg [data-layer="full"]').click(); o.dial = Bare380.id; document.querySelector('.controls .seg [data-layer="' + l0 + '"]').click(); }
+        finally { window.__QISSA_RENDER_SYNC = sync; } return o; });
+      same380(r, { unread: false, done: true, foot: true, sheet: true, fit: true, books: false, text: [true, true, true, 0], strip: [1, true, true, false], tap: [true, 'absolute'], focus: [true, true, 0], focusBack: true, turn: [true, true, true, true], same: true, back: [null, 0, true], open: null, dial: null }, 'without vowels');
+    } finally { await page.setViewportSize({ width: 1280, height: 720 }); }
+  });
+  await check('v380-ID — the verses of «Read without vowels» were found in the words the shelf has now: a story whose words changed since then turns this red until tools/ayat380.py has run again', async () => {
+    const r = require('node:child_process').spawnSync('python3', ['tools/ayat380.py', '--text'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }); if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(0, 600)); console.log('      v380-ID: ' + r.stdout.trim());
   });
   // <<< v380-ID
   await check('no JS errors on page', async () => {
