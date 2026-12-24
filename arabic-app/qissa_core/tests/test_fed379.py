@@ -66,7 +66,11 @@ class Notes(unittest.TestCase):
     def test_the_page_takes_the_same_note(self):
         import shutil, subprocess, tempfile
         if not shutil.which("node"): self.skipTest("no node")
-        H = (ROOT / "prototype/reader.html").read_text(encoding="utf-8"); a = H.index("class NotePoint379 {"); cls = H[a:H.index("\n}\n", a) + 3]; a = H.index("const NOTE_POINTERS379 = "); data = H[a:H.index("\n", a)]
+        H = (ROOT / "prototype/reader.html").read_text(encoding="utf-8"); a = H.index("class NotePoint379 {"); cls = H[a:H.index("\n}\n", a) + 3]; a = H.find("const NOTE_POINTERS379 = ")
+        if a >= 0: data = H[a:H.index("\n", a)]
+        else:   # git stores the page without its generated data, and GitHub runs these tests before it builds the page: the data as build_prototype.py would write it
+            import build_prototype as B
+            data = "const NOTE_POINTERS379 = " + json.dumps(B.load_note_pointers(), ensure_ascii=False) + ";"
         L = [(t, p, P.of(t, p)) for P, t, p in self.pointed()]; self.assertGreater(len(L), 7000); cut = lambda t: t and {k: t.get(k) for k in ("surface", "irab", "grammar")}
         with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as f:
             f.write(data + "\n" + cls + "const L = " + json.dumps([[cut(t), cut(p)] for t, p, _ in L], ensure_ascii=False) + ";\nconsole.log(JSON.stringify(L.map(([t, p]) => NotePoint379.of(t, p))));"); f.flush()
