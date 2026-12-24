@@ -1346,3 +1346,14 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A switch** (`.rv344-sw`, `role="switch"`) is one row: the name, the word (Açık / Kapalı), the track. Its note stands under it. Give it an `aria-label` when the name is outside the button.
 - **The app says «sen» to the learner**; «siz» only in texts for a hoca. No word of loss, mercy or safety about the streak. No promise the schedule does not keep.
 - **The entrance wears the app's own tokens** (`welcome.html` has its own `:root`: change both), and shows one line of a story with one word's iʿrāb instead of telling of it.
+
+## v379 — the first steps (`.il379`)
+
+- **One task a screen**: a short question, one picture or one large Arabic line (3 rem), two to four choices, one button at the thumb. At 390×844 nothing but the closing screen scrolls.
+- **The new part of a worked line carries the accent colour**, once; in a question nothing is coloured before the answer.
+- **Near and far are one scene**: one road seen from its near end; a dot is the reader's own place and a dotted line runs to the thing, large beside the dot or small at the road's end (`.il-sc.near`, `.il-sc.far`). No person, face, hand or silhouette (the owner's picture rule; `tools/first_steps.py --check` reads the drawing). The thing keeps its cover picture, so a word looks the same in every step and on the shelf.
+- A right choice has a solid edge and a label, a wrong one a dashed edge and a label: never colour alone. The dock (`.dock376`) says the line and its meaning after a right answer, and one reason after a wrong one.
+- The bar only fills: a mistake leaves no mark on it. No score, clock, chain or prize; «Enough for today» stands beside the next step.
+- **A changed form** (steps 4–6) shows the word again with only the changed part in the accent colour («الْ», «ـهُ», «ـتْ») and one sentence under it. An ending is asked as an ending («كِتَابُـ» and a gap), never as a table.
+- **Two ways in, side by side** (`.tc-two` on Today's card, the last screen of the onboarding): «First steps» filled, «Straight to a story» outlined, same height, same line; after a step done today they change places. On a phone the folded card gives the pair a row of its own under the ring and the title (58 px more than one button; only for a level-1 learner who still has steps), and the onboarding keeps it in sight at the foot (`.end-foot376.onb-way379`), because the five looks above it are taller than the screen. No banner.
+- **Under a gap stands the sentence's meaning** (`.easy379`), before the answer and after it.
