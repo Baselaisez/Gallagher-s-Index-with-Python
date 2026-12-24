@@ -158,6 +158,42 @@
     --tab-bg: #FFFFFF; --radius: 18px; --radius-lg: 24px;
   }
 
+  /* v491-DSA BEGIN — HIGH CONTRAST. The device asks for it (prefers-contrast: more), or the learner does (Contrast491: :root[data-contrast]). One list of tokens,
+     written twice because a media query and a selector cannot be joined: tools/contrast_check.py reads both, and says so when they differ. The values stand
+     in --hc-*: one set for the light grounds, one for the dark, an accent of its own for each theme. Grounds and panels stay the theme's.
+     :root:root: a theme's later rules (İznik's red and green) must not win over it. */
+  :root { --hc-ink: #0B1217; --hc-soft: #34424C; --hc-line: #68747B; --hc-accent: #064F49; --hc-on: #FFFFFF; --hc-no: #8A1C1C; --hc-ok: #17502B;
+    --hc-l2: #0B4A6B; --hc-l3: #654004; --hc-irab: #74281A; --hc-fire: #7E3207; }
+  :root[data-theme="murekkep"] { --hc-accent: #7C2A18; }
+  :root[data-theme="bahce"] { --hc-accent: #0A4B4E; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --hc-ink: #FFFFFF; --hc-soft: #CDD5E2; --hc-line: #8290AC; --hc-accent: #F3CD7B; --hc-on: #120D02; --hc-no: #FFB3A6; --hc-ok: #9CE3C9;
+    --hc-l2: #B4CBFF; --hc-l3: #F3CD7B; --hc-irab: #FFDFA6; --hc-fire: #FFB98C; } }
+  :root[data-theme="dark"], :root[data-theme="gece"], body[data-rt="night"] main#story:not(.shelf350) { --hc-ink: #FFFFFF; --hc-soft: #CDD5E2; --hc-line: #8290AC; --hc-accent: #F3CD7B; --hc-on: #120D02; --hc-no: #FFB3A6; --hc-ok: #9CE3C9;
+    --hc-l2: #B4CBFF; --hc-l3: #F3CD7B; --hc-irab: #FFDFA6; --hc-fire: #FFB98C; }
+  /* the sepia column is light in every theme */
+  body[data-rt="sepia"] main#story:not(.shelf350) { --hc-ink: #0B1217; --hc-soft: #34424C; --hc-line: #68747B; --hc-accent: #064F49; --hc-on: #FFFFFF; --hc-no: #8A1C1C; --hc-ok: #17502B;
+    --hc-l2: #0B4A6B; --hc-l3: #654004; --hc-irab: #74281A; --hc-fire: #7E3207; }
+  @media (prefers-contrast: more) { :root:root:not([data-contrast="off"]), :root:root:not([data-contrast="off"]) body[data-rt="sepia"] main#story:not(.shelf350), :root:root:not([data-contrast="off"]) body[data-rt="night"] main#story:not(.shelf350) {
+    --ink: var(--hc-ink); --ink-soft: var(--hc-soft); --line: var(--hc-line); --accent: var(--hc-accent); --accent-ink: var(--hc-on);
+    --danger: var(--hc-no); --ok: var(--hc-ok); --lvl1: var(--hc-ok); --lvl2: var(--hc-l2); --lvl3: var(--hc-l3); --lvl4: var(--hc-no);
+    --irab-ink: var(--hc-irab); --gold: var(--hc-l3); --fire: var(--hc-fire); --t-xs: .8rem; --t-sm: .88rem;
+  } }
+  :root:root[data-contrast="more"], :root:root[data-contrast="more"] body[data-rt="sepia"] main#story:not(.shelf350), :root:root[data-contrast="more"] body[data-rt="night"] main#story:not(.shelf350) {
+    --ink: var(--hc-ink); --ink-soft: var(--hc-soft); --line: var(--hc-line); --accent: var(--hc-accent); --accent-ink: var(--hc-on);
+    --danger: var(--hc-no); --ok: var(--hc-ok); --lvl1: var(--hc-ok); --lvl2: var(--hc-l2); --lvl3: var(--hc-l3); --lvl4: var(--hc-no);
+    --irab-ink: var(--hc-irab); --gold: var(--hc-l3); --fire: var(--hc-fire); --t-xs: .8rem; --t-sm: .88rem;
+  }
+  /* Windows' own contrast themes (forced colours) paint every ground alike: what the app says by colour alone gets an outline */
+  @media (forced-colors: active) {
+    .word.active, .word.speaking { outline: 2px solid Highlight; outline-offset: 1px; }
+    .seg button.on, .tbtn.on, .chip.on, .tabs button.on, .tabbar button.on, .theme-card.on { outline: 2px solid Highlight; outline-offset: -2px; }
+    .opts button.right { outline: 3px solid Highlight; outline-offset: 1px; }
+    .opts button.wrongpick { outline: 3px dashed CanvasText; outline-offset: 1px; }
+    .word:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid CanvasText; outline-offset: 2px; }
+    .progress, .progress > div { border: 1px solid CanvasText; } .progress > div { background: Highlight; forced-color-adjust: none; }
+  }
+  /* v491-DSA END */
+
 
 /* design wave D-1 · 03 — decision chain. Tokens only. */
 .dc { margin-top: var(--s4); font-family: var(--ui-font); }
@@ -238,7 +274,7 @@
 
   header.app { padding: 1.6rem 0 1rem; border-bottom: 1px solid var(--line); }
   .eyebrow {
-    font-family: var(--ui-font); font-size: .68rem; letter-spacing: .14em;
+    font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .14em;
     text-transform: uppercase; color: var(--accent); font-weight: 600;
   }
   h1.story-title {
@@ -313,7 +349,7 @@
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .6rem 0 .4rem; font-family: var(--ui-font); }
   .stat-tile { border: 1px solid var(--line); border-radius: var(--r-md); padding: .6rem .3rem; text-align: center; background: var(--panel); }
   .stat-tile b { display: block; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .stat-tile span { font-size: .66rem; color: var(--ink-soft); }
+  .stat-tile span { font-size: var(--t-xs); color: var(--ink-soft); }
   .lvl-row { display: flex; align-items: center; gap: .5rem; font-family: var(--ui-font); font-size: .76rem; margin: .35rem 0; }
   .lvl-row .lv { width: 5.2rem; }
   .lvl-row.mine .lv { color: var(--accent); font-weight: 700; }
@@ -400,7 +436,7 @@
   .deckbtn { position: relative; }
   .deckbtn .count {
     position: absolute; top: -7px; inset-inline-end: -7px; background: var(--danger); color: #fff;
-    font-size: .62rem; border-radius: 999px; min-width: 1.05rem; height: 1.05rem;
+    font-size: var(--t-xs); border-radius: 999px; min-width: 1.05rem; height: 1.05rem;
     display: grid; place-items: center; padding: 0 .2rem;
   }
   .deckbtn .count[hidden] { display: none; }
@@ -483,7 +519,7 @@
   body.role-mode .word[data-role="tabi"]    { text-decoration-color: var(--role-tabi); }
   body.role-mode .word[data-role="jarr"]    { text-decoration-color: var(--role-jarr); }
   #roleLegend { display: flex; flex-wrap: wrap; gap: .3rem .7rem;
-    font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft); margin-top: .45rem; }
+    font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin-top: .45rem; }
   #roleLegend .rl { border-bottom: 2px solid; padding-bottom: 1px; }
   #roleLegend .rl[data-role="fail"]    { border-color: var(--role-fail); }
   #roleLegend .rl[data-role="maful"]   { border-color: var(--role-maful); }
@@ -513,7 +549,7 @@
   .coach .co-head { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
   .coach .co-msg { margin: .35rem 0 .5rem; font-size: .88rem; }
   .coach .co-abil { margin-top: .6rem; }
-  .coach .co-lbl { display: block; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+  .coach .co-lbl { display: block; font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase;
     color: var(--ink-soft); margin-bottom: .25rem; }
   .elo-map { margin: var(--s4) 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .elo-map h4 { margin: 0 0 var(--s1); }
@@ -825,7 +861,7 @@
   /* Interlinear (medium mode): each word is a column — Arabic over its gloss. */
   .word.stacked { display: inline-flex; flex-direction: column; align-items: center;
     vertical-align: top; line-height: 1.35; }
-  .word.stacked .w-gl { font-family: var(--ui-font); font-size: .58rem; color: var(--ink-soft);
+  .word.stacked .w-gl { font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft);
     direction: ltr; letter-spacing: 0; margin-top: .1rem; max-width: 8.5rem;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .word.stacked.active .w-gl { color: var(--accent-ink); }
@@ -895,7 +931,7 @@
     border: 1px solid var(--line); border-inline-start: 3px solid var(--lvl3, var(--accent));
     border-radius: var(--r-md); padding: .5rem .7rem; margin: .5rem 0; background: var(--panel);
   }
-  .ilal .il-head { font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft);
+  .ilal .il-head { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem; }
   .ilal .il-line { font-family: var(--ar-font); font-size: 1.15rem; }
   .ilal .il-why { font-size: .85rem; color: var(--ink-soft); margin: .1rem 0 .45rem; }
@@ -931,13 +967,13 @@
   .note-qs379 { margin: .2rem 0 .7rem; padding-inline-start: 1.1rem; font-size: .9rem; line-height: 1.6; }
   .facts { display: flex; gap: .45rem; flex-wrap: wrap; margin: .5rem 0 .7rem; }
   .gloss { font-size: 1.02rem; margin: .2rem 0; }
-  .gloss small { color: var(--ink-soft); font-family: var(--ui-font); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; margin-inline-end: .45rem; }
+  .gloss small { color: var(--ink-soft); font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; margin-inline-end: .45rem; }
   .segrow {
     direction: rtl; display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0;
     font-family: var(--ar-font); font-size: 1.25rem;
   }
   .segrow .seg-item { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 8px; padding: .1rem .55rem; }
-  .segrow .seg-item small { display: block; font-family: var(--ui-font); font-size: .62rem; color: var(--ink-soft); direction: ltr; text-align: center; }
+  .segrow .seg-item small { display: block; font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); direction: ltr; text-align: center; }
   .sheet-actions { display: flex; gap: .6rem; margin-top: 1rem; font-family: var(--ui-font); flex-wrap: wrap; }
   .btn {
     border: 1px solid var(--line); border-radius: var(--r-md);
@@ -967,7 +1003,7 @@
   .mistake .right { color: var(--ok); font-family: var(--ar-font); font-size: 1.25rem; direction: rtl; display: inline-block; margin-inline-start: .8rem; }
   .mistake .mixed379 { direction: ltr; display: block; margin-inline-start: 0; font-family: var(--ui-font), var(--ar-font); font-size: 1rem; line-height: 1.7; }
   .mistake .why { font-size: .87rem; color: var(--ink-soft); margin-top: .3rem; }
-  .mlabel { font-family: var(--ui-font); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--danger); font-weight: 700; margin-top: .9rem; }
+  .mlabel { font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--danger); font-weight: 700; margin-top: .9rem; }
 
   /* ---------- sarf (conjugation) ---------- */
   .tense-seg { margin: .6rem 0; }
@@ -1497,7 +1533,7 @@
   .conj-lab input[type="number"] {
     font-family: var(--ui-font); letter-spacing: .1em; direction: ltr;
   }
-  .fsrs-note { font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft); margin: -.2rem 0 .6rem; }
+  .fsrs-note { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin: -.2rem 0 .6rem; }
   .retention-seg { align-items: center; margin: 0 0 .7rem; font-size: .72rem; }
   .retention-seg .ret-lbl { font-family: var(--ui-font); color: var(--ink-soft); padding: 0 .55rem; }
   .fade-note {
@@ -1510,7 +1546,7 @@
     border: 1px solid var(--line); border-inline-start: 3px solid var(--accent);
     border-radius: var(--r-md); padding: .5rem .7rem; margin: .6rem 0; background: var(--panel);
   }
-  .intext .it-head { font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft);
+  .intext .it-head { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
   .intext .it-row { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
   .intext .it-ar { font-family: var(--ar-font); font-size: 1.5rem; color: var(--accent); }
@@ -1556,7 +1592,7 @@
   .grade-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin: .8rem 0; }
   .grade-row .btn.grade { display: flex; flex-direction: column; align-items: center; gap: .12rem; padding: .5rem .2rem; }
   .grade-row .btn.grade b { font-size: .8rem; }
-  .grade-row .btn.grade i { font-style: normal; font-size: .66rem; color: var(--ink-soft); }
+  .grade-row .btn.grade i { font-style: normal; font-size: var(--t-xs); color: var(--ink-soft); }
   .grade-row .again { border-color: var(--danger); color: var(--danger); }
   .grade-row .easy  { border-color: var(--accent); color: var(--accent); }
   .verb-ask { font-family: var(--ui-font); font-size: .85rem; color: var(--ink-soft); margin-top: .5rem; }
@@ -1580,7 +1616,7 @@
     font-family: var(--ar-font); font-size: 1.15rem;
   }
   table.conj th {
-    font-family: var(--ui-font); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
+    font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase;
     color: var(--ink-soft); font-weight: 600; padding: .3rem .5rem; text-align: center;
     border-bottom: 1px solid var(--line);
   }
@@ -1612,7 +1648,7 @@
     line-height: 2; margin: .5rem 0 .2rem; }
   .sheet-tr { font-family: var(--ui-font); font-size: .88rem; color: var(--ink-soft); margin-bottom: .8rem; }
   table.irab-sheet { width: 100%; border-collapse: collapse; font-family: var(--ui-font); font-size: .85rem; }
-  table.irab-sheet th { text-align: start; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  table.irab-sheet th { text-align: start; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase;
     color: var(--ink-soft); font-weight: 600; padding: 0 .4rem .35rem; border-bottom: 1px solid var(--line); }
   table.irab-sheet td { padding: .5rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.irab-sheet tr:last-child td { border-bottom: none; }
@@ -1620,7 +1656,7 @@
     font-variant-numeric: tabular-nums; }
   table.irab-sheet td.w { font-family: var(--ar-font); font-size: 1.2rem; direction: rtl; text-align: right;
     white-space: nowrap; }
-  table.irab-sheet td.w small { display: block; font-family: var(--ui-font); font-size: .68rem;
+  table.irab-sheet td.w small { display: block; font-family: var(--ui-font); font-size: var(--t-xs);
     direction: ltr; text-align: start; color: var(--ink-soft); white-space: normal; }
   table.irab-sheet .ir-ar { font-family: var(--ar-font); font-size: 1.05rem; direction: rtl; text-align: right;
     display: block; margin-bottom: .2rem; }
@@ -1632,12 +1668,12 @@
   table.irab-sheet.tahqiq td.tq-mark { text-align: center; font-size: .95rem; width: 2rem; }
   table.irab-sheet.tahqiq tr.tq-diff { background: color-mix(in oklab, var(--accent) 7%, transparent); }
   table.irab-sheet.tahqiq tr.tq-diff td.tq-mark { color: var(--accent); }
-  .tq-conf { font-size: .6rem; padding: .05rem .3rem; border-radius: 999px;
+  .tq-conf { font-size: var(--t-xs); padding: .05rem .3rem; border-radius: 999px;
     border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
   .tq-conf.yes { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
   .tq-wajh { font-family: var(--ar-font); font-size: .85rem; color: var(--ink-soft); }
   .tq-score { font-size: .8rem; color: var(--ink-soft); margin: .2rem 0 .5rem; }
-  .tq-foot { font-size: .68rem; }
+  .tq-foot { font-size: var(--t-xs); }
   .sheet-topics { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
 
   /* ---------- corpus search ---------- */
@@ -1674,7 +1710,7 @@
   .chip.tappable:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ---------- grammar reference ---------- */
-  .ref-group { font-family: var(--ui-font); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;
+  .ref-group { font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .13em; text-transform: uppercase;
     color: var(--ink-soft); margin: 1.1rem 0 .3rem; display: flex; align-items: center; gap: .6rem; }
   .ref-group .ar { font-family: var(--ar-font); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
   .ref-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -1752,7 +1788,7 @@
   .tabbar button.on .tb-i { background: var(--accent-soft); }
   .tabbar button.on .tb-i .ic-f { display: block; }
   .tabbar button.on .tb-i .ic-o { display: none; }
-  .tabbar button .tb-l { font-size: .62rem; letter-spacing: .02em; }
+  .tabbar button .tb-l { font-size: var(--t-xs); letter-spacing: .02em; }
   .tabbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .tabbar button.on { color: var(--accent); }
   .tabbar button.on::before { content: none; }   /* wave 79: the pill replaced the hairline */
@@ -1760,7 +1796,7 @@
     position: absolute; top: 3px; inset-inline-end: 22%;
     min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--r-full);
     background: var(--accent); color: var(--accent-ink);
-    font-size: .6rem; font-weight: 700; line-height: 16px; text-align: center;
+    font-size: var(--t-xs); font-weight: 700; line-height: 16px; text-align: center;
   }
   #readCtrlBtn { display: none; }   /* phone only — above 860px the bar carries every control itself */
   .rc-group.rc-toggles { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -2006,7 +2042,7 @@
   .game-over { text-align: center; padding: 1.2rem 0 .4rem; }
   .game-over .go-big { font: 700 3rem/1 var(--ui-font); color: var(--accent); margin-bottom: .4rem; }
   .game-why { border-inline-start: 3px solid var(--accent); padding: .4rem .8rem; margin: .6rem 0; font-size: .9rem; }
-  .due-tag { font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft); white-space: nowrap; }
+  .due-tag { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); white-space: nowrap; }
 
   /* ---------- deck ---------- */
   .deck-card {
@@ -2131,7 +2167,7 @@
   .cc-ring .rfg { stroke: var(--accent); stroke-linecap: round;
     transition: stroke-dashoffset .4s var(--ease); }
   .cc-pct { position: absolute; inset: 0; display: grid; place-items: center;
-    font-family: var(--ui-font); font-size: .68rem; font-weight: 700; color: var(--accent); }
+    font-family: var(--ui-font); font-size: var(--t-xs); font-weight: 700; color: var(--accent); }
   /* the unwan: the chapter rule doubles, like a matn's frame line */
   .chapter-head::after { height: 5px; background: transparent;
     border-block: 1px solid var(--line); }
@@ -2526,7 +2562,7 @@
   .shop-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
   .shop-card.shop-none { opacity: .72; }
   .shop-cell { background: var(--panel); padding: .45rem .55rem; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
-  .shop-cell small { font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #777); }
+  .shop-cell small { font-size: var(--t-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #777); }
   .shop-cell b { font-size: 1.1rem; font-weight: 600; }
   .shop-cell span { font-size: .8rem; line-height: 1.35; }
   .shop-cust { border-inline-start: 3px solid var(--accent); }
@@ -2749,7 +2785,7 @@
     cursor: pointer; font-family: var(--ui-font); color: var(--ink); }
   .stat-strip.mini .st-ar { display: none; }
   .stat-strip.mini .st-n { font-size: var(--t-md); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .stat-strip.mini .st-l { font-size: .6rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft);
+  .stat-strip.mini .st-l { font-size: var(--t-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .stat-strip.mini .st-i { color: var(--fire); display: inline-flex; }
   .stat-strip.mini .st-i svg { width: 16px; height: 16px; }
@@ -2904,7 +2940,7 @@
   .pg-bars > span { display: grid; justify-items: center; align-content: end; gap: 4px; height: 100%; }
   .pg-bars i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--accent) 35%, var(--sf2)); }
   .pg-bars .today i { background: var(--accent); }
-  .pg-bars b { font-size: .62rem; color: var(--ink-soft); font-weight: 500; }
+  .pg-bars b { font-size: var(--t-xs); color: var(--ink-soft); font-weight: 500; }
   .pg-path { display: flex; align-items: center; }
   .pg-path > span { flex: 1; display: flex; align-items: center; }
   .pg-path > span:first-child { flex: none; }
@@ -3078,7 +3114,7 @@
   .w-head .w-gl { flex: 1; min-width: 0; display: grid; gap: 3px; }
   .w-head .w-g1 { font-size: var(--t-xl); line-height: var(--lh-tight); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
   .w-head .w-g2 { font-size: var(--t-sm); color: var(--ink-soft); }
-  .w-head .w-g2 small { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; margin-inline-end: .4rem; }
+  .w-head .w-g2 small { font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; margin-inline-end: .4rem; }
 
   /* wave 81 — the Model lab judged by the book */
   .model-sents { display: flex; gap: var(--s2); overflow-x: auto; padding: 2px 0 var(--s2); scrollbar-width: none; font-family: var(--ui-font); }
@@ -3563,7 +3599,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 .lt368 .ar { font: 1.1rem/1.4 var(--ar-font); }
 .lv368[data-lvb="1"] { --lvlc: var(--lvl1); } .lv368[data-lvb="2"] { --lvlc: var(--lvl2); } .lv368[data-lvb="3"] { --lvlc: var(--lvl3); } .lv368[data-lvb="4"] { --lvlc: var(--lvl4); }
 .lv368 .lt368 .lad366 { color: var(--lvlc, var(--accent)); }
-.you368 { flex: none; padding: 1px var(--s2); border-radius: var(--r-full); background: var(--accent); color: var(--accent-ink); font: 700 .68rem/1.4 var(--ui-font); white-space: nowrap; }
+.you368 { flex: none; padding: 1px var(--s2); border-radius: var(--r-full); background: var(--accent); color: var(--accent-ink); font: 700 var(--t-xs)/1.4 var(--ui-font); white-space: nowrap; }
 .lc368 { flex: 1 100 0; min-width: 0; font: var(--t-xs)/1.4 var(--ui-font); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .all368 { flex: none; min-height: var(--tap); min-width: var(--tap); margin: -9px calc(-1 * var(--s1)) -9px auto; padding: 0 var(--s1) 0 var(--s2); border: 0; background: none; cursor: pointer; white-space: nowrap;
   font: 600 var(--t-sm) var(--ui-font); color: color-mix(in srgb, var(--accent) 72%, var(--ink)); border-radius: var(--r-md); }
@@ -3589,13 +3625,13 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 #story.rows368 .cd368.t2 .t { font-size: .9375rem; }
 #story.rows368 .cd368 .t::after { content: none; }
 #story.rows368 .cd368 .meta-row { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: var(--s1); height: .875rem; min-width: 0; margin: 0; overflow: hidden; opacity: 1; }
-#story.rows368 .cd368 .meta-row .chip { flex: none; margin: 0; padding: 0; border: 0; background: none; font: .6875rem/.875rem var(--ui-font); color: var(--ink-soft); white-space: nowrap; }
+#story.rows368 .cd368 .meta-row .chip { flex: none; margin: 0; padding: 0; border: 0; background: none; font: var(--t-xs)/.875rem var(--ui-font); color: var(--ink-soft); white-space: nowrap; }
 #story.rows368 .cd368 .s, #story.rows368 .cd368 .chip.src, #story.rows368 .cd368 .chip.level, #story.rows368 .cd368 .chip.ch368, #story.rows368 .cd368 .chip.rd368, #story.rows368 .cd368 .chip.newwords,
 #story.rows368 .cd368 .chip.done, #story.rows368 .cd368 .chip.freeweek, #story.rows368 .cd368 .chip.ac368:not(.pr), #story.rows368 .cd368 .meta-row.fw .ac368, #story.rows368 .cd368 .progress { display: none; }
 #story.rows368 .cd368 .chip.len368 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* a premium story: one gold lozenge after the length (the card's label says «Premium») */
-#story.rows368 .cd368 .chip.ac368.pr { font-size: 0; } #story.rows368 .cd368 .chip.ac368.pr::before { content: "\25C6"; font-size: .56rem; color: var(--gold); }
-#story.rows368 .cd368 .chip.newchip { position: absolute; z-index: 2; top: var(--s1); inset-inline-end: var(--s1); padding: 0 5px; border-radius: var(--r-full); font: 700 .625rem/1.5 var(--ui-font); background: var(--accent); color: var(--accent-ink); }
+#story.rows368 .cd368 .chip.ac368.pr { font-size: 0; } #story.rows368 .cd368 .chip.ac368.pr::before { content: "\25C6"; font-size: var(--t-xs); color: var(--gold); }
+#story.rows368 .cd368 .chip.newchip { position: absolute; z-index: 2; top: var(--s1); inset-inline-end: var(--s1); padding: 0 5px; border-radius: var(--r-full); font: 700 var(--t-xs)/1.5 var(--ui-font); background: var(--accent); color: var(--accent-ink); }
 /* read: a check on the picture's corner; in progress: the bar at its foot (v377-ART) */
 .ok368 { position: absolute; z-index: 2; inset-block-end: var(--s1); inset-inline-end: var(--s1); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
 .ok368 { background: var(--ok); color: var(--panel); box-shadow: 0 0 0 1.5px var(--panel); } .ok368 svg { width: 13px; height: 13px; }
@@ -3607,7 +3643,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 .it368.end368 { width: var(--cw); }
 .more368 { width: 100%; height: var(--cw); display: grid; place-content: center; justify-items: center; gap: 2px; padding: var(--s1); cursor: pointer; text-align: center;
   border: 1.5px dashed var(--line); border-radius: var(--r-md); background: transparent; color: color-mix(in srgb, var(--accent) 72%, var(--ink)); font-family: var(--ui-font); }
-.more368 b { font-size: var(--t-xs); } .more368 small { font-size: .68rem; color: var(--ink-soft); } .more368 span { font-size: var(--t-md); line-height: 1; }
+.more368 b { font-size: var(--t-xs); } .more368 small { font-size: var(--t-xs); color: var(--ink-soft); } .more368 span { font-size: var(--t-md); line-height: 1; }
 @media (max-width: 860px) {
   /* the story in hand: the same hero, a third of its height — its picture, «continue · chapter · level», the title on one line, the bar */
   #story.rows368 #contH { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -3615,7 +3651,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 .cc340 .cc-art { position: relative; z-index: 0; grid-column: 1; grid-row: 1 / 4; inset: auto; width: 4.5rem; height: 4.5rem; overflow: hidden; border-radius: var(--r-md); opacity: 1;
     -webkit-mask-image: none; mask-image: none; background-color: var(--tile369); background-size: cover; background-position: center; }
   #story.rows368 .cc340 .cc-art:not(.cv369) { background-color: var(--hero-soft); background-size: auto 100%; background-position: left center; }
-  #story.rows368 .cc340 .cc-chip { grid-column: 2; justify-self: stretch; min-width: 0; padding: 0; background: none; font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #story.rows368 .cc340 .cc-chip { grid-column: 2; justify-self: stretch; min-width: 0; padding: 0; background: none; font-size: var(--t-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #story.rows368 .cc340 .cc-chip::before { content: attr(data-c369) " \00b7  "; color: var(--hero-ac); }
   #story.rows368 .cc340 .cc-title { grid-column: 2; min-width: 0; font-size: 1.3rem; line-height: 1.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
   #story.rows368 .cc340 .cc-foot { grid-column: 2; min-width: 0; align-items: center; gap: var(--s2); }
@@ -3928,7 +3964,7 @@ section.sentence .ar-line { margin: 0; }
 .sheet-inner .trans { font-family: var(--body-font); }
 table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0; }
 .chip .ar { font-size: max(1rem, 1.05em); } .play.irab-btn { font-size: 1rem; }
-.tabbar button .tb-l { font-size: .6875rem; letter-spacing: 0; margin-block: -1px; }
+.tabbar button .tb-l { font-size: var(--t-xs); letter-spacing: 0; margin-block: -1px; }
 .done380 { display: grid; justify-items: center; gap: var(--s2); margin-bottom: var(--s5); padding: var(--s5) var(--s4); border-radius: var(--radius); background: var(--accent-soft); text-align: center; }
 .done380 > svg { width: 44px; color: var(--accent); } .done380 h3 { margin: 0; font-size: var(--t-xl); }
 .done380 .empty { margin: 0; padding: 0; color: var(--ink); } .done380 .empty::before { content: none; }
@@ -3954,7 +3990,7 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 .sheet-inner .facts { align-items: center; }
 #conjMulhaqSeg > button:not([lang]) { direction: ltr; }
 @media (hover: hover) and (pointer: fine) { #conjMulhaqSeg { flex-wrap: wrap; } }
-.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: min(.6875rem, 3.5vw); }   /* a large text setting: five names, one bar */
+.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: min(var(--t-xs), 3.5vw); }   /* a large text setting: five names, one bar */
 :is(#conjFormSeg, #conjBabSeg) > button.attested::after { margin-inline-start: .3em; }
 .sheet .set376 .rv344-sw[role] { padding-block: var(--s2); border-radius: 0; }
 .sheet-inner .chip.level { white-space: nowrap; }
@@ -4287,7 +4323,7 @@ const L = {
         aboutChip:"About this text", aboutTitle:"About this text", aboutSource:"Where the Arabic comes from", aboutPending:"Machine-parsed and checked against the text's own parsing; scholarly review pending — the app says so until a reviewer signs it off.", aboutReviewed:"Scholarly review completed.", aboutNone:"This package carries no provenance note yet.",
         readCtrlTheme:"Page tint", rtAuto:"Auto", rtSepia:"Sepia", rtNight:"Night",
         readCtrlHint:"These apply to the reading column only — the app theme stays yours.",
-        readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Underlines", ul491_new:"New words", ul491_all:"All words", ul491_off:"Off", ul491Bar:"Lines: {k}", ul491Up:"one level above yours", ul491Far:"two or more levels above",
+        readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Underlines", ct491:"High contrast", ct491_auto:"Auto", ct491_more:"On", ct491_off:"Off", ul491_new:"New words", ul491_all:"All words", ul491_off:"Off", ul491Bar:"Lines: {k}", ul491Up:"one level above yours", ul491Far:"two or more levels above",
         ul491h_new:"Only words above your level that are not in your deck (no level chosen: above the story’s). Dotted: two or more levels above.", ul491h_all:"Every word, in the colour of its level. Green: in your deck.", ul491h_off:"No word is underlined.", readCtrlPaint:"Role colours", readCtrlTaqdir:"Estimated pronouns",
         laJinsFrame:"La of the genus", laJinsIsm:"its ism (mabni on fath)",
         laJinsKh:"its khabar",
@@ -4740,7 +4776,7 @@ const L = {
         aboutChip:"Bu metin hakkında", aboutTitle:"Bu metin hakkında", aboutSource:"Arapça nereden geliyor", aboutPending:"Makine tahlili, metnin kendi irabıyla karşılaştırıldı; ilmî inceleme bekliyor — bir hoca onaylayana kadar uygulama bunu söyler.", aboutReviewed:"İlmî incelemesi tamamlandı.", aboutNone:"Bu paketin henüz bir kaynak notu yok.",
         readCtrlTheme:"Sayfa rengi", rtAuto:"Otomatik", rtSepia:"Sepya", rtNight:"Gece",
         readCtrlHint:"Yalnız okuma sütununa uygulanır — uygulama teması sizde kalır.",
-        readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Alt çizgiler", ul491_new:"Yeni kelimeler", ul491_all:"Bütün kelimeler", ul491_off:"Kapalı", ul491Bar:"Çizgi: {k}", ul491Up:"seviyenin bir üstü", ul491Far:"iki ya da daha çok üstü",
+        readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Alt çizgiler", ct491:"Yüksek kontrast", ct491_auto:"Otomatik", ct491_more:"Açık", ct491_off:"Kapalı", ul491_new:"Yeni kelimeler", ul491_all:"Bütün kelimeler", ul491_off:"Kapalı", ul491Bar:"Çizgi: {k}", ul491Up:"seviyenin bir üstü", ul491Far:"iki ya da daha çok üstü",
         ul491h_new:"Yalnız seviyenin üstünde olan ve destende olmayan kelimeler (seviye seçmediysen hikâyeninki sayılır). Noktalı: iki ya da daha çok seviye üstü.", ul491h_all:"Her kelime, seviyesinin renginde. Yeşil: destende.", ul491h_off:"Hiçbir kelimenin altı çizilmez.", readCtrlPaint:"Rol renkleri", readCtrlTaqdir:"Takdîrî zamirler",
         laJinsFrame:"Cins lâ'sı", laJinsIsm:"ismi (fetha üzere mebnî)",
         laJinsKh:"haberi",
@@ -5559,6 +5595,18 @@ const state = {
 function applyReadPrefs(){
   document.body.dataset.rt = state.readTheme;
 }
+// v491-DSA BEGIN — high contrast: auto follows the device (the stylesheet's prefers-contrast), on and off are the learner's
+const Contrast491 = {
+  KEY: "qissa-contrast", KINDS: ["auto", "more", "off"],
+  now(){ let v = ""; try { v = localStorage.getItem(this.KEY) || ""; } catch (e) {} return v === "more" || v === "off" ? v : "auto"; },
+  apply(){ const k = this.now(), d = document.documentElement.dataset; if (k === "auto") delete d.contrast; else d.contrast = k; },
+  set(k){ try { if (k === "auto") localStorage.removeItem(this.KEY); else localStorage.setItem(this.KEY, k); } catch (e) {} this.apply(); },
+  row(cls){ const U = ui(), n = this.now(); return `<div class="${cls}"><span class="ls-lbl">${U.ct491}</span>
+        <div class="seg" role="group" aria-label="${escapeAttr(U.ct491)}">${this.KINDS.map(k => `<button data-ct491="${k}" class="${n === k ? "on" : ""}" aria-pressed="${n === k}">${U["ct491_" + k]}</button>`).join("")}</div></div>`; },
+  bind(root, after){ root.querySelectorAll("[data-ct491]").forEach(b => b.addEventListener("click", () => { this.set(b.dataset.ct491); after(); })); },
+};
+Contrast491.apply();
+// v491-DSA END
 function setReadTheme(t){
   state.readTheme = t;
   localStorage.setItem("qissa-readtheme", t);
@@ -7061,13 +7109,14 @@ function openDoorSettings340(){
           <button data-set-ui="en" class="${state.uiLang === "en" ? "on" : ""}">English</button>
           <button data-set-ui="tr" class="${state.uiLang === "tr" ? "on" : ""}">Türkçe</button></div></div>
       <div class="set-group"><span class="ls-lbl">${U.setTheme340}</span>${themeCardsHtml()}</div>
+      ${Contrast491.row("set-group")}
       ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${Scene377.again()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
     sheetInner.querySelectorAll("[data-set-ui]").forEach(b => b.addEventListener("click", () => {
       const t = document.querySelector(`#uiLangSeg [data-ui="${b.dataset.setUi}"]`); if (t) t.click();
       openDoorSettings340();
     }));
     Scene377.bindAgain();
-    bindThemePicks(sheetInner, draw);
+    bindThemePicks(sheetInner, draw); Contrast491.bind(sheetInner, draw);   // (v491-DSA)
     LevelEv344.bind(draw); Review344.bindSettings(draw);   // (v344)
     Studio347.bindSettings(draw);   // (v347) the voice sheet and the narration studio
     Guide351.bindSettings();   // (v351) the Guide page
@@ -7146,6 +7195,7 @@ function openReadCtrls(){
               [0.78, 0.9, 1.05, 1.2][n]}rem">A</button>`).join("")}
         </div></div>
       <div class="rc-group"><span class="ls-lbl">${U.themeTitle}</span>${themeDotsHtml()}</div>
+      ${Contrast491.row("rc-group")}
       <div class="rc-group"><span class="ls-lbl">${U.readCtrlTheme}</span>
         <div class="seg" role="group" aria-label="${escapeAttr(U.readCtrlTheme)}">
           <button data-rt="auto" class="${state.readTheme === "auto" ? "on" : ""}">${U.rtAuto}</button>
@@ -7185,6 +7235,7 @@ function openReadCtrls(){
     sheetInner.querySelectorAll("[data-rt]").forEach(b =>
       b.addEventListener("click", () => { setReadTheme(b.dataset.rt); draw(); }));
     bindThemePicks(sheetInner, draw);   // wave 79
+    Contrast491.bind(sheetInner, draw);   // (v491-DSA)
     // (v338) the report path that exists (ReviewNotes' ⚑ on every sentence) and the backup (wave 76), findable here
     sheetInner.querySelectorAll("[data-rch]").forEach(b => b.addEventListener("click", () => {
       if (b.dataset.rch === "backup") { openStats(); const bx = document.getElementById("backupBox"); if (bx) bx.scrollIntoView({ block: "start" }); return; }

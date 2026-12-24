@@ -28922,6 +28922,33 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (bad.length) throw new Error(bad.join(' | ')); console.log('      words that wear a line: ' + r.share[0] + ' % (all) → ' + r.share.slice(1).join(' / ') + ' % in the stories of levels 1–4, read at their own level');
     } finally { await ctx.close(); }
   });
+  await check('v491-DSA contrast — quiet ink and accent at least 4.5 : 1 on ground and panel in every theme and 7 : 1 in the high-contrast mode (tools/contrast_check.py, no browser); the mode comes from the device or from one row auto / on / off in the reading sheet and in Settings, holds on a new visit and moves nothing sideways at 390 px; under forced colours the word in hand, the word being read, a chosen tab, a right and a wrong option each wear an outline; no text under .7rem, the meaning under a word .68', async () => {
+    const cp = require('node:child_process').spawnSync('python3', ['tools/contrast_check.py'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }); if (cp.status !== 0) throw new Error((cp.stdout + cp.stderr).slice(0, 900)); console.log('      ' + cp.stdout.trim());
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    try {
+      await ctx.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; localStorage.setItem('qissa-welcomed', '1'); });
+      const p = await ctx.newPage(), up = () => p.waitForFunction(() => typeof STORIES !== 'undefined' && document.querySelector('.lib-card:not(.skel)') && !document.body.classList.contains('data-pending'), null, { timeout: 180000 }), bad = []; await p.goto(url); await up();
+      const tok = () => p.evaluate(() => { const c = getComputedStyle(document.documentElement); return ['--ink-soft', '--accent', '--t-xs'].map(k => c.getPropertyValue(k).trim()).join(' '); });
+      const small = () => p.evaluate(() => { const o = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { const e = n.parentElement; if (!n.data.trim() || !e.offsetParent || e.closest('svg')) continue; const s = parseFloat(getComputedStyle(e).fontSize); if (s > 0 && s < (e.classList.contains('w-gl') ? 10.87 : 11.19)) o.add((e.className || e.tagName) + ' ' + s); } return [...o]; });
+      const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      const plain = await tok(); await p.emulateMedia({ contrast: 'more' }); const device = await tok(); await p.evaluate(() => Contrast491.set('off')); const off = await tok(); await p.emulateMedia({ contrast: null }); await p.evaluate(() => Contrast491.set('more')); const on = await tok(); await p.evaluate(() => Contrast491.set('auto')); const auto = await tok();
+      if (device === plain || on !== device || off !== plain || auto !== plain || !/ \.8rem$/.test(on)) bad.push('the mode: ' + JSON.stringify({ plain, device, off, on, auto }));
+      let s = await small(); if (s.length) bad.push('small text on the door: ' + s);
+      await p.evaluate(() => { openStory(STORIES.find(x => x.id === 'musa-wa-firawn')); openReadCtrls(); }); await p.locator('.sheet.show [data-ct491="more"]').click(); if (await tok() !== device || await p.locator('.sheet.show [data-ct491].on').getAttribute('data-ct491') !== 'more') bad.push('the row of the reading sheet');
+      if (await wide() > 0) bad.push('the reading sheet is wider than the phone'); await p.evaluate(() => closeSheet());
+      for (const m of ['easy', 'medium', 'hard']) { await p.evaluate(k => document.querySelector(`#modeSeg [data-mode="${k}"]`).click(), m); s = await small(); if (s.length) bad.push('small text, ' + m + ': ' + s); if (await wide() > 0) bad.push(m + ' is wider than the phone in the high-contrast mode'); }
+      await p.evaluate(() => document.querySelector('#modeSeg [data-mode="medium"]').click());
+      const gloss = await p.evaluate(() => [...document.querySelectorAll('.word.stacked')].filter(w => { const a = w.querySelector('.w-ar').getBoundingClientRect(), g = w.querySelector('.w-gl').getBoundingClientRect(), c = w.closest('.ar-line').getBoundingClientRect(); return w.querySelector('.w-gl').textContent && (g.top < a.bottom - 1 || g.left < c.left - 1 || g.right > c.right + 1); }).length); if (gloss) bad.push(gloss + ' meanings run into their word or out of the line');
+      await p.reload(); await up(); if (await tok() !== device) bad.push('a new visit forgot the mode');
+      await p.evaluate(() => openDoorSettings340()); await p.locator('.sheet.show [data-ct491="auto"]').click(); if (await tok() !== plain || await p.evaluate(() => localStorage.getItem('qissa-contrast')) !== null) bad.push('the row of Settings'); await p.evaluate(() => closeSheet());
+      await p.emulateMedia({ forcedColors: 'active' });
+      const fc = await p.evaluate(() => { openStory(STORIES[0]); const w = document.querySelectorAll('#story .word'); w[0].classList.add('active'); w[1].classList.add('speaking'); const d = document.createElement('div'); d.innerHTML = '<div class="opts"><button class="right">a</button><button class="wrongpick">b</button><button>c</button></div><div class="tabs"><button class="on">t</button><button>u</button></div>'; document.getElementById('story').appendChild(d);
+        const o = e => { const c = getComputedStyle(e); return parseFloat(c.outlineWidth) > 0 && c.outlineStyle !== 'none' ? c.outlineStyle : ''; }, r = { on: matchMedia('(forced-colors: active)').matches, active: o(w[0]), speaking: o(w[1]), none: o(w[2]), right: o(d.querySelector('.right')), wrong: o(d.querySelector('.wrongpick')), other: o(d.querySelectorAll('.opts button')[2]), tab: o(d.querySelector('.tabs .on')), tab2: o(d.querySelectorAll('.tabs button')[1]), seg: o(document.querySelector('#modeSeg .on')) }; d.remove(); return r; });
+      if (JSON.stringify(fc) !== JSON.stringify({ on: true, active: 'solid', speaking: 'solid', none: '', right: 'solid', wrong: 'dashed', other: '', tab: 'solid', tab2: '', seg: 'solid' })) bad.push('forced colours: ' + JSON.stringify(fc));
+      const tr = await p.evaluate(() => ['ct491', 'ct491_auto', 'ct491_more', 'ct491_off'].filter(k => !L.en[k] || !L.tr[k])); if (tr.length) bad.push('strings: ' + tr);
+      if (bad.length) throw new Error(bad.join(' | '));
+    } finally { await ctx.close(); }
+  });
   // <<< v491-DSA
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));

@@ -24410,3 +24410,35 @@ two incidental bugs», «v330 — the ism fiʿl»), for the reason above: they a
 a whole run compared check by check, and after a planted wrong reading has turned the converted checks red. The ten cuts of `smoke_shards.json` here belong to it (their seconds are estimates); the release keeps the four old ones.
 
 **A check sets its own viewport.** «v369-T roles» passed only because a speed check before it had left the page at 1280 px; at 390 px the summary moved the cards by 12.3 px. It now sets 1280 and measures 390 as well.
+
+## v491-DSA — one Arabic face, a line only under the words that need one, high contrast (2026-12-24)
+
+**1 · The face.** The page named «Noto Naskh Arabic» and shipped nothing: every device drew its own Arabic, and every pixel pin of the suite was measured in the build machine's FreeSerif. Now Noto Naskh Arabic 400 and 700 (SIL OFL 1.1, own
+name, licence text beside the files) come with the app. `FACE` in `tools/ar_font.py` is the only place that names the face; `build_prototype.py` writes the rules, `--ar-font` and `--ul-off` between two marks into `style#arfont491` of the reader
+(the bytes as data URIs) and of `welcome.html` (addresses). `pubsplit.py` takes the bytes out again into `fonts/<name>-<weight>-<hash>.woff2` with a preload each; `QISSA_FONT_INLINE=1` (the APK) leaves them in. To try Amiri: `FACE = "amiri"`,
+build, look at the line heights, the titles and the underline again (its files stand ready; `research/design/font_specimen_v491.webp` shows five lines of the shelf in the three faces compared).
+- **Figures.** 52,668 + 53,024 bytes; with the text of all three parts (page and code, split and minified, against the build before) the first visit grows by 108.2 KB (limit 110). 108 Arabic code points on the page, none missing in either weight: the build stops otherwise (`ar_font.py --check`, from `faces.json`),
+  and the suite reads the character maps out of the woff2 files itself. Amiri lacks U+FD40 and U+FEFF, Scheherazade New U+FE80 and U+FEEB. The file draws no «», no full stop and no figure: those come from the fallback, as before.
+- **The late file.** `font-display: swap`; the fallback gets the face's ascent and descent (106.9 / 63.4 %) and, for the two faces this machine has, its width over the 112,041 words of the shelf (FreeSerif 109.15 %, DejaVu Sans 86.09 %). With the
+  file held back for 7 and 12 seconds the shift at its arrival is 0.0000 on the door and 0.0023 in a story (limit .02). iPhones and Android faces could not be measured: they keep their own width, so a line may break elsewhere there; its height stays.
+- **Pixel gates, measured again at 390 × 844** (`$S/dsa491/m1.js`, 48 stories): the first sentence at 276.5–399.1 px (before 394.5; gate 460), the door's button 95 px, the first card 238, a level row 209 px (gate 210). All old pins hold in the real face, so none was
+  moved. Titles cut with «…» on the door: 3, before 5. `Door369.face491()` cuts the titles again when the face is there: the widths had been kept from the fallback.
+- **Offline.** The files are in the cache after the first visit (`Late374.keep` asks for them through the worker), and a start without a network draws with them. Without a change in `sw.js` they lie in `qissa-v<N>`, which an update throws away: the first
+  start after an update, if it is offline, would draw with the fallback. The two regular expressions of `sw.js` (`HASHED`, `named`) must know `fonts/…woff2`; spd491 owns that file. Tried in a copy: the files go to `qissa-data`, all cases of `sw_test.js` pass.
+- **`BODY341.prune()` is run alone by `sw_test.js`**, inside a `try`: a name that is not there does not fail, it silently clears nothing. A new global used in it needs a `typeof`. `sw_test.js` itself has not started since the logo release (its list of files lacks `icons/favicon.svg`): not mended here.
+
+**2 · The underlines.** 97.7 % of the shelf's 112,047 words wore a line, so it said nothing, and at 7 px it ran through the ink of 56 % of them (in the roles' colours, .18em, 91 %). Setting of three (`Ul491`, `qissa-underlines`): «new» for whoever never chose, «all», «off».
+«New» marks a word above `state.myLevel`, or above the story's level when none is chosen, that is not in the deck; dotted from two levels up; one colour. Classes only (`up491`, `far491`, `#story.ul-all`); `data-lvl` and the text stay.
+- **Read at their own level, the stories of levels 1–4 now underline 40.6 / 11.9 / 6.9 / 5.9 % of their words** (5: 0.8, 6: 0; the whole shelf 6.7 %). A learner of level 1 who opens a story of level 3 sees 53 %, which is what he does not know.
+- **The distance**: `--ul-off` = .46em, for the roles too: 1.42 % of the words touch the line in the regular weight, 1.68 % in bold (.44em: 5.5 %; .5em: .3 %, but then the line stands nearer to the meaning under it in «Medium»). Amiri needs .7em.
+- A mode's preset still hides the lines in «Hard» for the while; only the learner's own tap is written down, and a saved «off» stays off in every mode. In «Medium» the line stands under the word, no longer under its meaning.
+
+**3 · High contrast.** `--hc-*` colours over whichever theme is on, from the device (`prefers-contrast: more`) or from a row auto / on / off in the reading sheet and in Settings (`Contrast491`, `qissa-contrast`). `python3 tools/contrast_check.py` reads the stylesheet, follows
+the cascade and measures 900 pairs in the four themes, the device's own light and dark and the sepia and night columns: 0 below their floor (`--ink-soft` and `--accent` 4.5, in the mode 7).
+- **As it was**: `--ink-soft` and `--accent` stood at 4.7–9.8 in every theme already; the target was met before, the test is what is new. Under 4.5 and left as they are, since they colour lines and marks and no running text: `--lvl3` on paper 4.46, on Mürekkep 4.13, on İznik 2.87; `--ok` 4.39 / 3.83;
+  `--danger` on İznik 3.88. In the mode all of them are at 7 or more. First try: İznik's red and green, set by a later rule, won over the mode (4.94); the block now stands as `:root:root`, and the sepia column's own rule had the same trap.
+- **Forced colours**: an outline on the word in hand, the word being read, chosen tabs and segments, the right option (solid) and the wrong one (dashed).
+- **Small text**: 33 sizes under .7rem are `--t-xs` now; the meaning under a word went from .58 to .68rem. At 390 px no meaning is cut or runs into its word, in the mode too; at 360 px the five names of the thumb bar fit.
+
+**Checks**: «v491-DSA font / underlines / contrast». «wave 72» reads the three buttons in place of the toggle, «wave 150» knows `fonts/`, «v374-WEB» the button's new name (no longer «Levels»). «v376-GAM — praise» failed once in a run of 67
+checks on the busy machine (`clear`), then passed twice and in a probe of its own (the height of the sheet and the points beside the close button stood still): counted as a hiccup, not explained.
