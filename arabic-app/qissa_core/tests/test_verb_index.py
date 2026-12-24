@@ -244,6 +244,23 @@ class TestTheTies(unittest.TestCase):
         self.assertEqual(index(s1, s2, order=MostRecitedFirst()).lookup("يدعون").lemma, "دَعَا")
         self.assertEqual(index(s1, s2, order=MostRecitedFirst()).lookup("يَدَعُونَ").lemma, "وَدَعَ")   # a written mark chooses
 
+    def test_the_passes_no_word_of_the_record_decides(self):
+        """Three passes and a refusal without which the shelf's record would still hold; the page of 9bf35279 was asked these words on these very shelves."""
+        raa = {"wazn": "فَعَلَ يَفْعَلُ", "mazi": past("رَأَى", "رَأَيْ"), "majzum": "يَرَ", "majzum2": "تَرَ"}
+        taraka = {"wazn": "فَعَلَ يَفْعُلُ", "mazi": past("تَرَكَ", "تَرَكْ"), "mudari": present("َتْرُك")}
+        waada = {"wazn": "فَعَلَ يَفْعِلُ", "mazi": past("وَعَدَ", "وَعَدْ"), "mudari": present("َعِد")}
+        adda = {"wazn": "فَعَلَ يَفْعُلُ", "mazi": past("عَدَّ", "عَدَدْ"), "mudari": present("َعُدّ")}
+        ajadda = {"wazn": "أَفْعَلَ يُفْعِلُ", "mazi": past("أَجَدَّ", "أَجْدَدْ"), "mudari": present("ُجِدّ")}
+        ix = index({"raa": ("رَأَى", "ر أ ي", raa, 1), "taraka": ("تَرَكَ", "ت ر ك", taraka, 1)})
+        for w in ("وَتَرَكَ", "فَتَرَكَ"):
+            self.assertEqual(ix.lookup(w).lemma, "تَرَكَ", w)                       # behind-joiner: no تَرَ + كَ
+        ix = index({"adda": ("عَدَّ", "ع د د", adda, 1), "waada": ("وَعَدَ", "و ع د", waada, 1)})
+        for w in ("وَعَد", "فَوَعَد", "فَوَعَدهُمْ"):
+            self.assertEqual(ix.lookup(w).lemma, "وَعَدَ", w)                       # whole-but-ending, joiner-but-ending: no عَدَّ
+        ix = index({"ajadda": ("أَجَدَّ", "ج د د", ajadda, 1)})
+        self.assertIsNone(ix.lookup("نُجِد"))                                     # doubled-without-shadda
+        self.assertEqual(ix.lookup("نُجِدُّ").lemma, "أَجَدَّ")
+
     def test_the_gloss_most_stories_write(self):
         a, b, m = {"en": "to begin"}, {"en": "to make"}, {"en": "making (masdar)"}
         most, first = MostRecitedFirst().gloss, ShelfOrder().gloss
