@@ -15,10 +15,20 @@ HARAKA = "[\u064b-\u0652]"
 class Rasm:
     MARK = re.compile(HARAKA)
 
+    # the closed words whose last alif stands on a fatḥa whatever follows: «لَمّا، إِلّا، كَلّا، عَلَيْها»
+    OWN_FATHA = ("^(?:[وفأ]\u064e?)?(?:ل\u064eم|[إأ][\u064e\u0650][ملن]|ك\u064eل|[مع][\u0650\u064e][من]|ه\u064eل|ك\u064fن|ل\u064e?[كٰ]*\u0650ن)\u0651ا$"
+                 "|^(?:عَلَ|إِلَ|لَدَ|فِ)يْ?هَ?ا$")
+
     @classmethod
     def word(cls, w: str) -> str:
         if not cls.MARK.search(w):
             return w
+
+        # «رَجُلا»: a last alif after a bare letter is as often the tanwīn's as the dual's; nothing is written before it
+        h = "[\u064b-\u0652]"
+        e = re.match("^(.*[ء-ي]%s*[ء-ي]%s*)([ء-ي]\u0651?ا)$" % (h, h), w)
+        if e and not (e[2][0] in "هن" and re.search("[\u064e\u064f]\u0651?$", e[1])) and not re.search(cls.OWN_FATHA, w):
+            return cls.word(e[1]) + e[2]
 
         def fix(m: "re.Match[str]") -> str:
             c, s, o = m[1], m[2], m.start()

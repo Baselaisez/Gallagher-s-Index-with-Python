@@ -136,7 +136,8 @@ class Fil(Qaida):
     def at(self, x, e):
         r = x.r
         if (x.k == "verb" or x.bare or r.get("pk") or r.get("al") or t("^(?:[وفبلك][\u064e\u0650])*ا?ل[\u0652\u0651]", x.w) or t("[\u064b-\u064d]ا?$", x.w) and not x.w.startswith("ل") or "ة" in x.w
-                or t("^[وف]?[بل]?(?:يد|دم|فم|نفس)(?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b) or t("^[وف]?لد(?:ن|ى$|ي)|^[وفبلك]?(?:أب|أخ|حم)[ويا](?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b)
+                or t("^[وف]?[بل]?(?:يد|دم|فم|نفس)(?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$|^[وف]?[بلك]أم(?:ه|ها|هم|هما|هن|ك|كم|كما|نا|ي)?$|^[وفبلك]?(?:اثن(?:ا|ي|تا|تي)|هذ|هؤلا)", x.b)
+                or t("^(?:[وفكل][\u064e\u0650])?[أإ][\u064e\u0650]ن\u064e?\u0651\u064e?$", x.pw) and not t("^[وف]?[يتن]", x.b) or e.atf(x) or t("^[وف]?لد(?:ن|ى$|ي)|^[وفبلك]?(?:أب|أخ|حم)[ويا](?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b)
                 or t("^[وف]?َ?[نتيأ]َ[ء-ي]ْ[ء-ي]َ(?:هُ|هَا|هُمْ|كَ|كُمْ|نَا)$", x.w) and r.get("gloss") and not t("^[وف]?(?:ل?أن|لن|ل?كي|حتى|ألا)$", x.p1)
                 or x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى|مع)$", x.p1) or x.k == "particle"):
             return None
@@ -158,7 +159,7 @@ class Zaman(Qaida):
     id, src = "zaman", "mufassal:1935"
 
     def at(self, x, e):
-        if x.k != "verb" or x.r.get("cell") or x.r.get("pk") or x.r.get("al") or x.p and not x.pe and x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى)$", x.p1) and t("[\u0650\u064d]$", x.w):
+        if x.k != "verb" or x.r.get("cell") or x.r.get("pk") or x.r.get("al") or x.p and not x.pe and x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى)$", x.p1) and not t("[\u064e\u064f\u0652]$", x.w):
             return None
         if not x.bare:
             v = e.read(x.w)
@@ -174,7 +175,7 @@ class Zaman(Qaida):
         pl = t("(?:ون|وا|ؤن|ؤا|و)$", h)
 
         def C(tense, i):
-            return {"k": "zaman", "c": cell(tense, i, s)}
+            return {"k": "zaman", "c": cell(tense, i, s + "\u064e" if pl and b.endswith("ون") and s.endswith("ن") else s)}
 
         if b[0] == "ي" and not b.startswith("يا"):
             return C("mudari", 2 if pl else 0)
@@ -458,7 +459,7 @@ class Kalima376:
             return cell("majhulMazi" if t("^[ء-ي]\u064f", s) else "mazi", 6 if s.endswith("\u064e") else 12, s)
         if t("^(?:[وفبلك]?(?:من|ما)|[وفبلك]*الذي|ممن|مما|فيمن)$", p1) and t("^[ء-ي]\u064e(?:[ء-ي][\u064e\u0650][ء-ي]\u064e|[ء-ي]\u064e?\u0651\u064e?|ا[ء-ي]\u064e)$", s) \
                 and not s.startswith("مَعِيَ") and not t("^(?:مَعَ|قَبْلَ|بَعْدَ|عِنْدَ)$", s):
-            return cell("mazi", 0, s)
+            return cell("mazi", 0, s + "\u064e" if t("[ء-طعغف-مهـنوي]\u0651?$", s) else s)
         return None
 
     def verb_end(self, x: Fact) -> bool:
@@ -514,13 +515,21 @@ class Kalima376:
             return False
         return not (t("^[ء-ي][\u064e-\u0650][ء-ي](?:\u0652[ء-ي]ة?|\u0651)$", lem) and not n.get("plural"))
 
+    def atf(self, x: Fact) -> bool:
+        """«وَصِلَتِهَا» behind a noun: the wāw joins «صِلَة»; the verb would rest its tāʾ («وَصَلَتْهَا»)."""
+        m = re.search("^[وف]\u064e([ء-ي].*\u064e)ت[\u064e-\u0650]?(?:هُ|هِ|هَا|هُمَا|هِمَا|هُمْ|هِمْ|كَ|كُمْ|نَا)$", x.w)
+        n = self.noun(m[1] + "ة") if m and x.pk == "noun" else None
+        return bool(n) and sub1("[\u064b-\u0650]$", "", nfc(str(n.get("lemma") or ""))) == m[1] + "ة"
+
     @staticmethod
-    def own(r: Row) -> None:
+    def own(r: Row, R: Optional[List[Row]] = None, i: int = 0) -> None:
         """«ليتمكن»: the letters taken for an attached pronoun are the verb's own, its cell ends with them already."""
         c = r.get("cell")
         if not r.get("enc") or not c or not c.get("form") or not (r.get("kind") or "").startswith("verb"):
             return
         f, b = re.sub("[^ء-ي]", "", nfc(c["form"])), letters(Fact.word(r))
+        if R and i and t("^[وف]", b) and R[i - 1].get("enc") and Fact.kind(R[i - 1]) == "noun" and not Fact.ends(R[i - 1]):   # «مِنْ قَوْمِكَ وَأَهْلِكَ»
+            return
         if len(f) >= 3 and b.endswith(f) and re.fullmatch("[وف]?[لس]?", b[:len(b) - len(f)]):
             r["enc"] = None
 
@@ -576,7 +585,7 @@ class Kalima376:
             x = Fact(R, i)
             if len(x.w) < 3:
                 continue
-            self.own(r)
+            self.own(r, R, i)
             s = Sitta.at(x, self)
             if s:
                 Sitta.take(r, s)
