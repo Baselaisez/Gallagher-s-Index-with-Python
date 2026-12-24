@@ -34,6 +34,8 @@ _SHORT = {"ُ": "damma", "ٌ": "dammatan", "َ": "fatha", "ً": "fathatan", "ِ"
 # يَا فَاطِمَ، يَا حَارِ: the name clipped — the page's own short list of the clipped names whose full form is not the tāʾ
 _CLIPPED = {"حار": "حارث", "مال": "مالك", "عام": "عامر", "جعف": "جعفر", "عثم": "عثمان", "منص": "منصور", "صاح": "صاحب", "سعا": "سعاد"}
 
+_OPENS489 = "^[وف]?(ما|هل|لا|لم|لن|لماذا|ماذا|كيف|اين|متي|اني|قد|لقد|الا|ان|انما|لو|اذا|ليس|سوف)$"
+
 Call = Dict[str, Any]
 
 
@@ -120,7 +122,8 @@ class NidaReader:
         if t("َاهْ$|َاهُ$", w0) and len(f0) > 3:   # (wave 60b) يَا زَيْدَاهْ: the nudba on يَا, built on the fatḥa
             return N(particle=pf, munada=w0, kind="nadb", ruling="mabni", sign="fatha", tail=tail)
         # (v334 · audit B21) the single definite munādā built on what would raise it — also where the ending cannot show it
-        if (len(rest) == 1 and not t("^(ابا|اخا|حما|ذا|فا)$", f0) and t("َ?[ىا]$", w0) and not t("ً[ىا]?$", w0) and len(f0) >= 3
+        # (v489) «يَا فَتَى، مَا يُبْكِيكَ؟»: a word that opens a clause of its own is no muḍāf ilayh; «مَنْ» is left out («يَا مَوْلَى مَنْ لَا مَوْلَى لَهُ»)
+        if ((len(rest) == 1 or t("ى$", w0) and t(_OPENS489, self.flat(rest[1]))) and not t("^(ابا|اخا|حما|ذا|فا)$", f0) and t("َ?[ىا]$", w0) and not t("ً[ىا]?$", w0) and len(f0) >= 3
                 and f0 not in self.mabni):
             return N(particle=pf, munada=w0, kind="mufrad", ruling="mabni", sign="dammaMuqaddar", tail=tail)   # يَا مُوسَى، يَا فَتَى
         if f0 in self.mabni:

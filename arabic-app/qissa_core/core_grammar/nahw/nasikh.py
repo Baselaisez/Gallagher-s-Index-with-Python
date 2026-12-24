@@ -16,6 +16,7 @@ twinned whole, with no oracle:
   - ``noKhabarAfter`` / ``lammaJawab`` / ``saraIla`` — ``tamm``: the three frames (v372-ENG) where what stands AFTER the verb leaves nothing
     to be a khabar — «وَالْمُرَادُ بِالتَّامِّ: مَا يَكْتَفِي بِمَرْفُوعِهِ» (Ibn ʿAqīl l. 2690): «فَكَانَ الزَّوَاجُ», «فَلَمَّا أَصْبَحَ قَالَ»,
     «صَارَ هٰذَا إِلَيْكِ» (the page's switch ``NasikhGate.off372`` is ``tamm=False`` here);
+  - ``lammaWaqt`` — ``tamm`` too (v489): «فَلَمَّا كَانَ بَعْدَ سَاعَةٍ», a time and no ism after it;
   - ``always`` — kāna, ṣāra, aṣbaḥa … laysa need no condition;
   - ``nafy`` / ``noNafy`` — zāla, bariḥa, fatiʾa, infakka work only after a negation (لَا، مَا، لَمْ، لَنْ، إِلَّا) — and انْفَكَّ عَنْ /
     بَرِحَ مِنْ («parted from») is complete; ``at`` the negation's row;
@@ -79,7 +80,7 @@ def _e(x: Optional[Row]) -> str:
 
 
 class NasikhGate:
-    TAMM = ("noKhabarAfter", "lammaJawab", "saraIla")
+    TAMM = ("noKhabarAfter", "lammaJawab", "saraIla", "lammaWaqt")
 
     def __init__(self, kana_forms: Optional[FrozenSet[str]] = None, *, lemma: Optional[Mapping[str, str]] = None,
                  cond: Optional[Mapping[str, str]] = None, tamm: bool = True) -> None:
@@ -148,6 +149,12 @@ class NasikhGate:
                 end += 1   # its muḍāf ilayh
             if raf and end >= len(rows):
                 return "noKhabarAfter"
+        if (fam == "kana" and me == "كان" and i > 0 and t("^[وف]?لما$", self.b(at(i - 1))) and t("^(بعد|قبل)$", self.b(n)) and not n.get("enc") and _is_n(at(i + 2))):
+            e9 = i + 3   # (v489) «فَلَمَّا كَانَ بَعْدَ سَنَةٍ أَتَاهُ»: a time and its muḍāf ilayh, then the end or the answer; the time hangs on the complete verb
+            while (e9 < len(rows) and _is_n(rows[e9]) and not rows[e9].get("afterJarr") and t("[ٍِ]$", _e(rows[e9])) and not t("^[وف]", self.b(rows[e9]))):
+                e9 += 1
+            if e9 >= len(rows) or (_is_v(rows[e9]) and js_str((rows[e9].get("cell") or {}).get("tense")) == "mazi"):
+                return "lammaWaqt"
         if (t("^(اصبح|اصبحت|امسى|امست|اضحى|اضحت)$", me) and i > 0 and t("^[وف]?لما$", self.b(at(i - 1))) and _is_v(n)
                 and js_str((n.get("cell") or {}).get("tense")) == "mazi" and not self.family(n)):
             return "lammaJawab"

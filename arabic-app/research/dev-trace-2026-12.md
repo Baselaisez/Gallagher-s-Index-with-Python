@@ -2744,3 +2744,32 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - The page is the one gated here at 02:10 and stamped at 02:20 (qissa-v488); since then only tools, one check's report, notes and this trace have changed.
 - The owner is now told that he may upload v488, with the steps and the known losses. The site is v486 until he presses the button.
 **Running:** nothing. **Waiting on people:** the upload; the logo (1, 2, 3); ElevenLabs' image terms; the Colab run of today; the hoca's sheets; his word on the new design.
+
+## 2026-12-24 08:24 UTC — v489 is being tested whole for the first time: not green yet; v490 has begun
+
+- Owner since the last entry: «First is good. Elevenlabs is ok. If everything is Green I'll run the workflow. Are the all tasks of yesterday done?» → logo 1 chosen, ElevenLabs' image terms accepted by him. «Yes, start v489 I want to upload with nights uptades» → v488 is therefore not uploaded; the site stays on v486. «Ok, go on and tell me when v489 is green …» and «Ok, go on and finish the remaining tasks for v490 except the fourth training tour. It is ok» → v489 first, then the five remaining jobs; the fourth training round stays out.
+- **v489** (`tmp/v489`, 89381bca, only on this machine): all of the night's branches but four are merged, 265 stories, the refit chain and the fixtures were run again. Not in it: sui377, bal379, worse380, rul376; these are v490's work, with the dictionaries' data (mujam380).
+- **The whole suite runs on it since about 08:00 and is NOT green.** Two of the four parts have ended: 128 checks, 10 red. Most reds are counts over a limit because the new stories hold forms the engines do not know (فَاهُ, تِينٍ, بِعَصَاهُ, لَبَّيْكَ; «إذا» of surprise; the lightened «إنْ» with its lām). Four clause readings on OLDER stories changed for the worse. One layout check, one coverage figure (15.69 % under 15.7 %), one title too long. The engines are being taught the rules; no limit is loosened to hide any of these.
+- The verb index's Python twin had 1 rule less than the page (the speaker's «أشهد»); mended, 190,126 questions, 0 differ (89381bca).
+- **v490** (`tmp/v490`, 2cb75c39, only on this machine): the balāgha branch merged; on the 77 marked sentences false certain likenesses 9 → 0, all 21 true ones found (15 certain, 6 possible); on 1,368 training rows wrong certain 13 → 10, right certain 27 → 27, one possible lost. The held set was not read; the new check has not run in a browser yet.
+- **Running:** the whole suite on v489 (scratch `int377/v489/w1`); no agent. **Waiting on people:** the Colab run of today; the hoca's sheets; five pictures with a cut-off mark.
+## 2026-12-24 10:42 UTC — v489's gate: the engine mended in five more places; eight checks still red
+
+- **Running**: the gate of v489 in /home/user/q-int378 (branch tmp/v489, not pushed), scratch int377/v489. No agent runs. The site stands on v486; v488 is green on GitHub; the owner waits for v489.
+- **Measured**: near-whole run w4 34 checks, 8 red. After the mends a whole run w5 (stopped by hand before its last shard ended, the page had changed) showed 13 red; their second run w6: 71 checks, 63 pass, 8 red (v317, v342, v374-QWD, three of v378-FIX, waves 189 and 210).
+- **Found wrong, made by v489's own rules, and mended**: «إِذَا هَوَى» read as a noun (it broke a rhyme and an oath check), «حَالُكَ» taken for «حَالِك», bare «ابني حقا» and «بقوم كرماء» read as annexation, «وَأَحَبَّهُ» let through as a noun, «حَقًّا» without its naṣb. Mended from this gate's own red list: «أَعْلَمُ», «أَرْحَمُ», «فِي سَمِّ», «لَاهِيًا», «أَشْبَهُ», «فَلَمَّا كَانَ بَعْدَ سَاعَةٍ».
+- **Twins**: nouns 1,149,970 questions, verbs 190,126, the case engine 112,047 words: 0 differ. 289 unit tests pass.
+- **Judged**: 27 new disagreements of the case engine with authored lines (22 E, 5 K); the rate 1.405 % → 1.365 %. One is a real loss against v488: «قَدَمَ» in Iẓhār 56:s1. Old readings sample: right 2,217 → 2,222 of 2,644.
+- **Not done yet**: the speed pass, the inventory, the web bundle tests, the screens, the push. v490's five jobs wait behind it (the balāgha branch is merged on tmp/v490, untested in a browser).
+- **Waiting on people**: the owner's Colab result (edu2_sonuc.zip); the lists named in the earlier entries.
+
+## 2026-12-24 12:31 UTC — v489's whole suite down to two measuring faults; the speed pass shows five reds
+
+- **Owner since the last entry**: «Ok, go on and finish the remaining tasks for v490 except the fourth training tour. It is ok». So v490 is the five remaining jobs, after v489 is green.
+- **Running**: v489's speed pass in /home/user/q-int378 (tmp/v489 bdc62f89, not pushed), scratch int377/v489. No agent runs. The site stands on v486.
+- **Refit and records** of v489 were made anew on 265 stories. Two unit tests went red on them (the Tawkid twin looked for «اشاره», the line writes «اشارة»); the twin is mended, 289 pass. The 10:42 entry's «289 pass» was true of the older records only.
+- **Whole run w8** without the speed pass: 797 checks, 795 pass, 2 red. Both were faults of the check: in one, six right and two wrong answers can give back exactly the rating they began with; in the other the button was taken from a list a second drawing replaced. Both now set their own start or wait; both pass.
+- **Speed pass, not finished**: 32 pass, 5 red so far: v341 keystroke 18.5 ms (15), v343 root lab 5,311 ms, v362 jump 95 ms (70), v368-D card row 60 ms (50), and v368-ML noun-or-verb arbiter 88 of 104 right. Causes not looked at yet.
+- **v490**: worse380 and sui377 merged on tmp/v490 (f9414273), rul376 on trial (tmp/v490r f6b0cde3). On the retired role set the grammar books' rules give first choice 3,163 → 3,210 bare and 3,416 → 3,506 vowelled, certain and wrong unchanged (1, 5); about 100 single words got worse and are to be read.
+- **A warning**: tmp/v490 without those rules stands at 3,163 / 3,713 bare where v489 stood at 3,180 / 3,763. Something merged there loses places; the cause is open.
+- **Waiting on people**: the owner's Colab result (edu2_sonuc.zip); the lists named in the earlier entries.

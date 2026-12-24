@@ -30,7 +30,7 @@ from typing import Any, List, Mapping, Optional, Sequence
 
 from . import gate_tables as GT
 from .oracle import EngineError, GateOracle
-from .text import letters, strip_ar, sub1, t, ti
+from .text import letters, nfc, strip_ar, sub1, t, ti
 
 Row = Mapping[str, Any]
 
@@ -79,6 +79,11 @@ class ShartReader:
             core = letters(strip_ar((seg[max(0, len(seg) - 1)] if seg else None) or r.get("w") or ""))
             key = self.adat.get(core) or self.adat.get(self._bare(r.get("w"))) or ("in" if r.get("pk") == "shart-jazim" else None)
             if not key:
+                continue
+            # (v489) «فَإِنْ كُنْتُ لَآتِي»: a verb of kāna's house and a verb under the separating lām — the lightened إِنَّ, no condition (ShartEngine.off489)
+            if (key == "in" and i + 2 < n and t("^[وف]?(كان|كانت|كنا|كنتم|كنت|كانوا)$", letters(strip_ar(rows[i + 1].get("w") or "")))
+                    and str(rows[i + 2].get("kind") or "").startswith("verb") and t("^لَ", nfc(str(rows[i + 2].get("w") or "")))
+                    and not t("^ل(م|ن|ا|ما|يس|يست|ست|سنا)$", letters(strip_ar(rows[i + 2].get("w") or "")))):
                 continue
             if key == "idha" and any(ti("فُجَائِيَّة|SURPRISE", nt or "") for nt in (r.get("notes") or [])):   # the surprise idha
                 continue

@@ -25,6 +25,8 @@ from functools import cmp_to_key
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
+from .shelf_age import by_arrival
+
 #: the page's ``SJ_BAB1``: the bāb number → the ʿayn's vowel in the māḍī (v1) and in the muḍāriʿ (v2)
 BAB_VOWELS: Mapping[int, Tuple[str, str]] = {
     1: ("َ", "ُ"),   # نَصَرَ يَنْصُرُ
@@ -134,11 +136,19 @@ class ShelfIndex:
         return out
 
     @classmethod
+    def in_order_of_arrival(cls, content_dir: Path) -> List[Path]:
+        """(v489) the packages as the page's ``ShelfAge`` walks them: a story of a later day behind the older ones."""
+        def published(pkg: Path) -> str:
+            m = pkg / "manifest.json"
+            return str(json.loads(m.read_text(encoding="utf-8")).get("published") or "") if m.is_file() else ""
+        return [s["pkg"] for s in by_arrival([{"pkg": p, "published": published(p)} for p in cls.packages(content_dir)])]
+
+    @classmethod
     def from_content(cls, content_dir: Path) -> "ShelfIndex":
         idx = cls()
         seen: Dict[str, int] = {}
         forms: Dict[str, str] = {}
-        for pkg in cls.packages(content_dir):
+        for pkg in cls.in_order_of_arrival(content_dir):
             mpath, gpath = pkg / "morphology.json", pkg / "glossary.json"
             if not mpath.is_file() or not gpath.is_file():
                 continue

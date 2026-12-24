@@ -11,7 +11,8 @@ itself) at ``to``. ``not_chain(rows, j)`` is ``IdafaEngine.notChain334``; ``has_
   Ibn ʿAqīl 3:47 «ووصل أل بذا المضاف مغتفر»); a name annexes only as one of the five nouns or a construct (the kunya أَبُو حَفْصٍ); a fused
   jarr row (بِاللهِ) and the jalāla never head; nor a word closed by its own pronoun (``enc``);
 * the chain runs on while the next is a noun that can BE a muḍāf ilayh: no fatḥatān / ḍammatān on it, no joining وَ / فَ in front, not two
-  adjective-shaped indefinites on bare text (غَفُورٌ رَحِيمٌ is a khabar and its naʿt — wave 32m), no name and no demonstrative in the middle;
+  adjective-shaped indefinites on bare text (غَفُورٌ رَحِيمٌ is a khabar and its naʿt — wave 32m), no bare naṣb in its alif and no plural of a
+  quality after a noun of people (v489), no name and no demonstrative in the middle;
 * it may not CLOSE on a word showing rafʿ on its host (the pronoun's own vowel is no sign) — it steps back; two duals in ـَانِ agree, they do
   not annex (رَجُلَانِ حَسَنَانِ — v355-N2).
 
@@ -127,6 +128,16 @@ class IdafaReader:
             except EngineError:
                 return False
 
+        def refuses489(h: Optional[Row], m: Optional[Row]) -> bool:
+            # (v489) on BARE text the next word itself can refuse the seat: the alif of a naṣb's tanwīn, the plural of a quality after a noun of people
+            if not h or not m or t("[\u064b-\u0650]", nfc(js_str(m.get("w") or ""))):
+                return False
+            mb, l0 = bare_of(m), nfc(re.split(r"[()\s]", js_str(m.get("lemma") or ""))[0])
+            lb = bare_of({"w": l0})
+            if len(lb) > 1 and not t("^ال", mb) and (mb == lb if t("\u064b\u0651?ا?$", l0) and t("ا$", lb) else mb == lb + "ا"):
+                return True
+            return t("^[ء-ي]{3}اء$", mb) and t("^[بلكوف]?(قوم|رجال|نساء|ناس|اناس|فتيه|فتيان|غلمان)$", re.sub("ة$", "ه", bare_of(h)))
+
         def five_noun(r: Optional[Row]) -> bool:
             return bool(r and self.five_nouns and self.five_nouns.get(bare_of(r)))
 
@@ -181,7 +192,7 @@ class IdafaReader:
                 i += 1
                 continue
             j = i
-            while (is_noun(_r(rows, j + 1)) and not rows[j + 1].get("fusedJarr") and not rows[j].get("enc") and not sifa_pair32(j, j + 1)
+            while (is_noun(_r(rows, j + 1)) and not rows[j + 1].get("fusedJarr") and not rows[j].get("enc") and not sifa_pair32(j, j + 1) and not refuses489(rows[j], rows[j + 1])
                    and not tanwin(rows[j + 1], "[ًٌ]") and not joined(rows[j + 1]) and not tanwin(rows[j])
                    and (not has_al(rows[j].get("w")) or (j == i and al_sifa(j)))
                    and not (j > i and is_name(rows[j]))

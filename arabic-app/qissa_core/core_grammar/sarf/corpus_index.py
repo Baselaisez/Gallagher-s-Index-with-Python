@@ -21,6 +21,7 @@ earlier pass is never given up for one of a later. In each pass a verb must get 
 4. THE SHELF'S WEIGHT (:class:`ShelfWeight`): a verb the shelf writes at most twice yields to one it writes at least twenty times and ten times
    as often — by the same cell, or by that cell with its ḍamma turned into the governor's fatḥa or sukūn (v333, v335);
 5. where the sentence expects a tense, the first cell in it stands before the rest of its pass (wave 112);
+   and a verb met seldom leaves a word whose ending is unsaid to the noun of the same letters (v489, ``rare-verb-of-a-noun``);
 6. otherwise the first verb in the ORDER of the index — and what that order is, is one object, :class:`VerbOrder`:
    :class:`ShelfOrder` (the packages' order; the page up to v378) or :class:`MostRecitedFirst` (the verb most stories recite; v378-FIX).
 
@@ -44,6 +45,7 @@ from ..nahw.oracle import GateOracle
 from ..nahw.text import js_str, nfc, strip_ar
 from .bab import attested
 from .paradigm import Cell, Paradigm
+from .shelf_age import by_arrival
 from .written_word import MARK, NOT_MARK, WrittenWord, letters_of, rx
 
 _HEAD = re.compile("[()\\s\ufeff،]")
@@ -53,6 +55,17 @@ _ANY_WRITTEN = re.compile("[\u064b-\u0652\u0670]")
 _SKELETON = re.compile("[^\u0621-\u064a\u0671]")
 _JOINER = rx("^[وف]" + MARK + "*(?=" + NOT_MARK + ")")
 _RADICAL_JOINER = rx("^[وف]" + MARK + "*[\u064c\u064d\u064f\u0650\u0651\u0652]")
+
+
+def _letters_and_marks(s: str) -> List[Tuple[str, str]]:
+    """The page's ``sjMarks``: each letter with the marks written on it."""
+    out: List[Tuple[str, str]] = []
+    for ch in s:
+        if "\u0621" <= ch <= "\u064a" or ch == "\u0671":
+            out.append((ch, ""))
+        elif ("\u064b" <= ch <= "\u0670" or ch == "\u0655") and out:
+            out[-1] = (out[-1][0], out[-1][1] + ch)
+    return out
 
 
 def _skeleton(s: str) -> str:
@@ -245,9 +258,20 @@ class MostRecitedFirst:
             for e, r in zip(entries, ranks):
                 if e.stories > top.stories and r == min(ranks):
                     top = e
+        if top is entries[0]:
+            top = self._plainest(entries, own) or top
         if top is entries[0] or self._noun_first(behind, top, index):
             return entries
         return [top] + [e for e in entries if e is not top]
+
+    def _plainest(self, entries: List[VerbEntry], own: Set[str]) -> Optional[VerbEntry]:
+        """(v489) «يصح» is صَحَّ's full present and صَاحَ's shortened one: told in fewer than twice as many stories, the verb in front with a shortened cell
+        yields to the plainest (``offPlain489``)."""
+        ranks = [self._rank(e, own) for e in entries]
+        if ranks[0] != 2 or min(ranks) == 2:
+            return None
+        best = max((e for e, r in zip(entries, ranks) if r == min(ranks)), key=lambda e: e.stories)
+        return best if best.stories and entries[0].stories < 2 * best.stories else None
 
     def _rank(self, e: VerbEntry, own: Set[str]) -> int:
         def full(tense: str) -> bool:
@@ -347,6 +371,27 @@ def _noun_and_its_pronoun(w: "_Walk", v: VerbEntry, cell: Cell, _: Pass) -> bool
     return w.index.noun_behind_pronoun(w.w0) >= w.weight.needed_against(v)
 
 
+_STEM_AND_PRONOUN = rx("^(.{2,}?)(هما|كما|هم|هن|كم|كن|ها|نا|ه|ك)$")
+_SHORT = rx("[^\u064e-\u0650]")
+
+
+def _short(marks: str) -> str:
+    return _SHORT.sub("", marks)
+
+
+def _rare_verb_of_a_noun(w: "_Walk", v: VerbEntry, cell: Cell, _: Pass) -> bool:
+    """(v489) ``nounRare489``: a verb met at most twice leaves a word whose ending is unsaid to the noun of the same letters met three times and twice as often; one
+    met up to twenty times leaves it to a noun met ten times as often, when the word says no mark or only the verb's shortened cell has these letters."""
+    if re.search("\u064eى$", w.w0) or re.fullmatch("[وف]?غير", re.sub("[^ء-ي]", "", w.w0)):   # «إِذَا هَوَى»: the noun alone would wear its tanwīn, هَوًى; «غير» has rules of its own
+        return False
+    told = w.weight.of(v)
+    common = told > w.weight.RARE
+    if common and (told > w.weight.COMMON or not (cell.tense.startswith("majzum") or _VOWEL_OR_SUKUN.search(w.w0) is None)):
+        return False
+    n = w.index.noun_of_letters(w.w0)
+    return n >= (w.weight.needed_against(v) if common else max(3, 2 * told))
+
+
 def _passive_with_an_object(w: "_Walk", v: VerbEntry, cell: Cell, _: Pass) -> bool:
     if not w.behind_pronoun or cell.voice != "passive" or _ANY_WRITTEN.search(w.w0) or w.index.takes_two_objects(v):
         return False
@@ -375,6 +420,8 @@ def _jarr_before_a_verb(w: "_Walk", v: VerbEntry, cell: Cell, _: Pass) -> bool:
 REFUSALS: Tuple[Refusal, ...] = (
     Refusal("rare-command-of-a-noun", "«اسْمُ الْإِشَارَةِ» is the noun اِسْم, met 277 times, not the command of Labīd's سَمَا, met once (v335)", "the shelf's weight", _rare_command_of_a_noun),
     Refusal("noun-and-its-pronoun", "«ربك» typed bare is رَبّ and its pronoun, not رَبَكَ «to mix food» (v378)", "the shelf's weight", _noun_and_its_pronoun),
+    Refusal("rare-verb-of-a-noun", "«شرها», «قَدَم» with the ending unsaid are شَرّ and قَدَم, not the verbs one tale brought (شَرَّ «to spread in the sun», قَدَمَ «to go before») (v489)", "the shelf's weight",
+            _rare_verb_of_a_noun),
     Refusal("passive-with-an-object", "يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ: the object has become the deputy, so behind the passive of a verb of one object no pronoun of naṣb is left («أعاده» is أَعَادَهُ)", "ibn-aqil:L4943",
             _passive_with_an_object),
     Refusal("doubled-without-shadda", "the two likes of a doubled root merge or stand apart (يَمُدُّ، يَمْدُدْ), never one bare letter («نُجِدْ» is no أَجَدَّ)", "izzi:L150", _doubled_without_shadda),
@@ -549,12 +596,13 @@ class VerbIndex:
         self._written: Dict[str, WrittenWord] = {}
         self._answers: Dict[Tuple[str, Optional[str], bool], Optional[VerbHit]] = {}
         self._pronoun_nouns: Dict[str, int] = {}
+        self._letter_nouns: Dict[str, int] = {}
 
     @classmethod
     def from_stories(cls, stories: Iterable[Mapping[str, Any]], nouns: Optional[NounLexicon] = None, order: Optional[VerbOrder] = None) -> "VerbIndex":
         """The shelf's paradigms, one a lexeme, the first that recites it; a lexeme whose glossary gives no root there is left out."""
         order = order or ShelfOrder()
-        stories = list(stories)
+        stories = by_arrival(list(stories))
         weight, found, times, glosses = ShelfWeight(), {}, {}, {}      # type: ignore[var-annotated]
         for st in stories:
             weight.add_story(st)
@@ -623,6 +671,40 @@ class VerbIndex:
                     n = max(n, self.weight.of_lemma(e.lemma))
         self._pronoun_nouns[w] = n
         return n
+
+    def noun_of_letters(self, word: str) -> int:
+        """How often the shelf writes the noun an unfinished word is: the word itself, less its seat alif, or less its pronoun; 0 when a written vowel or a doubling
+        speaks against it, or when the word says its last vowel."""
+        w = nfc(word)
+        if w in self._letter_nouns:
+            return self._letter_nouns[w]
+        at = _letters_and_marks(w)
+        whole, n = "".join(c for c, _ in at), 0
+        tries = [whole]
+        if len(whole) >= 3 and re.search("[^ا]ا$", whole):
+            tries.append(whole[:-1])
+        m = _STEM_AND_PRONOUN.match(whole)
+        if m:
+            tries.append(m[1])
+        for b in tries:
+            if not b or re.search("[\u064b-\u0650\u0652]", at[len(b) - 1][1]):
+                continue
+            e = self.nouns.noun_from_corpus(b)
+            if e is None or re.search("verb|part|pron|prep|conj|propn", js_str(e.pos)):
+                continue
+            lm = _letters_and_marks(nfc(re.split("[()\\s]", js_str(e.lemma))[0]))
+            if "".join(c for c, _ in lm) == b and not self._refuted(at[:len(b)], lm, _VOWEL_OR_SUKUN.search(w) is not None):
+                n = max(n, self.weight.of_lemma(e.lemma))
+        self._letter_nouns[w] = n
+        return n
+
+    @staticmethod
+    def _refuted(said: Sequence[Tuple[str, str]], lemma: Sequence[Tuple[str, str]], vowelled: bool) -> bool:
+        for (_, a), (_, c) in zip(said[:-1], lemma):
+            x, y = _short(a), _short(c)
+            if x and y and x != y or x and "\u0652" in c or y and "\u0652" in a:
+                return True
+        return vowelled and any(("\u0651" in a) != ("\u0651" in c) for (_, a), (_, c) in list(zip(said, lemma))[1:])
 
     # ---- the look-up --------------------------------------------------------------------------------------------------------------------
     def lookup(self, word: Any, expected: Optional[str] = None, behind_pronoun: bool = False) -> Optional[VerbHit]:

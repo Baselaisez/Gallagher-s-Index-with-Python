@@ -23907,11 +23907,12 @@ day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rul
 - **Pictures**: nine new covers (hailfield, pillarpurse, monkeycaps, minbarcloth, fourpurses, dogloaves, inkroad, cloakstep, larkpearl), 7,918 B.
 - **The shelf's rule** (`LIB_SOURCES` › «akhbar» in `prototype/reader.html`) needs `faraj-|uyun-|ilm-`. The check «v380-STO» fails without it.
 - **Audit** of the nine alone: 23 contradictions, 20 the engine's, 3 both readings (`research/story-audit-triage-delta-sto380.json`); the whole-shelf run is still to do.
-- **OPEN, the picture budget** (v369-D, 196,000 B of files / 217,000 B in the page) FAILS: 197,057 / 225,673. With tmp/sto376's re-written pictures the files fit (195,220), the page does not (about 225,600).
+- **Closed in v489: the picture budget** (v369-D, 196,000 B of files / 217,000 B in the page) FAILS: 197,057 / 225,673. With tmp/sto376's re-written pictures the files fit (195,220), the page does not (about 225,600).
   `load_covers` writes «>» as «%3E»; left bare it saves 4,958 B, not enough alone. Nothing was raised.
 - **OPEN, four Python tests** follow the shelf: the noun index and its record, the transitivity fixture (these three already fail without the nine) and `masdar_tendencies.json` (new with the nine: 769 → 772 examples; needs its refit).
 - **The pictures, rewritten without loss.** 185 SVGs: whole discs as `<circle>`, neighbours of one paint joined, unused root attributes dropped; each kept only if the picture is the same (2 of 255 at most) at every width the page uses, at scale 2 and 3, light and dark.
 **Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial), «v379-STO» twice (round 379's twelve tales; the seven passages and their table).
+- **Closed in v489: four Python tests** follow the shelf: the noun index and its record, the transitivity fixture (these three already fail without the nine) and `masdar_tendencies.json` (new with the nine: 769 → 772 examples; needs its refit).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
@@ -24037,6 +24038,37 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
   is not touched. Why a look-up and not more training rows: as teachers the dictionaries gave no proven gain (+0.45 points, interval −1.24 to 2.12; `tools/ml/bab_mujam380.py`), as a look-up they answer 1,074 of the 1,433 roots
   that were guesses. Off: `Mujam490.off`. Check `v490-LEX`; `test_mujam380.py`.
 - What a dictionary says of a bāb is no word on the MEANING: «قَشَرَ» and «قَشِرَ» are two verbs. The line says so where there is more than one.
+## v489 — twenty-eight tales and the night's branches in one page; a new tale may not take a word from an old one (2026-12-24)
+- **Shelf**: 237 → 265 stories (`bayan-*` 7, `faraj-*` 3, `uyun-*` 3, `ilm-*` 3, `sahl-*` 12). **Every later story needs its real `published` date in the manifest**: `ShelfAge` (page) and `qissa_core/core_grammar/sarf/shelf_age.py` walk the
+  stories up to 2026-12-23 by name and every later day's behind them, for the noun index and the verb index both. A story with an old or empty date would again take words by its place in the alphabet.
+- **A rare verb leaves an unfinished word to the noun** (`RootFinder.nounRare489`, off `offRare489`): a verb met at most twice yields «قَدَم», «شرا», «شَرهَا» to a noun met three times and twice as often; one met up to twenty times yields a word with no
+  mark to a noun ten times as frequent. What it refused with a seat alif is a fact of the bare word (`Kalima374`: `rare`, rules kam, adad, tanwin). A word that writes a doubling, or lacks the noun's, is not asked («شَر» stays with شَرَّ).
+  Nor one in «ـَى» («إِذَا هَوَى»: the noun alone would wear its tanwīn, هَوًى), nor «غير» (waves 195, 201 have it).
+- **`Kind380.refuseOf` was too strict.** How often a verb is met says nothing where only its FIRST PERSON has the letters: «هُوَ أَعْلَمُ», «أَنْتَ أَرْحَمُ», «أَحَبُّ» were read as «I know». Such a word, and one with a kasra behind a jarr letter
+  («فِي سَمِّ»), takes the class the decision gives. NFC puts the vowel BEFORE the shadda: a pattern for the last vowel must end in `\u0651?`. The ḍamma of «أَحَبَّهُ» is the pronoun's. Found by the retired role set, not by the audits.
+- `Kind380.sign`: a verb in jazm with a kasra at the rhyme («يَفْعَلِ») keeps «وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ». `Kind380.whole`: an imperative cell never stands on a word in fatḥa («وَتَبارَكَ» is past).
+- `IrabSign` (off `offOwn489`): a word the lexicon owns whole keeps its last letter: «أَشْبَهُ» is no «أَشْبَ» with a pronoun. Not where the letters before the tail are a noun of their own: «حَالُكَ» is «your state», not حَالِك «pitch dark». `RootFinder.manqus489`: of two nouns with one key, «لَاهِيًا» goes to the lemma in two kasras.
+- `NasikhGate.tamm372` › `lammaWaqt` (off `NasikhGate.off489`): «فَلَمَّا كَانَ بَعْدَ سَاعَةٍ» is complete, the time hangs on it. `Murib` (off `tm489`), and the sister mends of the gate, each with its own `off489`: Nida, Sign, Wujuh, Ma, Shart, JumlaMahall, Inna.
+  `Jawab378.told`: «قَالَ: دُعَاءٌ كُنْتُ أَسْمَعُكَ …، جِئْتُ …», described and then told of, has no omitted «هُوَ». Twins: `nida`, `sign`, `shart`, `nasikh`, `jawab378`, `kalima374`, `kind380`, `noun_lexicon`, `corpus_index`. JumlaMahall and Wujuh have none.
+- **What the rare-verb rule uncovered.** Words the analyzer had held for verbs until late are nouns from the start now, and three rules had leaned on the mistake. `IdafaEngine.chain` (off `IdafaEngine.off489`, twin `idafa.py`): on bare text
+  no annexation to a naṣb in its alif («ابني حقا») nor of a noun of people to the plural of a quality («بقوم كرماء»). R14's owed khabar: not after a clause that has its own («الْعِلْمُ نُورٌ وَمَا نَزَلَ بِالْقَوْمِ عَذَابٌ»).
+  `CaseEngine.zarfLemma489` (twin `case.py`): an entry written in its naṣb («حَقًّا», «أَيْضًا») is no maqṣūr. After a rule that moves a word's class, run the waves' checks, not only the audits.
+- **`nounRare489` and the noun index**: the rule first asks `RootFinder.lemLetters489` (the shelf's lemma counts by letters, 15 ms to build) and builds the noun index only when a noun could win; without it the root lab waited for that index
+  (v343 pins it: `unbuilt`). Proved equal on 60,211 written forms for five asking verbs. In the root lab a bare فَاعل word typed alone («ضارب», «جالس») keeps the verb فَاعَلَ of v488: `RootFinder.lab` turns the rule off for that one word.
+  Of the Kāfiya's first 120 sentences 1,048 of 1,106 words get the right class with the rule, 1,005 without; the arbiter `Arb368` is therefore measured with the rule off (199 words, 182 right).
+- **What the authored lines say**: 27 new disagreements of the case engine were judged (22 the line's, 5 the book's own word), the rate is 1.365 %. One is a loss against v488: «قَدَمَ» in the Iẓhār 56:s1.
+- **Two checks that failed by chance**: a rating can come back to its start after six right and two wrong answers (some eighty start values), so the check sets its own start; and a chip must be taken from the list that stands, not from the one a second drawing replaces.
+- **The bundle has its own list of files** (`tools/build_site.sh`): the new `icons/favicon.svg` was not on it and the site would not have been built, with the whole suite green. v372-SEC now reads the icons against that list. Build the bundle before a push that adds a file.
+- Harekele: of 1,769 words the page shows six otherwise than `sinav.hybrid` (all «أنّ / إنّ / بأن»: the page keeps its own whole form where the model's lacks a mark); the model's own forms are equal.
+- **Speed on a cloud container**: v341's keystroke and v343's root lab fail here for v488 too (4.9–5.3 s against 4.4); GitHub's machine gives 1.9–2.2 s. Compare the two builds on one machine before calling it a regression.
+- `ShelfIndex.from_content` (`sarf/bab.py`) walks the packages by arrival too: it is a second reader of the order the page's index has.
+- `Murib.line.inner369` names the wrapped line, so v371-R's walk down the wrappers finds its rule. A new wrapper of `Murib.line` must set it.
+- **Count pins that moved** each carry their new records beside the pin; with the 28 stories taken out the page gives the old numbers exactly (order 3362/1247/1, plurals 360/315, pronouns 204/1152, مَا 1049 right).
+  The retired role set, v488 → v489: bare first choice 3,172 → 3,180, right or offered 3,761 → 3,763; vowelled 3,422 → 3,429 and 3,966 → 3,967; certain and wrong 2 → 2.
+- **Old readings** (`content/eval/old_readings_judged.json`): right 2,217 → 2,222 of 2,644 in the sample. Bare «يجب» read as «يُجِبْ» and «العجل», «اللام» with their verb's sense are as in v488 and still wrong; «يا أسفى» now meets أَسْفَى of a new tale.
+- The four OPEN notes of «v380-STO» (picture budget, four Python tests) are closed here: covers are written with a bare «>», and the records and the refit were made on 265 stories.
+- `tools/smoke_shards.py` knows no `--help`: any unknown argument starts the whole suite.
+- Fixtures after an engine change: `noun_page373.js`, `gates_page372.js`, `verb_page380.js` with their `*_agree*.py --fixture`; `kind380_page.json` holds the page's own answers to `Kind380.refuseOf` / `signOf`.
 
 ## v380-AMIL — the word's governor is read from the clause about the word (2026-12-23)
 `AmilEngine.word / pairs` (reader.html, block `v380-AMIL`; twin `qissa_core/core_grammar/nahw/amil.py`) tell a card, the ʿibāra game and the reason ladder which word puts another in its case. The older reading looked for «فاعل» or «مفعول» anywhere in the iʿrāb line, so «وَحَضَرَ فِعْلٌ … وَالْهَاءُ … مَفْعُولٌ بِهِ» made the VERB the object of the verb before it.

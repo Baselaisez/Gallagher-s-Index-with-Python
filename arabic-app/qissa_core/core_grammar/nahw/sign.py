@@ -344,7 +344,11 @@ class SignClassifier:
             return None
         pos = _s(o.pos) if o.pos else ""
         is_verb0 = pos == "verb" or (o.pos_undefined and o.verb is True)
-        f1 = re.sub("^[وف]َ(?=.{3})", "", f0, count=1)
+        # (v489) «فَاهُ» is فَم without its mīm (its fāʾ joins nothing); «لَبَّيْكَ» and its three fellows are attached to the dual (Ibn ʿAqīl, the chapter of annexation)
+        fam = bool(_t("^فَا(هُ|هَا|هُمْ|هُمَا|هُنَّ|كَ|كِ|نَا)$", f0)) and bool(_t("^(فم|في|فو|فا)$", bare(nfc(_s(o.lemma)))))
+        if not is_verb0 and _t("^(?:[وف]َ)?(لَبَّ|سَعْدَ|حَنَانَ|دَوَالَ)يْ(كَ|كِ|كُمْ|كُمَا|كُنَّ)$", f0):
+            return {"cls": "muthanna", "why": "attached to the dual", "word": f0, "viaTag": False, "mamnu": False}
+        f1 = f0 if fam else re.sub("^[وف]َ(?=.{3})", "", f0, count=1)
         f = strip_enc(f1, is_verb0)
         enc = f != f1
         if enc and has_al(f1) and lex_stem(o.lex).endswith("h"):
@@ -370,7 +374,7 @@ class SignClassifier:
             return R("mabni", "harf")
         if _t("^(حين|يوم|وقت|ساعة|عام)(ذاك|ذلك)$", bare(f1)):
             return R("sahih", "a ẓarf annexed to the demonstrative ذَاكَ")
-        if _t("^(هذان|هذين|هاتان|هاتين|اللذان|اللذين|اللتان|اللتين|ذان|ذين|تان|تين)$", b):
+        if _t("^(هذان|هذين|هاتان|هاتين|اللذان|اللذين|اللتان|اللتين|ذان|ذين|تان|تين)$", b) and not _t("[ًٌٍ]", f):   # (v489) «تِينٍ» is figs
             return R("muthanna", "dual demonstrative / relative")
         bsp = bare(strip_proclitic(f))
         if _t("^(أي|اي)$", bsp) and "ّ" in f:
@@ -457,6 +461,8 @@ class SignClassifier:
             return R("muthanna", "dual (tagged)", True)
         if (enc or annexed) and _t("[ِّ]ي$", f) and not _t("ِيّ$", f) and (lex_stem(o.lex).endswith("i") or o.tagged("ism-maqsur-manqus")):
             return R("manqus", "manqūṣ with a pronoun" if enc else "manqūṣ annexed")
+        if o.fused371 and enc and f.endswith("َا") and not al:   # (v489) «بِعَصَاهُ»
+            return R("maqsur", "maqṣūr with a pronoun: behind a jarr letter a dual would show its yāʾ")
         dual_full = _t("[َّ]انِ$|[َّ]يْنِ$", f)
         dual_trunc = (not own_tail and (nounish or not _t("^[يتنأ]", b))
                       and (_t("[َّ]يْ$", f) or (f1.endswith("َيَّ") and not al and o.tagged("al-muthanna"))

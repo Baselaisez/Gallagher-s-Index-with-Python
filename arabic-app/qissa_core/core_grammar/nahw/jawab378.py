@@ -142,7 +142,22 @@ class Jawab378:
             return False
         if t("^مِنَ?$|^مِنْ$", r["w"]):
             return n is not None and not n["b"].startswith("أي") and self.names(F, i + 1)
+        if self.told(F, i):
+            return False
         return r["noun"] and not r["al"] and not r["enc"] and not r["name"] and not t("^أَ", r["w"]) and t("\u064c\u0651?$", r["w"])
+
+    @staticmethod
+    def told(F: Sequence[Mapping[str, Any]], i: int) -> bool:
+        """(v489) «قَالَ: دُعَاءٌ كُنْتُ أَسْمَعُكَ تَدْعُو بِهِ …، جِئْتُ لِأَكْتُبَهُ»: described, then told of by a clause whose pronoun returns to it — the noun is the mubtadaʾ itself."""
+        c = -1
+        for j in range(i + 1, len(F)):
+            if c >= 0 and F[j]["verb"] and t("(?:هُ|هَا)$", F[j]["w"]) and F[c + 1]["verb"] and not t("^[وف]َ", F[c + 1]["w"]):
+                return bool(F[i + 1]["verb"])
+            if F[j]["stop"]:
+                return False
+            if c < 0 and F[j]["comma"]:
+                c = j
+        return False
 
     @staticmethod
     def names(F: Sequence[Mapping[str, Any]], j: int) -> bool:

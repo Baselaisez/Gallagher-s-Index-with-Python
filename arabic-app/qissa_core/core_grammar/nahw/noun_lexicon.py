@@ -371,8 +371,9 @@ class NounLexicon:
 
     @classmethod
     def from_stories(cls, stories: Iterable[Mapping[str, Any]], istilah: Any = None) -> "NounLexicon":
+        from ..sarf.shelf_age import by_arrival      # here, not above: the sarf package reads this module
         lx = cls()
-        for st in stories:
+        for st in by_arrival(list(stories)):
             lx.add_story(st)
         lx.majority373()
         lx.order378()
@@ -411,8 +412,21 @@ class NounLexicon:
             r = self._twin337(key, r)
         if r is not None and not r.via_plural and not r.via_dual:
             r = self._shadda174(key, r)
+        r = self._manqus489(key, r)
         self._memo[key] = r
         return r
+
+    @staticmethod
+    def _manqus489(word: str, r: Optional[Entry]) -> Optional[Entry]:
+        """``RootFinder.manqus489`` (v489): «لَاهِيًا», «لَاهِي» are of the manqūṣ لَاهٍ, not of «لَاهٌ», which shares its key."""
+        if r is None or r.via_plural or r.via_dual or not r.alts or not re.search("[ء-ي]\u0650ي\u064b?ا?\u064b?$", nfc(word)):
+            return r
+
+        def bare(x: Entry) -> str:
+            return re.sub("[^ء-ي]", "", strip_ar(nfc(_head(x.lemma))))
+        if nfc(_head(r.lemma)).endswith("\u064d"):
+            return r
+        return next((x for x in r.alts if nfc(_head(x.lemma)).endswith("\u064d") and bare(x) == bare(r)), r)
 
     @staticmethod
     def _name_clash362(word: str, r: Entry) -> Optional[Entry]:

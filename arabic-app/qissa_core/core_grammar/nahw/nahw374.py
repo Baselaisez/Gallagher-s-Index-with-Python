@@ -628,7 +628,7 @@ class Tawkid(Qaida):
         if not p or p.stop or not r.noun or r.fused or not r.v or re.search("توكيد|بدل|مبتدا|خبر|مفعول|فاعل", r.L):
             return None
         if re.match("^(كل|جميع|كلا|كلتا)(ه|ها|هم|هما|هن|نا|كم)$", r.b):
-            return self.say("tawkid", i - 1) if p.noun and p.v == r.v and p.definite or "اشاره" in p.L else None
+            return self.say("tawkid", i - 1) if p.noun and p.v == r.v and p.definite or re.search("اشار[هة]", p.L) else None
         return self.say("tawkid", i - 1) if re.match("^اجمع(ون|ين)$", r.b) and p.noun else None
 
 

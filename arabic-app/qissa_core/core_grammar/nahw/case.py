@@ -69,6 +69,12 @@ def _t(rx: str, s: str) -> bool:
     return re.search(rx, s) is not None
 
 
+def _zarf_lemma489(lemma) -> bool:
+    """``CaseEngine.zarfLemma489`` (v489): an entry the glossary writes in its naṣb («حَقًّا», «أَيْضًا») is no maqṣūr; one that writes an alif is three letters («عَصًا»)."""
+    x = nfc(re.split(r"[()\s]", str(lemma or ""))[0])
+    return bool(re.search("\u064b\u0651?ا$", x)) and not re.search("^[ء-ي][\u064e-\u0650][ء-ي]\u064bا$", x)
+
+
 @dataclass(frozen=True)
 class Claim:
     k: str
@@ -562,7 +568,7 @@ class NounEnding:
                 txt = str((g.get("en") or "") + " " + (g.get("tr") or ""))
                 if re.match("^(?![\\s\\S]*triptote)[\\s\\S]*(diptote|mamnu|gayr-ı munsarif)", txt, re.I):
                     return None
-        if "\u064b" in w and re.search("[اى]$", bare(str(r.lemma or ""))):
+        if "\u064b" in w and re.search("[اى]$", bare(str(r.lemma or ""))) and not _zarf_lemma489(r.lemma):
             return None
         if (w.replace("\u0651", "").endswith("\u064e") and "\u064b" not in w and i > 0 and pv is not None
                 and re.sub("^[وف]", "", bare(pv.w or ""), count=1) == "لا"
@@ -594,7 +600,7 @@ class NounEnding:
             return Claim("nasb")
         if bw5 == "ذا" and (r.afterJarr or len(r.seg or []) >= 2):
             return Claim("mabni")
-        if (_t("(\u064b\u0627|\u0627\u064b|ة\u064b|ء\u064b)$", w.replace("\u0651", "")) and not re.search("[ىا]$", bare(str(r.lemma or "")))
+        if (_t("(\u064b\u0627|\u0627\u064b|ة\u064b|ء\u064b)$", w.replace("\u0651", "")) and (not re.search("[ىا]$", bare(str(r.lemma or ""))) or _zarf_lemma489(r.lemma))
                 and not re.match("^(إذا|اذا|إذن|اذن)$", bw)):
             return Claim("nasb")
         mv = c.o.get("mamnu")
