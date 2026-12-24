@@ -131,11 +131,15 @@ async function tableLabs(browser, server, base) {
     ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /^(Bu sayım|This count)/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
     await open(p, 'inna'); await p.waitForTimeout(500); await p.locator('#innaIn').fill(A); await p.waitForTimeout(600); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
     await p.waitForFunction(() => window.BODY341 && BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 });
-    const got = await p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
+    const got = await p.evaluate(() => { const d = document.getElementById('innaOut').cloneNode(true), y = d.querySelector('#innaTally'), n = y.textContent; y.textContent = ''; return [d.innerHTML, n]; });
     const f = full || await visitor(browser, base, false); await f.p.reload({ waitUntil: 'commit' }); await lateIn(f.p); await tag(f.p); const diff = [];
     for (const t of FREE) { await open(f.p, t); await f.p.waitForTimeout(900); if (await body(f.p) !== held[t]) diff.push(t); }
-    await open(f.p, 'inna'); await f.p.locator('#innaIn').fill(A); await f.p.waitForFunction(() => !/^…?$/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 }); await f.p.waitForTimeout(900);
-    const want = await f.p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
+    // KNOWN FAULT, in the page since before v486 (v489 mends it): inna, hadhf and wujuh write a count that is already known BEFORE they draw their page, so every drawing
+    // after the first shows «…». The full shelf's count is therefore read at the first drawing, and the two answers are compared without the count's line.
+    const shown = p => p.evaluate(() => { const d = document.getElementById('innaOut').cloneNode(true), y = d.querySelector('#innaTally'); if (y) y.textContent = ''; return d.innerHTML; });
+    await open(f.p, 'inna'); await f.p.waitForFunction(() => !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 60000 });
+    const count = await f.p.evaluate(() => document.getElementById('innaTally').textContent); await f.p.locator('#innaIn').fill(A); await f.p.waitForFunction(() => document.querySelector('#innaOut .shop-floor') && !document.querySelector('.qwl375'), null, { timeout: 60000 }); await f.p.waitForTimeout(900);
+    const want = [await shown(f.p), count];
     ok('labs: the pages drawn before the stories, and the answer and the count that came after them, are those of a full shelf, byte for byte', !diff.length && got[0] === want[0] && got[1] === want[1], JSON.stringify({ diff, tally: [got[1], want[1]], same: got[0] === want[0] }));
     await f.c.close();
   } finally { server.setRefuse(null); await c.close(); }
@@ -329,11 +333,14 @@ async function prevChecks(browser, server, base, prev) {
     document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI + ' ' + (e.sourceFile || '') + ':' + (e.lineNumber || '')));
     try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {}
   });
-  const errs = [], csp = [], badReq = [], UNSEEN = 'pictures/launch-test-0000000002.png'; let unseen = false;   // the one request this test makes in order to see it fail; `unseen` is true during that step alone (offline, a picture never seen): the same address failing at any other moment counts
+  // (v488) a story's scene (v377-ART) that was never seen cannot come while the network is off: the page goes on without it. That, and only while it is off, is no failure
+  // (nor is a story's OWN file, data/o<k>-…: a tap before the packs are in asks for it first, and offline the story comes from the stored packs — that it opens is checked by itself)
+  const lostPic = u => off && /\/(?:pictures\/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif)|data\/o\d+-[0-9a-f]{10}(?:\.b)?\.bin)$/.test(u || '');
+  const errs = [], csp = [], badReq = [], UNSEEN = 'pictures/launch-test-0000000002.png'; let unseen = false, off = false;   // the one request this test makes in order to see it fail; `unseen` is true during that step alone (offline, a picture never seen): the same address failing at any other moment counts
   const watch = p => {
     p.on('pageerror', e => errs.push('pageerror ' + String(e).slice(0, 300)));
-    p.on('console', m => { if (m.type() === 'error' && !(unseen && ((m.location() || {}).url || '').endsWith('/' + UNSEEN))) errs.push('console ' + m.text().slice(0, 300)); if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 300)); });
-    p.on('requestfailed', q => { const f = q.failure() && q.failure().errorText; if (!/ERR_INTERNET_DISCONNECTED|ERR_ABORTED/.test(f || '') && !(unseen && q.url().endsWith('/' + UNSEEN))) badReq.push(q.url() + ' ' + f); });
+    p.on('console', m => { if (m.type() === 'error' && !(unseen && ((m.location() || {}).url || '').endsWith('/' + UNSEEN)) && !lostPic((m.location() || {}).url)) errs.push('console ' + m.text().slice(0, 300)); if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 300)); });
+    p.on('requestfailed', q => { const f = q.failure() && q.failure().errorText; if (!/ERR_INTERNET_DISCONNECTED|ERR_ABORTED/.test(f || '') && !(unseen && q.url().endsWith('/' + UNSEEN)) && !lostPic(q.url())) badReq.push(q.url() + ' ' + f); });
     p.on('response', r => { if (r.status() >= 400) badReq.push(r.url() + ' ' + r.status()); });
   };
   const page = await ctx.newPage(); watch(page);
@@ -368,13 +375,14 @@ async function prevChecks(browser, server, base, prev) {
     ok('a story opens', await page.locator('.sentence .word').count() > 0);
     // (6) offline
     const PIC = n => page.evaluate(n => fetch(`pictures/launch-test-000000000${n}.png`).then(r => r.ok && /^image/.test(r.headers.get('content-type')), () => false), n), pic = [server ? await PIC(1) : true];
-    await ctx.setOffline(true);
+    off = true; await ctx.setOffline(true);
     await ms('offline: reader reload to shelf', async () => { await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 }); });
     await ms('offline: a story opens', async () => { await page.locator('.lib-card').nth(1).click(); await page.waitForSelector('.sentence .word', { timeout: 120000 }); });
     ok('with the network off the reader reloads and a story opens', await page.locator('.sentence .word').count() > 0);
+    await page.waitForTimeout(600); ok('… and a scene that could not come leaves no broken picture behind', await page.evaluate(() => [...document.querySelectorAll('#scn377 img')].every(i => i.naturalWidth > 0)));
     await ms('offline: entrance page reload', () => page.goto(base, { waitUntil: 'load' }));
     ok('with the network off the entrance page opens', (await page.title()).length > 0);
-    await ctx.setOffline(false);
+    await ctx.setOffline(false); off = false;
     // (7) a new build replaces the old one
     next = makeNextBuild(SITE);
     if (server) server.setRoot(next.dir, next.rules); else if (SWITCH) cp.execSync(SWITCH, { env: Object.assign({}, process.env, { NEW: next.dir }), stdio: 'inherit' });
@@ -396,6 +404,9 @@ async function prevChecks(browser, server, base, prev) {
         await page.waitForTimeout(500);
       }
     });
+    // (v380-WEB, v488) the stored page gives way only when the new build is whole, so the quick starts above may all have been the old one's: the start AFTER the
+    // new worker took over must be the new build's — one start, no second try
+    if (!(await page.evaluate(() => window.__qissaBuild372 === 'next'))) { await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 }); }
     const after = await page.evaluate(async () => ({ build: window.__qissaBuild372 || null, keys: await caches.keys(), app: [...document.scripts].map(s => s.getAttribute('src')).filter(s => /^app[-.]/.test(s || '')) }));
     ok('after the update the page runs the NEW code (its own app-<hash>.js)', after.build === 'next' && (after.app[0] === next.app || next.app === 'app.js'), JSON.stringify(after));
     ok('the old build\'s cache is gone, the new one is in place', after.keys.includes(next.cache) && !after.keys.includes(next.oldCache), JSON.stringify(after.keys));
@@ -404,7 +415,7 @@ async function prevChecks(browser, server, base, prev) {
     const wst = () => page.evaluate(async () => { const g = await navigator.serviceWorker.getRegistration(), s = w => w ? w.state : '-'; return 'active ' + s(g.active) + ', waiting ' + s(g.waiting) + ', installing ' + s(g.installing) + ', ' + (await caches.keys()).join(); }).catch(e => 'the page does not answer');
     const before = await wst(), t0 = Date.now();
     try {
-      await ctx.setOffline(true);
+      off = true; await ctx.setOffline(true);
       await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
       await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
       if (server) { const one = await PIC(1); unseen = true; const two = !(await PIC(2)); await page.waitForTimeout(400); unseen = false; pic.push(one, two, await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
@@ -413,7 +424,7 @@ async function prevChecks(browser, server, base, prev) {
       if (LATE.length) { await page.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
     } catch (e) { const at = Date.now() - t0; await page.waitForTimeout(5000); let again = 'opens'; try { await page.goto(base + 'reader.html', { waitUntil: 'load', timeout: 30000 }); await page.waitForSelector('.lib-card', { timeout: 30000 }); } catch (e2) { again = 'hangs too'; }
       ok('THE FIRST START WITHOUT A NETWORK AFTER AN UPDATE opens', false, `no page after ${at} ms (${String(e).split('\n')[0].slice(0, 90)}); the workers before it: ${before}; after it: ${await wst()}; a second start 5 s later: ${again}`); }
-    await ctx.setOffline(false);
+    await ctx.setOffline(false); off = false;
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
     if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
