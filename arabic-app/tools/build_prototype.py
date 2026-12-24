@@ -292,7 +292,8 @@ def load_covers(stories):
     no code change; content/covers.json maps each story to two of them (`stories`) and may name one not drawn yet (`later`),
     which leads the day its file is there. A name without a file is dropped here, so the page never asks for a missing picture
     (a story left with none wears its own generated cover, v340). An SVG is carried as a CSS-ready data URI (double quotes →
-    single, # < > % escaped), a bitmap as base64."""
+    single, # and % escaped; < and > stay as they are, which the URL standard allows inside a data URI: 10 KB less in the page, v489),
+    a bitmap as base64."""
     import base64
     import re
     d = ROOT / "content/covers"
@@ -305,7 +306,7 @@ def load_covers(stories):
                 t = re.sub(r">\s+<", "><", " ".join(f.read_text(encoding="utf-8").split()))
                 if "'" in t:
                     raise SystemExit(f"{f}: an apostrophe in the SVG (the picture is carried in single quotes)")
-                t = t.replace('"', "'").replace("%", "%25").replace("#", "%23").replace("<", "%3C").replace(">", "%3E")
+                t = t.replace('"', "'").replace("%", "%25").replace("#", "%23")
                 pic[f.stem] = "data:image/svg+xml," + t
             elif f.suffix == ".webp":
                 pic[f.stem] = "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode("ascii")

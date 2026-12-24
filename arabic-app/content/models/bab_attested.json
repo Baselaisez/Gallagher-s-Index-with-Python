@@ -1,8 +1,8 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 121,
+ "roots": 120,
  "bySrc": {
-  "text": 75,
+  "text": 74,
   "pairs+text": 42,
   "majority+text": 3,
   "majority+pairs+text": 1
@@ -10,13 +10,13 @@
  "byBab": {
   "nasara": 36,
   "hasiba": 7,
-  "samia": 14,
+  "samia": 13,
   "fataha": 34,
   "daraba": 27,
   "karuma": 3
  },
  "precisionOnPackageRoots": {
-  "agree": 350,
+  "agree": 353,
   "disagree": 15,
   "agreeByMajority": 45,
   "disagreeByMajority": 7,
@@ -26,7 +26,7 @@
     "disagree": 0
    },
    "defective": {
-    "agree": 65,
+    "agree": 66,
     "disagree": 4
    },
    "hamzated": {
@@ -34,7 +34,7 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 257,
+    "agree": 259,
     "disagree": 11
    }
   }
@@ -979,19 +979,6 @@
    ]
   },
   {
-   "root": "ط ع م",
-   "bab": "samia",
-   "src": [
-    "text"
-   ],
-   "n": 23,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَطْعَمْهُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَطْعَمُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَطْعَمُ"
-   ]
-  },
-  {
    "root": "ط غ و",
    "bab": "nasara",
    "src": [
@@ -1140,7 +1127,7 @@
    "src": [
     "text"
    ],
-   "n": 218,
+   "n": 219,
    "at": [
     "al-usul-al-munifa:2:s9 عَلَيْنَا",
     "al-usul-al-munifa:22:s11 عَلَيْنَا",
@@ -1299,7 +1286,7 @@
     "pairs",
     "text"
    ],
-   "n": 63,
+   "n": 65,
    "at": [
     "emali-qasida-ottoman.txt كَرِهَ يَكْرَهُ",
     "al-abras-wa-al-aqra-wa-al-ama:3:s5 يَكْرَهُكَ",
@@ -1742,7 +1729,7 @@
   {
    "root": "ب ن ي",
    "past": {
-    "a": 40,
+    "a": 41,
     "i": 22
    },
    "pres": {
@@ -2316,11 +2303,11 @@
   {
    "root": "ق د م",
    "past": {
-    "i": 53,
+    "i": 57,
     "u": 3
    },
    "pres": {
-    "u": 15,
+    "u": 17,
     "a": 7
    },
    "at": [
@@ -2461,7 +2448,7 @@
   {
    "root": "ل ب س",
    "past": {
-    "i": 11,
+    "i": 13,
     "a": 2
    },
    "pres": {
@@ -2470,11 +2457,11 @@
    },
    "at": [
     "al-maqamat-birgivi:2:s35:2 وَتَلْبَسُ",
+    "faraj-al-qurud-wa-al-qalanis:1:s10:5 فَلَبِسَ",
+    "faraj-al-qurud-wa-al-qalanis:1:s11:6 فَلَبِسَهَا",
     "mathal-bi-khuffay-hunayn:1:s7:5 فَيَلْبَسَ",
     "qisas-al-nabiyyin-1:15:s21:1 وَتَلْبَسُ",
-    "qisas-al-nabiyyin-1:15:s21:7 يَلْبَسُونَ",
-    "qisas-al-nabiyyin-2:19:s5:12 وَيَلْبَسُونَ",
-    "rihla-07-al-jalid:1:s2:1 لَبِسَ"
+    "qisas-al-nabiyyin-1:15:s21:7 يَلْبَسُونَ"
    ]
   },
   {
@@ -2484,9 +2471,10 @@
     "i": 1
    },
    "pres": {
-    "i": 1
+    "i": 2
    },
    "at": [
+    "bayan-al-rajul-fi-al-bir:2:s7 وَيَلْمِسُ",
     "qisas-al-nabiyyin-2:4:s2 وَيَلْمِسُونَهَا",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt لَمَسْتُمْ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt لَمَسْتُمُ",
@@ -2630,7 +2618,7 @@
   {
    "root": "ه ل ك",
    "past": {
-    "a": 37
+    "a": 38
    },
    "pres": {
     "i": 19,
@@ -2641,9 +2629,9 @@
     "al-asad-wa-al-arnab:4:s2:10 وَهَلَكَ",
     "al-usul-al-munifa:2:s23:29 هَلَكَ",
     "ashab-al-fil:1:s8:1 فَهَلَكَ",
+    "bayan-al-rajul-fi-al-bir:1:s12:13 فَهَلَكَ",
     "fiqh-hidaya-al-wadia:1:s1:8 هَلَكَتْ",
-    "fiqh-mukhtar-al-ariya:1:s3:3 فَهَلَكَتْ",
-    "fiqh-mukhtar-al-luqata:3:s7:2 هَلَكَتْ"
+    "fiqh-mukhtar-al-ariya:1:s3:3 فَهَلَكَتْ"
    ]
   }
  ],
@@ -2787,8 +2775,8 @@
    "majority": true,
    "at": [
     "al-sira-al-nabawiyya-nadwi:138:s3:1 وَفَتَرَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
+    "bayan-al-rajul-fi-al-bir:1:s7:6 يَفْتُرَانِ",
+    "bayan-al-rajul-fi-al-bir:1:s7 يَفْتُرَانِ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ"
    ]
   },

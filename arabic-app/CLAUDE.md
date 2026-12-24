@@ -24131,6 +24131,39 @@ A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: o
   Read `groups[]` first: the disagreements by cause (18 where the answer cannot stand, 5 where the letters allow it). Cheapest: the nūn of dual and plural takes the case vowel (الزيدانُ), and قائمًا is written for a text that has no alif.
 - Open: 30 of the 55; the four red unit tests (`test_gates`, twice `test_noun_lexicon`, `test_step3`) wait for the refit; `condition` / `exception` of a rule stand inside its statement, not in fields of their own.
 - **A new note needs its row in `content/rules/commentary_links.json`** (check v348-F counts them): `damir-mansub-majrur` and `ma-nafiya` were added by hand from `tools/ilal/build_links.py`. A full run of that tool also changes many ledger rows (joined 1,085 → 1,115), because the ledgers grew; that is for the owner of the ledgers.
+## v377-QWD — one registry of rules, the owner's spelling, «which step went wrong» (2026-12-23)
+- **`NahwSijill377`** holds the 61 rules of `Nahw342Engine` and the 9 of `Roles345`, each with a trigger (kind, word, place); `Nahw374`'s rules name the word they need. It is for ORDER: one place to add and to switch a rule. **It is no
+  speed gain**: 14,098 sentences and 362,722 lines are equal line for line, the rules tried fell 47,472 → 10,928 and 28,979 → 14,426, and a whole sentence takes the same time as before. The old loops stay behind `NahwSijill377.off`.
+- **`Imla377`** (twin `imla377.py`) writes text the ENGINE vowels by the owner's four spelling rules: a hamzat waṣl carries no vowel, no sukūn on a letter of madd or on the lām before a sun letter, the tanwīn of naṣb before the alif, no
+  dagger alif. At display only; a story's own text is never rewritten. Page = twin = the owner's form on 144,345 forms. The Zabt lab takes both spellings as right.
+- **`Khatwa378`**: `Khatwa378.check` names the first step of an answer that breaks (kind → governor → office → case → sign) with its rule; data only, used by `Step378`. 3,200 authored words: no right answer called wrong; 5,360 of 5,375 wrong ones get a step.
+- `FahmEngine.ofOut378`: where the page itself vowelled a word, its meaning follows the shown form (off: `offOut378`). See `keepOld379` below: this rule alone took 26 right meanings away.
+
+## v379-QWD — the engine faults the gate found when 88 stories came in (2026-12-23)
+- **A new story moves an older reading through the lexicon.** Three faults of this round came that way («وَدَعَاهَا» as the dual of the shells, «وَدَع»; «يذهب» as أَذْهَبَ; «مُعْتَرِض» as «lying across»). Where a rule asks «does the shelf own this word», ask also what the
+  sentence says. RUL's `tools/old_readings378.js` holds the older readings against each new story.
+- `SentenceAnalyzer.constructLetters` (off `offJoin379`): a joined past verb the lexicon owns with these very marks comes before a noun's annexed dual. 106 verbs, 848 forms: not read as a verb 27 → 12.
+- `FahmEngine.keepOld379` (off `off379`): vowels nobody decided do not take a meaning away. The verb the shelf uses twice as often stays; «ـتْ» with no noun behind it proves nothing; no hollow long letter after «لَمْ». A word whose vowels are WRITTEN is not touched
+  («يُصْلِحُ» is Form IV always). 243 verbs move over the shelf sentences that hold them: 208 to the story's verb, 26 away before this rule; with it 177 gains stay. In a fresh third of the shelf 69 are won, 6 lost.
+  KNOWN MISSES, all bare words the page vowels wrongly itself: «يصلح» beside «يفسد», «فلم يشك أيوب» (شَكَّ for شَكَا), «أن يثبت لشيء» (أَثْبَتَ for ثَبَتَ), «فتدخل ألفا» (دَخَلَ for أَدْخَلَ), «نحو قد صدق», «قد كبرت», «عد عن ذا».
+- `MaEngine` (off `off379`): a «مَا» whose clause leaves no seat empty is a letter («مَا لَمْ تَغْرُبِ الشَّمْسُ», Mughnī l. 3388, 3391). Whole shelf: 11 words better, none lost.
+- The lām of taʿlīl or command before a whole verb («لِيَتَمَكَّنَ», off `SentenceAnalyzer.offLam379`); what opens a clause is its mubtadaʾ and describes no majrūr before it («وَلِكُلِّ بَيْتٍ مِفْتَاحٌ»), a decade and the object said before its verb are no ḥāl (off `MansubEngine.off379`).
+- `Istilah372.owned379 / prose379` (off `off379`, twin `istilah.is_term`): a term that a story owns too keeps the term's sense where another term stands in the sentence.
+- `MaEngine`, `FahmEngine`, `MansubEngine` have no Python twin; the smoke checks «v379-QWD …» hold them.
+- Known and not mended: bare «يكرم / يخرج» with an object vowelled as Form I; «ليشكك» read شَكَّ + ك; «أربعين» called a sound plural and not its annex; «أخبرنا» (imperative) rewritten as a past.
+
+## v380-QWD — a line does not depend on what was asked before, and names no sign the word does not wear (2026-12-24)
+- **One word's line must not hang on which word was asked first.** `Murib.line` read the word's class, and `DabtEngine.decide`, called further down, retyped the row. Now the outermost line asks `Murib._decide` first; `Kind380.snap` keeps
+  the rows as the analyzer wrote them and `Kind380.settle` decides, in one place, whether a word takes the class the decision gave it: not where only the other class owns the WRITTEN form in the lexicon, or owns it three times as often.
+  Rows already decided are not decided a second time (ten engines asked `DabtEngine.decide` on the way), and what a rule retypes for one word's line is put back (`Kind380.back`). A rule that wants to change a row's class must do so inside the decision. Switch `Kind380.off`.
+- **`Kind380.sign`**: a line that names a plain vowel as its sign over a word that wears another one is mended: a bare noun in jarr with fatḥa is a diptote, «ـَيِ» is a dual whose nūn fell; anything else keeps its seat, names no sign and is not certain.
+  On the 649 sentences measured such lines went 59 → 0 (the whole shelf is not counted yet); the check «v380-QWD order» asks a sample. Switch `Kind380.offSign`; twin `nahw/kind380.py` for both judgements (`refuse`, `sign`).
+- A student meets a composed `Murib.line` only in the sentence lab (typed sentences). A story's word card shows the authored line.
+- **The wonder's «مَا»** (`MaEngine`, off `offWonder380`): «مَا أَحْسَنَهُ», «مَا أَطْوَلَ شَعْرَ …» read wonder from the clause itself: مَا opens it, أَفْعَلَ of a quality behind it, a pronoun or a written naṣb after, no rafʿ. «مَا أَنْزَلَ شَيْئًا» stays negation.
+- `kinaya380`, `MudmaraEngine.hattaAlif380` («حَتَّى يَرَاهُ»: the naṣb is estimated on the alif), `MansubEngine.over379` (a naʿt across a jarr phrase, not when its head is the clause's mubtadaʾ). The lām of taʿlīl wants a pronoun's letters at the verb's end (or, main's widening, a noun in naṣb behind): «لِأَعْوَرَ» is a noun.
+- `RootFinder` (off `offLisan380`): «لِسَانِي» is لِسَان and the speaker's ي also when the lexicon knows the manqūṣ «سَانٍ»; the line then does not name the pronoun (open).
+- Known and not mended: «وَعَصَانِي» and «فُتُوحُ», words neither class of the lexicon owns, still take the class the decision gives.
+
 ## v377-ML — the larger clean table in the page (G2), the students, Colab round 3 and the exam (2026-12-22 / 23)
 
 Branches `tmp/ml373`, `tmp/ml377`; trace and scratch `…/scratchpad/ml373/`. **G2** = table L + rule 5 + the form filter (`Lafz374`) + the names' guard (`Asma374`): a second vowelling pass of the
