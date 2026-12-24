@@ -8,6 +8,7 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..text import nfc
+from .asl import Asl, FailWazn, ZarfJumla
 from .harf import Harf, t
 from .oracle import Oracle
 
@@ -622,6 +623,15 @@ class Kalima376:
             if len(x.w) < 3:
                 continue
             self.own(r, R, i)
+            if Asl.at(r, x, self.q) and Asl.described(x):
+                r["naat"] = True
+            z = ZarfJumla.at(x)
+            if z:
+                r.update(self.q.ask("zarf", z), by="zarf-jumla")
+                continue
+            if FailWazn.at(x):
+                r.update(kind="noun", cell=None, enc=None, pk=None, lemma=None, gloss=None, root=None, al=False, by="fail-wazn")
+                continue
             s = Sitta.at(x, self)
             if s:
                 Sitta.take(r, s)

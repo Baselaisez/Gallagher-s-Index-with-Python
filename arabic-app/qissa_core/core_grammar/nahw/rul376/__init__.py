@@ -5,5 +5,5 @@ narrators and «ابن» · ``dabt`` the endings the sentence read has settled �
 ``shart`` the answer of a condition · ``thana`` the span of a formula of praise.  What a rule asks of the
 lexicon goes through :class:`~.oracle.Oracle`: the page's recorded answers, so that the twin is the rule and nothing else.
 
-Not here yet: of the page's Kalima376 the three helpers that rewrite a row before the rules are asked (``asl`` the word's own last
-letters, ``zarfJumla`` «بينما», the measure «فَاعِلٌ» written with tanwīn); no sentence of the record is moved by them."""
+``pair491`` the verb's object, and mubtadaʾ with khabar as one pair · ``asl`` the three helpers that mend a row before the rules of
+``kalima`` are asked: the word's own last letters, «بينما», the measure «فَاعِلٌ» written with tanwīn."""

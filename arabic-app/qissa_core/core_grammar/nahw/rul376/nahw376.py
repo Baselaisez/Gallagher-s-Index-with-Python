@@ -1,4 +1,5 @@
 """``Nahw376``: offices the finished line left out or named wrongly, each with its line in the books fed in v376; asked after the rules of v374.
+Before them stand the rules of the verb's object and of the pair (:mod:`.pair491`).
 
 The words, the sentence and the manner are :mod:`..nahw374`'s."""
 
@@ -8,6 +9,7 @@ import re
 from typing import Optional
 
 from ..nahw374 import Nahw374, Qaida, Sentence, Word
+from . import pair491
 from .harf import t
 
 MAWSUL = "^[وف]?[بلك]?(?:الذي|التي|الذين|اللذين|اللاتي|هذا|هذه|ذلك|تلك|ه[ؤو]لاء|[أا]ولئك)$"
@@ -133,7 +135,7 @@ class MafulBih(Qaida):
 
     def at(self, s, i):
         r = s[i]
-        if not r.noun or r.guess or r.fused or r.jarr or r.act or r.joined:
+        if not r.noun or r.guess or r.fused or r.jarr or r.act or r.joined or r.w.endswith("\u064F"):
             return None
         m = t(MAWSUL, r.b)
         if not m and (r.v != "nasb" and not (r.enc == "ي" and not r.v) or t(ZARF, re.sub("^ال", "", r.b))):
@@ -227,5 +229,5 @@ class Subhan(Qaida):
 class Nahw376(Nahw374):
     """v374's rules and after them these: the page's one list."""
 
-    OWN = (FailZahir, MajrurHarf, MubtadaAwwal, KhabarThani, AtfHarf, MafulBih, NaibThani, MubtadaMuakhkhar, NasbBilKasra, MudafIlayh, NaatTabi, Subhan)
+    OWN = pair491.OWN + (FailZahir, MajrurHarf, MubtadaAwwal, KhabarThani, AtfHarf, MafulBih, NaibThani, MubtadaMuakhkhar, NasbBilKasra, MudafIlayh, NaatTabi, Subhan)
     RULES = Nahw374.RULES + OWN
