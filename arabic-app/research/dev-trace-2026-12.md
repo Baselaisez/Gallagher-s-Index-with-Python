@@ -2885,3 +2885,36 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **The owner:** nothing new since ~21:28 UTC («You can stop at 06.00 morning İstanbul time…»). Wind-down from 02:22, end at 03:00 UTC.
 
 **Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.
+
+## 2026-12-25 02:22 UTC — v490 is green on GitHub; the fast doors are built; the two Emsile tales are written but not green
+
+**Running**
+- The whole suite without the speed pass on branch tmp/v491 (9921e2fe = the fast doors + v490; worktree q-fst491, scratch `v491`, logs `logsA`): first shard 42 checks, 0 failures; the rest has no verdict yet.
+- v491 wave 1 (`w3flvddxi`, 3 of 8 agents reported, nothing merged): spd491 a127a756 (v490 merged in, proofs run again), dsa491 c7744632 (4 files not committed, its job waits), sta491 83cb64ad (6 files not committed), mod491 e16d0fa3 (done, waits for its review), eng491 59818be1 (object 345/433, pair 501/538, joined word 145/145, certain wrong 0 and 2).
+- Plan of the live faults and the new look (`wvtmiyyoz`, scratch `live491`, 2 of 5 reported): three drafts drawn, the judge has not chosen.
+
+**Since the last entry**
+- 00:48 the bundle of v490 with the new split list: launch test all green (core 218 KB of 260, before the first card 430 of 480; v489 233 and 444); update v489 → v490: 7 files, 8.5 MB. The three update failures were the test's (5338ffad).
+- 00:40 task fst491 started (one engineer, worktree q-fst491 from the merged q-hom381, base 7d88f343): remedies 1, 2, 5, 7, 10 of the speed diagnosis (live491/diag-speed.json). Cause found: all doors wait for all 265 stories (10 s at 8 Mbps, 30 s at 3); the trial patch gave 0.45 and 3 s.
+- 00:49 rehearsal of GitHub's steps on a fresh clone started (int377/v490/rehearse.sh).
+- 01:05 the whole suite without the speed pass on 7d88f343, the shelf shared between checks: 809 of 809. Against the unshared run of 24 Dec: 29 of 29 shelf sums equal, no check lost its verdict (the two redraw races now pass). After it only the split list and the launch test changed (5338ffad), both tested on their own.
+- 00:55 rehearsal on a fresh clone: 303 + 90 unit tests, the deploy's build step, 387 files equal to the local bundle.
+- 01:06 v490 PUSHED: baa97b86. GitHub runs 51699045221 and 51699048899.
+- speed checks: 38 of them were not run again as a whole after bffef6c8; the last whole speed pass had 4 of 39 red (v341, v343, v362, v367), judged above.
+- 01:2x workflow v492-ustadh ended (9 agents): plan in scratch r492/result.json, one brief a task r492/task-*.md; wave 1 drs491, emb491, ust491, anl491, ilk491; wave 2 ems492, bin492, sor492, hoc492, dil492. Shown to the owner with three drawings and five questions (which hoca, old print of Emsile/Bina, server, watching 3-5 beginners, the third button «Dersler»). No learner and no hoca has seen it.
+- 01:25 task emb491 started (one author-engineer, worktree q-emb491 from the merged q-noterep380, base baa97b86): two tales and the first sittings.
+- 01:28 `shelf377.js --test` passed: shared and fresh shelf say the same, planted changes are seen. Task sui377 is proven.
+- 01:30–01:36 the queue gave way: a job of eng491 had waited three hours (v490 held both places). Extra places were opened while memory was free; checks run in that window ran under load 5–17.
+- ~02:05 GitHub on baa97b86: both runs green (51699045221, 51699048899). **v490 is green**; the owner has the deploy table (source_ref baa97b86, protocol ftps). It does not mend his complaints of 24 Dec (slow doors, unseen paintings, opening, small type); told to him.
+- 02:0x fst491 finished (ae2aebce, 2ab8727d, 23dc2e5b, d5bba4eb, 349d1913, 407e320b, a7231521): at 8 Mbps Games opens in 0.4–0.6 s instead of 10; deck, progress, search 0.15–0.29 s. One run per figure at load 3–9, before the last repairs. The full word card still waits 10.5 s. The paired speed run of the final code never got a place.
+- 02:09 branch tmp/v491 = fst491 + v490 (9921e2fe); the whole suite without the speed pass started on it, no result yet.
+- 02:16 emb491 finished (e385316b, e9ea5ad3, 2ad15907, 8e7038fb): two animal tales, five Emsile sittings and one Bina sitting, 46 questions, marked pending-scholarly-review, hoca's sheet written. NOT green: 2 of 316 unit tests red (page records do not know the new tales yet), never opened in a browser, no smoke check run. Doubt: the new word «قِطّ» may change the reading of bare «قط».
+- 02:19 three drafts of the new look (vitrin, yol, sakin) shown to the owner side by side; the judge of workflow v491-live-faults has not reported.
+- wave 1 of v491 (nothing merged): spd491 a127a756, dsa491 c7744632 (4 files open), sta491 83cb64ad (6 files open), mod491 e16d0fa3 done, eng491 59818be1; 3 of 8 agents reported.
+
+**The owner**
+- No new message since the last entry. His words of 24 Dec stand: the work stops at 06:00 Istanbul (03:00 UTC). From this entry on nothing new is started; what is green may be pushed, the rest stays committed on its branches.
+
+**Waiting on people**
+- The owner: the deploy of v490; which of the three drafts he likes; the five questions of the lessons plan; the Colab results (25 Dec).
+- A hoca: the sheet of the two tales and six sittings, and the older sheets.
