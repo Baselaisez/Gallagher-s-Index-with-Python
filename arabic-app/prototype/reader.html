@@ -4098,6 +4098,54 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 /* the ring of a right answer on an option as wide as the sheet: narrower, so that it leaves no sideways scroll behind (2 px at 1440) */
 @keyframes ring491 { from { transform: scale(1); opacity: .9; } to { transform: scale(1.02, 1.3); opacity: 0; } } @media (prefers-reduced-motion: no-preference) { .fx376 .il379 .opts button.right::before { animation-name: ring491; } }
 /* ==== v491-DRS END ==== */
+/* ==== v491-ANL BEGIN · the word card in plain words ==== */
+.has-tr491 { line-height: 2.1; isolation: isolate; }   /* the 44 px hit areas lie under the words: a neighbour's own word always wins */
+.tr491 { display: inline-block; position: relative; min-width: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: start; cursor: pointer;
+  text-decoration: underline dotted 1.5px; text-underline-offset: .28em; text-decoration-color: var(--accent); }
+.tr491::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: max(100% + 6px, 44px); height: 44px; transform: translate(-50%, -50%); }
+.tr491[aria-expanded="true"] { font-weight: 700; text-decoration-style: solid; }
+.tr491:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.tr491-box { margin: var(--s2) 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font-family: var(--ui-font); font-size: var(--t-md, 1rem); line-height: 1.55; }
+.tr491-box p { margin: 0; }
+.tr491-h { font-family: var(--ar-font); font-size: 1.7rem; line-height: 1; padding-inline: .1em; }
+.has-tr491 .illa-cite { line-height: 1.7; }
+.tr491-box b { margin-inline-end: .35rem; }
+.tr491-box .tr491-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s3); }
+.tr491-box small { font-size: .82rem; color: var(--ink-soft); }
+.tr491-n, .gl491-b { min-height: 44px; min-width: 44px; padding: 0 .2rem; border: 0; background: none; color: var(--ink); font: 600 .9rem/1.3 var(--ui-font); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.tr491-n:focus-visible, .gl491-b:focus-visible, .nr491 > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.gl491 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; }
+.gl491-b { font-weight: 500; color: var(--ink-soft); padding: 0; text-align: start; }
+.gl491 .w-g2[hidden] { display: none; }
+.gl491 .w-g2 small { display: none; }
+.nr491 { margin-top: var(--s4); border-top: 1px solid var(--line); }
+.nr491 > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font: 600 .9rem/1.3 var(--ui-font); color: var(--ink); list-style: none; }
+.nr491 > summary::-webkit-details-marker { display: none; }
+.nr491 > summary::after { content: "+"; margin-inline-start: auto; font-size: 1.1rem; }
+.nr491[open] > summary::after { content: "−"; }
+.nr491 .dc { margin-top: 0; }
+/* ==== v491-ANL END ==== */
+/* ==== v491-UST BEGIN · the small teacher in the word card: one button, and under it a quiet box */
+.us491 { margin-top: var(--s3); font-family: var(--ui-font); }
+.us-open { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: 48px; font-size: var(--t-md, .94rem); }
+.us-open svg, .us-h svg { width: 20px; height: 20px; flex: none; }
+.us-box { margin-top: var(--s2); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); }
+.us-h { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); font-size: var(--t-sm, .82rem); font-weight: 600; color: var(--accent); }
+.us-say:focus { outline: none; }
+.us-say p { margin: 0 0 var(--s3); font-size: var(--t-md, .94rem); line-height: 1.7; text-align: start; }
+.us-say p.us-ask { font-weight: 600; font-size: var(--t-lg, 1.1rem); }
+.us-say p.us-src { font-size: var(--t-sm, .82rem); color: var(--ink-soft); }
+.us-say p.us-sen { font-family: var(--ar-font); font-size: var(--ar-md, 1.5rem); line-height: 2; }
+.us-sen mark { background: var(--accent-soft); color: var(--ink); border-radius: var(--r-sm, 6px); padding: 0 .15em; box-shadow: inset 0 -2px 0 var(--accent); }
+.us-box span[lang="ar"] { font-family: var(--ar-font); font-size: max(1.35em, 20px); line-height: 1.6; }
+.us-opts { display: grid; gap: var(--s2); }
+.us-opts .btn { min-height: 48px; width: 100%; padding: var(--s2) var(--s3); font-size: var(--t-md, .94rem); line-height: 1.45; text-align: start; justify-content: flex-start; white-space: normal; }
+/* on a touch screen the finger's last place must not light up one of the new answers */
+@media (hover: none) { .us-opts .btn:hover { border-color: var(--line); box-shadow: none; } .us-opts .btn.us-tell:hover { border-color: transparent; } }
+.us-box { scroll-margin: var(--sheettop366, 56px) 0 calc(var(--s6, 24px) + 64px); }
+.us-opts .btn:only-child { justify-content: center; }
+.us-opts .btn.us-tell { text-align: center; justify-content: center; border-color: transparent; background: none; color: var(--accent); font-weight: 600; }
+/* ==== v491-UST END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -5330,6 +5378,11 @@ Object.assign(L.en, {
   illaHead: "Why?", illaAuto: "Automatic", illaBecause: "because:", illaShowAll: "show all", illaEst: "estimated",
   illaRoleT: "{t}: {d}",
   illaFam: "{role} is among the {fam}; so it must be {state}.",
+  an491From: "Where does this come from?", an491Note: "Grammar note", an491Pend: "In plain words · awaiting the hoca's review",   /* (v491-ANL) */
+  illaFamHarf: "A noun that comes after a jarr letter is among the {fam}; so it must be {state}.",   /* (v491-UST) */
+  illaFamVerb: { raf: "A muḍāriʿ that no particle of naṣb or jazm governs is among the {fam}; so it must be {state}.", nasb: "A muḍāriʿ that a naṣb particle governs is among the {fam}; so it must be {state}.",
+    jazm: "After a jazm particle the muḍāriʿ becomes {state}.", jazmX: "When something that gives jazm governs it, the muḍāriʿ becomes {state}." },
+  illaGovHarf: "What makes it {v}: a jarr letter.", illaGovHarfH: "What makes it {v}: a jarr letter that is dropped from the sentence.",
   illaFamTabi: "{role} is a follower: it takes the case of the word it follows, {h} — here {state}.",
   illaFamTabiN: "{role} is a follower: it takes the case of the word it follows — here {state}.",
   illaGovAmil: "What makes it {v}: {g} ({kind}).", illaGovNamed: "What makes it {v}: {g}, as the line names it.",
@@ -5360,6 +5413,11 @@ Object.assign(L.tr, {
   illaHead: "Neden?", illaAuto: "Otomatik", illaBecause: "çünkü", illaShowAll: "tamamını göster", illaEst: "takdirî",
   illaRoleT: "{t}: {d}",
   illaFam: "{role} {fam}; bu yüzden {state} olmalıdır.",
+  an491From: "Bu bilgi nereden?", an491Note: "Gramer notu", an491Pend: "Sade anlatım · hoca onayı bekliyor",   /* (v491-ANL) */
+  illaFamHarf: "Cer harfinden sonra gelen isim {fam}; bu yüzden {state} olmalıdır.",   /* (v491-UST) */
+  illaFamVerb: { raf: "Hiçbir nasb ya da cezm harfinin etkilemediği muzâri {fam}; bu yüzden {state} olmalıdır.", nasb: "Bir nasb harfinin etkilediği muzâri {fam}; bu yüzden {state} olmalıdır.",
+    jazm: "Cezm harfinden sonra muzâri {state} olur.", jazmX: "Onu cezmeden bir âmil varsa muzâri {state} olur." },
+  illaGovHarf: "Onu {v} kılan: bir cer harfi.", illaGovHarfH: "Onu {v} kılan: cümleden düşürülmüş (mahzûf) bir cer harfi.",
   illaFamTabi: "{role} bir tâbi'dir: metbûu {h} hangi i'rabdaysa o da odur — burada {state}.",
   illaFamTabiN: "{role} bir tâbi'dir: metbûu hangi i'rabdaysa o da odur — burada {state}.",
   illaGovAmil: "Onu {v} kılan: {g} ({kind}).", illaGovNamed: "Onu {v} kılan: {g} — satır böyle söylüyor.",
@@ -23561,7 +23619,7 @@ function decisionChainHtml(tok){
   const agree = !top || !roleId || top.r === roleId;
   const verdict = !top ? ui().dcRuleOnly : agree ? ui().dcAgree : ui().dcUnsure;
   const pct = top ? Math.round(top.p * 100) : 0;
-  return `
+  return Terim491.fold(`
   <section class="dc" aria-label="${escapeAttr(ui().dcHead)}">
     <h4 class="dc-head">${ui().dcHead}</h4>
     <ol class="dc-steps">
@@ -23575,7 +23633,7 @@ function decisionChainHtml(tok){
         <span class="dc-v dc-num">${top && topRole ? `${topRole[lang]} · %${pct}` : ui().dcModelNone}</span></li>
     </ol>
     <p class="dc-verdict ${top ? (agree ? "ok" : "warn") : "ok"}">${verdict}</p>
-  </section>`;
+  </section>`);   /* (v491-ANL) */
 }
 
 /* ============ v346 — the reasons: every iʿrāb line explains itself (Illa346) ============
@@ -23739,8 +23797,13 @@ const Illa346 = {
     const b = o.match(/مبني(?:ة)? على ([^،.]{1,24}?)(?=\s(?:في|لا|لاتصاله|لأنه)|[،.]|$)/); if (Naw357.BUILT.test(o)) { out.built = true; out.builtOn = b ? "مبني على " + b[1].trim() : ""; }   // (v357-N) «مَبْنِيٌّ لِلْمَجْهُولِ» is the passive, not the building
     if (/لا محل له/.test(o)) out.noPlace = true;
     // a governor the line names: «مَجْرُورٌ بِـ«فِي»», «مَنْصُوبٌ بِأَنْ», «مَجْزُومٌ بِلَمْ»
-    const SIGNW = /^(ال)?(ضمة|فتحة|كسرة|سكون|واو|ألف|ياء|حذف|ثبوت|عامله|ه|ها|التبعية|الإضافة|الابتداء|العطف)$/;
-    const nm = o.match(/(?:مرفوع|منصوب|مجرور|مجزوم)\s+بـ?«?([^\s»،.]+)»?/); if (nm && !SIGNW.test(nm[1]) && !SIGNW.test(nm[1].replace(/^ال/, ""))) out.named = nm[1];
+    /* (v491-UST) «بِحَرْفِ الْجَرِّ» names the KIND of the governor, not a word «حرف»; «بَعْدَ لَا النَّافِيَةِ»، «بَقِيَ» do not begin with the letter بِ; «بِحَرَكَةٍ مُقَدَّرَةٍ»، «بِالنُّونِ» are signs;
+       «بِمَعْنَى» is a gloss; «الضَّمَّةِ:» has a colon. The governor's written form is the one that stands after the case word (namedW), not the first letters like it («عْنَ» of «بِمَعْنَى») */
+    const SIGNW = /^(ال)?(ضمة|فتحة|كسرة|سكون|واو|ألف|ياء|نون|حركة|حذف|ثبوت|عامله|ه|ها|التبعية|الإضافة|إضافة|إضافتها|الابتداء|العطف|معنى)$/;
+    const nm = o.match(/(?:مرفوع|منصوب|مجرور|مجزوم)\s+بـ?«?([^\s»،.:؟)]+)»?/), nf = nm && this.frag(orig, nm[0]), nq = nf && (nf.normalize("NFD").match(/\sب([\u064B-\u065F]*)(ـ?)(«?)/) || []);
+    if (nq && nq[1] && !/\u0650/.test(nq[1])) { /* بَعْدَ، بَقِيَ، بَدَلٌ: no preposition */ }
+    else if (nm && /^حرف$/.test(nm[1])) out.harf = /^\s*(?:ال)?[ء-ي]*\s*(?:ال)?محذوف/.test(o.slice(nm.index + nm[0].length)) ? "hidden" : "said";
+    else if (nm && !SIGNW.test(nm[1]) && !SIGNW.test(nm[1].replace(/^ال/, ""))) { out.named = nm[1]; if (nf) out.namedW = nf.replace(/^\S+\s+ب[\u064B-\u065F]*ـ?«?/, "").replace(/[»:؟)]+$/, ""); }
     if (!out.named && o.includes("في محل جر")) { const n2 = o.match(/في محل جر\s+بـ?«?(من|في|إلى|على|عن|حتى|مذ|منذ|رب)»?(?=\s|[،.]|$)/); if (n2) out.named = n2[1]; }   // (v357-N)
     if (/مجرور (به|بها)(\s|$|[،.])/.test(o) && procl) out.self = true;
     const th = o.match(/(?:نعت|معطوف|بدل|توكيد|تأكيد)\s+(?:على|من|ل|لـ)?\s?«([^»]+)»/); if (th) out.head = th[1];
@@ -23797,13 +23860,14 @@ const Illa346 = {
     const kase = r.kase || (pl && pl.k) || undefined, fam = R ? this.famOf(R) : (r.verb === "mudari" && kase && this.VERB_FAM[kase] ? { k: this.KASE_FAM[kase], src: this.VERB_FAM[kase] } : null);
     if (who && kase && fam) {
       const fk = typeof fam === "string" ? fam : fam.k, src = typeof fam === "string" ? this.FAM[fam].note : fam.src;
+      const fT = (u, l, k) => (V && u.illaFamVerb[k === "jazm" && !/^(لم|لما|لا|لام)$/.test(r.named || "") ? "jazmX" : k] || (R && R.id === "majrur" ? u.illaFamHarf : u.illaFam)).replace("{role}", who[l].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[k]);   // (v491-UST) no step says «majzūm, so it must be majzūm»
       if (fk === "tabai") add("family", both((u, l) => (r.head ? u.illaFamTabi : u.illaFamTabiN).replace("{role}", who[l].t).replace("{h}", this.B(r.head)).replace("{state}", u.illaState[kase])),
         { ar: this.famAr("tabai"), en: U.en.illaFamName.tabai, tr: U.tr.illaFamName.tabai }, this.famAr("tabai"), null);
-      else if (this.FAM[fk] && this.FAM[fk].kase === kase) { add("family", both((u, l) => u.illaFam.replace("{role}", who[l].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[kase])),
+      else if (this.FAM[fk] && this.FAM[fk].kase === kase) { add("family", both((u, l) => fT(u, l, kase)),
         { ar: this.famAr(fk), en: U.en.illaFamName[fk], tr: U.tr.illaFamName[fk] }, this.famAr(fk), null); add.last().st = kase; }
       else if (this.FAM[fk] && r.lm357 === undefined && (r.lm357 = (/مجرور لفظا/.test(r.own) && (r.own.match(/(مرفوع|منصوب) محلا/) || [])[1]) || "") && SignEngine.CASE_WORD[r.lm357] === this.FAM[fk].kase) {
         // (v357-N) «مَجْرُورٌ لَفْظًا مَرْفُوعٌ مَحَلًّا»: the line itself names the place the family requires — the books' lafẓan / maḥallan, not a disagreement
-        const ms = this.FAM[fk].kase; add("family", both((u, l) => u.illaFam.replace("{role}", who[l].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[ms])),
+        const ms = this.FAM[fk].kase; add("family", both((u, l) => fT(u, l, ms)),
         { ar: this.famAr(fk), en: U.en.illaFamName[fk], tr: U.tr.illaFamName[fk] }, this.famAr(fk), null); const s = add.last(); s.st = ms; s.mahall = true; }
       else r.famConflict = fk;
       if (R) Ilal348.tag(steps, "family", Ilal348.forRole(R.id, (add.last() && add.last().st) || kase));   // (v348-F) one book reason for «family → state»
@@ -23870,7 +23934,9 @@ const Illa346 = {
   },
   governor(r, tok, ctx, k){
     const kase = k || r.kase;
-    if (r.named) return { t: "illaGovNamed", w: this.frag(r.orig, r.named) || r.named };
+    if (r.named) return { t: "illaGovNamed", w: r.namedW || this.frag(r.orig, r.named) || r.named };
+    if (r.harf) { const s = r.harf === "said" && ctx.sen && Number.isInteger(ctx.ti) ? ctx.sen.tokens[ctx.ti - 1] : null;   // (v491-UST) «مَجْرُورٌ بِحَرْفِ الْجَرِّ»: the letter is read from the sentence, or not named
+      return s && /^[وف]?(من|إلى|على|عن|في|حتى|منذ|مذ|رب)$/.test(this.S(s.s.full)) ? { t: "illaGovAmil", w: s.s.full, kind: GovView.KIND.amil } : { t: r.harf === "hidden" ? "illaGovHarfH" : "illaGovHarf" }; }
     if (r.self) return { t: "illaGovSelf" };
     if (r.role && r.role.id === "mubtada" && kase === "raf" && !r.mahall) return { t: "illaGovIbtida" };
     if (r.verb === "mudari" && kase === "raf") return { t: "illaGovTajarrud" };
@@ -23937,7 +24003,7 @@ const Illa346 = {
     const bits = []; if (r && r.term) bits.push(r.term[lang]); if (f && f.term) bits.push(f.term[lang]);
     if (N && N.grp === "mabniN") { const nw = s("naw"); if (nw && nw.term) bits.push(nw.term[lang] + ": " + u.nawMabniS); if (b && b.term) bits.push(b.term[lang]); return bits.join(" → "); }   // (v357-N)
     const lmS = ch.steps.find(x => x.kind === "irab" && x.lm); if (lmS) { bits.push(lmS.term[lang]); if (g && g.term) bits.push(g.term[lang]); return bits.join(" → "); }   // (v357-N)
-    if (ch.r && ch.r.kase) bits.push(u.illaState[ch.r.kase]); if (g && g.term) bits.push(g.term[lang]); else if (b) bits.push(b.term[lang]);
+    if (ch.r && ch.r.kase && bits[bits.length - 1] !== u.illaState[ch.r.kase]) bits.push(u.illaState[ch.r.kase]); if (g && g.term) bits.push(g.term[lang]); else if (b) bits.push(b.term[lang]);
     else if (N && N.grp === "part") { const ir = s("irab"); if (ir && ir.term) bits.push(ir.term[lang]); }   // (v357-N)
     if (!bits.length) { const j = s("jumla"); if (j && j.term) bits.push(j.term[lang]); }   // (v357-N) a word whose only reason is its clause's
     return bits.join(" → "); },
@@ -23974,7 +24040,7 @@ const Illa346 = {
     for (const R of rs) { const f = this.famOf(R), fk = f ? (typeof f === "string" ? f : f.k) : null, kase = fk && this.FAM[fk] ? this.FAM[fk].kase : "";
       const li = [`<li>${u.illaRoleT.replace("{t}", R[lang].t).replace("{d}", R[lang].d)}</li>`];
       if (fk === "tabai") li.push(`<li>${u.illaFamTabiN.replace("{role}", R[lang].t).replace("{state}", u.illaStateAny)} <span class="chip illa-term" lang="ar">${E(this.famAr("tabai"))}</span></li>`);
-      else if (kase) li.push(`<li>${u.illaFam.replace("{role}", R[lang].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[kase])} <span class="chip illa-term" lang="ar">${E(this.famAr(fk))}</span></li>`);
+      else if (kase) li.push(`<li>${(R.id === "majrur" ? u.illaFamHarf : u.illaFam).replace("{role}", R[lang].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[kase])} <span class="chip illa-term" lang="ar">${E(this.famAr(fk))}</span></li>`);
       const gv = this.GOVS[R.id]; if (gv) li.push(`<li>${u.illaNoteGov.replace("{g}", gv[lang])}</li>`);
       if (kase) { const rows = Object.entries(SignEngine.CLASSES).filter(([k, C]) => C.part === "ism" && C.signs[kase]).map(([k, C]) => { const s = C.signs[kase]; return `<tr><td>${E(L[lang].illaKind[k === "sahih" ? "sahih" : k] || C[lang])}</td><td>${E(this.signName(s[0], lang))}${s[1] === "taqdiri" ? " · " + u.illaEst : ""}</td><td>${s[1] === "taqdiri" ? u.nawTaqdiri : u.nawLafzi}</td></tr>`; }).join("");
         // (v357-N) one compact table: how this role's iʿrāb shows by the kind of word — lafẓī / taqdīrī for the muʿrab, maḥallī for a built word
@@ -25387,7 +25453,7 @@ function openWord(tok, el, tab, ctx){
   if (tab !== "sarf") sarfUserPick = false;
   if (activeWordEl) activeWordEl.classList.remove("active");
   activeWordEl = el; if (el) el.classList.add("active");
-  const entry = GLOSSARY[tok.lex] || {lemma: tok.s.full, gloss:{en:"—",tr:"—"}, pos:""};
+  const entry = Burada491.entry(GLOSSARY[tok.lex], tok.lex, wordCtx) || {lemma: tok.s.full, gloss:{en:"—",tr:"—"}, pos:""};   /* (v491-ANL) */
   const morph = MORPH[tok.lex];
   const hasGrammar = tok.grammar && tok.grammar.length;
   const mode = tab || "word";
@@ -25403,7 +25469,7 @@ function openWord(tok, el, tab, ctx){
       <div class="ws-top">${entry.pos ? `<span class="chip ws-pos">${posLabel(entry.pos)}</span>` : ""}</div>
       <div class="ws-main">
         <div class="w-head ws-gl"><div class="w-gl">${Gloss380.html(entry.gloss[g1] || entry.gloss[g2])}
-          <p class="gloss w-g2"><small>${g2.toUpperCase()}</small>${entry.gloss[g2] || ""}</p>
+          ${Dil491.html(entry.gloss, entry.gloss[g1] ? g2 : "")/* (v491-ANL) */}
           ${entry.lemma && entry.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${entry.lemma}</span></p>` : ""}</div></div>
         <p class="lemma ws-ar" lang="ar">${tok.s.full}</p>
       </div>
@@ -25465,6 +25531,7 @@ function openWord(tok, el, tab, ctx){
         return `<span class="seg-item">${sg.form}<small>${e ? T(e.gloss) : ""}</small></span>`;
       }).join("") + `</div>`;
     }
+    html += Ustad491.buttonHtml(tok, wordCtx);   /* (v491-UST) «why does it end this way?» */
     if (hasGrammar) html += `<div class="sheet-actions"><button class="btn" id="toGrammar">${ui().gnote}</button></div>`;
   } else if (mode === "sarf" && morph) {
     // A jamid verb does not conjugate fully — the data carries exactly the
@@ -25613,6 +25680,8 @@ function openWord(tok, el, tab, ctx){
       x.classList.toggle("in-deck", cardSaved("word:" + tok.lex)));
     openWord(tok, el, mode);   // (v340) the button lives in the header now: the open tab stays open
   });
+  if (mode === "word") Ustad491.bind(tok, wordCtx);   /* (v491-UST) */
+  if (mode === "irab") Terim491.bind(sheetInner, tok, el, mode);   /* (v491-ANL) */
   const tg = document.getElementById("toGrammar");
   if (tg) tg.addEventListener("click", () => openWord(tok, el, "grammar"));
   if (ctx) Down378.word();   /* (v376-GAM) */
@@ -45123,8 +45192,8 @@ function buildDeckExport(){
     if (c.type === "slip") return [esc(c.lemma), esc(T(c.gloss)), "qissa grammar"];   /* (v376-GAM) */
     if (c.type === "verb")
       return [esc(c.lemma || c.lex), esc(ui().conjCard), "qissa sarf"];
-    return [esc(c.lemma || c.bare), esc((c.gloss && c.gloss.en) || "") +
-      ((c.gloss && c.gloss.tr) ? " / " + esc(c.gloss.tr) : ""), "qissa vocab"];
+    const g = Burada491.card(c);   /* (v491-ANL) */
+    return [esc(c.lemma || c.bare), esc(g.en || "") + (g.tr ? " / " + esc(g.tr) : ""), "qissa vocab"];
   }).map(r => r.join("\t")).join("\n");
 }
 function exportDeck(){
@@ -45524,7 +45593,7 @@ function deckMatches(d){
   }
   const q = stripAr(deckQuery).trim().toLowerCase();
   if (!q) return true;
-  const hay = [d.lemma, d.bare, T(d.gloss || {}), g ? g.title.ar : "", g ? T(g.title) : "", qi ? T(qi.q) : "", qi ? T(qi.a) : "", qi ? (qi.ar || []).join(" ") : ""]
+  const hay = [d.lemma, d.bare, T(Burada491.card(d)), g ? g.title.ar : "", g ? T(g.title) : "", qi ? T(qi.q) : "", qi ? T(qi.a) : "", qi ? (qi.ar || []).join(" ") : ""]
     .filter(Boolean).map(x => stripAr(String(x)).toLowerCase()).join(" ");
   return hay.includes(q);
 }
@@ -45606,7 +45675,7 @@ function renderDeck(){
     } else {
       front = reviewStep === 0 ? card.bare : card.lemma;
       back = reviewStep === 2
-        ? `<div style="margin-top:.4rem">${T(card.gloss)}</div>`
+        ? `<div style="margin-top:.4rem">${T(Burada491.card(card))}</div>`
           + cardSarfStrip(card)
           + (card.ctx ? `<div class="card-ctx" lang="ar" dir="rtl">${card.ctx.pre} <b>${card.ctx.word}</b> ${card.ctx.post}</div>` : "")
         : "";
@@ -45649,7 +45718,7 @@ function renderDeck(){
     const sub = d.type === "verb" ? ui().conjCard : d.type === "slip" ? ui().sl378Kind + " · " + T(d.gloss) /* (v376-GAM) */ : d.type === "step" ? (/^ds:/.test(d.k) ? ui().dr491Les : ui().il379T) + " · " + T(d.gloss)
               : qi ? ui().qaCard + " · " + T(qi.bank.title) + " · " + qi.n
               : g ? ui().noteCard + " · " + T(g.title)
-              : T(d.gloss);
+              : T(Burada491.card(d));   /* (v491-ANL) */
     return `<li><span class="w${qi ? " qa" : ""}"${qi ? "" : ` lang="ar"`}>${head}</span><span class="g">${sub}</span><span class="due-tag">${fmtDue(d)}</span><button data-del="${i}">${ui().remove}</button></li>`;
   }).join("") + `</ul>`;
   if (state.deck.length && !shown.length)
@@ -56115,6 +56184,7 @@ class IconSet {
     chev:     { o: "M9 6l6 6-6 6", f: null },
     volume:   { o: "M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a8 8 0 0 1 0 11", f: null },
     translate:{ o: "M4 5h9 M8.5 3v2 M11 5c-.8 4-3.3 7-7 9 M6.5 9c1.5 2.5 3.5 4 6 5 M13 21l4-10 4 10 M14.5 17h5", f: null },
+    pen:      { o: "M4 20l1.2-4.6L16.6 4a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L8.6 18.8z M14.5 6.1l3.4 3.4", f: null },   /* (v491-UST) */
     sparkle:  { o: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z", f: "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" },
   };
   static svg(name, filled, extra){
@@ -64498,6 +64568,181 @@ const Ders491 = {
   cardBind(){ sheetInner.querySelectorAll(".dr-card [data-o]").forEach(b => b.addEventListener("click", () => { const q = this.Q; if (!q || q.pick >= 0) return; q.pick = +b.dataset.o; Joy376.feel(q.pick === q.q.right, null, 1); const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); })); },
 };
 /* ==== v491-DRS END ==== */
+/* ==== v491-UST BEGIN · Qissa Ustadh, the small teacher (CLAUDE.md «v491-UST»; content/ustad.json → USTAD491, content/rules/ustad_votes.json → VOTES491)
+   No model, no network, no free typing: fixed sentences over facts the page already holds. Olgu491 says what is known of a word and how surely; Ustad491
+   asks, gives a hint, tells, and asks a like one. It says a thing is certain only where the sentence's own iʿrāb note, the engine and the ending one SEES
+   agree. No question on a verse, a ḥadīth or a sentence with God's name, none on an ending one cannot see; where the note and the engine differ it says
+   «I am not sure» and sends the learner to his teacher. */
+const Olgu491 = {
+  on: true, _v: undefined, _at: new WeakMap(), _quiet: new WeakMap(),
+  // the offices it speaks of: Illa346's names on the left, its own on the right; and the engine's names (Yaqin369) for the same
+  OF: { fail: "fail", mafulBih: "maful", majrur: "majrur", mudafIlayh: "mudafIlayh", mubtada: "mubtada", khabar: "khabar" },
+  SIGN: { raf: "damma", nasb: "fatha", jarr: "kasra", jazm: "sukun" },
+  JARR: /^[وف]?(?:من|إلى|على|عن|في|حتى|منذ|مذ|رب)$/,
+  S(x){ return String(x || "").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g, ""); },
+  text(sen){ return sen.tokens.map(t => t.s.full + (t.punctAfter || "")).join(" "); },
+  place(sen){ let p = this._at.get(sen); if (p) return p; const L = [typeof CUR !== "undefined" && CUR, ...STORIES].filter(Boolean); for (const st of L) for (const ch of st.chapters || []) if ((ch.sentences || []).includes(sen)) { p = { st, ch }; this._at.set(sen, p); return p; } return null; },
+  // received text: the package itself, the verses' list (a package it has not read gives nothing), the marks of a verse or a ḥadīth anywhere in the chapter, and God's name in the sentence
+  quiet(st, ch, sen){ let c = this._quiet.get(ch); if (!c) { const V = /quran|hadith|deeds-are|tafsir/i.test(st.id) ? null : Verse379.ids(st, ch); c = { V, all: !V || ch.sentences.some(s => Joy376.sacred(this.text(s)) || Joy376.sacred(s.tokens.map(t => t.s.full).join(" "))) }; if (Verse379.data()) this._quiet.set(ch, c); }
+    return c.all || c.V.has(sen.id) || /[\u06D6-\u06ED]/.test(this.text(sen)) || /(^| )(?:[وفبلت]?ا?لله|اللهم|[وفبل]?(?:ال)?رب(?:ي|نا|ك|كم|كما|ه|هم|ها|هما)?|[وفبل]?ا?لرحمن)( |$)/.test(sen.tokens.map(t => Easy379.bare(t.s.full)).join(" ")); },
+  // the ending one sees at the very end of the word: raf, nasb, jarr, jazm, with a 2 for the doubled vowel; "" where the word shows none
+  seen(w){ const s = String(w || "").normalize("NFC").replace(/\u0651/g, ""); const m = /([\u064B-\u0652])$/.exec(s) || /(\u064B)ا$/.exec(s) || /ا(\u064B)$/.exec(s); if (!m || /ى/.test(s.slice(-2))) return ""; return { "\u064F": "raf", "\u064C": "raf2", "\u064E": "nasb", "\u064B": "nasb2", "\u0650": "jarr", "\u064D": "jarr2", "\u0652": "jazm" }[m[1]] || ""; },
+  // what the sentence's own iʿrāb note states of the word (Khatwa378 reads it; null where the note leaves the matter open), and only where the ending is the regular, seen one
+  note(tok, sen, ti, st){ if (!tok || !tok.irab || !tok.irab.ar || Lahn491.tok(tok)) return null; const line = tok.irab.ar, f = Khatwa378.facts({ tok, w: tok.s.full, line }); if (!f || !f.sure) return null; const w = tok.s.full, e = this.seen(w), k = f.kase, p = ti > 0 ? sen.tokens[ti - 1] : null;
+    if (!k || e.replace("2", "") !== k || (f.sign && f.sign !== this.SIGN[k]) || f.r.manner === "taqdiri" || f.r.built || f.r.mahall || /مقدر|محل |مبني|زائد|مجرور لفظا/.test(f.r.own || "") || /ضمير متصل/.test(this.S(line)) || this.pron(tok, st)) return null;
+    if (f.r.verb) { if (f.r.verb !== "mudari" || !p) return null; const b = this.S(p.s.full); if (k === "jazm" && /^[أوف]?[وف]?لم$/.test(b)) return { office: "jazm", kase: k, sign: e, gi: ti - 1, rule: true }; if (k === "nasb" && /^[وف]?لن$/.test(b)) return { office: "nasb", kase: k, sign: e, gi: ti - 1, rule: true }; return null; }
+    const o = this.OF[f.role], b = this.S(line); if (!o || this.BUILT.test(Easy379.bare(w)) || (o === "mubtada" && (k !== "raf" || /خبر ل/.test(b))) || (o === "khabar" && (k !== "raf" || /خبر[^،]* ل|كان|محذوف/.test(b)))) return null; return { office: o, kase: k, sign: e }; },
+  // «يَدِهِ»: the vowel one sees stands on a pronoun, not on the word (the line does not always say so)
+  pron(tok, st){ const w = this.S(tok.s.full), m = /(?:هم|كم|هن|كن|ه|ك)$/.exec(w), e = m && ((st && st.glossary && st.glossary[tok.lex]) || GLOSSARY[tok.lex]); return !!m && !(e && e.lemma && this.S(e.lemma).endsWith(m[0])); },
+  // words whose last vowel is their own and no case, whatever the line leaves unsaid
+  BUILT: /^[وف]?(?:نحن|انا|انت|انتم|هو|هي|هم|هذا|هذه|هولاء|ذلك|تلك|اولئك|الذي|التي|الذين|من|ما|كيف|اين|متي|حيث|امس|الان|[ا-ي]*عشر|[ا-ي]*عشره)$/,
+  // the engine's own word on the whole sentence, asked blind of the note: per word c (certain and the same office), l (the same office, not certain), o (another office), with the governor's place.
+  // The page keeps the answers for levels 1 to 3 in VOTES491 (tools/ustad_votes.js writes them, the suite compares), so that a tap on a word asks no engine.
+  engine(sen, st){ const out = {}; let rows = null; sen.tokens.forEach((tok, ti) => { const n = this.note(tok, sen, ti, st); if (!n) return; if (!rows) { try { rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(" ")) || []; } catch (e) { rows = []; } if (rows.length !== sen.tokens.length) rows = []; }
+      let y = null, mb = null; if (rows.length) try { mb = Murib.line(rows, ti); y = mb && Yaqin369.card(rows, ti, mb, null); } catch (e) { y = null; }
+      if (rows[ti] && rows[ti].enc) return;
+      if (n.rule) { const m = mb ? this.S(mb.ar) : ""; out[ti] = { v: y && y.role === "verb" && m.includes(n.kase === "jazm" ? "مجزوم" : "منصوب") ? "l" : "o", g: n.gi }; return; }
+      const g = this.governor(n.office, tok, sen, ti, st); if (g === null) return; out[ti] = { v: !y || y.role !== n.office ? "o" : y.tier === "certain" ? "c" : "l", g }; });
+    return out; },
+  // the governor's place, or null where it is not beyond doubt: the letter right before a majrūr (or joined to it, -2), the noun right before a muḍāf ilayh, the nearest verb before a doer or an object; -1 where none is spoken
+  governor(o, tok, sen, ti, st){ if (o === "mubtada" || o === "khabar") return -1; const T = sen.tokens, p = T[ti - 1], ir = t => this.S(t && t.irab && t.irab.ar);
+    if (o === "majrur") { if (/^[وف]?(?:باء|الباء|لام|اللام|كاف|الكاف|بـ|لـ|كـ|«?ب|«?ل|«?ك)/.test(ir(tok)) || (/^[وف]?[بلك]/.test(this.S(tok.s.full)) && !(p && this.JARR.test(this.S(p.s.full))))) return this.fused(tok, st) ? -2 : null; return p && this.JARR.test(this.S(p.s.full)) && /حرف جر/.test(ir(p)) ? ti - 1 : null; }
+    if (o === "mudafIlayh") return p && !/^(?:فعل|حرف)/.test(ir(p)) && !/ضمير متصل/.test(ir(p)) && !/[\u064B-\u064D]ا?$/.test(p.s.full.normalize("NFC")) && !p.punctAfter ? ti - 1 : null;
+    if (/مقدم/.test(ir(tok))) return null; let v = -1; for (let i = ti - 1; i >= 0; i--) if (/[:.؟!؛]/.test(T[i].punctAfter || "")) return null; else if (/^(?:[^،]{0,40}، )?(?:و)?فعل /.test(ir(T[i])) || T[i].pos === "verb") { v = i; break; } if (v < 0) return null; let x = null; try { x = AmilEngine.word(sen, ti); } catch (e) { x = null; } return x && x.kind === "amil" && x.amil === v && /فعل /.test(ir(T[v])) && !/ناقص/.test(ir(T[v])) && !/^[وف]?(?:كان|يكون|تكون|ليس)/.test(Easy379.bare(T[v].s.full)) ? v : null; },
+  // the governor as it is named: the «and» or «so» written on it («وَفِي», «فَلَمْ», «وَخَرَجَ») is no part of it, unless the word itself begins so («وَجَدَ», «فَتَحَ»)
+  bare(t, st, noun){ const w = t.s.full.normalize("NFC"), j = noun ? this.fused(t, st) || (/^(?:ال)?(?:باء|لام|كاف) /.test(this.S(t.irab && t.irab.ar).replace(/^(?:الواو|الفاء)[^،]*، ?و?/, "")) && (/^(?:[وف]\u064E)?([بل]\u0650|ك\u064E)/.exec(w) || [])[1]) : ""; if (j) return w.slice(w.indexOf(j) + j.length); const m = /^[وف]\u064E(?=.{2})/.exec(w); if (!m) return w; const b = this.S(w), e = (st && st.glossary && st.glossary[t.lex]) || GLOSSARY[t.lex], L = this.JARR.test(b) || /^[وف]?ل[من]$/.test(b) ? "" : e && e.lemma ? Easy379.bare(e.lemma) : null; return L === null || (L && L[0] === b[0] && b[1] !== b[0]) ? w : w.slice(2); },
+  // a jarr letter written on the noun: بِ لِ كَ, only where the word without it is the dictionary's word (or its form with «ال»)
+  fused(tok, st){ const w = tok.s.full.normalize("NFC"), m = /^(?:[وف]\u064E)?([بل]\u0650|ك\u064E)/.exec(w), e = m && ((st && st.glossary && st.glossary[tok.lex]) || GLOSSARY[tok.lex]), L = e && e.lemma ? Easy379.bare(e.lemma) : ""; if (!L) return ""; const c = m[1][0], b = Easy379.bare(w), rest = b.slice(b.indexOf(c) + 1).replace(/^ا?ل(?=.{2})/, ""); return (L[0] === c ? rest.startsWith(L) : rest[0] === L[0] || /^[ام]/.test(rest)) ? m[1] : ""; },
+  votes(){ if (this._v === undefined) { if (typeof VOTES491 !== "string") return null; try { this._v = JSON.parse(VOTES491).st; } catch (e) { this._v = null; } } return this._v; },
+  // «s6 1c0 2l0;…» → what stands for this word; undefined where the table does not know the sentence's story
+  vote(st, ch, sen, ti){ const D = this.votes(), c = D && D[st.id]; if (!c) return undefined; const s = (c[chN(ch)] || "").split(";").find(x => x.startsWith(sen.id + " ")); const m = s && s.split(" ").find(x => new RegExp("^" + ti + "[clo]").test(x)); return m ? { v: m.replace(/^\d+/, "")[0], g: +m.replace(/^\d+[clo]/, "") } : null; },
+  /* of(tok, sentence) → { office, kase, sign, ending, governor, tier: "certain"|"likely"|"open", source: "rule"|"note"|"book", quote? } or null (no question, no button).
+     certain  the note, the engine and the seen ending agree and the engine is certain; or a muḍāriʿ right after لَمْ / لَنْ, where the rule leaves nothing else
+     likely   the note says it and the engine reads the same, but not for certain: the note is named as the source, and that no teacher has approved it yet
+     open     the note and the engine differ */
+  of(tok, sen, at){ if (!this.on || !tok || !sen || !sen.tokens) return null; const ti = sen.tokens.indexOf(tok), p = at || (ti >= 0 && this.place(sen)); if (ti < 0 || !p || !p.st || !p.ch || this.quiet(p.st, p.ch, sen)) return null;
+    let n = null; try { n = this.note(tok, sen, ti, p.st); } catch (e) { return null; } if (!n) return null; let v = this.vote(p.st, p.ch, sen, ti); if (v === undefined) v = this.engine(sen, p.st)[ti]; if (!v) return null;
+    const g = v.g === -2 ? this.fused(tok, p.st) : v.g >= 0 && sen.tokens[v.g] ? this.bare(sen.tokens[v.g], p.st, n.office === "mudafIlayh") : ""; if (v.g !== -1 && !g) return null;
+    const tier = v.v === "o" ? "open" : n.rule || v.v === "c" ? "certain" : "likely", q = tier === "certain" ? this.quote(n.office) : null;
+    return Object.assign({ office: n.office, kase: n.kase, sign: this.SIGN[n.kase], ending: n.sign, governor: g, fused: v.g === -2, tier, source: tier === "certain" ? q ? "book" : "rule" : "note", ti }, q ? { quote: q } : {}); },
+  // a book is named only where a grammar note gives its page: the place where the matter is treated, not words put in its mouth
+  NOTES: { majrur: ["huruf-jarr", /شذور.*بالحرف/], mubtada: ["mubtada-khabar", /شذور.*المبتدا/], jazm: ["nawasib-wa-jawazim-al-mudari", /شذور.*المجزومات/], nasb: ["nawasib-wa-jawazim-al-mudari", /شذور.*سبقه ناصب/] },
+  quote(o){ const N = this.NOTES[o], g = N && GRAMMAR[N[0]], x = g && (g.classicalSources || []).find(s => N[1].test(this.S(s).replace(/[أإآ]/g, "ا")) && /ص\s*\d/.test(s)); if (!x) return null; const m = /^(.*?) — (.*)، ص\s*([\d–]+)/.exec(x); return m ? { ar: m[2], book: "شُذُورُ الذَّهَبِ", tr: "İbn Hişâm, Şüzûrü'z-zeheb, s. " + m[3], en: "Ibn Hishām, Shudhūr al-dhahab, p. " + m[3], page: m[3], note: N[0] } : null; },
+};
+/* Ustad491.turn(item, given, state) → { text: {tr, en}, ask?, options?, state }
+     item   a word of a story {st, ch, sen, ti} (the objects or their ids), or a question of a lesson {ask, options: [{id, tr, en, ar?, ok?}], hint, tell, like?}, or {ruling: true}
+     given  null (the first question) · the id of an option · "tell" at any time; with state null a wrong id counts as the first miss, so that a lesson may call it after its own wrong answer
+     state  plain data, handed back as it came; state.step: ask, hint, close, end · state.helped once a hint or an answer was given: such an answer raises no Elo
+     sen    (beside the agreed fields) the word the question is on, {st, ch, sen, ti}, when it has moved to a like one
+   null where there is no question: a verse, a ḥadīth, God's name, an ending one cannot see, a note that leaves the matter open. */
+const Ustad491 = {
+  MAX: 3, met: false, _d: undefined,
+  data(){ if (this._d === undefined) { if (typeof USTAD491 !== "string") return null; try { this._d = JSON.parse(USTAD491); } catch (e) { this._d = null; } } return this._d; },
+  // for each office the wrong choices that cannot be defended (a doer beside a mubtadaʾ could be)
+  NOT: { fail: ["maful", "majrur"], maful: ["fail", "majrur"], majrur: ["fail", "mudafIlayh"], mudafIlayh: ["majrur", "maful"], mubtada: ["maful", "majrur"], khabar: ["maful", "mudafIlayh"], jazm: ["nasb", "bare"], nasb: ["jazm", "bare"] },
+  ref(x){ const id = v => v && typeof v === "object" ? v.id : v; return { st: id(x.st), ch: x.ch && typeof x.ch === "object" ? chN(x.ch) : x.ch, sen: id(x.sen), ti: x.ti }; },
+  at(r){ const st = STORIES.find(s => s.id === r.st), ch = st && (st.chapters || []).find(c => chN(c) === r.ch), sen = ch && (ch.sentences || []).find(s => s.id === r.sen), tok = sen && sen.tokens[r.ti]; return tok ? { st, ch, sen, tok, ti: r.ti } : null; },
+  key(r){ return [r.st, r.ch, r.sen, r.ti].join("|"); },
+  // both languages of a frame, the slots filled in one pass
+  fill(f, S){ const o = {}; for (const l of ["tr", "en"]) o[l] = f[l].replace(/\{([A-Z]+)\}/g, (m, k) => { const v = S && S[k]; return v && typeof v === "object" ? v[l] : v || ""; }); return o; },
+  join(...a){ const x = a.filter(Boolean); return { tr: x.map(t => t.tr).join(" "), en: x.map(t => t.en).join(" ") }; },
+  slots(f, w){ return { W: w, GOVERNOR: f.governor, ENDING: this.data().ending[f.ending] }; },
+  office(f){ const O = this.data().office; return f.fused ? Object.assign({}, O[f.office], O.fused) : O[f.office]; },
+  options(f, seed, tried){ const D = this.data(), ids = [f.office, ...this.NOT[f.office]], h = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), r = h % 3; return [...ids.slice(r), ...ids.slice(0, r)].filter(i => !(tried || []).includes(i)).map(i => ({ id: i, tr: D.office[i].name.tr, en: D.office[i].name.en })); },
+  tellBtn(){ return Object.assign({ id: "tell" }, this.data().button.tell); },
+  doneBtn(){ return Object.assign({ id: "done" }, this.data().button.done); },
+  // the line that says how it knows; it is part of the text, so no caller can leave it out
+  how(f){ const F = this.data().fixed; return f.tier === "certain" ? F.rule : F.note; },
+  first(){ if (this.met) return null; this.met = true; return this.data().fixed.first; },
+  // one like it: the same office, an ending one sees, from another sentence; the chapter first (what follows, then what came before), then the story, then other open stories no harder than this one
+  like(f, r, seen){ const a = this.at(r); if (!a) return null; const ws = new Set([Easy379.bare(a.tok.s.full)]), out = seen.map(k => k.split("|").slice(0, 3).join("|"));
+    const scan = (st, ch) => { const xs = ch.sentences || [], i = ch === a.ch ? xs.indexOf(a.sen) : -1; for (const sen of [...xs.slice(i + 1), ...xs.slice(0, Math.max(i, 0))]) { if (sen === a.sen || out.includes([st.id, chN(ch), sen.id].join("|"))) continue; for (let ti = 0; ti < sen.tokens.length; ti++) { const t = sen.tokens[ti]; if (ws.has(Easy379.bare(t.s.full))) continue; const g = Olgu491.of(t, sen, { st, ch }); if (g && g.office === f.office && g.tier !== "open" && (g.tier === f.tier || g.tier === "certain")) return { st: st.id, ch: chN(ch), sen: sen.id, ti }; } } return null; };
+    let x = scan(a.st, a.ch); if (x) return x; for (const ch of a.st.chapters) if (ch !== a.ch && (x = scan(a.st, ch))) return x;
+    for (const st of STORIES) if (st !== a.st && st.level <= a.st.level && st.level <= 3 && !storyLocked(st) && Array.isArray(st.chapters) && Olgu491.votes() && Olgu491.votes()[st.id]) for (const ch of st.chapters) if ((x = scan(st, ch))) return x; return null; },
+  // the question on a word: null, «I am not sure», or the ask with its choices
+  put(r, s, lead){ const a = this.at(r), f = a && Olgu491.of(a.tok, a.sen, a), D = this.data(); if (!f) return null; if (f.tier === "open") return { text: D.fixed.open, state: Object.assign(s, { step: "end", open: true }) };
+    const S = this.slots(f, a.tok.s.full); Object.assign(s, { step: "ask", cur: r, misses: 0, tried: [] }); s.seen.push(this.key(r)); const o = { text: lead || { tr: "", en: "" }, ask: this.fill(lead ? D.say.like : D.say.ask, S), options: [...this.options(f, this.key(r)), this.tellBtn()], state: s }; if (lead) o.sen = r; return o; },
+  turn(item, given, state){ const D = this.data(); if (!D || !item) return null; if (item.ruling) return { text: D.fixed.ruling, state: { step: "end", ruling: true } }; const lesson = !!(item.options && item.tell);
+    const s = state ? JSON.parse(JSON.stringify(state)) : { step: "ask", misses: 0, helped: false, right: 0, n: 1, seen: [], tried: [] }; if (s.step === "end") return { text: s.open ? D.fixed.open : D.fixed.end, state: s };
+    if (s.step === "close") { s.step = "end"; return { text: s.told ? D.fixed.endAsk : D.fixed.end, state: s }; }
+    return lesson ? this.lesson(item, given, s, !state) : this.word(item, given, s, !state); },
+  word(item, given, s, fresh){ const D = this.data(); if (fresh) { const q = this.put(this.ref(item), s); if (!q || q.state.step === "end" || !given) { const f = q && q.ask && this.first(); if (f) q.text = f; return q; } s = q.state; }
+    const a = this.at(s.cur), f = a && Olgu491.of(a.tok, a.sen, a); if (!f || f.tier === "open") return null; const S = this.slots(f, a.tok.s.full), O = this.office(f), tell = this.fill(O.tell, S), src = f.quote ? { source: this.fill(D.say.source, { SOURCE: { tr: f.quote.tr, en: f.quote.en } }) } : {}, sen = s.n > 1 ? { sen: s.cur } : {};
+    if (given === f.office) { s.right++; s.step = "close"; s.told = false; return Object.assign({ ok: true, text: this.join(D.say.yes, tell, this.how(f)), options: [this.doneBtn()], state: s }, src, sen); }
+    if (given !== "tell") { if (!s.tried.includes(given)) { s.tried.push(given); s.misses++; } s.helped = true; if (s.misses < 2) { s.step = "hint"; return Object.assign({ ok: false, text: this.join(D.say.no, this.fill(O.hint, S)), ask: this.fill(D.say.ask, S), options: [...this.options(f, this.key(s.cur), s.tried), this.tellBtn()], state: s }, sen); } }
+    s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, tell, this.how(f)), nx = s.n < this.MAX ? this.like(f, s.cur, s.seen) : null;
+    if (nx) { s.n++; const q = this.put(nx, s, said); if (q) return Object.assign(q, { told: true }, src); } s.step = "close"; return Object.assign({ told: true, text: said, options: [this.doneBtn()], state: s }, src, sen); },
+  // a lesson's own question: its own hint and its own answer, the same steps
+  lesson(item, given, s, fresh){ const D = this.data(); const likes = [].concat(item.like || []), it = s.n > 1 ? likes[s.n - 2] : item, right = (it.options.find(o => o.ok) || {}).id, opts = () => [...it.options.filter(o => !s.tried.includes(o.id)).map(o => { const x = Object.assign({}, o); delete x.ok; return x; }), this.tellBtn()];
+    if (fresh && !given) { s.step = "ask"; return { text: this.first() || { tr: "", en: "" }, ask: it.ask, options: opts(), state: s }; }
+    if (given === right) { s.right++; s.step = "close"; s.told = false; return { ok: true, text: this.join(D.say.yes, it.tell), options: [this.doneBtn()], state: s }; }
+    if (given !== "tell") { if (!s.tried.includes(given)) { s.tried.push(given); s.misses++; } s.helped = true; if (s.misses < 2 && it.hint && it.options.length - s.tried.length > 1) { s.step = "hint"; return { ok: false, text: this.join(D.say.no, it.hint), ask: it.ask, options: opts(), state: s }; } }
+    s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, it.tell), nx = s.n < this.MAX && likes[s.n - 1];
+    if (nx) { s.n++; s.step = "ask"; s.misses = 0; s.tried = []; return { told: true, text: said, ask: nx.ask, options: [...nx.options.map(o => { const x = Object.assign({}, o); delete x.ok; return x; }), this.tellBtn()], state: s, like: nx }; }
+    s.step = "close"; return { told: true, text: said, options: [this.doneBtn()], state: s }; },
+  // ── the word card: one button at levels 1 to 3, only on a certain fact whose ending one sees
+  fact(tok, ctx){ try { if (!ctx || !ctx.sen || !ctx.sen.tokens || ctx.sen.tokens[ctx.ti] !== tok || !CUR || !(CUR.level <= 3)) return null; const ch = chapterOf(CUR, ctx.sen); if (!ch || !Olgu491.votes() || !Olgu491.votes()[CUR.id]) return null; const f = Olgu491.of(tok, ctx.sen, { st: CUR, ch }); return f && f.tier === "certain" ? { f, item: { st: CUR, ch, sen: ctx.sen, ti: ctx.ti } } : null; } catch (e) { this.err = String(e && e.stack || e); return null; } },
+  buttonHtml(tok, ctx){ const x = this.fact(tok, ctx), D = x && this.data(); if (!D) return ""; const l = state.uiLang === "tr" ? "tr" : "en"; return `<div class="us491" id="us491"><button class="btn us-open" type="button" id="us491Open" aria-expanded="false" aria-controls="us491Box">${IconSet.svg("pen")} ${escapeAttr(D.button.open[l])}</button><div id="us491Box" hidden></div></div>`; },
+  bind(tok, ctx){ const b = document.getElementById("us491Open"), box = document.getElementById("us491Box"), x = b && this.fact(tok, ctx); if (!x) return; b.addEventListener("click", () => { if (!box.hidden) { box.hidden = true; b.setAttribute("aria-expanded", "false"); return; } box.hidden = false; b.setAttribute("aria-expanded", "true"); if (!box.firstChild) this.show(box, x.item, this.turn(x.item, null, null)); this.see(box); }); },
+  // the box is brought whole into view; taller than the room, its first line stands under the card's head
+  see(box){ const s = box.querySelector(".us-say"), b = s && s.closest(".us-box"); if (!b) return; s.focus({ preventScroll: true }); b.scrollIntoView({ block: b.offsetHeight > innerHeight * 0.6 ? "start" : "nearest" }); },
+  show(box, item, t){ if (!t) { box.innerHTML = ""; return; } const l = state.uiLang === "tr" ? "tr" : "en", D = this.data(), a = t.sen && this.at(t.sen), line = a ? `<p class="us-sen" lang="ar" dir="rtl">${a.sen.tokens.map((k, i) => (i === a.ti ? `<mark>${escapeAttr(k.s.full)}</mark>` : escapeAttr(k.s.full)) + escapeAttr(k.punctAfter || "")).join(" ")}</p>` : "", said = t.text && t.text[l] ? `<p class="us-t">${Ilk379.mix(t.text[l])}</p>` : "", src = t.source ? `<p class="us-src">${Ilk379.mix(t.source[l])}</p>` : "", ask = t.ask ? `<p class="us-ask" id="us491Ask">${Ilk379.mix(t.ask[l])}</p>` : "";
+    const sen = t.told ? said + src + line + ask : (a ? line : "") + said + src + ask, os = (t.options || []).map(o => `<button class="btn${o.id === "tell" ? " us-tell" : ""}" type="button" data-us="${escapeAttr(o.id)}">${Ilk379.mix(o[l])}</button>`).join("");
+    box.innerHTML = `<div class="us-box"><p class="us-h">${IconSet.svg("pen")} ${escapeAttr(D.button.name[l])}</p><div class="us-say" role="status" tabindex="-1">${sen}</div>${os ? `<div class="us-opts"${t.ask ? ` role="group" aria-labelledby="us491Ask"` : ""}>${os}</div>` : ""}</div>`;
+    box.querySelectorAll("[data-us]").forEach(b => b.addEventListener("click", () => { this.show(box, item, this.turn(item, b.dataset.us, t.state)); this.see(box); })); },
+};
+/* ==== v491-UST END ==== */
+/* ==== v491-ANL BEGIN · the word card in plain words (CLAUDE.md «v491-ANL»)
+   Burada491: a gloss that several stories share may carry an aside written for one of them («adam; (burada) erkek çocuklar»). content/rules/gloss_here.json
+   (→ HERE491) says where each aside is true; tools/build_prototype.py leaves it out everywhere else, so the card, the games, the placement test and the
+   search read a clean gloss. What is left for the page: the few asides true in one sentence of a story, and deck cards made before. */
+const Burada491 = {
+  _d: undefined,
+  data(){ if (this._d === undefined) { if (typeof HERE491 !== "string") return {}; try { this._d = JSON.parse(HERE491); } catch (e) { this._d = {}; } } return this._d; },
+  // gloss(entry, storyId, lang, {lex, at}?) → the gloss as it is true there; `at` is «chapter:sentence». An entry without an aside comes back untouched.
+  gloss(entry, storyId, lang, o){ let t = (entry && entry.gloss && entry.gloss[lang]) || ""; const D = this.data(); for (const k in D) { const r = D[k], w = r.at[storyId], here = w === true || !!(o && o.at && Array.isArray(w) && w.includes(o.at)); if (t.includes(r[lang])) { if (!here) t = t.replace(r[lang], ""); } else if (here && w !== true && o.lex === k) t += r[lang]; } return t; },
+  both(entry, storyId, o){ return { tr: this.gloss(entry, storyId, "tr", o), en: this.gloss(entry, storyId, "en", o) }; },
+  // the word card: the entry itself, or a copy where the aside is true in this very sentence
+  entry(e, lex, ctx){ const r = e && e.gloss && this.data()[lex], w = r && CUR && r.at[CUR.id]; if (!Array.isArray(w) || !ctx || !ctx.sen) return e; const ch = chapterOf(CUR, ctx.sen), at = ch && chN(ch) + ":" + ctx.sen.id; return w.includes(at) ? Object.assign({}, e, { gloss: this.both(e, CUR.id, { lex, at }) }) : e; },
+  // a deck card keeps what it was saved with; only what is shown changes
+  card(c){ return c && c.gloss && (c.type || "word") === "word" ? this.both(c, c.ctx && c.ctx.story) : (c && c.gloss) || {}; },
+};
+/* Terim491: a term of the card in plain words, levels 1 and 2 (content/i18n/plain_terms.json → PLAIN491). The first time a term stands in the card it can be
+   tapped; the sentence opens under its own paragraph, inside the card, with the way to the grammar note. Nothing between « » is touched, no Arabic, no
+   button's own text. `fold` puts the lines about the workshop under one closed fold; the author's mark stays outside it. */
+const Terim491 = {
+  low(){ return !!(CUR && CUR.level <= 2); },
+  _t: {}, SEL: ".irab-en, .illa-s > .illa-t, .gov-card > p", ID: "tr491-box",
+  SFX: { tr: "(?:['’]?(?:l[ae]r|n?[ıiuüîû]n|s?[ıiuüîû]|n[ıiuü]|y[ıiuü]|d[ıiuü]r|n?[dt][ae]n?|y?l[ae]|l[ıiuü]|n?y?[ae]))*", en: "(?:['’]?s)?" },
+  terms(){ if (this._d === undefined) { try { this._d = JSON.parse(PLAIN491); } catch (e) { this._d = []; } } return this._d; },
+  // one expression for a language, the longest form first; a form that starts with «=» is taken only as it stands and only in the author's own line
+  rx(lang){ if (this._t[lang]) return this._t[lang]; const F = []; this.terms().forEach(t => t["f_" + lang].forEach(f => F.push([f.replace(/^=/, ""), t, f[0] === "="]))); F.sort((a, b) => b[0].length - a[0].length);
+    const E = f => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/^i/, "[iİ]").replace(/['’ʿʾ]/g, "['’ʿʾ]"); return this._t[lang] = { F, re: new RegExp("(?<![\\p{L}\\p{M}'’ʿʾ-])(?:" + F.map(([f, t, x]) => "(" + E(f) + (x ? "" : this.SFX[lang]) + ")").join("|") + ")(?![\\p{L}\\p{M}ʿʾ]|['’-]\\p{L})", "giu") }; },
+  // find(text, lang, line) → [{at, len, t}], what stands between « » or " " left out
+  find(s, lang, line){ const R = this.rx(lang), out = [], q = [...s.matchAll(/«[^»]*»?|"[^"]*"|“[^”]*”/g)].map(m => [m.index, m.index + m[0].length]); R.re.lastIndex = 0; let m;
+    while ((m = R.re.exec(s))) { const k = m.slice(1).findIndex(x => x !== undefined), f = R.F[k]; if (!m[0]) { R.re.lastIndex++; continue; } if ((f[2] && !line) || q.some(([a, b]) => m.index >= a && m.index < b)) continue; out.push({ at: m.index, len: m[0].length, t: f[1] }); } return out; },
+  mark(root, tok){ if (!root || !this.low()) return 0; const e = tok && GLOSSARY[tok.lex], lem = stripAr((e && e.lemma) || ""), ok = t => !t.only || t.only.includes(lem); const lang = state.uiLang === "tr" ? "tr" : "en", S0 = new Set(), S1 = new Set(); let n = 0;   // the ladder may be shut, so it has its own first times
+    [...root.querySelectorAll(this.SEL)].sort((a, b) => b.matches(".irab-en") - a.matches(".irab-en")).forEach(box => { const line = box.matches(".irab-en"), seen = box.closest(".illa") ? S1 : S0, W = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), T = []; let x; let open = false;
+      while ((x = W.nextNode())) if (!x.parentElement.closest("button,a,summary,cite,[lang=ar],.ilal,details details")) T.push(x);
+      T.forEach(nd => { const hits = this.find(nd.data, lang, line).filter(h => ok(h.t) && !seen.has(h.t.id) && seen.add(h.t.id)); if (!hits.length) return; const fr = document.createDocumentFragment(); let at = 0;
+        hits.forEach(h => { fr.append(nd.data.slice(at, h.at)); const b = document.createElement("button"); b.type = "button"; b.className = "tr491"; b.dataset.term = h.t.id; b.setAttribute("aria-expanded", "false"); b.textContent = nd.data.slice(h.at, h.at + h.len); fr.append(b); at = h.at + h.len; n++; }); fr.append(nd.data.slice(at)); nd.replaceWith(fr); open = true; });
+      if (open) box.classList.add("has-tr491"); }); return n; },
+  bind(root, tok, el, mode){ if (!this.mark(root, tok)) return; root.querySelectorAll(".tr491").forEach(b => b.addEventListener("click", e => { e.preventDefault(); this.open(b, tok, el, mode); })); },
+  close(root){ const o = (root || sheetInner).querySelector("#" + this.ID); if (o) o.remove(); (root || sheetInner).querySelectorAll('.tr491[aria-expanded="true"]').forEach(b => { b.setAttribute("aria-expanded", "false"); b.removeAttribute("aria-controls"); }); },
+  open(b, tok, el, mode){ const was = b.getAttribute("aria-expanded") === "true", box = b.closest(this.SEL); this.close(); if (was || !box) return; const t = this.terms().find(x => x.id === b.dataset.term), l = state.uiLang === "tr" ? "tr" : "en", u = ui();
+    const d = document.createElement("div"); d.className = "tr491-box"; d.id = this.ID; d.setAttribute("role", "note"); d.innerHTML = `<p><b>${escapeAttr(t[l])}</b> ${escapeAttr(t["p_" + l]).replace(/ـ?[\u064B-\u0652]/g, m => `<span class="tr491-h" lang="ar">${m}</span>`)}</p><p class="tr491-f"><small>${u.an491Pend}</small>${GRAMMAR[t.n] ? `<button type="button" class="tr491-n">${u.an491Note}</button>` : ""}</p>`;
+    if (box.matches("span")) box.append(d); else box.after(d); b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-controls", this.ID);
+    const nb = d.querySelector(".tr491-n"); if (nb) nb.addEventListener("click", () => { openRef(t.n); const k = document.getElementById("refBack"); if (k) { const c = k.cloneNode(true); k.replaceWith(c); c.addEventListener("click", () => openWord(tok, el, mode)); c.focus(); } }); },
+  fold(html){ return this.low() ? `<details class="nr491"><summary>${ui().an491From}</summary>${html}</details>` : html; },
+};
+/* Dil491: the word card shows the gloss of the interface's language; the other one comes with one tap, and that choice is kept (qissa-gloss2). */
+const Dil491 = {
+  KEY: "qissa-gloss2",
+  on(){ try { return localStorage.getItem(this.KEY) === "1"; } catch (e) { return false; } },
+  html(gloss, l2){ const t = gloss && gloss[l2]; if (!t) return ""; const on = this.on(); return `<div class="gl491"><button type="button" class="gl491-b" aria-expanded="${on}" aria-controls="gl491">${l2 === "tr" ? "Türkçe" : "English"}</button><p class="gloss w-g2" id="gl491" lang="${l2}"${on ? "" : " hidden"}><small>${l2.toUpperCase()}</small>${t}</p></div>`; },
+};
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".gl491-b"); if (!b) return; const p = b.parentElement.querySelector(".w-g2"), on = p.hidden; p.hidden = !on; b.setAttribute("aria-expanded", String(on)); try { localStorage.setItem(Dil491.KEY, on ? "1" : "0"); } catch (x) {} });
+/* ==== v491-ANL END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

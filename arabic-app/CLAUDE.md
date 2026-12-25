@@ -24638,3 +24638,63 @@ Data: `content/lessons491.json` (references into the two Emsile tales, words, qu
 
 **5 · Checked.** Seven checks «v491-DRS» (tab rule; road at 320/390/1440, TR and EN, four states; all six sittings from start to end there; one by the keyboard alone at the same six; the proof with days moved back; every question missed, with and without a teacher; deck and door). Outside the suite: a sitting with real touches (28 taps) in the same six settings; contrast ≥ 4.5 in all seven themes;
 the hosted copy with every file 250 ms late: the road 1.5 s after a tap made before the late code was there. Tests changed because the button has another name: «TR UI switch …» and the guide's last step (both read `DERS_NAV491`; with the switch off the old names and the games come back, tried once on a copy). The guide's words are set at their first use (`Guide.words`): text put over them at load is lost. Not done: a sample of Arabic at the right of the road's rows. For the hoca: all 70 questions, among them the 24 of the second proof, and the sixth serial line.
+
+## v491-UST — the ladder no longer names a governor the line does not name, and the small teacher (2026-12-25)
+
+**0 · «Neden?» mended first (Illa346).** The governor's name was the word after «مجرور بـ», whatever it was. So «مَجْرُورٌ بِحَرْفِ الْجَرِّ» said «Onu mecrûr kılan: حَرْفِ» (9 lines: 8 of jumal-al-tadrib in 4 chapters, 1 of izhar-al-asrar), and the same
+pattern read the بَـ of «بَعْدَ لَا النَّافِيَةِ» as the preposition: «Onu merfû kılan: عْدَ» on **106 lines, 78 of them at levels 1 and 2**, which nobody had reported; «بِحَرَكَةٍ مُقَدَّرَةٍ» (16), «بِمَعْنَى» (6) and signs before a colon the same way.
+- Now the ب must carry a kasra, those words name nobody, and «بِحَرْفِ الْجَرِّ» takes the letter that stands before the word in the sentence; without the sentence it says «bir cer harfi», and a dropped oath letter is called dropped. `r.harf` says so; `r.namedW` is the governor as it is written after the case word
+  («عَنْ» was shown as «عْنَ», found inside «بِمَعْنَى»). `Khatwa378` answers as before (its word `w` beside a governor is right now).
+- **Circles.** At levels 1 and 2 the family step said the same thing twice in 1,575 of 10,029 steps, not in 28: «Harf-i cerle mecrûr mecrûrâttandır; bu yüzden mecrûr …» 1,429 and «Muzâri fiil meczûmdur; bu yüzden meczûm …» 146. The muḍāriʿ's other 1,306 steps drew its family from its own case. The step stays
+  (no floor moved) and names the cause: «Cer harfinden sonra gelen isim …», «Cezm harfinden sonra muzâri …», «Bir nasb harfinin etkilediği muzâri …». After: 0, in both languages (`v491-UST ladder`).
+- For the hoca, lines of the shelf that name a wrong governor: al-usul-al-munifa ch. 1 s7 «بِسْمِ»: «مَجْرُورٌ بِـ«الْعَالِم»». The line was not touched.
+
+**1 · `Olgu491` — what is known of a word, and how surely.** `Olgu491.of(tok, sentence)` → `{office, kase, sign, ending, governor, tier, source, quote?}` or null (no question, no button).
+- **certain** (`source` rule, or book where a grammar note gives the page): the sentence's note states the office without reserve (`Khatwa378.facts … sure`), the engine, asked blind of the note, is certain of the same office, and the regular ending is SEEN; or a muḍāriʿ right after لَمْ / لَنْ. **likely** (note): both say
+  the same and the engine is not certain; the line then says «Bu cümlenin i'rab notundan. Hoca onayı bekliyor.» **open**: they differ; «Emin değilim; iki ihtimal var. Hocana sor.» An object, a mubtadaʾ and a khabar are never certain.
+- Null: verse, ḥadīth, God's name in the sentence, any verse mark anywhere in the chapter (this costs 118 of 2,256 sentences at levels 1–2 and 371 of 1,063 at level 3), an ending one cannot see, a built word, a vowel that stands on a pronoun («يَدِهِ»), a governor that is not beyond doubt.
+- The engine costs about 19 ms a sentence and up to 6.4 s when it wakes cold, so its answer is kept: `content/rules/ustad_votes.json` (`VOTES491`, 137 stories of levels 1–3, 26 KB raw / 8 KB gzip), written by `tools/ustad_votes.js`. After a change of the engine, of a story or of `Olgu491.note`: `node tools/ustad_votes.js`, then
+  build; `--check` compares all of it, the suite four stories.
+- Levels 1–3: certain 1,328 (1,011 at levels 1–2), likely 1,993, open 173.
+
+**2 · `Ustad491.turn(item, given, state)`** — fixed sentences (`content/ustad.json`, pending-scholarly-review), no model, no network, no typing. Ask → one hint → tell (after two misses or on «Cevabı söyle») → always a like word from another sentence → «Bugünlük yeter.»; three words at most. How it knows is part of `text`, so no caller can
+leave it out. `state` is plain data; `state.helped` means: no Elo. A wrong option is offered only if it cannot be defended (`NOT`). A lesson's question `{ask, options, hint, tell, like?}` runs the same steps with its own words (for drs491).
+- No Turkish or English suffix ever stands on a slot; the suite looks.
+
+**3 · The word card** at levels 1–3 has one new button, «Neden böyle bitiyor?», only for tier certain. Nothing is stored.
+
+**4 · The bench** `tools/ustad_replay.js`: 64 written talks, 213 turns, both languages. The step, the governor and the tier of each turn are written by hand in the file; every line word for word is in `tools/ustad_talks.txt`, which a hoca can read (`--print` shows it, `--write` renews it: read the difference first).
+
+**Read by eye**: 200 button words of levels 1–2 drawn at random: 0 false; reading on through the other muḍāf and verb rows found one class to close (`pron`, «يَدِهِ») and an imprecise name («لِقَوْلِ» for «قَوْلِ»); a fresh 200 (158 not seen before): 0 false. The reader was the engineer, no hoca.
+
+**What went wrong on the way**: «خبر لمبتدإ محذوف» is read as mubtadaʾ by `Illa346.read` (about 11 lines; the «Neden?» ladder says so still; Khatwa378 depends on it, so it was left and only filtered here). `v346 — the four surfaces` and `v357 … where the reasons show` time out when they run after «a word card shows its derived sarf»
+in one `SMOKE_ONLY` set (it leaves a story open); the first does so without this task's button too, and both pass alone.
+
+**Speed**: the word card, 300 openings at a quarter of the CPU's speed: median 7.5 ms with the button's work, 7.3 ms without; 95 % 14.1 and 14.1. The core code grew by 8 bytes gzip (250.7 KB), the page by 0.3 KB. Everything before the first card measures 493.7 KB gzip on this branch and measured 493.4 before this task: over the 480 KB
+budget already, by the slices of tools/pubsplit.py as `web_launch_test.js` counts them.
+
+
+## v491-ANL — the word card in plain words (2026-12-25)
+
+**1 · Asides that wandered.** A gloss shared by several packages could carry an aside written for one of them: رَجُل said «adam; (burada) erkek çocuklar» in 89 stories and it is true in one
+(bad-al-amali 3:s15); هِشَام al-Dastuwāʾī was called the Umayyad caliph, الْعَاص b. Wāʾil the Umayyad governor. `content/rules/gloss_here.json` holds 33 words with the aside as the glossary writes it and the
+packages, or the sentences, where it is true: 212 records, every occurrence read by hand (by an engineer, no hoca). In 161 of them (39 at levels 1–2) it was false in the whole story.
+- **No glossary file is changed.** `build_prototype.py` cuts the aside (`gloss_here.cut`) from what the page carries, so the card, the games, the placement test and the search read one clean gloss.
+  `Burada491` (late part) puts it back in the listed sentences and cleans deck cards made earlier; the card's own data stays.
+- A new package that shares such a text makes `python3 tools/gloss_here.py` fail until somebody has read it (`--table` prints the list). «everywhere» names the 16 shared texts that are true, or are the word's own meaning.
+- For the hoca (`hoca` in the file): «be's» alone explains little; amal-governing stands on 20 words of al-usul-al-munifa and 1 of al-maqamat-birgivi where الْعَمَل is a man's deed.
+
+**2 · Terms.** `content/i18n/plain_terms.json`: 58 terms, one sentence of at most ten words in TR and EN, pending-scholarly-review. `Terim491.mark` turns the first occurrence in the line, the governor card and the
+ladder into a button (aria-expanded, 44 px hit area under the words); the sentence opens under that line inside the card, with the grammar note, whose «back» returns to the word. Levels 1–2, iʿrāb tab only.
+- Not marked: anything between « », Arabic, the ladder's shut summary line. Not in the list: a form with two senses («müfred», bare «gizli», EN «dropped»). «nâkıs» is also said of بَكَى and رَأَى, so its
+  sentence («needs a khabar») is shown for كان and its kind alone (`only`); the first draft said it of «ağladı», found by reading 20 contexts a term.
+- Counted over the 16,990 words of 83 stories of levels 1–2 (Turkish line): fâil 3,606 · merfû 3,289 · mansûb 3,114 · mebnî 3,010 · fetha 2,544 · mecrûr 2,434 · mâzî 2,315 · mahallen 2,125 · haber 2,040 · muzâf 1,614.
+
+**3 · The workshop** («Zabt motoru», «Kaide motoru», «ML modeli») lies under one shut fold «Bu bilgi nereden?» at levels 1–2; the author's mark stays outside. Its line «Model kararsız» is therefore folded too.
+**4 · One language.** The other gloss comes with one tap and is remembered (`qissa-gloss2`), at every level.
+
+**5 · Gauge** (`tools/gauge491.js [PAGE] [tr|en]`, the same 60 words of ten level 1 stories), before → after, Turkish: words in the meaning tab 34.4 → 32.3, in the iʿrāb tab 142.9 → 115.0; terms without a plain
+sentence 296 → 10 (all ten are «cer» in «cer harfi» and «zamir» in «bitişik zamir», whose longer term can be tapped); asides out of place 1 → 0; other language shown 60 → 0; workshop lines 55 → 0; mark hidden 0 → 0.
+English: 36.3 → 34.7, 178.1 → 147.5, 327 → 5, 1 → 0, 60 → 0, 56 → 0.
+- Cost: marking a card median 1.4 ms, 95 % 3.1 at CPU ×4 (the first one 64, the expression is built then); core code +179 B gzip.
+- **Not done:** glosses with an aside in ONE package only were not read; the placement test and the games were checked through the glossary they read, not screen by screen.
