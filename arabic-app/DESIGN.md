@@ -1421,3 +1421,12 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **The circle says how far**: number = open, half ring = worked through, filled with a tick = learned. The word stands at the right of the row as well: shape and word, never colour alone.
 - **A sitting has one thing on a screen.** What was said stays covered as a block of the same width (`.dr-cov`), so nothing moves when it is uncovered. A vowel that is asked for is a dashed box at its place (`.dr-mk`).
 - **Help is a soft box, not a red one** (`.dr-box`): hint, answer, one question like it. Red is only on the option that was chosen, dashed, with «Bu değil».
+
+## v491 — Places: the deck, Games, Atölye, progress (`.page491`)
+
+- **A tab opens a place, a word opens a sheet.** A place fills the window, has its own head and nothing dark behind it; the back key goes one step up. A sheet lies over what you read and is pushed away. Never open a tab's page as a sheet, nor a word as a place.
+- **One large thing first**: a painting, a name, one line, one amber button on the dark band (`.play491`). It starts at once; it never opens another choice. Beside it at most three small rows.
+- **Then rows that move sideways** (`.row491`): a heading, «Hepsi (n)», arrows on a desk; cards of one size, the next one cut at the edge so that the row is seen to go on. Two cards need no row: two short shelves stand side by side.
+- **A card says what you do, in words a beginner has** («Kelimeyi anlamıyla eşleştir»), two lines at most. A sign is an Arabic letter or word, or a drawn icon: no emoji, no counts. What cannot be played yet has a dashed edge and says what to do first.
+- **Inside a tool**: back, name, search in one row; the input beside the answer from 1100 px, above it on a phone.
+- **The end of a round**: the score, what you know, what to look at again, one filled button. The other way is a link.
