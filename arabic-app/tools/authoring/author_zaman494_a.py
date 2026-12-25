@@ -29,7 +29,7 @@ if go("zaman-qalam-bi-dinar"):
         [M("الدِّينَارُ", "dinar"), J("مِنْ", "ذَهَبٍ،", "dhahab-gold", HK), M("الْقَلَمُ", "qalam", pre="wa"), J("مِنْ", "قَصَبٍ!", "qasab-ant", HK)]),
        ("The people heard, and the pens flew to him!", "İnsanlar duydu; kalemler ona uçuverdi!",
         [V("سَمِعَ", "samia"), F("النَّاسُ،", "nas"), V("طَارَتْ", "tara", pre="fa"), JP("إِلَيْهِ", "هِ", H("طَارَ", "flew"), MU), F("الْأَقْلَامُ!", "qalam")]),
-       ("He had much wealth, but time is short.", "Onun malı çoktu; ama vakit azdır.",
+       ("He had much wealth, but time is short.", "Malı çoktu; ama vakti azdı.",
         [JP("لَهُ", "هُ", HKM, MU), ML("مَالٌ", "mal"), A("كَثِيرٌ،", "kathir", "raf", ("مَالٌ", "wealth", "mal")), LAN(), n_("الْوَقْتَ", "waqt", "ismlakinna", "nasb"), n_("قَلِيلٌ.", "qalil", "khlakinna", "raf")]),
        ("The worth of the pen is small, and the worth of time is great.", "Kalemin değeri azdır, vaktin değeri büyüktür.",
         [M("قِيمَةُ", "qima-value", mudaf=True), I("الْقَلَمِ", "qalam"), K("قَلِيلَةٌ،", "qalil"), M("قِيمَةُ", "qima-value", pre="wa", mudaf=True), I("الْوَقْتِ", "waqt"), K("كَبِيرَةٌ.", "kabir")]),
@@ -86,7 +86,7 @@ if go("zaman-ubayd-wa-ukhtuhu"):
       chg=[("يَعِيشٍ", "يَعِيشَ")], text_title=CH2, text=[
        ("I heard ʿUbayd ibn Yaʿīsh say:", "Ubeyd b. Yaîş'in şöyle dediğini işittim:",
         [VERB("سَمِعْتُ", "samia", "mtu", note=(" — وَهُوَ عَمَّارُ بْنُ رَجَاءٍ", " — ʿAmmār ibn Rajāʾ", " — konuşan Ammâr b. Recâ")), NM("عُبَيْدَ", "ubayd-name", "maful", note=NT), BN_("nasb", UB), NM("يَعِيشَ", "yaish-name", "mi", dipt="wazn"), V("يَقُولُ:", "qala", UB, k="u", cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ", "; the clause is a ḥāl, in the seat of nasb", "; cümle hâl olarak mahallen mansûb"))]),
-       ("«For thirty years I did not eat with my own hand» — he means at night —", "«Otuz yıl oldu, kendi elimle yemek yemedim» —geceleri demek istiyor—",
+       ("«For thirty years I did not eat with my own hand» — he means at night —", "«Otuz yıl oldu, kendi elimle yemek yemedim» (geceleri demek istiyor);",
         [V("أَقَمْتُ", "aqama", "-", k="mtu", cl=MAQUL), THIRTY(H("أَقَمْتُ", "I stayed")), YEAR("سَنَةً"), MN(), V("أَكَلْتُ", "akala", "-", k="mtu", cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ مِنْ تَاءِ «أَقَمْتُ»", "; the clause is a ḥāl of the «I» of «I stayed», in the seat of nasb", "; cümle «أَقَمْتُ» fiilindeki tâdan hâl olarak mahallen mansûb")), JF("bi", "يَدِي،", "yad", H("أَكَلْتُ", "I ate"), sign="ya", enc="ي", ref=UB),
          V("يَعْنِي", "ana-mean", UB, k="uy", note=(" — وَالْكَلَامُ لِلرَّاوِي", " — the teller's own word", " — bu söz râvinindir")), JF("bi", "اللَّيْلِ؛", "layl", ("بِـ«أَكَلْتُ» مُقَدَّرَةٍ: مَا أَكَلْتُ بِيَدِي بِاللَّيْلِ", "an understood «I ate»: «I did not eat with my hand at night»", "takdir edilen «أَكَلْتُ» fiiline («geceleyin elimle yemedim»)"))]),
        ("«my sister used to put the food in my mouth while I wrote.»", "«ben yazarken lokmayı ağzıma kız kardeşim verirdi.»",

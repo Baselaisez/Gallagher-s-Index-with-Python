@@ -127,7 +127,7 @@ if go("zaman-nass-ibn-al-jawzi"):
         [V("أَرْصَدْتُهَا", "arsada", "-", k="mtu", pre="fa", enc="هَا", encref=("الْأَشْيَاءِ", "the things", "şeyler")), JF("li", "أَوْقَاتِ", "waqt", H("أَرْصَدْتُ", "I set aside"), mudaf=True), I("زِيَارَتِهِمْ،", "ziyara", enc="هِمْ", ref=ZW, note=ML_MAS("فَاعِلِهِ", "doer", "fâiline")),
          LILA(H("أَرْصَدْتُ", "I set aside")), V("يَضِيعَ", "daa-lose", k="usla"), F("شَيْءٌ", "shay"), J("مِنْ", "وَقْتِي.", "waqt", HA("شَيْءٌ"), sign="ya", enc="ي", ref=JZ)])],
       page="58", vow="none", vnew=V_,
-      hoca=[("section 741 itself (p. 241) prints «أعمالًا تمنع من المحادثة», «tasks that keep one from talk», and «من المستعد للقائهم»; the introduction of the same print (p. 13) and Abū Ghudda have «لا تمنع» and «من الاستعداد»: which is the author's own?", "aynı baskının 741. bölümünde (s. 241) «أعمالًا تمنع من المحادثة», yani «konuşmaktan alıkoyan işler» ve «من المستعد للقائهم» yazılıdır; mukaddimede (s. 13) ve Ebû Gudde'de «لا تمنع» ile «من الاستعداد» vardır: müellifin sözü hangisidir?")],
+      hoca=[("section 741 itself (p. 241) prints «أعمالًا تمنع من المحادثة», «tasks that keep one from talk», and «من المستعد للقائهم»; the introduction of the same print (p. 13) and Abū Ghudda have «لا تمنع» and «من الاستعداد»: we ask which is the author's own", "aynı baskının 741. bölümünde (s. 241) «أعمالًا تمنع من المحادثة», yani «konuşmaktan alıkoyan işler» ve «من المستعد للقائهم» yazılıdır; mukaddimede (s. 13) ve Ebû Gudde'de «لا تمنع» ile «من الاستعداد» vardır: müellifin sözünün hangisi olduğunu soruyoruz")],
       new={**DAFTAR,
            "muhadatha": NN("مُحَادَثَة", "ح د ث", "talking together, conversation (maṣdar of حَادَثَ, Form III)", "karşılıklı konuşma, sohbet (حَادَثَ'nin masdarı, müfâale bâbı)", 4),
            "istidad": NN("اِسْتِعْدَاد", "ع د د", "getting ready, readiness (maṣdar of اِسْتَعَدَّ, Form X)", "hazırlanma, hazırlık (اِسْتَعَدَّ'nin masdarı, istif'âl bâbı)", 4),
@@ -144,7 +144,7 @@ IBR = lambda full, role, case=None, **kw: NM(full, "ibrahim", role, case, dipt="
 AZIM = ("the Mighty; here in the name ʿAbd al-ʿAẓīm (al-Mundhirī, d. 656 AH)", "azametli, yüce; burada Abdülazîm (el-Münzirî, ö. 656) adında")
 def LIT(p="."): return [O("ضَوْءَ", "daw", mudaf=True), I("السِّرَاجِ" + p, "siraj")]
 if go("zaman-al-siraj-fi-al-layl"):
-    LAYLATAN = lambda: Z("لَيْلَةً", "layla", H("اسْتَيْقَظَ", "woke"), mudaf=False)
+    LAYLATAN = lambda c="": Z("لَيْلَةً" + c, "layla", H("اسْتَيْقَظَ", "woke"), mudaf=False)
     retell("zaman-al-siraj-fi-al-layl", 2, {"ar": "السِّرَاجُ فِي اللَّيْلِ", "en": "The lamp in the night", "tr": "Gecedeki kandil"},
       {"ar": "جَارُ الْعَالِمِ عَبْدِ الْعَظِيمِ", "en": "The neighbour of ʿAbd al-ʿAẓīm", "tr": "Âlim Abdülazîm'in komşusu"},
       "bustan", ("ص ٧٩-٨٠", "pp. 79-80", "s. 79-80"),
@@ -155,10 +155,10 @@ if go("zaman-al-siraj-fi-al-layl"):
        ("His house was above the scholar's house, in a school in Cairo.", "Evi, Kahire'de bir medresede, âlimin evinin üstündeydi.",
         [M("بَيْتُهُ", "bayt", enc="هُ", ref=IB), Z("فَوْقَ", "fawqa", HK), I("بَيْتِ", "bayt", mudaf=True), I("الْعَالِمِ،", "alim-scholar"), J("فِي", "مَدْرَسَةٍ", "madrasa", ("بِمَحْذُوفٍ خَبَرٍ ثَانٍ", "an omitted second predicate", "mahzûf ikinci habere")), JF("bi", "الْقَاهِرَةِ.", "qahira", HA("مَدْرَسَةٍ"), pos="propn")]),
        ("One night Ibrāhīm woke up and saw the light of the lamp in the scholar's house.", "Bir gece İbrâhim uyandı; âlimin evinde kandilin ışığını gördü.",
-        [V("اسْتَيْقَظَ", "istayqaza"), IBR("إِبْرَاهِيمُ", "fail"), LAYLATAN(), V("رَأَى", "raa", IB, pre="fa"), LIT(""), J("فِي", "بَيْتِ", "bayt", H("رَأَى", "saw"), mudaf=True), I("الْعَالِمِ.", "alim-scholar")]),
+        [V("اسْتَيْقَظَ", "istayqaza"), IBR("إِبْرَاهِيمُ", "fail"), LAYLATAN("،"), V("رَأَى", "raa", IB, pre="fa"), LIT(""), J("فِي", "بَيْتِ", "bayt", H("رَأَى", "saw"), mudaf=True), I("الْعَالِمِ.", "alim-scholar")]),
        ("He woke up another night and saw the light of the lamp!", "Başka bir gece uyandı; yine kandilin ışığını gördü!",
         [V("اسْتَيْقَظَ", "istayqaza", IB, pre="wa"), LAYLATAN(), A("أُخْرَى،", "ukhra", "nasb", ("لَيْلَةً", "a night", "gece"), sign="maq", dipt="alif"), V("رَأَى", "raa", IB, pre="fa"), LIT("!")]),
-       ("Does this scholar sleep?", "Bu âlim uyur mu ki?",
+       ("Does this scholar ever sleep?", "Bu âlim hiç uyur mu?",
         [HAL_(), V("يَنَامُ", "nama", k="u"), ISHARA_T("هَذَا", "hadha", "فِي مَحَلِّ رَفْعٍ فَاعِلٌ", "in the seat of raf' as the doer", "fâil olarak mahallen merfû", g=["fail"]), n_("الْعَالِمُ؟", "alim-scholar", "badal", "raf", of=("هَذَا", "this", "bu"))]),
        ("Twelve years passed, and the lamp was in his house!", "On iki yıl geçti; kandil hep evindeydi!",
         [V("مَرَّتِ", "marra", k="mt"), TWELVE_F("اثْنَتَا", "fail", "raf"), n_("سَنَةً،", "sana", "tamyiz", "nasb"), HALIYA(M("السِّرَاجُ", "siraj", pre="wa")), J("فِي", "بَيْتِهِ!", "bayt", HK, enc="هِ", ref=AZ)]),
