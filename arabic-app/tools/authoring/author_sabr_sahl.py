@@ -89,7 +89,7 @@ E["sabr-al-bukhari-wa-al-siraj-sahl"] = dict(level=2, book=TB, where=("ج ٢، �
   [V("أَسْرَجَ", "asraja", BU, pre="wa"), O("السِّرَاجَ", "siraj"), JF("bi", "يَدِهِ.", "yad", H("أَسْرَجَ", "lit"), enc="هِ", ref=BU)]),
  ("He took out some ḥadīths and put a mark on them.", "Hadisler çıkarıp üzerlerine bir işaret koydu.",
   [V("أَخْرَجَ", "akhraja", BU, pre="wa"), O("أَحَادِيثَ،", "hadith", dipt="muntaha"), V("وَضَعَ", "wadaa", BU, pre="wa"), JP("عَلَيْهَا", "هَا", H("وَضَعَ", "put"), HDS), O("عَلَامَةً.", "alama")]),
- ("Then he laid down his head.", "Sonra başını yere koydu.", [THUMMA(), V("وَضَعَ", "wadaa", BU), O("رَأْسَهُ.", "ras", enc="هُ", ref=BU)]),
+ ("Then he laid down his head.", "Sonra başını koyup yattı.", [THUMMA(), V("وَضَعَ", "wadaa", BU), O("رَأْسَهُ.", "ras", enc="هُ", ref=BU)]),
  ("Then he got up again!", "Sonra tekrar kalktı!", [THUMMA(), V("قَامَ", "qama", BU), n_("مَرَّةً", "marra-once", "nmm"), A("ثَانِيَةً!", "thani", "nasb", ("مَرَّةً", "a time", "kere"))]),
  ("In one night he got up fifteen times, or up to twenty!", "Bir gecede on beş kere, hatta yirmi kereye kadar kalktı!",
   [V("قَامَ", "qama", BU, pre="wa"), J("فِي", "لَيْلَةٍ", "layla", H("قَامَ", "got up")), A("وَاحِدَةٍ", "wahid", "jarr", ("لَيْلَةٍ", "a night", "gece")), NUM_TEEN("خَمْسَ", "khams", "خَمْسَ عَشْرَةَ", ("فِي مَحَلِّ نَصْبٍ نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ لِـ«قَامَ»", "in the seat of nasb, standing for the absolute object of «got up»", "«kāme»nin mef'ûl-i mutlakının nâibi, mahallen mansûb"), "fifteen", "on beş"), n_("مَرَّةً،", "marra-once", "tamyiz"), J("إِلَى", "عِشْرِينَ", "ishrun", H("قَامَ", "got up"), sign="bn"), n_("مَرَّةً!", "marra-once", "tamyiz")]),
