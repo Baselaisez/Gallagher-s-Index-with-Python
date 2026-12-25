@@ -619,7 +619,17 @@ def load_first379():
     if not p.exists():
         return None
     d = json.loads(p.read_text(encoding="utf-8"))
-    return json.dumps({k: d[k] for k in ("v", "words", "dem", "forms", "steps")}, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps({k: d[k] for k in ("v", "words", "dem", "fresh", "was", "lines", "forms", "steps")}, ensure_ascii=False, separators=(",", ":"))
+
+
+def load_kitab493():
+    """(v493-KIT) content/kitab493.json, the small book: read by tools/kitab493.py first (a page under 90 % known words stops the build), its pages' figures printed; ONE JSON string, parsed when the book is opened."""
+    import kitab493
+    B, D, bad, rows = kitab493.check(); print("  my first book:\n" + kitab493.pages(rows))
+    if bad: raise SystemExit("kitab493: " + "; ".join(bad))
+    pg = [dict({k: p[k] for k in ("step", "new", "note", "lines") if k in p}, pct=round(r[4])) for p, r in zip(B["pages"], rows)]
+    st = D["steps"][0]["end"]["st"]; first = next(x[2] for x in kitab493.ranking(D, B) if x[0] == st)
+    return json.dumps({"title": B["title"], "words": B["words"], "forms": B["forms"], "pages": pg, "first": {"st": st, "pct": round(first["all"])}}, ensure_ascii=False, separators=(",", ":"))
 
 
 def load_like379():
@@ -817,7 +827,7 @@ def main():
         # (v376-GAM) the masʾala maps of the worship chapters — one lazy string (the last body slice on the hosted copy), read by Masala378
         js("MASALA378", load_masala378()),
         # (v379-BEG) the beginners' first steps — one lazy string (the last body slice on the hosted copy), read by Ilk379
-        js("FIRST379", load_first379()),
+        js("FIRST379", load_first379()), js("KITAB493", load_kitab493()),   # (v493-KIT) the small book beside the steps
         js("VERSE379", (ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8")),   # (v379-BEG) sentences that hold a verse: ids
         js("LIKE379", load_like379()),   # (v379-BAL)
         js("LESSIDX491", load_lessons491(True)), js("LESSONS491", load_lessons491()),   # (v491-DRS) the road's index · the sittings
