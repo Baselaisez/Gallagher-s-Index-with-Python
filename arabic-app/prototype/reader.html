@@ -4073,6 +4073,30 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 /* ==== v491-DRS BEGIN · the lessons: the road, a sitting, the written word (CLAUDE.md «v491-DRS»). The frame, the dock and the options are v379-BEG's. */
 .il-wr { display: flex; gap: var(--s2); margin: var(--s4) 0 0; } .il-wr input { flex: 1; min-width: 0; min-height: 56px; box-sizing: border-box; padding: 0 var(--s4); border: 2px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 1.7rem/1.6 var(--ar-font); } .il-wr input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .il-wr .btn { flex: none; min-height: 56px; }
 .il-you { margin: var(--s2) 0 0; text-align: center; font-size: var(--t-md); line-height: 1.6; color: var(--ink-soft); } .il-st .il-hook { padding-top: var(--s3); border-top: 1px solid var(--line); font-weight: 600; } .il-st .il-tell { font-size: var(--t-md); } .il-st .il-gl { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+/* the tabs, the road */
+.tabs.dr-tabs { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 0 var(--s4); padding: var(--s1); border-radius: var(--r-md); background: var(--sf2); } .tabs.dr-tabs button { min-width: 104px; min-height: var(--tap); margin: 0; padding: 0 var(--s4); border: 0; border-radius: calc(var(--r-md) - 3px); background: none; box-shadow: none; color: var(--ink-soft); font: 600 var(--t-md)/1.2 var(--ui-font); } .tabs.dr-tabs button.on { background: var(--panel); color: var(--accent); box-shadow: var(--e1), inset 0 0 0 1px var(--accent); }
+.dr-here { position: relative; width: fit-content; margin: calc(-1 * var(--s2)) 0 var(--s4) 112px; padding: var(--s1) var(--s3); border-radius: var(--r-sm); background: var(--accent-soft); color: var(--ink); font: 500 var(--t-sm)/1.5 var(--ui-font); } .dr-here::before { content: ""; position: absolute; top: -6px; inset-inline-start: 44px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--accent-soft); }
+.sheet-inner > .dr-road:first-child { max-width: none; } .dr-road { font-family: var(--ui-font); } .dr-road [lang="ar"], .dr491 [lang="ar"] { font-family: var(--ar-font); } .dr-road :is(p, small, span, button) > [lang="ar"] { font-size: 1.3em; line-height: 1.5; font-weight: 400; color: inherit; }
+.dr-now { padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: color-mix(in srgb, var(--sf2) 35%, var(--panel)); } .dr-top { display: flex; align-items: center; gap: var(--s4); } .dr-top h3 { margin: 0; font: 600 var(--t-lg)/1.3 var(--ui-font); } .dr-top p { margin: var(--s1) 0 0; font-size: var(--t-sm); line-height: 1.45; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.dr-pic { flex: none; width: 84px; height: 84px; border-radius: var(--r-md); background-size: cover; background-position: center; background-color: var(--sf2); } .dr-now .dr-lead { margin: var(--s3) 0; font-size: var(--t-md); line-height: 1.55; color: var(--ink); } .dr-now .btn { width: 100%; min-height: 52px; } .dr-now .dr-min { margin: var(--s2) 0 0; font-size: var(--t-sm); color: var(--ink-soft); }
+.dr-part { margin-top: var(--s6); } .dr-part h4 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin: 0; padding-bottom: var(--s2); font: 600 var(--t-md)/1.4 var(--ui-font); color: var(--ink); } .dr-part h4 small { flex: none; font: 500 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.dr-path.il-path { margin: 0; } .dr-path.il-path button { min-height: 64px; padding: var(--s2) 0; } .dr-path.il-path b { font-weight: 600; } .dr-path .il-t > small [lang="ar"] { font-size: 1.3em; } .dr-path i { font-variant-numeric: tabular-nums; } .dr-path i [lang="ar"] { font-size: 1.25rem; line-height: 1; } .dr-path em svg { width: 18px; height: 18px; } .il-path .half i { border-color: transparent; color: var(--accent); background: linear-gradient(var(--panel), var(--panel)) padding-box, conic-gradient(var(--accent) 50%, var(--line) 0) border-box; }
+.dr-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid var(--line); color: var(--accent); font: 600 var(--t-md)/1.4 var(--ui-font); cursor: pointer; list-style: none; } .dr-more summary::-webkit-details-marker { display: none; } .dr-more summary svg { width: 18px; height: 18px; transform: rotate(90deg); } .dr-more[open] summary svg { transform: rotate(-90deg); } .dr-mine { margin: var(--s5) 0 0; font: 400 var(--t-sm)/1.5 var(--ui-font); color: var(--ink-soft); }
+/* a sitting */
+.dr-page { display: grid; gap: var(--s4); } .dr-ar { margin: 0; font: 400 1.75rem/1.2 var(--ar-font); color: var(--ink); } .dr-s:not(.now) .dr-ar { font-size: 1.5rem; } .dr-w { min-height: var(--tap); min-width: 30px; margin: 0; padding: 0 .1em; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; line-height: 1.6; cursor: pointer; } .dr-w.on { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
+.dr-m, .dr-g { margin: var(--s1) 0 0; font-size: var(--t-md); line-height: 1.5; color: var(--ink); } .dr-m { width: fit-content; padding: var(--s1) var(--s3); border-radius: var(--r-sm); background: var(--accent-soft); } .dr-m [lang="ar"] { margin-right: var(--s2); font-size: 1.35em; } .dr-g { color: var(--ink-soft); }
+.dr-q { align-self: flex-start; min-height: var(--tap); margin: var(--s3) 0 0; padding: 0; border: 0; background: none; color: color-mix(in srgb, var(--accent) 88%, var(--ink)); font: 500 var(--t-sm)/1.4 var(--ui-font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.dr-f { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font: 400 2.3rem/1.7 var(--ar-font); color: var(--ink); } .dr-f > span { white-space: nowrap; } .dr-f.many { gap: 0 var(--s4); font-size: 1.75rem; } .dr-f.pairs { flex-direction: column; align-items: center; gap: 0; } .dr-f .il-new, .dr491 .il-w .il-new { color: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
+.dr-cov { color: transparent; border-radius: var(--r-sm); background: var(--sf2); box-shadow: inset 0 -2px 0 var(--line); user-select: none; } .dr491 .dr-t.cov > [lang="ar"] { color: transparent; border-radius: var(--r-sm); background: var(--sf2); } .dr-t { margin: var(--s4) 0 0; font-size: var(--t-md); line-height: 1.6; color: var(--ink); } .dr491 :is(.dr-t, .dr-lead, .dr-box p, .dr-st p, .il-n) > [lang="ar"] { font-size: 1.35em; line-height: 1.5; }
+.dr-tab { list-style: none; margin: var(--s3) 0 0; padding: 0; } .dr-tab li { display: flex; align-items: center; gap: var(--s4); min-height: 46px; border-bottom: 1px solid var(--line); direction: rtl; } .dr-tab i { flex: none; width: 1.4em; font: 500 var(--t-sm)/1 var(--ui-font); color: var(--ink-soft); font-variant-numeric: tabular-nums; } .dr-tab [lang="ar"] { font-size: 1.6rem; line-height: 1.6; } .dr-tab .now [lang="ar"] { color: color-mix(in srgb, var(--accent) 85%, var(--ink)); } .dr-line { width: 5em; border-bottom: 2px dashed var(--line); } .dr-ord li { min-height: 42px; } .dr-chips.opts button.dr-hl { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.dr491 .il-w.dr-long { font-size: 1.85rem; line-height: 1.9; } .dr491 .il-w .il-gap { min-width: 1.8em; } .dr-mk { display: inline-block; width: .5em; height: .5em; margin-inline-start: .06em; border: 2px dashed var(--ink-soft); border-radius: 3px; vertical-align: 1em; }
+.dr-who { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); margin: 0; } .dr-who span { display: grid; justify-items: center; } .dr-who b { font: 400 1.9rem/1.6 var(--ar-font); color: var(--ink); } .dr-who small { max-width: 9em; text-align: center; font: 400 var(--t-sm)/1.35 var(--ui-font); color: var(--ink-soft); }
+.dr491 .opts.il-tx button > [lang="ar"] { margin-inline-start: var(--s2); font-size: 1.3em; font-weight: 400; } .dr491 .opts.il-three:not(.il-tx) button { font-size: 1.7rem; }
+.dr-box { margin: var(--s4) 0 0; padding: var(--s3) var(--s4); border-radius: var(--r-md); background: var(--accent-soft); font-size: var(--t-md); line-height: 1.55; color: var(--ink); } .dr-box:focus { outline: none; } .dr-box > b { font-size: var(--t-sm); } .dr-box p { margin: 0; } .dr-bh { display: flex; justify-content: space-between; gap: var(--s3); } .dr-bh small, .dr-ask small { font-size: var(--t-sm); color: var(--ink-soft); } .dr-box .dr-ask { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); font-weight: 600; } .dr-ask small { display: block; font-weight: 400; } .dr-box .il-w { font-size: 2rem; }
+.dr-res { display: flex; align-items: flex-start; gap: var(--s2); margin: 0 0 var(--s3); font-size: var(--t-md); line-height: 1.55; } .dr-res svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--ok); } .dr-st { margin: var(--s4) 0 0; } .dr-st h4 { margin: 0 0 var(--s1); font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); } .dr-st p { margin: 0; font-size: var(--t-md); line-height: 1.6; color: var(--ink); } .dr-st .dr-sm { margin-top: var(--s2); font-size: var(--t-sm); color: var(--ink-soft); }
+.dr-names { list-style: none; margin: 0; padding: 0; } .dr-names li { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 44px; border-bottom: 1px solid var(--line); font-size: var(--t-md); line-height: 1.45; } .dr-names b { flex: none; max-width: 50%; text-align: end; font: 400 1.35rem/1.6 var(--ar-font); } .dr-names span > [lang="ar"] { font-size: 1.3em; }
+/* the ring of a right answer on an option as wide as the sheet: narrower, so that it leaves no sideways scroll behind (2 px at 1440) */
+@keyframes ring491 { from { transform: scale(1); opacity: .9; } to { transform: scale(1.02, 1.3); opacity: 0; } } @media (prefers-reduced-motion: no-preference) { .fx376 .il379 .opts button.right::before { animation-name: ring491; } }
 /* ==== v491-DRS END ==== */
 </style>
 
@@ -6683,7 +6707,7 @@ window.Part491 = Part491;
    in it. They open on the code alone. A note or a catechism card reads its text in the grammar tables, a missed office (slip) asks in another sentence:
    those decks wait for the tables, or for the shelf. The full word card reads the engines, and so the whole shelf: it waits as before. */
 function codeGate491(fn, gram){ const w = gram ? "gram" : "code", ok = () => !Late374.code() && (!gram || !BODY341.g350); if (BODY341.ready() || ok()) return false; BODY341.wait(fn, undefined, "ui", w); if (Late374.on) Late374.show(); return true; }
-function deckGate491(fn){ const d = state.deck; return d.some(c => !/^(word|verb|note|qa|step)$/.test(c.type || "word")) ? bodyGate341(fn) : codeGate491(fn, d.some(c => c.type === "note" || c.type === "qa")); }
+function deckGate491(fn){ const d = state.deck; return d.some(c => !/^(word|verb|note|qa|step)$/.test(c.type || "word")) ? bodyGate341(fn) : codeGate491(fn, d.some(c => c.type === "note" || c.type === "qa" || (c.type === "step" && /^ds:/.test(c.k)) /* (v491-DRS) a sitting's card reads its text there */)); }
 if (Late374.on) { document.addEventListener("click", Late374.gate, true); document.addEventListener("keydown", Late374.gate, true); }
 function storyParsed148(st, k){ const d = Object.getOwnPropertyDescriptor(st, k || "chapters"); return !(d && d.get); }
 function chapterCount148(st){ return st.stats && typeof st.stats.chapters === "number" ? st.stats.chapters : (st.chapters || []).length; }
@@ -55286,7 +55310,8 @@ const HubLayout = {
     });
   },
 };
-function openGames(){
+function openGames(tab){
+  if (Yol491.tab(tab) === "lessons") { if (codeGate491(() => openGames("lessons"))) return; QUIZ_RESUME = null; if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; } return Ders491.road(); }   /* (v491-DRS) */
   if (Part491.gate(() => openGames())) return;   /* (v341-S) (v491-FST) */
   QUIZ_RESUME = null;
   if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
@@ -55316,7 +55341,7 @@ function openGames(){
       `${dead ? "" : (extra || "")}</button>`;
   };
   const gHead = (ar, label) => `<div class="game-group"><span class="ar" lang="ar">${ar}</span>${label}</div>`;
-  sheetInner.innerHTML = `<div class="tabs"><button class="on">${ui().games}</button></div>
+  sheetInner.innerHTML = `${Yol491.tabs("games") /* (v491-DRS) */}
     ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${Like379.hubHtml() /* (v379-BAL) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
     ${gHead("مُفْرَدَات", ui().gGroupVocab)}
     ${gCard("gMatch", "🀄", ui().match, ui().matchDesc, fadeLine)}
@@ -55916,7 +55941,7 @@ document.querySelectorAll("#uiLangSeg [data-ui]").forEach(b =>
     renderModeSeg();   // the mode labels are localized too
     document.getElementById("refOpen").textContent = ui().grammarBtn; Ul491.paint();   // (v491-DSA)
 document.getElementById("conjOpen").textContent = ui().conjBtn; { const rt = document.getElementById("roleToggle"); if (rt) { rt.setAttribute("aria-label", ui().readCtrlPaint); rt.setAttribute("aria-pressed", String(!!state.roles)); } }
-    document.getElementById("gamesOpen").textContent = ui().games;
+    document.getElementById("gamesOpen").textContent = ui().nav_games;
     document.getElementById("searchOpen").textContent = ui().searchBtn;
     document.getElementById("statsOpen").textContent = ui().statsBtn;
     updateStreakChip();
@@ -55934,7 +55959,7 @@ document.getElementById("statsOpen").addEventListener("click", openStats);
 document.getElementById("streakChip").addEventListener("click", openStats);
 document.getElementById("refOpen").addEventListener("click", () => openRef());
 document.getElementById("conjOpen").addEventListener("click", openAtolye);
-document.getElementById("gamesOpen").addEventListener("click", openGames);
+document.getElementById("gamesOpen").addEventListener("click", () => openGames("auto"));   /* (v491-DRS) */
 document.getElementById("searchOpen").addEventListener("click", () => openSearch(searchQuery));
 
 // ---------- the thumb bar ----------
@@ -55945,7 +55970,7 @@ document.getElementById("searchOpen").addEventListener("click", () => openSearch
 const TAB_NAV = {
   library:  () => { if (CUR) renderLibrary(); else { closeSheet(); window.scrollTo({ top: 0, behavior: "smooth" }); } },
   deck:     () => openDeck(),
-  games:    () => openGames(),
+  games:    () => openGames("auto"),   /* (v491-DRS) */
   atolye:   () => openAtolye(),
   progress: () => openStats(),
 };
@@ -56020,7 +56045,7 @@ document.querySelectorAll("#speedSeg [data-rate]").forEach(x => x.classList.togg
 document.querySelectorAll(".controls .seg [data-layer]").forEach(x => x.classList.toggle("on", x.dataset.layer === state.layer));
 document.getElementById("refOpen").textContent = ui().grammarBtn; Ul491.paint();   // (v491-DSA)
 document.getElementById("conjOpen").textContent = ui().conjBtn; { const rt = document.getElementById("roleToggle"); if (rt) { rt.setAttribute("aria-label", ui().readCtrlPaint); rt.setAttribute("aria-pressed", String(!!state.roles)); } }
-document.getElementById("gamesOpen").textContent = ui().games;
+document.getElementById("gamesOpen").textContent = ui().nav_games;
     document.getElementById("searchOpen").textContent = ui().searchBtn;
     document.getElementById("statsOpen").textContent = ui().statsBtn;
     updateStreakChip();
@@ -56071,6 +56096,7 @@ class IconSet {
     trophy:   { o: "M7 4h10v5a5 5 0 0 1-10 0z M7 6H4a3 3 0 0 0 3 3 M17 6h3a3 3 0 0 1-3 3 M12 14v4 M8 21h8 M9 18h6", f: "M6 3h12v6a6 6 0 0 1-5 5.9V18h3v3H8v-3h3v-3.1A6 6 0 0 1 6 9zm-2 2h2v3.5A3.5 3.5 0 0 1 2.5 5zm16 0h2a3.5 3.5 0 0 1-3.5 3.5V5z" },
     shield:   { o: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", f: "M12 2l9 3.3V12c0 5.5-3.9 8.9-9 10-5.1-1.1-9-4.5-9-10V5.3z" },
     star:     { o: "M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z", f: "M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2 1.2-6.8-5-4.9 6.9-1z" },
+    lessons:  { o: "M3 4.5c3.4 0 6.6.6 9 2.3 2.4-1.7 5.6-2.3 9-2.3v7c-3.4 0-6.6.6-9 2.3-2.4-1.7-5.6-2.3-9-2.3z M12 6.8v7 M6.5 21 14 14.2 M17.5 21 10 14.2", f: "M3 4c3.4 0 6.6.6 9 2.3C14.4 4.6 17.6 4 21 4v8.2c-3.1 0-5.8.5-7.9 1.7l4.9 4.5-1.5 1.6L12 15.9 7.5 20 6 18.4l4.9-4.5C8.8 12.7 6.1 12.2 3 12.2z" },   /* (v491-DRS) an open book on its stand (rahle) */
     book:     { o: "M5 4h5a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5z M19 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z", f: "M4 3h6a3 3 0 0 1 2 .8A3 3 0 0 1 14 3h6v16h-6a2 2 0 0 0-1.5.7l-.5.5-.5-.5A2 2 0 0 0 10 19H4z" },
     gift:     { o: "M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0", f: "M3 7h7.3C8.2 6 8 3.5 10 3c1 0 1.7 1.3 2 2.8C12.3 4.3 13 3 14 3c2 .5 1.8 3 .7 4H21v3H3zm1 4h7v9H4zm9 0h7v9h-7z" },
     close:    { o: "M6 6l12 12 M18 6 6 18", f: null },
@@ -56091,7 +56117,7 @@ class IconSet {
   // both states in one span; CSS shows one — the tab bar's pill rule
   static pair(name){ return this.svg(name, false) + this.svg(name, true); }
   static fillTabbar(){
-    document.querySelectorAll("#tabbar .tb-i[data-ic]").forEach(el => { el.innerHTML = IconSet.pair(el.dataset.ic); });
+    document.querySelectorAll("#tabbar .tb-i[data-ic]").forEach(el => { el.innerHTML = IconSet.pair(DERS_NAV491 && el.dataset.ic === "games" ? "lessons" : el.dataset.ic); });   /* (v491-DRS) */
   }
 }
 // The four themes: the paper the app shipped with, and the three the design package drew. The preview colours
@@ -56231,7 +56257,7 @@ function hubTaskHtml(){
 function bindHubTask(){
   Quest376.bind();   /* (v376-GAM) */
   Ilk379.hubBind();   /* (v379-BEG) */
-  Like379.hubBind();   /* (v379-BAL) */
+  Like379.hubBind(); Yol491.bind();   /* (v379-BAL) (v491-DRS) */
   const b = document.getElementById("hubReco");
   if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) g.click(); });
 }
@@ -56252,6 +56278,39 @@ const Adim379 = {
   due(rd){ if (state.myLevel !== 1 || (rd && rd.cont)) return 0; const d = this.done(); return d.length >= this.N ? 0 : d.some(x => x && x.d === todayKey()) ? 1 : 2; },
   go(){ LESSON = null; Late374.need(() => Ilk379.go()); },
 };
+/* ==== v491-DRS BEGIN (core) · the lessons' tab: which of the two tabs opens, and what is due next. The road itself and the sittings are late code (Ders491).
+   The third button of the bar opens one sheet with two tabs, the lessons and the games. DERS_NAV491 IS THE ONE SWITCH: false gives the button its old name
+   and icon back and opens the games first; the tabs stay. The learner's own record stands under one key, `qissa-ders491`:
+   { tab, <sitting>: { first: best of 6 at the first try without help, helped: answers that needed help in the last round, n: rounds, d: day of the last round,
+   second: best of 4 with other words, d2: its day } }. */
+const DERS_NAV491 = true;
+const Yol491 = {
+  KEY: "qissa-ders491", here: false,
+  OK: 5, OF: 6, OK2: 3, OF2: 4, WAIT: 2,   // «worked through»: 5 of 6 right at the first try, without help · «learned»: 3 of 4 with other words, two days or more after the last round. A judgement of ours, no measured limit: change them here
+  load(){ try { return JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch (e) { return {}; } },
+  put(k, v){ const d = this.load(); d[k] = v; try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch (e) {} },
+  all(){ return typeof LESSIDX491 !== "undefined" && LESSIDX491 ? LESSIDX491.flatMap(u => u.sittings) : []; },
+  ago(day){ const p = String(day || "").split("-").map(Number); if (p.length !== 3) return 0; const n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(p[0], p[1] - 1, p[2])) / 864e5); },
+  worked(r){ return !!r && (r.first || 0) >= this.OK; }, learned(r){ return this.worked(r) && (r.second || 0) >= this.OK2; },
+  past(r){ return this.worked(r) || (!!r && r.n >= 2); },   // twice through and still under five: the road goes on, the sitting stays open for another day
+  again(r){ return this.worked(r) && !this.learned(r) && this.ago(r.d2 && r.d2 > r.d ? r.d2 : r.d) >= this.WAIT; },
+  // the one thing that is next: a second proof that is due, the first steps (levels 1 and 2, or whoever began them), the next sitting
+  now(){ const d = this.load(), S = this.all(), a = S.find(s => this.again(d[s.id])); if (a) return { k: "second", s: a }; const n = Adim379.done().length, lv = state.myLevel; if (n < Adim379.N && (n || !lv || lv <= 2)) return { k: "step" }; const s = S.find(s => !this.past(d[s.id])); return s ? { k: "first", s } : null; },
+  // Today's card: the sitting that is due, for whoever is on the road; one new lesson a day, a first step or a sitting
+  door(){ const d = this.load(), S = this.all(), n = this.now(), T = todayKey(); if (!n || n.k === "step") return null; if (!S.some(s => d[s.id]) && !(Adim379.done().length >= Adim379.N && (state.myLevel || 1) <= 2)) return null; return n.k === "first" && (S.some(s => (d[s.id] || {}).d === T) || Adim379.done().some(x => x && x.d === T)) ? null : n.s; },
+  go(){ LESSON = null; Late374.need(() => Ders491.go()); },
+  // THE TAB. Pressed from the bar («auto»): the tab used last; on the first visit the lessons for a learner of level 1 or 2 who has played no game, else the games. Code that opens the games gets the games.
+  tab(t){ if (t === "auto") { const s = this.load().tab; t = s || (DERS_NAV491 && (state.myLevel === 1 || state.myLevel === 2) && !Object.keys(state.elo || {}).some(a => EloModel.tried(a)) ? "lessons" : "games"); if (!s && t === "lessons") { this.here = true; this.put("tab", t); } } return t === "lessons" ? t : "games"; },
+  tabs(t){ const U = ui(), here = this.here && t === "lessons"; this.here = false; const b = (k, n) => `<button type="button" role="tab" data-dt="${k}" aria-selected="${t === k}"${t === k ? ' class="on"' : ""}>${n}</button>`; return `<div class="tabs dr-tabs" role="tablist">${b("lessons", U.dr491Les)}${b("games", U.games)}</div>${here ? `<p class="dr-here">${U.dr491Here}</p>` : ""}`; },
+  bind(){ sheetInner.querySelectorAll(".dr-tabs [data-dt]").forEach(b => b.addEventListener("click", () => { const t = b.dataset.dt; this.put("tab", t); openGames(t); const o = sheetInner.querySelector(".dr-tabs .on"); if (o) o.focus({ preventScroll: true }); })); },
+};
+Object.assign(L.en, { dr491Les: "Lessons", dr491Here: "The games are here" });
+Object.assign(L.tr, { dr491Les: "Dersler", dr491Here: "Oyunlar burada" });
+if (DERS_NAV491) { L.en.nav_games = L.en.dr491Les; L.tr.nav_games = L.tr.dr491Les;
+  Object.assign(L.en, { g351s7T: "Lessons, games and the Atölye", g351s7B: "«Lessons» opens short lessons in order; the games stand beside them. In the Atölye (the workshop) you type your own word or sentence and see how it is built and parsed. Replay this tour from «Guide» in Settings." });
+  Object.assign(L.tr, { g351s7T: "Dersler, oyunlar ve Atölye", g351s7B: "«Dersler» sırayla giden kısa dersleri açar; oyunlar yanındadır. Atölye'de kendi kelimeni ya da cümleni yazar, nasıl kurulduğunu ve i'rabını görürsün. Bu turu Ayarlar'daki «Kılavuz»dan yeniden oynatabilirsin." }); }
+document.getElementById("gamesOpen").textContent = ui().nav_games;
+/* ==== v491-DRS END (core) ==== */
 const LESSON_RECALL_N = 5;
 let LESSON = null;   // the step the card started: { step, left, a0 } — ends the step and brings the learner back to the door
 function chN(ch){ return ch ? (ch.n !== undefined ? ch.n : ch.chapter) : undefined; }
@@ -56284,10 +56343,10 @@ function lessonSave(t){ localStorage.setItem("qissa-today", JSON.stringify(t)); 
 function lessonSteps(){
   const t = rollDay(), U = ui(), arT = s => `<span lang="ar">${s.title.ar}</span>`;
   if (LESSON && LESSON.step === "strong" && !t.strong && Xp.answersToday() - (LESSON.a0 || 0) >= 4) { t.strong = 1; lessonSave(t); }
-  const rd = lessonStory();
+  const rd = lessonStory(), sit = Adim379.due(rd) ? null : Yol491.door();   /* (v491-DRS) a sitting that is due gives the card's one button its name */
   const read = { id: "read", label: U.lsRead, done: (t.chDone || 0) >= 1,
     sub: rd ? (rd.cont ? U.lsReadCont340 : U.lsReadSuggest).replace("{t}", "<bdi>" + arT(rd.st) + "</bdi>") + (rd.cont || Next378.share(rd.st) === null ? "" : " · <bdi>" + U.kn378.replace("{p}", Next378.share(rd.st)) + "</bdi>") /* (v376-GAM) */ : U.lsReadNone,   /* (v340) the continue hero names the story; the step says «continue» */
-    adim: Adim379.due(rd), run: rd ? () => { LESSON = { step: "read" }; openStory(rd.st, rd.cont); } : null };
+    adim: Adim379.due(rd) || (sit ? 2 : 0), sit: sit ? sit[state.uiLang === "tr" ? "tr" : "en"] : "" /* (v491-DRS) */, run: rd ? () => { LESSON = { step: "read" }; openStory(rd.st, rd.cont); } : null };
   const due = dueCards().length;
   const recall = !state.deck.length
     ? { id: "collect", label: U.lsCollect, sub: U.lsCollectSub, done: false, run: read.run }
@@ -56322,7 +56381,7 @@ function todayCardHtml(steps, fresh){
     </div>
     ${fresh ? `<p class="tc-first" id="tcFirst">${U.lsFirst}</p>` : ""}
     ${all ? `<div class="tc-done"><span class="goal-ring" style="--pct:100%"><span>${IconSet.svg("check", true)}</span></span><span>${U.lsDone}</span></div>`
-      : next && next.adim ? `<span class="tc-go tc-two${next.adim === 2 ? "" : " rev"}"><button class="btn${next.adim === 2 ? " primary" : ""}" id="todayAdim">${U.il379Door}</button><button class="btn${next.adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${next.id}">${U.il379Straight}</button></span>`   /* (v379-BEG) */
+      : next && next.adim ? `<span class="tc-go tc-two${next.adim === 2 ? "" : " rev"}"><button class="btn${next.adim === 2 ? " primary" : ""}" id="todayAdim">${next.sit ? escapeAttr(next.sit) : U.il379Door}</button><button class="btn${next.adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${next.id}">${U.il379Straight}</button></span>`   /* (v379-BEG) */
       : next ? `<button class="btn primary tc-go" id="todayGo" data-ls="${next.id}">${nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button>` : ""}
     <ol class="tc-steps">${steps.map((s, i) => `<li><button class="tc-step${s.done ? " done" : ""}${next === s ? " next" : ""}" data-ls="${s.id}"${s.run ? "" : " disabled"}>
       <span class="tc-i">${s.done ? IconSet.svg("check", true) : i + 1}</span><span class="tc-t"><b>${s.label}</b><small>${s.sub}</small></span></button></li>`).join("")}</ol>
@@ -56330,7 +56389,7 @@ function todayCardHtml(steps, fresh){
 }
 function bindTodayCard(steps){
   const card = document.getElementById("todayCard"); if (!card) return;
-  { const a = document.getElementById("todayAdim"); if (a) a.addEventListener("click", () => Adim379.go()); }
+  { const a = document.getElementById("todayAdim"); if (a) a.addEventListener("click", () => steps.some(s => s.sit) ? Yol491.go() : Adim379.go()); }   /* (v491-DRS) */
   card.querySelectorAll("[data-ls]").forEach(b => b.addEventListener("click", () => { const s = steps.find(x => x.id === b.dataset.ls); if (s && s.run) s.run(); }));
 }
 // a step that ends brings the learner back to the door, where the card shows the next one
@@ -61750,12 +61809,12 @@ const Door368 = {
 Door368.init();
 Object.assign(L.en, {
   lv368Count: "{n} stories · {m} read", lv368N: "{n} stories", lv368All: "See all", lv368AllS: "All", lv368Yours: "Your level", lv368Back: "Levels", sh368Back: "Library",
-  sh368Head: "Books and collections", co368Head: "Courses", co368Sub: "A book, unit by unit", len368: "{n} sentences",
+  sh368Head: "Books and collections", co368Head: "Book courses", co368Sub: "A book, unit by unit", len368: "{n} sentences",
   view368: "Library view", view368Rows: "Rows", view368List: "List", tc368More: "Show the lesson's steps", tc368Less: "Hide the lesson's steps",
 });
 Object.assign(L.tr, {
   lv368Count: "{n} hikâye · {m} okundu", lv368N: "{n} hikâye", lv368All: "Tümünü gör", lv368AllS: "Tümü", lv368Yours: "Seviyen", lv368Back: "Seviyeler", sh368Back: "Kütüphane",
-  sh368Head: "Kitaplar ve koleksiyonlar", co368Head: "Dersler", co368Sub: "Bir kitap, ünite ünite", len368: "{n} cümle",
+  sh368Head: "Kitaplar ve koleksiyonlar", co368Head: "Kitap dersleri", co368Sub: "Bir kitap, ünite ünite", len368: "{n} cümle",
   view368: "Kütüphane görünümü", view368Rows: "Satırlar", view368List: "Liste", tc368More: "Dersin adımlarını göster", tc368Less: "Dersin adımlarını gizle",
 });
 // ── v368-D END
@@ -64117,12 +64176,12 @@ const Ilk379 = {
   scene(w, far, solo){ return `<span class="il-sc ${far ? "far" : "near"}${solo ? " solo" : ""}" role="img" aria-label="${escapeAttr(ui()[far ? "il379AFar" : "il379ANear"].replace("{g}", this.gl(w)))}"><svg viewBox="0 0 120 90" aria-hidden="true">${far ? '<line x1="33" y1="77" x2="68" y2="41"/>' : '<line x1="25" y1="80" x2="45" y2="80"/>'}<circle cx="${far ? 31 : 18}" cy="80" r="6"/></svg>${this.pic(w, "", false)}</span>`; },
   big(html){ return `<p class="il-w" lang="ar" dir="rtl">${html}</p>`; },
   // from the door: straight into the next step
-  go(){ if (bodyGate341(() => this.go())) return; const nx = this.next(); if (nx) { this.play(nx.id); showSheet(); } else this.open(); },
-  open(){ if (bodyGate341(() => this.open())) return; const D = this.data(); if (!D) return; const U = ui(), l = this.lang(), d = this.load(), nx = this.next(); this.G = null; sheetInner.classList.remove("fx376");
+  go(){ if (codeGate491(() => this.go())) return; /* (v491-DRS) the steps read no story's body: the code is enough */ const nx = this.next(); if (nx) { this.play(nx.id); showSheet(); } else this.open(); },
+  open(){ if (codeGate491(() => this.open())) return; const D = this.data(); if (!D) return; const U = ui(), l = this.lang(), d = this.load(), nx = this.next(); this.G = null; sheetInner.classList.remove("fx376");
     sheetInner.innerHTML = `<section class="il379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.back2)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.il379T}<small>${U.il379Sub}</small></h3>
       <ol class="il-path">${D.steps.map((s, i) => `<li class="${d[s.id] ? "done" : s === nx ? "next" : ""}"><button type="button" data-il="${s.id}"><i aria-hidden="true">${d[s.id] ? IconSet.svg("check", true) : i + 1}</i><span class="il-t"><b>${escapeAttr(s[l])}</b><small>${this.mix(s.aim[l])}</small></span><em>${d[s.id] ? U.il379Done : U.il379Min.replace("{n}", s.min)}</em></button></li>`).join("")}</ol>
       <div class="end-foot376 one"><button class="btn primary" type="button" id="il379Go">${U.il379Start.replace("{s}", escapeAttr((nx || D.steps[0])[l]))}</button></div></section>`;
-    document.getElementById("il379Back").addEventListener("click", () => openGames()); document.getElementById("il379Go").addEventListener("click", () => this.play((nx || D.steps[0]).id));
+    document.getElementById("il379Back").addEventListener("click", () => openGames("lessons")); document.getElementById("il379Go").addEventListener("click", () => this.play((nx || D.steps[0]).id));   /* (v491-DRS) */
     sheetInner.querySelectorAll("[data-il]").forEach(b => b.addEventListener("click", () => this.play(b.dataset.il))); showSheet(); this.top("il379H"); },
   top(id){ sheet.scrollTop = 0; try { document.getElementById(id).focus({ preventScroll: true }); } catch (e) {} },
   play(id){ const st = this.data().steps.find(s => s.id === id); if (!st) return; const P = this.draw0(st), q = this.build(st, P); this.G = { st, P, q, i: 0, n: q.length, at: 0, log: [], hard: new Set(), pick: -1, o: null }; this.draw(); },
@@ -64152,12 +64211,12 @@ const Ilk379 = {
   keep(st, G){ if (!Array.isArray(state.deck)) return false; const now = Date.now(); let c = state.deck.find(x => x.type === "step" && x.k === st.id); if (c) { c.P = G.P; if (G.hard.size) ensureSrs(c).srs.due = Math.min(c.srs.due, now + DAY); persistDeck(); return G.hard.size > 0; }
     if (deckFull()) return false; c = { type: "step", k: st.id, P: G.P, lex: "ilk:" + st.id, lemma: st.ar, bare: stripAr(st.ar), gloss: { en: st.en, tr: st.tr }, srs: { due: now + DAY, ivl: 0 } }; state.deck.push(c); persistDeck(); return true; },
   Q: null,
-  card(c){ const D = this.data(), st = D && D.steps.find(s => s.id === c.k); if (!st) return null; const s = ensureSrs(c).srs, id = [c.k, s.seen || 0, s.reps, s.lapses].join("|"); if (this.Q && this.Q.id === id) return this.Q; const same = c.P && Object.keys(st.pool).every(k => Array.isArray(c.P[k]) && c.P[k].slice().sort().join() === st.pool[k].slice().sort().join());
+  card(c){ if (/^ds:/.test(c.k)) return Ders491.card(c); /* (v491-DRS) */ const D = this.data(), st = D && D.steps.find(s => s.id === c.k); if (!st) return null; const s = ensureSrs(c).srs, id = [c.k, s.seen || 0, s.reps, s.lapses].join("|"); if (this.Q && this.Q.id === id) return this.Q; const same = c.P && Object.keys(st.pool).every(k => Array.isArray(c.P[k]) && c.P[k].slice().sort().join() === st.pool[k].slice().sort().join());
     const it = shuffle(this.build(st, same ? c.P : null).filter(x => !/^(card|see|say|wr)$/.test(x.k) && !x.old && !x.ph))[0]; return it ? (this.Q = { id, st, it, o: this.opts(it), pick: -1 }) : null; },
-  cardHtml(c, n){ const q = this.card(c), U = ui(), g = this.G, done = q.pick >= 0, ok = done && !!q.o[q.pick].ok; let f, line = ""; this.G = { st: q.st }; try { f = this.face(q.it, q.o, q.pick); if (done) line = ok ? this.say(q.it) : this.mix(this.why(q.it, q.o[q.pick])); } finally { this.G = g; }
+  cardHtml(c, n){ if (/^ds:/.test(c.k)) return Ders491.cardHtml(c, n); const q = this.card(c), U = ui(), g = this.G, done = q.pick >= 0, ok = done && !!q.o[q.pick].ok; let f, line = ""; this.G = { st: q.st }; try { f = this.face(q.it, q.o, q.pick); if (done) line = ok ? this.say(q.it) : this.mix(this.why(q.it, q.o[q.pick])); } finally { this.G = g; }
     return `<section class="deck-card slip378 il379 il-card" aria-labelledby="ilCardH"><h3 id="ilCardH">${f.h}${f.tip ? `<small>${f.tip}</small>` : ""}</h3>${f.body}${done ? `<div class="sl-r" role="status"><b>${ok ? U.il379Yes : U.il379No}</b><span>${line}</span></div>` : ""}<div class="step">${U.il379T} · ${escapeAttr(q.st[this.lang()])} · ${n} ${U.due}</div></section>
       ${done ? `<div class="grade-row${ok ? "" : " one378"}">${(ok ? ["hard", "good", "easy"] : ["again"]).map(k => `<button class="btn grade ${k}" data-q="${k}"><b>${k === "again" ? U.sl378Again : U[k]}</b><i>${previewIvl(c, k)}</i></button>`).join("")}</div>` : ""}`; },
-  cardBind(){ sheetInner.querySelectorAll(".il-card [data-o]").forEach(b => b.addEventListener("click", () => { const q = this.Q; if (!q || q.pick >= 0) return; q.pick = +b.dataset.o; Joy376.feel(!!q.o[q.pick].ok, null, 1); const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); })); },
+  cardBind(){ if (sheetInner.querySelector(".dr-card")) return Ders491.cardBind(); sheetInner.querySelectorAll(".il-card [data-o]").forEach(b => b.addEventListener("click", () => { const q = this.Q; if (!q || q.pick >= 0) return; q.pick = +b.dataset.o; Joy376.feel(!!q.o[q.pick].ok, null, 1); const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); })); },
   // after a right answer: what was just read, with its meaning
   say(it){ if (it.f) { const f = this.data().forms[it.f]; return `${this.ar(f.ar)} ${escapeAttr(f[this.lang()])}`; } const x = this.data().words[it.w], s = it.far === undefined ? [x.ar, this.gl(it.w)] : [this.line(it.w, it.far), this.gls(it.w, it.far)]; return `${this.ar(s[0])} ${escapeAttr(s[1])}`; },
   bind(y){ const $ = id => document.getElementById(id), G = this.G; $("il379Back").addEventListener("click", () => this.open()); const n = $("il379Next");
@@ -64278,6 +64337,139 @@ const Like379 = {
   hubBind(){ const b = document.getElementById("lk379Hub"); if (b) b.addEventListener("click", () => this.open()); },
 };
 /* ==== v379-BAL END ==== */
+/* ==== v491-DRS BEGIN · the lessons (CLAUDE.md «v491-DRS»; content/lessons491.json → LESSONS491, written out by tools/lessons491.py; the tab's rule and the record: Yol491)
+   THE ROAD is one page: what is next with one button, then the nine first steps, the sittings in the order of the Emsile, the Binâ's one, the two book courses. Nothing on it is
+   locked. A SITTING is five to seven minutes: two questions from the day before, a page of a tale read sentence by sentence, one rule, two worked lines said aloud, six questions,
+   and what to tell one's teacher. It stands on the first steps' frame and options (Ilk379). No points, no rank, no chain of days. The words and questions are our own, waiting for a hoca. */
+Object.assign(L.en, { dr491T: "Lessons", dr491Open: "Open the lesson: {s}", dr491OpenSit: "Open the lesson", dr491Four: "Open the four questions", dr491Min: "about {n} min", dr491StepLead: "Nine short lessons, and with each a part of one story. The first part is today.", dr491SitLead: "A page of a tale, one rule from it, six questions.",
+  dr491AgainK: "Two days later", dr491Again: "Four questions with other words: do you still know it?", dr491Done: "You have been through all the lessons here. The books go on, unit by unit.", dr491More: "The next {n} lessons", dr491Rest: "All {n} lessons", dr491One: "The next lesson", dr491Books: "Book courses", dr491Mine: "The texts and questions of these lessons are ours; they wait for a teacher’s check.",
+  dr491Worked: "worked through", dr491Learned: "learned", dr491Q2: "{d}: 4 questions with other words", dr491Now: "4 questions are waiting", dr491Try: "open for another round", dr491RoadBack: "Back to the lessons",
+  dr491P0: "From the day before", dr491P1: "Read", dr491P2: "See", dr491P3: "Together", dr491P4: "Now you", dr491P5: "Other words", dr491ReadTip: "Read the sentence. Tap a word to see its meaning.", dr491Got: "I understood", dr491Mean: "Its meaning", dr491All: "Show the whole page", dr491Next: "Continue",
+  dr491Rule: "Today’s rule", dr491RuleTip: "The coloured letters make the difference.", dr491Say: "Say it with me", dr491SayTip: "Aloud, if you can.", dr491Cover: "Cover it", dr491Uncover: "Uncover", dr491SayNow: "Say it now, then uncover.", dr491Table: "Eight in a row", dr491TableTip: "Say each one first, then uncover it.", dr491Hint: "Hint", dr491Tell: "Tell me the answer", dr491No: "Not this one.", dr491Like: "One more like it",
+  dr491End: "«{s}» is finished", dr491Got1: "Right at the first try: {n} / {m}", dr491Ok1: "Worked through. In two days: four questions with other words.", dr491Low: "The first round is for getting used to it. Once more, today or tomorrow, does it good.", dr491Ok2: "Learned. The words were new and you knew the rule.", dr491Low2: "The rule is not settled yet. Read the sitting once more; in two days you are asked again.", dr491Names: "Their names in the books", dr491Teacher: "Tell your teacher", dr491Tom: "Next time", dr491Once: "Once more", dr491Enough: "That is enough for today", dr491Card: "One question of this sitting comes back tomorrow in your cards.", dr491Order: "Tap them in order.", dr491Prog: "a program, not a teacher", dr491Ustad: "Qissa Ustad" });
+Object.assign(L.tr, { dr491T: "Dersler", dr491Open: "Dersi aç: {s}", dr491OpenSit: "Dersi aç", dr491Four: "Dört soruyu aç", dr491Min: "yaklaşık {n} dk", dr491StepLead: "Dokuz kısa ders; her derste bir hikâyenin bir parçası. İlk parça bugün.", dr491SitLead: "Bir sayfa hikâye, içinden bir kaide, altı soru.",
+  dr491AgainK: "İki gün sonra", dr491Again: "Başka kelimelerle dört soru: hâlâ biliyor musun?", dr491Done: "Buradaki derslerin hepsinden geçtin. Kitaplar ünite ünite devam ediyor.", dr491More: "Sonraki {n} ders", dr491Rest: "{n} dersin hepsi", dr491One: "Sonraki ders", dr491Books: "Kitap dersleri", dr491Mine: "Bu derslerin metinleri ve soruları bizimdir; hoca kontrolü bekliyor.",
+  dr491Worked: "çalışıldı", dr491Learned: "öğrenildi", dr491Q2: "{d}: başka kelimelerle 4 soru", dr491Now: "4 soru seni bekliyor", dr491Try: "bir tur daha açık", dr491RoadBack: "Derslere dön",
+  dr491P0: "Dünden", dr491P1: "Oku", dr491P2: "Gör", dr491P3: "Birlikte", dr491P4: "Şimdi sen", dr491P5: "Başka kelimeler", dr491ReadTip: "Cümleyi oku. Kelimeye dokunursan mânâsı çıkar.", dr491Got: "Anladım", dr491Mean: "Mânâsı", dr491All: "Bütün sayfayı göster", dr491Next: "Devam",
+  dr491Rule: "Bugünün kaidesi", dr491RuleTip: "Farkı renkli harfler yapıyor.", dr491Say: "Birlikte söyleyelim", dr491SayTip: "Yapabilirsen sesli.", dr491Cover: "Kapat", dr491Uncover: "Aç", dr491SayNow: "Şimdi söyle, sonra aç.", dr491Table: "Sekizi arka arkaya", dr491TableTip: "Her birini önce söyle, sonra aç.", dr491Hint: "İpucu", dr491Tell: "Cevabı söyle", dr491No: "Bu değil.", dr491Like: "Benzeri bir soru",
+  dr491End: "«{s}» bitti", dr491Got1: "İlk denemede doğru: {n} / {m}", dr491Ok1: "Çalışıldı. İki gün sonra başka kelimelerle dört soru var.", dr491Low: "İlk tur alışmak içindir. Bugün ya da yarın bir kere daha iyi gelir.", dr491Ok2: "Öğrenildi. Kelimeler başkaydı, kaideyi bildin.", dr491Low2: "Kaide daha oturmadı. Dersi bir kere daha oku; iki gün sonra yeniden sorarız.", dr491Names: "Kitaplardaki adları", dr491Teacher: "Hocana söyle", dr491Tom: "Bir dahaki derste", dr491Once: "Bir kere daha", dr491Enough: "Bugünlük bu kadar", dr491Card: "Bu dersten bir soru yarın kartlarında yine sorulacak.", dr491Order: "Sırayla dokun.", dr491Prog: "program, hoca değil", dr491Ustad: "Kıssa Üstâdı" });
+const Ders491 = {
+  _d: undefined, G: null, Q: null, SMALL: new Set(["لَمْ", "لَمَّا", "مَا", "لَا", "لَنْ", "فَهُوَ", "وَذَاكَ"]),
+  data(){ if (this._d === undefined) { if (typeof LESSONS491 !== "string") return null; try { this._d = JSON.parse(LESSONS491); } catch (e) { this._d = null; } } return this._d; },
+  sit(id){ const D = this.data(); for (const u of D ? D.units : []) for (const s of u.sittings) if (s.id === id) return Object.assign(s, { unit: u.id }); return null; },
+  lang(){ return Ilk379.lang(); },
+  // Arabic inside a line of ours: a run with its commas («نَصَرَ، نَاصِرٌ») is ONE run, so that it is read from the right
+  mix(s){ return escapeAttr(s).replace(/[\u0621-\u065F\u0670\u0671]+(?:[،؛]? [\u0621-\u065F\u0670\u0671]+)*/g, m => `<span lang="ar" dir="rtl">${m}</span>`); },
+  $(id){ return document.getElementById(id); },
+  day(n){ const d = new Date(); d.setDate(d.getDate() + n); return new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "long" }).format(d); },
+  // ---- THE ROAD
+  road(){ const U = ui(), l = this.lang(), E = escapeAttr, F = Ilk379.data(), fd = Ilk379.load(), nx = Ilk379.next(), d = Yol491.load(), now = Yol491.now(), nF = F ? F.steps.filter(s => fd[s.id]).length : 0, tale = id => { const s = STORIES.find(x => x.id === id); return s ? s.title[l] || s.title.ar : ""; };
+    this.G = null; sheetInner.classList.remove("fx376"); const pic = id => { const st = STORIES.find(x => x.id === id), c = st ? Door369.cls(Door369.pick(st)) : ""; return c ? `<span class="dr-pic${c}" aria-hidden="true"></span>` : ""; };
+    let card, go; if (now && now.k === "step" && nx) { const i = F.steps.indexOf(nx), pv = F.steps[i - 1], e = nx.end; go = () => Ilk379.play(nx.id);
+      card = [pic(e.st), tale(e.st), `${i + 1} / ${F.steps.length}`, i && fd[pv.id] ? pv.end.hook[l] : U.dr491StepLead, U.dr491Open.replace("{s}", nx[l]), U.dr491Min.replace("{n}", nx.min)]; }
+    else if (now && now.s) { const s = now.s, two = now.k === "second"; go = () => this.play(s.id, now.k); card = [pic(s.st), s[l], two ? U.dr491AgainK : tale(s.st), two ? U.dr491Again : s.lead && Yol491.load()[this.before(s.id)] ? s.lead[l] : U.dr491SitLead, two ? U.dr491Four : U.dr491OpenSit, U.dr491Min.replace("{n}", two ? 2 : s.min)]; }
+    else { const w = Yol491.all().map(s => d[s.id]).find(r => Yol491.worked(r) && !Yol491.learned(r)), c = Door368.courses()[0]; go = () => this.book(c.id); card = [`<span class="dr-pic${Door369.cls(Door369.course(c.id))}" aria-hidden="true"></span>`, U.dr491Books, "", U.dr491Done, U.dr491Open.replace("{s}", c.name), w ? U.dr491Q2.replace("{d}", this.day(Yol491.WAIT - Yol491.ago(w.d2 && w.d2 > w.d ? w.d2 : w.d))) : ""]; }
+    const row = (at, cls, i, b, sm, em) => `<li class="${cls}"><button type="button" ${at}><i aria-hidden="true">${i}</i><span class="il-t"><b>${b}</b><small>${sm}</small></span>${em ? `<em>${em}</em>` : ""}</button></li>`, ok = IconSet.svg("check", true);
+    // of a part of the road stand the last lesson done and the next one; the others are one tap away, all open
+    const part = (name, count, rows, at, id) => { const cur = at < 0 ? [] : [at - 1, at].filter(i => i >= 0), rest = rows.filter((r, i) => !cur.includes(i)), later = at >= 0 && rows.slice(at + 1).length === rest.length;
+      return `<section class="dr-part" aria-labelledby="drH-${id}"><h4 id="drH-${id}"><span>${E(name)}</span>${count ? `<small>${count}</small>` : ""}</h4>${cur.length ? `<ol class="il-path dr-path">${cur.map(i => rows[i]).join("")}</ol>` : ""}${rest.length ? `<details class="dr-more"${rest.length === 1 && !cur.length ? " open" : ""}><summary><span>${later ? (rest.length === 1 ? U.dr491One : U.dr491More.replace("{n}", rest.length)) : U.dr491Rest.replace("{n}", rows.length)}</span>${IconSet.svg("chev", false)}</summary><ol class="il-path dr-path">${(later ? rest : rows).join("")}</ol></details>` : ""}</section>`; };
+    const steps = F ? F.steps.map((s, i) => row(`data-il="${s.id}"`, fd[s.id] ? "done" : s === nx ? "next" : "", fd[s.id] ? ok : i + 1, E(s[l]), this.mix(s.aim[l]), fd[s.id] ? "" : U.dr491Min.replace("{n}", s.min))) : [];
+    const units = LESSIDX491.map(u => { const nxt = u.sittings.findIndex(s => !Yol491.past(d[s.id])), n = u.sittings.filter(s => Yol491.worked(d[s.id])).length;
+      return part(u[l], `${n} / ${u.sittings.length}`, u.sittings.map((s, i) => { const r = d[s.id], w = Yol491.worked(r), k = Yol491.learned(r); return row(`data-ds="${s.id}"`, k ? "done" : w ? "half" : now && now.s && now.s.id === s.id ? "next" : "", k ? ok : i + 1, E(s[l]), w && !k ? (Yol491.again(r) ? U.dr491Now : U.dr491Q2.replace("{d}", this.day(Yol491.WAIT - Yol491.ago(r.d2 && r.d2 > r.d ? r.d2 : r.d)))) : E(tale(s.st)), k ? U.dr491Learned : w ? U.dr491Worked : r ? U.dr491Try : U.dr491Min.replace("{n}", s.min)); }), nxt, u.id); });
+    const books = Door368.courses().map(c => row(`data-bk="${c.id}"`, "", `<span lang="ar">${c.id === "izhar" ? "إ" : "أ"}</span>`, E(c.name), E(c.sub), IconSet.svg("chev", false)));
+    sheetInner.innerHTML = `<div class="dr-road">${Yol491.tabs("lessons")}<section class="dr-now" aria-labelledby="drNow"><div class="dr-top">${card[0]}<div><h3 id="drNow">${E(card[1])}</h3>${card[2] ? `<p>${E(card[2])}</p>` : ""}</div></div><p class="dr-lead">${this.mix(card[3])}</p><button class="btn primary" type="button" id="drGo">${this.mix(card[4])}</button>${card[5] ? `<p class="dr-min">${E(card[5])}</p>` : ""}</section>
+      ${F ? part(U.il379T, `${nF} / ${F.steps.length}`, steps, nx ? F.steps.indexOf(nx) : -1, "first") : ""}${units.join("")}<section class="dr-part" aria-labelledby="drH-books"><h4 id="drH-books"><span>${U.dr491Books}</span></h4><ol class="il-path dr-path">${books.join("")}</ol></section><p class="dr-mine">${U.dr491Mine}</p></div>`;
+    Yol491.bind(); this.$("drGo").addEventListener("click", go); sheetInner.querySelectorAll("[data-il]").forEach(b => b.addEventListener("click", () => Ilk379.play(b.dataset.il))); sheetInner.querySelectorAll("[data-ds]").forEach(b => b.addEventListener("click", () => this.play(b.dataset.ds, Yol491.again(d[b.dataset.ds]) ? "second" : "first")));
+    sheetInner.querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => this.book(b.dataset.bk))); showSheet(); sheet.scrollTop = 0; },
+  before(id){ const S = Yol491.all(); return (S[S.findIndex(s => s.id === id) - 1] || {}).id; },
+  book(id){ if (id === "izhar") Izhar351.open(); else Alfiyya358.open(); },
+  go(){ const n = Yol491.now(); if (n && n.s) this.play(n.s.id, n.k); else openGames("lessons"); },
+  // ---- A SITTING. kind: «first», the whole of it; «second», four questions of the same rule on other words
+  play(id, kind){ if (codeGate491(() => this.play(id, kind), true)) return; const s = this.sit(id); if (!s) return; const q = [], p = this.before(id), r = Yol491.load()[p]; if (kind === "second") s.second.forEach(x => q.push({ t: "q", q: x, real: 1 }));
+    else { if (r && Yol491.ago(r.d) >= 1) s.recall.forEach(x => q.push({ t: "q", q: x })); q.push({ t: "tale" }, { t: "rule" }, ...s.worked.map(w => ({ t: "work", w }))); if (s.table) q.push({ t: "table" }); s.qs.forEach(x => q.push({ t: "q", q: x, real: 1 })); }
+    this.G = { s, kind: kind || "first", q, i: 0, v: {}, log: [] }; this.draw(); showSheet(); this.top(); },
+  top(){ sheet.scrollTop = 0; try { this.$("il379H").focus({ preventScroll: true }); } catch (e) {} },
+  next(){ const G = this.G; G.i++; G.v = {}; this.draw(); this.top(); },
+  draw(keep){ const G = this.G, x = G.q[G.i]; if (!x) return this.end(); const y = sheet.scrollTop; this[{ tale: "drawTale", rule: "drawRule", work: "drawWork", table: "drawTable", q: "drawQ" }[x.t]](x); if (keep) sheet.scrollTop = y; },
+  frame(part, h, small, body, foot, fx){ const G = this.G, l = this.lang(); sheetInner.innerHTML = Ilk379.frame.call({ G: { st: { [l]: `${G.s[l]} · ${part}` }, n: G.q.length, at: G.i }, lang: () => l }, body, foot, h, small); sheetInner.firstElementChild.classList.add("dr491"); sheetInner.classList.toggle("fx376", !!fx && Fx376.get().fx);
+    const b = this.$("il379Back"); b.setAttribute("aria-label", ui().dr491RoadBack); b.addEventListener("click", () => openGames("lessons")); },
+  foot(a, b){ return `<div class="end-foot376${b ? "" : " one"}">${a ? `<button class="btn primary" type="button" id="drGo">${a}</button>` : ""}${b ? `<button class="btn" type="button" id="drB">${b}</button>` : ""}</div>`; },
+  on(id, f){ const b = this.$(id); if (b) b.addEventListener("click", f); },
+  // OKU: one sentence at a time; a word tapped says its meaning under its own sentence
+  drawTale(){ const G = this.G, U = ui(), l = this.lang(), T0 = G.s.tale, S = T0.sens, v = G.v; v.n = v.n || 1; v.tr = v.tr || new Set(); const last = v.n >= S.length, st = STORIES.find(s => s.id === T0.st), w = v.w && S[v.w[0]].w[v.w[1]];
+    this.frame(U.dr491P1, escapeAttr((st && (st.title[l] || st.title.ar)) || G.s[l]), U.dr491ReadTip, `<div class="dr-page">${S.slice(0, v.n).map((s, i) => `<div class="dr-s${i === v.n - 1 && !v.all ? " now" : ""}" data-s="${i}"><p class="dr-ar" lang="ar" dir="rtl">${s.w.map((x, j) => `<button type="button" class="dr-w${v.w && v.w[0] === i && v.w[1] === j ? " on" : ""}" data-w="${i}.${j}">${x[0]}</button>`).join(" ")}</p>
+      ${w && v.w[0] === i ? `<p class="dr-m" role="status"><span lang="ar" dir="rtl">${w[0].replace(/[^\u0621-\u0670]+$/, "")}</span> ${escapeAttr(l === "tr" ? w[1] : w[2])}</p>` : ""}${v.tr.has(i) ? `<p class="dr-g">${escapeAttr(s[l])}</p>` : ""}</div>`).join("")}</div>${last ? "" : `<button class="dr-q" type="button" id="drAll">${U.dr491All}</button>`}`, this.foot(last ? U.dr491Next : U.dr491Got, U.dr491Mean));
+    const re = id => { this.draw(true); const b = id && this.$(id); if (b) b.focus({ preventScroll: true }); }, show = i => { const e = sheetInner.querySelector(`[data-s="${i}"]`); if (e) e.scrollIntoView({ block: "nearest" }); };
+    this.on("drGo", () => { if (last) return this.next(); v.n++; v.w = null; re("drGo"); show(v.n - 1); }); this.on("drB", () => { const c = v.all ? S.map((s, i) => i) : [v.n - 1], has = c.every(i => v.tr.has(i)); c.forEach(i => has ? v.tr.delete(i) : v.tr.add(i)); re("drB"); if (!v.all) show(v.n - 1); });
+    this.on("drAll", () => { v.n = S.length; v.all = 1; v.w = null; re("drGo"); }); sheetInner.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { const a = b.dataset.w.split(".").map(Number), same = v.w && v.w.join() === a.join(); v.w = same ? null : a; this.draw(true); const n = sheetInner.querySelector(`[data-w="${b.dataset.w}"]`); if (n) n.focus({ preventScroll: true }); show(a[0]); })); },
+  // a line of forms in the pieces it is said in: a small word with its verb; at the Binâ a past with its present
+  groups(ar){ const o = []; let cur = null; const two = this.G.s.unit === "bina"; ar.forEach((x, i) => { if (cur) { cur.push(i); cur = null; return; } o.push([i]); if (two ? i % 2 === 0 : this.SMALL.has(x[0])) cur = o[o.length - 1]; }); return o; },
+  mark(t){ return t.replace(/\[/g, '<span class="il-new">').replace(/\]/g, "</span>"); },
+  forms(ar, hide, fresh){ const g = this.groups(ar); return `<p class="dr-f${g.length > 5 ? " many" : ""}${this.G.s.unit === "bina" ? " pairs" : ""}" lang="ar" dir="rtl">${g.map(x => `<span>${x.map(i => hide && hide(i) ? `<span class="dr-cov" aria-hidden="true">${ar[i][0].replace(/[\[\]]/g, "")}</span>` : fresh === i ? `<span class="il-new">${ar[i][0].replace(/[\[\]]/g, "")}</span>` : this.mark(ar[i][0])).join(" ")}</span>`).join(" ")}</p>`; },
+  // GÖR: the rule
+  drawRule(){ const G = this.G, U = ui(), R = G.s.rule; this.frame(U.dr491P2, U.dr491Rule, R.ar.some(x => /\[/.test(x[0])) ? U.dr491RuleTip : "", `${this.forms(R.ar)}<p class="il-n">${this.mix(R[this.lang()])}</p>`, this.foot(U.dr491Next)); this.on("drGo", () => this.next()); },
+  // BIRLIKTE: a line said, covered, said again, uncovered; then one whose last part is missing from the start
+  drawWork(x){ const G = this.G, U = ui(), w = x.w, v = G.v, gap = w.gap; if (v.s === undefined) v.s = gap === undefined ? 0 : 1; this.frame(U.dr491P3, U.dr491Say, v.s === 1 ? U.dr491SayNow : U.dr491SayTip, `${this.forms(w.ar, v.s === 1 ? i => gap === undefined || i === gap : null, v.s === 2 ? gap : undefined)}<p class="dr-t${v.s === 1 && gap === undefined ? " cov" : ""}">${this.mix(w[this.lang()])}</p>`, this.foot([U.dr491Cover, U.dr491Uncover, U.dr491Next][v.s]));
+    this.on("drGo", () => { if (v.s === 2) return this.next(); v.s++; this.draw(true); this.$("drGo").focus({ preventScroll: true }); }); },
+  drawTable(){ const G = this.G, U = ui(), R = G.s.table.rows, v = G.v; v.n = v.n || 0; const all = v.n >= R.length; this.frame(U.dr491P3, U.dr491Table, U.dr491TableTip, `<p class="dr-f" lang="ar" dir="rtl">${G.s.worked[1].ar[0][0]}</p><ol class="dr-tab">${R.map((t, i) => `<li${i === v.n - 1 ? ' class="now"' : ""}><i>${i + 1}</i>${i < v.n ? `<span lang="ar" dir="rtl">${t}</span>` : '<span class="dr-line" aria-hidden="true"></span>'}</li>`).join("")}</ol>`, this.foot(all ? U.dr491Next : U.dr491Uncover));
+    this.on("drGo", () => { if (all) return this.next(); v.n++; this.draw(true); this.$("drGo").focus({ preventScroll: true }); }); },
+  // ---- A QUESTION: the thing asked and its options, drawn alike on the screen, in the teacher's box and on a card of the deck. o: the options' order · bad: those tried · done: the right one shows
+  text(q, i){ const o = q.opts[i]; return typeof o === "string" ? { ar: o } : Array.isArray(o) ? { ar: o.join(" ") } : o; },
+  stem(q, done){ if (!q.ar || q.k === "order") return ""; if (q.k === "who") return `<p class="dr-who" dir="rtl">${q.ar.map(x => `<span><b lang="ar">${x[0]}</b><small dir="ltr">${escapeAttr(this.lang() === "tr" ? x[1] : x[2])}</small></span>`).join("")}</p>`;
+    const end = q.ar.length - 1, hole = `<span class="il-gap" role="img" aria-label="${escapeAttr(ui().il379Gap)}"></span>`, w = q.ar.map((x, i) => q.gap === i ? (done ? `<span class="il-new">${x[0]}</span>` : hole) : q.k === "end" && i === end ? (done ? x[0].replace(/(.[\u064B-\u0652]+)$/, '<span class="il-new">$1</span>') : x[0].replace(/[\u064B-\u0652]+$/, "") + '<span class="dr-mk" aria-hidden="true"></span>') : x[0]);
+    return `<p class="il-w${q.ar.length > 4 ? " dr-long" : ""}" lang="ar" dir="rtl">${w.join(" ")}</p>`; },
+  opts(q, o, bad, done, at){ const U = ui(), T0 = o.map(i => this.text(q, i)), ar = !T0[0].tr, long = T0.some(t => ar ? /\s/.test(t.ar) : t.tr.length > 16 || t.en.length > 16), cls = ar ? (long && (q.k === "door" || o.length > 2) ? "" : o.length === 3 ? " il-three" : " il-two") : " il-tx";
+    return `<div class="opts il-ws${cls}">${o.map((i, k) => { const t = T0[k], b = bad.includes(i), r = done && i === q.right; return `<button type="button" ${at}="${i}"${ar ? ' lang="ar" dir="rtl"' : ""} class="${r ? "right" : b ? "wrongpick" : done ? "dim379" : ""}"${r || b ? ` data-mark="${r ? U.il379Yes : U.il379No}"` : ""}${done || b ? " disabled" : ""}>${ar ? t.ar : escapeAttr(t[this.lang()]) + (t.ar ? ` <span lang="ar" dir="rtl">${t.ar}</span>` : "")}</button>`; }).join("")}</div>`; },
+  // the question as the teacher reads it (Ustad491.turn's item); `q` goes with it, so that a like question can be drawn here
+  item(q, like){ return { ask: q.ask, hint: q.hint, tell: q.tell, options: q.opts.map((x, i) => { const t = this.text(q, i); return Object.assign({ id: String(i), tr: t.tr || t.ar, en: t.en || t.ar }, i === q.right ? { ok: true } : {}); }), q, like: like ? [this.item(like)] : [] }; },
+  // A MISS. The teacher answers it (Ustad491, v491-UST) where he is in the house; else the same steps with the lesson's own lines: a hint, then the answer, then one question like it.
+  // Both take (item, given, state) and give { text, ask?, options?, state, told?, ok?, like? }, so either may come first.
+  turn(it, given, st){ if (typeof Ustad491 !== "undefined" && Ustad491.turn) { try { const r = Ustad491.turn(it, given, st); if (r && r.text && r.state) return r; } catch (e) {} }
+    const s = st ? JSON.parse(JSON.stringify(st)) : { step: "ask", misses: 0, tried: [], n: 1, helped: false }, q = s.n > 1 ? it.like[s.n - 2] : it, right = q.options.find(o => o.ok).id, no = t => ({ tr: L.tr.dr491No + " " + t.tr, en: L.en.dr491No + " " + t.en });
+    if (given === right) { s.step = "close"; return { ok: true, text: q.tell, state: s }; }
+    if (given !== "tell") { s.tried.push(given); s.misses++; } s.helped = true; if (given !== "tell" && s.misses < 2 && q.options.length - s.tried.length > 1) { s.step = "hint"; return { ok: false, text: no(q.hint), ask: q.ask, options: q.options.filter(o => !s.tried.includes(o.id)), state: s }; }
+    const text = given === "tell" ? q.tell : no(q.tell), nx = s.n < 2 && it.like[s.n - 1]; if (nx) { s.n++; s.step = "ask"; s.misses = 0; s.tried = []; return { told: true, text, ask: nx.ask, options: nx.options, like: nx, state: s }; }
+    s.step = "close"; return { told: true, text, state: s }; },
+  // one like it: the same kind of question, from the questions the next sitting asks about this one, else another of this sitting, else the same one turned round
+  like(q){ const S = Yol491.all(), s = this.G.s, n = S[S.findIndex(x => x.id === s.id) + 1], N = n && this.sit(n.id), pool = [...(N ? N.recall : []), ...s.qs].filter(x => x !== q && x.k === q.k && !this.G.q.slice(this.G.i + 1).some(y => y.q === x)); return pool[0] || q; },
+  drawQ(x){ const G = this.G, U = ui(), l = this.lang(), q = x.q, v = G.v, part = x.real ? (G.kind === "second" ? U.dr491P5 : U.dr491P4) : U.dr491P0; if (q.k === "order") return this.drawOrder(x, part); if (!v.o) Object.assign(v, { o: shuffle(q.opts.map((z, i) => i)), bad: [], done: false, help: false, us: null });
+    const box = this.box(v), foot = v.done && !this.open(v) ? (v.clean ? `<div class="dock376 ok">${Joy376.icon(true)}<div class="d-t" role="status"><b>${U.il379Yes}</b><span>${this.mix(q.tell[l])}</span></div><button class="btn primary" type="button" id="drGo">${U.dr491Next}</button></div>` : this.foot(U.dr491Next)) : "";
+    this.frame(part, this.mix(q.ask[l]), "", `${this.stem(q, v.done)}${this.opts(q, v.o, v.bad, v.done, "data-o")}${v.done || v.us || v.help ? "" : `<button class="dr-q" type="button" id="drHint">${U.dr491Hint}</button>`}${v.help && !v.us ? `<div class="dr-box" role="status">${v.done ? "" : `<b>${U.dr491Hint}</b>`}<p>${this.mix(q[v.done ? "tell" : "hint"][l])}</p></div>` : ""}${box}`, foot, v.done && v.clean);
+    this.on("drGo", () => this.next()); this.on("drHint", () => { v.help = true; this.draw(true); const b = sheetInner.querySelector("[data-o]"); if (b) b.focus({ preventScroll: true }); });
+    sheetInner.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => this.answer(x, +b.dataset.o))); sheetInner.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => this.reply(x, b.dataset.l))); },
+  answer(x, i){ const G = this.G, v = G.v, q = x.q; if (v.done || v.bad.includes(i)) return; const ok = i === q.right; Joy376.feel(ok, null, 1);
+    if (ok && !v.us) { v.done = true; v.clean = !v.help; G.log.push({ real: x.real, ok: v.clean }); this.draw(true); return this.see("drGo"); }
+    if (!ok) { v.bad.push(i); if (!v.us) { v.it = this.item(q, this.like(q)); G.log.push({ real: x.real, ok: false }); } } this.reply(x, String(i)); },
+  // a turn with the teacher: the first miss opens it, «tell me» ends it, and a like question then stands in his box
+  reply(x, given){ const v = this.G.v, r = this.turn(v.it, given, v.us && v.us.state), k = v.like; if (!r) return; if (k) { if (given !== "tell") { if (!r.ok) k.bad.push(+given); Joy376.feel(!!r.ok, null, 1); } if (r.ok || r.told || /^(close|end)$/.test(r.state.step)) k.done = true; }
+    if (r.like && r.like.q) v.like = { q: r.like.q, o: shuffle(r.like.q.opts.map((z, i) => i)), bad: [], done: false }; if (r.ok || r.told) v.done = true; v.us = r; this.draw(true); this.see(v.done && !this.open(v) ? "drGo" : ""); },
+  open(v){ return !!v.like && !v.like.done; },
+  see(id){ const b = id && this.$(id), box = sheetInner.querySelector(".dr-box"); if (b) b.focus({ preventScroll: true }); if (box) { if (!b) box.focus({ preventScroll: true }); const f = sheetInner.querySelector(".end-foot376"), bar = this.$("tabbar"), low = Math.min(innerHeight, f ? f.getBoundingClientRect().top : innerHeight, bar && bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight), r = box.getBoundingClientRect(); if (r.bottom > low - 8) sheet.scrollTop += r.bottom - low + 8; } },
+  box(v){ const r = v.us, U = ui(), l = this.lang(); if (!r) return ""; const m = typeof Ustad491 !== "undefined", k = v.like; return `<div class="dr-box" tabindex="-1" role="group" aria-label="${escapeAttr(m ? U.dr491Ustad : U.dr491Hint)}">${m ? `<p class="dr-bh"><b>${U.dr491Ustad}</b><small>${U.dr491Prog}</small></p>` : ""}<p role="status">${this.mix(r.text[l])}</p>${k ? `<p class="dr-ask"><small>${U.dr491Like}</small>${this.mix(k.q.ask[l])}</p>${this.stem(k.q, k.done)}${this.opts(k.q, k.o, k.bad, k.done, "data-l")}` : ""}${!v.done || this.open(v) ? `<button class="dr-q" type="button" data-l="tell">${U.dr491Tell}</button>` : ""}</div>`; },
+  // «order»: tapped one after the other; a wrong tap says the hint, the second wrong one shows which comes next
+  drawOrder(x, part){ const G = this.G, U = ui(), l = this.lang(), q = x.q, v = G.v, N = q.items.length; if (!v.o) Object.assign(v, { o: shuffle(q.items.map((z, i) => i)), n: 0, miss: 0, bad: -1 }); if (N > 2 && v.o.every((z, i) => z === i)) v.o.reverse(); const done = v.n >= N, clean = !v.miss && !v.help;
+    this.frame(part, this.mix(q.ask[l]), U.dr491Order, `<ol class="dr-tab dr-ord">${q.items.map((t, i) => `<li${i === v.n - 1 ? ' class="now"' : ""}><i>${i + 1}</i>${i < v.n ? `<span lang="ar" dir="rtl">${t}</span>` : '<span class="dr-line" aria-hidden="true"></span>'}</li>`).join("")}</ol>${done ? "" : `<div class="opts il-ws il-two dr-chips">${v.o.filter(i => i >= v.n).map(i => `<button type="button" lang="ar" dir="rtl" data-o="${i}"${v.bad === i ? ` class="wrongpick" data-mark="${U.il379No}"` : v.miss > 1 && i === v.n ? ' class="dr-hl"' : ""}>${q.items[i]}</button>`).join("")}</div>`}
+      ${done ? (clean ? "" : `<div class="dr-box" role="status"><p>${this.mix(q.tell[l])}</p></div>`) : v.miss || v.help ? `<div class="dr-box" role="status"><b>${U.dr491Hint}</b><p>${this.mix(q.hint[l])}</p></div>` : `<button class="dr-q" type="button" id="drHint">${U.dr491Hint}</button>`}`, done ? (clean ? `<div class="dock376 ok">${Joy376.icon(true)}<div class="d-t" role="status"><b>${U.il379Yes}</b><span>${this.mix(q.tell[l])}</span></div><button class="btn primary" type="button" id="drGo">${U.dr491Next}</button></div>` : this.foot(U.dr491Next)) : "", done && clean);
+    this.on("drGo", () => this.next()); this.on("drHint", () => { v.help = true; this.draw(true); const b = sheetInner.querySelector("[data-o]"); if (b) b.focus({ preventScroll: true }); });
+    sheetInner.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.o; if (i === v.n) { v.n++; v.bad = -1; if (v.n === N) { G.log.push({ real: x.real, ok: clean, help: !clean }); Joy376.feel(true, null, 1); } } else { v.miss++; v.bad = i; Joy376.feel(false, null, 1); } this.draw(true); if (v.n === N) return this.see("drGo"); const f = sheetInner.querySelector(v.bad >= 0 ? `[data-o="${v.bad}"]` : "[data-o]"); if (f) f.focus({ preventScroll: true }); })); },
+  // ---- THE END: what was learnt, what the books call it, what to tell one's teacher, what comes tomorrow. Only answers at the first try and without help count
+  end(){ const G = this.G, U = ui(), l = this.lang(), s = G.s, E = escapeAttr, two = G.kind === "second", R = G.log.filter(x => x.real), n = R.filter(x => x.ok).length, r = Object.assign({ n: 0 }, Yol491.load()[s.id]);
+    if (two) { r.second = Math.max(r.second || 0, n); r.d2 = todayKey(); } else { r.n++; r.first = Math.max(r.first || 0, n); r.helped = R.length - n; r.d = todayKey(); } Yol491.put(s.id, r); const ok = two ? n >= Yol491.OK2 : n >= Yol491.OK, card = !two && this.keep(s); G.over = { n, m: R.length, ok };
+    Joy376.feel(true, null, 1, true); const nx = Yol491.now(), nxS = nx && nx.s && nx.s.id !== s.id ? nx.s : null, more = !ok && !two;
+    sheetInner.classList.remove("fx376"); sheetInner.innerHTML = `<section class="il379 dr491" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${E(U.dr491RoadBack)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.dr491End.replace("{s}", E(s[l]))}<small>${U.dr491Got1.replace("{n}", n).replace("{m}", R.length)}</small></h3>
+      <p class="dr-res${ok ? " ok" : ""}" role="status">${ok ? IconSet.svg("check", true) : ""}<span>${two ? (ok ? U.dr491Ok2 : U.dr491Low2) : ok ? U.dr491Ok1 : U.dr491Low}</span></p>${this.forms(s.rule.ar)}
+      <section class="dr-st"><h4>${U.dr491Teacher}</h4><p>${this.mix(s.say[l])}</p></section><section class="dr-st"><h4>${U.dr491Names}</h4><ul class="dr-names">${s.terms.map(t => `<li><span>${this.mix(t[l])}</span><b lang="ar" dir="rtl">${t.ar}</b></li>`).join("")}</ul></section>
+      ${two ? "" : `<section class="dr-st"><h4>${U.dr491Tom}</h4><p>${this.mix(s.hook[l])}</p>${card ? `<p class="dr-sm">${U.dr491Card}</p>` : ""}</section>`}<p class="dr-mine">${U.dr491Mine}</p>
+      <div class="dock-pad376"></div>${this.foot(more ? U.dr491Once : U.dr491Enough, more ? U.dr491Enough : nxS ? U.dr491Open.replace("{s}", E(nxS[l])) : U.dr491RoadBack)}</section>`;
+    const out = () => { closeSheet(); if (!CUR) toDoor(); }; this.on("il379Back", () => openGames("lessons")); this.on("drGo", more ? () => this.play(s.id, "first") : out); this.on("drB", more ? out : nxS ? () => this.play(nxS.id, nx.k) : () => openGames("lessons")); this.top(); },
+  // ---- THE DECK: one card a sitting, due after 1, 3 and 7 days, then as FSRS says (stepIvl379); one of the sitting's own questions each time
+  keep(s){ if (!Array.isArray(state.deck)) return false; if (state.deck.some(x => x.type === "step" && x.k === "ds:" + s.id)) return false; if (deckFull()) return false; const w = s.rule.ar[0][0].replace(/[\[\]]/g, ""); state.deck.push({ type: "step", k: "ds:" + s.id, lex: "ilk:ds:" + s.id, lemma: w, bare: stripAr(w), gloss: { en: s.en, tr: s.tr }, srs: { due: Date.now() + DAY, ivl: 0 } }); persistDeck(); return true; },
+  card(c){ const s = this.sit(c.k.slice(3)); if (!s) return null; const r = ensureSrs(c).srs, id = [c.k, r.seen || 0, r.reps, r.lapses].join("|"); if (this.Q && this.Q.id === id) return this.Q; const q = shuffle(s.qs.filter(x => !/^(order|who)$/.test(x.k)))[0]; return q ? (this.Q = { id, s, q, o: shuffle(q.opts.map((z, i) => i)), pick: -1 }) : null; },
+  cardHtml(c, n){ const x = this.card(c), U = ui(), l = this.lang(), done = x.pick >= 0, ok = done && x.pick === x.q.right; return `<section class="deck-card slip378 il379 dr491 il-card dr-card" aria-labelledby="ilCardH"><h3 id="ilCardH">${this.mix(x.q.ask[l])}</h3>${this.stem(x.q, done)}${this.opts(x.q, x.o, done && !ok ? [x.pick] : [], done, "data-o")}${done ? `<div class="sl-r" role="status"><b>${ok ? U.il379Yes : U.il379No}</b><span>${this.mix(x.q.tell[l])}</span></div>` : ""}<div class="step">${U.dr491T} · ${escapeAttr(x.s[l])} · ${n} ${U.due}</div></section>
+      ${done ? `<div class="grade-row${ok ? "" : " one378"}">${(ok ? ["hard", "good", "easy"] : ["again"]).map(k => `<button class="btn grade ${k}" data-q="${k}"><b>${k === "again" ? U.sl378Again : U[k]}</b><i>${previewIvl(c, k)}</i></button>`).join("")}</div>` : ""}`; },
+  cardBind(){ sheetInner.querySelectorAll(".dr-card [data-o]").forEach(b => b.addEventListener("click", () => { const q = this.Q; if (!q || q.pick >= 0) return; q.pick = +b.dataset.o; Joy376.feel(q.pick === q.q.right, null, 1); const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); })); },
+};
+/* ==== v491-DRS END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

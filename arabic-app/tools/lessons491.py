@@ -12,6 +12,8 @@
   4  nothing is asked that was not shown: a form stands in this sitting's tale, rule or worked lines, or in an earlier sitting; a new root may be asked only
      under a pattern already shown, with a form of it standing in the question as `base` (a `door` question gives the pair itself); the Arabic words inside our own sentences follow the same rule;
   5  at most 45 words stand before the learner acts (an action: a covered line, a gap, a question);
+     (v491-DRS) `second`: four more questions of the same rules, asked two days or more later. OTHER words: no root of them stands in this sitting's
+     rule, worked lines or six questions (the options of a `door` question are the known doors themselves, so there the asked verb counts);
   6  every text is there in Turkish and in English;  7  the file says it waits for the hoca (pending-scholarly-review).
 What it cannot see: whether a rule is well put, and whether a meaning is right. That is the hoca's.
 """
@@ -207,8 +209,87 @@ def check(D=None):
             bad.extend(f"{at} {k}.{e}" for k in ("rule", "worked") for e in texts(s[k]))
             if len(s["qs"]) < 6: bad.append(f"{at}: fewer than six questions")
             for i, q in enumerate(s["qs"]): question(q, f"{at} question {i + 1}"); asked += 1
+            sec = s.get("second", []); used = {x["root"] for _, x in walk([s["rule"], s["worked"], s["qs"]]) if isform(x)}
+            if len(sec) != 4: bad.append(f"{at}: the second proof has {len(sec)} questions, not four")
+            for i, q in enumerate(sec):
+                question(q, f"{at} second {i + 1}"); asked += 1
+                same = sorted({x["root"] for _, x in walk([q.get("ar", []), q.get("base", [])] + ([] if q["k"] == "door" else [q.get("opts", [])])) if isform(x)} & used)
+                if same: bad.append(f"{at} second {i + 1}: not another word: {', '.join(same)}")
             bad.extend(f"{at} {k}.{e}" for k in ("hook", "say") for e in texts(s[k]))
     return D, bad, asked
+
+
+def index(D):
+    """(v491-DRS) what the road and Today's card say of a sitting before its text is there: ids, names, minutes, the line that leads to it (the one the sitting before it ended with)"""
+    out = []; lead = None
+    for u in D["units"]:
+        ss = []
+        for s in u["sittings"]:
+            ss.append(dict({k: s[k] for k in ("id", "tr", "en", "min")}, st=s["tale"]["st"], ch=s["tale"]["ch"], **({"lead": lead} if lead else {}))); lead = {k: s["hook"][k] for k in ("tr", "en")}
+        out.append({"id": u["id"], "tr": u["tr"], "en": u["en"], "sittings": ss})
+    return out
+
+
+def resolved(D):
+    """(v491-DRS) the sittings as the page draws them: every form and every reference written out, so a sitting needs no story's body. A word of a tale is
+    [as written, meaning tr, meaning en]; in the rule and the worked lines the letters that carry the pattern stand between [ and ]."""
+    gl = {}
+
+    def meaning(st, lex):
+        if st not in gl: gl[st] = json.loads((ROOT / f"content/samples/{st}/glossary.json").read_text(encoding="utf-8"))["entries"]
+        return gl[st].get(lex) or {}
+
+    def token(st, t):
+        parts = [meaning(st, x["lex"]) for x in t.get("segments", []) if x.get("lex")] or [meaning(st, t["lex"])]
+        # one meaning of a noun or a verb, all of a small word's («hayır; değil»), without the grammar in brackets: the full entry is the word card's
+        short = lambda p, l: re.sub(r"\s*\([^)]*\)", "", (lambda s: s.split(";")[0] if p.get("pos") in ("noun", "verb", "adj") else s)((p.get("gloss") or {}).get(l, ""))).strip(" ,;")
+        return [t["surface"]["full"] + t.get("punctAfter", "")] + [" + ".join(x for x in (short(p, l) for p in parts) if x) for l in ("tr", "en")]
+
+    def span(r): return [token(r["st"], t) for t in chapter(r["st"], r["ch"])[r["sen"]][r["from"]:r["to"] + 1]]
+
+    def shown(f, how):
+        s = f["s"]
+        if how == "last": return re.sub("([\u0621-\u064A][\u064B-\u0652]+)$", r"[\1]", s)
+        if how == "mid": n = {"mazi": 1, "mudari": 2}[f["cell"]]; m = list(re.finditer("[\u0621-\u064A][\u064B-\u0652]*", s))[n]; return s[:m.start()] + "[" + m.group() + "]" + s[m.end():]
+        if f["cell"] not in ("mudari", "fail", "maful"): return s
+        roots = list(f["root"].split()); out = ""                                        # the letters that are not of the three
+        for m in re.finditer("[\u0621-\u064A][\u064B-\u0652]*", s):
+            if roots and m.group()[0] == roots[0]: roots.pop(0); out += m.group()
+            else: out += "[" + m.group() + "]"
+        return out
+
+    def parts(ar, how=None):
+        out = []
+        for x in ar:
+            if isref(x): out += span(x)
+            else: out.append([x["p"] if "p" in x and "cell" not in x else shown(x, how) if how else x["s"]])
+        return out
+
+    text = lambda o: {k: o[k] for k in ("tr", "en")}
+
+    def question(q):
+        o = {k: q[k] for k in ("k", "gap", "right") if k in q}; o.update({k: text(q[k]) for k in ("ask", "hint", "tell")})
+        if q.get("ar"): o["ar"] = parts(q["ar"])
+        one = lambda x: " ".join(p[0] for p in parts(x if isinstance(x, list) else [x]))
+        if q["k"] == "order": o["items"] = [one(x) for x in q["items"]]
+        elif q["k"] == "who": o["opts"] = [dict(text(x), ar=re.sub(r"[^\u0621-\u0670]+$", "", span(x)[0][0])) for x in q["opts"]]
+        else: o["opts"] = [text(x) if isinstance(x, dict) and "tr" in x else one(x) for x in q["opts"]]
+        return o
+
+    units = []
+    for u in D["units"]:
+        ss = []
+        for s in u["sittings"]:
+            t = s["tale"]; c = chapter(t["st"], t["ch"]); ids = list(c); full = {x["id"]: x for x in json.loads((ROOT / f"content/samples/{t['st']}/chapters/{t['ch']}.json").read_text(encoding="utf-8"))["sentences"]}
+            how = "mid" if u["id"] == "bina" else "last" if s["id"] in ("e3", "e4") else "added"
+            o = {k: s[k] for k in ("id", "tr", "en", "min")}
+            o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], k) for k in c[i]]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
+            o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
+            if s.get("table"): o["table"] = dict(text(s["table"]), rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
+            for k in ("recall", "qs", "second"): o[k] = [question(q) for q in s.get(k, [])]
+            o["terms"] = s["terms"]; o["hook"] = text(s["hook"]); o["say"] = text(s["say"]); ss.append(o)
+        units.append(dict(text(u), id=u["id"], sittings=ss))
+    return {"v": D["v"], "review": D["review"], "units": units}
 
 
 if __name__ == "__main__":

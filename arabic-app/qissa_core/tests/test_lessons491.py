@@ -61,6 +61,12 @@ class Lessons491(unittest.TestCase):
         def p(s, d): d["review"] = "reviewed"
         self.refused(p, "pending-scholarly-review")
 
+    def test_the_second_proof_needs_other_words(self):   # (v491-DRS)
+        def p(s, d): s[0]["second"][0] = copy.deepcopy(s[0]["qs"][3])
+        self.refused(p, "not another word: ق ط ع")
+        def n(s, d): s[1]["second"].pop()
+        self.refused(n, "not four")
+
     def test_a_hint_that_answers(self):
         def p(s, d): s[0]["qs"][0]["hint"]["tr"] = "Cevap نَاصِرٌ."
         self.refused(p, "the hint writes the answer")
