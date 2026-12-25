@@ -2918,3 +2918,26 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **Waiting on people**
 - The owner: the deploy of v490; which of the three drafts he likes; the five questions of the lessons plan; the Colab results (25 Dec).
 - A hoca: the sheet of the two tales and six sittings, and the older sheets.
+
+## 2026-12-25 02:54 UTC — the night is closed at the owner's hour: v490 green, v491 not pushed (one check red once)
+
+**v491, first part (tmp/v491, 9921e2fe: the fast doors + v490): NOT green, not pushed**
+- The whole suite without the speed pass: 812 of 813. Red: «v376-GAM — which step went wrong», 22 of 32 wrong answers showed the five steps, the floor is 0.7 (22.4). No planted fault inside («bad» empty).
+- Alone it passed 7 of 7 on the new branch and 5 of 5 on v490. The share itself, 7 runs each with a temporary copy of the test (deleted): new branch 184/249 = 0.739, lowest 0.610; v490 198/252 = 0.786, lowest 0.722. So a chance draw is not proven: the few stories a round now reads may give more questions without a certain step. The floor is not touched. To look at: which questions show no step, and in which stories.
+- Owed besides: the speed pass, the paired speed run of the final code, the update from a live build, the stamp.
+
+**Stopped at 02:51 by the main conversation, for the owner's hour (03:00 UTC)**
+- Workflow `w3flvddxi` (wave 1, 3 of 8 agents had reported) and `wvtmiyyoz` (new look, 3 of 5 reported; the judge had not chosen). Their waiting jobs were stopped by process id.
+- Open files were committed as «wip», unproven: spd491 3d998290, dsa491 cfc813b4, sta491 e4eb284c, eng491 65cf7ad3 (its job was in the middle of its smoke checks). Done and unreviewed: mod491 e16d0fa3. Not green: emb491 8e7038fb (2 of 316 unit tests; no browser look).
+- All of these branches exist on this machine only.
+
+**Next, in this order**
+1. The red check above, then the speed pass; then tmp/v491 can carry the rest.
+2. Merge spd491, dsa491, sta491, mod491, eng491 one by one with their owed checks; read mod491's figures again.
+3. emb491: the two page records, the probe in the browser, the bare «قط», the smoke checks that count stories.
+4. The new look: the judge's choice (or the owner's), then the build: paintings on the cards, the type scale with «Yazı boyu», the wide layout with sideways rows, the opening.
+5. ust491 part 0, drs491, anl491, ilk491 (briefs in scratch `r492`). The full word card's 10.5 s wait.
+6. The Colab results when they come (`tools/llm/edu_intake.py` of mod491).
+7. The 47 original paintings (128 MB, scratch only) need a durable place.
+
+**Told to the owner**: v490 may go live (baa97b86, ftps); three drafts of the look; the lessons plan with five questions.
