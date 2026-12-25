@@ -70,8 +70,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
        floor under anything a thumb has to hit. */
     --s1: .25rem;  --s2: .5rem;   --s3: .75rem;  --s4: 1rem;
     --s5: 1.5rem;  --s6: 2rem;    --s7: 3rem;
-    --t-xs: .72rem; --t-sm: .82rem; --t-md: .94rem; --t-lg: 1.1rem;
-    --t-xl: 1.35rem; --t-2xl: 1.7rem;
+    --t-xs: .8125rem; --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.125rem;   /* (v491-GOR) 13 14 16 18 21 28 px; the wide screen's scale stands after this block */
+    --t-xl: 1.3125rem; --t-2xl: 1.75rem;
+    --ar-sm: 1.25rem; --ar-md: 1.5rem; --ar-lg: 1.875rem;                /* vowelled Arabic: never under 20 px */
     --lh-tight: 1.25; --lh-body: 1.6;
     --track-caps: .1em;                     /* the one letter-spacing for label caps */
     --r-sm: 8px; --r-md: 12px; --r-full: 999px;
@@ -88,6 +89,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     --body-font: Charter, Georgia, "Times New Roman", serif;
     --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
+  /* (v491-GOR) a wide screen stands further from the eye; and «Text size» (Size491) scales the whole interface, since every size is in rem */
+  @media (min-width: 1000px) { :root { --t-xs: .875rem; --t-sm: .9375rem; --t-md: 1.0625rem; --t-lg: 1.1875rem; --t-xl: 1.5rem; --t-2xl: 2.125rem; } }
+  html[data-size="l"] { font-size: 112.5%; } html[data-size="xl"] { font-size: 125%; }
   /* Manual theme override: html[data-theme] wins over the OS preference.
      The two blocks below repeat the palettes verbatim — keep all three
      var sets (light :root, the media query, these) in step. */
@@ -181,14 +185,14 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   @media (prefers-contrast: more) { :root:root:not([data-contrast="off"]), :root:root:not([data-contrast="off"]) body[data-rt="sepia"] main#story:not(.shelf350), :root:root:not([data-contrast="off"]) body[data-rt="night"] main#story:not(.shelf350) {
     --ink: var(--hc-ink); --ink-soft: var(--hc-soft); --line: var(--hc-line); --accent: var(--hc-accent); --accent-ink: var(--hc-on);
     --danger: var(--hc-no); --ok: var(--hc-ok); --lvl1: var(--hc-ok); --lvl2: var(--hc-l2); --lvl3: var(--hc-l3); --lvl4: var(--hc-no);
-    --irab-ink: var(--hc-irab); --gold: var(--hc-l3); --fire: var(--hc-fire); --t-xs: .8rem; --t-sm: .88rem;
+    --irab-ink: var(--hc-irab); --gold: var(--hc-l3); --fire: var(--hc-fire); --t-xs: .875rem; --t-sm: .9375rem;
     --track: var(--panel); --track-edge: var(--line); --ring-w: 1; --fire-hero: #FFC9A3; --fire-today: #7E3207;
     --role-fail: var(--hc-r-fail); --role-maful: var(--hc-r-maful); --role-mubtada: var(--hc-r-mubtada); --role-khabar: var(--hc-r-khabar); --role-mudaf: var(--hc-r-mudaf); --role-hal: var(--hc-r-hal); --role-tabi: var(--hc-r-tabi); --role-jarr: var(--hc-r-jarr);
   } }
   :root:root[data-contrast="more"], :root:root[data-contrast="more"] body[data-rt="sepia"] main#story:not(.shelf350), :root:root[data-contrast="more"] body[data-rt="night"] main#story:not(.shelf350) {
     --ink: var(--hc-ink); --ink-soft: var(--hc-soft); --line: var(--hc-line); --accent: var(--hc-accent); --accent-ink: var(--hc-on);
     --danger: var(--hc-no); --ok: var(--hc-ok); --lvl1: var(--hc-ok); --lvl2: var(--hc-l2); --lvl3: var(--hc-l3); --lvl4: var(--hc-no);
-    --irab-ink: var(--hc-irab); --gold: var(--hc-l3); --fire: var(--hc-fire); --t-xs: .8rem; --t-sm: .88rem;
+    --irab-ink: var(--hc-irab); --gold: var(--hc-l3); --fire: var(--hc-fire); --t-xs: .875rem; --t-sm: .9375rem;
     --track: var(--panel); --track-edge: var(--line); --ring-w: 1; --fire-hero: #FFC9A3; --fire-today: #7E3207;
     --role-fail: var(--hc-r-fail); --role-maful: var(--hc-r-maful); --role-mubtada: var(--hc-r-mubtada); --role-khabar: var(--hc-r-khabar); --role-mudaf: var(--hc-r-mudaf); --role-hal: var(--hc-r-hal); --role-tabi: var(--hc-r-tabi); --role-jarr: var(--hc-r-jarr);
   }
@@ -220,7 +224,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
 .dc-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .dc-t b { font-size: var(--t-sm); }
 .dc-t small { font-size: var(--t-xs); color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dc-v { flex: none; font-family: var(--ar-font); font-size: 1.15rem; }
+.dc-v { flex: none; font-family: var(--ar-font); font-size: var(--ar-sm); }
 .dc-bare { color: var(--ink-soft); }
 .dc-num { font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
 .dc-verdict { margin: var(--s2) 0 0; padding: var(--s3); border-radius: var(--r-md); font-size: var(--t-sm); font-weight: 700; }
@@ -262,7 +266,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   border-radius: var(--r-full); border: 1.5px solid var(--line); background: var(--panel); color: var(--ink);
   font: 500 var(--t-sm) var(--ui-font); cursor: pointer;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-.se-chip .ar { font-family: var(--ar-font); font-size: 1.15rem; font-weight: 700; }
+.se-chip .ar { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 700; }
 .se-chip .se-mark { color: var(--ink-soft); }
 .se-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .se-chip.on .se-mark { color: var(--accent); }
@@ -293,10 +297,10 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     font-family: var(--ar-font); font-size: 2.3rem; margin: .35rem 0 .1rem;
     direction: rtl; text-align: right; text-wrap: balance; line-height: 1.45; font-weight: 600;
   }
-  .story-sub { color: var(--ink-soft); font-size: .92rem; margin: 0; }
+  .story-sub { color: var(--ink-soft); font-size: var(--t-md); margin: 0; }
   .meta-row { display: flex; gap: .5rem; margin-top: .8rem; flex-wrap: wrap; align-items: center; }
   .chip {
-    font-family: var(--ui-font); font-size: .72rem; font-weight: 600;
+    font-family: var(--ui-font); font-size: var(--t-xs); font-weight: 600;
     padding: .22rem .6rem; border-radius: 999px; border: 1px solid var(--line);
     color: var(--ink-soft); background: var(--panel);
   }
@@ -310,7 +314,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
     margin: 0 0 .8rem; font-family: var(--ui-font);
   }
-  .lib-sort .ls-lbl { font-size: .78rem; color: var(--ink-soft); }
+  .lib-sort .ls-lbl { font-size: var(--t-sm); color: var(--ink-soft); }
   .chip.done { color: var(--ok); border-color: var(--ok); font-weight: 700; }
   .chip.newwords { color: var(--accent); border-color: var(--accent); }
   .vocab-list button { white-space: nowrap; }
@@ -319,7 +323,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ch-nav { display: flex; gap: .4rem; flex-wrap: wrap; margin: 0 0 .8rem; font-family: var(--ui-font); }
   .ch-pill {
     border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
-    border-radius: 999px; padding: .25rem .7rem; font-size: .76rem; cursor: pointer;
+    border-radius: 999px; padding: .25rem .7rem; font-size: var(--t-xs); cursor: pointer;
   }
   .ch-pill:hover { color: var(--accent); border-color: var(--accent); }
   .ch-nav.ch-nav-row { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: .2rem 0 .4rem; }   /* (v362-S) */
@@ -329,13 +333,13 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border: 1px solid var(--line); border-left: 3px solid var(--accent);
     border-radius: var(--r-md); padding: .55rem .7rem; margin: .45rem 0;
   }
-  .jumla-row .jt { font-family: var(--ar-font); font-size: 1.05rem; }
-  .jumla-row .jr { font-family: var(--ar-font); color: var(--accent); font-size: .95rem; margin: .15rem 0; }
-  .jumla-row .jg { font-family: var(--ui-font); font-size: .8rem; color: var(--ink-soft); }
+  .jumla-row .jt { font-family: var(--ar-font); font-size: var(--ar-sm); }
+  .jumla-row .jr { font-family: var(--ar-font); color: var(--accent); font-size: var(--ar-sm); margin: .15rem 0; }
+  .jumla-row .jg { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); }
   .review-nudge {
     display: block; width: 100%; text-align: left; cursor: pointer;
     border: 1.5px dashed var(--accent); border-radius: var(--r-md); background: transparent;
-    color: var(--accent); font-family: var(--ui-font); font-size: .82rem; font-weight: 600;
+    color: var(--accent); font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600;
     padding: .55rem .8rem; margin: 0 0 .8rem;
   }
   .continue-card {
@@ -350,11 +354,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     .continue-card:hover { transform: translateY(-1px); }
   }
   .continue-card .cc-lbl {
-    display: block; font-size: .72rem; text-transform: uppercase;
+    display: block; font-size: var(--t-xs); text-transform: uppercase;
     letter-spacing: .06em; color: var(--accent); font-weight: 700;
   }
   .continue-card .cc-title { display: block; font-family: var(--ar-font); font-size: 1.3rem; margin: .15rem 0; }
-  .continue-card .cc-sub { display: block; font-size: .8rem; color: var(--ink-soft); margin-bottom: .4rem; }
+  .continue-card .cc-sub { display: block; font-size: var(--t-sm); color: var(--ink-soft); margin-bottom: .4rem; }
   .sentence.resume-target { animation: resumeflash 1.6s ease 1; }
   @keyframes resumeflash { 0%, 60% { background: var(--accent-soft); } 100% { background: transparent; } }
   .welcome-h { font-family: var(--ui-font); margin: .2rem 0 .4rem; }
@@ -362,7 +366,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .stat-tile { border: 1px solid var(--line); border-radius: var(--r-md); padding: .6rem .3rem; text-align: center; background: var(--panel); }
   .stat-tile b { display: block; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; }
   .stat-tile span { font-size: var(--t-xs); color: var(--ink-soft); }
-  .lvl-row { display: flex; align-items: center; gap: .5rem; font-family: var(--ui-font); font-size: .76rem; margin: .35rem 0; }
+  .lvl-row { display: flex; align-items: center; gap: .5rem; font-family: var(--ui-font); font-size: var(--t-xs); margin: .35rem 0; }
   .lvl-row .lv { width: 5.2rem; }
   .lvl-row.mine .lv { color: var(--accent); font-weight: 700; }
   .lvl-row .bar { flex: 1; height: 7px; border-radius: 999px; background: var(--track, var(--line)); overflow: hidden; }
@@ -376,23 +380,23 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
     margin: .5rem 0 .2rem; font-family: var(--ui-font);
   }
-  .qtest .qt-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+  .qtest .qt-lbl { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
   .gnote p.plain {
-    font-size: 1rem; line-height: 1.55; color: var(--ink);
+    font-size: var(--t-md); line-height: 1.55; color: var(--ink);
     border-left: 3px solid var(--accent); padding: .1rem 0 .1rem .7rem; margin: .6rem 0 .7rem;
   }
   details.deep > summary {
-    cursor: pointer; font-family: var(--ui-font); font-size: .8rem; font-weight: 600;
+    cursor: pointer; font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600;
     color: var(--accent); list-style: none; padding: .2rem 0;
   }
   details.deep > summary::-webkit-details-marker { display: none; }
   /* (v342-S) the ṣarf books' own lines under a note's examples, behind one tap */
-  details.book-ex { margin: .6rem 0 .2rem; } details.book-ex > summary { cursor: pointer; list-style: none; font-size: .9rem; color: var(--muted, #666); padding: .3rem 0; }
+  details.book-ex { margin: .6rem 0 .2rem; } details.book-ex > summary { cursor: pointer; list-style: none; font-size: var(--t-md); color: var(--muted, #666); padding: .3rem 0; }
   details.book-ex > summary::-webkit-details-marker { display: none; } details.book-ex > summary::before { content: "▸ "; } details.book-ex[open] > summary::before { content: "▾ "; }
   details.deep > summary::before { content: "▸ "; }
   details.deep[open] > summary::before { content: "▾ "; }
   .qtest .qt {
-    font-size: .82rem; font-weight: 600; padding: .12rem .5rem; border-radius: 999px;
+    font-size: var(--t-sm); font-weight: 600; padding: .12rem .5rem; border-radius: 999px;
     color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent);
   }
   button.chip.sib, button.chip.vocab { cursor: pointer; color: var(--accent); border-color: var(--accent); background: transparent; }
@@ -406,9 +410,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     box-shadow: var(--shadow-sm);
   }
   .upsell .ut { font-weight: 700; margin-bottom: .4rem; }
-  .upsell p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 .9rem; }
+  .upsell p { color: var(--ink-soft); font-size: var(--t-md); margin: 0 0 .9rem; }
   .upsell .unlock {
-    font-family: var(--ui-font); font-weight: 700; font-size: .9rem; cursor: pointer;
+    font-family: var(--ui-font); font-weight: 700; font-size: var(--t-md); cursor: pointer;
     padding: .55rem 1.2rem; border-radius: 999px; border: none;
     background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow-sm);
     transition: transform .12s;
@@ -424,7 +428,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
   .seg button {
     border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
-    font-family: var(--ar-font); font-size: .95rem; padding: .3rem .75rem;
+    font-family: var(--ar-font); font-size: var(--ar-sm); padding: .3rem .75rem;
   }
   .seg button.on { background: var(--accent); color: var(--accent-ink); }
   .tbtn {
@@ -458,9 +462,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     color: var(--ink-soft); margin: 1.6rem 0 .4rem; display: flex; align-items: center; gap: .7rem;
   }
   /* The rub' al-hizb ornament — serious, classical, and unmistakably ours. */
-  .chapter-head::before { content: "۞"; color: var(--accent); font-size: 1.1rem; letter-spacing: 0; }
+  .chapter-head::before { content: "۞"; color: var(--accent); font-size: var(--t-lg); letter-spacing: 0; }
   .chapter-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  .chapter-title-ar { font-family: var(--ar-font); font-size: 1.15rem; color: var(--ink); letter-spacing: 0; text-transform: none; }
+  .chapter-title-ar { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); letter-spacing: 0; text-transform: none; }
 
   /* The reading column. Arabic is set RTL and the sentence block bleeds a
      little into the gutter so the hover ground reads as a band, not a box. */
@@ -501,7 +505,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .underlines:where(.ul-all) .word[data-lvl="3"] { text-decoration: underline; text-decoration-color: var(--lvl3); }
   .underlines:where(.ul-all) .word[data-lvl="4"] { text-decoration: underline; text-decoration-color: var(--lvl4); }
   .ul491 { display: none; } body:not(.lib-mode) .legend[data-ul="new"] .ul491 { display: inline-flex; align-items: baseline; gap: .4em; } body:not(.lib-mode) .legend[data-ul="new"] .lv491 { display: none; }
-  .ul491 i { font-style: normal; text-decoration: underline 2px; text-underline-offset: .3em; } .ul491 i.far { text-decoration-style: dotted; }
+  .ul491 i { font: 400 var(--ar-sm)/1.6 var(--ar-font); text-decoration: underline 2px; text-underline-offset: .3em; } .ul491 i.far { text-decoration-style: dotted; }
   .rc-hint491 { margin: 0; flex-basis: 100%; font-family: var(--ui-font); font-size: var(--t-xs); line-height: 1.45; color: var(--ink-soft); }
   /* v491-DSA END */
   /* the role-color layer: paint FUNCTION, not difficulty — the RoleEngine's
@@ -543,23 +547,23 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   #roleLegend .rl[data-role="jarr"]    { border-color: var(--role-jarr); }
   #roleToggle.on { background: var(--accent); color: var(--accent-ink); }
   /* Avamil-100 reference (the Curcani count) */
-  .av-counts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; font-family: var(--ui-font); font-size: .72rem; color: var(--ink-soft); }
+  .av-counts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
   .av-counts .avc { border: 1px solid var(--line); border-radius: .6rem; padding: .35rem .65rem; }
-  .av-counts .avc b { display: block; font-size: 1.1rem; color: var(--ink); }
-  table.av-table td:nth-child(2) { font-family: var(--ar-font); font-size: 1.2rem; white-space: nowrap; direction: rtl; }
-  table.av-table td:first-child { color: var(--ink-soft); font-size: .72rem; }
+  .av-counts .avc b { display: block; font-size: var(--t-lg); color: var(--ink); }
+  table.av-table td:nth-child(2) { font-family: var(--ar-font); font-size: var(--ar-sm); white-space: nowrap; direction: rtl; }
+  table.av-table td:first-child { color: var(--ink-soft); font-size: var(--t-xs); }
   .av-mean { font-family: var(--ar-font); direction: rtl; display: block; margin-bottom: .15rem; }
-  .av-ex { display: block; color: var(--ink-soft); font-size: .78rem; }
-  .av-ex .ar { font-family: var(--ar-font); font-size: .95rem; direction: rtl; }
+  .av-ex { display: block; color: var(--ink-soft); font-size: var(--t-sm); }
+  .av-ex .ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; }
   .avamil-card { display: block; width: 100%; text-align: start; border: 1px solid var(--line); border-radius: .8rem;
     background: none; color: inherit; padding: .6rem .8rem; margin: .6rem 0; cursor: pointer; font: inherit; }
-  .avamil-card .ar { font-family: var(--ar-font); font-size: 1.05rem; }
+  .avamil-card .ar { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .avamil-card small { display: block; color: var(--ink-soft); font-family: var(--ui-font); }
   /* the coach card */
   .coach { border: 1px solid var(--line); border-radius: .8rem; padding: .7rem .8rem; margin: .6rem 0;
     font-family: var(--ui-font); }
   .coach .co-head { font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
-  .coach .co-msg { margin: .35rem 0 .5rem; font-size: .88rem; }
+  .coach .co-msg { margin: .35rem 0 .5rem; font-size: var(--t-sm); }
   .coach .co-abil { margin-top: .6rem; }
   .coach .co-lbl { display: block; font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase;
     color: var(--ink-soft); margin-bottom: .25rem; }
@@ -573,18 +577,18 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .elo-map .em-new380 { color: var(--ink-soft); }
   .elo-map .em-n { text-align: end; font-variant-numeric: tabular-nums; }
   .elo-map .btn { margin-top: var(--s2); min-height: 44px; width: 100%; }
-  .coach .co-row { display: flex; align-items: center; gap: .5rem; font-size: .72rem; margin: .15rem 0; }
+  .coach .co-row { display: flex; align-items: center; gap: .5rem; font-size: var(--t-xs); margin: .15rem 0; }
   .coach .co-a { flex: 0 0 6.5rem; color: var(--ink-soft); }
   .coach .co-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--track, var(--line)); overflow: hidden; }
   .coach .co-bar span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
   .coach .co-n { flex: 0 0 2.6rem; text-align: end; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
   .coach .co-spark { flex: 0 0 48px; opacity: .8; }
   .hoca { border: 1px solid var(--line); border-radius: .7rem; padding: .5rem .7rem; margin: .5rem 0;
-    font-family: var(--ui-font); font-size: .82rem; }
+    font-family: var(--ui-font); font-size: var(--t-sm); }
   .hoca-line { padding: .12rem 0; }
-  .hoca-line b { font-family: var(--ar-font); font-size: 1.05rem; }
+  .hoca-line b { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .hoca-q { color: var(--accent); font-weight: 600; }
-  .ml-vote { color: var(--ink-soft); font-size: .74rem; }
+  .ml-vote { color: var(--ink-soft); font-size: var(--t-xs); }
   /* The verdict stack. One card per word, so a phone never scrolls sideways
      to read an i'rab. The rail on the inline-start carries the certainty:
      accent when the engines settled it, lvl3 when the surface only guessed. */
@@ -610,22 +614,22 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tabs.labrail::-webkit-scrollbar { display: none; }
   .lab-home #labSearch { width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; margin: var(--s2) 0 var(--s3); }
   .lab-group h4 { margin: var(--s3) 0 var(--s2); font-size: var(--t-sm); }
-  .lab-group h4 small { color: var(--ink-soft); font-weight: 500; }
+  .lab-group h4 small { color: var(--ink-soft); font-weight: 500; font-size: var(--t-xs); }
   .lab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
   .lab-tile { display: grid; gap: 2px; justify-items: center; min-height: 72px; padding: var(--s2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); cursor: pointer; text-align: center; }
-  .lab-tile .ar { font-family: var(--ar-font); font-size: 1.2rem; color: var(--accent); line-height: 1.6; }
+  .lab-tile .ar { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--accent); line-height: 1.6; }
   .lab-tile b { font-size: var(--t-xs); font-weight: 600; }
   .lab-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .in-text h4 { margin: var(--s4) 0 var(--s2); font-size: var(--t-sm); }
   .txt-hit { all: unset; display: block; cursor: pointer; width: 100%; box-sizing: border-box; padding: .5rem .6rem; border-radius: var(--r-md); border: 1px solid transparent; min-height: 44px; }
   .txt-hit:hover, .txt-hit:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
-  .txt-hit .h-ar { font-family: var(--ar-font); font-size: 1.15rem; direction: rtl; text-align: right; line-height: 1.9; }
+  .txt-hit .h-ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; text-align: right; line-height: 1.9; }
   .txt-hit .h-src { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin-top: .15rem; }
   .in-text mark, .txt-hit mark { background: var(--accent-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
   .in-text .h-tr, #names380 .h-tr { font-size: var(--t-sm); color: var(--ink-soft); margin-top: 2px; }
   .in-text #inTextAll, #names380All { min-height: 44px; margin-top: var(--s2); }
   .tool-head { display: flex; gap: var(--s3); align-items: center; margin: var(--s2) 0 var(--s3); }
-  .tool-head .th-tile { flex: none; min-width: 3.2rem; min-height: 3.2rem; display: grid; place-items: center; padding: 0 .4rem; border-radius: 12px; background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-family: var(--ar-font); font-size: 1.15rem; }
+  .tool-head .th-tile { flex: none; min-width: 3.2rem; min-height: 3.2rem; display: grid; place-items: center; padding: 0 .4rem; border-radius: 12px; background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-family: var(--ar-font); font-size: var(--ar-sm); }
   .tool-head .th-main { display: grid; gap: 4px; }
   .tool-head .th-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .tool-head .th-sci, .tool-head .th-eng { font-size: var(--t-xs); font-weight: 600; padding: 1px .55rem; border-radius: 999px; }
@@ -636,7 +640,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tool-foot { margin-top: var(--s4); display: grid; gap: var(--s3); }
   .tool-ref { padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .tool-ref h4 { margin: 0 0 var(--s1); font-size: var(--t-sm); }
-  .tool-ref .tr-ar { font-family: var(--ar-font); font-size: 1.2rem; }
+  .tool-ref .tr-ar { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .tool-ref .tr-src { font-size: var(--t-sm); color: var(--ink-soft); }
   .tool-next { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
   .tool-next > span { font-size: var(--t-sm); color: var(--ink-soft); }
@@ -670,7 +674,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .illa-n { flex: 0 0 1.3rem; height: 1.3rem; border-radius: var(--r-full); background: var(--accent-soft); color: var(--ink); font-size: var(--t-xs); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
   .illa-t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
   .illa-t bdi { font-family: var(--ar-font); }
-  .illa-term { display: inline-block; max-width: 100%; margin: 2px 0 0; padding: 0 .5rem; font-family: var(--ar-font); font-size: .95rem; line-height: 1.7; white-space: normal; vertical-align: middle; color: var(--irab-ink); border-color: var(--line); background: transparent; }
+  .illa-term { display: inline-block; max-width: 100%; margin: 2px 0 0; padding: 0 .5rem; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; white-space: normal; vertical-align: middle; color: var(--irab-ink); border-color: var(--line); background: transparent; }
   .illa-ded { color: var(--ink-soft); font-size: var(--t-xs); font-style: italic; }   /* (v357-N) a place the rule gives, not the line */
   .illa-pron { margin: 0 var(--s3) var(--s2); margin-inline-start: var(--s5, 1.5rem); border-inline-start: 2px solid var(--line); }   /* (v361-N) the pronoun in this word: an indented second ladder */
   .illa-pron > summary { display: flex; flex-wrap: wrap; gap: var(--s1); align-items: baseline; min-height: 44px; padding: var(--s1) var(--s2); cursor: pointer; }
@@ -688,15 +692,15 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ilal-row [lang="ar"] { font-family: var(--ar-font); }
   .ilal-card { margin: var(--s2) 0 0; padding: var(--s2); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--radius); background: var(--bg); }
   .ilal-k { font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft); }
-  .ilal-k [lang="ar"] { font-family: var(--ar-font); font-size: 1rem; color: var(--ink); }
-  .ilal-card blockquote { margin: var(--s1) 0; font-family: var(--ar-font); font-size: 1.15rem; line-height: 1.9; color: var(--ink); overflow-wrap: anywhere; white-space: pre-line; }
+  .ilal-k [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
+  .ilal-card blockquote { margin: var(--s1) 0; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; color: var(--ink); overflow-wrap: anywhere; white-space: pre-line; }
   .ilal-tr { margin: 0; font-size: var(--t-sm); color: var(--ink); }
   .ilal-pend, .ilal-src { margin: var(--s1) 0 0; font-size: var(--t-xs); color: var(--ink-soft); }
   .ilal-src [lang="ar"] { font-family: var(--ar-font); }
   .ilal-more > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-size: var(--t-sm); color: var(--accent); }
   .ilal-step [lang="ar"] { white-space: pre-line; }
   .ilal-q { font-size: var(--t-md, 1.05rem); }
-  .ilal-opt { font-family: var(--ar-font); font-size: 1.1rem; }
+  .ilal-opt { font-family: var(--ar-font); font-size: var(--ar-sm); }
   /* (v352-U) the kind of ʿilla chip (definition on touch) and the khilaf lab's «المنهجان» cards — tokens only */
   .usul-methods, .usul-kd > summary, .usul-intro, .usul-mc h4, .usul-links, .usul-kq-ask { font-family: var(--ui-font); }
   .usul-kd { margin: var(--s1) 0 0; }
@@ -706,8 +710,8 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .usul-tr { margin: 0; font-size: var(--t-sm); color: var(--ink); }
   .usul-src { margin: var(--s1) 0 0; font-size: var(--t-xs); color: var(--ink-soft); }
   .usul-src [lang="ar"] { font-family: var(--ar-font); }
-  .usul-ex, .usul-q blockquote { margin: var(--s1) 0; font-family: var(--ar-font); font-size: 1.1rem; line-height: 1.9; color: var(--ink); overflow-wrap: anywhere; }
-  .usul-kq { font-family: var(--ar-font); font-size: 1.15rem; line-height: 1.9; }
+  .usul-ex, .usul-q blockquote { margin: var(--s1) 0; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; color: var(--ink); overflow-wrap: anywhere; }
+  .usul-kq { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; }
   .usul-methods { margin: 0 0 var(--s3); padding: var(--s2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
   .usul-methods > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--ink); }
   .usul-methods > summary [lang="ar"] { font-family: var(--ar-font); margin-inline-end: var(--s1); }
@@ -722,19 +726,19 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .alf-cards { padding: 0 var(--s3) var(--s2); }
   .alf-card { margin: var(--s2) 0 0; padding: var(--s2); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--radius); background: var(--bg); }
   .alf-k { font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft); }
-  .alf-k [lang="ar"] { font-family: var(--ar-font); font-size: 1rem; color: var(--ink); }
-  .alf-bayt { margin: var(--s1) 0; font-family: var(--ar-font); font-size: 1.2rem; line-height: 2; color: var(--ink); text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
-  .alf-rule { margin: var(--s1) 0 0; font-family: var(--ar-font); font-size: 1.05rem; line-height: 1.8; color: var(--ink); overflow-wrap: anywhere; }
+  .alf-k [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
+  .alf-bayt { margin: var(--s1) 0; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 2; color: var(--ink); text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+  .alf-rule { margin: var(--s1) 0 0; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.8; color: var(--ink); overflow-wrap: anywhere; }
   .alf-tr { margin: var(--s1) 0 0; font-size: var(--t-sm); color: var(--ink); }
   .alf-pend, .alf-src { margin: var(--s1) 0 0; font-size: var(--t-xs); color: var(--ink-soft); }
   .alf-src [lang="ar"] { font-family: var(--ar-font); }
   .alf-play { margin: var(--s2) 0 0; }
-  .alf-opt { font-family: var(--ar-font); font-size: 1.1rem; line-height: 1.9; white-space: pre-line; }
+  .alf-opt { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; white-space: pre-line; }
   .illa-tab { width: 100%; border-collapse: collapse; margin-top: var(--s1); font-size: var(--t-xs); }
   .illa-tab td { padding: 2px var(--s1); border-bottom: 1px solid var(--line); color: var(--ink); }
   .illa-list { list-style: none; margin: 0; padding: 0 var(--s2) var(--s2); }
   .illa-w { display: block; width: 100%; min-height: var(--tap); padding: var(--s1) var(--s2); border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); text-align: start; font: inherit; font-size: var(--t-sm); cursor: pointer; overflow-wrap: anywhere; }
-  .illa-w b { font-family: var(--ar-font); font-size: 1.15rem; font-weight: 400; }
+  .illa-w b { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; }
   .illa-w span { color: var(--ink-soft); }
   .illa-auto { font-size: var(--t-xs); }
   .tabs.labrail button {
@@ -751,7 +755,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border-color: var(--accent); box-shadow: none;
   }
   .tabs.labrail button.on .ar { color: var(--accent-ink); }
-  .tabs.labrail button::before { font-size: .95rem; line-height: 1; }
+  .tabs.labrail button::before { font-size: var(--t-md); line-height: 1; }
   /* the emoji is decoration; the word underneath is the label, and on the
      narrowest phones the word is what survives */
   @media (max-width: 22rem) { .tabs.labrail button::before { display: none; } }
@@ -879,7 +883,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .word.stacked.active .w-gl { color: var(--accent-ink); }
   .ar-line:has(.stacked) { line-height: 2.4; }
   #modeSeg button { font-family: var(--ui-font); display: inline-flex; align-items: baseline; gap: .3rem; }
-  #modeSeg .m-ar { font-family: var(--ar-font); font-size: 1rem; }
+  #modeSeg .m-ar { font-family: var(--ar-font); font-size: var(--ar-sm); }
   #modeSeg .m-en { font-size: var(--t-xs); }
   .peek { border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
     cursor: pointer; border-radius: 999px; font-size: var(--t-xs); line-height: 1; flex: none;
@@ -889,7 +893,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .sent-tools { display: flex; gap: .6rem; align-items: center; padding: .15rem .3rem 0; font-family: var(--ui-font); }
   .play {
     border: 1px solid var(--line); background: var(--panel); color: var(--accent); cursor: pointer;
-    width: 1.7rem; height: 1.7rem; border-radius: 999px; font-size: .75rem; line-height: 1; flex: none;
+    width: 1.7rem; height: 1.7rem; border-radius: 999px; font-size: var(--t-xs); line-height: 1; flex: none;
     transition: border-color .12s, background .12s;
   }
   .play:hover { border-color: var(--accent); background: var(--accent-soft); }
@@ -899,7 +903,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .jml-chip {
     border: 1px solid var(--line); background: transparent; color: var(--role-tabi, var(--accent));
     cursor: pointer; border-radius: 999px; height: 1.7rem; padding: 0 .55rem; flex: none;
-    font-size: .72rem; font-family: var(--ui-font); line-height: 1;
+    font-size: var(--t-xs); font-family: var(--ui-font); line-height: 1;
     display: inline-flex; align-items: center; gap: .25rem;
     transition: border-color .12s, background .12s;
   }
@@ -912,10 +916,10 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .trans[hidden] { display: none; }
 
   .legend { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: .8rem;
-    font-family: var(--ui-font); font-size: .74rem; color: var(--ink-soft);
+    font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     display: flex; gap: 1rem; flex-wrap: wrap; }
   .legend .sw { display: inline-block; width: .62em; height: .62em; border-radius: 50%; vertical-align: middle; margin-inline-end: .3em; }
-  footer.note { margin-top: 1.2rem; font-family: var(--ui-font); font-size: .74rem; color: var(--ink-soft); }
+  footer.note { margin-top: 1.2rem; font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
 
   /* ---------- bottom sheet ---------- */
   .scrim {
@@ -945,19 +949,19 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   }
   .ilal .il-head { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem; }
-  .ilal .il-line { font-family: var(--ar-font); font-size: 1.15rem; }
-  .ilal .il-why { font-size: .85rem; color: var(--ink-soft); margin: .1rem 0 .45rem; }
-  .ilal .il-why small { font-family: var(--ui-font); font-size: .74rem; }
+  .ilal .il-line { font-family: var(--ar-font); font-size: var(--ar-sm); }
+  .ilal .il-why { font-size: var(--t-sm); color: var(--ink-soft); margin: .1rem 0 .45rem; }
+  .ilal .il-why small { font-family: var(--ui-font); font-size: var(--t-xs); }
   .ilal .il-step:last-child .il-why { margin-bottom: 0; }
   @media (prefers-reduced-motion: reduce) { .sheet, .scrim { transition: none; } }
   .sheet-inner { padding: 1rem 1.2rem 1.4rem; }
   .grab { width: 2.4rem; height: 4px; border-radius: 2px; background: var(--line); margin: .6rem auto 0; }
   .tabs { display: flex; gap: .15rem; margin: .4rem 0 .9rem; font-family: var(--ui-font); flex-wrap: wrap; }
   .tabs button {
-    border: 0; background: transparent; color: var(--ink-soft); font-weight: 600; font-size: .8rem;
+    border: 0; background: transparent; color: var(--ink-soft); font-weight: 600; font-size: var(--t-sm);
     padding: .35rem .6rem; cursor: pointer; border-bottom: 2px solid transparent;
   }
-  .tabs button .ar { font-family: var(--ar-font); font-size: 1.05rem; }
+  .tabs button .ar { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
   .lemma {
     font-family: var(--ar-font); font-size: 2.2rem; direction: rtl; text-align: right;
@@ -965,20 +969,20 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     background: linear-gradient(135deg, var(--accent-soft), transparent 75%); border-radius: 12px;
   }
   .lemma .say {
-    font-size: 1.1rem; line-height: 1; cursor: pointer; vertical-align: middle;
+    font-size: var(--t-lg); line-height: 1; cursor: pointer; vertical-align: middle;
     border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
     padding: .3rem .45rem; margin-inline-start: .4rem;
   }
   .lemma .say:hover { border-color: var(--accent); }
-  .bab-line { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: 1.05rem; color: var(--ink-soft); margin: .1rem 0 .3rem; }
+  .bab-line { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink-soft); margin: .1rem 0 .3rem; }
   .nt-wrap379 { overflow-x: auto; margin: .6rem 0 .9rem; }
-  .nt379 { border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+  .nt379 { border-collapse: collapse; font-size: var(--t-md); line-height: 1.5; }
   .nt379 th, .nt379 td { text-align: start; vertical-align: top; padding: .35rem .7rem .35rem 0; border-bottom: 1px solid var(--line); }
-  .app-reads379 { margin: .8rem 0 .4rem; font-size: .88rem; color: var(--muted); }
-  .nl379 { margin: .4rem 0 .8rem; padding-inline-start: 1.3rem; font-size: .95rem; line-height: 1.6; }
-  .note-qs379 { margin: .2rem 0 .7rem; padding-inline-start: 1.1rem; font-size: .9rem; line-height: 1.6; }
+  .app-reads379 { margin: .8rem 0 .4rem; font-size: var(--t-sm); color: var(--muted); }
+  .nl379 { margin: .4rem 0 .8rem; padding-inline-start: 1.3rem; font-size: var(--t-md); line-height: 1.6; }
+  .note-qs379 { margin: .2rem 0 .7rem; padding-inline-start: 1.1rem; font-size: var(--t-md); line-height: 1.6; }
   .facts { display: flex; gap: .45rem; flex-wrap: wrap; margin: .5rem 0 .7rem; }
-  .gloss { font-size: 1.02rem; margin: .2rem 0; }
+  .gloss { font-size: var(--t-md); margin: .2rem 0; }
   .gloss small { color: var(--ink-soft); font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; margin-inline-end: .45rem; }
   .segrow {
     direction: rtl; display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0;
@@ -1004,17 +1008,17 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .btn.saved { background: var(--ok); border-color: var(--ok); color: var(--accent-ink); }
 
   /* ---------- grammar ---------- */
-  .gnote h3 { font-size: 1.05rem; margin: .8rem 0 .4rem; }
+  .gnote h3 { font-size: var(--t-lg); margin: .8rem 0 .4rem; }
   .gnote .ar-inline { font-family: var(--ar-font); font-size: 1.25em; }
-  .gnote p { margin: .4rem 0; font-size: .95rem; }
+  .gnote p { margin: .4rem 0; font-size: var(--t-md); }
   .ex { border-inline-start: 3px solid var(--accent); padding: .3rem .8rem; margin: .55rem 0; background: var(--accent-soft); border-radius: 0 8px 8px 0; }
   .ex .ar { font-family: var(--ar-font); font-size: 1.35rem; direction: rtl; text-align: right; }
-  .ex .en { color: var(--ink-soft); font-size: .88rem; }
+  .ex .en { color: var(--ink-soft); font-size: var(--t-sm); }
   .mistake { border: 1px solid var(--line); border-radius: var(--r-md); padding: .6rem .8rem; margin: .6rem 0; }
   .mistake .wrong { color: var(--danger); text-decoration: line-through; font-family: var(--ar-font); font-size: 1.25rem; direction: rtl; display: inline-block; }
   .mistake .right { color: var(--ok); font-family: var(--ar-font); font-size: 1.25rem; direction: rtl; display: inline-block; margin-inline-start: .8rem; }
-  .mistake .mixed379 { direction: ltr; display: block; margin-inline-start: 0; font-family: var(--ui-font), var(--ar-font); font-size: 1rem; line-height: 1.7; }
-  .mistake .why { font-size: .87rem; color: var(--ink-soft); margin-top: .3rem; }
+  .mistake .mixed379 { direction: ltr; display: block; margin-inline-start: 0; font-family: var(--ui-font), var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; }
+  .mistake .why { font-size: var(--t-sm); color: var(--ink-soft); margin-top: .3rem; }
   .mlabel { font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--danger); font-weight: 700; margin-top: .9rem; }
 
   /* ---------- sarf (conjugation) ---------- */
@@ -1025,9 +1029,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border-radius: 12px; padding: .7rem .85rem; margin-bottom: .8rem; }
   .phrase-banner .pb-ar { font-family: var(--ar-font); font-size: 1.5rem; direction: rtl; text-align: right; }
   .phrase-banner .pb-gloss { font-family: var(--ui-font); font-weight: 600; margin-top: .25rem; }
-  .phrase-banner .pb-lit { font-family: var(--ui-font); font-size: .78rem; color: var(--ink-soft); font-style: italic; }
-  .phrase-banner .pb-note { font-family: var(--ui-font); font-size: .8rem; color: var(--ink-soft); margin-top: .35rem; }
-  .deck-stats { display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0; font-family: var(--ui-font); font-size: .72rem; }
+  .phrase-banner .pb-lit { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); font-style: italic; }
+  .phrase-banner .pb-note { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); margin-top: .35rem; }
+  .deck-stats { display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0; font-family: var(--ui-font); font-size: var(--t-xs); }
   .deck-stats .st { padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }
   .deck-stats .fresh { color: var(--accent); border-color: var(--accent); }
   .deck-stats .leech { color: var(--danger); border-color: var(--danger); }
@@ -1043,7 +1047,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   #toast {
     position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 300%);
     background: var(--ink); color: var(--ground); font-family: var(--ui-font);
-    font-size: .84rem; font-weight: 600; padding: .6rem 1.15rem; border-radius: 999px;
+    font-size: var(--t-sm); font-weight: 600; padding: .6rem 1.15rem; border-radius: 999px;
     box-shadow: var(--shadow-sm); z-index: 20; transition: transform .25s ease; pointer-events: none;
     max-width: min(90vw, 24rem); text-align: center;
   }
@@ -1127,29 +1131,29 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .seg[hidden], [hidden] { display: none !important; }
   .alaqa-card { border-inline-start: 3px solid var(--role-hal); }
   .rz-badge {
-    display: inline-block; font-size: .74rem; padding: .05rem .4rem;
+    display: inline-block; font-size: var(--t-xs); padding: .05rem .4rem;
     border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft);
     background: var(--accent-soft);
   }
   .deck-browse { display: grid; gap: .4rem; margin: .6rem 0 .3rem; }
   .deck-filter { flex-wrap: wrap; width: 100%; }
-  .deck-filter button { font-size: .78rem; padding: .3rem .6rem; }
+  .deck-filter button { font-size: var(--t-sm); padding: .3rem .6rem; }
   .deck-filter button b { font-weight: 700; opacity: .6; margin-inline-start: .15rem; }
   .deck-filter button.on b { opacity: 1; }
   .alaqa-pair {
     display: grid; gap: .3rem; margin: .5rem 0 .2rem;
     border-inline-start: 3px solid var(--role-hal); padding: .5rem .7rem;
-    background: var(--panel); border-radius: var(--radius); font-size: .92rem;
+    background: var(--panel); border-radius: var(--radius); font-size: var(--t-md);
   }
-  .alaqa-pair .al-lbl { color: var(--ink-soft); font-size: .8rem; margin-inline-end: .3rem; }
+  .alaqa-pair .al-lbl { color: var(--ink-soft); font-size: var(--t-sm); margin-inline-end: .3rem; }
   .alaqa-pair b { font-family: var(--ar-font); font-size: 1.15em; }
-  .alaqa-pair .al-qar { color: var(--ink-soft); font-size: .85rem; border-top: 1px solid var(--line); padding-top: .3rem; }
+  .alaqa-pair .al-qar { color: var(--ink-soft); font-size: var(--t-sm); border-top: 1px solid var(--line); padding-top: .3rem; }
   .game-correct { font-weight: 700; margin-bottom: .3rem; }
   .game-correct b { font-family: var(--ar-font); font-size: 1.25em; }
   .game-wrongwhy {
     border-inline-start: 3px solid var(--role-maful); padding: .4rem .6rem;
     margin-bottom: .4rem; background: var(--accent-soft); border-radius: 6px;
-    font-size: .9rem;
+    font-size: var(--t-md);
   }
   .quiz-return button {
     width: 100%; text-align: center; font-weight: 700;
@@ -1158,7 +1162,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   }
   .game-pick .gi {
     display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
-    margin-inline-end: .45rem; border-radius: .55rem; font-size: .95rem;
+    margin-inline-end: .45rem; border-radius: .55rem; font-size: var(--ar-sm);
     background: var(--accent-soft); vertical-align: -.35rem;
   }
   .game-pick button { border-inline-start: 3px solid var(--line); }
@@ -1174,7 +1178,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
   }
   .tabs [data-lab] .ar { opacity: .85; }
-  .tabs [data-lab]::before { font-size: .8rem; margin-inline-end: .25rem; }
+  .tabs [data-lab]::before { font-size: var(--t-sm); margin-inline-end: .25rem; }
   .tabs [data-lab="sarf"]::before  { content: "⚙️"; }
   .tabs [data-lab="adad"]::before  { content: "🔢"; }
   .tabs [data-lab="jadhr"]::before { content: "🌱"; }
@@ -1186,40 +1190,40 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tabs [data-lab="waqf"]::before  { content: "⏸"; }
   .isht .isht-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .8rem; }
   .isht .isht-w { font-family: var(--ar-font); font-size: 1.5rem; color: var(--accent); }
-  .isht .isht-said { font-family: var(--ui-font); font-size: .74rem; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .55rem; }
-  .isht .isht-r { font-size: .86rem; color: var(--ink-soft); }
-  .isht .isht-r [lang="ar"], .isht .isht-root [lang="ar"] { font-family: var(--ar-font); font-size: 1.1rem; color: var(--ink); }
-  .isht .isht-root { font-size: .84rem; color: var(--ink-soft); margin: .15rem 0 .35rem; }
+  .isht .isht-said { font-family: var(--ui-font); font-size: var(--t-xs); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .55rem; }
+  .isht .isht-r { font-size: var(--t-sm); color: var(--ink-soft); }
+  .isht .isht-r [lang="ar"], .isht .isht-root [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
+  .isht .isht-root { font-size: var(--t-sm); color: var(--ink-soft); margin: .15rem 0 .35rem; }
   .isht .isht-road { font-size: 1.3rem; }
-  .isht .isht-mean { margin-top: .35rem; font-size: .98rem; }
-  .isht .isht-mean small { font-family: var(--ui-font); font-size: .72rem; color: var(--ink-soft); margin-inline-end: .3rem; }
-  .isht-cite { font-size: .78rem; color: var(--ink-soft); margin: .1rem 0 .4rem; }
-  .isht-cite [lang="ar"] { font-family: var(--ar-font); font-size: 1rem; color: var(--ink); }
+  .isht .isht-mean { margin-top: .35rem; font-size: var(--t-md); }
+  .isht .isht-mean small { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin-inline-end: .3rem; }
+  .isht-cite { font-size: var(--t-sm); color: var(--ink-soft); margin: .1rem 0 .4rem; }
+  .isht-cite [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
   .isht-cite small { font-family: var(--ui-font); margin-inline-start: .35rem; }
   .isht-cite .isht-book { color: var(--accent); }
-  .isht-tend { font-size: .76rem; color: var(--ink-soft); margin-top: .25rem; border-inline-start: 3px solid var(--line); padding-inline-start: .45rem; }
+  .isht-tend { font-size: var(--t-xs); color: var(--ink-soft); margin-top: .25rem; border-inline-start: 3px solid var(--line); padding-inline-start: .45rem; }
   .isht-tend.yes { border-color: var(--accent); }
-  .isht-tend [lang="ar"] { font-family: var(--ar-font); font-size: 1.05rem; color: var(--ink); }
-  .isht-chips .isht-play { font-family: var(--ui-font); font-size: .86rem; font-weight: 600; background: var(--accent); color: var(--bg, #fff); border-color: var(--accent); }
-  .isht-q .isht-qv, .isht-q .isht-qr { font-size: .92rem; color: var(--ink-soft); text-align: center; margin: .2rem 0; }
+  .isht-tend [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
+  .isht-chips .isht-play { font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600; background: var(--accent); color: var(--bg, #fff); border-color: var(--accent); }
+  .isht-q .isht-qv, .isht-q .isht-qr { font-size: var(--t-md); color: var(--ink-soft); text-align: center; margin: .2rem 0; }
   .isht-q .isht-qv [lang="ar"], .isht-q .isht-qr [lang="ar"] { font-family: var(--ar-font); font-size: 1.25rem; color: var(--ink); }
   .isht-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 .2rem; }
-  .isht-chips button, .isht-pick { font-family: var(--ar-font); font-size: 1.1rem; background: var(--card, transparent); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .7rem; min-height: 2.4rem; cursor: pointer; }
+  .isht-chips button, .isht-pick { font-family: var(--ar-font); font-size: var(--ar-sm); background: var(--card, transparent); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .7rem; min-height: 2.4rem; cursor: pointer; }
   .isht-pick { border-radius: .5rem; font-size: 1.25rem; }
-  .isht-fam .isht-bab td { font-size: .84rem; color: var(--ink-soft); padding-top: .8rem; border-bottom: 2px solid var(--line); }
-  .isht-fam .isht-bab [lang="ar"] { font-family: var(--ar-font); font-size: 1.15rem; color: var(--ink); }
-  .isht-fam-head, .isht-none, .isht-also { font-size: .86rem; color: var(--ink-soft); margin: .6rem 0 .2rem; }
+  .isht-fam .isht-bab td { font-size: var(--t-sm); color: var(--ink-soft); padding-top: .8rem; border-bottom: 2px solid var(--line); }
+  .isht-fam .isht-bab [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
+  .isht-fam-head, .isht-none, .isht-also { font-size: var(--t-sm); color: var(--ink-soft); margin: .6rem 0 .2rem; }
   .isht-alt { display: inline-block; border: 1px solid var(--line); border-radius: .5rem; padding: .05rem .45rem; margin: .1rem; }
-  .isht-alt [lang="ar"] { font-family: var(--ar-font); font-size: 1.05rem; }
+  .isht-alt [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .waqf-table { width: 100%; border-collapse: collapse; margin-top: .6rem; }
   .waqf-table td { padding: .4rem .3rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   .waqf-table .ar { font-family: var(--ar-font); font-size: 1.35rem; direction: rtl; white-space: nowrap; }
   .waqf-table .arrow { opacity: .5; }
-  .waqf-table .rule { font-size: .85rem; color: var(--ink-soft); }
-  .waqf-table .rule .ar { font-size: 1rem; display: block; }
-  .waqf-table .bad { color: var(--danger); font-size: .85rem; }
+  .waqf-table .rule { font-size: var(--t-sm); color: var(--ink-soft); }
+  .waqf-table .rule .ar { font-size: var(--ar-sm); display: block; }
+  .waqf-table .bad { color: var(--danger); font-size: var(--t-sm); }
   .tabs [data-lab="ilal"]::before  { content: "🧪"; }
-  .kinds15 { margin-top: 14px; } .kinds15 h4 { margin: 0 0 6px; font-size: .95rem; } .kinds15-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .kinds15-list li { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; padding: 4px 8px; border-radius: 8px; background: var(--card-2, rgba(127,127,127,.06)); } .kinds15-list li.off { opacity: .45; } .kinds15-list li.on { border-inline-start: 3px solid var(--accent, #4a7); } .kinds15-list .k-ar { font-family: var(--ar-font); font-size: 1.05rem; } .kinds15-list .k-name { font-size: .9rem; } .kinds15-list .k-def { grid-column: 1 / -1; font-size: .82rem; opacity: .85; }
+  .kinds15 { margin-top: 14px; } .kinds15 h4 { margin: 0 0 6px; font-size: var(--t-md); } .kinds15-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .kinds15-list li { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; padding: 4px 8px; border-radius: 8px; background: var(--card-2, rgba(127,127,127,.06)); } .kinds15-list li.off { opacity: .45; } .kinds15-list li.on { border-inline-start: 3px solid var(--accent, #4a7); } .kinds15-list .k-ar { font-family: var(--ar-font); font-size: var(--ar-sm); } .kinds15-list .k-name { font-size: var(--t-md); } .kinds15-list .k-def { grid-column: 1 / -1; font-size: var(--t-sm); opacity: .85; }
   .tabs [data-lab="kernel"]::before { content: "🜂"; }
   .tabs [data-lab="model"]::before { content: "🤖"; }
   /* ==== design wave 7: the model shows its hand ==========================
@@ -1312,7 +1316,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ilal-flow b { font-family: var(--ar-font); font-size: 1.7rem; direction: rtl; font-weight: 400; }
   .ilal-flow .out b { color: var(--accent); font-weight: 700; }
   .ilal-flow .if-arrow { font-size: 1.3rem; opacity: .45; }
-  .ilal-none { font-size: .9rem; opacity: .75; text-align: center; margin: .4rem 0; }
+  .ilal-none { font-size: var(--t-md); opacity: .75; text-align: center; margin: .4rem 0; }
   .ilal-block { border: 1px solid var(--line); border-inline-start: 3px solid var(--lvl3);
     border-radius: var(--r-md); padding: var(--s3); background: var(--panel); }
   .ilal-block .ib-head { font-size: var(--t-xs); letter-spacing: var(--track-caps);
@@ -1349,15 +1353,15 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border-radius: 12px; padding: .55rem .7rem; background: var(--panel); }
   .ilal-steps .is-n { flex: 0 0 1.6rem; height: 1.6rem; border-radius: 50%;
     background: var(--accent-soft); color: var(--accent); font-weight: 700;
-    font-size: .8rem; display: grid; place-items: center; }
+    font-size: var(--t-sm); display: grid; place-items: center; }
   .ilal-steps .is-body { flex: 1; min-width: 0; }
   .ilal-steps .is-forms { font-family: var(--ar-font); font-size: 1.25rem; }
   .ilal-steps .is-to { opacity: .4; font-size: .85em; }
-  .ilal-steps .is-rule { font-family: var(--ar-font); font-size: 1.05rem; direction: rtl;
+  .ilal-steps .is-rule { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl;
     margin-top: .2rem; }
-  .ilal-steps .is-gloss { font-size: .84rem; color: var(--ink-soft); margin-top: .1rem; }
+  .ilal-steps .is-gloss { font-size: var(--t-sm); color: var(--ink-soft); margin-top: .1rem; }
   /* the model's own score, stated where the model does its work */
-  .ml-score, .ml-tag { font-size: .82rem; line-height: 1.55; opacity: .8; margin: -.2rem 0 .7rem;
+  .ml-score, .ml-tag { font-size: var(--t-sm); line-height: 1.55; opacity: .8; margin: -.2rem 0 .7rem;
     padding: .5rem .65rem; border-inline-start: 3px solid var(--accent);
     background: var(--accent-soft); border-radius: 0 10px 10px 0; }
   /* the rule-trained pair reads as a sibling of the corpus-trained score, not
@@ -1374,12 +1378,12 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
      spans the grid, so the cards keep their own responsive columns. */
   .game-group {
     grid-column: 1 / -1; display: flex; align-items: baseline; gap: .5rem;
-    margin: .8rem 0 -.1rem; font-size: .74rem; font-weight: 700;
+    margin: .8rem 0 -.1rem; font-size: var(--t-xs); font-weight: 700;
     letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft);
   }
   .game-group:first-child { margin-top: 0; }
   .game-group .ar {
-    font-family: var(--ar-font); font-size: 1.2rem; letter-spacing: 0;
+    font-family: var(--ar-font); font-size: var(--ar-sm); letter-spacing: 0;
     text-transform: none; font-weight: 400; color: var(--accent); opacity: .85;
   }
   .game-group::after {
@@ -1394,25 +1398,25 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .nida-call .prt { opacity: .6; }
   .nida-row { display: flex; gap: .5rem; align-items: baseline; padding: .3rem 0;
     border-top: 1px dashed var(--line); }
-  .nida-row .k { flex: 0 0 6.5rem; font-size: .78rem; letter-spacing: .04em;
+  .nida-row .k { flex: 0 0 6.5rem; font-size: var(--t-sm); letter-spacing: .04em;
     text-transform: uppercase; opacity: .6; }
   .nida-row .v { flex: 1; }
-  .nida-row .v .ar { font-family: var(--ar-font); font-size: 1.15rem; direction: rtl; display: block; }
-  .nida-why { font-size: .9rem; opacity: .85; margin-top: .5rem; }
+  .nida-row .v .ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; display: block; }
+  .nida-why { font-size: var(--t-md); opacity: .85; margin-top: .5rem; }
   .nida-derive { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; margin-top: .6rem; }
   @media (max-width: 460px) { .nida-derive { grid-template-columns: 1fr; } }
   .nida-derive .d { border: 1px solid var(--line); border-radius: 12px; padding: .6rem .7rem; }
-  .nida-derive .d h4 { margin: 0 0 .3rem; font-size: .8rem; opacity: .7; font-weight: 600; }
+  .nida-derive .d h4 { margin: 0 0 .3rem; font-size: var(--t-sm); opacity: .7; font-weight: 600; }
   .nida-derive .d .frm { font-family: var(--ar-font); font-size: 1.5rem; direction: rtl; }
-  .nida-derive .d .sub { font-size: .78rem; opacity: .65; margin-top: .2rem; }
+  .nida-derive .d .sub { font-size: var(--t-sm); opacity: .65; margin-top: .2rem; }
   .nida-bad { border: 1px solid var(--danger); border-radius: 12px; padding: .6rem .7rem;
-    margin: .7rem 0; font-size: .92rem; }
+    margin: .7rem 0; font-size: var(--t-md); }
   .nida-bad .fix { font-family: var(--ar-font); font-size: 1.3rem; direction: rtl; display: block; margin-top: .3rem; }
 
   /* The nakil table's two chapters: section rows read as headings, and the
      verb's own bab glows the accent it earned. */
   table.conj.nakil .nakil-sec th {
-    text-align: center; font-family: var(--ar-font); font-size: 1.02rem;
+    text-align: center; font-family: var(--ar-font); font-size: var(--ar-sm);
     padding-top: .8rem; color: var(--ink-soft); border-bottom: 1px solid var(--line);
   }
   table.conj.nakil tr.own-bab td, table.conj.nakil tr.own-bab th {
@@ -1448,7 +1452,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .deck-card .front { font-size: 2.7rem; line-height: 1.9; }
   .deck-card .step {
     margin-top: 1.1rem; padding: .55rem 0 .7rem;
-    border-top: 1px dashed var(--line); font-size: .72rem; letter-spacing: .03em;
+    border-top: 1px dashed var(--line); font-size: var(--t-xs); letter-spacing: .03em;
   }
   .deck-card .verb-answer, .deck-card .note-ex-gloss { margin-top: .3rem; }
   .grade-row { gap: .45rem; }
@@ -1525,11 +1529,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .conj-seg button.attested::after { content: " ●"; font-size: .55em; color: var(--ok); vertical-align: middle; }
   .conj-seg button.attested.on::after { color: var(--accent-ink); }
   .conj-known {
-    font-family: var(--ui-font); font-size: .82rem; line-height: 1.45;
+    font-family: var(--ui-font); font-size: var(--t-sm); line-height: 1.45;
     color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent);
     border-radius: var(--r-md); padding: .45rem .65rem; margin: .5rem 0;
   }
-  .conj-known b { font-family: var(--ar-font); font-size: 1.05rem; }
+  .conj-known b { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .conj-known.other { color: var(--ink-soft); background: var(--accent-soft); }
   /* the Aded Lab: the composed number-name large, the counted phrase beneath */
   .adad-big {
@@ -1546,10 +1550,10 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     font-family: var(--ui-font); letter-spacing: .1em; direction: ltr;
   }
   .fsrs-note { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin: -.2rem 0 .6rem; }
-  .retention-seg { align-items: center; margin: 0 0 .7rem; font-size: .72rem; }
+  .retention-seg { align-items: center; margin: 0 0 .7rem; font-size: var(--t-xs); }
   .retention-seg .ret-lbl { font-family: var(--ui-font); color: var(--ink-soft); padding: 0 .55rem; }
   .fade-note {
-    font-family: var(--ui-font); font-size: .78rem; color: var(--accent);
+    font-family: var(--ui-font); font-size: var(--t-sm); color: var(--accent);
     background: var(--accent-soft); border-radius: 8px; padding: .35rem .6rem; margin: .4rem 0;
   }
   /* the form-in-the-text block: surface form beside the lemma, with the
@@ -1562,9 +1566,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
   .intext .it-row { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
   .intext .it-ar { font-family: var(--ar-font); font-size: 1.5rem; color: var(--accent); }
-  .intext .it-gloss { font-family: var(--ui-font); font-size: .95rem; font-weight: 600; }
-  .intext .it-cell { font-family: var(--ui-font); font-size: .78rem; color: var(--ink-soft); margin-top: .15rem; }
-  .game-pick .gd.fade { color: var(--accent); font-size: .76rem; }
+  .intext .it-gloss { font-family: var(--ui-font); font-size: var(--t-md); font-weight: 600; }
+  .intext .it-cell { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); margin-top: .15rem; }
+  .game-pick .gd.fade { color: var(--accent); font-size: var(--t-xs); }
   /* design wave: the shelf breathes in — staggered card entrance, hover lift */
   @media (prefers-reduced-motion: no-preference) {
     .lib-card { animation: cardIn .45s cubic-bezier(.2,.7,.3,1) backwards; }
@@ -1582,13 +1586,13 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
   .conj-h {
     text-align: center; font-family: var(--ar-font); font-weight: 600;
-    font-size: 1.05rem; margin: .9rem 0 .2rem; color: var(--ink-soft);
+    font-size: var(--ar-sm); margin: .9rem 0 .2rem; color: var(--ink-soft);
   }
 
   .empty { position: relative; padding-top: 2.6rem; }
   .empty::before {
     content: "﴿ ﴾"; position: absolute; top: .7rem; left: 50%; transform: translateX(-50%);
-    letter-spacing: .35em; color: var(--accent); opacity: .45; font-size: .9rem;
+    letter-spacing: .35em; color: var(--accent); opacity: .45; font-size: var(--t-md);
   }
 
   @media print {
@@ -1603,41 +1607,41 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ref-list button { border-radius: 8px; transition: background .12s; }
   .grade-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin: .8rem 0; }
   .grade-row .btn.grade { display: flex; flex-direction: column; align-items: center; gap: .12rem; padding: .5rem .2rem; }
-  .grade-row .btn.grade b { font-size: .8rem; }
+  .grade-row .btn.grade b { font-size: var(--t-sm); }
   .grade-row .btn.grade i { font-style: normal; font-size: var(--t-xs); color: var(--ink-soft); }
   .grade-row .again { border-color: var(--danger); color: var(--danger); }
   .grade-row .easy  { border-color: var(--accent); color: var(--accent); }
-  .verb-ask { font-family: var(--ui-font); font-size: .85rem; color: var(--ink-soft); margin-top: .5rem; }
+  .verb-ask { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); margin-top: .5rem; }
   .verb-answer { font-family: var(--ar-font); font-size: 1.8rem; direction: rtl; margin-top: .3rem; }
-  .note-ex-gloss { font-family: var(--ui-font); font-size: .82rem; color: var(--ink-soft); margin-top: .25rem; }
-  .game-q .sigha { font-family: var(--ui-font); font-size: .85rem; color: var(--accent); margin-top: .35rem; }
+  .note-ex-gloss { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); margin-top: .25rem; }
+  .game-q .sigha { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--accent); margin-top: .35rem; }
   .game-q .target, .ex .target { color: var(--accent); border-bottom: 2px solid var(--accent); }
-  table.conj.muhtelife th.person { text-align: start; font-family: var(--ui-font); font-size: .78rem; white-space: nowrap; }
+  table.conj.muhtelife th.person { text-align: start; font-family: var(--ui-font); font-size: var(--t-sm); white-space: nowrap; }
   table.conj.muhtelife td { font-size: 1.25rem; text-align: right; direction: rtl; }
   table.conj.muhtelife tr.majhul th, table.conj.muhtelife tr.majhul td { background: var(--accent-soft); }
   /* (v359-E) the Amthila notes' tables */
-  table.conj.em359 td.em-tail { font-size: .85rem; white-space: nowrap; color: var(--ink-soft); } table.conj.em359 .em-end { font-size: 1rem; color: var(--accent); }
-  table.conj.em359 .em-ar { display: block; font-size: .72rem; color: var(--ink-soft); } table.conj.em359 th.person { white-space: normal; font-size: .74rem; }
-  table.conj.em359 td.em-tail { white-space: normal; } table.conj.em359.em-map td { font-size: 1rem; padding-inline: .15rem; } table.conj.em359.em-map th.em-kh { white-space: normal; } table.conj.em359 .em-m { display: block; font-size: .72rem; color: var(--ink-soft); white-space: normal; }
-  table.conj.em359 th.em-kh { font-size: .72rem; font-family: var(--ar-font); font-weight: 600; }
-  table.conj.em359 .em-hid { font-family: var(--ui-font); font-size: .72rem; color: var(--ink-soft); }
+  table.conj.em359 td.em-tail { font-size: var(--t-sm); white-space: nowrap; color: var(--ink-soft); } table.conj.em359 .em-end { font-size: var(--t-md); color: var(--accent); }
+  table.conj.em359 .em-ar { display: block; font-size: var(--ar-sm); color: var(--ink-soft); } table.conj.em359 th.person { white-space: normal; font-size: var(--t-xs); }
+  table.conj.em359 td.em-tail { white-space: normal; } table.conj.em359.em-map td { font-size: var(--t-md); padding-inline: .15rem; } table.conj.em359.em-map th.em-kh { white-space: normal; } table.conj.em359 .em-m { display: block; font-size: var(--t-xs); color: var(--ink-soft); white-space: normal; }
+  table.conj.em359 th.em-kh { font-size: var(--ar-sm); font-family: var(--ar-font); font-weight: 600; }
+  table.conj.em359 .em-hid { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
   table.conj.em359 .em-go { min-height: 44px; min-width: 44px; padding: 0 .3rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
   table.conj.em359 .em-nr { color: var(--ink-soft); } .em359-link button { min-height: 44px; } .em359 .em-prov { margin-top: .6rem; }
   table.conj {
     width: 100%; border-collapse: collapse; direction: rtl;
-    font-family: var(--ar-font); font-size: 1.15rem;
+    font-family: var(--ar-font); font-size: var(--ar-sm);
   }
   table.conj th {
     font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase;
     color: var(--ink-soft); font-weight: 600; padding: .3rem .5rem; text-align: center;
     border-bottom: 1px solid var(--line);
   }
-  table.conj th.person { font-family: var(--ar-font); font-size: .95rem; letter-spacing: 0; text-transform: none; text-align: right; }
+  table.conj th.person { font-family: var(--ar-font); font-size: var(--ar-sm); letter-spacing: 0; text-transform: none; text-align: right; }
   table.conj td { padding: .35rem .5rem; text-align: center; border-bottom: 1px solid var(--line); }
   table.conj td.hl { background: var(--accent-soft); border-radius: 8px; color: var(--accent); font-weight: 600; }
   .word.lahn491.lahn491.lahn491 { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 3px; text-decoration-skip-ink: none; }   /* (v491-STA) a mistake quoted on purpose: dotted, over the level's solid line, in the same colour */
   .tales491 { display: grid; gap: var(--s2); justify-items: start; margin: var(--s3) 0; }
-  .sarf-note { font-size: .85rem; color: var(--ink-soft); font-family: var(--ui-font); margin-top: .6rem; }
+  .sarf-note { font-size: var(--t-sm); color: var(--ink-soft); font-family: var(--ui-font); margin-top: .6rem; }
 
   /* ---------- i'rab ---------- */
   /* wave 11: the muhaqqiq's red ink. Classical manuscripts wrote the i'rab
@@ -1648,45 +1652,45 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .irab-ar { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: 1.25rem; line-height: 2;
     color: var(--irab-ink, var(--ink));
     background: var(--accent-soft); border-radius: var(--r-md); padding: .6rem .9rem; margin: .5rem 0; }
-  .irab-en { font-size: .9rem; color: var(--ink-soft); }
+  .irab-en { font-size: var(--t-md); color: var(--ink-soft); }
   /* the automatic mu'rib's composed line, on the Jumla lab cards */
   .murib { direction: rtl; text-align: right; font-family: var(--ar-font);
-    color: var(--irab-ink, var(--ink)); font-size: 1.02rem; line-height: 1.95;
+    color: var(--irab-ink, var(--ink)); font-size: var(--ar-sm); line-height: 1.95;
     margin: .3rem 0 .1rem; padding-inline-end: .15rem; }
   .murib::before { content: "إِعْرَابُهُ: "; opacity: .6; font-size: .82em; }
-  .murib-x { font-family: var(--ui-font); font-size: .76rem; color: var(--ink-soft);
+  .murib-x { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     margin-bottom: .25rem; }
 
   /* ---------- sentence i'rab sheet ---------- */
   .sheet-line { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: 1.35rem;
     line-height: 2; margin: .5rem 0 .2rem; }
-  .sheet-tr { font-family: var(--ui-font); font-size: .88rem; color: var(--ink-soft); margin-bottom: .8rem; }
-  table.irab-sheet { width: 100%; border-collapse: collapse; font-family: var(--ui-font); font-size: .85rem; }
+  .sheet-tr { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); margin-bottom: .8rem; }
+  table.irab-sheet { width: 100%; border-collapse: collapse; font-family: var(--ui-font); font-size: var(--t-sm); }
   table.irab-sheet th { text-align: start; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase;
     color: var(--ink-soft); font-weight: 600; padding: 0 .4rem .35rem; border-bottom: 1px solid var(--line); }
   table.irab-sheet td { padding: .5rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.irab-sheet tr:last-child td { border-bottom: none; }
-  table.irab-sheet td.n { color: var(--ink-soft); font-size: .75rem; width: 1.6rem;
+  table.irab-sheet td.n { color: var(--ink-soft); font-size: var(--t-xs); width: 1.6rem;
     font-variant-numeric: tabular-nums; }
-  table.irab-sheet td.w { font-family: var(--ar-font); font-size: 1.2rem; direction: rtl; text-align: right;
+  table.irab-sheet td.w { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; text-align: right;
     white-space: nowrap; }
   table.irab-sheet td.w small { display: block; font-family: var(--ui-font); font-size: var(--t-xs);
     direction: ltr; text-align: start; color: var(--ink-soft); white-space: normal; }
-  table.irab-sheet .ir-ar { font-family: var(--ar-font); font-size: 1.05rem; direction: rtl; text-align: right;
+  table.irab-sheet .ir-ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; text-align: right;
     display: block; margin-bottom: .2rem; }
   table.irab-sheet button.jump { all: unset; cursor: pointer; color: var(--accent); font-size: var(--t-xs);
     font-family: var(--ui-font); }
   table.irab-sheet button.jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* the engine-check panel: the app's own reading, set beside the corpus's */
   table.irab-sheet.tahqiq td { vertical-align: middle; }
-  table.irab-sheet.tahqiq td.tq-mark { text-align: center; font-size: .95rem; width: 2rem; }
+  table.irab-sheet.tahqiq td.tq-mark { text-align: center; font-size: var(--t-md); width: 2rem; }
   table.irab-sheet.tahqiq tr.tq-diff { background: color-mix(in oklab, var(--accent) 7%, transparent); }
   table.irab-sheet.tahqiq tr.tq-diff td.tq-mark { color: var(--accent); }
   .tq-conf { font-size: var(--t-xs); padding: .05rem .3rem; border-radius: 999px;
     border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
   .tq-conf.yes { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
-  .tq-wajh { font-family: var(--ar-font); font-size: .85rem; color: var(--ink-soft); }
-  .tq-score { font-size: .8rem; color: var(--ink-soft); margin: .2rem 0 .5rem; }
+  .tq-wajh { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink-soft); }
+  .tq-score { font-size: var(--t-sm); color: var(--ink-soft); margin: .2rem 0 .5rem; }
   .tq-foot { font-size: var(--t-xs); }
   .sheet-topics { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
 
@@ -1694,28 +1698,28 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .hit-lex { display: flex; align-items: baseline; gap: .5rem; margin: 1rem 0 .3rem;
     padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
   .hit-lex .hl-ar { font-family: var(--ar-font); font-size: 1.3rem; }
-  .hit-lex .hl-gl { font-family: var(--ui-font); font-size: .82rem; color: var(--ink-soft); flex: 1; }
+  .hit-lex .hl-gl { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); flex: 1; }
   .hit-lex .hl-n { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     font-variant-numeric: tabular-nums; }
   .hit { all: unset; display: block; cursor: pointer; width: 100%; box-sizing: border-box;
     padding: .5rem .6rem; border-radius: var(--r-md); border: 1px solid transparent; }
   .hit:hover, .hit:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
-  .hit .h-ar { font-family: var(--ar-font); font-size: 1.15rem; direction: rtl; text-align: right;
+  .hit .h-ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; text-align: right;
     line-height: 1.9; }
   .hit .h-ar b { color: var(--accent); font-weight: inherit;
     background: linear-gradient(transparent 70%, var(--accent-soft) 70%); }
   .hit .h-src { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin-top: .15rem; }
-  .tbtn.streak { font-family: var(--ui-font); font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .tbtn.streak { font-family: var(--ui-font); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
   .daily { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; margin: .6rem 0;
     font-family: var(--ui-font); }
   .daily .d-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .5rem; }
-  .daily .d-streak { font-weight: 700; font-size: .95rem; flex: 1; }
-  .daily .d-goal { all: unset; cursor: pointer; color: var(--accent); font-size: .74rem; }
+  .daily .d-streak { font-weight: 700; font-size: var(--t-md); flex: 1; }
+  .daily .d-goal { all: unset; cursor: pointer; color: var(--accent); font-size: var(--t-xs); }
   .daily .d-goal:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .daily .d-bar { height: 7px; border-radius: 999px; background: var(--track, var(--line)); overflow: hidden; margin-top: .35rem; }
   .daily .d-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
   .daily .d-bar.new span { background: var(--lvl3, var(--accent)); }
-  .daily .d-lbl { font-size: .72rem; color: var(--ink-soft); margin-top: .2rem;
+  .daily .d-lbl { font-size: var(--t-xs); color: var(--ink-soft); margin-top: .2rem;
     font-variant-numeric: tabular-nums; }
   .daily .d-learn { display: block; width: 100%; margin-top: .7rem; text-align: center; }
   .root-btn { all: unset; cursor: pointer; }
@@ -1726,7 +1730,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   /* ---------- grammar reference ---------- */
   .ref-group { font-family: var(--ui-font); font-size: var(--t-xs); letter-spacing: .13em; text-transform: uppercase;
     color: var(--ink-soft); margin: 1.1rem 0 .3rem; display: flex; align-items: center; gap: .6rem; }
-  .ref-group .ar { font-family: var(--ar-font); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .ref-group .ar { font-family: var(--ar-font); font-size: var(--ar-sm); letter-spacing: 0; text-transform: none; color: var(--ink); }
   .ref-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .ref-list { list-style: none; margin: 0; padding: 0; }
   .ref-list li { border-bottom: 1px solid var(--line); }
@@ -1736,41 +1740,41 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   }
   .ref-list button:hover { background: var(--accent-soft); }
   .ref-list .t-ar { font-family: var(--ar-font); font-size: 1.25rem; direction: rtl; }
-  .ref-list .t-en { color: var(--ink-soft); font-family: var(--ui-font); font-size: .8rem; flex: 1; }
-  .ref-intro { font-size: .85rem; color: var(--ink-soft); font-family: var(--ui-font); margin: .2rem 0 .4rem; }
+  .ref-list .t-en { color: var(--ink-soft); font-family: var(--ui-font); font-size: var(--t-sm); flex: 1; }
+  .ref-intro { font-size: var(--t-sm); color: var(--ink-soft); font-family: var(--ui-font); margin: .2rem 0 .4rem; }
   .g-n.g-wait { opacity: .45; }   /* wave 32p: a supply still being counted */
   /* wave 32 · the reviewer's notes: a flag on the sentence row, a form under the sentence, a ledger on Progress */
-  .rev-btn { width: auto; padding: 0 .5rem; font-size: .8rem; }
+  .rev-btn { width: auto; padding: 0 .5rem; font-size: var(--t-sm); }
   .rev-btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .rev-form { margin: .4rem .3rem .2rem; padding: .6rem .7rem; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--panel); font-family: var(--ui-font); font-size: .85rem; }
+  .rev-form { margin: .4rem .3rem .2rem; padding: .6rem .7rem; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--panel); font-family: var(--ui-font); font-size: var(--t-sm); }
   .rev-form .rev-kinds { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .45rem; }
-  .rev-form .rev-kinds button { border: 1px solid var(--line); background: transparent; color: var(--ink-soft); border-radius: 999px; padding: .25rem .6rem; font-size: .78rem; cursor: pointer; font-family: inherit; }
+  .rev-form .rev-kinds button { border: 1px solid var(--line); background: transparent; color: var(--ink-soft); border-radius: 999px; padding: .25rem .6rem; font-size: var(--t-sm); cursor: pointer; font-family: inherit; }
   .rev-form .rev-kinds button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .rev-form textarea, .rev-form select, .rev-form input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; background: var(--bg, #fff); color: var(--ink); padding: .4rem .5rem; margin: .2rem 0 .4rem; font-family: inherit; font-size: .85rem; }
+  .rev-form textarea, .rev-form select, .rev-form input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; background: var(--bg, #fff); color: var(--ink); padding: .4rem .5rem; margin: .2rem 0 .4rem; font-family: inherit; font-size: var(--t-sm); }
   .rev-form textarea { min-height: 2.6rem; resize: vertical; }
   .rev-form .rev-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
-  .rev-form .rev-save, .rev-ledger .rev-act { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: .35rem .8rem; cursor: pointer; font-family: inherit; font-size: .8rem; }
+  .rev-form .rev-save, .rev-ledger .rev-act { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: .35rem .8rem; cursor: pointer; font-family: inherit; font-size: var(--t-sm); }
   .rev-form .rev-del, .rev-ledger .rev-act.soft { background: transparent; color: var(--accent); }
   .rev-ledger { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .6rem; font-family: var(--ui-font); }
-  .rev-ledger h4 { margin: .2rem 0 .4rem; font-size: .95rem; }
+  .rev-ledger h4 { margin: .2rem 0 .4rem; font-size: var(--t-md); }
   .rev-ledger .rev-row { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin: .35rem 0; }
   .rev-ledger input[type=text] { border: 1px solid var(--line); border-radius: 8px; padding: .35rem .5rem; font-family: inherit; font-size: .85rem; background: var(--bg, #fff); color: var(--ink); min-width: 10rem; }
-  .rev-ledger .rev-note { border: 1px solid var(--line); border-radius: var(--r-md); padding: .45rem .6rem; margin: .35rem 0; font-size: .82rem; }
-  .rev-ledger .rev-note .ar { font-family: var(--ar-font); font-size: 1.05rem; direction: rtl; display: block; margin-bottom: .15rem; }
-  .rev-ledger .rev-note .meta { color: var(--ink-soft); font-size: .74rem; }
+  .rev-ledger .rev-note { border: 1px solid var(--line); border-radius: var(--r-md); padding: .45rem .6rem; margin: .35rem 0; font-size: var(--t-sm); }
+  .rev-ledger .rev-note .ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; display: block; margin-bottom: .15rem; }
+  .rev-ledger .rev-note .meta { color: var(--ink-soft); font-size: var(--t-xs); }
   .rev-ledger .rev-note .kind { display: inline-block; border-radius: 999px; padding: .05rem .5rem; background: var(--accent-soft); color: var(--accent); margin-inline-end: .3rem; }
   .rev-ledger .rev-note .kind.ok { background: #e6f4ea; color: #1e7b3a; }
-  .rev-ledger .rev-note button { border: 1px solid var(--line); background: transparent; color: var(--accent); border-radius: 999px; padding: .15rem .55rem; font-size: .74rem; cursor: pointer; font-family: inherit; margin-inline-end: .25rem; }
-  .rev-ledger .rev-empty { color: var(--ink-soft); font-size: .82rem; }
+  .rev-ledger .rev-note button { border: 1px solid var(--line); background: transparent; color: var(--accent); border-radius: 999px; padding: .15rem .55rem; font-size: var(--t-xs); cursor: pointer; font-family: inherit; margin-inline-end: .25rem; }
+  .rev-ledger .rev-empty { color: var(--ink-soft); font-size: var(--t-sm); }
   .ref-search-row { margin: .6rem 0 .5rem; }
   .ref-search {
     width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel);
-    color: var(--ink); font-family: var(--ui-font); font-size: .9rem; padding: .55rem .75rem;
+    color: var(--ink); font-family: var(--ui-font); font-size: var(--t-md); padding: .55rem .75rem;
   }
   .ref-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .ref-levels { flex-wrap: wrap; margin-bottom: .3rem; }
-  .ref-levels button { font-family: var(--ui-font); font-size: .78rem; padding: .3rem .7rem; }
-  .ref-empty { font-size: .88rem; color: var(--ink-soft); font-family: var(--ui-font); margin: 1.2rem 0; text-align: center; }
+  .ref-levels button { font-family: var(--ui-font); font-size: var(--t-sm); padding: .3rem .7rem; }
+  .ref-empty { font-size: var(--t-sm); color: var(--ink-soft); font-family: var(--ui-font); margin: 1.2rem 0; text-align: center; }
 
   /* ============ design wave 10: the thumb bar =============================
      The single biggest thing separating a page from an app on a phone is
@@ -1822,7 +1826,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .about-h { font-size: var(--t-xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-soft); margin: var(--s3) 0 var(--s1); }
   .about-body p, .about-ar p { font-size: var(--t-sm); line-height: var(--lh-body); margin: 0 0 var(--s2); }
   .about-ar { font-family: var(--ar-font); border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s2); }
-  .about-ar p { font-size: 1.05rem; line-height: 1.9; }
+  .about-ar p { font-size: var(--ar-sm); line-height: 1.9; }
   .rc-group.rc-toggles .tbtn[lang="ar"] { font-family: var(--ar-font); }
   @media (max-width: 860px) {
     .tabbar { display: grid; }
@@ -1844,7 +1848,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     header.app { padding: .8rem 0 .6rem; }
     body:not(.lib-mode) .eyebrow { display: none; }
     h1.story-title { font-size: 1.7rem; margin-top: .15rem; line-height: 1.35; }
-    .story-sub { font-size: .84rem; }
+    .story-sub { font-size: var(--t-sm); }
     .meta-row { gap: .35rem; margin-top: .5rem; }
     .lib-mode .story-sub { display: none; }   /* the front door's one-line pitch is for a wide screen; the phone shows the shelf */
     .stat-strip { margin: var(--s2) 0 var(--s3); }
@@ -1862,7 +1866,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
        this sheet (same specificity, later source order had been winning — every phone card carried the 87px band) */
     #story .lib-card .cover { display: none; }
     #story .lib-card .t { font-size: 1.3rem; line-height: 1.55; padding: .5rem .5rem .4rem; margin: -.65rem -.65rem .4rem -.9rem; }
-    #story .lib-card .s { margin: .15rem 0 .3rem; font-size: .8rem; }
+    #story .lib-card .s { margin: .15rem 0 .3rem; font-size: var(--t-sm); }
     #story .lib-card .meta-row { margin-top: .25rem; }
     #story .lib-card .progress { margin-top: var(--s2); }
     body { padding-bottom: calc(var(--s7) + var(--s5)); }
@@ -1904,7 +1908,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--accent-soft);
     font-family: var(--ui-font); font-size: var(--t-sm); line-height: var(--lh-body); }
   .game-scope.all { border-inline-start-color: var(--ink-soft); background: transparent; }
-  .game-scope .gs-i { font-size: 1.05rem; }
+  .game-scope .gs-i { font-size: var(--t-lg); }
 
   /* ---------- library ---------- */
   /* the stat strip — three tiles, tokens only, one tap into the deck */
@@ -1984,7 +1988,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .lib-card[data-lvlc="4"] .t { background: linear-gradient(150deg, color-mix(in srgb, var(--lvl4) 16%, transparent), transparent 72%); }
   .lib-card .t::after {
     content: "﴾ ﴿"; position: absolute; inset-inline-end: .6rem; top: .35rem;
-    font-size: .55rem; letter-spacing: .3em; color: var(--ink-soft); opacity: .5;
+    font-size: var(--t-xs); letter-spacing: .3em; color: var(--ink-soft); opacity: .5;
   }
   @media (min-width: 720px) {
     #story.shelf350 { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: .95rem 1.05rem; align-items: stretch; }
@@ -2002,7 +2006,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   section.sentence.verse { padding-block: .4rem; }
   .hemi {
     display: inline-block; margin: 0 clamp(.55rem, 4vw, 2rem);
-    color: var(--accent); opacity: .5; font-size: .72em; vertical-align: middle;
+    color: var(--accent); opacity: .5; font-size: max(var(--t-xs), .72em); vertical-align: middle;
     user-select: none;
   }
 
@@ -2028,13 +2032,13 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     font-family: var(--ui-font); transition: border-color .12s, background .12s, box-shadow .12s;
   }
   .game-pick button:hover { background: var(--accent-soft); border-color: var(--accent); box-shadow: var(--shadow-sm); }
-  .game-pick .gt { font-weight: 700; font-size: .95rem; }
-  .game-pick .gd { color: var(--ink-soft); font-size: .8rem; margin-top: .15rem; }
+  .game-pick .gt { font-weight: 700; font-size: var(--t-md); }
+  .game-pick .gd { color: var(--ink-soft); font-size: var(--t-sm); margin-top: .15rem; }
   .match-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .6rem 0; }
   .match-grid button {
     border: 1px solid var(--line); border-radius: var(--r-md); background: var(--ground);
     padding: .7rem .3rem; cursor: pointer; color: var(--ink); min-height: 3.2rem;
-    font-family: var(--ui-font); font-size: .78rem;
+    font-family: var(--ui-font); font-size: var(--t-sm);
   }
   .match-grid button.ar { font-family: var(--ar-font); font-size: 1.25rem; }
   .match-grid button.sel { border-color: var(--accent); background: var(--accent-soft); }
@@ -2051,11 +2055,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .opts button.wrongpick { border-color: var(--danger); background: rgba(178,59,59,.12); }
   .game-q { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: 1.5rem;
     line-height: 2; background: var(--accent-soft); border-radius: var(--r-md); padding: .6rem .9rem; margin: .5rem 0; }
-  .game-meta { font-family: var(--ui-font); font-size: .78rem; color: var(--ink-soft); display: flex; gap: 1rem; }
+  .game-meta { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); display: flex; gap: 1rem; }
   .clock105 { font-variant-numeric: tabular-nums; color: var(--fire); font-weight: 700; margin-inline-start: auto; }   /* wave 105 */
   .game-over { text-align: center; padding: 1.2rem 0 .4rem; }
   .game-over .go-big { font: 700 3rem/1 var(--ui-font); color: var(--accent); margin-bottom: .4rem; }
-  .game-why { border-inline-start: 3px solid var(--accent); padding: .4rem .8rem; margin: .6rem 0; font-size: .9rem; }
+  .game-why { border-inline-start: 3px solid var(--accent); padding: .4rem .8rem; margin: .6rem 0; font-size: var(--t-md); }
   .due-tag { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); white-space: nowrap; }
 
   /* ---------- deck ---------- */
@@ -2064,21 +2068,21 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     padding: 1.4rem 1rem; text-align: center; margin: .8rem 0;
   }
   .deck-card .front { font-family: var(--ar-font); font-size: 2.6rem; line-height: 1.6; }
-  .deck-card.qa-card .front { font-family: inherit; font-size: 1.15rem; line-height: 1.5; direction: inherit; text-align: start; display: flex; flex-direction: column; gap: .35rem; }
-  .deck-card.qa-card .qa-book { font-size: .8rem; color: var(--ink-soft); }
-  .deck-list .w.qa { font-family: inherit; direction: inherit; font-size: .95rem; }
+  .deck-card.qa-card .front { font-family: inherit; font-size: var(--t-lg); line-height: 1.5; direction: inherit; text-align: start; display: flex; flex-direction: column; gap: .35rem; }
+  .deck-card.qa-card .qa-book { font-size: var(--t-sm); color: var(--ink-soft); }
+  .deck-list .w.qa { font-family: inherit; direction: inherit; font-size: var(--t-md); }
   .deck-card.qa-card .qa-ar { font-size: 1.5rem; line-height: 1.9; }
-  .deck-card.qa-card .qa-a { font-size: 1rem; line-height: 1.5; text-align: start; }
-  .deck-card.qa-card .cat-why { text-align: start; font-size: .9rem; }
-  .deck-card .step { color: var(--ink-soft); font-family: var(--ui-font); font-size: .75rem; margin-top: .6rem; }
+  .deck-card.qa-card .qa-a { font-size: var(--t-md); line-height: 1.5; text-align: start; }
+  .deck-card.qa-card .cat-why { text-align: start; font-size: var(--t-md); }
+  .deck-card .step { color: var(--ink-soft); font-family: var(--ui-font); font-size: var(--t-xs); margin-top: .6rem; }
   .deck-list { list-style: none; margin: .6rem 0; padding: 0; }
   .deck-list li { display: flex; align-items: center; gap: .7rem; padding: .45rem .2rem; border-bottom: 1px solid var(--line); }
   .deck-list .w { font-family: var(--ar-font); font-size: 1.3rem; direction: rtl; }
-  .deck-list .g { color: var(--ink-soft); font-size: .85rem; flex: 1; }
-  .deck-list button { border: 0; background: none; color: var(--danger); cursor: pointer; font-size: .8rem; }
-  .empty { color: var(--ink-soft); font-size: .9rem; }
+  .deck-list .g { color: var(--ink-soft); font-size: var(--t-sm); flex: 1; }
+  .deck-list button { border: 0; background: none; color: var(--danger); cursor: pointer; font-size: var(--t-sm); }
+  .empty { color: var(--ink-soft); font-size: var(--t-md); }
   .backrow { margin-bottom: .4rem; }
-  .backrow button { border: 0; background: none; color: var(--accent); cursor: pointer; font-family: var(--ui-font); font-size: .8rem; font-weight: 600; padding: 0; }
+  .backrow button { border: 0; background: none; color: var(--accent); cursor: pointer; font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600; padding: 0; }
   /* ============ design wave 10: the arabesque dresses the chrome ==========
      One eight-fold star-and-cross tile, drawn once as an inline SVG and laid
      at whisper opacity behind the surfaces that FRAME content rather than
@@ -2102,7 +2106,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
   .shart-frame .sf-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .35rem 0; }
   .shart-frame .sf-piece { border: 1px solid var(--line); border-radius: 999px;
-    padding: .15rem .6rem; background: var(--bg); font-size: .85rem; }
+    padding: .15rem .6rem; background: var(--bg); font-size: var(--t-sm); }
   .shart-frame .sf-piece small { color: var(--ink-soft); margin-inline-end: .25rem; }
   .shart-frame .sf-n { color: var(--accent); font-weight: 700; font-size: var(--t-xs); }
   .shart-frame .sf-arrow { color: var(--ink-soft); }
@@ -2125,7 +2129,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
      human line, each row marked, silences shown as a quiet dash — the same
      honesty grammar as the sure/guess badges one column over. */
   .tahqiq .tq-case { white-space: nowrap; }
-  .tahqiq .tq-case [lang="ar"] { font-family: var(--ar-font); font-size: 1.05rem; }
+  .tahqiq .tq-case [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .tahqiq .tq-case small { color: var(--ink-soft); }
   .tahqiq .tq-silent { color: var(--ink-soft); opacity: .6; }
   .tq-cmark { font-weight: 700; }
@@ -2135,7 +2139,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   /* the quiz remembers a run: the combo chip pulses in as the streak grows */
   .combo {
     display: inline-block; margin-inline-start: .5rem; font-family: var(--ui-font);
-    font-size: .72rem; font-weight: 700; color: var(--accent);
+    font-size: var(--t-xs); font-weight: 700; color: var(--accent);
     border: 1px solid var(--accent); border-radius: 999px; padding: .1rem .55rem;
     background: var(--accent-soft);
   }
@@ -2208,7 +2212,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     min-width: 1.6rem; height: 1.6rem; font-size: var(--t-xs); cursor: pointer; }
   .qw-note:hover { border-color: var(--accent); }
   .qw-seed { background: transparent; border: 1px dashed var(--line); border-radius: var(--r-full); padding: .15rem .6rem;
-    font-family: var(--ar-font); font-size: var(--t-md); color: var(--ink); cursor: pointer; }
+    font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); cursor: pointer; }
   .qw-seed:hover { border-color: var(--danger); color: var(--danger); }
   .qw-seeds li { display: flex; gap: var(--s2); align-items: baseline; flex-wrap: wrap; } .qw-seeds small { color: var(--ink-soft); font-size: var(--t-xs); }
   .qw-none { color: var(--ink-soft); font-size: var(--t-sm); }
@@ -2223,13 +2227,13 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .shajara-svg { display: block; max-width: none; height: auto; font-family: var(--ar-font); }
   .sj-node rect { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
   .sj-node.sj-k-verb rect { stroke: var(--accent); } .sj-node.sj-k-particle rect { stroke-dasharray: 3 3; }
-  .sj-w { fill: var(--ink); font-size: 17px; } .sj-n { fill: var(--ink-soft); font-size: 9px; font-family: var(--ui-font); }
-  .sj-c { fill: var(--irab-ink); font-size: 11px; }
+  .sj-w { fill: var(--ink); font-size: var(--t-lg); } .sj-n { fill: var(--ink-soft); font-size: var(--t-xs); font-family: var(--ui-font); }
+  .sj-c { fill: var(--irab-ink); font-size: var(--t-xs); }
   .sj-arc { fill: none; stroke: var(--irab-ink); stroke-width: 1.4; opacity: .85; }
   .sj-tip { fill: var(--irab-ink); }
   .sj-arc.sj-taalluq, .sj-tip.sj-taalluq { stroke: var(--accent); fill: none; } .sj-tip.sj-taalluq { fill: var(--accent); }
   .sj-arc.sj-shart, .sj-arc.sj-jawab { stroke: var(--lvl3); } .sj-tip.sj-shart, .sj-tip.sj-jawab { fill: var(--lvl3); }
-  .sj-lbl { fill: var(--irab-ink); font-size: 12px; }
+  .sj-lbl { fill: var(--irab-ink); font-size: var(--t-xs); }
   /* the atlas */
   .ref-view { display: flex; gap: var(--s1); margin: var(--s2) 0; }
   .ref-view button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: var(--r-full);
@@ -2239,7 +2243,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .atlas-svg { width: 100%; height: auto; display: block; font-family: var(--ar-font); }
   .at-ring { fill: none; stroke: var(--line); stroke-width: .8; stroke-dasharray: 2 4; }
   .at-sector { stroke: var(--line); stroke-width: .8; }
-  .at-group { fill: var(--ink-soft); font-size: 15px; }
+  .at-group { fill: var(--ink-soft); font-size: var(--t-md); }
   .at-link { stroke: var(--accent); stroke-width: .7; opacity: .28; } .at-link.dim { opacity: .05; }
   .at-star circle { stroke: var(--panel); stroke-width: 1.2; cursor: pointer; transition: r var(--dur-fast) var(--ease); }
   .at-star.l1 circle { fill: var(--lvl1); } .at-star.l2 circle { fill: var(--lvl2); } .at-star.l3 circle { fill: var(--lvl3); } .at-star.l4 circle { fill: var(--lvl4); }
@@ -2265,29 +2269,29 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tw-out { cursor: pointer; } .tw-no { opacity: .75; } .tw-refused { color: var(--bad, #b3261e); font-size: .8em; font-family: var(--ui-font); }
   .tw-cls small { font-family: var(--ui-font); color: var(--ink-soft); } .tw-h { font-family: var(--ui-font); margin: var(--s4) 0 var(--s2); }
   .tw-seats { list-style: none; padding: 0; margin: 0; } .tw-seats li { padding: var(--s2) 0; border-bottom: 1px solid var(--line, #e3e0d8); font-size: var(--t-sm); }
-  .tw-seats small { font-family: var(--ui-font); color: var(--ink-soft); } .tw-rul { font-family: var(--ui-font); font-size: .75em; padding: 1px 7px; border-radius: 9px; background: var(--paper-2, #eee); margin-inline-end: 4px; }
+  .tw-seats small { font-family: var(--ui-font); color: var(--ink-soft); } .tw-rul { font-family: var(--ui-font); font-size: max(var(--t-xs), .75em); padding: 1px 7px; border-radius: 9px; background: var(--paper-2, #eee); margin-inline-end: 4px; }
   .tw-wajib .tw-rul, .ig-wajib .ig-rul { color: #2e7d32; } .tw-mumtani .tw-rul, .ig-mumtani .ig-rul { color: #b3261e; } .ig-jaiz .ig-rul { color: #8a6d00; }
   .idgham-table small, .tawkid-table small { font-family: var(--ui-font); }
   .sl-verify.ok { color: var(--ok); } .sl-verify.bad { color: var(--danger); }
   .tabs [data-lab="qawaid"]::before  { content: "📜"; }
   .tabs [data-lab="sual"]::before    { content: "❓"; }
-  .cat-q { margin: .4rem 0 .6rem; } .cat-book { font-size: .78rem; color: var(--muted); } .cat-qt { font-weight: 600; margin: .2rem 0 0; }
-  .cat-why .cat-a { margin: .3rem 0; } .cat-ar { font-size: 1.15rem; line-height: 1.9; margin: .3rem 0; } .cat-arq { border-inline-start: 3px solid var(--accent); padding-inline-start: .5rem; } .ex-cite { font-size: .78rem; color: var(--muted); white-space: nowrap; } .ex-cite .ar { font-size: .86rem; line-height: 1.4; color: inherit; } .cat-src { font-size: .74rem; color: var(--muted); margin: .2rem 0; } .cat-notes { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
+  .cat-q { margin: .4rem 0 .6rem; } .cat-book { font-size: var(--t-sm); color: var(--muted); } .cat-qt { font-weight: 600; margin: .2rem 0 0; }
+  .cat-why .cat-a { margin: .3rem 0; } .cat-ar { font-size: var(--ar-sm); line-height: 1.9; margin: .3rem 0; } .cat-arq { border-inline-start: 3px solid var(--accent); padding-inline-start: .5rem; } .ex-cite { font-size: var(--t-sm); color: var(--muted); white-space: nowrap; } .ex-cite .ar { font-size: var(--ar-sm); line-height: 1.4; color: inherit; } .cat-src { font-size: var(--t-xs); color: var(--muted); margin: .2rem 0; } .cat-notes { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
   /* (v339-I) the khilaf lab and game: two facing panes that stack on a phone */
   .kh-tally, .khilaf-card, .kh-bab h4, .kh-item summary small, .kh-kunye, .kh-q-ask { font-family: var(--ui-font); }
-  .kh-tally { font-size: .85rem; margin: .2rem 0 .5rem; color: var(--ink); } .kh-filters { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s2) 0 var(--s3); }
+  .kh-tally { font-size: var(--t-sm); margin: .2rem 0 .5rem; color: var(--ink); } .kh-filters { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s2) 0 var(--s3); }
   .kh-filters input, .kh-filters select { min-height: 44px; box-sizing: border-box; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; }
   .kh-filters input { flex: 1 1 12rem; min-width: 0; } .kh-filters select { flex: 1 1 10rem; min-width: 0; max-width: 100%; }
-  .kh-bab h4 { margin: .8rem 0 .2rem; font-size: .9rem; } .kh-bab h4 small { color: var(--muted); font-weight: 400; }
-  .kh-item summary .kh-title { font-family: var(--ar-font); font-size: 1.05rem; } .kh-sub { color: var(--ink-soft); font-weight: 400; }
+  .kh-bab h4 { margin: .8rem 0 .2rem; font-size: var(--t-md); } .kh-bab h4 small { color: var(--muted); font-weight: 400; }
+  .kh-item summary .kh-title { font-family: var(--ar-font); font-size: var(--ar-sm); } .kh-sub { color: var(--ink-soft); font-weight: 400; }
   .khilaf-card { margin: .4rem 0; } .kh-panes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; margin: .4rem 0; }
   .kh-pane { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: .5rem .65rem; min-width: 0; }
-  .kh-pane h5 { margin: 0 0 .2rem; font-family: var(--ar-font); font-size: 1rem; color: var(--accent); }
-  .kh-ar, .kh-others p, .kh-tarjih [lang="ar"], .kh-intisaf [lang="ar"], .kh-q, .kh-q-title [lang="ar"] { font-family: var(--ar-font); font-size: 1.1rem; line-height: 1.9; overflow-wrap: anywhere; }
-  .kh-ar { margin: .2rem 0; } .kh-tr { font-size: .85rem; color: var(--ink-soft); margin: .2rem 0; } .kh-none { font-style: italic; } .kh-sic { margin: .3rem 0; color: var(--ink-soft); font-style: italic; }
-  .kh-others h5 { margin: .4rem 0 .1rem; font-size: .8rem; color: var(--ink-soft); } .kh-others p { margin: .1rem 0; font-size: 1rem; }
+  .kh-pane h5 { margin: 0 0 .2rem; font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--accent); }
+  .kh-ar, .kh-others p, .kh-tarjih [lang="ar"], .kh-intisaf [lang="ar"], .kh-q, .kh-q-title [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; overflow-wrap: anywhere; }
+  .kh-ar { margin: .2rem 0; } .kh-tr { font-size: var(--t-sm); color: var(--ink-soft); margin: .2rem 0; } .kh-none { font-style: italic; } .kh-sic { margin: .3rem 0; color: var(--ink-soft); font-style: italic; }
+  .kh-others h5 { margin: .4rem 0 .1rem; font-size: var(--t-sm); color: var(--ink-soft); } .kh-others p { margin: .1rem 0; font-size: var(--t-md); }
   .kh-tarjih, .kh-intisaf { margin: .4rem 0; color: var(--ink-soft); } .kh-tarjih small, .kh-intisaf small, .kh-meta small, .kh-notes small, .kh-kunye small { color: var(--muted); }
-  .kh-chip { display: inline-block; font-size: .72rem; line-height: 1.5; padding: 0 .45rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
+  .kh-chip { display: inline-block; font-size: var(--t-xs); line-height: 1.5; padding: 0 .45rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
   .kh-chip.kh-basra { color: var(--accent); border-color: var(--accent); } .kh-chip.kh-kufa { color: var(--ink); border-color: var(--ink-soft); }
   .kh-mask { color: var(--accent); } .kh-q-ask { font-weight: 600; margin: .2rem 0; } .kh-q-title { margin: .3rem 0; }
   .kh-kunye { margin-top: .8rem; } .kh-meta, .kh-notes { margin: .3rem 0; }
@@ -2297,7 +2301,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tabs [data-lab="dabt"]::before    { content: "✍️"; }
   .tabs [data-lab="fahm"]::before    { content: "🧭"; }
   .fahm-meaning { border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--r-md); background: var(--panel); padding: .6rem .8rem; margin: .6rem 0; }
-  .fahm-meaning p { margin: .2rem 0; font-size: 1.05rem; line-height: 1.5; }
+  .fahm-meaning p { margin: .2rem 0; font-size: var(--t-lg); line-height: 1.5; }
   .fahm-meaning small, .fahm-sure { color: var(--muted); font-size: var(--t-xs); }
   .fahm-struct { font-size: var(--t-sm); color: var(--muted); margin: .2rem 0 .5rem; line-height: 1.6; }
   .fahm-struct b { color: var(--ink); font-weight: 600; }
@@ -2309,7 +2313,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .fahm-feats ul, .fahm-near ul { list-style: none; padding: 0; margin: .3rem 0; }
   .fahm-feats li { padding: .25rem 0; border-bottom: 1px dashed var(--line); font-size: var(--t-sm); }
   .fahm-near li { padding: .4rem 0; border-bottom: 1px dashed var(--line); }
-  .fahm-near .ar { font-family: var(--ar-font); font-size: 1.2rem; direction: rtl; display: block; text-align: right; line-height: 1.9; }
+  .fahm-near .ar { font-family: var(--ar-font); font-size: var(--ar-sm); direction: rtl; display: block; text-align: right; line-height: 1.9; }
   .fahm-near .ar mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; }
   .fahm-near small { color: var(--muted); display: block; }
   .fahm-near .fahm-jump { float: inline-end; margin-inline-start: .5rem; }
@@ -2322,12 +2326,12 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   /* the kinaya ladder: the said at the foot, the chapter's rungs, the meant at the top (design wave 18) */
   .kn-rail { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
   .kn-rung { stroke: var(--irab-ink); stroke-width: 2.5; stroke-linecap: round; }
-  .kn-rungw { fill: var(--ink); font-family: var(--ui-font); font-size: 12px; direction: ltr; }
-  .kn-rungn { fill: var(--ink-soft); font-family: var(--ui-font); font-size: 11px; }
+  .kn-rungw { fill: var(--ink); font-family: var(--ui-font); font-size: var(--t-xs); direction: ltr; }
+  .kn-rungn { fill: var(--ink-soft); font-family: var(--ui-font); font-size: var(--t-xs); }
   .kn-said rect { stroke: var(--irab-ink); } .kn-meant rect { stroke: var(--accent); fill: var(--accent-soft); }
-  .kn-meantw { font-family: var(--ui-font); font-size: 13px; fill: var(--ink); direction: ltr; }
-  .kn-near { fill: var(--ok); font-size: 14px; direction: rtl; }
-  .kn-ghost { fill: var(--ink-soft); font-size: 17px; }
+  .kn-meantw { font-family: var(--ui-font); font-size: var(--t-sm); fill: var(--ink); direction: ltr; }
+  .kn-near { fill: var(--ok); font-size: var(--ar-sm); direction: rtl; }
+  .kn-ghost { fill: var(--ink-soft); font-size: var(--t-lg); }
   .kn-svg .ts-lbl { font-size: 14px; }
   /* the tibaq poles: two contraries facing across one sentence */
   .bd-frame { display: flex; align-items: center; justify-content: center; gap: var(--s3); flex-wrap: wrap; direction: rtl; margin: var(--s2) 0; }
@@ -2340,7 +2344,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .bayan-doors .door.lit { opacity: 1; border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
   .bayan-doors .door [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); }
   /* the ghost layer: the words the i'rab restores, dashed and small, shown only under the taqdir toggle */
-  .ghost { display: none; font-family: var(--ar-font); font-size: .72em; color: var(--ink-soft); border: 1px dashed var(--ink-soft); border-radius: var(--r-full); padding: 0 .4em; margin: 0 .2em; vertical-align: middle; line-height: 1.5; opacity: .85; }
+  .ghost { display: none; font-family: var(--ar-font); font-size: max(var(--t-xs), .72em); color: var(--ink-soft); border: 1px dashed var(--ink-soft); border-radius: var(--r-full); padding: 0 .4em; margin: 0 .2em; vertical-align: middle; line-height: 1.5; opacity: .85; }
   body.taqdir-mode .ghost { display: inline-block; }
   .ghost.g-mudaf { border-color: var(--accent); color: var(--accent); }
   /* (wave 39) the deletions of necessity: the governor in the accent, the khabar in the iʿrāb ink, the mubtadaʾ green, the particle grey dashed */
@@ -2392,16 +2396,16 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .bd-arud .arud-foot { border: 1px solid var(--line); border-radius: var(--r-md); padding: 4px 10px; text-align: center; min-width: 3.4rem; background: var(--bg); }
   .bd-arud .af-text { font-family: var(--ar-font); font-size: 1.1em; line-height: 1.7; }
   .bd-arud .af-name { font-family: var(--ar-font); font-size: .82em; color: var(--accent); }
-  .bd-arud .af-pat { font-size: .68em; letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bd-arud .af-pat { font-size: max(var(--t-xs), .68em); letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; }
   .bd-arud .arud-cut { text-align: center; color: var(--muted); font-size: .8em; margin: -2px 0; }
   .bd-triplet .tp-row { display: flex; gap: var(--s2); margin: var(--s2) 0; }
   .bd-triplet .tp-cell { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s2) var(--s1); text-align: center; background: var(--bg); }
-  .bd-triplet .tp-case { font-size: .68em; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+  .bd-triplet .tp-case { font-size: max(var(--t-xs), .68em); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
   .bd-triplet .tp-word { font-family: var(--ar-font); font-size: 1.35em; line-height: 1.8; margin: 2px 0; }
   .bd-triplet .tp-sign { font-size: .8em; color: var(--accent); }
-  .bd-triplet .tp-by { font-size: .68em; color: var(--ink-soft); }
+  .bd-triplet .tp-by { font-size: max(var(--t-xs), .68em); color: var(--ink-soft); }
   .bd-triplet .tp-cell.tp-letter { border-style: dashed; }
-  .bd-arud .arud-units { font-size: .72em; letter-spacing: .1em; color: var(--muted); word-break: break-all; margin: var(--s2) 0; }
+  .bd-arud .arud-units { font-size: max(var(--t-xs), .72em); letter-spacing: .1em; color: var(--muted); word-break: break-all; margin: var(--s2) 0; }
   .bd-arud .arud-qafiya { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s2); font-size: .86em; }
   .bd-arud .aq-l { color: var(--muted); }
   .bd-arud .aq-item { border: 1px dashed var(--line); border-radius: 999px; padding: 1px 9px; }
@@ -2455,7 +2459,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .jn-pair { display: flex; align-items: center; justify-content: center; gap: var(--s3); flex-wrap: wrap; direction: rtl; margin: var(--s2) 0; }
   .jn-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
   .jn-cell rect { fill: var(--panel, var(--bg)); stroke: var(--line); stroke-width: 1.2; } .jn-cell.on rect { fill: var(--accent-soft); stroke: var(--accent); } .jn-cell.jn-diff rect { stroke: var(--danger); stroke-dasharray: 3 2; }
-  .jn-cell text { font-family: var(--ar-font); font-size: 17px; fill: var(--ink); } .jn-link { stroke: var(--accent); stroke-width: 1.5; } .jn-side { font-family: var(--ar-font); font-size: 12px; fill: var(--ink-soft); }
+  .jn-cell text { font-family: var(--ar-font); font-size: 17px; fill: var(--ink); } .jn-link { stroke: var(--accent); stroke-width: 1.5; } .jn-side { font-family: var(--ar-font); font-size: var(--ar-sm); fill: var(--ink-soft); }
   /* the sajʿ: two clauses, the fawasil ringed, the rhyme letter lifted out */
   .sj-rows { display: flex; flex-direction: column; gap: var(--s1); align-items: stretch; margin: var(--s2) 0; position: relative; }
   .sj-clause { font-family: var(--ar-font); font-size: var(--t-xl); line-height: 1.9; color: var(--ink); text-align: right; padding-inline-end: 2.2em; }
@@ -2474,10 +2478,10 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ghost-slot { background: var(--accent-soft); border-radius: var(--r-sm); padding: 0 .2em; } .ghost.g-q { display: inline-block; color: var(--accent); border-color: var(--accent); }
   /* the majaz bridge: literal on the right, intended on the left, the qarina barring the literal */
   .mj-haq rect { stroke: var(--irab-ink); } .mj-mur rect { stroke: var(--accent); }
-  .mj-murw { font-family: var(--ui-font); font-size: 12px; fill: var(--ink); direction: ltr; }
+  .mj-murw { font-family: var(--ui-font); font-size: var(--t-xs); fill: var(--ink); direction: ltr; }
   .mj-alaqa { fill: var(--role-jarr, var(--irab-ink)); }
   .mj-bar { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 3 3; }
-  .mj-qar { fill: var(--danger); font-size: 12px; }
+  .mj-qar { fill: var(--danger); font-size: var(--t-xs); }
   .ts-chip.mj-guess { border-style: dotted; color: var(--lvl3); } .ts-may { margin: var(--s2) 0; font-size: var(--t-sm); line-height: 1.5; color: var(--ink-soft); }
   .mj-ist .ts-chip { background: var(--bg); }
   .mj-minhu { border-color: var(--accent); } .mj-lahu { border-color: var(--lvl3); }
@@ -2490,7 +2494,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .mj-six-cell .mj-six-w { font-family: var(--ar-font); font-size: var(--t-lg); color: var(--accent); }
   .mj-six-cell .mj-six-ar { font-family: var(--ar-font); font-size: var(--t-sm); color: var(--ink-soft); }
   @media (max-width: 480px) { .mj-six-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .ts-shape { font-size: 11px; fill: var(--ink-soft); }
+  .ts-shape { font-size: var(--t-xs); fill: var(--ink-soft); }
   .ts-shape-chip { border-style: dashed; }
   .ts-rank-chip { border-color: var(--irab-ink); }
   .ts-rank-chip.ts-rank-ala { border-color: var(--accent); background: var(--accent-soft); }
@@ -2506,7 +2510,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ts-doc { margin-top: var(--s3); border-top: 1px dashed var(--line); padding-top: var(--s2); }
   .ts-doclist { list-style: none; margin: var(--s2) 0; padding: 0; display: grid; gap: var(--s1); }
   .ts-doclist li { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: var(--s2); align-items: baseline; font-size: var(--t-sm); }
-  .ts-doclist .ar { font-family: var(--ar-font); font-size: 1.05rem; color: var(--irab-ink); direction: rtl; }
+  .ts-doclist .ar { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--irab-ink); direction: rtl; }
   .ts-doclist .x { color: var(--ink-soft); }
   .ts-count { font-size: var(--t-xs); color: var(--ink-soft); }
   /* ---- the TASHBIH diagram: two ends, the adat as the arc between, the wajh beneath ---- */
@@ -2516,11 +2520,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ts-end rect { fill: transparent; stroke-width: 1.5; }
   .ts-mush rect { stroke: var(--accent); } .ts-bihi rect { stroke: var(--lvl3); }
   .ts-word { fill: var(--ink); font-size: 26px; direction: rtl; }
-  .ts-lbl { fill: var(--irab-ink); font-size: 15px; direction: rtl; }
-  .ts-sub { fill: var(--ink-soft); font-size: 10px; font-family: var(--ui-font); }
+  .ts-lbl { fill: var(--irab-ink); font-size: var(--ar-sm); direction: rtl; }
+  .ts-sub { fill: var(--ink-soft); font-size: var(--t-xs); font-family: var(--ui-font); }
   .ts-arc { stroke: var(--irab-ink); stroke-width: 1.6; } .ts-arc.ts-dashed { stroke-dasharray: 5 4; stroke: var(--ink-soft); }
   .ts-adat { fill: var(--irab-ink); font-size: 20px; direction: rtl; }
-  .ts-wajh { fill: var(--lvl2); font-size: 13px; direction: rtl; }
+  .ts-wajh { fill: var(--lvl2); font-size: var(--ar-sm); direction: rtl; }
   .ts-kinds { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s2) 0; }
   .ts-chip { border: 1px solid var(--line); border-radius: var(--r-full); padding: .15rem .6rem; font-size: var(--t-xs); color: var(--ink-soft); }
   .ts-chip [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); }
@@ -2567,7 +2571,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .hk491l span { text-decoration: underline dotted 2px var(--lvl4, var(--accent)); text-underline-offset: .35em; } .hk491l .hk-s { text-decoration-style: solid; } .hk491l .hk-n { text-decoration-style: dashed; }
   .hk377d b { color: var(--ink); } .hk377d small { display: block; }
   .yq-m491 { margin: var(--s2) 0 0; padding: var(--s1) var(--s3); border-inline-start: 2px dotted var(--lvl4); font: var(--t-sm)/var(--lh-body) var(--ui-font); color: var(--ink); } .yq-m491 [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-lg); }
-  .dabt-w s { color: var(--danger); font-size: .7em; margin-inline-start: .25rem; opacity: .85; }
+  .dabt-w s { color: var(--danger); font-size: max(var(--t-xs), .7em); margin-inline-start: .25rem; opacity: .85; }
   .dabt-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); margin: var(--s2) 0 var(--s3); }
   .dabt-legend i { display: inline-block; width: 1.1rem; height: 3px; vertical-align: middle; margin-inline-end: .3rem; border-radius: 2px; }
   .dabt-legend .nahw i { background: var(--accent); } .dabt-legend .cell i { background: var(--lvl3); } .dabt-legend .lexicon i { background: var(--lvl2); }
@@ -2583,8 +2587,8 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .shop-card.shop-none { opacity: .72; }
   .shop-cell { background: var(--panel); padding: .45rem .55rem; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
   .shop-cell small { font-size: var(--t-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #777); }
-  .shop-cell b { font-size: 1.1rem; font-weight: 600; }
-  .shop-cell span { font-size: .8rem; line-height: 1.35; }
+  .shop-cell b { font-size: var(--t-lg); font-weight: 600; }
+  .shop-cell span { font-size: var(--t-sm); line-height: 1.35; }
   .shop-cust { border-inline-start: 3px solid var(--accent); }
   .shop-legend { margin-top: .75rem; }
   .shop-legend summary { cursor: pointer; font-weight: 600; padding: .35rem 0; }
@@ -2594,8 +2598,8 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .bt-tree, .bt-tree ul { list-style: none; padding-inline-start: 0; margin: 0; }
   .bt-tree ul { padding-inline-start: 1rem; border-inline-start: 1px solid var(--line); margin: .15rem 0 .35rem .35rem; }
   .bt-tree li { padding: .15rem 0; }
-  .bt-n { display: inline-block; min-width: 2em; text-align: center; font-weight: 700; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .78rem; padding: .05rem .35rem; margin-inline-end: .25rem; }
-  .bt-d0 > .bt-n { font-size: .95rem; }
+  .bt-n { display: inline-block; min-width: 2em; text-align: center; font-weight: 700; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: var(--t-sm); padding: .05rem .35rem; margin-inline-end: .25rem; }
+  .bt-d0 > .bt-n { font-size: var(--t-md); }
   .bt-notes .qw-note { margin-inline-start: .15rem; }
   @media (min-width: 700px) { .shop-card { grid-template-columns: repeat(4, 1fr); } }
   /* the Inna lab (wave 31): a card per إِنَّ, coloured by the hamza the seat decides */
@@ -2611,8 +2615,8 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .shop-line .shop-w.inna-both { border-bottom-style: dashed; border-bottom-color: #888; }
   /* the 35-door atlas (wave 38): a strip of seven groups, a card per door */
   .bab35-strip { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .6rem; }
-  .bab35-strip .b35g { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; font-size: .85rem; background: var(--panel); }
-  .bab35-strip .b35g b { font-size: 1rem; margin-inline-start: .3rem; }
+  .bab35-strip .b35g { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; font-size: var(--t-sm); background: var(--panel); }
+  .bab35-strip .b35g b { font-size: var(--t-md); margin-inline-start: .3rem; }
   .bab35-group { margin: .8rem 0 .3rem; }
   .bab35-cards { display: grid; gap: .45rem; grid-template-columns: 1fr; }
   @media (min-width: 700px) { .bab35-cards { grid-template-columns: repeat(2, 1fr); } }
@@ -2620,19 +2624,19 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .bab35-card.g-mujarrad { border-inline-start-color: #2a7f62; } .bab35-card.g-mazid { border-inline-start-color: #3f7fbf; }
   .bab35-card.g-rubai, .bab35-card.g-mazidR { border-inline-start-color: #b5651d; } .bab35-card.g-mulhaqR, .bab35-card.g-mulhaqT, .bab35-card.g-mulhaqH { border-inline-start-color: #b5651d; border-inline-start-style: dashed; }
   .bab35-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
-  .bab35-n { font-size: .8rem; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+  .bab35-n { font-size: var(--t-sm); color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
   .bab35-wazn { font-size: 1.25rem; line-height: 1.6; }
-  .bab35-model { font-size: 1.05rem; }
+  .bab35-model { font-size: var(--t-lg); }
   .bab35-meta small { color: var(--muted, #777); display: block; }
-  .bab35-foot { font-size: .8rem; color: var(--muted, #777); }
-  .bab35-card button.b35-conj { justify-self: start; font-size: .85rem; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; background: transparent; color: inherit; cursor: pointer; }
+  .bab35-foot { font-size: var(--t-sm); color: var(--muted, #777); }
+  .bab35-card button.b35-conj { justify-self: start; font-size: var(--t-sm); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; background: transparent; color: inherit; cursor: pointer; }
   /* the Adab lab (wave 40): a card per rule with its tally bar; the ledger under the muʿrib's lines */
   .adab-cards { display: grid; gap: .5rem; grid-template-columns: 1fr; }
   @media (min-width: 760px) { .adab-cards { grid-template-columns: repeat(2, 1fr); } }
   .adab-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: .55rem .7rem; display: grid; gap: .3rem; }
   .adab-head { display: flex; align-items: baseline; gap: .55rem; }
-  .adab-n { font-family: var(--ui-font); font-size: .8rem; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
-  .adab-ar { font-family: var(--ar-font); font-size: 1.15rem; line-height: 1.7; color: var(--irab-ink); }
+  .adab-n { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+  .adab-ar { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; color: var(--irab-ink); }
   .adab-why small, .adab-blame small, .adab-tally { color: var(--ink-soft); }
   .adab-blame [lang="ar"] { font-family: var(--ar-font); }
   .adab-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: var(--track, var(--line)); }
@@ -2640,19 +2644,19 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .adab-ex summary { font-size: var(--t-xs); color: var(--ink-soft); cursor: pointer; }
   .adab-ex ul { list-style: none; padding: 0; margin: .3rem 0 0; display: grid; gap: .3rem; }
   .adab-ex li { display: grid; gap: .1rem; border-top: 1px dashed var(--line); padding-top: .25rem; }
-  .adab-open { background: transparent; border: 0; color: inherit; text-align: start; cursor: pointer; font-family: var(--ar-font); font-size: 1.05rem; padding: 0; }
-  .adab-line { font-size: .95rem; opacity: .85; }
-  .adab-terms .wl-ar { font-size: 1rem; display: block; }
+  .adab-open { background: transparent; border: 0; color: inherit; text-align: start; cursor: pointer; font-family: var(--ar-font); font-size: var(--ar-sm); padding: 0; }
+  .adab-line { font-size: var(--t-md); opacity: .85; }
+  .adab-terms .wl-ar { font-size: var(--ar-sm); display: block; }
   .adab-ledger { margin: .5rem 0; padding: .45rem .65rem; border: 1px dashed var(--line); border-radius: var(--r-md); font-size: var(--t-xs); color: var(--ink-soft); }
   .adab-ledger.clean { border-color: #2a7f62; } .adab-ledger.has-debt { border-color: var(--danger, #b3261e); }
   .adab-ledger .al-lbl { font-weight: 600; margin-inline-end: .4rem; }
-  .adab-ledger ul { margin: .25rem 0 0; padding-inline-start: 1rem; } .adab-ledger [lang="ar"] { font-family: var(--ar-font); font-size: 1rem; color: var(--ink); }
-  .adab-q-line { font-size: 1.05rem; margin: .3rem 0; }
+  .adab-ledger ul { margin: .25rem 0 0; padding-inline-start: 1rem; } .adab-ledger [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
+  .adab-q-line { font-size: var(--t-lg); margin: .3rem 0; }
   .sign-tax { display: grid; gap: .6rem; grid-template-columns: 1fr; margin: .5rem 0 .8rem; }
   @media (min-width: 640px) { .sign-tax { grid-template-columns: 1fr 1fr; } }
-  .sign-tax-col h4 { margin: .2rem 0 .4rem; font-size: 1.05rem; } .sign-tax-col h4 small { font-size: .75rem; color: var(--muted, #777); margin-inline-start: .4rem; }
+  .sign-tax-col h4 { margin: .2rem 0 .4rem; font-size: var(--t-lg); } .sign-tax-col h4 small { font-size: var(--t-xs); color: var(--muted, #777); margin-inline-start: .4rem; }
   .sign-tax-card { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: baseline; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: .4rem .6rem; margin-bottom: .35rem; }
-  .sign-tax-card .st-ar { font-size: 1.1rem; } .sign-tax-card .st-doc { grid-column: 1 / -1; color: var(--muted, #777); } .sign-tax-card .st-n { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; white-space: nowrap; }
+  .sign-tax-card .st-ar { font-size: var(--ar-sm); } .sign-tax-card .st-doc { grid-column: 1 / -1; color: var(--muted, #777); } .sign-tax-card .st-n { font-size: var(--t-sm); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; white-space: nowrap; }
   .sign-ess { border-inline-start: 3px solid #2a7f62; } .sign-attr { border-inline-start: 3px solid #3f7fbf; }
   .sign-h { margin: .8rem 0 .3rem; }
   .sign-classes { display: grid; gap: .5rem; grid-template-columns: 1fr; }
@@ -2660,45 +2664,45 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .sign-class, .sign-word { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: .5rem .65rem; display: grid; gap: .3rem; border-inline-start-width: 3px; }
   .sign-class.p-ism { border-inline-start-color: #2a7f62; } .sign-class.p-fil { border-inline-start-color: #b5651d; } .sign-class.p-mabni { border-inline-start-color: #888; } .sign-word { border-inline-start-color: #3f7fbf; }
   .sign-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
-  .sign-n { font-size: .8rem; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
-  .sign-ar { font-size: 1.15rem; } .sign-part { font-size: .75rem; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; } .sign-why { color: var(--muted, #777); } .sign-word-w { font-size: 1.35rem; }
+  .sign-n { font-size: var(--t-sm); color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+  .sign-ar { font-size: var(--ar-sm); } .sign-part { font-size: var(--t-xs); color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; } .sign-why { color: var(--muted, #777); } .sign-word-w { font-size: 1.35rem; }
   .sign-doc small { color: var(--muted, #777); }
   .sign-cells { display: grid; gap: .3rem; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); }
   .sign-cell { border: 1px solid var(--line); border-radius: .5rem; padding: .3rem .4rem; display: grid; gap: .1rem; min-width: 0; }
-  .sign-cell.off { opacity: .45; } .sign-cell .sc-case { font-size: .72rem; color: var(--muted, #777); text-transform: uppercase; letter-spacing: .03em; }
-  .sign-cell .sc-sign { font-size: 1.05rem; } .sign-cell.m-taqdiri .sc-sign { text-decoration: underline dotted; text-underline-offset: .2em; } .sign-cell.m-mahalli .sc-sign { opacity: .6; }
+  .sign-cell.off { opacity: .45; } .sign-cell .sc-case { font-size: var(--t-xs); color: var(--muted, #777); text-transform: uppercase; letter-spacing: .03em; }
+  .sign-cell .sc-sign { font-size: var(--t-lg); } .sign-cell.m-taqdiri .sc-sign { text-decoration: underline dotted; text-underline-offset: .2em; } .sign-cell.m-mahalli .sc-sign { opacity: .6; }
   .sign-cell.b-harf { background: color-mix(in srgb, #3f7fbf 9%, transparent); } .sign-cell.b-hadhf { background: color-mix(in srgb, #b5651d 10%, transparent); }
-  .sign-cell .sc-why, .sign-cell .sc-attr { font-size: .72rem; color: var(--muted, #777); overflow-wrap: anywhere; }
-  .sign-cell .sc-ex { display: flex; flex-wrap: wrap; gap: .2rem; } .sign-ex { font: inherit; font-size: .9rem; border: 1px dashed var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 0 .4rem; cursor: pointer; }
+  .sign-cell .sc-why, .sign-cell .sc-attr { font-size: var(--t-xs); color: var(--muted, #777); overflow-wrap: anywhere; }
+  .sign-cell .sc-ex { display: flex; flex-wrap: wrap; gap: .2rem; } .sign-ex { font: inherit; font-size: var(--t-md); border: 1px dashed var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 0 .4rem; cursor: pointer; }
   .sign-tally { color: var(--muted, #777); }
-  .sign-seeds { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; } .sign-seeds button { font: inherit; font-size: .95rem; border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: .05rem .55rem; cursor: pointer; }
-  .sign-q-line { font-size: 1.1rem; margin: .3rem 0; }
-  .tb-pair { margin: .8rem 0 .3rem; font-size: 1.1rem; } .tb-pair small { font-size: .78rem; color: var(--muted, #777); margin-inline-start: .4rem; }
+  .sign-seeds { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; } .sign-seeds button { font: inherit; font-size: var(--t-md); border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: .05rem .55rem; cursor: pointer; }
+  .sign-q-line { font-size: var(--t-lg); margin: .3rem 0; }
+  .tb-pair { margin: .8rem 0 .3rem; font-size: var(--t-lg); } .tb-pair small { font-size: var(--t-sm); color: var(--muted, #777); margin-inline-start: .4rem; }
   .tb-cards { display: grid; gap: .45rem; grid-template-columns: 1fr; } @media (min-width: 760px) { .tb-cards { grid-template-columns: repeat(2, 1fr); } }
   .tb-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: .5rem .65rem; display: grid; gap: .3rem; border-inline-start: 3px solid #3f7fbf; }
-  .tb-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; } .tb-k { font-size: .75rem; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; text-transform: uppercase; } .tb-ar { font-size: 1.1rem; }
+  .tb-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; } .tb-k { font-size: var(--t-xs); color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; text-transform: uppercase; } .tb-ar { font-size: var(--ar-sm); }
   .tb-doc small { color: var(--muted, #777); }
   .tb-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--track, var(--line)); } .tb-kept { background: #2a7f62; } .tb-viol { background: #c0392b; }
   .tb-tally { color: var(--muted, #777); }
-  .tb-exs { display: flex; flex-wrap: wrap; gap: .25rem; } .tb-ex { font: inherit; font-size: .95rem; border: 1px dashed var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 0 .5rem; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
-  .tb-viols summary { cursor: pointer; font-size: .85rem; color: #c0392b; } .tb-viols ul { margin: .2rem 0 0; padding-inline-start: 1rem; }
+  .tb-exs { display: flex; flex-wrap: wrap; gap: .25rem; } .tb-ex { font: inherit; font-size: var(--t-md); border: 1px dashed var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 0 .5rem; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
+  .tb-viols summary { cursor: pointer; font-size: var(--t-sm); color: #c0392b; } .tb-viols ul { margin: .2rem 0 0; padding-inline-start: 1rem; }
   .tb-frames { list-style: none; margin: .4rem 0; padding: 0; } .tb-frame { border: 1px solid var(--line); border-radius: .5rem; padding: .35rem .55rem; margin: .3rem 0; }
-  .tb-order { font-size: .75rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; margin-inline-end: .3rem; } .tb-verdict { margin-top: .2rem; }
-  .tb-fire { display: inline-block; border: 1px solid #2a7f62; color: #2a7f62; border-radius: 999px; padding: 0 .5rem; font-size: .95rem; } .tb-fire.bad { border-color: #c0392b; color: #c0392b; } .tb-jaiz { color: var(--muted, #777); font-size: .85rem; }
-  .tb-ledger { margin-top: .5rem; border-top: 1px dashed var(--line); padding-top: .3rem; } .tb-ledger .tb-lbl { font-size: .8rem; color: var(--muted, #777); } .tb-ledger ul { list-style: none; margin: .2rem 0 0; padding: 0; }
+  .tb-order { font-size: var(--t-xs); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; margin-inline-end: .3rem; } .tb-verdict { margin-top: .2rem; }
+  .tb-fire { display: inline-block; border: 1px solid #2a7f62; color: #2a7f62; border-radius: 999px; padding: 0 .5rem; font-size: var(--t-md); } .tb-fire.bad { border-color: #c0392b; color: #c0392b; } .tb-jaiz { color: var(--muted, #777); font-size: var(--t-sm); }
+  .tb-ledger { margin-top: .5rem; border-top: 1px dashed var(--line); padding-top: .3rem; } .tb-ledger .tb-lbl { font-size: var(--t-sm); color: var(--muted, #777); } .tb-ledger ul { list-style: none; margin: .2rem 0 0; padding: 0; }
   .tb-tanazu .tb-order { border-color: #b5651d; color: #b5651d; }
-  .tb-q-line { font-size: 1.05rem; margin: .3rem 0; }
+  .tb-q-line { font-size: var(--t-lg); margin: .3rem 0; }
   .mq-sum { margin-bottom: .4rem; }
-  .mq-roots { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; } .mq-roots button { font: inherit; font-size: 1.05rem; border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: .05rem .6rem; cursor: pointer; } .mq-roots button.on { background: var(--accent, #2a7f62); color: var(--accent-ink); border-color: transparent; }
-  .mq-legend { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .6rem; font-size: .8rem; }
-  .mq-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin: .3rem 0; } .mq-root { font-size: 1.4rem; } .mq-cls { font-size: 1.05rem; } .mq-head small { color: var(--muted, #777); }
+  .mq-roots { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; } .mq-roots button { font: inherit; font-size: var(--t-lg); border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: .05rem .6rem; cursor: pointer; } .mq-roots button.on { background: var(--accent, #2a7f62); color: var(--accent-ink); border-color: transparent; }
+  .mq-legend { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .6rem; font-size: var(--t-sm); }
+  .mq-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin: .3rem 0; } .mq-root { font-size: 1.4rem; } .mq-cls { font-size: var(--t-lg); } .mq-head small { color: var(--muted, #777); }
   .mq-block { border: 1px solid var(--line); border-radius: var(--r-md); padding: .3rem .55rem; margin: .35rem 0; background: var(--panel); } .mq-block summary { cursor: pointer; } .mq-block summary small { color: var(--muted, #777); }
-  .mq-table { border-collapse: collapse; width: 100%; } .mq-table th { text-align: start; font-weight: normal; color: var(--muted, #777); font-size: .85rem; padding: .15rem .4rem .15rem 0; width: 42%; } .mq-table td { padding: .15rem 0; }
+  .mq-table { border-collapse: collapse; width: 100%; } .mq-table th { text-align: start; font-weight: normal; color: var(--muted, #777); font-size: var(--t-sm); padding: .15rem .4rem .15rem 0; width: 42%; } .mq-table td { padding: .15rem 0; }
   .mq-grid { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
   .mq-cell { display: inline-grid; gap: .05rem; border: 1px solid var(--line); border-radius: .45rem; padding: .15rem .45rem; border-inline-start-width: 4px; max-width: 100%; }
-  .mq-cell .mq-text { font-size: 1.05rem; } .mq-cell .mq-got { font-size: .85rem; color: var(--muted, #777); text-decoration: line-through; }
+  .mq-cell .mq-text { font-size: 1.05rem; } .mq-cell .mq-got { font-size: var(--t-sm); color: var(--muted, #777); text-decoration: line-through; }
   .mq-cell.ok { border-inline-start-color: #2a7f62; } .mq-cell.near { border-inline-start-color: #d9a21b; } .mq-cell.miss { border-inline-start-color: #c0392b; } .mq-cell.miss .mq-got { text-decoration: none; color: #c0392b; } .mq-cell.refused { border-inline-start-color: #999; opacity: .8; } .mq-cell.recited { border-inline-start-color: #bbb; border-style: dashed; } .mq-cell.none { opacity: .5; }
-  .mq-q .mq-root { font-size: 1.3rem; } .mq-q-slot { font-size: 1.15rem; margin: .3rem 0; }
+  .mq-q .mq-root { font-size: 1.3rem; } .mq-q-slot { font-size: var(--t-lg); margin: .3rem 0; }
   /* the Hadhf lab (wave 39): the restored line with its ghost pills, a card per deletion coloured by what is unsaid */
   .hadhf-line .ghost { font-size: .8em; vertical-align: baseline; }
   .hadhf-line .shop-w.hadhf-on { border-bottom: 2px solid var(--accent); }
@@ -2707,11 +2711,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .hadhf-card.hadhf-no { border-style: dashed; }
   .hadhf-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
   .hadhf-w { font-family: var(--ar-font); font-size: 1.3rem; }
-  .hadhf-what { font-family: var(--ar-font); font-size: .95rem; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+  .hadhf-what { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
   .hadhf-head small { color: var(--ink-soft); }
-  .hadhf-taqdir { font-family: var(--ar-font); font-size: 1.15rem; }
+  .hadhf-taqdir { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .hadhf-taqdir .ghost { font-size: 1em; }
-  .hadhf-seat { font-family: var(--ar-font); font-size: 1.05rem; color: var(--irab-ink); }
+  .hadhf-seat { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--irab-ink); }
   .hadhf-why small, .hadhf-ruling small, .hadhf-extra small { color: var(--ink-soft); display: block; }
   .hadhf-ruling [lang="ar"] { font-family: var(--ar-font); }
   .hadhf-extra { display: grid; gap: .1rem; border-top: 1px dashed var(--line); padding-top: .25rem; }
@@ -2722,16 +2726,16 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .wujuh-card.wujuh-no { border-inline-start-color: #b5651d; }
   .wujuh-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
   .wujuh-w { font-size: 1.5rem; line-height: 1.6; }
-  .wujuh-n { font-size: .8rem; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+  .wujuh-n { font-size: var(--t-sm); color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
   .wujuh-face { font-weight: 600; }
   .wujuh-why small { color: var(--muted, #777); }
   .wujuh-faces { display: flex; flex-wrap: wrap; gap: .3rem; }
-  .wujuh-faces .wf { font-size: .85rem; border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; color: var(--muted, #777); background: transparent; }
+  .wujuh-faces .wf { font-size: var(--t-sm); border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; color: var(--muted, #777); background: transparent; }
   .wujuh-faces .wf.on { color: inherit; border-color: #5b6ee1; background: color-mix(in srgb, #5b6ee1 14%, transparent); font-weight: 600; }
   .wujuh-faces .wf.xtra { border-style: dashed; }
-  .wujuh-legend .wl-word { font-size: 1.15rem; margin-inline-end: .4rem; }
+  .wujuh-legend .wl-word { font-size: var(--t-lg); margin-inline-end: .4rem; }
   .wujuh-legend li { margin: .15rem 0; }
-  .wujuh-legend .wl-faces { color: var(--muted, #777); font-size: .9rem; }
+  .wujuh-legend .wl-faces { color: var(--muted, #777); font-size: var(--t-md); }
   .shop-line .shop-w.wujuh-on { border-bottom-color: #5b6ee1; }
   .shop-line .shop-w.wujuh-no { border-bottom-color: #b5651d; }
   .inna-tally { font-variant-numeric: tabular-nums; }
@@ -2763,7 +2767,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .sl-fix .sf-head .ar { font-family: var(--ar-font); font-size: var(--t-lg); text-transform: none; letter-spacing: 0; color: var(--irab-ink); }
   .sl-fix .sf-pair { display: flex; gap: var(--s3); align-items: baseline; justify-content: center; direction: rtl; font-family: var(--ar-font); font-size: 1.7rem; }
   .sl-fix .sf-pair s { color: var(--danger); font-size: 1.2rem; } .sl-fix .sf-pair b { color: var(--ok); font-weight: 700; }
-  .sl-fix .sf-pair .arrow { color: var(--ink-soft); font-size: 1.1rem; }
+  .sl-fix .sf-pair .arrow { color: var(--ink-soft); font-size: var(--t-lg); }
   .sl-fix .sf-why { font-size: var(--t-sm); color: var(--ink); } .sl-fix .sf-why [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-lg); }
   .sl-fix ol.ilal-steps { margin-top: var(--s1); }
   /* the tahqiq panel's DABT strip */
@@ -3147,7 +3151,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .model-verdict b { display: flex; align-items: center; gap: var(--s2); font-weight: 700; }
   .model-verdict b svg { width: 18px; height: 18px; }
   .model-verdict .mv-book { color: var(--ink); line-height: var(--lh-body); }
-  .model-verdict .mv-book [lang="ar"] { font-family: var(--ar-font); font-size: 1.05rem; color: var(--irab-ink); }
+  .model-verdict .mv-book [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--irab-ink); }
   .model-tally { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); margin: var(--s2) 0; }
 .lib-card.skel .meta-row{opacity:.8} body.data-pending #goalCard,body.data-pending .stat-strip{display:none}
 body.data-pending header.app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent,#5a9e6f),transparent);animation:qd-sweep 1.1s linear infinite}
@@ -3238,7 +3242,7 @@ body.data-pending header.app::after{content:"";position:absolute;left:0;right:0;
 .ws-head .w-g1 { font-family: var(--body-font); font-size: var(--t-2xl); font-weight: 700; line-height: var(--lh-tight); margin: 0; }
 .ws-head .w-g2 { margin: 0; }
 .ws-dict { margin: var(--s1) 0 0; font-size: var(--t-sm); color: var(--ink-soft); }
-.ws-dict [lang="ar"] { font-family: var(--ar-font); font-size: 1.15rem; color: var(--ink); font-weight: 700; }
+.ws-dict [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); font-weight: 700; }
 .ws-head .lemma.ws-ar { flex: none; max-width: 55%; margin: 0; padding: 0; background: none; font-size: 2.6rem; line-height: 1.35;
   color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
 .ws-acts { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s2); }
@@ -3422,7 +3426,7 @@ body:not(.lib-mode) .door-acts { display: none; }
   content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: var(--tap); transform: translateY(-50%); }   /* taller only: each of these is ≥ 24 px wide, and a hit area wider than its chip could widen the page at the screen's edge */
 /* the sentence sheet's word column printed the Arabic word at 0.7 rem (11 px, harakat unreadable): the reading face at a
    readable size, at least 24 px wide */
-table.irab-sheet button.jump[lang="ar"] { display: inline-block; min-width: 1.5rem; font-family: var(--ar-font); font-size: 1.15rem; line-height: 2.3; padding: 0 .3em; box-sizing: content-box; }
+table.irab-sheet button.jump[lang="ar"] { display: inline-block; min-width: 1.5rem; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 2.3; padding: 0 .3em; box-sizing: content-box; }
 details.deep > summary, details.book-ex > summary, .set-group .rv344-sw { min-height: var(--tap); display: flex; align-items: center; }
 /* «--muted» was never defined: 50 rules that meant a quiet label printed it in full ink (no hierarchy), and the one with a
    fallback put #666 on Gece's navy at 2.9:1. It is now the theme's soft ink. */
@@ -3491,7 +3495,7 @@ details.deep > summary, details.book-ex > summary, .set-group .rv344-sw { min-he
 .dg366-n { display: grid; justify-items: center; gap: 0; min-width: var(--tap); min-height: var(--tap); padding: var(--s1) var(--s2); border: 1px solid var(--line);
   border-top: 3px solid var(--rc366, var(--accent)); border-radius: var(--r-sm); background: var(--ground); color: var(--ink); font: inherit; cursor: pointer; }
 button.dg366-n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.dg366-n .w { font-family: var(--ar-font); font-size: 1.2rem; line-height: 1.9; }
+.dg366-n .w { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; }
 .dg366-n .r { font-family: var(--ar-font); font-size: var(--t-md); line-height: 1.6; color: var(--rc366, var(--accent)); font-weight: 700; }
 .dg366-n small { font-size: var(--t-xs); color: var(--ink-soft); direction: ltr; }
 .dg366-n.ghost { border-style: dashed; border-top-style: solid; cursor: default; }
@@ -3525,7 +3529,7 @@ button.dg366-n:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .sl366-bs:not([data-k="1"]) .sl366-b:last-child::after { left: 50%; }
 .sl366-c { display: grid; gap: 2px; justify-items: center; width: 100%; min-height: var(--tap); box-sizing: border-box; padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r-md);
   background: var(--panel); color: var(--ink); font: inherit; font-size: var(--t-xs); line-height: var(--lh-tight); cursor: pointer; }
-.sl366-c [lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; line-height: 1.8; color: var(--accent); font-weight: 700; }
+.sl366-c [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.8; color: var(--accent); font-weight: 700; }
 .sl366-c[aria-current] { border: 2px solid var(--accent); background: var(--accent-soft); cursor: default; }
 .sl366 > p { margin: var(--s2) 0 0; font-size: var(--t-xs); color: var(--ink-soft); }
 /* (8) empty states: a page with a magnifier — nothing was found — in the accent, one sentence under it */
@@ -3619,7 +3623,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 .lt368 > span { flex: none; }
 .lt368 small { flex: 0 1 auto; min-width: 0; font: 500 var(--t-sm)/1.3 var(--ui-font); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lt368 .lad366 { flex: none; align-self: center; width: 24px; height: 14px; margin-inline-end: 0; }
-.lt368 .ar { font: 1.1rem/1.4 var(--ar-font); }
+.lt368 .ar { font: var(--ar-sm)/1.4 var(--ar-font); }
 .lv368[data-lvb="1"] { --lvlc: var(--lvl1); } .lv368[data-lvb="2"] { --lvlc: var(--lvl2); } .lv368[data-lvb="3"] { --lvlc: var(--lvl3); } .lv368[data-lvb="4"] { --lvlc: var(--lvl4); }
 .lv368 .lt368 .lad366 { color: var(--lvlc, var(--accent)); }
 .you368 { flex: none; padding: 1px var(--s2); border-radius: var(--r-full); background: var(--accent); color: var(--accent-ink); font: 700 var(--t-xs)/1.4 var(--ui-font); white-space: nowrap; }
@@ -3644,8 +3648,8 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 #story.rows368 .cd368 .cover:not(.cv369) { background-size: auto 100%; background-position: left center; background-color: color-mix(in srgb, var(--lvlc, var(--accent)) 11%, var(--panel)); }
 #story.rows368 .cd368.ph368::after { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--cw); border-radius: var(--r-md); border-bottom: 3px solid var(--lvlc, var(--line)); background: var(--line); }
 #story.rows368 .cd368 .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; height: calc(3rem + 9px); min-height: 0; margin: 0; padding: 6px 1px 3px; overflow: hidden;
-  font: 1.0625rem/1.5rem var(--ar-font); direction: rtl; text-align: center; background: none; border: 0; color: var(--ink); }
-#story.rows368 .cd368.t2 .t { font-size: .9375rem; }
+  font: var(--ar-sm)/1.5rem var(--ar-font); direction: rtl; text-align: center; background: none; border: 0; color: var(--ink); }
+#story.rows368 .cd368.t2 .t { font-size: var(--t-md); }
 #story.rows368 .cd368 .t::after { content: none; }
 #story.rows368 .cd368 .meta-row { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: var(--s1); height: .875rem; min-width: 0; margin: 0; overflow: hidden; opacity: 1; }
 #story.rows368 .cd368 .meta-row .chip { flex: none; margin: 0; padding: 0; border: 0; background: none; font: var(--t-xs)/.875rem var(--ui-font); color: var(--ink-soft); white-space: nowrap; }
@@ -3781,7 +3785,7 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .dock376 .d-t { flex: 1; min-width: 0; min-height: 48px; display: grid; align-content: center; gap: 2px; border: 0; background: none; padding: 0; text-align: start; cursor: pointer; font: 500 var(--t-sm)/1.35 var(--ui-font); color: var(--ink-soft); }
 .dock376 .d-t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dock376 .d-t b { font-size: var(--t-md); color: var(--ink); }
-.dock376 .d-t [lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; line-height: 1.5; color: var(--ink); }
+.dock376 .d-t [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.5; color: var(--ink); }
 .dock376 .d-t .d-w { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .dock376 .combo { margin: 0; border: 0; padding: 0; background: none; font: 600 var(--t-sm) var(--ui-font); color: color-mix(in srgb, var(--ok) 70%, var(--ink)); }
 .dock376 #qNext { flex: none; min-height: 48px; min-width: 104px; max-width: 46%; }
@@ -3807,7 +3811,7 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .end376 li { padding: var(--s3) 0; border-top: 1px solid var(--line); }
 .end376 .e-a, .end376 .e-c { text-align: left; }
 .end376 .e-a { font: 600 var(--t-md)/1.5 var(--ui-font); overflow-wrap: anywhere; } .end376 .e-a [lang="ar"], .end376 .e-a[lang="ar"] { font-family: var(--ar-font); font-size: 1.3rem; line-height: 1.7; }
-.end376 .e-c { color: var(--ink-soft); font-size: var(--t-sm); line-height: 1.6; } .end376 .e-c [lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; color: var(--ink); }
+.end376 .e-c { color: var(--ink-soft); font-size: var(--t-sm); line-height: 1.6; } .end376 .e-c [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); color: var(--ink); }
 .end376 details > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-size: var(--t-sm); font-weight: 600; color: var(--accent); }
 .end376 .game-why { margin: 0; padding-inline: var(--s3); }
 .end376 details > div { padding: 0 0 var(--s2); }
@@ -3832,8 +3836,8 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .rh-mark { position: absolute; left: 28.72%; top: 67.7%; width: 46px; height: 46px; margin: -23px 0 0 -23px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 3px solid var(--line); font: 700 var(--t-lg)/1 var(--ui-font); color: var(--ink-soft); } .rh-mark svg { width: 24px; height: 24px; }
 .rh-st.even .rh-mark { left: 71.28%; } .rh-st.past .rh-mark { border-style: dashed; border-color: var(--accent); color: var(--ink); } .rh-st.full .rh-mark { background: var(--accent); border: 3px solid var(--accent); color: var(--accent-ink); } .rh-st.here:not(.full) .rh-mark { color: var(--accent); } .rh-st.here .rh-mark { border-color: var(--accent); box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px var(--gold); }
 .rh-pl { position: absolute; left: 39.5%; top: 67.7%; transform: translateY(-50%); max-width: 56%; box-sizing: border-box; padding: var(--s1) var(--s3); border-radius: var(--r-md); background: var(--panel); text-align: start; } .rh-st.even .rh-pl { left: auto; right: 39.5%; text-align: end; }
-.rh-pl b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); font-size: var(--t-md); } .rh-st.even .rh-pl b { justify-content: flex-end; } .rh-pl [lang="ar"] { font: 400 1.2rem/1.5 var(--ar-font); } .rh-pl small { display: block; font-size: var(--t-xs); color: var(--ink-soft); white-space: nowrap; }
-.rh-foot { align-items: center; } .rh-nx { min-width: 0; font-size: var(--t-sm); line-height: 1.5; } .rh-nx small { display: block; color: var(--ink-soft); } .rh-nx [lang="ar"] { font-family: var(--ar-font); font-size: 1.15rem; } .rh-card .rh-st { border-radius: var(--r-md); }
+.rh-pl b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); font-size: var(--t-md); } .rh-st.even .rh-pl b { justify-content: flex-end; } .rh-pl [lang="ar"] { font: 400 var(--ar-sm)/1.5 var(--ar-font); } .rh-pl small { display: block; font-size: var(--t-xs); color: var(--ink-soft); white-space: nowrap; }
+.rh-foot { align-items: center; } .rh-nx { min-width: 0; font-size: var(--t-sm); line-height: 1.5; } .rh-nx small { display: block; color: var(--ink-soft); } .rh-nx [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); } .rh-card .rh-st { border-radius: var(--r-md); }
 mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /* on the dark themes the marked word and the chosen level were 2.1:1 */
 .kh378 { list-style: none; display: flex; margin: 0 0 var(--s2); padding: 0; font: 500 var(--t-xs)/1.3 var(--ui-font); color: var(--ink-soft); } .kh378 li { flex: 1; min-width: 0; text-align: center; position: relative; } .kh378 li + li::before { content: ""; position: absolute; top: 12px; right: calc(50% + 15px); left: calc(-50% + 15px); height: 2px; background: var(--line); } .kh378 li.ok + li::before { background: var(--accent); }
 .kh378 i { display: grid; place-items: center; width: 26px; height: 26px; box-sizing: border-box; margin: 0 auto var(--s1); border: 2px solid var(--line); border-radius: 50%; font-style: normal; font-weight: 600; } .kh378 i svg { width: 14px; height: 14px; } .kh378 .ok i { border-color: var(--accent); color: var(--accent); } .kh378 .at { color: var(--ink); font-weight: 700; } .kh378 .at i { border-color: var(--ink); background: var(--ink); color: var(--panel); }
@@ -3851,7 +3855,7 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .e-task378 { margin: 0 0 var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
 .slip378 { text-align: start; font-family: var(--ui-font); cursor: default; } .slip378 .sl-ask { margin: 0; font-size: var(--t-md); line-height: 1.5; } .slip378 .sl-ask [lang="ar"] { font: 400 1.35rem/1.5 var(--ar-font); } .slip378 .sl-q { margin: 0; font-size: var(--t-sm); color: var(--ink-soft); }
 .sl-s { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s4) 0; } .sl-s button { min-width: 44px; min-height: 48px; padding: 0 var(--s2); border: 0; border-bottom: 2px solid var(--line); border-radius: var(--r-sm) var(--r-sm) 0 0; background: none; color: var(--ink); font: 400 1.6rem/1.7 var(--ar-font); cursor: pointer; } .sl-s button:disabled { opacity: 1; cursor: default; }
-.sl-s .ok { background: var(--accent-soft); border-bottom: 3px solid var(--accent); } .sl-s .no { border-bottom: 3px dashed var(--ink-soft); } .sl-r { display: grid; gap: var(--s1); margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: 1.6; } .sl-r [lang="ar"] { font: 400 1.2rem/1.6 var(--ar-font); } .sl-n { margin-top: var(--s2); } .sl-said { margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-soft); } .sl-said [lang="ar"] { font: 400 1.15rem/1.6 var(--ar-font); color: var(--ink); }
+.sl-s .ok { background: var(--accent-soft); border-bottom: 3px solid var(--accent); } .sl-s .no { border-bottom: 3px dashed var(--ink-soft); } .sl-r { display: grid; gap: var(--s1); margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: 1.6; } .sl-r [lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); } .sl-n { margin-top: var(--s2); } .sl-said { margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-soft); } .sl-said [lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); color: var(--ink); }
 .grade-row.one378 { display: grid; grid-template-columns: 1fr; } .grade-row.one378 .again b { color: var(--ink); }
 .wk378 h5 { margin: var(--s3) 0 var(--s1); font: 600 var(--t-sm) var(--ui-font); } .wk378 ul { list-style: none; margin: 0; padding: 0; } .wk378 li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); padding: var(--s1) 0; } .wk378 [lang="ar"] { font: 400 1.25rem/1.6 var(--ar-font); } .wk378 .e-c, .wk-more, .wk-none { font-size: var(--t-sm); color: var(--ink-soft); } .wk-none { margin: 0; line-height: 1.5; }
 /* the labs: the first line of the note, an example already worked by the lab's own engine, and one tap to the learner's own */
@@ -3860,7 +3864,7 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .ex376 { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-family: var(--ui-font); margin: 0 0 var(--s3); }
 .ex376 > span { flex-basis: 100%; font-size: var(--t-sm); color: var(--ink-soft); }
 .ex376 button { min-height: var(--tap); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); padding: 0 var(--s3); font: 600 var(--t-sm) var(--ui-font); cursor: pointer; }
-.ex376 button[lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; font-weight: 400; } .ex376 button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ex376 button[lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; } .ex376 button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .waqf-table .rule .ar { white-space: normal; }   /* the rule wrapped nowhere and ran out of the sheet */
 @media (max-width: 860px) { #toast { visibility: hidden; transition: transform var(--dur-base) var(--ease), visibility 0s var(--dur-base); } #toast.show { visibility: visible; transition-delay: 0s; } .sheet-open347 #toast { bottom: calc(var(--bar376) + 84px); } }   /* a spent toast stayed over the thumb bar */
 .sheet-inner:has(> #mDone .end376) > :is(.match-grid, .match-say376, .fade-note, .game-meta, .tabs) { display: none; }
@@ -3870,7 +3874,7 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .quest376 li > * { width: 100%; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 500 var(--t-sm)/1.45 var(--ui-font); text-align: start; }
 .quest376 li > button { cursor: pointer; } .quest376 li .q-tx { flex: 1; min-width: 0; } .quest376 li [lang="ar"] { font-family: var(--ar-font); font-size: 1.25rem; }
 .quest376 li .q-n { flex: none; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.quest376 li .q-o { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font: 700 14px/1 var(--ui-font); color: var(--panel); }
+.quest376 li .q-o { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font: 700 var(--t-sm)/1 var(--ui-font); color: var(--panel); }
 .quest376 li.done .q-o { background: var(--ok); border-color: var(--ok); } .quest376 li.done .q-n { color: color-mix(in srgb, var(--ok) 70%, var(--ink)); }
 .cards376 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin: var(--s2) 0 0; }
 .card376 { min-height: 132px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s2); padding: var(--s3) var(--s2); border-radius: var(--r-md); text-align: center; cursor: pointer; font-family: var(--ui-font); border: 1px dashed var(--line); background: none; color: var(--ink-soft); }
@@ -3922,7 +3926,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 @media (max-width: 860px) { body.pic377:not(.lib-mode) header.app { padding-bottom: var(--s2); } .pic377 header.app > .story-sub { margin-block: 0 var(--s1); line-height: 1.35; } .pic377 header.app > .meta-row { margin-top: var(--s1); }
   .pic377:not(.lib-mode) nav.controls { padding-block: var(--s1); } .pic377 .ch-nav.ch-nav-row { margin-block: calc(var(--s1) - var(--s3)) calc(2px - var(--s3)); }
   .pic377 .ch-nav + .chapter-head, .pic377 #story > .chapter-head:first-child { margin-top: var(--s3); } .pic377 .ch-nav + .chapter-head + .sentence, .pic377 #story > .chapter-head:first-child + .sentence { margin-top: 0; padding-top: 0; } }
-.wk377n { display: none; } @media (max-width: 860px) { .pic377 .wk377n { display: block; margin: var(--s2) 0 0; font-family: var(--ui-font); font-size: .8rem; color: var(--ink-soft); } .pic377 .meta-row > .wk377 { display: none; } .pic377 .meta-row > .chs377 { display: none; } }   /* the row of chapters under it says how many there are */
+.wk377n { display: none; } @media (max-width: 860px) { .pic377 .wk377n { display: block; margin: var(--s2) 0 0; font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); } .pic377 .meta-row > .wk377 { display: none; } .pic377 .meta-row > .chs377 { display: none; } }   /* the row of chapters under it says how many there are */
 .chapter-head > span:first-child { flex: none; white-space: nowrap; }   /* «Chapter 1» stays whole beside a long title */
 .ch-nav-row { scrollbar-width: none; } .ch-nav-row::-webkit-scrollbar { display: none; } .ch-pill[aria-current] { border-color: var(--accent); color: var(--accent); }
 /* a row that scrolls cuts what stands out of it: the finger's 44 px and the mark of a chapter that was read stay inside it */
@@ -3931,7 +3935,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .ch-nav-row .ch-pill[data-state="read"]::before, .ch-nav-row .ch-pill[data-state="qdone"]::before { content: "\2713"; order: 1; } .ch-nav-row .ch-pill[data-state="recalled"]::before { content: "\2605"; order: 1; color: var(--ok); }
 @media (hover: hover) and (pointer: fine) { .ch-nav.ch-nav-row { scrollbar-width: thin; } .ch-nav-row::-webkit-scrollbar { display: block; height: 6px; } }
 .same377 { display: grid; gap: var(--s2); list-style: none; margin: var(--s3) 0 0; padding: 0; } .same377 button { width: 100%; text-align: start; display: grid; gap: var(--s1); padding: var(--s3); min-height: 44px; }
-.same377 b { font-family: var(--ar-font); font-size: 1.35rem; font-weight: 400; line-height: 1.7; } .same377 span { font-size: .85rem; font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
+.same377 b { font-family: var(--ar-font); font-size: 1.35rem; font-weight: 400; line-height: 1.7; } .same377 span { font-size: var(--t-sm); font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
 @media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 24svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pic377 header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377 header.app > .meta-row > * { flex: none; } }
 .scn377:is([data-f*="yunus"], [data-f*="kalila-06"], [data-f*="kalila-09"], [data-f*="kalila-10"], [data-f*="rihla-10"]) { --dim377: 1; }   /* a night already: the dark page would drown the whale, the duck … */
@@ -3957,8 +3961,8 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 #op377 .o-b img { left: 0; top: 0; width: 150px; height: 196px; } #op377 .o-c { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; } #op377 .o-c img { backface-visibility: hidden; -webkit-backface-visibility: hidden; } #op377 .o-c .o-k { transform: rotateY(180deg); }
 #op377 .o-r { left: 50%; top: 50%; width: max(150vw, 72vh); aspect-ratio: 585 / 1170; transform: translate(-50%, -50%) translateY(21vh) scale(.08); opacity: 0; } #op377 .o-r img { left: 0; width: 100%; height: 33.4%; } #op377 .o-r img:nth-child(2) { top: 33.3%; } #op377 .o-r img:nth-child(3) { top: 66.6%; }
 #op377 .o-r { -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
-#op377 .o-s { inset: 0; background: radial-gradient(120% 60% at 50% 40%, rgba(9, 26, 28, .66), rgba(9, 26, 28, .12) 70%); opacity: 0; } #op377 .o-n { left: 0; right: 0; top: 29%; text-align: center; color: #fbf1d9; font: 400 5.4rem/1.7 var(--ar-font); opacity: 0; } #op377 .o-n span { position: static; display: block; font: 600 1.05rem/1.4 var(--ui-font); letter-spacing: .3em; padding-inline-start: .3em; }
-#op377 .o-x { right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); color: #f4e8cc; font: 600 .9rem/1 var(--ui-font); padding: .75rem 1.1rem; border: 1px solid rgba(244, 232, 204, .45); border-radius: 999px; background: rgba(9, 26, 28, .45); }
+#op377 .o-s { inset: 0; background: radial-gradient(120% 60% at 50% 40%, rgba(9, 26, 28, .66), rgba(9, 26, 28, .12) 70%); opacity: 0; } #op377 .o-n { left: 0; right: 0; top: 29%; text-align: center; color: #fbf1d9; font: 400 5.4rem/1.7 var(--ar-font); opacity: 0; } #op377 .o-n span { position: static; display: block; font: 600 var(--t-lg)/1.4 var(--ui-font); letter-spacing: .3em; padding-inline-start: .3em; }
+#op377 .o-x { right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); color: #f4e8cc; font: 600 var(--t-md)/1 var(--ui-font); padding: .75rem 1.1rem; border: 1px solid rgba(244, 232, 204, .45); border-radius: 999px; background: rgba(9, 26, 28, .45); }
 #op377.go .o-f { animation: op-f .55s ease-out .15s both; } #op377.go .o-g { animation: op-g .7s ease-out .2s both; } #op377.go .o-c { animation: op-c .62s cubic-bezier(.5, .05, .3, 1) .6s both; } #op377.go .o-b { animation: op-b .62s ease-in-out .6s both; }
 #op377.go .o-r { animation: op-r 1.15s cubic-bezier(.3, 0, .15, 1) 1s both; } #op377.go .o-s { animation: op-s .4s ease-out 1.75s both; } #op377.go .o-n { animation: op-n .5s ease-out 1.8s both; }
 @keyframes op-f { 0% { opacity: 0; } 35% { opacity: .8; } 55% { opacity: .5; } 100% { opacity: 1; } } @keyframes op-g { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
@@ -3985,8 +3989,8 @@ section.sentence .ar-line { margin: 0; }
 .sheet-inner, .seg button { font-family: var(--ui-font); }
 .sheet-inner :where([lang="ar"]), .seg button[lang="ar"], .seg button :is([lang="ar"], .ar) { font-family: var(--ar-font); }
 .sheet-inner .trans { font-family: var(--body-font); }
-table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0; }
-.chip .ar { font-size: max(1rem, 1.05em); } .play.irab-btn { font-size: 1rem; }
+table.conj th[lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); letter-spacing: 0; }
+.chip .ar { font-size: var(--ar-sm); line-height: 1.5; } .play.irab-btn { font-size: var(--t-md); }
 .tabbar button .tb-l { font-size: var(--t-xs); letter-spacing: 0; margin-block: -1px; }
 .done380 { display: grid; justify-items: center; gap: var(--s2); margin-bottom: var(--s5); padding: var(--s5) var(--s4); border-radius: var(--radius); background: var(--accent-soft); text-align: center; }
 .done380 > svg { width: 44px; color: var(--accent); } .done380 h3 { margin: 0; font-size: var(--t-xl); }
@@ -3998,7 +4002,7 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 #conjBabSeg, #conjRubaiSeg { direction: rtl; grid-template-columns: repeat(3, 1fr); }
 #conjMulhaqSeg { display: flex; flex-wrap: nowrap; direction: rtl; max-width: 100%; overflow-x: auto; scrollbar-width: none; } #conjMulhaqSeg::-webkit-scrollbar { display: none; }
 :is(#conjFormSeg, #conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button { min-height: var(--tap); padding: 0 var(--s2); white-space: nowrap; font-size: var(--t-md); } #conjMulhaqSeg > button { flex: none; padding: 0 var(--s3); }
-:is(#conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button[lang="ar"] { font-size: 1.2rem; }
+:is(#conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button[lang="ar"] { font-size: var(--ar-sm); }
 :is(#conjFormSeg, #conjBabSeg) > button.attested::after { position: static; transform: none; width: auto; height: auto; }
 .set-group:has(> .rv344-sw), .set368 { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); }
 :is(.set-group:has(> .rv344-sw), .set368) > * { grid-column: 1 / -1; } .set368 > .seg { justify-self: start; }
@@ -4013,7 +4017,7 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 .sheet-inner .facts { align-items: center; }
 #conjMulhaqSeg > button:not([lang]) { direction: ltr; }
 @media (hover: hover) and (pointer: fine) { #conjMulhaqSeg { flex-wrap: wrap; } }
-.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: min(var(--t-xs), 3.5vw); }   /* a large text setting: five names, one bar */
+.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: clamp(13px, 3.5vw, var(--t-xs)); }   /* a large text setting: five names, one bar */
 :is(#conjFormSeg, #conjBabSeg) > button.attested::after { margin-inline-start: .3em; }
 .sheet .set376 .rv344-sw[role] { padding-block: var(--s2); border-radius: 0; }
 .sheet-inner .chip.level { white-space: nowrap; }
@@ -4094,6 +4098,12 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 }
 @media (prefers-reduced-motion: no-preference) { .pn491 { transition: opacity .3s var(--ease), transform .5s var(--ease); } }
 @media (min-width: 700px) { #story.rows368 { --cw: 13rem; --gap491: 1.25rem; } }
+/* B · the type scale: tokens in :root, «Text size» = Size491 */
+.ax491, .rd344-t, #taqdirToggle, [data-rct="taqdirToggle"] [lang="ar"], .facts .chip [lang="ar"], .today-card small [lang="ar"], .today-card small bdi span { font: 400 var(--ar-sm)/1.4 var(--ar-font); }
+#sheetInner .rc-group .seg button, #sheetInner .set-group .seg button { font-family: var(--ui-font); font-size: var(--t-md); }
+#sheetInner .rc-group .seg button[lang="ar"] { font: 400 var(--ar-sm)/1.5 var(--ar-font); }
+#sheetInner .rc-group .seg [data-ars="0"] { font-size: var(--t-sm); } #sheetInner .rc-group .seg [data-ars="2"] { font-size: var(--t-lg); } #sheetInner .rc-group .seg [data-ars="3"] { font-size: var(--t-xl); }
+.sz491 [data-sz491="l"] { font-size: 1.125rem !important; } .sz491 [data-sz491="xl"] { font-size: 1.25rem !important; }
 /* v491-GOR END */
 </style>
 
@@ -4125,8 +4135,8 @@ window.__op377(); })();</script>
     </div>
     <button class="tbtn on reader-only" id="ulToggle" aria-pressed="true">Levels</button>
     <div class="seg" role="group" aria-label="App language" id="uiLangSeg">
-      <button data-ui="en" class="on" style="font-family:var(--ui-font);font-size:.76rem" lang="en" title="English interface">English</button>
-      <button data-ui="tr" style="font-family:var(--ui-font);font-size:.76rem" lang="tr" title="Türkçe arayüz">Türkçe</button>
+      <button data-ui="en" class="on" style="font-family:var(--ui-font);font-size:var(--t-sm)" lang="en" title="English interface">English</button>
+      <button data-ui="tr" style="font-family:var(--ui-font);font-size:var(--t-sm)" lang="tr" title="Türkçe arayüz">Türkçe</button>
     </div>
     <button class="tbtn" id="themeToggle" title="Theme">◐</button>
     <div class="seg reader-only" role="group" aria-label="Reading mode" id="modeSeg">
@@ -4137,10 +4147,10 @@ window.__op377(); })();</script>
     <button class="tbtn reader-only" id="playAll" aria-pressed="false">▶ Listen</button>
     <button class="tbtn reader-only" id="readCtrlBtn" aria-label="Reading options">Aa</button>
     <div class="seg reader-only" role="group" aria-label="Playback speed" id="speedSeg">
-      <button data-rate="0.6" style="font-family:var(--ui-font);font-size:.72rem">0.6×</button>
-      <button data-rate="0.8" style="font-family:var(--ui-font);font-size:.72rem">0.8×</button>
-      <button data-rate="1" class="on" style="font-family:var(--ui-font);font-size:.72rem">1×</button>
-      <button data-rate="1.2" style="font-family:var(--ui-font);font-size:.72rem">1.2×</button>
+      <button data-rate="0.6" style="font-family:var(--ui-font);font-size:var(--t-sm)">0.6×</button>
+      <button data-rate="0.8" style="font-family:var(--ui-font);font-size:var(--t-sm)">0.8×</button>
+      <button data-rate="1" class="on" style="font-family:var(--ui-font);font-size:var(--t-sm)">1×</button>
+      <button data-rate="1.2" style="font-family:var(--ui-font);font-size:var(--t-sm)">1.2×</button>
     </div>
     <button class="tbtn reader-only" id="fontMinus" aria-label="Smaller text">A−</button>
     <button class="tbtn reader-only" id="fontPlus" aria-label="Larger text">A+</button>
@@ -4371,7 +4381,7 @@ const L = {
         aboutChip:"About this text", aboutTitle:"About this text", aboutSource:"Where the Arabic comes from", aboutPending:"Machine-parsed and checked against the text's own parsing; scholarly review pending — the app says so until a reviewer signs it off.", aboutReviewed:"Scholarly review completed.", aboutNone:"This package carries no provenance note yet.",
         readCtrlTheme:"Page tint", rtAuto:"Auto", rtSepia:"Sepia", rtNight:"Night",
         readCtrlHint:"These apply to the reading column only — the app theme stays yours.",
-        readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Underlines", ct491:"High contrast", ct491_auto:"Auto", ct491_more:"On", ct491_off:"Off", ul491_new:"New words", ul491_all:"All words", ul491_off:"Off", ul491Bar:"Lines: {k}", ul491Up:"one level above yours", ul491Far:"two or more levels above",
+        readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Underlines", sz491:"Text size", sz491_n:"Normal", sz491_l:"Large", sz491_xl:"Very large", ct491:"High contrast", ct491_auto:"Auto", ct491_more:"On", ct491_off:"Off", ul491_new:"New words", ul491_all:"All words", ul491_off:"Off", ul491Bar:"Lines: {k}", ul491Up:"one level above yours", ul491Far:"two or more levels above",
         ul491h_new:"Only words above your level that are not in your deck (no level chosen: above the story’s). Dotted: two or more levels above.", ul491h_all:"Every word, in the colour of its level. Green: in your deck.", ul491h_off:"No word is underlined.", readCtrlPaint:"Role colours", readCtrlTaqdir:"Estimated pronouns",
         laJinsFrame:"La of the genus", laJinsIsm:"its ism (mabni on fath)",
         laJinsKh:"its khabar",
@@ -4824,7 +4834,7 @@ const L = {
         aboutChip:"Bu metin hakkında", aboutTitle:"Bu metin hakkında", aboutSource:"Arapça nereden geliyor", aboutPending:"Makine tahlili, metnin kendi irabıyla karşılaştırıldı; ilmî inceleme bekliyor — bir hoca onaylayana kadar uygulama bunu söyler.", aboutReviewed:"İlmî incelemesi tamamlandı.", aboutNone:"Bu paketin henüz bir kaynak notu yok.",
         readCtrlTheme:"Sayfa rengi", rtAuto:"Otomatik", rtSepia:"Sepya", rtNight:"Gece",
         readCtrlHint:"Yalnız okuma sütununa uygulanır — uygulama teması sizde kalır.",
-        readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Alt çizgiler", ct491:"Yüksek kontrast", ct491_auto:"Otomatik", ct491_more:"Açık", ct491_off:"Kapalı", ul491_new:"Yeni kelimeler", ul491_all:"Bütün kelimeler", ul491_off:"Kapalı", ul491Bar:"Çizgi: {k}", ul491Up:"seviyenin bir üstü", ul491Far:"iki ya da daha çok üstü",
+        readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Alt çizgiler", sz491:"Yazı boyu", sz491_n:"Normal", sz491_l:"Büyük", sz491_xl:"Çok büyük", ct491:"Yüksek kontrast", ct491_auto:"Otomatik", ct491_more:"Açık", ct491_off:"Kapalı", ul491_new:"Yeni kelimeler", ul491_all:"Bütün kelimeler", ul491_off:"Kapalı", ul491Bar:"Çizgi: {k}", ul491Up:"seviyenin bir üstü", ul491Far:"iki ya da daha çok üstü",
         ul491h_new:"Yalnız seviyenin üstünde olan ve destende olmayan kelimeler (seviye seçmediysen hikâyeninki sayılır). Noktalı: iki ya da daha çok seviye üstü.", ul491h_all:"Her kelime, seviyesinin renginde. Yeşil: destende.", ul491h_off:"Hiçbir kelimenin altı çizilmez.", readCtrlPaint:"Rol renkleri", readCtrlTaqdir:"Takdîrî zamirler",
         laJinsFrame:"Cins lâ'sı", laJinsIsm:"ismi (fetha üzere mebnî)",
         laJinsKh:"haberi",
@@ -5605,7 +5615,7 @@ const state = {
   // choice overrides it, so switching the language is still sticky.
   uiLang: localStorage.getItem("qissa-lang") || localStorage.getItem("qissa-entrance-lang") ||
     (/^tr\b/i.test(navigator.language || "") ? "tr" : "en"),
-  arSize: parseFloat(localStorage.getItem("qissa-arsize")) || 1.7,
+  arSize: (v => ({ 1.45: 1.6, 1.7: 1.875, 1.95: 2.125, 2.2: 2.4 })[v] || v)(parseFloat(localStorage.getItem("qissa-arsize"))) || (innerWidth >= 1000 ? 2.125 : 1.875),   // (v491-GOR) 30 px on a phone, 34 on a desk; a step chosen before is the same step now
   rate: parseFloat(localStorage.getItem("qissa-rate")) || 1,
   deck: saved380("deck"),   /* (v380-ID) */
   progress: saved380("progress"),
@@ -5657,6 +5667,19 @@ const Contrast491 = {
 };
 Contrast491.apply();
 // v491-DSA END
+// (v491-GOR) an Arabic word inside a Turkish or English sentence stands at the Arabic size, not at the sentence's (20 px at least)
+const arIn491 = h => String(h == null ? "" : h).replace(/[\u0621-\u064A][\u0621-\u0652\u0670\u0671 ،]*[\u0621-\u0652\u0670\u0671]/g, m => `<span class="ax491" lang="ar" dir="rtl">${m}</span>`);
+// (v491-GOR) the size of the whole interface: normal, large (112.5 %), very large (125 %)
+const Size491 = {
+  KEY: "qissa-size", KINDS: ["n", "l", "xl"],
+  now(){ let v = ""; try { v = localStorage.getItem(this.KEY) || ""; } catch (e) {} return v === "l" || v === "xl" ? v : "n"; },
+  apply(){ const k = this.now(), d = document.documentElement.dataset; if (k === "n") delete d.size; else d.size = k; },
+  set(k){ try { if (k === "n") localStorage.removeItem(this.KEY); else localStorage.setItem(this.KEY, k); } catch (e) {} this.apply(); try { Door369.recut491(); } catch (e) {} },
+  row(cls){ const U = ui(), n = this.now(); return `<div class="${cls} sz491"><span class="ls-lbl">${U.sz491}</span>
+        <div class="seg" role="group" aria-label="${escapeAttr(U.sz491)}">${this.KINDS.map(k => `<button data-sz491="${k}" class="${n === k ? "on" : ""}" aria-pressed="${n === k}">${U["sz491_" + k]}</button>`).join("")}</div></div>`; },
+  bind(root, after){ root.querySelectorAll("[data-sz491]").forEach(b => b.addEventListener("click", () => { this.set(b.dataset.sz491); after(); })); },
+};
+Size491.apply();
 function setReadTheme(t){
   state.readTheme = t;
   localStorage.setItem("qissa-readtheme", t);
@@ -5665,7 +5688,7 @@ function setReadTheme(t){
 // The Aa sheet's size steps drive the SAME state.arSize the header's A−/A+
 // buttons already own — one preference, one storage key, two controls.
 // Four named steps; the header buttons still move freely between them.
-const AR_SIZE_STEPS = [1.45, 1.7, 1.95, 2.2];
+const AR_SIZE_STEPS = [1.6, 1.875, 2.125, 2.4];
 function setArSizeStep(n){
   state.arSize = AR_SIZE_STEPS[Math.min(3, Math.max(0, n))];
   localStorage.setItem("qissa-arsize", state.arSize);
@@ -7231,6 +7254,7 @@ function openDoorSettings340(){
         <div class="seg" role="group" aria-label="${escapeAttr(U.setLang340)}" id="setLangSeg">
           <button data-set-ui="en" class="${state.uiLang === "en" ? "on" : ""}">English</button>
           <button data-set-ui="tr" class="${state.uiLang === "tr" ? "on" : ""}">Türkçe</button></div></div>
+      ${Size491.row("set-group")}
       <div class="set-group"><span class="ls-lbl">${U.setTheme340}</span>${themeCardsHtml()}</div>
       ${Contrast491.row("set-group")}
       ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${Keep491.html() /* (v491-SPD) */}${Scene377.again()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
@@ -7239,7 +7263,7 @@ function openDoorSettings340(){
       openDoorSettings340();
     }));
     Scene377.bindAgain();
-    bindThemePicks(sheetInner, draw); Contrast491.bind(sheetInner, draw);   // (v491-DSA)
+    bindThemePicks(sheetInner, draw); Contrast491.bind(sheetInner, draw); Size491.bind(sheetInner, draw);   // (v491-DSA)
     LevelEv344.bind(draw); Review344.bindSettings(draw);   // (v344)
     Studio347.bindSettings(draw);   // (v347) the voice sheet and the narration studio
     Guide351.bindSettings();   // (v351) the Guide page
@@ -7312,11 +7336,12 @@ function openReadCtrls(){
   const draw = () => {
     sheetInner.innerHTML = `
       <h3 class="welcome-h">${U.readCtrlTitle}</h3>
+      ${Size491.row("rc-group")}
       <div class="rc-group"><span class="ls-lbl">${U.readCtrlSize}</span>
         <div class="seg" role="group" aria-label="${escapeAttr(U.readCtrlSize)}">
           ${AR_SIZE_STEPS.map((v, n) =>
             `<button data-ars="${n}" class="${Math.abs(state.arSize - v) < 0.08 ? "on" : ""}" style="font-size:${
-              [0.78, 0.9, 1.05, 1.2][n]}rem">A</button>`).join("")}
+              [0.875, 1, 1.125, 1.3125][n]}rem">A</button>`).join("")}
         </div></div>
       <div class="rc-group"><span class="ls-lbl">${U.themeTitle}</span>${themeDotsHtml()}</div>
       ${Contrast491.row("rc-group")}
@@ -7331,7 +7356,7 @@ function openReadCtrls(){
           `<button data-rcl="${k}" class="${state.layer === k ? "on" : ""}" lang="ar">${{ full: "كَامِل", smart: "ذكي", bare: "بدون" }[k]}</button>`).join("")}</div></div>
       <div class="rc-group"><span class="ls-lbl">${U.readCtrlSpeed}</span>
         <div class="seg" role="group" aria-label="${escapeAttr(U.readCtrlSpeed)}">${["0.6", "0.8", "1", "1.2"].map(r =>
-          `<button data-rcr="${r}" class="${String(state.rate || 1) === r ? "on" : ""}" style="font-family:var(--ui-font);font-size:.76rem">${r}×</button>`).join("")}</div></div>
+          `<button data-rcr="${r}" class="${String(state.rate || 1) === r ? "on" : ""}" style="font-family:var(--ui-font);font-size:var(--t-sm)">${r}×</button>`).join("")}</div></div>
       <div class="rc-group"><span class="ls-lbl">${U.voiceLbl}</span>${(() => { const vs = arabicVoices(); if (!vs.length) return `<span class="rc-voice-none">${escapeAttr(U.voiceNone)}</span>`;
         const want = localStorage.getItem("qissa-voice") || "";
         return `<select class="rc-voice" data-rcv aria-label="${escapeAttr(U.voiceLbl)}"><option value="">${escapeAttr(U.voiceAuto)}</option>${vs.map(v => `<option value="${escapeAttr(v.voiceURI)}"${want === v.voiceURI ? " selected" : ""}>${escapeAttr(v.name)} (${escapeAttr(v.lang)})</option>`).join("")}</select>`; })()}</div>
@@ -7359,7 +7384,7 @@ function openReadCtrls(){
     sheetInner.querySelectorAll("[data-rt]").forEach(b =>
       b.addEventListener("click", () => { setReadTheme(b.dataset.rt); draw(); }));
     bindThemePicks(sheetInner, draw);   // wave 79
-    Contrast491.bind(sheetInner, draw);   // (v491-DSA)
+    Contrast491.bind(sheetInner, draw); Size491.bind(sheetInner, draw);   // (v491-DSA)
     // (v338) the report path that exists (ReviewNotes' ⚑ on every sentence) and the backup (wave 76), findable here
     sheetInner.querySelectorAll("[data-rch]").forEach(b => b.addEventListener("click", () => {
       if (b.dataset.rch === "backup") { openStats(); const bx = document.getElementById("backupBox"); if (bx) bx.scrollIntoView({ block: "start" }); return; }
@@ -10549,7 +10574,7 @@ function tawkidTable(morph, highlight){
     <h4 class="conj-h" lang="ar">الثَّقِيلَةُ — الْأَمْرُ</h4>${conjTable(r.heavy.amr, AMR_ROWS, highlight)}
     <h4 class="conj-h" lang="ar">الْخَفِيفَةُ — الْمُضَارِعُ</h4>${conjTable(dash(r.light.mudari), PERSON_ROWS, highlight)}
     <h4 class="conj-h" lang="ar">الْخَفِيفَةُ — الْأَمْرُ</h4>${conjTable(dash(r.light.amr), AMR_ROWS, highlight)}
-    <p class="sarf-note">${ui().tawkidNote}</p>`;
+    <p class="sarf-note">${arIn491(ui().tawkidNote)}</p>`;
 }
 
 // ---------- Diğer Bablara Nakil ----------
@@ -20961,7 +20986,7 @@ function renderConjOut(){
       <h4 class="conj-h" lang="ar">الْأَمْرُ</h4>${conjTable(r.amr, AMR_ROWS, "")}
       ${tawkidTable(r, "")}
       <div class="facts">
-        ${chip("لَنْ " + arSpan(r.mansub))}${chip("لَمْ " + arSpan(r.majzum))}${chip("لَا " + arSpan(r.majzum2))}
+        ${chip(arSpan("لَنْ " + r.mansub))}${chip(arSpan("لَمْ " + r.majzum))}${chip(arSpan("لَا " + r.majzum2))}
       </div>
       <p class="sarf-note" lang="ar">${r.note}</p>
       <p class="sarf-note">${ui().rubaiNote}</p>`;
@@ -20991,7 +21016,7 @@ function renderConjOut(){
   <h4 class="conj-h" lang="ar">الْمُضَارِعُ</h4>${conjTable(r.mudari, PERSON_ROWS, "")}
   <h4 class="conj-h" lang="ar">الْأَمْرُ</h4>${conjTable(r.amr, AMR_ROWS, "")}
   <div class="facts">
-    ${chip("لَنْ " + arSpan(r.mansub))}${chip("لَمْ " + arSpan(r.majzum))}${chip("لَا " + arSpan(r.majzum2))}
+    ${chip(arSpan("لَنْ " + r.mansub))}${chip(arSpan("لَمْ " + r.majzum))}${chip(arSpan("لَا " + r.majzum2))}
     ${(r.majzumAlt || []).map(x => chip("لَمْ " + arSpan(x))).join("")}
   </div>
   ${conjMajhul368(cls, r)}
@@ -25813,7 +25838,7 @@ function refListHtml(){
     any = true;
     html += `<div class="ref-group"><span class="ar">${gr.ar}</span><span>${T(gr.label)}</span></div><ul class="ref-list">`;
     notes.forEach(([id, g]) => {
-      html += `<li><button data-note="${id}"><span class="t-ar">${g.title.ar}</span><span class="t-en">${T(g.title)}</span>${g.level ? chip("L" + g.level, "level") : ""}</button></li>`;
+      html += `<li><button data-note="${id}"><span class="t-ar">${g.title.ar}</span><span class="t-en">${arIn491(T(g.title))}</span>${g.level ? chip("L" + g.level, "level") : ""}</button></li>`;
     });
     html += `</ul>`;
   });
@@ -55330,9 +55355,9 @@ function openGames(){
     const dead = n !== null && n !== undefined && n < 1;
     const thin = !dead && n !== null && n !== undefined && n < spec.min;
     return `<button id="${id}"${dead ? " disabled" : ""}${dead ? ' data-empty="1"' : ""}>` +
-      `<div class="gt"><span class="gi">${emblem}</span>${title}` +
+      `<div class="gt"><span class="gi">${emblem}</span>${arIn491(title)}` +
       (n === undefined ? `<span class="g-n g-wait">…</span>` : (n !== null && !dead ? `<span class="g-n">${n}</span>` : "")) + `</div>` +
-      `<div class="gd">${dead ? ui().scopeEmpty : desc}</div>` +
+      `<div class="gd">${dead ? ui().scopeEmpty : arIn491(desc)}</div>` +
       (thin ? `<div class="g-thin">${ui().gameThin.replace("{n}", n).replace("{m}", spec.min)}</div>` : "") +
       `${dead ? "" : (extra || "")}</button>`;
   };
@@ -55947,7 +55972,7 @@ document.getElementById("conjOpen").textContent = ui().conjBtn; { const rt = doc
     closeSheet();
     if (CUR) openStory(CUR); else renderLibrary();
   }));
-document.getElementById("fontPlus").addEventListener("click", () => { state.arSize = Math.min(2.6, state.arSize + 0.15); localStorage.setItem("qissa-arsize", state.arSize); renderStory(); });
+document.getElementById("fontPlus").addEventListener("click", () => { state.arSize = Math.min(2.8, state.arSize + 0.15); localStorage.setItem("qissa-arsize", state.arSize); renderStory(); });
 document.getElementById("fontMinus").addEventListener("click", () => { state.arSize = Math.max(1.2, state.arSize - 0.15); localStorage.setItem("qissa-arsize", state.arSize); renderStory(); });
 document.getElementById("deckOpen").addEventListener("click", openDeck);
 document.getElementById("statsOpen").addEventListener("click", openStats);
