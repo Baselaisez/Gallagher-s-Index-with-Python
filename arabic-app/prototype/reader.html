@@ -8721,7 +8721,7 @@ class Guide351 {
       g351s4T: "«Why?» — every line explains itself", g351s4B: "Under the iʿrāb line is its reason, step by step from the job to the vowel: doer (fāʿil) → the rafʿ family → marfūʿ → ḍamma. Open or close it; your choice is kept.",
       g351s5T: "Sentence tools and «Listen»", g351s5B: "▶ reads this sentence aloud; تركيب lists every word of the sentence with its iʿrāb. «▶ Listen» at the top reads the chapter through, with speed and repeat.",
       g351s6T: "Today's lesson", g351s6B: "At the top of the library: up to four small steps a day — recall, read, test yourself, strengthen. One button opens the next one.",
-      g351s7T: "Games and the Atölye", g351s7B: "Games strengthen what you read; in the Atölye (the workshop) you type your own word or sentence and see how it is built and parsed. Replay this tour from «Guide» in Settings.",
+      g351s7T: DERS_NAV491 ? "Lessons, games and the Atölye" : "Games and the Atölye", g351s7B: DERS_NAV491 ? "«Lessons» opens short lessons in order; the games stand beside them. In the Atölye (the workshop) you type your own word or sentence and see how it is built and parsed. Replay this tour from «Guide» in Settings." : "Games strengthen what you read; in the Atölye (the workshop) you type your own word or sentence and see how it is built and parsed. Replay this tour from «Guide» in Settings.",   /* (v491-DRS) */
       g351PageIntro: "What each place is for, in plain words first and the term beside them. «Show» takes you there and plays that step.",
       g351Play: "Play the tour", g351Show: "Show", g351Steps: "The tour, step by step",
       g351Marks: "What the marks mean", g351Listen: "Listening", g351Teacher: "For the teacher", g351Order: "The madrasa order",
@@ -8756,7 +8756,7 @@ class Guide351 {
       g351s4T: "«Neden?» — her satır kendini açıklar", g351s4B: "İ'rab satırının altında gerekçesi var, görevden harekeye adım adım: yapan (fâil) → merfûlar → merfû → damme. Açıp kapatabilirsin; tercihin hatırlanır.",
       g351s5T: "Cümle araçları ve «Dinle»", g351s5B: "▶ bu cümleyi sesli okur; تركيب cümlenin bütün kelimelerini i'rabıyla sıralar. Üstteki «▶ Dinle» bölümü baştan okur; hız ve tekrar oradadır.",
       g351s6T: "Bugünün dersi", g351s6B: "Kütüphanenin başında: günde en çok dört küçük adım — hatırla, oku, kendini dene, pekiştir. Tek düğme sıradakini açar.",
-      g351s7T: "Oyunlar ve Atölye", g351s7B: "Oyunlar okuduğunu pekiştirir; Atölye'de kendi kelimeni ya da cümleni yazar, nasıl kurulduğunu ve i'rabını görürsün. Bu turu Ayarlar'daki «Kılavuz»dan yeniden oynatabilirsin.",
+      g351s7T: DERS_NAV491 ? "Dersler, oyunlar ve Atölye" : "Oyunlar ve Atölye", g351s7B: DERS_NAV491 ? "«Dersler» sırayla giden kısa dersleri açar; oyunlar yanındadır. Atölye'de kendi kelimeni ya da cümleni yazar, nasıl kurulduğunu ve i'rabını görürsün. Bu turu Ayarlar'daki «Kılavuz»dan yeniden oynatabilirsin." : "Oyunlar okuduğunu pekiştirir; Atölye'de kendi kelimeni ya da cümleni yazar, nasıl kurulduğunu ve i'rabını görürsün. Bu turu Ayarlar'daki «Kılavuz»dan yeniden oynatabilirsin.",   /* (v491-DRS) */
       g351PageIntro: "Her yer ne işe yarar — önce sade sözle, terimi yanında. «Göster» seni oraya götürür ve o adımı oynatır.",
       g351Play: "Turu oynat", g351Show: "Göster", g351Steps: "Tur, adım adım",
       g351Marks: "İşaretlerin anlamı", g351Listen: "Dinlemek", g351Teacher: "Hoca için", g351Order: "Medrese sırası",
@@ -45637,7 +45637,7 @@ function renderDeck(){
     const g = d.type === "note" ? GRAMMAR[d.noteId] : null;
     const qi = d.type === "qa" ? CatechismEngine.item(d.qaId) : null;
     const head = qi ? escapeAttr(CatechismEngine.short(T(qi.q), 70)) : g ? g.title.ar : d.lemma;
-    const sub = d.type === "verb" ? ui().conjCard : d.type === "slip" ? ui().sl378Kind + " · " + T(d.gloss) /* (v376-GAM) */ : d.type === "step" ? ui().il379T + " · " + T(d.gloss)
+    const sub = d.type === "verb" ? ui().conjCard : d.type === "slip" ? ui().sl378Kind + " · " + T(d.gloss) /* (v376-GAM) */ : d.type === "step" ? (/^ds:/.test(d.k) ? ui().dr491Les : ui().il379T) + " · " + T(d.gloss)
               : qi ? ui().qaCard + " · " + T(qi.bank.title) + " · " + qi.n
               : g ? ui().noteCard + " · " + T(g.title)
               : T(d.gloss);
@@ -56306,9 +56306,7 @@ const Yol491 = {
 };
 Object.assign(L.en, { dr491Les: "Lessons", dr491Here: "The games are here" });
 Object.assign(L.tr, { dr491Les: "Dersler", dr491Here: "Oyunlar burada" });
-if (DERS_NAV491) { L.en.nav_games = L.en.dr491Les; L.tr.nav_games = L.tr.dr491Les;
-  Object.assign(L.en, { g351s7T: "Lessons, games and the Atölye", g351s7B: "«Lessons» opens short lessons in order; the games stand beside them. In the Atölye (the workshop) you type your own word or sentence and see how it is built and parsed. Replay this tour from «Guide» in Settings." });
-  Object.assign(L.tr, { g351s7T: "Dersler, oyunlar ve Atölye", g351s7B: "«Dersler» sırayla giden kısa dersleri açar; oyunlar yanındadır. Atölye'de kendi kelimeni ya da cümleni yazar, nasıl kurulduğunu ve i'rabını görürsün. Bu turu Ayarlar'daki «Kılavuz»dan yeniden oynatabilirsin." }); }
+if (DERS_NAV491) { L.en.nav_games = L.en.dr491Les; L.tr.nav_games = L.tr.dr491Les; }
 document.getElementById("gamesOpen").textContent = ui().nav_games;
 /* ==== v491-DRS END (core) ==== */
 const LESSON_RECALL_N = 5;
