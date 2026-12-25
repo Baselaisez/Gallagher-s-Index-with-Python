@@ -694,3 +694,7 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   - Ibn ʿAbd Rabbih (d. 328), «العقد الفريد», DKI 1404 (23789): `iqd-al-shabi-wa-al-hajjaj-src.txt` 2:6, `iqd-shurayh-wa-al-mirath-src.txt` 2:310, `iqd-abu-bakr-wa-bai-al-thawb-src.txt` 2:322.
   - Ibn Qutayba (d. 276), «عيون الأخبار», DKI 1418 (23790): `uyun-al-arabi-fi-al-suq-src.txt` and `uyun-ziyad-wa-al-mirath-src.txt`, both 2:174.
 - v491, the prayer of the sick: `kitab-al-salat-al-marid-src.txt` — al-Qudūrī (d. 428), «المختصر», DKI 1418/1997 (124336), printed p. 36; its two misprints were read on al-Jawhara (21596) 1:80 and al-Lubāb (21496) 1:100.
+- v494 (2026-12-25), six reports of the Prophet ﷺ as a teacher, for the shelf «Öğreten Peygamber» (list: `research/stories494-mua.json`). The subject is that of ʿAbd al-Fattāḥ Abū Ghudda's «الرسول المعلم ﷺ وأساليبه في التعليم»; the letters are the ḥadīth books' own, not his:
+  - al-Bukhārī (d. 256), «الصحيح», the Sulṭāniyya, Bulaq 1311 (1681): `muallim-ma-adadta-laha-src.txt` no. 6171, 8:40; `muallim-al-nakhla-src.txt` no. 131, 1:38; `muallim-al-khatt-al-murabba-src.txt` no. 6417, 8:89.
+  - Muslim (d. 261), «الصحيح», ed. ʿAbd al-Bāqī (1727): `muallim-abu-rifaa-wa-al-kursi-src.txt` no. 876, 2:597; `muallim-muawiya-al-sulami-src.txt` no. 537, 1:381–382 (its first part).
+  - Abū Dāwūd (d. 275), «السنن», ed. al-Arnaʾūṭ, Dār al-Risāla al-ʿĀlamiyya (117359): `muallim-abu-umayr-src.txt` no. 4969, 7:325 (sound; its core in al-Bukhārī 6203 and Muslim 2150).
