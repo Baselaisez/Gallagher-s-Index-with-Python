@@ -18293,10 +18293,10 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       const r = await p.evaluate(async () => { const o = {}; o.missing = BODY341.missing ? BODY341.missing.size : -1; o.n = STORIES.length; o.quiet = Quiet.ok();
         const card = document.querySelector('.lib-card:not(.skel)'); o.want = card.dataset.storyId; card.click(); o.openedEarly = !!(CUR && CUR.id);
         document.querySelector('#tabbar [data-nav="games"]').click(); o.gamesEarly = !!document.getElementById('gMatch');
-        openSearch('كتب'); o.searchEarly = !!document.getElementById('corpusSearch');
+        openSearch('كتب'); o.searchEarly = !!sheetInner.querySelector('.hit,.txt-hit[data-sen],.hit-note,.hit-qa');   /* (v491-FST) the field itself opens at once now */
         document.querySelector('.lib-card:not(.skel)').click(); o.miss = (window.__bodyMiss341 || []).length; return o; });
       if (r.missing !== r.n || r.n < 50) throw new Error('every body is still out at the door: ' + JSON.stringify(r));
-      if (r.openedEarly || r.gamesEarly || r.searchEarly || r.miss || r.quiet) throw new Error('the doors wait for the bodies (no story, no hub, no search, no body read, Quiet holds): ' + JSON.stringify(r));
+      if (r.openedEarly || r.gamesEarly || r.searchEarly || r.miss || r.quiet) throw new Error('the doors wait for the bodies (no story, no hub, no hit of a search, no body read, Quiet holds): ' + JSON.stringify(r));
       split341.release();
       await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.waitForTimeout(400);
       const a = await p.evaluate(() => ({ cur: CUR && CUR.id, miss: (window.__bodyMiss341 || []).length,
@@ -20108,7 +20108,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     } finally { await c2.close(); }
   });
 
-  await check('v350 — speed: the heap after the door — the bodies\' repeated strings are pointed at one copy right after they parse (Early343, idle slices), not as Quiet\'s last job minutes later (178 → 140 MB at 1× 30 s after the door); a parsed body keeps no raw text', async () => {
+  await check('v350 — speed: the heap after the door — the bodies\' repeated strings are pointed at one copy soon after they parse (Early343, idle slices; v491-FST: after the warm-up), not as Quiet\'s last job minutes later (178 → 140 MB at 1× 30 s after the door); a parsed body keeps no raw text', async () => {
     const { ctx, p, errs, c } = await split350.fresh(0);
     try {
       await p.goto(split350.url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__bodiesAt, null, { timeout: 180000 });
@@ -28913,6 +28913,25 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | ')); if (!r.on || !r.hub || r.inn > r.N * .5) throw new Error('the hub did not open on a part of the shelf ' + JSON.stringify([r.on, r.hub, r.inn])); if (r.miss.length) throw new Error('a missing story was read: ' + r.miss.slice(0, 5).join(' · '));
       const short = Object.entries(r.played).filter(([k, n]) => n < (/^gIbara/.test(k) ? 6 : 8)); if (short.length || Object.keys(r.played).length < 10) throw new Error('rounds not whole: ' + JSON.stringify(r.played)); if (!r.unmet || !r.said || !r.still) throw new Error('the waiting card says nothing');
       if (r.sup !== null || r.ls.length) throw new Error('a count of the few was made or kept: ' + r.sup + ' ' + r.ls); if (JSON.stringify(after) !== JSON.stringify(want)) throw new Error('the counts are not the whole shelf\'s: ' + JSON.stringify({ after, want }));
+    } finally { hold = false; await ctx.close(); } });
+  });
+  await check('v491-FST — the deck, the progress page and the search field open before the stories: with every story but one slice held back they open at once and read none that is missing (a new reader\'s, and a deck of word and verb cards turned, shown and graded to its end); a deck with a card that asks in a sentence waits; two letters typed say that the stories are loading, and the hits come by themselves, the same as on a whole shelf; a word\'s full card still waits for the shelf', async () => {
+    await split354(async ({ url, fresh }) => { const { ctx, p, errs } = await fresh(0); let hold = true; try {
+      let first = null; await ctx.route(/\/data\/[bp]\d+-/, async r => { const f = r.request().url().split('/').pop(); if (!first) first = f; while (hold && f !== first) await new Promise(z => setTimeout(z, 80)); await r.continue().catch(() => {}); });
+      await p.goto(url); await p.waitForFunction(() => document.querySelector('.lib-card:not(.skel)') && window.BODY341 && BODY341.missing && !BODY341.g350 && Part491.stories().length >= 2, null, { timeout: 180000 });
+      const r = await p.evaluate(async () => { const o = { on: !BODY341.ready(), miss: [], open: {} }, W = ms => new Promise(z => setTimeout(z, ms)); window.__bodyMiss341 = []; const see = async (n, f) => { closeSheet(); sheetInner.innerHTML = ''; f(); await W(60); o.open[n] = sheet.classList.contains('show') ? sheetInner.innerText.length : 0; if (__bodyMiss341.length) o.miss.push(n + ' ' + __bodyMiss341.slice(0, 2)); __bodyMiss341.length = 0; };
+        await see('progress', () => openStats()); await see('deck', () => openDeck()); await see('search', () => openSearch(''));
+        const st = Part491.stories().find(s => Object.keys(s.morph || {}).length > 3), vs = Object.keys(st.morph).slice(0, 2), ws = Object.keys(st.glossary).filter(k => st.glossary[k].level > 0 && st.glossary[k].root).slice(0, 3); openStory(st);
+        for (const k of ws) state.deck.push({ type: 'word', lex: k, lemma: st.glossary[k].lemma, bare: stripAr(st.glossary[k].lemma), gloss: st.glossary[k].gloss }); for (const k of vs) state.deck.push({ type: 'verb', lex: k, lemma: st.morph[k].mazi[0], gloss: (st.glossary[k] || {}).gloss || { en: 'x', tr: 'x' } }); __bodyMiss341.length = 0;
+        await see('deck of five', () => { openDeck(); }); let n = 0; for (; n < 40 && document.getElementById('reviewCard'); n++) { const g = sheetInner.querySelector('.grade[data-q="good"]'); if (g) g.click(); else document.getElementById('reviewCard').click(); } o.steps = n; if (__bodyMiss341.length) o.miss.push('cards ' + __bodyMiss341.slice(0, 2)); __bodyMiss341.length = 0; await see('progress after', () => openStats());
+        const keep = state.deck.slice(); state.deck.push({ type: 'slip', lex: 'x', lemma: 'x', gloss: { en: '', tr: '' } }); closeSheet(); openDeck(); await W(60); o.slip = sheet.classList.contains('show'); BODY341.waiters.delete('ui'); state.deck = keep;
+        closeSheet(); const w = document.querySelector('#story .word'), f = SENTENCE_FLAT.find(x => x.sec === w.closest('.sentence')); openWord(f.sen.tokens[+w.dataset.ti], w); await W(60); o.word = sheet.classList.contains('show') && !!sheetInner.querySelector('.ws-head') && !sheetInner.querySelector('.qw374'); BODY341.waiters.delete('ui'); __bodyMiss341.length = 0;
+        closeSheet(); openSearch(''); const i = document.getElementById('corpusSearch'); i.focus(); i.value = 'كتاب'; i.dispatchEvent(new Event('input', { bubbles: true })); await W(400); o.said = sheetInner.innerText.includes(ui().g491Search); o.early = sheetInner.querySelectorAll('.hit').length; if (__bodyMiss341.length) o.miss.push('typing ' + __bodyMiss341.slice(0, 2)); return o; });
+      hold = false; await p.waitForFunction(() => sheetInner.querySelector('.hit-lex .hl-ar'), null, { timeout: 240000 }).catch(() => { throw new Error('the hits did not come by themselves'); });
+      const hits = () => ({ n: sheetInner.querySelectorAll('.hit').length, t: [...sheetInner.querySelectorAll('.hit-lex .hl-ar,.hit-lex .hl-n')].map(x => x.textContent).join('|') }), got = await p.evaluate(hits), want = await page.evaluate(`(() => { CUR = null; openSearch('كتاب'); const r = (${hits})(); searchQuery = ''; closeSheet(); return r; })()`);
+      console.log('      v491-FST: opened on the code alone ' + JSON.stringify(r.open) + '; ' + r.steps + ' taps through the five cards; ' + got.n + ' hits after the shelf');
+      if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | ')); if (!r.on || r.miss.length) throw new Error('a missing story was read: ' + r.miss.slice(0, 5).join(' · ')); if (Object.values(r.open).some(n => n < 40)) throw new Error('a door did not open: ' + JSON.stringify(r.open)); if (r.steps < 10) throw new Error('the cards were not turned: ' + r.steps);
+      if (r.slip || r.word) throw new Error('a door that reads the shelf opened before it: ' + JSON.stringify([r.slip, r.word])); if (!r.said || r.early) throw new Error('the search does not say that it waits'); if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('other hits: ' + JSON.stringify({ got, want }).slice(0, 400));
     } finally { hold = false; await ctx.close(); } });
   });
   // <<< v491-FST
