@@ -24620,7 +24620,7 @@ the title are one line that moves sideways. Roles, layers, speed, underlines are
 - **A drawing in the window** stands on `#F4E8CC`, its own ground, not on grey.
 - **320 px with «very large»** went wrong five times (a heading that would not wrap made the page 474 px wide; the title ran under the search button). Look there first after any change of the door.
 - **The window must not hold the code back.** Its line needs a story's body, and a waiter with an `id` makes `Late374.turn` ask for that body before the late code, again and again if it does not come: with the story files refused, the Atölye's index
-  never opened (`web_launch_test.js --only index`, timeout). A waiter with `once: true` asks one time and then only waits. Whatever the door draws by itself, without a tap, must use it.
+  never opened (`web_launch_test.js --only index`, timeout). A waiter with `once: true` asks one time and then only waits; on a metered line it does not ask at all (the line stays empty until the reader says yes). Whatever the door draws by itself, without a tap, must use it.
 - **Size.** Measured the test's way: the build before this work already had 493 KB before the first card (limit 480; core 250 of 260). `tools/split_measure.js` was run again (8 more names late): core 230, all 475. The card table is 0.8 KB of it, the
   new style rules about 3.5 KB. Run it again after a merge.
 - With the browser's data saver on, `Scene377.can()` is false and the cards keep their drawings.

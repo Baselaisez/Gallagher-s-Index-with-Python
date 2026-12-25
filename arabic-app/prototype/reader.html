@@ -4240,6 +4240,7 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 @media (max-width: 480px) { :root[data-size="xl"] .elo-map .em-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; } :root[data-size="xl"] .ref-list button { flex-wrap: wrap; } }
 body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-size: var(--t-md); }
 @media (max-width: 480px) { #story.rows368 .today-card:not(.x368) .tc-hl { white-space: normal; line-height: 1.25; } }
+.ln491:empty + .gl491 { visibility: hidden; }   /* no words yet (a metered line asks for no story by itself): nothing to tap */
 /* D · the story page on a wide screen: a wide painting, the text in a column of 44rem, one row of reading controls; everything else is in the Aa sheet, the settings and the navigation above */
 @media (min-width: 861px) {
   body:not(.lib-mode) { --measure: 44rem; --desk491: min(62rem, 100vw - 3.5rem); }
@@ -6687,7 +6688,7 @@ const BODY341 = {
       s.onload = () => { this.inflight--; s.remove(); if (this.g350) this.gst350 = 0; Late374.net(true); this.pump(); };
       s.onerror = () => { this.inflight--; this.gst350 = 0; s.remove(); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
       document.body.appendChild(s); }
-    if (!this.slices) return; for (const w of this.waiters.values()) if (w.id) this.hurry(w.id);
+    if (!this.slices) return; for (const w of this.waiters.values()) if (w.id && !(w.once && (w.asked || thin))) this.hurry(w.id);
     /* (v373-TWIN) the grammar slice ALONE first, as v350 meant: ready() waits for it, so a body that shares the link with it only delays the
        first story (slow 4G at 4x CPU: the tapped story's slice was in at 23 s and the story waited for the grammar slice until 35 s). A slice
        a tapped story waits for (above) still goes beside it. BODY341.par373 = false: the old three at once. */
@@ -6733,7 +6734,7 @@ const Late374 = {
   need(fn){ if (!this.code()) return fn(); this.want = { fn }; this.show(); BODY341.pump(); },   // the reader's own request
   // what to fetch next; true = BODY341's own order waits
   turn(){ const B = BODY341; let hot = false;
-    if (B.slices) { for (const w of B.waiters.values()) { if (w.id && !w.asked && B.hurry(w.id)) { hot = true; w.asked = !!w.once; } }   /* (v491-GOR) once: a line nobody tapped for (the shop window) asks one time and never holds the code back */
+    if (B.slices) { for (const w of B.waiters.values()) { if (w.id && !w.asked && !(w.once && B.thin()) && B.hurry(w.id)) { hot = true; w.asked = !!w.once; } }   /* (v491-GOR) once: a line nobody tapped for (the shop window) asks one time, never on a metered line, and never holds the code back */
       if (!this.first && !this.want) { this.first = true; let id = ""; try { const l = lessonStory(); id = l && l.st.id; } catch (e) {} if (!id) { const c = storyEl.querySelector(".lib-card:not(.skel)"); id = c && c.dataset.storyId; }
         if (id && B.hurry(id)) this.fi = id; }
       if (this.fi && !this.want && B.coming(this.fi)) hot = true; }
