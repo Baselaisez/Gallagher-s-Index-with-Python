@@ -2834,3 +2834,30 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - 28 or so old worktrees stand on the disk (3.5 GB free).
 
 **Waiting on the owner:** the deploy of v489; `edu2_sonuc.zip` tonight; the earlier list stands.
+## 2026-12-24 22:40 UTC — v489 live, four faults found by the owner on the live site, v490 one real slowdown mended
+
+**Running**
+- v491 wave 1 (`w3flvddxi`; scratch `spd491`, `dsa491`, `sta491`, `mod491`, `eng491`): 6, 3, 6, 3 and 2 commits on tmp/ branches, in tests and reviews; the queue for the machine is long (about ten jobs for two places).
+- Plan of the live faults and the new look (`wvtmiyyoz`, scratch `live491`): two diagnoses under way, then three drawn designs and a judge.
+- Plan of easy first use, Dersler and Qissa Ustadh (`wu8tt0cjo`, scratch `r492`).
+- v490 (branch tmp/v490, not pushed): speed checks again, then the release gates.
+
+**Landed since the last entry**
+- 0cd0ec02 on this branch, GitHub green (both runs). The run of 16b0c9cf was red only for «v317 shelves» (lost browser storage at a reload); the check is sturdier in v490.
+- v490, bffef6c8: a typed sentence was decided three times over by a rule new in v490 (Taalluq378.named); now once more only. 11,946 sentences, 142,380 lines read before and after: none differs.
+
+**Failed or found wrong**
+- «v367 the typed sentence» was red in v490 in every run (skeleton 1095 against 522 ms, whole 3164 against 1360 ms at 4x) while v489 passes: a real slowdown, first taken for the machine's load. v341, v343 and v362 pass when run again.
+- At ~21:17 the main conversation stopped its own waiting job by name (`pkill -f`) instead of by its id; the engineers' waiting jobs were looked at afterwards and none was hit.
+
+**The owner, and what was found, in order**
+- the owner at ~20:35: «Keep developing brainstorm also how we can make this app more consumer friendşy in using by tutorials and so particularly for initial levels. Stories with amsila and bina lectures. Lecture and practices special section. I want deep brain storm for educational technologies and NEURAL NETWORK AND LLM AS QUSSA_USTADH. That has to be consumer friendly»  and at ~20:40 «Apply those above also to v491» → workflow v492-ustadh (five scouts, three designs, one judge), scratch r492/. Its first wave goes into v491.
+- **The owner's deploy of v489 failed** (run 51663616749, 20:42; nothing was uploaded, the site stays v486). The fault is ours: since v380-SIZE git keeps the page without its data, and the deploy workflow on main calls only `tools/web_release.py`, which then found no stories. Nobody had rehearsed the deploy on a fresh checkout; I had told him it was ready. Mended in 0cd0ec02 (pushed ~20:58; web_release.py builds the page first when it is empty): a fresh clone without the git filter gave the same 387 files as the tested bundle but for the app file (the game mend 24dbee30 came after that bundle); launch test all passed; deploy_test.sh all passed. Lesson: the deploy's own build step belongs into the rehearsal of every push.
+- v490's speed checks alone: 35 of 39; the four reds are being compared with v489 on the same machine. Disk was down to 0.65 GB; old comparison copies removed (web374/w, web375/w, gam376/t, one detached worktree).
+- the owner at 20:43: «Why push has failed?»
+- **v489 is live** (deploy run 51665066313, 20:57, `live sw.js: qissa-v489`). The owner at ~21:05: «Oyunlar atölye opens so slow. I can not see elevenlabs images in website v489. Opening screen of cities does not seem also. Punto readablity is low also. Brainstorm for better models engines designs games atölye consumer-friendly UI-UX Speed optimisation is crucial.» and ~21:14 «The screen can be broader and maybe the story cards can move horizontally brainstorm for all each kind of tasks do your best».
+- found on the built site: the doors of Games, Atölye tools, deck and word cards wait for the whole library (12.2 MB); the opening stands 0.4 s; the paintings are only at the head of 47 stories, never on the shelf. Nobody had walked the finished site as a new user on a slow line before the release: our fault.
+- The owner, ~21:25 UTC: «Colab will be tomorrow unfourtounately. You have Credits to 10.000 in elevenlabs if needed you can use. Just to tell you in memory». Read as: the Colab results (`edu2_sonuc.zip`) come on 25 Dec; ElevenLabs may be used again within the SAME ceiling of 10,000 for the whole task (counter 20,435 at the start, 27,078 now, never above 30,435: 3,357 left), not as 10,000 new ones, until he says so.
+- The owner, ~21:28 UTC: «You can stop at 06.00 morning İstanbul time. If tasks will be finished until that time its fine». So: work ends at 03:00 UTC on 25 Dec. From the 02:22 trace on, start nothing new: commit what stands, push only what is green, stop my own running agents, write the state and the open list, tell him in Turkish. Ultracode was switched off at the same time: no NEW workflow without his word; the three running ones go on.
+
+**Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.
