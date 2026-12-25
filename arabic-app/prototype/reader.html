@@ -6350,7 +6350,7 @@ function isNewStory(st){
 // not do. Undated stories sort last under "Newest": null is treated as older
 // than any real date rather than as the epoch, so it cannot outrank a story.
 const LIB_SORTS = {
-  level: (a, b) => a.level - b.level || a.id.localeCompare(b.id),
+  level: (a, b) => a.level - b.level || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),   // (v493-SES) ids are plain Latin letters: the same order as localeCompare gives, without waking the browser's collator (6 ms)
   new: (a, b) => {
     const x = publishedMs(a), y = publishedMs(b);
     if (x === null) return y === null ? a.id.localeCompare(b.id) : 1;
@@ -6422,7 +6422,7 @@ function openSourceSheet(){
   showSheet();
 }
 function storiesSorted(){
-  return STORIES.slice().sort(LIB_SORTS[state.libSort] || LIB_SORTS.level);
+  return Next378.hold(() => STORIES.slice().sort(LIB_SORTS[state.libSort] || LIB_SORTS.level));
 }
 function setLibSort(v){
   // "For you" before a level is stored is a question, not a sort.
@@ -7374,14 +7374,16 @@ function coverTheme340(){
   const t = document.documentElement.dataset.theme || "";
   return t || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "auto-dark" : "auto");
 }
+/* (v493-SES) the theme's four level colours and its ground, read once a theme: read when a story opened, they made the browser work out the half-built page's styles (60–130 ms at 4x CPU) */
+const COVER_TOK493 = {};
+function coverTok493(theme, b){ const k0 = theme + (document.documentElement.dataset.contrast || ""); let t = COVER_TOK493[k0]; if (!t) { const css = getComputedStyle(document.documentElement), v = k => (css.getPropertyValue(k) || "").trim(); t = [1, 2, 3, 4].map(k => v("--lvl" + k) || "currentColor"); t.pan = v("--panel") || "none"; if (theme === coverTheme340()) COVER_TOK493[k0] = t; } return [t[b - 1], t.pan]; }
 function coverArt(st, theme = coverTheme340()){
   const b = Math.min(4, Math.max(1, st.level || 1)), key = st.id + "|" + b + "|" + (st.level || 1) + "|" + theme;
   const hit = COVER_CACHE340.get(key); if (hit) return hit;
   let h = 2166136261;
   for (const c of st.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
   const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; return ((h ^= h >>> 16) >>> 0) / 4294967296; };
-  const css = getComputedStyle(document.documentElement);
-  const col = (css.getPropertyValue("--lvl" + b) || "").trim() || "currentColor", pan = (css.getPropertyValue("--panel") || "").trim() || "none";
+  const [col, pan] = coverTok493(theme, b);
   const fam = ({ qisas: "khatam", akhbar: "hex", tarikh: "hex", shir: "circles", mutun: "kufic", wasaya: "rosette", fiqh: "rosette",
     hikaya: "chevron", maqamat: "chevron", practice: "dots" })[sourceOf(st)] || "khatam";
   const S = Math.round(24 + rnd() * 16), rot = [0, 15, 30, 45][Math.floor(rnd() * 4)] + Math.round(rnd() * 6), sw = (0.8 + rnd() * 0.8).toFixed(2);
@@ -7562,10 +7564,14 @@ function renderLibrary(){
    #story (a sentence appended, a cover's bitmap) re-matched it. Called by the only code that adds or clears cards. */
 function shelf350(){ storyEl.classList.toggle("shelf350", !!storyEl.querySelector(".lib-card")); }
 // ---------- v340: the door's header, level pills, filter and settings sheets ----------
+/* (v493-SES) the names of the days and months by hand: the browser's date words cost about 13 ms of the door's CPU, more than the shelf's own drawing */
+const DAYS493 = { en: ["Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday", "January,February,March,April,May,June,July,August,September,October,November,December"], tr: ["Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi", "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık"] };
+function day493(d){ return DAYS493[state.uiLang === "tr" ? "tr" : "en"][0].split(",")[d.getDay()]; }
+function date493(d){ return d.getDate() + " " + DAYS493[state.uiLang === "tr" ? "tr" : "en"][1].split(",")[d.getMonth()]; }
 function doorHeader340(){
   const U = ui(), app = document.querySelector("header.app");
   const eb = document.getElementById("eyebrow");
-  if (eb) { let d = ""; try { const lc = state.uiLang === "tr" ? "tr-TR" : "en-GB", now = new Date(); d = now.toLocaleDateString(lc, { weekday: "long" }) + " · " + now.toLocaleDateString(lc, { day: "numeric", month: "long" }); } catch (e) {} eb.textContent = d || U.tagline; }
+  if (eb) eb.textContent = day493(new Date()) + " · " + date493(new Date());
   let acts = document.getElementById("doorActs");
   if (!acts) { acts = document.createElement("div"); acts.className = "door-acts"; acts.id = "doorActs"; app.appendChild(acts); }
   const days = state.streak.days || 0;
@@ -14895,8 +14901,11 @@ class RootFinder {
   }
   /* (wave 194) every non-verb glossary entry of the shelf by its head word's letters (the hamza seats folded) — the homographs the one-answer index cannot hold */
   static homographs194(b){
-    if (!this._homo194) { const m = new Map(); (typeof STORIES === "undefined" ? [] : STORIES).forEach(st => { const gl = st.glossary || {}; Object.keys(gl).forEach(lex => { const e = gl[lex]; if (!e || e.lahn || !e.gloss || !e.lemma || (e.pos && /verb/.test(e.pos))) return; const kb = stripAr(String(e.lemma).split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); if (!kb) return; const arr = m.get(kb) || []; if (!arr.some(x => String(x.lemma) === String(e.lemma))) { const gtxt = (e.gloss.en || "") + " " + (e.gloss.tr || ""); arr.push({ lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos, verbal: /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt), via: "corpus" }); m.set(kb, arr); } }); }); this._homo194 = m; }
+    if (!this._homo194) Gen334.drain(this, "_homoG493", () => this.homoGen493());
     return this._homo194.get(String(b || "").replace(/[أإآ]/g, "ا")) || [];
+  }
+  static *homoGen493(){   // (v493-SES) the same walk, a story a step
+    { const m = new Map(); for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) { const gl = st.glossary || {}; Object.keys(gl).forEach(lex => { const e = gl[lex]; if (!e || e.lahn || !e.gloss || !e.lemma || (e.pos && /verb/.test(e.pos))) return; const kb = stripAr(String(e.lemma).split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); if (!kb) return; const arr = m.get(kb) || []; if (!arr.some(x => String(x.lemma) === String(e.lemma))) { const gtxt = (e.gloss.en || "") + " " + (e.gloss.tr || ""); arr.push({ lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos, verbal: /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt), via: "corpus" }); m.set(kb, arr); } }); yield; } this._homo194 = m; }
   }
   /* (v333 · audit A58) the noun behind a joiner, a jarr letter and the article (وَلِلرَّجُلِ، فَبِالْقَلَمِ) is the noun behind the jarr letter and
      the article: the same strict shape RootFinder.find reads (the article's lām quiescent, or bare before a sun letter's shadda), asked
@@ -22855,16 +22864,16 @@ function dabtCompare(v, text){
 class FahmEngine {
   static _idx = null; static _root = null;
   static bare(t){ return String(t || "").normalize("NFC").replace(/[ً-ْٰ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة$/, "ه"); }
-  static index(){
-    if (this._idx) return this._idx;
+  static index(){ if (!this._idx) Gen334.drain(this, "_idxG493", () => this.indexGen493()); return this._idx; }
+  static *indexGen493(){   // (v493-SES) the same walk, a story a step
     const byKey = new Map(), byBare = new Map(), lemmaOf = new Map();
-    (typeof STORIES !== "undefined" ? STORIES : []).forEach(st => Object.entries(st.glossary || {}).forEach(([k, e]) => {
+    for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { Object.entries(st.glossary || {}).forEach(([k, e]) => {
       if (!e) return; if (!byKey.has(k)) byKey.set(k, e);
       const b = this.bare(e.lemma); if (!b) return;
       if (/^(part|prep|pron|conj|adv)$/.test(e.pos || "") && !byBare.has(b)) byBare.set(b, e);
       if (!lemmaOf.has(k)) lemmaOf.set(k, b);
-    }));
-    return this._idx = { byKey, byBare, lemmaOf };
+    }); yield; }
+    this._idx = { byKey, byBare, lemmaOf };
   }
   static byRoot(root, pos){
     if (!this._root) { const m = new Map(); (typeof STORIES !== "undefined" ? STORIES : []).forEach(st => Object.values(st.glossary || {}).forEach(e => { if (!e || !e.root) return; const l = m.get(e.root) || []; l.push(e); m.set(e.root, l); })); this._root = m; }
@@ -33036,15 +33045,15 @@ class DabtEngine {
       const c = RootFinder.fromCorpus(s); if (!c || !c.cell || c.cell.tense !== "mazi" || String(c.cell.form || "").normalize("NFC") !== m[1]) return false; const q = this.stripEnding(w); if (q === s) return false; const h = RootFinder.fromCorpus(q); return !(h && h.cell); } catch (e) { return false; } }
   static setEnding(host, mark){ return this.rawStrip(host) + (mark || ""); }
   // the lexicon, asked with a tanwin's seat-alif or a dual/plural tail tolerated
-  static plIndex(){
-    if (this._pl) return this._pl;
+  static plIndex(){ if (!this._pl) Gen334.drain(this, "_plG493", () => this.plGen493()); return this._pl; }
+  static *plGen493(){   // (v493-SES) the same walk, a story a step
     const m = new Map();
-    (typeof STORIES === "undefined" ? [] : STORIES).forEach(st => Object.values(st.glossary || {}).forEach(e => {
+    for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) { Object.values(st.glossary || {}).forEach(e => {
       if (!e || !e.plural || /verb|part|pron/.test(e.pos || "")) return;
       String(e.plural).split(/[\/،,]/).forEach(pl => { const b = this.bare(pl.trim()); if (b.length >= 3 && !m.has(b)) m.set(b, e);
         const lb = this.bare(String(e.lemma || "").split(/[()\s]/)[0]); if (lb) { if (!this._plByLemma.has(lb)) this._plByLemma.set(lb, new Set()); this._plByLemma.get(lb).add(pl.trim().normalize("NFC")); } });
-    }));
-    this._pl = m; return m;
+    }); yield; }
+    this._pl = m;
   }
   static _plByLemma = new Map();
   static plOf(lemmaBare){ this.plIndex(); return [...(this._plByLemma.get(lemmaBare) || [])]; }
@@ -46056,13 +46065,14 @@ class SarfTagger {
    taken once per model (each the same expression, so the same double) and the sums run label by label in the same order,
    so every lp is bit-identical; what is gone is the per-word Math.log and the dictionary lookups (SarfTagger.evalUnseen
    ran 24 s at 4× CPU in the Jumla lab). The table hangs off the model, non-enumerable: a fold's model carries its own. */
-function nbTable334(m){
-  let V = m._v334;
-  if (!V) { const L = m.L.length; V = { prior: new Float64Array(L), def: new Float64Array(L), feat: new Map() };
+const NBG493 = new WeakMap();   // (v493-SES) a table half built, a label a step
+function nbStep493(m, b){ if (m._v334) return true; let o = NBG493.get(m); if (!o) NBG493.set(m, o = {}); if (b === undefined) { Gen334.drain(o, "g", () => nbGen493(m)); return true; } return Gen334.step(o, "g", () => nbGen493(m), b); }
+function nbTable334(m){ if (!m._v334) nbStep493(m); return m._v334; }
+function *nbGen493(m){
+  { const L = m.L.length, V = { prior: new Float64Array(L), def: new Float64Array(L), feat: new Map() };
     for (let j = 0; j < L; j++) { const y = m.L[j]; V.prior[j] = Math.log((m.n[y] + 1) / (m.total + m.L.length)); V.def[j] = Math.log((0 + 1) / (m.n[y] + 2));
-      const fy = m.f[y]; for (const k of Object.keys(fy)) { let a = V.feat.get(k); if (!a) { a = []; V.feat.set(k, a); } a.push(j, Math.log((fy[k] + 1) / (m.n[y] + 2))); } }
+      const fy = m.f[y]; for (const k of Object.keys(fy)) { let a = V.feat.get(k); if (!a) { a = []; V.feat.set(k, a); } a.push(j, Math.log((fy[k] + 1) / (m.n[y] + 2))); } yield; }
     Object.defineProperty(m, "_v334", { value: V, enumerable: false, configurable: true, writable: true }); }
-  return V;
 }
 function nbScore334(m, fs, wt){
   const V = nbTable334(m);
@@ -54271,9 +54281,13 @@ const Warm341 = {
     if (!LazimEngine.ledgerStep(left())) return false; if (!RootFinder.nounIndexStep341(left())) return false; if (!RootFinder.lexFreqStep341(left())) return false;
     if (!GovView.indexStep350(left())) return false;   /* (v350-S) */
     if (this.k === this.W.length - 1 && this.k < NW && !(IshtiqaqEngine.lexStep(left()) && IshtiqaqEngine.inverseStep(left()))) return false;   /* (v379-WEB) the last reading's own tables, in slices (they were most of its one task) */
+    if (this.k < NW && this.P493[this.k] && !this.P493[this.k](left())) return false;   /* (v493-SES) */
     if (this.k < Math.min(NW, this.W.length)) { if (performance.now() - t0 > B / 2) return false; try { this.W[this.k++](); } catch (e) {} if (this.k < Math.min(NW, this.W.length)) return false; }
     if (this.k < this.W.length) return true;   /* what this caller needs is ready; Quiet finishes the rest */
     return (this.done = true); },
+  /* (v493-SES) what a reading of W would build whole in its own task, built before it in slices: the two taggers' tables, the homographs and the plurals, the glossary's index */
+  P493: { 0: b => nbStep493(SarfTagger._model, b) && nbStep493(IsmTagger._model, b), 2: b => (!!RootFinder._homo194 || Gen334.step(RootFinder, "_homoG493", () => RootFinder.homoGen493(), b)) && (!!DabtEngine._pl || Gen334.step(DabtEngine, "_plG493", () => DabtEngine.plGen493(), b)),
+    6: b => !!FahmEngine._idx || Gen334.step(FahmEngine, "_idxG493", () => FahmEngine.indexGen493(), b) },
   /* (v379-WEB) THE SENTENCE'S SHEET waits for what its blocks read (measured: the bodies, the bare and the noun index, the word
      counts, the two taggers, the ledger) for the two lazy indexes
      of the reading and for the compile of the decision code; the government index and the labs' own readings follow in Quiet */
@@ -59747,7 +59761,7 @@ const Door369 = {
         const s = document.getElementById("doorSearch"); if (s) try { s.focus({ preventScroll: true }); } catch (e) {} });
       new IntersectionObserver(es => { for (const e of es) b.classList.toggle("on", !e.isIntersecting); }).observe(document.querySelector("header.app")); } catch (e) {} },
 };
-Door369.face491();   // (v491-DSA)
+requestAnimationFrame(() => { Door369.face491(); coverTok493(coverTheme340(), 1); });   // (v491-DSA; v493-SES: with the first frame, which works the styles out anyway)
 Object.assign(L.en, { top369: "Back to the top", cont369: "Continue" });
 Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
 // ── v369-D END
@@ -61741,7 +61755,8 @@ const Door368 = {
   headHtml(id, title, sub, all, extra){ const U = ui();
     return `<div class="lh368"><h2 class="lt368" id="${id}">${title}</h2>${extra || ""}<span class="lc368">${sub}</span>${all ? `<button type="button" class="all368" data-all368="${all}" aria-describedby="${id}">${U.lv368AllS}<span aria-hidden="true"> ›</span></button>` : ""}</div>`; },
   // the whole door under the filter row: the level sections, then (with the stories in) the shelves and the courses
-  build(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
+  build(have, skel){ return skel ? this.draw493(have, skel) : Next378.hold(() => this.draw493(have)); },   // (v493-SES)
+  draw493(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
     const all = Seri492.shelf(skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted()) /* (v492-DIZ) */, src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
@@ -61754,7 +61769,7 @@ const Door368 = {
       const sub = skel ? `${xs.length} ${U.stories}` : U.lv368Count.replace("{n}", xs.length).replace("{m}", read);
       h += `<section class="lv368${lv === my ? " my" : ""}" data-lv="${lv}" data-lvb="${Math.min(4, lv)}" aria-labelledby="lv368h${lv}">` +
         this.headHtml("lv368h" + lv, `${ladder366(lv)}<span>${U.level} ${lv}</span><small>${E(nm)}</small>`, sub, skel ? "" : "lv:" + lv, lv === my ? `<span class="you368">${U.lv368Yours}</span>` : "") +
-        this.rowHtml(xs, n, false, skel ? "" : "lv:" + lv, `${U.level} ${lv} · ${nm}`) + `</section>`; });
+        this.rowHtml(skel && !sync ? xs.slice(0, Door369.first()) : xs, n, false, skel ? "" : "lv:" + lv, `${U.level} ${lv} · ${nm}`) + `</section>`; });   // (v493-SES) before the stories are in a row holds what the screen shows; the real shelf, a moment later, holds them all
     if (!skel && !src) { const by = new Map(); for (const st of all) { const s = sourceOf(st); if (s) { if (!by.has(s)) by.set(s, []); by.get(s).push(st); } }
       const order = ["mutun", "kutub", "shir", "amthal", "akhbar", "tabaqat", "tarikh", "qisas", "hikaya", "maqamat", "wasaya", "fiqh", "practice"], srcs = LIB_SOURCES.filter(s => by.has(s.id)).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
       if (srcs.length) h += `<h2 class="door-h sh368h" id="sh368H">${U.sh368Head}</h2>`;
@@ -61872,7 +61887,7 @@ const Front491 = {
     let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
     const at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
     return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
-  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; /* by hand: the browser's date words cost 52 ms at 4x CPU on the first call */ return (state.uiLang === "tr" ? "Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi" : "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday").split(",")[new Date(Date.now() + k * 864e5).getDay()]; },
+  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; return day493(new Date(Date.now() + k * 864e5)); },
   arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
   slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id] || SCENES377.s[Seri492.twin(st.id)]), name = T(st.title) || st.title.ar;
     return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
@@ -61882,7 +61897,11 @@ const Front491 = {
   html(list){ this.days = this.pick(list); if (!this.days.length) return ""; const U = ui();
     return `<section class="vit491" id="vit491" aria-label="${this.E(U.v491Win)}"><div class="vb491">${this.days.map((st, k) => `<button type="button" class="vt491${k ? "" : " on"}" data-day491="${k}" aria-pressed="${!k}">${this.E(this.dayName(k))}</button>`).join("")}${this.arrows()}</div>
       <div class="vr491" dir="ltr">${this.days.map((st, k) => this.slide(st, k)).join("")}</div></section>`; },
-  put(list){ storyEl.insertAdjacentHTML("beforeend", this.html(list)); const v = document.getElementById("vit491"); if (!v) return; Pic491.watch(v); this.line(v.querySelector(".sl491")); },
+  // (v493-SES) the window drawn from the titles alone is the shelf's own: the same stories in the same language are put back, not drawn again
+  put(list){ const had = this.v493, key = state.uiLang + (state.myLevel || 0); this.v493 = null; let v = null;
+    if (had && had.key === key && list !== CATALOG && this.pick(list).map(st => st.id).join() === had.ids) { this.days = this.pick(list); storyEl.appendChild(v = had.v); }
+    else { storyEl.insertAdjacentHTML("beforeend", this.html(list)); v = document.getElementById("vit491"); if (v && list === CATALOG) this.v493 = { v, key, ids: this.days.map(st => st.id).join() }; }
+    if (!v) return; Pic491.watch(v); this.line(v.querySelector(".sl491")); },
   // the line: the story's own first short sentence, whole and as written; it comes with the story's body, its place is kept until then
   line(sl){ if (!sl || sl.dataset.done) return; const id = sl.dataset.id; let st = null; try { st = STORIES.find(s => s.id === id); } catch (e) {} if (!st) return;
     if (!BODY341.ready(id)) { if (!sl.dataset.asked) { sl.dataset.asked = "1"; BODY341.waiters.set("count:vit491:" + id, { id, once: true, fn: () => { const x = storyEl.querySelector(`.sl491[data-id="${CSS.escape(id)}"]`); if (x) { delete x.dataset.asked; this.line(x); } } }); BODY341.pump(); } return; }
@@ -61924,7 +61943,7 @@ Door369.first = function () { return Math.max(4, Math.ceil(this.page491()[0] / (
 // the page's width and its rem are read once, here, before the shelf is built, and again only when the page's size or the reader's type size changes: read while the rows
 // were being drawn they made the browser lay out the half-built door each time (159 ms at 4x CPU)
 Door369.page491 = function () { const H = document.documentElement, k = H.dataset.size || ""; if (!this.pg491 || this.pg491[2] !== k) this.pg491 = [H.clientWidth || 390, this.rem491(), k]; return this.pg491; };
-Door369.page491(); new ResizeObserver(() => { Door369.pg491 = null; }).observe(document.documentElement);
+Door369.page491(); new ResizeObserver(() => { Door369.pg491 = null; Door369.page491(); }).observe(document.documentElement);   // (v493-SES) read again at once, where the layout is done, not later in the middle of a drawing
 Door369.width = function () { const [w, r] = this.page491(), pad = (w >= 1200 ? 2 : w >= 700 ? 1.75 : 1.1) * r, gut = Math.max(pad, (w - 80 * r) / 2 + pad), n = w >= 1500 ? 5 : w >= 861 ? 4 : 3;
   return w >= 700 ? (w - gut - n * 1.25 * r) / (n + .4) : Math.min(13 * r, Math.max(8.75 * r, (w - 3.4 * r) / 2.2)); };
 // the sources' own row stands after the levels: the stories come first
@@ -63667,9 +63686,11 @@ const Fx376 = {
 // story is parsed for it. The hosted copy gets those lists late: the shares are kept from one visit to the next, and nothing on the door moves for them.
 const MASALA_IDS378 = new Set(["kitab-al-wudu", "kitab-al-tayammum", "kitab-al-salat-al-mawaqit", "kitab-al-salat-al-shurut", "kitab-al-zakat", "kitab-al-sawm-al-udhr", "kitab-al-salat-al-marid"]);   // the chapters that have a map (the map itself comes late)
 const Next378 = {
-  KEY: "qissa-known378", _s: null, _k: "",
+  KEY: "qissa-known378", _s: null, _k: "", _h: null,
+  /* (v493-SES) while f runs the shares are read once: asked per comparison and per card, each time over the whole shelf, they were a third of a used device's door */
+  hold(f){ const h = this._h; if (!h) this._h = this.shares(); try { return f(); } finally { this._h = h; } },
   done(st){ const p = state.progress[st.id]; if (!p) return false; const { total, read } = storyStats(st); return total > 0 && read >= total; },
-  shares(){ const fin = STORIES.filter(st => this.done(st)), cards = state.deck.filter(d => d.type === "word" && d.srs && d.srs.seen), k = fin.map(s => s.id).join() + "|" + cards.map(d => d.lex + (d.srs.reps ? 1 : 0)).join() + "|" + STORIES.length;
+  shares(){ if (this._h) return this._h; const fin = STORIES.filter(st => this.done(st)), cards = state.deck.filter(d => d.type === "word" && d.srs && d.srs.seen), k = fin.map(s => s.id).join() + "|" + cards.map(d => d.lex + (d.srs.reps ? 1 : 0)).join() + "|" + STORIES.length;
     if (this._s && this._k === k) return this._s; const lists = STORIES.every(st => Array.isArray(st.lexNew));
     if (!lists) { let o = null; try { o = JSON.parse(localStorage.getItem(this.KEY) || "null"); } catch (e) {} return o && o.s && fin.length + cards.length ? o.s : {}; }
     const met = new Set(); for (const st of fin) for (const x of st.lexNew) met.add(x); for (const d of cards) if (d.srs.reps) met.add(d.lex); else met.delete(d.lex);
