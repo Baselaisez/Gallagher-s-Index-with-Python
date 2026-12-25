@@ -14617,7 +14617,8 @@ class RootFinder {
         M.set(w, n); }
       const no = sh ? n >= Math.max(20, 10 * k0) : n >= Math.max(3, 2 * k0); if (no && /[^ا]ا$/.test(w)) (this._nr489.a = this._nr489.a || new Set()).add(w); return no; } catch (e) { return false; } }
   /* how often the shelf meets the most frequent lemma of these letters beside the asking verb, whatever its class: when that is too little no noun of them can win, and the noun index (the dearest of the shelf's indexes: the root lab waited for it) is not built to learn it */
-  static lemLetters489(b, lex){ const F = this.lemFreq335(); if (!this._ll489 || this._ll489.f !== F) { const m = new Map(); for (const [l, n] of F) { const k = sjMarks(l).map(z => z.l).join(""), a = m.get(k); if (a) a.push([l, n]); else m.set(k, [[l, n]]); } this._ll489 = { f: F, m }; }
+  static *llGen493(){ const F = this.lemFreq335(), m = new Map(); let i = 0; for (const [l, n] of F) { const k = sjMarks(l).map(z => z.l).join(""), a = m.get(k); if (a) a.push([l, n]); else m.set(k, [[l, n]]); if (!(++i % 100)) yield; } this._ll489 = { f: F, m }; }   // (v493-SES) the lemmas by their letters, a hundred a step
+  static lemLetters489(b, lex){ const F = this.lemFreq335(); if (!this._ll489 || this._ll489.f !== F) Gen334.drain(this, "_llG493", () => this.llGen493());
     const x = String(lex || "").normalize("NFC"); let t = 0; for (const [l, n] of this._ll489.m.get(b) || []) if (n > t && l !== x) t = n; return t; }
   /* how often the shelf meets the noun that an unmarked word is with its pronoun («ربك» → رَبّ, «وربك» → رَبّ); 0 when it is none */
   static pronN378(word){
@@ -23096,12 +23097,13 @@ class FahmEngine {
     items.forEach(x => { const R = L[x.rule]; if (!R) return; const key = R.note || x.rule; if (!seen.has(key)) seen.set(key, { note: R.note && GRAMMAR[R.note] ? R.note : null, ar: R.ar, lbl: R[lang] || R.en, words: [] }); seen.get(key).words.push(x.out); });
     return Array.from(seen.values());
   }
-  static nearest(items, limit){
+  static *nearGen493(){ for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { this.nearest([{ lemma: "رَجُل", pos: "noun" }], 1, [st]); yield; } this._near493 = true; }   // (v493-SES) the first walk over every sentence, for the warm-up: a story a step
+  static nearest(items, limit, S493){
     const { byKey, lemmaOf } = this.index(); const want = new Map();
     items.forEach(x => { if (!x.lemma) return; const b = this.bare(x.lemma); if (!b) return; want.set(b, x.pos === "verb" ? 2 : /^(part|prep|conj|pron)$/.test(x.pos || "") ? 0.25 : 1); });
     if (!want.size) return [];
     const res = [];
-    (typeof STORIES !== "undefined" ? STORIES : []).forEach(st => (st.chapters || []).forEach(ch => (ch.sentences || []).forEach(sn => {
+    (S493 || (typeof STORIES === "undefined" ? [] : this._warm493 ? STORIES.slice(0, 1) : STORIES)).forEach(st => (st.chapters || []).forEach(ch => (ch.sentences || []).forEach(sn => {
       let score = 0; const shared = [], seen = new Set();
       (sn.tokens || []).forEach(t => { const b = lemmaOf.get(t.lex); if (b && want.has(b) && !seen.has(b)) { seen.add(b); score += want.get(b); shared.push(t.s.full); } });
       if (score >= 1) res.push({ st, ch, sn, score: score - Math.abs((sn.tokens || []).length - items.length) * 0.03, shared });
@@ -54285,9 +54287,9 @@ const Warm341 = {
     if (this.k < Math.min(NW, this.W.length)) { if (performance.now() - t0 > B / 2) return false; try { this.W[this.k++](); } catch (e) {} if (this.k < Math.min(NW, this.W.length)) return false; }
     if (this.k < this.W.length) return true;   /* what this caller needs is ready; Quiet finishes the rest */
     return (this.done = true); },
-  /* (v493-SES) what a reading of W would build whole in its own task, built before it in slices: the two taggers' tables, the homographs and the plurals, the glossary's index */
+  /* (v493-SES) what a reading of W would build whole in its own task, built before it in slices: the two taggers' tables, the homographs and the plurals, the lemmas by their letters, the glossary's index, the first walk over the sentences */
   P493: { 0: b => nbStep493(SarfTagger._model, b) && nbStep493(IsmTagger._model, b), 2: b => (!!RootFinder._homo194 || Gen334.step(RootFinder, "_homoG493", () => RootFinder.homoGen493(), b)) && (!!DabtEngine._pl || Gen334.step(DabtEngine, "_plG493", () => DabtEngine.plGen493(), b)),
-    6: b => !!FahmEngine._idx || Gen334.step(FahmEngine, "_idxG493", () => FahmEngine.indexGen493(), b) },
+    6: b => !!FahmEngine._idx || Gen334.step(FahmEngine, "_idxG493", () => FahmEngine.indexGen493(), b), 5: b => !!RootFinder._ll489 || Gen334.step(RootFinder, "_llG493", () => RootFinder.llGen493(), b), 7: b => !!FahmEngine._near493 || Gen334.step(FahmEngine, "_neG493", () => FahmEngine.nearGen493(), b) },
   /* (v379-WEB) THE SENTENCE'S SHEET waits for what its blocks read (measured: the bodies, the bare and the noun index, the word
      counts, the two taggers, the ledger) for the two lazy indexes
      of the reading and for the compile of the decision code; the government index and the labs' own readings follow in Quiet */
@@ -54310,7 +54312,7 @@ const Warm341 = {
     () => this.keep341(() => DabtEngine.vowel("ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ", "endings")),
     () => JinasEngine.readText("سَلَامٌ عَلَى قَوْمٍ سَالِمِينَ"),
     () => FahmEngine.index(),   /* (v343-S) its glossary index on its own task, before its first reading */
-    () => this.keep341(() => FahmEngine.analyze("كَانَ الرَّجُلُ تَاجِرًا", "en"))]; },
+    () => this.keep341(() => { FahmEngine._warm493 = true; try { FahmEngine.analyze("كَانَ الرَّجُلُ تَاجِرًا", "en"); } finally { FahmEngine._warm493 = false; } })]; },
   /* (v343-S) THE ROOT LAB'S ANSWER FIRST. RootFinder.lab reads the parsed bodies, the bare index and the shelf's lemma counts and
      nothing else of the warm-up (measured: the taggers, the ledger and the noun index stay unbuilt after a cold answer), so its
      first answer waits for those three; the taggers, the ledger and the rest follow (Early343, Quiet). The same answer. */
