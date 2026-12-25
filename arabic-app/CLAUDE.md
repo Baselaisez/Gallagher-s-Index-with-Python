@@ -24038,6 +24038,13 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
   is not touched. Why a look-up and not more training rows: as teachers the dictionaries gave no proven gain (+0.45 points, interval −1.24 to 2.12; `tools/ml/bab_mujam380.py`), as a look-up they answer 1,074 of the 1,433 roots
   that were guesses. Off: `Mujam490.off`. Check `v490-LEX`; `test_mujam380.py`.
 - What a dictionary says of a bāb is no word on the MEANING: «قَشَرَ» and «قَشِرَ» are two verbs. The line says so where there is more than one.
+### v490 gate (2026-12-24/25): a sentence decided three times over
+- `Taalluq378.named` asked `Murib.ruleOf` with a FRESH copy of the rows for every word, and a fresh array is a sentence the engine has never seen: each typed sentence was decided three times more («v367» at 4× CPU: skeleton 1095 against 522 ms,
+  whole 3164 against 1360 ms). `Taalluq378.copy(rows)` keeps one copy per array as long as no key of any row has changed. Proof: 11,946 sentences, 142,380 lines (the vowelled shelf and every fourth sentence bare) read before and after, none differs;
+  `DabtEngine.decide` 4 → 2 calls, analysis 44 → 22 ms. Rule: an engine that wants a safe copy keeps it by the array (`WeakMap`), it does not make one per question.
+- A red speed check is compared before it is believed or excused: the same check on the last release and on the new page in turn, twice, with the machine to itself. So done here: «v343» failed once and passed once on BOTH, «v362» (the jump, 65 ms) failed twice on BOTH
+  with ratios of 0.86–1.02 to the base, «v367» passed twice on v489 and once of two on v490 (typed 1473 against a ceiling of 1430 ms; ratio 1.16, limit 1.5). The first two are this machine; the third is no longer the fault above, but it stands near its ceiling.
+
 ## v376-RUL — four grammar books, and the rules taken from them (in v490, 2026-12-24)
 
 - **Books.** al-Mufaṣṣal, al-Mumtiʿ, Awḍaḥ al-masālik and al-Ājurrūmiyya are fed (`content/rules/coverage_*.json`, `python3 -m qissa_core.rule_extractor feed --book ID --write`): 5,807 rule records after the argument filter took out what is
