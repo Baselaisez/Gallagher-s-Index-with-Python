@@ -505,6 +505,7 @@ def resolved(D):
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
             if s.get("table"): o["table"] = dict(text(s["table"]), base=cells(s["table"]["root"], s["table"]["bab"])["mazi"], rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
             f = s["find"]; r = f["at"]; o["find"] = dict(ask=text(f["ask"]), tell=text(f["tell"]), st=r["st"], ch=r["ch"], id=r["sen"], w=span(r), ok=taps(f), tr=full_line(r)["tr"], en=full_line(r)["en"])
+            for i in o["find"]["ok"]: o["find"]["w"][i] = o["find"]["w"][i][:1]   # the word to be found carries no gloss: the shelf's belongs to its sentence («سَمِعُوا: dinlemediler»); `tell` says what it means
             if s.get("day"): o["day"] = s["day"]
             if t["st"][:1] == "@": o["tale"]["t"] = {k: own_tales()[t["st"][1:]][k] for k in ("tr", "en")}
             for k in ("recall", "qs"): o[k] = [dict(question(q), **marked(q, s["id"])) for q in s.get(k, [])]
