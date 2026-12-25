@@ -23954,6 +23954,16 @@ const Illa346 = {
     if (re === undefined) { const esc = [...bare].map(c => /\s/.test(c) ? "\\s+" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[ً-ٰٟـ]*").join("");
       try { re = new RegExp(esc); } catch (e) { re = null; } if (this._fre.size > 4000) this._fre.clear(); this._fre.set(bare, re); }
     if (!re) return ""; if (orig !== this._fo) { this._fo = orig; this._fn = String(orig).normalize("NFC"); } const m = this._fn.match(re); return m ? m[0] : ""; },
+  // ── (v492-NED) the office of the word is the one its line names FIRST: «خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ» is a khabar, «مُبْتَدَأٌ خَبَرُهُ مَحْذُوفٌ» a mubtadaʾ, «مَعْطُوفٌ عَلَى اسْمِ كَانَ» a
+  //    maʿṭūf (the order of the list decided before, so a thousand khabars were called the mubtadaʾ they belong to). Set aside first: the mubtadaʾ a khabar belongs to, and what the
+  //    line says of an attached pronoun («وَهُوَ مُضَافٌ وَ«هَا» مُضَافٌ إِلَيْهِ»); an office named right after «فِي مَحَلِّ …» wins over a ẓarf; the majrūr after a letter only when no office stands beside it
+  rolePick(o, full){
+    const L = this.roles(), s = o.replace(/(^|\s)(ال|لل|ل)?مبتد(?=[أإ])/g, (m, b, l, i) => l && l !== "ال" || /(?:^|\s)(?:و\s?)?خبر (?:\S+ )?$|(?:^|\s)(?:على|من|عن) $/.test(o.slice(0, i + b.length)) ? m.replace("مبتد", "▨▨▨▨") : m)
+      .replace(/(?:وهو |وهي |و)?مضاف(?:ة)?،? و?(?:الهاء|الكاف|الياء|نا|ياء المتكلم|الضمير|هاء الضمير|«[^»]{1,4}»)[^،]{0,40}مضاف إليه/g, m => "▨".repeat(m.length));
+    const at = (r, t) => { const m = r.re.exec(t); return m ? m.index + (/^\s/.test(m[0]) ? 1 : 0) : -1; }, first = t => { let best = null, n = 1e9; for (const r of L) { const x = at(r, t); if (x >= 0 && x < n && !(r.id === "majrur")) { n = x; best = r; } } return best && { r: best, n }; };
+    const mh = s.match(/في محل (?:رفع|نصب|جر|جزم)،? (?=\S)/); if (mh) { const f = first(s.slice(mh.index + mh[0].length)); if (f && f.n <= 2 && !L.some(r => r.id !== "mafulFih" && at(r, s) >= 0 && at(r, s) < mh.index)) return f.r; }
+    const f = first(s), mj = L.find(r => r.id === "majrur"), x = mj ? at(mj, s) : -1; if (!f) return x >= 0 ? mj : null;
+    return x >= 0 && x < f.n && !/زائد|محلا|لفظا/.test(full || "") && !/^(?:و\s?)?(?:ال)?جار و(?:ال)?مجرور/.test(s) ? mj : f.r; },
   // ── reading one line: the word's OWN clauses (a proclitic clause and the clauses about an attached pronoun or another word set aside)
   read(lineAr, w0){
     const orig = String(lineAr || "").normalize("NFC"); let s = this.S(orig); if (!s) return null; const full = s;
@@ -23982,7 +23992,7 @@ const Illa346 = {
     const head = own[0];
     if (/^(فعل|كان فعل|.{0,14}فعل (ماض|مضارع|أمر))/.test(head) || /^فعل الشرط|^جواب الشرط/.test(head)) {
       for (const [k, v] of Object.entries(this.VERBS)) if (v.re.test(o)) { out.verb = k; break; } }
-    if (!out.verb) for (const r of this.roles()) if (r.re.test(o)) { out.role = r; break; }
+    if (!out.verb) { const r = this.rolePick(o, full); if (r) out.role = r; }
     if (!out.verb && !out.role && /حرف|أداة|عاطفة|للتعليل|رابطة|واقعة|حالية|للحال|استئناف/.test(head) && !/(مرفوع|منصوب|مجرور|مجزوم)/.test(o)) {
       for (const [k, re, en, tr] of this.PARTS) if (re.test(head)) { out.part = { k, en, tr }; break; } }
     let a = null; try { a = SignEngine.authored(o.replace(/▨/g, "اسم")); } catch (e) { a = null; }
