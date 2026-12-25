@@ -4070,6 +4070,123 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 /* the names screen is longer than the phone: it fades out above the button, so one sees that it goes on; at its end the text stands clear of the fade */
 .lk379:has(.lk-bk) .end-foot376::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 44px; margin-bottom: 1px; background: linear-gradient(to bottom, transparent, var(--panel)); pointer-events: none; } .lk379 .lk-bk { margin-bottom: 40px; }
 /* ==== v379-BAL END ==== */
+/* ==== v491-OYN BEGIN · a tab is a place (Page491), the games hub, the Atölye index and its labs (DESIGN.md «Places»; CLAUDE.md «v491-OYN») */
+:root { --bar491: 24px; --s13: max(13px, var(--t-xs, 13px)); }
+.pg-t491 { display: none; }
+html.page491 { overflow: hidden; } html.page491 .top369 { display: none; }   /* the library's own «to the top» */
+.sheet.page491 { inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; transform: none; transition: none; border: 0; border-radius: 0; box-shadow: none; background: var(--ground); }
+.sheet.page491:not(.show) { visibility: hidden; }
+.page491 > .sheet-top { background: var(--ground); border-radius: 0; padding: 0; height: var(--bar491); } .page491 > .sheet-top .grab { display: none; }
+.page491 > .sheet-top::after { background: var(--ground); }
+.page491 > .sheet-inner { width: 100%; max-width: 46rem; margin-inline: auto; box-sizing: border-box; }
+.page491 > .sheet-inner:has(.hub491), .page491 > .sheet-inner:has(> .labrail) { max-width: 74rem; }
+/* the head: on a phone the place's name; once inside (a round, a lab) the row belongs to the way back */
+.page491:has(.hub491), .page491:has(.lab-home) { --bar491: calc(56px + env(safe-area-inset-top, 0px)); }
+:is(.page491:has(.hub491), .page491:has(.lab-home)) > .sheet-top { padding: env(safe-area-inset-top, 0px) var(--s4) 0; display: flex; align-items: center; }
+:is(.page491:has(.hub491), .page491:has(.lab-home)) > .sheet-top .pg-t491 { display: block; margin: 0; font: 700 var(--t-2xl)/1.2 var(--ui-font); color: var(--ink); }
+:is(.page491:has(.hub491), .page491:has(.lab-home)) > .sheet-top::after { display: none; }
+:is(.page491:has(.hub491), .page491:has(.lab-home)) > .sheet-top .sheet-x { top: calc(6px + env(safe-area-inset-top, 0px)); }
+:is(.page491:has(.hub491), .page491:has(.lab-home)) > .sheet-inner { padding-top: 0; } :is(.page491:has(.hub491), .page491:has(.lab-home)) > .sheet-inner > :first-child { max-width: none; }
+@media (max-width: 860px) {
+  .page491:not(:has(.hub491, .lab-home)) { --bar491: calc(8px + env(safe-area-inset-top, 0px)); } .page491:not(:has(.hub491, .lab-home)) > .sheet-inner { padding-top: 0; } .page491:not(:has(.hub491, .lab-home)) > .sheet-top::after { height: 50px; }
+  .page491:is([data-at491="deck"], [data-at491="progress"]) > .sheet-inner > :is(h2, h3, h4):first-child { min-height: 56px; margin: 0; display: flex; align-items: center; }
+  .page491 > .sheet-inner > .backrow { min-height: var(--tap); margin: 0; display: flex; align-items: center; }
+  .page491 > .sheet-inner:is(:has(> .q-head), :has(> .end376), :has(> .match-grid), :has(> .place378), :has(> .bd378), :has(> .rihle-p378)) { min-height: calc(100dvh - var(--bar491)); }
+}
+/* a desk: the same five places the phone has under the thumb, on top; the page's own title is the lit one */
+@media (min-width: 861px) {
+  .page491, html.page491 { --bar491: 68px !important; }
+  html.page491 .tabbar { display: flex; justify-content: center; gap: var(--s1); inset: 0 0 auto; height: 68px; box-sizing: border-box; padding: 0 72px; align-items: center; border: 0; background: none; box-shadow: none; pointer-events: none; }
+  html.page491 .tabbar button { pointer-events: auto; flex-direction: row; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-full); font: 600 var(--t-md)/1 var(--ui-font); }
+  html.page491 .tabbar button:hover { background: var(--sf2); color: var(--ink); } html.page491 .tabbar button.on { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+  html.page491 .tabbar button .tb-i { width: 22px; height: 22px; background: none; } html.page491 .tabbar button .tb-l { font: inherit; } html.page491 .tabbar .tb-badge { position: static; }
+  .page491 > .sheet-top { background: var(--tab-bg) !important; border-bottom: 1px solid var(--line); box-sizing: border-box; } .page491 > .sheet-top::after { display: none; } .page491 > .sheet-top .sheet-x { top: 11px !important; inset-inline-end: var(--s5); }
+  .page491 > .sheet-top .pg-t491 { display: none !important; }
+  .page491 > .sheet-inner { padding: var(--s5) var(--s5) var(--s7) !important; } .page491 > .sheet-inner > :first-child { max-width: none; }
+}
+/* ---- the hub */
+.hub491 { font-family: var(--ui-font); }
+.top491 { display: grid; gap: var(--s3); margin: 0 0 var(--s3); }
+.play491 { display: grid; width: 100%; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--hero); color: var(--hero-ink); text-align: start; cursor: pointer; font-family: var(--ui-font); box-shadow: var(--e1); }
+.pl-pic { display: block; width: 100%; aspect-ratio: 2 / 1; max-height: 34vh; overflow: hidden; background: color-mix(in srgb, var(--hero-ink) 12%, var(--hero)); } .pl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play491.bare .pl-pic { aspect-ratio: 4 / 1; display: grid; place-items: center; font: 400 3.4rem/1 var(--ar-font); color: var(--hero-ac); } .play491.bare .pl-pic svg { width: 56px; height: 56px; }
+.pl-t { display: grid; gap: var(--s1); padding: var(--s4); align-content: center; justify-items: start; }
+.pl-t .hr-k { font: 600 var(--s13)/1.4 var(--ui-font); color: var(--hero-ac); } .pl-t .hr-t { font: 700 var(--t-2xl)/1.2 var(--ui-font); } .pl-t .hr-d { font: 400 var(--t-md)/1.5 var(--ui-font); color: color-mix(in srgb, var(--hero-ink) 88%, var(--hero)); }
+.pl-go { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 52px; min-width: 168px; margin-top: var(--s2); padding: 0 var(--s5); border-radius: var(--r-md); background: var(--hero-ac); color: #1B1404; font: 700 var(--t-lg)/1 var(--ui-font); box-sizing: border-box; } .pl-go svg { width: 22px; height: 22px; }
+.play491:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .play491:hover .pl-go { background: color-mix(in srgb, #fff 18%, var(--hero-ac)); } }
+.play491:active .pl-go { transform: scale(.98); } .play491[aria-busy] .pl-go { background: var(--hero-soft); color: var(--hero-ink); } .play491[aria-busy] .pl-go svg { display: none; }
+.side491 { display: grid; gap: var(--s2); align-content: start; }
+.hub491 .hub-task { margin: 0; background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: var(--s2) var(--s3); border-radius: var(--r-md); }
+.hub491 .hub-task .ht-i { width: 36px; height: 36px; background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); } .hub491 .hub-task .ht-i svg { width: 20px; height: 20px; } .hub491 .hub-task .ht-bar { background: var(--sf2); } .hub491 .hub-task .ht-bar span { background: var(--accent); } .hub491 .hub-task .ht-sub { font-size: var(--s13); opacity: 1; color: var(--ink-soft); }
+.hub491 .hub-reco { margin: 0; border: 1px solid var(--line); box-shadow: none; padding: var(--s3); border-radius: var(--r-md); } .hub491 .hub-reco .hr-i { width: 44px; height: 44px; background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font: 400 1.3rem/1 var(--ar-font); }
+.hub491 .hub-reco .hr-k { font-size: var(--s13); letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--ink-soft); } .hub491 .hub-reco .hr-t { font-size: var(--t-md); } .hub491 .hub-reco .hr-d { color: var(--ink-soft); }
+@media (hover: hover) { .hub491 .hub-reco:hover { border-color: var(--accent); } }
+.need491 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0; padding: var(--s3) var(--s4); border: 1px solid var(--accent); border-radius: var(--r-md); background: var(--panel); font: 500 var(--t-md)/1.5 var(--ui-font); color: var(--ink); } .need491 .tbtn { min-height: var(--tap); } .game-pick > .need491 { margin: var(--s2) 0 0; }
+.hub491 .game-scope { margin: 0 0 var(--s2); padding: 0; border: 0; background: none; color: var(--ink-soft); font-size: var(--s13); } .hub491 .game-scope .gs-i { display: none; } .hub491 .game-scope.story { color: var(--ink); font-weight: 600; font-size: var(--t-sm); }
+/* the rows: one science a row, cards of one size, moving sideways; «All» lays a row open */
+.hub491 .game-pick { display: block; margin: 0; }
+.row491 { margin: 0 0 var(--s5); }
+.hub491 .game-group { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); min-height: var(--tap); border: 0; padding: 0; text-transform: none; letter-spacing: 0; color: var(--ink); } .hub491 .game-group::after { display: none; }
+.hub491 .game-group h3 { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--s2); margin: 0; font: 700 var(--t-lg)/1.3 var(--ui-font); color: var(--ink); } .hub491 .game-group .ar { font: 400 1.35rem/1.4 var(--ar-font); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.hub491 .game-pick .game-group .g-all { width: auto; border-radius: var(--r-sm); display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s2); margin: 0; border: 0; background: none; color: color-mix(in srgb, var(--accent) 85%, var(--ink)); font: 600 var(--t-sm)/1 var(--ui-font); cursor: pointer; text-decoration: none; }
+.hub491 .game-pick button::after { content: none; }
+.g-ar { display: none; gap: var(--s1); } .hub491 .game-pick .g-ar button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; } .g-ar button svg { width: 20px; height: 20px; } .g-ar button:first-child svg { transform: scaleX(-1); } .hub491 .game-pick .g-ar button:disabled { opacity: .45; background: none; border-style: solid; cursor: default; } .g-ar button:not(:disabled):hover { border-color: var(--accent); }
+.row491.fits .g-ar { visibility: hidden; } .hub491 .game-pick .row491.fits:not(.open) .g-all, .hub491 .row491.open .g-ar { display: none; }
+.g-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 66vw); gap: var(--s3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * var(--s4)); padding: 2px var(--s4) var(--s1); scroll-padding-inline: var(--s4); } .g-row::-webkit-scrollbar { display: none; }
+.row491.open .g-row { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); overflow: visible; }
+.hub491 .game-pick .g-row > button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: var(--s3); row-gap: var(--s2); min-height: 122px; margin: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); box-shadow: none; text-align: start; font-family: var(--ui-font); scroll-snap-align: start; cursor: pointer; transform: none; overflow: hidden; }
+.hub491 .game-pick .g-row > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } @media (hover: hover) { .hub491 .game-pick .g-row > button:not([disabled]):hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); } }
+.hub491 .game-pick .gi { margin: 0; min-width: 48px; height: 48px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font: 400 1.35rem/1 var(--ar-font); opacity: 1; } .hub491 .game-pick .gi svg { width: 24px; height: 24px; } .hub491 .gi span { line-height: 1.6; white-space: nowrap; }
+.hub491 .game-pick .gt { font: 600 var(--t-md)/1.3 var(--ui-font); display: block; min-width: 0; overflow-wrap: break-word; } .hub491 .game-pick .g-n[hidden] { display: none; }
+.hub491 .game-pick .gd { grid-column: 1 / -1; margin: 0; font: 400 var(--t-sm)/1.5 var(--ui-font); color: var(--ink-soft); } .hub491 .game-pick .gd.fade, .hub491 .game-pick .g-thin { grid-column: 1 / -1; font: 600 var(--s13)/1.45 var(--ui-font); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); margin: 0; }
+.hub491 .game-pick button[disabled] { opacity: 1; background: none; border-style: dashed; } .hub491 .game-pick button[disabled] .gt { color: var(--ink-soft); } .hub491 .game-pick button[disabled] .gi { background: var(--sf2); color: var(--ink-soft); }
+.hub491 .quest376 h4 { font-size: var(--t-lg); }
+@media (min-width: 600px) {
+  .side491 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } .play491 { grid-template-columns: 1fr 1.05fr; min-height: 260px; } .play491 .pl-pic, .play491.bare .pl-pic { order: 2; aspect-ratio: auto; max-height: none; height: 100%; } .play491.bare { grid-template-columns: 1.6fr 1fr; } .play491.bare .pl-pic { font-size: 5rem; } .pl-t { padding: var(--s5); }
+}
+@media (min-width: 861px) {
+  .top491:not(.one) { grid-template-columns: minmax(0, 2.1fr) minmax(18rem, 1fr); align-items: stretch; } .top491:not(.one) > .side491 { grid-template-columns: 1fr; }
+  .g-ar { display: flex; } .g-row { margin-inline: 0; padding-inline: 2px; scroll-padding-inline: 2px; }
+  .hub491 .quest376 ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+}
+@media (min-width: 861px) { .hub491 .game-pick { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); } .row491 { min-width: 0; grid-column: 1 / -1; } .row491.two { grid-column: auto; } .row491.two .g-row { grid-auto-columns: minmax(0, 1fr); } }
+/* ---- a round: the answer told large, at once, in one place; the end tells what was learnt and offers one next step */
+.game-meta { opacity: 1; font-size: var(--s13); } .game-correct, .game-correct b:not([lang]) { font-family: "Noto Naskh Arabic", var(--ui-font); } .game-correct b:not([lang]) { font-size: 1.12em; }
+.dock376 { padding-block: var(--s3); } .dock376 > svg { width: 40px; height: 40px; } .dock376 .d-t b { font: 700 var(--t-lg)/1.3 var(--ui-font); } .dock376 .d-t [lang="ar"] { font-size: 1.35rem; } .dock376 .d-t > span[role] { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .dock376.ok .d-t b { color: color-mix(in srgb, var(--ok) 78%, var(--ink)); } .dock376.no .d-t b { color: color-mix(in srgb, var(--danger) 78%, var(--ink)); } .dock376 #qNext { min-height: 52px; font-size: var(--t-md); }
+.end376 h3 { font-size: var(--t-2xl); } .learn491 { display: grid; gap: var(--s2); margin: var(--s2) 0 var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); } .learn491 p { margin: 0; font: 400 var(--t-md)/1.55 var(--ui-font); } .learn491 b { display: block; font: 600 var(--t-sm)/1.4 var(--ui-font); } .learn491 .k b { color: color-mix(in srgb, var(--ok) 78%, var(--ink)); } .learn491 .w b { color: color-mix(in srgb, var(--danger) 78%, var(--ink)); } .learn491 span { display: inline-block; margin: var(--s1) var(--s2) 0 0; padding: 2px var(--s3); border-radius: var(--r-full); background: var(--sf2); } .learn491 [lang="ar"] { font: 400 1.25rem/1.6 var(--ar-font); }
+.end-foot376 #end376Go { min-height: 52px; font-size: var(--t-md); } .end-foot376 #end376Alt { border-color: transparent; background: none; box-shadow: none; color: color-mix(in srgb, var(--accent) 85%, var(--ink)); text-decoration: underline; text-underline-offset: 3px; }
+.page491 :is(.dock376, .end-foot376) { box-shadow: 0 -1px 0 var(--line); }
+/* ---- the Atölye */
+.page491 .lab-home #labSearch::placeholder { color: var(--ink-soft); opacity: 1; }
+.page491 .lab-home #labSearch { margin: 0 0 var(--s4); min-height: 48px; border-radius: var(--r-md); padding: 0 var(--s4); font-size: 16px; }
+.page491 .lab-group { margin: 0 0 var(--s5); } .page491 .lab-group h4 { margin: 0 0 var(--s2); font: 700 var(--t-lg)/1.3 var(--ui-font); gap: var(--s2); } .page491 .lab-group h4 small { font-size: var(--s13); }
+.page491 .lab-grid { grid-template-columns: 1fr; gap: var(--s2); }
+.page491 .lab-tile { grid-template-columns: 5.4rem 1fr; justify-items: stretch; align-items: center; gap: var(--s3); min-height: 64px; padding: var(--s2) var(--s3); text-align: start; border-radius: var(--r-md); font-family: var(--ui-font); }
+.page491 .lab-tile .ar { font-size: 1.25rem; line-height: 1.5; text-align: center; color: color-mix(in srgb, var(--accent) 80%, var(--ink)); overflow-wrap: break-word; min-width: 0; }
+.lt491 { display: grid; gap: 1px; min-width: 0; } .page491 .lab-tile b { font: 600 var(--t-md)/1.3 var(--ui-font); } .lt491 small { font: 400 var(--t-sm)/1.45 var(--ui-font); color: var(--ink-soft); }
+@media (hover: hover) { .page491 .lab-tile:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); } }
+@media (min-width: 600px) { .page491 .lab-grid { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s3); } .page491 .lab-tile { grid-template-columns: 1fr; align-content: start; gap: var(--s1); padding: var(--s3) var(--s4); min-height: 118px; } .page491 .lab-tile .ar { text-align: start; direction: ltr; } }
+/* the rail: not over its own index; in a lab the way back and the search; on a wide screen the list beside the lab */
+.page491 .labrail:has([data-lab="home"].on) { display: none; }
+.page491 .tabs.labrail { -webkit-mask-image: none; mask-image: none; border-radius: 0; background: none; border: 0; padding: 0; margin: 0 0 var(--s2); gap: var(--s2); max-width: calc(100% - var(--tap) - var(--s2)); }
+.page491 .tabs.labrail button { flex: none; padding: 0 var(--s3); min-height: var(--tap); border-radius: var(--r-full); font: 600 var(--t-sm)/1.2 var(--ui-font); color: var(--ink); } .page491 .tabs.labrail button::before { content: none; } .page491 .tabs.labrail button svg { width: 20px; height: 20px; flex: none; }
+.page491 .tabs.labrail [data-lab]:not([data-lab="home"]) { display: none; } .page491 .tabs.labrail [data-lab="home"] { padding-inline-start: 0; color: color-mix(in srgb, var(--accent) 85%, var(--ink)); } .page491 .tabs.labrail [data-lab="home"] svg { transform: scaleX(-1); } .page491 .tabs.labrail .ask491 { margin-inline-start: auto; background: var(--sf2); }
+.page491 #labBody .ref-intro { font-size: var(--t-md); line-height: 1.6; } .page491 #labBody .tool-head b { font-size: var(--t-xl); } .page491 #labBody .tool-head .th-sci, .page491 #labBody .tool-head .th-eng { font-size: var(--s13); }
+@media (min-width: 861px) { .page491 .tabs.labrail { max-width: none; } }
+@media (min-width: 1100px) {
+  .page491 > .sheet-inner:has(> .labrail):not(:has(.lab-home)) { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0 var(--s6); align-items: start; }
+  .page491 .tabs.labrail { flex-direction: column; align-items: stretch; gap: 0; position: sticky; top: calc(68px + var(--s4)); max-height: calc(100dvh - 68px - var(--s6)); overflow: hidden auto; scrollbar-width: thin; padding-inline-end: var(--s2); border-inline-end: 1px solid var(--line); scroll-snap-type: none; }
+  .page491 .tabs.labrail .ask491 { margin: 0 0 var(--s2); order: 0; }
+  .page491 .tabs.labrail [data-lab]:not([data-lab="home"]) { display: flex; justify-content: space-between; border-radius: var(--r-sm); font-weight: 500; white-space: normal; text-align: start; flex-direction: row-reverse; } .page491 .tabs.labrail [data-lab]:not([data-lab="home"]) .ar { font-size: 1.25rem; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none; }
+  .page491 .tabs.labrail [data-lab].on { color: var(--accent-ink); }
+  /* what you type beside what comes out, where a lab has one input and one answer */
+  .page491 #labBody:has(> .conj-lab):not(:has(> [id$="Out"] ~ [id$="Out"])):not(:has(> [id$="Out"] ~ .conj-lab)) { display: grid; grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: repeat(9, auto) 1fr; column-gap: var(--s5); align-items: start; }
+  .page491 #labBody:has(> .conj-lab):not(:has(> [id$="Out"] ~ [id$="Out"])):not(:has(> [id$="Out"] ~ .conj-lab)) > * { grid-column: 1; min-width: 0; }
+  .page491 #labBody:has(> .conj-lab):not(:has(> [id$="Out"] ~ [id$="Out"])):not(:has(> [id$="Out"] ~ .conj-lab)) > :is(.tool-head, .ref-intro, .more376, .tool-foot) { grid-column: 1 / -1; }
+  .page491 #labBody:has(> .conj-lab):not(:has(> [id$="Out"] ~ [id$="Out"])):not(:has(> [id$="Out"] ~ .conj-lab)) > [id$="Out"] { grid-column: 2; grid-row: 4 / 11; margin-top: 0; }
+}
+/* ==== v491-OYN END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -4167,7 +4284,7 @@ window.__op377(); })();</script>
 <button class="scrim" id="scrim" aria-label="Close panel"></button>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1">
-  <div class="sheet-top"><div class="grab"></div><button class="sheet-x" id="sheetClose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6 6 18"/></svg></button></div>
+  <div class="sheet-top"><div class="grab"></div><h2 class="pg-t491" id="pageT491"></h2><button class="sheet-x" id="sheetClose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6 6 18"/></svg></button></div>
   <div class="sheet-inner" id="sheetInner"></div>
 </div>
 
@@ -4810,7 +4927,7 @@ const L = {
         mizanComputedWhy:"kök harfleri ف ع ل'e oturtuldu, geri kalan her şey yerinde bırakıldı — ne model ne tablo",
         mizanLearned:"Öğrenilen",
         mizanAmbiguous:"Vezin bellidir; VAZÎFE değil. Bu vezin aynı anda {n} vazîfe taşır; hangisinin kastedildiğini ancak kelimenin etrafındaki cümle tayin eder.",
-        labRailLabel:"Atölye âletleri", engRule:"Kural motoru · kesin", engStat:"İstatistik · olasılık", toolRef:"Kural kaynağı", toolRefMarah:"Merâhu'l-Ervâh, {b}", toolRefNote:"Notu aç", toolNext:"Devam", toolGame:"Oyun", zabtTapHint:"Bir kelimeye dokun: âmilini cümlede göstereyim.", wordGovTitle:"Cümlede âmili", amilLafzi:"Lafzî âmil", amilManevi:"Mânevî âmil", amilTabi:"Tâbiʿ", amilSelf:"Bitişik âmil", amilHidden:"Mahzûf âmil", amilMebni:"Mebnî", amilNone:"Ameli yok", govWhyAmil:"«{g}», «{w}» kelimesinin âmilidir.", govWhyManevi:"Onu bir kelime amel etmiyor; âmili mânevîdir: mübtedâ ve haber için ibtidâ, merfû muzâri için tecerrüd.", govWhyTabi:"«{g}» kelimesine tâbidir; i'râbını ondan alır.", govWhySelf:"Önüne bitişik harf onu amel eder.", govWhyHidden:"Âmili mahzûftur: söylenmemiş bir kelimeye müteallıktır.", govWhyMebni:"Mebnîdir: sonu değişmez, üzerinde âmil eseri görünmez.", govWhyAn:"Onu gizli «أن» (en-i muzmere) nasbeder.", govWhyNone:"Ameli yoktur, amel de görmez.", govUnknown:"Bu kelimenin âmilini motorlar belirlemiyor.", labHomeTab:"Dizin", labSearchPh:"Âlet ara — Türkçe, İngilizce ya da Arapça", labRecent:"Son kullanılanlar", labNoHit:"«{q}» ile eşleşen âlet yok.", labGroup_sarf:"Sarf", labGroup_nahw:"Nahiv", labGroup_balagha:"Belâgat", labGroup_fahm:"Anlama ve öğrenme",
+        labRailLabel:"Atölye âletleri", engRule:"Kural motoru · kesin", engStat:"İstatistik · olasılık", toolRef:"Kural kaynağı", toolRefMarah:"Merâhu'l-Ervâh, {b}", toolRefNote:"Notu aç", toolNext:"Devam", toolGame:"Oyun", zabtTapHint:"Bir kelimeye dokun: âmilini cümlede göstereyim.", wordGovTitle:"Cümlede âmili", amilLafzi:"Lafzî âmil", amilManevi:"Mânevî âmil", amilTabi:"Tâbiʿ", amilSelf:"Bitişik âmil", amilHidden:"Mahzûf âmil", amilMebni:"Mebnî", amilNone:"Ameli yok", govWhyAmil:"«{g}», «{w}» kelimesinin âmilidir.", govWhyManevi:"Onu bir kelime amel etmiyor; âmili mânevîdir: mübtedâ ve haber için ibtidâ, merfû muzâri için tecerrüd.", govWhyTabi:"«{g}» kelimesine tâbidir; i'râbını ondan alır.", govWhySelf:"Önüne bitişik harf onu amel eder.", govWhyHidden:"Âmili mahzûftur: söylenmemiş bir kelimeye müteallıktır.", govWhyMebni:"Mebnîdir: sonu değişmez, üzerinde âmil eseri görünmez.", govWhyAn:"Onu gizli «أن» (en-i muzmere) nasbeder.", govWhyNone:"Ameli yoktur, amel de görmez.", govUnknown:"Bu kelimenin âmilini motorlar belirlemiyor.", labHomeTab:"Dizin", labSearchPh:"Araç ara: Türkçe, İngilizce ya da Arapça", labRecent:"Son kullanılanlar", labNoHit:"«{q}» ile eşleşen âlet yok.", labGroup_sarf:"Sarf", labGroup_nahw:"Nahiv", labGroup_balagha:"Belâgat", labGroup_fahm:"Anlama ve öğrenme",
         gameThin:"burada yalnız {n} tane var — tam bir tur {m} ister; eksiği kütüphaneden tamamlar",
         idafaTab:"İzâfet",
         idafaIntro:"İki isim, bir i'râb. Atölye izâfeti kurar ve işleyen her kaideyi adıyla gösterir — yahut reddeder ve buna mâni olan kaideyi söyler.",
@@ -6668,8 +6785,8 @@ const Part491 = {
     const f = this.FEW[id]; if (!f) return true; try { return f().length >= this.ROUND; } catch (e) { return false; } },
   // a card tapped in the hub (the listener stands on the shelf of cards and is asked before the card)
   tap(e){ const b = e.target.closest && e.target.closest('button[id^="g"]'), P = Part491; if (!b || b.disabled || !P.on()) return; if (P.met(b.id)) { P.drop(); return; }
-    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = b.querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } if (!e.isTrusted) try { showToast(ui().g491Wait); } catch (x) {} /* the recommended card taps the shelf's own, which may be out of sight */ BODY341.pump(); },
-  drop(){ const p = this.pend; this.pend = null; if (!p) return; p.b.removeAttribute("aria-busy"); if (p.d) { p.d.removeAttribute("role"); p.d.innerHTML = p.was; } },
+    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = b.querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } BODY341.pump(); Hub491.wait(b); /* (v491-OYN) */ },
+  drop(){ const p = this.pend; this.pend = null; if (!p) return; Hub491.done(); p.b.removeAttribute("aria-busy"); if (p.d) { p.d.removeAttribute("role"); p.d.innerHTML = p.was; } },
   later(it, ok){ this.chain = [it, ok]; return `<p class="ref-intro illa-w491" role="status">${ui().g491Chain}</p>`; },
   settle(){ const w = this.chain && !this.on() ? document.querySelector(".illa-w491") : null; if (!this.on()) { if (w) w.outerHTML = Illa346.quizHtml(...this.chain); this.chain = null; const s = document.querySelector(".game-scope.all .gs-t"); if (s) s.textContent = ui().scopeAll; } const p = this.pend; if (!p) return; if (!p.b.isConnected || !sheet.classList.contains("show")) { this.pend = null; return; } if (!this.met(p.b.id)) return; this.drop(); setTimeout(() => { if (p.b.isConnected && sheet.classList.contains("show")) p.b.click(); }, 0); },
 };
@@ -9719,6 +9836,7 @@ function showSheet(){
   /* (v366-D) a sheet opened from closed starts at its top: it kept the last sheet's scroll, so a new sheet's head (and the Atölye's rail)
      opened under the close bar. Only when nothing scrolled it since it closed (a caller that places it first keeps its place). */
   if (!sheet.classList.contains("show") && sheet.dataset.y366 != null) { const y = +sheet.dataset.y366; if (sheet.scrollTop === y || sheet.scrollTop === sheet.scrollHeight - sheet.clientHeight) sheet.scrollTop = 0; delete sheet.dataset.y366; }
+  if (!sheet.classList.contains("show")) { sheet.classList.remove("page491"); sheet.setAttribute("aria-label", ui().sheet491); }   /* (v491-OYN) the last place's page */
   sheet.classList.add("show"); scrim.classList.add("show"); document.body.classList.add("sheet-open347");
   const x = document.getElementById("sheetClose"); if (x) { const c = ui().close340 || "Close"; x.setAttribute("aria-label", c); x.title = c; }
   if (!sheet.contains(ae) && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { try { sheet.focus({ preventScroll: true }); } catch (e) {} }
@@ -23378,7 +23496,6 @@ const LAB_TOOLS = [
   { id: "khilaf", ar: "الْخِلَاف", key: "khilafTab", group: "nahw" },   // v339-I: al-Inṣāf, the Basran–Kufan disputes
   { id: "learn", ar: "تَعَلُّم", key: "learnTab", group: "fahm" },
 ];
-const LAB_GROUPS = ["sarf", "nahw", "balagha", "fahm"];
 const LabIndex = {
   fold(x){ return String(x || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
     .replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase().replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’ʼʻ`ʿʾ\-·\s]+/g, ""); },
@@ -23386,10 +23503,10 @@ const LabIndex = {
   match(q){ const f = this.fold(q); if (!f) return LAB_TOOLS.slice(); return LAB_TOOLS.filter(t => this.names(t).some(n => this.fold(n).includes(f))); },
   recent(){ try { return (JSON.parse(localStorage.getItem("qissa-lab-recent") || "[]") || []).filter(id => LAB_TOOLS.some(t => t.id === id)).slice(0, 3); } catch (e) { return []; } },
   use(id){ if (!LAB_TOOLS.some(t => t.id === id)) return; const r = [id, ...this.recent().filter(x => x !== id)].slice(0, 3); try { localStorage.setItem("qissa-lab-recent", JSON.stringify(r)); } catch (e) {} },
-  tile(t){ return `<button class="lab-tile" data-tool="${t.id}"><span class="ar" lang="ar" dir="rtl">${t.ar}</span><b>${escapeAttr(ui()[t.key] || t.id)}</b></button>`; },
+  tile(t){ return `<button class="lab-tile" data-tool="${t.id}"><span class="ar" lang="ar" dir="rtl">${t.ar}</span><span class="lt491"><b>${escapeAttr(ui()[t.key] || t.id)}</b><small>${escapeAttr(Lab491.say(t.id))}</small></span></button>`; },
   html(q){
     const hits = this.match(q), rec = this.recent().map(id => LAB_TOOLS.find(t => t.id === id));
-    const groups = LAB_GROUPS.map(g => { const ts = hits.filter(t => t.group === g); return ts.length ? `<section class="lab-group" data-group="${g}"><h4>${ui()["labGroup_" + g]} <small>${ts.length}</small></h4><div class="lab-grid">${ts.map(t => this.tile(t)).join("")}</div></section>` : ""; }).join("");
+    const groups = Lab491.GROUPS.map(g => { const ts = Lab491.list(g, hits); /* (v491-OYN) */ return ts.length ? `<section class="lab-group" data-group="${g}"><h4>${ui()["labGroup_" + g]}</h4><div class="lab-grid">${ts.map(t => this.tile(t)).join("")}</div></section>` : ""; }).join("");
     return `<div class="lab-home"><input id="labSearch" type="search" autocomplete="off" spellcheck="false" placeholder="${escapeAttr(ui().labSearchPh)}" aria-label="${escapeAttr(ui().labSearchPh)}" value="${escapeAttr(q || "")}">
       ${!q && rec.length ? `<section class="lab-group lab-recent"><h4>${ui().labRecent}</h4><div class="lab-grid">${rec.map(t => this.tile(t)).join("")}</div></section>` : ""}
       <div id="labHits">${groups || `<p class="ref-intro lab-empty">${ui().labNoHit.replace("{q}", escapeAttr(q))}</p>`}</div></div>`;
@@ -23403,30 +23520,31 @@ function openAtolye(){
   openConjugator();
 }
 function bindLabHome(body){
-  const go = id => { conjState.lab = id; LabIndex.use(id); sheetInner.querySelectorAll(".labrail [data-lab]").forEach(x => x.classList.toggle("on", x.dataset.lab === id)); renderLabBody(); const on = sheetInner.querySelector(".labrail button.on"); if (on && on.scrollIntoView) try { on.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} };
+  const go = id => { conjState.lab = id; LabIndex.use(id); conjState.y491 = sheet.scrollTop; sheet.scrollTop = 0; /* (v491-OYN) */ sheetInner.querySelectorAll(".labrail [data-lab]").forEach(x => x.classList.toggle("on", x.dataset.lab === id)); renderLabBody(); railSync491(); };
   const wire = () => body.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => go(b.dataset.tool)));
   const inp = body.querySelector("#labSearch"); let tm = 0;
   inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { conjState.labQ = inp.value; const box = document.createElement("div"); box.innerHTML = LabIndex.html(inp.value); body.querySelector("#labHits").replaceWith(box.querySelector("#labHits")); const rc = body.querySelector(".lab-recent"); if (rc) rc.remove(); wire(); }, 120); });
   wire();
 }
+function railSync491(){ requestAnimationFrame(() => { const on = sheetInner.querySelector(".labrail button.on"), rail = on && on.parentNode; if (rail) { const a = on.getBoundingClientRect(), b = rail.getBoundingClientRect(); rail.scrollTop += a.top - b.top - (b.height - a.height) / 2; } /* (v491-OYN) the rail alone moves, never the page */ }); }
 function openConjugator(){
   if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
   sheetInner.innerHTML = `<div class="tabs labrail" role="tablist" aria-label="${escapeAttr(ui().labRailLabel)}">
-      <button data-lab="home" class="${conjState.lab === "home" ? "on" : ""}">${arSpan("فِهْرِس")} ${ui().labHomeTab}</button>
+      <button data-lab="home" class="${conjState.lab === "home" ? "on" : ""}">${IconSet.svg("chev")}<span>${ui().nav_atolye}</span></button><button type="button" class="ask491">${IconSet.svg("search")}<span>${ui().oyn491Find}</span></button>
       ${LAB_TOOLS.map(t => `<button data-lab="${t.id}" class="${conjState.lab === t.id ? "on" : ""}">${arSpan(t.ar)} ${ui()[t.key]}</button>`).join("\n      ")}
     </div>
     <div id="labBody"></div>`;
   // Bring the current tool into view. A rail whose selected item is scrolled
   // off-screen is worse than a wrapping row: it looks like nothing is selected.
-  const railSync = () => {   /* (wave 144) after the frame paints — a forced layout before the paint cost ~80 ms at 4× CPU */
-    requestAnimationFrame(() => { const on = sheetInner.querySelector(".labrail button.on"); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} } });
-  };
+  const railSync = railSync491;
+  if (sheet.classList.contains("show")) sheet.scrollTop = 0;   /* (v491-OYN) another lab begins at its head */
   sheetInner.querySelectorAll("[data-lab]").forEach(b => b.addEventListener("click", () => {
     conjState.lab = b.dataset.lab; LabIndex.use(b.dataset.lab);
     sheetInner.querySelectorAll("[data-lab]").forEach(x => x.classList.toggle("on", x === b));
-    renderLabBody();
+    renderLabBody(); sheet.scrollTop = b.dataset.lab === "home" ? conjState.y491 || 0 : 0;   /* (v491-OYN) back where the index was left */
     railSync();
   }));
+  sheetInner.querySelector(".ask491").addEventListener("click", () => Lab491.ask());
   renderLabBody();
   showSheet();
   railSync();
@@ -55256,123 +55374,13 @@ function startWaqf(){
   });
 }
 
-// ---------- the games hub, laid out (v317 · design handoff 7) ----------
-// The hub's cards stay one flat list of headings and buttons (every card is still a direct child of .game-pick, which
-// the shelving gate walks). The «For you» the handoff asks for already exists — the wave-79 recommendation card names
-// the Elo model's weakest area and its drill; it now also states the band its questions come from. Each heading
-// carries its count; below 860px a shelf shows four cards and an «All (n)» toggle, so the first screen holds the
-// recommendation and several shelves.
-const HubLayout = {
-  FOLD: 4,
-  groups(pick){ const out = []; [...pick.children].forEach(k => { if (k.classList.contains("game-group")) out.push({ head: k, cards: [] }); else if (k.tagName === "BUTTON" && out.length) out[out.length - 1].cards.push(k); }); return out; },
-  apply(){
-    const pick = sheetInner.querySelector(".game-pick"); if (!pick) return;
-    const groups = this.groups(pick);
-    groups.forEach(g => {
-      g.head.insertAdjacentHTML("beforeend", `<small class="g-count">${g.cards.length}</small>`);
-      if (g.cards.length > this.FOLD) {
-        g.cards.slice(this.FOLD).forEach(c => c.classList.add("g-more"));
-        const t = document.createElement("span"); t.className = "g-all"; t.setAttribute("role", "button"); t.tabIndex = 0;
-        const paint = open => { t.textContent = open ? ui().gLess : ui().gAll.replace("{n}", g.cards.length); t.setAttribute("aria-expanded", String(open)); };
-        paint(false);
-        const flip = () => { const open = t.getAttribute("aria-expanded") !== "true"; g.cards.forEach(c => c.classList.toggle("g-open", open)); paint(open); };
-        t.addEventListener("click", flip); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
-        g.head.appendChild(t);
-      }
-    });
-  },
-};
 function openGames(){
   if (Part491.gate(() => openGames())) return;   /* (v341-S) (v491-FST) */
   QUIZ_RESUME = null;
   if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
-  // The memory model whispers into the hub: when deck words are fading, the
-  // two vocabulary games say so, and their rounds will seat those words first.
-  const nf = fadingWords(3).length;
-  const fadeLine = nf ? `<div class="gd fade">\u{1F9E0} ${ui().fadingHub.replace("{n}", nf)}</div>` : "";
-  // The hub is shelved by discipline — the same four the Elo model tracks —
-  // so twelve drills read as a workshop rather than a list.
-  // How much THIS scope can feed each drill. A game with nothing to draw on
-  // is shown disabled with the reason, instead of opening and bouncing the
-  // learner straight back — the commonest way a scoped round used to fail.
-  // The hub renders from the FACTORY, so there is exactly one declaration of
-  // what a game needs and the count on the card is the count the round will
-  // actually draw from. A card that cannot be played says how short it is
-  // rather than going quietly grey.
-  const gCard = (id, emblem, title, desc, extra) => {
-    const n = GameFactory.supplyKnown(id);   /* (wave 32p) a count still owed is painted as «…» and filled after the hub shows */
-    const spec = GameFactory.get(id) || { min: 1 };
-    const dead = n !== null && n !== undefined && n < 1;
-    const thin = !dead && n !== null && n !== undefined && n < spec.min;
-    return `<button id="${id}"${dead ? " disabled" : ""}${dead ? ' data-empty="1"' : ""}>` +
-      `<div class="gt"><span class="gi">${emblem}</span>${title}` +
-      (n === undefined ? `<span class="g-n g-wait">…</span>` : (n !== null && !dead ? `<span class="g-n">${n}</span>` : "")) + `</div>` +
-      `<div class="gd">${dead ? ui().scopeEmpty : desc}</div>` +
-      (thin ? `<div class="g-thin">${ui().gameThin.replace("{n}", n).replace("{m}", spec.min)}</div>` : "") +
-      `${dead ? "" : (extra || "")}</button>`;
-  };
-  const gHead = (ar, label) => `<div class="game-group"><span class="ar" lang="ar">${ar}</span>${label}</div>`;
-  sheetInner.innerHTML = `<div class="tabs"><button class="on">${ui().games}</button></div>
-    ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${Like379.hubHtml() /* (v379-BAL) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
-    ${gHead("مُفْرَدَات", ui().gGroupVocab)}
-    ${gCard("gMatch", "🀄", ui().match, ui().matchDesc, fadeLine)}
-    ${gCard("gCloze", "✏️", ui().clozeGame, ui().clozeDesc, fadeLine)}
-    ${gHead("صَرْف", ui().gGroupSarf)}
-    ${gCard("gSarf", "⚙️", ui().sarfGame, ui().sarfGameDesc)}
-    ${gCard("gTawkid", "نّ", ui().tawkidGame, ui().tawkidGameDesc)}
-    ${gCard("gIdgham", "دّ", ui().idghamGame, ui().idghamGameDesc)}
-    ${gCard("gTasgir", "🔬", ui().tasgirGame, ui().tasgirGameDesc)}
-    ${gCard("gKinds", "🗂️", ui().kindsGame, ui().kindsGameDesc)}
-    ${gCard("gBab35", "٣٥", ui().bab35Game, ui().bab35GameDesc)}
-    ${gCard("gAdad", "🔢", ui().adadGame, ui().adadGameDesc)}
-    ${gCard("gDamir", "هُوَ", ui().damirGame, ui().damirGameDesc)}
-    ${gCard("gKursi", "ء", ui().kursiGame, ui().kursiGameDesc)}
-    ${gHead("نَحْو", ui().gGroupNahw)}
-    ${gCard("gHarakat", "🎯", ui().harakat, ui().harakatDesc)}
-    ${gCard("gCase", "🏷️", ui().caseGame, ui().caseGameDesc)}
-    ${gCard("gRole", "🧭", ui().roleGame, ui().roleGameDesc)}
-    ${gCard("gNida", "📣", ui().nidaGame, ui().nidaGameDesc)}
-    ${gCard("gWaqf", "⏸", ui().waqfGame, ui().waqfGameDesc)}
-    ${gCard("gIsht", "🧩", ui().ishtGame, ui().ishtGameDesc)}
-    ${gCard("gShop", "🧥", ui().shopGame, ui().shopGameDesc)}
-    ${gCard("gInna", "🔑", ui().innaGame, ui().innaGameDesc)}
-    ${gCard("gWujuh", "🎭", ui().wujuhGame, ui().wujuhGameDesc)}
-    ${gCard("gHadhf", "⌫", ui().hadhfGame, ui().hadhfGameDesc)}
-    ${gCard("gAdab", "📜", ui().adabGame, ui().adabGameDesc)}
-    ${gCard("gSign", "◌ُ", ui().signGame, ui().signGameDesc)}
-    ${gCard("gMaqsud", "📖", ui().maqsudGame, ui().maqsudGameDesc)}
-    ${gCard("gTartib", "⇄", ui().tartibGame, ui().tartibGameDesc)}
-    ${gCard("gHamza", "﴾؟﴿", ui().hamzaGame, ui().hamzaGameDesc)}
-    ${gCard("gCatechism", "❓", ui().catechismGame, ui().catechismGameDesc)}
-    ${gCard("gShart", "إِنْ", ui().shartGame, ui().shartGameDesc)}
-    ${gCard("gSpot", "🔍", ui().spot, ui().spotDesc)}
-    ${gCard("gHizli", "⏱", ui().hizliGame, ui().hizliGameDesc)}
-    ${gCard("gTahlil", "🎓", ui().tahlil, ui().tahlilDesc)}
-    ${gCard("gDuel", "🤖", ui().duelGame, ui().duelGameDesc)}
-    ${gCard("gGhost", "👻", ui().ghostGame, ui().ghostGameDesc)}
-    ${gCard("gKhilaf", "⚖", ui().khilafGame, ui().khilafGameDesc)}
-    ${gCard("gLimadha", "؟", ui().ilalGame, ui().ilalGameDesc)}
-    ${gHead("عِبَارَة", ui().gGroupIbara)}
-    ${gCard("gIbaraTr", "🔤", ui().ibaraToTr, ui().ibaraToTrDesc)}
-    ${gCard("gIbaraAr", "✒️", ui().ibaraToAr, ui().ibaraToArDesc)}
-    ${gHead("بَلَاغَة", ui().gGroupBalagha)}
-    ${gCard("gAlaqa", "🪢", ui().alaqaGame, ui().alaqaGameDesc)}
-    ${gCard("gWajh", "🎭", ui().wajhGame, ui().wajhGameDesc)}
-    ${gCard("gBadi", "✨", ui().badiGame, ui().badiGameDesc)}
-    ${gCard("gJinas", "🔡", ui().jinasGame, ui().jinasGameDesc)}
-    ${gCard("gKinaya", "🪜", ui().kinayaGame, ui().kinayaGameDesc)}
-    ${gCard("gTaqsim", "🪣", ui().taqsimGame, ui().taqsimGameDesc)}
-    ${gCard("gTafriq", "🔀", ui().tafriqGame, ui().tafriqGameDesc)}
-    ${gCard("gMubalagha", "🎚️", ui().mubalaghaGame, ui().mubalaghaGameDesc)}
-    ${gCard("gTalil", "🧵", ui().talilGame, ui().talilGameDesc)}
-    ${gCard("gTakid", "⚖️", ui().takidGame, ui().takidGameDesc)}
-    ${gCard("gTajahul", "🙈", ui().tajahulGame, ui().tajahulGameDesc)}
-    ${gCard("gRadd", "↶", ui().raddGame, ui().raddGameDesc)}
-    ${gCard("gSaj", "≈", ui().sajGame, ui().sajGameDesc)}
-    ${gCard("gBahr", "♫", ui().bahrGame, ui().bahrGameDesc)}
-  </div>`;
+  const round491 = !!sheetInner.querySelector(".backrow > #gBack"); sheetInner.innerHTML = gamesHub491(); Hub491.back(round491);   /* (v491-OYN) the whole of the Games place, one string */
   if (Part491.on()) { Part491.pend = null; sheetInner.querySelector(".game-pick").addEventListener("click", Part491.tap, true); }   /* (v491-FST) */
-  HubLayout.apply();   // v317 · handoff 7: a count on every shelf, phone shelves that fold to four
+  Hub491.bind();   // (v491-OYN) the rows' arrows and «All»
   bindHubTask();   // wave 79: the recommendation card clicks the shelf's own card
   document.getElementById("gMatch").addEventListener("click", startMatch);
   document.getElementById("gHarakat").addEventListener("click", startHarakat);
@@ -55435,7 +55443,7 @@ function openGames(){
     Relax.chunkedReady334(owed, id => gone343() || (Warm341.step(8, 0) && (!SUPPLY_STEP334[id] || SUPPLY_STEP334[id](8))), id => { if (gone343()) return; const n = GameFactory.supplyOf(id); const b = document.getElementById(id); if (!b) return;
       const spec = GameFactory.get(id) || { min: 1 }; const num = b.querySelector(".g-n"); const dead = n !== null && n < 1, thin = !dead && n !== null && n < spec.min;
       if (num) { if (n === null || dead) num.remove(); else { num.textContent = n; num.classList.remove("g-wait"); } }
-      if (dead) { b.disabled = true; b.dataset.empty = "1"; const d = b.querySelector(".gd"); if (d) d.textContent = ui().scopeEmpty; const x = b.querySelector(".g-thin"); if (x) x.remove(); }
+      if (dead) { b.disabled = true; b.dataset.empty = "1"; const d = b.querySelector(".gd"); if (d) d.textContent = Hub491.shut(); const x = b.querySelector(".g-thin"); if (x) x.remove(); }
       else if (thin && !b.querySelector(".g-thin")) { const t = document.createElement("div"); t.className = "g-thin"; t.textContent = ui().gameThin.replace("{n}", n).replace("{m}", spec.min); b.appendChild(t); } },
       () => { if (GAMES_GEN !== gen) return; setTimeout(() => { if (GAMES_GEN !== gen) return; try { shopItems(0); jinasItems(0); } catch (e) {} }, 150); }, 8); };
   /* (v491-FST) the counts are the whole shelf's: they begin when it is in, if this hub is still the open one */
@@ -55957,10 +55965,32 @@ new MutationObserver(recs => { for (const r of recs) { if (r.type === "childList
 // learner was on another page. Each of the four pages now says which tab it is when it opens; closing the sheet, or
 // opening a sheet that is no tab page (a word, a search, a note), hands the pill back to where the reader really is.
 var NAV_AT = null;   // var: closeSheet() runs during boot, before this line would bind a let
+/* (v491-OYN) A TAB IS A PLACE. Games, Atölye, the deck and progress were drawers over a darkened library. The same #sheet now wears the class «page491»
+   while one of them is open: it fills the screen, has its own head (the name of the place on a phone, the five places on a desk) and nothing behind it.
+   What opens from a place (a word, a note) stays in it. The browser's back key goes one step up: a round or a lab → its place → where the reader was;
+   Escape and ✕ close it as before. History is written only after a real tap, and an entry that is no longer ours is never walked over. */
+const Page491 = {
+  AT: ["deck", "games", "atolye", "progress"], n: 0, skip: 0,
+  on(){ return sheet.classList.contains("show") && sheet.classList.contains("page491"); },
+  back(){ return NAV_AT === "atolye" && conjState.lab !== "home" ? sheetInner.querySelector('.labrail [data-lab="home"]') : sheetInner.querySelector(".backrow > button, .il-top > button"); },
+  depth(){ return this.on() ? (this.back() ? 2 : 1) : 0; },
+  paint(){ const open = sheet.classList.contains("show"), on = open && (this.AT.includes(NAV_AT) || sheet.classList.contains("page491")); if (open) sheet.classList.toggle("page491", on); document.documentElement.classList.toggle("page491", on); if (!on) return;
+    if (NAV_AT) { const t = ui()["nav_" + NAV_AT]; document.getElementById("pageT491").textContent = t; sheet.setAttribute("aria-label", t); sheet.dataset.at491 = NAV_AT; } },
+  up(){ const b = this.back(); if (b) b.click(); else closeSheet(); },
+  mine(k){ return history.state && history.state.p491 === k; },
+  sync(){ if (this.skip || !(this.n || (navigator.userActivation && navigator.userActivation.hasBeenActive))) return; const d = this.depth();
+    try { while (this.n < d) { history.scrollRestoration = "manual"; history.pushState({ p491: this.n + 1 }, ""); if (!this.mine(this.n + 1)) return; this.n++; }
+      if (this.n > d) { const k = this.n - d, own = this.mine(this.n); this.n = d; if (own) { this.skip = setTimeout(() => { this.skip = 0; this.sync(); }, 700); history.go(-k); } } } catch (e) {} },
+  pop(e){ const was = this.skip; if (was) { clearTimeout(was); this.skip = 0; } else { const to = (e.state && e.state.p491) || 0; this.n = to; for (let i = 0; i < 3 && this.depth() > to; i++) this.up(); }
+    if (!this.n) try { history.scrollRestoration = "auto"; } catch (x) {} this.sync(); },
+};
+window.addEventListener("popstate", e => Page491.pop(e));
+sheetInner.addEventListener("click", () => setTimeout(() => Page491.sync(), 0));
 function syncTabbar(){
   const bar = document.getElementById("tabbar");
   if (!bar) return;
   if (NAV_AT && !(typeof sheet !== "undefined" && sheet.classList.contains("show"))) NAV_AT = null;
+  Page491.paint(); Page491.sync();   /* (v491-OYN) */
   const inLib = !CUR;
   const here = NAV_AT || (inLib ? "library" : null);
   bar.querySelectorAll("[data-nav]").forEach(b => {
@@ -56213,23 +56243,19 @@ function hubRecoPick(){
   const title = { gCloze: ui().clozeGame, gSarf: ui().sarfGame, gTahlil: ui().tahlil, gAdad: ui().adadGame, gWajh: ui().wajhGame }[gid];
   return { gid, em, weak, title, why: weak === EloModel.weakest() ? "weak" : EloModel.tried(weak) ? "more" : "new" };
 }
-function hubTaskHtml(){
+function hubTaskHtml(){   /* (v491-OYN) the day's task alone; the pick is the hub's large card (Hub491.play) */
   const n = Math.min(Xp.TASK_N, Xp.answersToday()), done = Xp.taskDone() || n >= Xp.TASK_N;
-  const { gid, em, weak, title, why } = hubRecoPick();
   return `<div class="hub-task${done ? " done" : ""}" id="hubTask"><span class="ht-i">${IconSet.svg(done ? "checkc" : "gift", true)}</span>
       <span class="ht-main"><span class="ht-row"><span>${ui().hubTask.replace("{n}", Xp.TASK_N)}</span><span>${n}/${Xp.TASK_N}</span></span>
       <span class="ht-bar"><span style="width:${Math.round(100 * n / Xp.TASK_N)}%"></span></span>
-      <span class="ht-sub">${done ? ui().hubTaskDone : ui().hubTaskSub.replace("{x}", Xp.TASK_XP)}</span></span></div>
-    <button class="hub-reco" id="hubReco" data-game="${gid}"><span class="hr-i">${em}</span>
-      <span class="hr-main"><span class="hr-k">${ui().hubReco} · ${ui().coachAreas[weak]}</span><span class="hr-t">${title}</span><span class="hr-d">${why === "new" ? ui().rc380New : why === "more" ? ui().rc380More : gid === "gCloze" ? ui().hubRecoDesc : ui().jy376Reco /* (v376-GAM) only the cloze ranks by expected success */}</span></span>
-      <span class="hr-go">${IconSet.svg("play", true)}</span></button>`;
+      <span class="ht-sub">${done ? ui().hubTaskDone : ui().hubTaskSub.replace("{x}", Xp.TASK_XP)}</span></span></div>`;
 }
 function bindHubTask(){
   Quest376.bind();   /* (v376-GAM) */
   Ilk379.hubBind();   /* (v379-BEG) */
   Like379.hubBind();   /* (v379-BAL) */
   const b = document.getElementById("hubReco");
-  if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) g.click(); });
+  if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) { Hub491.from = b; g.click(); Hub491.from = null; } });   /* (v491-OYN) the large card itself says that it waits */
 }
 // ============ v338 — «Bugünün dersi / Today's lesson»: the door's existing parts, connected into one short lesson ============
 // Four steps, each one tap into a feature that already exists — the deck's review (capped at five), the reader (the
@@ -63561,6 +63587,9 @@ const Joy376 = {
   // a finished story: the star, whole; its sentences and words count up; once, not again when a word is added
   story(st, again){ const h = sheetInner.querySelector(".se-hero"); if (!h) return; (h.querySelector(".ce-cover") || h.firstElementChild).insertAdjacentHTML("afterend", this.star(1, 1)); if (again) { sheetInner.classList.remove("fx376"); return; }
     const calm = (st.chapters || []).some(ch => Chap376.calm(st, ch)); sheetInner.classList.toggle("fx376", Fx376.get().fx && !calm); if (calm) return; this.count(sheetInner.querySelectorAll(".se-stats b:not(.se-ac)")); this.feel(true, null, 1, true); },
+  // (v491-OYN) what the round taught, in two lines, before the lists: the answers that were known, and those to look at again (each once, four at most)
+  learnt491(held, miss){ const U = ui(), L = (cls, name, xs) => { xs = [...new Set(xs)].filter(Boolean); return xs.length ? `<p class="${cls}"><b>${name}</b>${xs.slice(0, 4).map(x => this.ar(x) ? this.wrap(x) : `<span>${escapeAttr(x)}</span>`).join(" ")}${xs.length > 4 ? ` +${xs.length - 4}` : ""}</p>` : ""; };
+    const plain = t => t.split(/ [·—] /).find(x => !this.ar(x)) || this.short(t), w = miss.map(x => plain(this.text(x.right.html))), k = [...held.keys()].map(plain).filter(x => !w.includes(x)); return `<div class="learn491">${L("k", U.oyn491Knew, k)}${L("w", U.oyn491Work, w)}</div>`; },
   // the end: the missed ones first, each with its rule; then what was held, gathered by rule; then ONE next step
   end(cfg, G){ if (!this.ends(cfg) || !G.log || !G.log.length) return false; const U = ui(), log = G.log, miss = log.filter(x => !x.ok), held = new Map();
     log.filter(x => x.ok).forEach(x => { const k = this.text(x.right.html); if (!held.has(k)) held.set(k, { right: x.right, clues: [] }); if (x.clue && x.clue !== k && !held.get(k).clues.includes(x.clue)) held.get(k).clues.push(x.clue); });
@@ -63568,7 +63597,7 @@ const Joy376 = {
     const whyOf = x => { try { return cfg.why(x.it); } catch (e) { return ""; } };
     sheetInner.classList.toggle("fx376", Fx376.get().fx && !G.anyCalm);
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${U.back2}</button></div><section class="end376" aria-labelledby="end376T"><div class="e-top378">${G.anyCalm ? "" : this.pic("end-round")}${this.star(log.length - miss.length, log.length, log.length - miss.length)}<h3 id="end376T" tabindex="-1">${miss.length ? U.jy376Got.replace("{n}", log.length).replace("{k}", log.length - miss.length) : U.jy376All.replace("{n}", log.length)}</h3></div>
-      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>${G.anyCalm ? "" : Xp.told376()}
+      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>${this.learnt491(held, miss)}${G.anyCalm ? "" : Xp.told376()}
       ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}${Slip378.said(G)}
       ${held.size ? `<h4>${U.jy376Held}</h4><ul class="e-held">${[...held.values()].map(h => `<li>${A(h.right)}${C(h.clues)}</li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="end376Go">${miss.length ? U.jy376Again.replace("{n}", miss.length) : U.jy376More}</button><button class="btn" id="end376Alt">${miss.length ? U.jy376More : U.jy376Games}</button></div></section>`;
@@ -63760,6 +63789,168 @@ const Sure491 = {
   first(g, xs){ const no = []; return xs.filter(it => this.ok(g, it) || (no.push(it), false)).concat(no); },   // the duel draws forty and seats eight
   fits(it, k){ const f = this.facts(it); return !!f && !!f.role && this.offices(k, true).includes(f.role); },
 };
+/* ==== v491-OYN BEGIN · the Games and Atölye places (CLAUDE.md «v491-OYN»). Page491, the place itself, is core and stands beside NAV_AT.
+   THE HUB: one large card that starts a round, then the day's task, then the five sciences as rows that move sideways. ONE table draws the cards: the
+   sign (a letter or a word of the science itself; no emoji), the name's key, and what the game asks, in two short lines of plain Turkish and English. */
+const G491 = [
+  ["مُفْرَدَات", "gGroupVocab", [
+    ["gMatch", "معنى", "match", "Kelimeyi anlamıyla eşleştir.", "Pair each word with its meaning."],
+    ["gCloze", "ـــ", "clozeGame", "Okuduğun cümlede eksik olan kelimeyi bul.", "Find the word missing from a sentence you have read."]]],
+  ["عِبَارَة", "gGroupIbara", [
+    ["gIbaraTr", "ع", "ibaraToTr", "Arapça cümlenin anlamını seç.", "Choose what the Arabic phrase says."],
+    ["gIbaraAr", "ض", "ibaraToAr", "Verilen anlamın Arapçasını bul.", "Find the Arabic for the meaning given."]]],
+  ["صَرْف", "gGroupSarf", [
+    ["gSarf", "فعل", "sarfGame", "Fiilin istenen şeklini seç.", "Pick the form of the verb you are asked for."],
+    ["gTawkid", "نّ", "tawkidGame", "Fiile «mutlaka» anlamı katan nûnu ekle.", "Add the nūn that makes a verb emphatic."],
+    ["gIdgham", "دّ", "idghamGame", "İki aynı harf birleşir mi, birleşmez mi?", "Do the two twin letters merge or not?"],
+    ["gTasgir", "يّ", "tasgirGame", "«Küçük …» mi demek, «… ile ilgili» mi?", "Does it say «a little …» or «of …»?"],
+    ["gKinds", "اسم", "kindsGame", "İsim tekil mi, çoğul mu, belirli mi?", "One or many, known or unknown: name the noun."],
+    ["gBab35", "باب", "bab35Game", "Fiilin hangi kalıptan geldiğini bul.", "Find the pattern a verb comes from."],
+    ["gAdad", "٣", "adadGame", "Sayıyla ismi doğru bir araya getir.", "Put a number and its noun together correctly."],
+    ["gDamir", "هو", "damirGame", "«Onun, senin, bana»: doğru eki seç.", "«His, yours, to me»: pick the right ending."],
+    ["gKursi", "ء", "kursiGame", "Hemze hangi harfin üstüne yazılır?", "Which letter carries the hamza?"]]],
+  ["نَحْو", "gGroupNahw", [
+    ["gHarakat", "ـَـُـِ", "harakat", "Kelimenin sonu nasıl okunur? Seç.", "How does the word end here? Choose."],
+    ["gCase", "رفع", "caseGame", "Cümledeki kelimenin i'rabını söyle.", "Say which case the marked word is in."],
+    ["gRole", "فاعل", "roleGame", "Özne mi, nesne mi, haber mi?", "Subject, object or predicate?"],
+    ["gNida", "يا", "nidaGame", "«Ey …» dedikten sonra kelime nasıl okunur?", "How is a word read after «O …»?"],
+    ["gWaqf", "وقف", "waqfGame", "Durunca son harf nasıl değişir?", "How does the last letter change when you stop?"],
+    ["gIsht", "جذر", "ishtGame", "Kökten kelime kur, kelimeden kökü bul.", "Build a word from a root, or find its root."],
+    ["gShop", "ـون", "shopGame", "Bu cümlede kelimenin sonuna ne gelir?", "What does the word end in here?"],
+    ["gInna", "إنّ", "innaGame", "Hemze kesreli mi, fethalı mı? Yerinden anla.", "Does the hamza take i or a here? Its place tells."],
+    ["gWujuh", "ما", "wujuhGame", "Aynı küçük kelime burada ne demek?", "What does the same small word mean here?"],
+    ["gHadhf", "حذف", "hadhfGame", "Söylenmeyen kelimeyi yerine koy.", "Put back the word that was left out."],
+    ["gAdab", "أدب", "adabGame", "Bu açıklamada hangi kural çiğnenmiş?", "Which rule does this explanation break?"],
+    ["gSign", "ـُ", "signGame", "İ'rabı gösteren harf ya da harekeyi seç.", "Pick the letter or vowel that shows the case."],
+    ["gMaqsud", "وزن", "maqsudGame", "Model fiilin istenen şeklini bul.", "Find the asked form of a model verb."],
+    ["gTartib", "٢ ١", "tartibGame", "Kelimeler neden bu sırayla dizilmiş?", "Why do the words stand in this order?"],
+    ["gHamza", "أنّ", "hamzaGame", "İnne mi, enne mi? Cümledeki yerinden anla.", "Tell inna from anna by where it stands."],
+    ["gCatechism", "س ج", "catechismGame", "Ders kitabının sorusuna kitabın cevabını ver.", "Give the textbook's own answer to its question."],
+    ["gShart", "لو", "shartGame", "Hangi «eğer» bu cümleye uyar?", "Which «if» fits this sentence?"],
+    ["gSpot", "find", "spot", "İki cümleden doğru olanı seç.", "Two sentences: pick the correct one."],
+    ["gHizli", "clock", "hizliGame", "Bir dakikada karışık sorular.", "Mixed questions for one minute."],
+    ["gTahlil", "إعراب", "tahlil", "Bir cümleyi kelime kelime birlikte çözelim.", "Work through one sentence, word by word."],
+    ["gDuel", "duel", "duelGame", "Bilgisayarla aynı soruyu cevapla, onu geç.", "Answer the same question as the computer and beat it."],
+    ["gGhost", "(هو)", "ghostGame", "Fiilin içinde saklanan özneyi bul.", "Find the subject hidden inside the verb."],
+    ["gKhilaf", "قال", "khilafGame", "Bu görüş Basralıların mı, Kûfelilerin mi?", "Whose view is it: Basra's or Kufa's?"],
+    ["gLimadha", "لم؟", "ilalGame", "Bu kuralın sebebi ne? Doğrusunu seç.", "Why is the rule so? Pick the reason."]]],
+  ["بَلَاغَة", "gGroupBalagha", [
+    ["gAlaqa", "مجاز", "alaqaGame", "Kelime başka bir şeyi kastediyor: aradaki bağ ne?", "The word means something else: what links the two?"],
+    ["gWajh", "وجه", "wajhGame", "Cümle bunu hangi yolla vurguluyor?", "In what way does the sentence make its point?"],
+    ["gBadi", "بديع", "badiGame", "Cümledeki söz sanatının adını bul.", "Name the figure of speech."],
+    ["gJinas", "جناس", "jinasGame", "Sesi benzeyen iki kelime: benzerlik ne türden?", "Two words that sound alike: how close are they?"],
+    ["gKinaya", "كناية", "kinayaGame", "Kapalı söylenen söz aslında neyi anlatıyor?", "What does the veiled phrase really point to?"],
+    ["gTaqsim", "لكلّ", "taqsimGame", "Her sözü ait olduğu şeyle eşleştir.", "Match each statement to what it belongs to."],
+    ["gTafriq", "فرق", "tafriqGame", "Cümle hangi iki şeyi birbirinden ayırıyor?", "Which two things does the sentence set apart?"],
+    ["gMubalagha", "غلوّ", "mubalaghaGame", "Abartı mümkün mü, imkânsız mı?", "Is the exaggeration possible or not?"],
+    ["gTalil", "لأنّ", "talilGame", "Şairin uydurduğu güzel sebebi bul.", "Find the pretty reason the poet made up."],
+    ["gTakid", "إلّا", "takidGame", "Övgü mü, yergi mi? «Ancak…»tan sonrası söyler.", "Praise or blame? What follows «except» tells."],
+    ["gTajahul", "أ؟", "tajahulGame", "Bildiği hâlde soruyor: neden?", "He knows and still asks: why?"],
+    ["gRadd", "ردّ", "raddGame", "Son kelime baştaki hangi kelimeyi yineler?", "Which earlier word does the last one repeat?"],
+    ["gSaj", "سجع", "sajGame", "İki parçanın sonu nasıl kafiyeleniyor?", "How do the two endings rhyme?"],
+    ["gBahr", "بحر", "bahrGame", "Beytin veznini bul.", "Find the metre of the line."]]],
+];
+const Hub491 = {
+  from: null,
+  // the pictures the app already has, one for each science the large card may name; the drawn sign where none may be shown
+  PIC: { start: "scene-rihla-01-al-tair", vocab: "scene-sahl-nakhlat-urqub", sarf: "scene-rihla-08-al-safina", nahw: "scene-kalila-07-al-sulahfah", adad: "scene-rihla-03-al-ghanam", balagha: "scene-al-ghurab-wa-al-thalab" },
+  DRAW: { find: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M15.5 15.5 21 21", clock: "M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M12 9v4l3 2 M9 2h6", duel: "M8 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M2.5 20c0-4 2-6.5 5.5-6.5 1.5 0 2.7.4 3.6 1.2 M13 11h9v7h-9z M15.5 21h4 M17.5 18v3 M16 14h.01 M19 14h.01" },
+  sign(x){ const d = this.DRAW[x]; return d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` : `<span lang="ar" dir="rtl">${x}</span>`; },
+  row(id){ for (const g of G491) for (const r of g[2]) if (r[0] === id) return r; return null; },
+  say(r){ return state.uiLang === "tr" ? r[3] : r[4]; },
+  /* a game's card: what the round can draw is still read from the factory (the count is kept on the card, unseen); a card with nothing to ask is shut and says why */
+  card(r, extra){ const [id, sign, key] = r, U = ui(), n = GameFactory.supplyKnown(id), spec = GameFactory.get(id) || { min: 1 }, known = n !== null && n !== undefined, dead = known && n < 1, thin = known && !dead && n < spec.min;
+    return `<button type="button" id="${id}"${dead ? ' disabled data-empty="1"' : ""}><span class="gi">${this.sign(sign)}</span><span class="gt">${escapeAttr(U[key])}</span>${n === undefined ? '<span class="g-n g-wait" hidden>…</span>' : known && !dead ? `<span class="g-n" hidden>${n}</span>` : ""}<span class="gd">${dead ? this.shut() : escapeAttr(this.say(r))}</span>${thin ? `<span class="g-thin">${U.gameThin.replace("{n}", n).replace("{m}", spec.min)}</span>` : ""}${dead ? "" : extra || ""}</button>`; },
+  shut(){ return gameScopeName() ? ui().oyn491Few : ui().oyn491Read; },
+  // where the learner stood in the hub, given back when a round closes
+  y: 0, back(from){ if (sheet.classList.contains("show")) sheet.scrollTop = from ? this.y : 0; },
+  // the large card: one button, one round
+  play(o){ const U = ui(), pic = Scene377.img(this.PIC[o.pic], { w: 780, h: 390 });
+    return `<button type="button" class="play491${pic ? "" : " bare"}" id="${o.id}"${o.game ? ` data-game="${o.game}"` : ""}><span class="pl-pic" aria-hidden="true">${pic || this.sign(o.sign)}</span><span class="pl-t"><span class="hr-k">${o.kick}</span><span class="hr-t">${escapeAttr(o.title)}</span><span class="hr-d">${o.desc}</span><span class="pl-go">${IconSet.svg("play", true)}<b>${o.go}</b></span></span></button>`; },
+  reco(){ const { gid, weak, title, why } = hubRecoPick(), U = ui(), r = this.row(gid);
+    return { id: "hubReco", game: gid, pic: weak, sign: r[1], title, kick: `${U.hubReco} · ${U.coachAreas[weak]}`, go: U.oyn491Play, what: escapeAttr(this.say(r)), desc: why === "new" ? U.rc380New : why === "more" ? U.rc380More : gid === "gCloze" ? U.hubRecoDesc : U.jy376Reco /* (v376-GAM) only the cloze ranks by expected success */ }; },
+  small(o){ return `<button class="hub-reco" type="button" id="${o.id}"${o.game ? ` data-game="${o.game}"` : ""}><span class="hr-i">${this.sign(o.sign)}</span><span class="hr-main"><span class="hr-k">${o.kick}</span><span class="hr-t">${escapeAttr(o.title)}</span><span class="hr-d">${o.desc}</span></span><span class="hr-go">${IconSet.svg("play", true)}</span></button>`; },
+  bind(){ const box = sheetInner.querySelector(".hub491"); if (!box) return; box.addEventListener("click", () => { this.y = sheet.scrollTop; }, true);
+    box.querySelectorAll(".row491").forEach(row => { const strip = row.querySelector(".g-row"), all = row.querySelector(".g-all"), ar = [...row.querySelectorAll("[data-go]")];
+      const paint = () => { const max = strip.scrollWidth - strip.clientWidth, x = Math.abs(strip.scrollLeft); row.classList.toggle("fits", max < 8); if (ar[0]) { ar[0].disabled = x < 4; ar[1].disabled = x > max - 4; } };
+      ar.forEach(b => b.addEventListener("click", () => strip.scrollBy({ left: +b.dataset.go * Math.max(240, strip.clientWidth * .8), behavior: matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto" })));
+      let q = 0; strip.addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(() => { q = 0; paint(); }); }, { passive: true }); requestAnimationFrame(paint);
+      if (all) all.addEventListener("click", () => { const open = row.classList.toggle("open"); all.setAttribute("aria-expanded", String(open)); all.textContent = open ? ui().gLess : ui().gAll.replace("{n}", strip.children.length); strip.scrollLeft = 0; paint(); }); }); },
+  /* a tapped card that must wait for the shelf (Part491.tap): the large card says so on itself; on a metered line nothing more would ever come, so the wait
+     is an offer: what is needed, how much it is, one button (Rest491's own, and its yes) */
+  wait(b){ const U = ui(), hero = this.from, box = sheetInner.querySelector(".hub491"); if (!box) return; this.done(); if (hero && hero.matches(".play491")) { const go = hero.querySelector(".pl-go b"); go.dataset.was = go.textContent; go.textContent = U.oyn491Wait; hero.setAttribute("aria-busy", "true"); }
+    if (!BODY341.thin()) return; const p = document.createElement("p"); p.className = "need491"; p.setAttribute("role", "status"); p.innerHTML = Rest491.html(U.oyn491Need); (hero || b.closest(".row491")).after(p); p.scrollIntoView({ block: "nearest" });
+    p.querySelector("button").addEventListener("click", () => { BODY341.all491(); p.textContent = U.g491Wait; }); },
+  done(){ sheetInner.querySelectorAll(".need491").forEach(x => x.remove()); const h = sheetInner.querySelector(".play491[aria-busy]"); if (h) { h.removeAttribute("aria-busy"); const go = h.querySelector(".pl-go b"); go.textContent = go.dataset.was; } },
+};
+function gamesHub491(){ const U = ui(), nf = fadingWords(3).length;
+  // the memory model: when words of the deck are fading, the two word games say so, and their rounds seat those words first
+  const fade = nf ? `<span class="gd fade">${U.fadingHub.replace("{n}", nf)}</span>` : "", step = Ilk379.next491(), reco = Hub491.reco();
+  const hero = step ? Hub491.play(step) : Hub491.play(Object.assign({}, reco, { desc: `${reco.what} ${reco.desc}` }));
+  const small = (step ? Hub491.small(reco) : Ilk379.hubHtml()) + Like379.hubHtml();
+  const rows = G491.map(([ar, label, cards]) => `<section class="row491${cards.length > 2 ? "" : " two"}"><div class="game-group"><h3><span class="ar" lang="ar">${ar}</span>${U[label]}</h3>${cards.length > 4 ? `<button type="button" class="g-all" aria-expanded="false">${U.gAll.replace("{n}", cards.length)}</button>` : ""}<span class="g-ar"><button type="button" data-go="-1" aria-label="${U.oyn491Prev}">${IconSet.svg("chev")}</button><button type="button" data-go="1" aria-label="${U.oyn491Next}">${IconSet.svg("chev")}</button></span></div>
+      <div class="g-row">${cards.map(r => Hub491.card(r, r[0] === "gMatch" || r[0] === "gCloze" ? fade : "")).join("")}</div></section>`).join("");
+  return `<div class="hub491"><div class="top491${small ? "" : " one"}">${hero}<div class="side491">${hubTaskHtml()}${small}</div></div>${gameScopeBanner()}<div class="game-pick">${rows}</div>${Quest376.html() /* (v376-GAM) */}</div>`; }
+/* THE ATÖLYE: the index says of every lab what it is for, in one plain line, and begins with the ones a new learner can use at once. The science a lab
+   belongs to (LAB_TOOLS.group, the chip in its head) is untouched; only the shelf of the index is asked here. The rail is the index's own list, so it is not
+   drawn over it: inside a lab it is the way back and the search, and on a wide screen the list beside the lab. */
+const Lab491 = {
+  GROUPS: ["start", "sarf", "nahw", "balagha"], START: ["fahm", "jadhr", "sarf", "sila365", "adad", "sual"],
+  of(t){ return this.START.includes(t.id) ? "start" : t.group === "fahm" ? "nahw" : t.group; },
+  list(g, hits){ const ts = hits.filter(t => this.of(t) === g); return g === "start" ? ts.sort((a, b) => this.START.indexOf(a.id) - this.START.indexOf(b.id)) : ts; },
+  D: {
+    fahm: ["Bir cümle yaz, ne dediğini gör.", "Type a sentence and see what it says."],
+    jadhr: ["Bir kelime yaz, kökünü bul.", "Type a word and find its root."],
+    sarf: ["Bir fiilin bütün çekimlerini gör.", "See every form of a verb."],
+    sila365: ["Kalıp sözler ve fiilin aldığı edatlar.", "Set phrases, and the preposition a verb takes."],
+    adad: ["Bir sayı yaz, Arapça okunuşunu gör.", "Type a number and read it in Arabic."],
+    sual: ["Ders kitabından kısa soru ve cevaplar.", "Short questions and answers from the textbooks."],
+    bab35: ["Fiil kalıplarının tam listesi, örnekleriyle.", "Every verb pattern, with examples."],
+    mizan: ["Kelimenin kalıbını harf harf tart.", "Weigh a word's pattern, letter by letter."],
+    ism: ["İsimden küçültme ya da «…li» biçimi yap.", "Make a small form, or an «of …» form, of a noun."],
+    maqsud: ["Model fiillerin çekim tablosu.", "The tables of the model verbs."],
+    damir: ["Bütün zamirler ve kelimeye bitişen hâlleri.", "All the pronouns, alone and attached."],
+    hamza: ["Hemzenin hangi harfe yazıldığını öğren.", "Learn which letter carries the hamza."],
+    isht: ["Bir ismin hangi fiilden türediğini gör.", "See which verb a noun comes from."],
+    ilal: ["Kökteki zayıf harf nasıl değişti, adım adım gör.", "Watch a weak letter change, step by step."],
+    sledger: ["Bir fiilin kökü, kalıbı ve kişisi tek satırda.", "A verb's root, pattern and person, line by line."],
+    tawkid: ["Fiile «mutlaka» anlamı veren nûnu ekle.", "Add the nūn that makes a verb emphatic."],
+    jumla: ["Bir cümle yaz, kelimelerin görevini gör.", "Type a sentence and see each word's job."],
+    alama: ["Bir ismin sonu üç hâlde nasıl değişir, gör.", "See a noun's ending in its three cases."],
+    irabshop: ["Hangi kelime hangi i'rab işaretini alır, dene.", "Try which sign of case each kind of word takes."],
+    inna: ["İnne ile enne nerede kullanılır, dene.", "Try where inna stands and where anna does."],
+    wujuh: ["Birden çok anlamı olan küçük kelimeler.", "Small words with more than one meaning."],
+    hadhf: ["Cümlede söylenmeyen kelimeler ve yerleri.", "Words a sentence leaves out, and where."],
+    sign: ["Bütün i'rab işaretleri bir tabloda.", "All the signs of case in one table."],
+    tartib: ["Kelime sırası ne zaman zorunlu olur?", "When is the order of words fixed?"],
+    idafa: ["İki isimle tamlama kur: «evin kapısı».", "Join two nouns: «the door of the house»."],
+    nida: ["«Ey …» diye seslenmenin kuralları.", "How to call someone: «O …»."],
+    waqf: ["Durunca kelimenin sonu nasıl okunur, gör.", "See how a word sounds when you stop on it."],
+    kernel: ["Bir kelime için bütün araçlara birden sor.", "Ask every tool about one word at once."],
+    qawaid: ["Bir cümle yaz, uyduğu kuralları gör.", "Type a sentence and see the rules it keeps."],
+    dabt: ["Harekesiz cümlenin son harekelerini bul.", "Find the endings of a bare sentence."],
+    khilaf: ["Basra ve Kûfe okullarının tartıştığı konular.", "What the schools of Basra and Kufa disputed."],
+    izhar: ["Birgivî'nin İzhâr'ını bölüm bölüm çalış.", "Birgivī's Iẓhār, chapter by chapter."],
+    alfiyya: ["İbn Mâlik'in Elfiye'sini bölüm bölüm çalış.", "Ibn Mālik's Alfiyya, chapter by chapter."],
+    huruf: ["Edatlar için kısa dersler, birer birer.", "Short lessons on the particles, one by one."],
+    jana: ["Bir edatın kitaplardaki bütün anlamları.", "All the meanings the books give a particle."],
+    qatr: ["Katru'n-Nedâ'nın bütün bölümleri, sırasıyla.", "Every chapter of Qaṭr al-Nadā, in order."],
+    adab: ["Bir cümleyi çözümlerken yapılan yaygın hatalar.", "Common mistakes when analysing a sentence."],
+    model: ["Bilgisayarın tahmini: hangi kelime ne görevde?", "The computer's guess at each word's job."],
+    learn: ["Hikâyelerden sayılarak öğrenilenler.", "What was learnt by counting in the stories."],
+    tashbih: ["Bir benzetmenin parçalarını ayır.", "Take a comparison apart."],
+    majaz: ["Başka bir anlamda kullanılan kelimeyi bul.", "Find a word used in another sense."],
+    kinaya: ["Kapalı söylenen sözün ne demek istediğini gör.", "See what a veiled phrase points to."],
+    badi: ["Bir cümledeki söz sanatlarını bul.", "Find the figures of speech in a sentence."],
+    arud: ["Bir beytin veznini bul.", "Find the metre of a line of verse."],
+  },
+  say(id){ const d = this.D[id]; return d ? d[state.uiLang === "tr" ? 0 : 1] : ""; },
+  // the search of a lab's head: the index, with the cursor in its field
+  ask(){ const h = sheetInner.querySelector('.labrail [data-lab="home"]'); if (h) h.click(); const i = document.getElementById("labSearch"); if (i) { i.focus(); i.select(); } },
+};
+Object.assign(L.en, { sheet491: "Details", oyn491Play: "Play", oyn491Start: "Start", oyn491Wait: "Being prepared …", oyn491Need: "This game needs the rest of the library.", oyn491Few: "This story has too few questions for it.", oyn491Read: "First read a few sentences of a story.", oyn491Knew: "You know", oyn491Work: "Look at again", oyn491Prev: "Earlier games", oyn491Next: "More games", labGroup_start: "To begin with", oyn491Find: "Find a tool" });
+Object.assign(L.tr, { sheet491: "Ayrıntılar", oyn491Play: "Oyna", oyn491Start: "Başla", oyn491Wait: "Hazırlanıyor …", oyn491Need: "Bu oyun için kütüphanenin geri kalanı gerekiyor.", oyn491Few: "Bu hikâyede yeterli soru yok.", oyn491Read: "Önce bir hikâyeden birkaç cümle oku.", oyn491Knew: "Bildiklerin", oyn491Work: "Yeniden bakılacak", oyn491Prev: "Önceki oyunlar", oyn491Next: "Sonraki oyunlar", labGroup_start: "Başlangıç", oyn491Find: "Araç ara" });
+/* ==== v491-OYN END ==== */
 // The masʾala map: a worship chapter as the book's own tree (content/masala_map.json, v376-FQH). A branch opens on a tap, so the learner can first say
 // what stands under it; every entry opens the text at its own words. Nothing is played, counted or celebrated here.
 const Masala378 = {
@@ -64176,6 +64367,9 @@ const Ilk379 = {
     const $ = id => document.getElementById(id); $("il379Back").addEventListener("click", () => this.open()); $("il379Go").addEventListener("click", () => nx ? this.play(nx.id) : ss ? (this.G = null, openStory(ss)) : this.open()); $("il379Enough").addEventListener("click", () => { closeSheet(); if (!CUR) toDoor(); Guide351.afterOnboarding(); });
     $("il379Story").addEventListener("click", () => jumpTo(e.st, e.sen, null, e.ch)); this.top("il379H"); },
   // the card on the practice page: only for a learner of level 1 or 2
+  // (v491-OYN) the hub's large card, while a step is left to a reader of level 1 or 2
+  next491(){ const D = this.data(), U = ui(), nx = this.next(); if (!D || !nx || !(state.myLevel === 1 || state.myLevel === 2)) return null;
+    return { id: "il379Hub", pic: "start", sign: "أ", kick: `${U.il379Hub} · ${D.steps.filter(s => this.load()[s.id]).length}/${D.steps.length}`, title: U.il379T, desc: `${escapeAttr(nx[this.lang()])} · ${U.il379Min.replace("{n}", nx.min)}`, go: U.oyn491Start }; },
   hubHtml(){ const D = this.data(), U = ui(), l = this.lang(); if (!D || !(state.myLevel === 1 || state.myLevel === 2)) return ""; const nx = this.next(), n = D.steps.filter(s => this.load()[s.id]).length;
     return `<button class="hub-reco il-hub" type="button" id="il379Hub"><span class="hr-i" lang="ar">أ</span><span class="hr-main"><span class="hr-k">${nx ? U.il379Hub : U.il379Again} · ${n}/${D.steps.length}</span><span class="hr-t">${U.il379T}</span><span class="hr-d">${nx ? `${escapeAttr(nx[l])} · ${U.il379Min.replace("{n}", nx.min)}` : U.il379Sub}</span></span><span class="hr-go">${IconSet.svg("play", true)}</span></button>`; },
   hubBind(){ const b = document.getElementById("il379Hub"); if (b) b.addEventListener("click", () => this.open()); },

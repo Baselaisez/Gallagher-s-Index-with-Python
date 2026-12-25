@@ -5675,7 +5675,10 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
 
   // Ten workshop tools do not fit a phone as a wrapping row — they wrapped to
   // five lines and pushed the tool itself below the fold.
-  await check('the workshop rail holds every tool on one scrolling line', async () => {
+  /* (v491-OYN) the rail is no longer a scrolling line of pills over the lab: on a phone its row is the way back and the search (the index names all the tools), on
+     a wide screen it is the list beside the lab. Still held: every tool is in it, one row on a phone, the open tool in sight, 44 px, words and not only signs,
+     the page never scrolls sideways. */
+  await check('the workshop rail: on a phone one row, back and search; on a wide screen every tool beside the lab, the open one in sight', async () => {
     const was = page.viewportSize();
     let r;
     try {
@@ -5685,18 +5688,18 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       await page.waitForTimeout(250);
       r = await page.evaluate(() => {
         const rail = document.querySelector('.labrail');
-        const on = rail.querySelector('button.on');
-        const rb = rail.getBoundingClientRect(), ob = on.getBoundingClientRect();
-        return { h: Math.round(rb.height), tabs: rail.querySelectorAll('button').length,
-                 scrolls: rail.scrollWidth > rail.clientWidth + 4,
-                 onInView: ob.left >= rb.left - 2 && ob.right <= rb.right + 2,
-                 tap: Math.round(ob.height),
+        const rb = rail.getBoundingClientRect(), seen = [...rail.querySelectorAll('button')].filter(b => b.getBoundingClientRect().height > 0);
+        return { h: Math.round(rb.height), tabs: rail.querySelectorAll('button').length, seen: seen.map(b => b.dataset.lab || 'ask').join(),
+                 tap: Math.round(Math.min(...seen.map(b => b.getBoundingClientRect().height))),
                  bodyNoSideScroll: document.body.scrollWidth <= window.innerWidth + 1,
                  // every pill carries a word, not just a glyph
                  labelled: [...rail.querySelectorAll('button')]
                    .every(b => b.textContent.replace(/\s/g, '').length > 2),
                  out: document.querySelector('.idf-out').textContent.replace(/\s+/g, ' ').trim() };
       });
+      await page.setViewportSize({ width: 1440, height: 900 }); await page.evaluate(() => { conjState.lab = 'qatr'; openConjugator(); }); await page.waitForTimeout(400);
+      r.wide = await page.evaluate(() => { const rail = document.querySelector('.labrail'), rb = rail.getBoundingClientRect(), bs = [...rail.querySelectorAll('button')], ob = rail.querySelector('button.on').getBoundingClientRect(), body = document.getElementById('labBody').getBoundingClientRect();
+        return { all: bs.filter(b => b.getBoundingClientRect().height >= 43.5).length === LAB_TOOLS.length + 2, inView: ob.top >= rb.top - 2 && ob.bottom <= rb.bottom + 2, beside: rb.right <= body.left, still: sheet.scrollTop === 0 }; });
     } finally {
       await page.evaluate(() => { try { conjState.lab = 'sarf'; closeSheet(); } catch (_) {} });
       await page.setViewportSize(was);
@@ -5704,8 +5707,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     }
     if (r.tabs < 10) throw new Error('the rail lost a tool: ' + r.tabs);
     if (r.h > 70) throw new Error('the rail is wrapping again: ' + r.h + 'px tall');
-    if (!r.scrolls) throw new Error('the rail must scroll, not clip');
-    if (!r.onInView) throw new Error('the selected tool is scrolled out of sight');
+    if (r.seen !== 'home,ask') throw new Error('a phone lab shows more than back and search: ' + r.seen);
+    if (Object.values(r.wide).some(x => x !== true)) throw new Error('the list beside the lab: ' + JSON.stringify(r.wide));
     if (r.tap < 44) throw new Error('a rail pill is under the 44px thumb floor: ' + r.tap);
     if (!r.bodyNoSideScroll) throw new Error('the page itself scrolls sideways');
     if (!r.labelled) throw new Error('a pill carries only an icon');
@@ -6291,7 +6294,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     await page.evaluate(() => openGames());
     await page.waitForSelector('.game-pick', { timeout: 10000 });
     const r = await page.evaluate(() => {
-      const kids = [...document.querySelector('.game-pick').children];
+      const kids = [...document.querySelectorAll('.game-pick .game-group, .game-pick .g-row > button')];   /* (v491-OYN) a shelf is a row of its own now; the order in the document is what is asked */
       const heads = kids.filter(k => k.classList.contains('game-group')).map(k => k.textContent);
       const cards = kids.filter(k => k.tagName === 'BUTTON').map(k => k.id);
       // every heading must be followed by at least one card, and no card
@@ -16896,14 +16899,17 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     }
   });
 
-  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 43 tools (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
+  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; the index\'s shelves hold every tool once (v491-OYN: «Başlangıç» 6 · Sarf 10 · Nahiv 23 · Belâgat 5 = 44; the science of a tool, LAB_TOOLS.group, is what it was: 13 · 20 · 5 · 6), each with a line that says what it is for in both languages, and the rail is not drawn over its own index (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
     const J = JSON.stringify;
     const keep = await page.evaluate(() => { const k = conjState.lab; try { localStorage.removeItem('qissa-lab-recent'); } catch (e) {} conjState.lab = 'home'; conjState.labQ = ''; openConjugator(); return k; });
     await page.waitForSelector('.sheet.show .lab-home', { timeout: 10000 });
     const r0 = await page.evaluate(() => ({ groups: [...document.querySelectorAll('.lab-group')].map(s => [s.dataset.group, s.querySelectorAll('.lab-tile').length]),
+      once: [...document.querySelectorAll('.lab-tile')].map(b => b.dataset.tool).sort().join() === LAB_TOOLS.map(t => t.id).sort().join(), sci: LAB_TOOLS.reduce((o, t) => (o[t.group] = (o[t.group] || 0) + 1, o), {}),
+      mute: LAB_TOOLS.filter(t => !Lab491.D[t.id] || Lab491.D[t.id].length !== 2 || Lab491.D[t.id].some(x => !x || x.length > 52)).map(t => t.id), told: [...document.querySelectorAll('.lab-tile small')].every(x => x.textContent.length > 8), railUp: document.querySelector('.labrail').getBoundingClientRect().height,
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 20], ['balagha', 5], ['fahm', 6]])) throw new Error('the groups: ' + J(r0.groups));   /* (v371-S) + «huruf», the Ḥurūf al-Maʿānī course, to Naḥw: 19 → 20 (the new tool, nothing else) */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
+    if (J(r0.sci) !== J({ sarf: 13, nahw: 20, fahm: 6, balagha: 5 }) || !r0.once || r0.mute.length || !r0.told || r0.railUp !== 0) throw new Error('the index: ' + J([r0.sci, r0.once, r0.mute, r0.told, r0.railUp]));
+    if (J(r0.groups) !== J([['start', 6], ['sarf', 10], ['nahw', 23], ['balagha', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v371-S) + «huruf», the Ḥurūf al-Maʿānī course, to Naḥw: 19 → 20 (the new tool, nothing else) */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
     if (J(r0.rail) !== J(r0.table) || r0.table.length !== 44 || new Set(r0.table).size !== 44)   /* (v371-S) + «huruf» = 44 */   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
     const find = async q => { await page.fill('#labSearch', q); await page.waitForTimeout(260); return page.$$eval('#labHits .lab-tile', t => t.map(x => x.dataset.tool)); };
@@ -16918,23 +16924,27 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (J(opened) !== J(['mizan', true]) || rec[0] !== 'mizan') throw new Error('open and remember: ' + J([opened, rec]));
   });
 
-  await check('v317 — the games hub (handoff 7): every shelf heading carries its count (2 · 9 · 24 · 2 · 14 = 51 since v339 added gKhilaf and v348-F gLimadha to Naḥw, every game still a direct child of the shelf); on a phone a shelf folds to four cards behind an «All (n)» toggle that says whether it is open; on a desk nothing folds', async () => {
+  /* (v491-OYN) this check held «a desk shows all 51 at once, a phone folds a shelf to four cards behind All (n)». The shelves are rows that move sideways now, on both.
+     Still held: every game on its shelf (2 · 2 · 9 · 24 · 14 = 51, the same as the catalogue), none out of reach, the toggle says whether it is open and opens its own
+     shelf only. New: the cards of a row are of one size, a row begins at its first card, the arrows of a desk move it. */
+  await check('v317 — the games hub (handoff 7; v491-OYN): five shelves hold the 51 games, each a row that moves sideways with cards of one size; «All (n)» says whether it is open and lays its own row out; on a desk the arrows move a row', async () => {
     const J = JSON.stringify;
-    const read = () => page.evaluate(() => ({ counts: [...document.querySelectorAll('.game-pick .game-group .g-count')].map(x => +x.textContent),
-      cards: document.querySelectorAll('.game-pick > button').length, shown: [...document.querySelectorAll('.game-pick > button')].filter(b => b.getBoundingClientRect().height > 0).length,
-      toggles: [...document.querySelectorAll('.game-group .g-all')].filter(t => t.getBoundingClientRect().height > 0).map(t => t.getAttribute('aria-expanded')) }));
-    await page.evaluate(() => openGames()); await page.waitForSelector('.game-pick .g-count', { timeout: 10000 });
-    const desk = await read();
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => openGames()); await page.waitForSelector('.game-pick .g-count', { timeout: 10000 });
-    const phone = await read();
-    await page.locator('.game-group .g-all').nth(1).click();
-    const opened = await read();
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await page.evaluate(() => closeSheet());
-    if (J(desk.counts) !== J([2, 9, 24, 2, 14]) || desk.cards !== 51 || desk.shown !== 51 || desk.toggles.length) throw new Error('the desk hub: ' + J(desk));
-    if (phone.shown !== 2 + 4 + 4 + 2 + 4 || J(phone.toggles) !== J(['false', 'false', 'false'])) throw new Error('the phone hub folds: ' + J(phone));
-    if (opened.shown !== phone.shown + 20 || J(opened.toggles) !== J(['false', 'true', 'false'])) throw new Error('«All» opens its own shelf only: ' + J(opened));
+    const read = () => page.evaluate(() => { const rows = [...document.querySelectorAll('.game-pick .row491')], box = b => b.getBoundingClientRect(), seen = e => !!e && box(e).height > 0 && getComputedStyle(e).visibility !== 'hidden';
+      return { counts: rows.map(r => r.querySelectorAll('.g-row > button').length), cards: document.querySelectorAll('.game-pick .g-row > button').length, shown: [...document.querySelectorAll('.game-pick .g-row > button')].filter(b => box(b).height > 0).length,
+        same: rows.every(r => { const bs = [...r.querySelectorAll('.g-row > button')].map(box); return bs.every(x => Math.abs(x.width - bs[0].width) < 1 && Math.abs(x.height - bs[0].height) < 1); }), side: rows.map(r => { const g = r.querySelector('.g-row'); return g.scrollWidth > g.clientWidth + 8; }), x0: rows.every(r => r.querySelector('.g-row').scrollLeft === 0),
+        toggles: [...document.querySelectorAll('.game-group .g-all')].filter(seen).map(t => t.getAttribute('aria-expanded')), arrows: rows.map(r => seen(r.querySelector('[data-go="1"]'))), wide: document.documentElement.scrollWidth <= innerWidth + 1 && sheet.scrollWidth <= sheet.clientWidth + 1 }; });
+    const was = page.viewportSize(); let desk, moved, phone, opened, cat;
+    try {
+      await page.setViewportSize({ width: 1440, height: 900 }); await page.evaluate(() => openGames()); await page.waitForSelector('.game-pick .g-row'); await page.waitForTimeout(150); desk = await read();
+      cat = await page.evaluate(() => { const a = GameFactory.CATALOGUE.map(g => g.id), b = [...document.querySelectorAll('.game-pick .g-row > button')].map(x => x.id); return [a.filter(x => !b.includes(x)), b.filter((x, i) => b.indexOf(x) !== i)]; });
+      await page.locator('.row491 [data-go="1"]:visible').first().click(); await page.waitForTimeout(700); moved = await page.evaluate(() => { const g = document.querySelectorAll('.row491')[2].querySelector('.g-row'); return g.scrollLeft; });
+      await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => openGames()); await page.waitForTimeout(150); phone = await read();
+      await page.locator('.game-group .g-all').nth(1).click(); opened = await read();
+    } finally { await page.setViewportSize(was); await page.evaluate(() => closeSheet()); }
+    if (J(desk.counts) !== J([2, 2, 9, 24, 14]) || desk.cards !== 51 || desk.shown !== 51 || !desk.same || !desk.x0 || !desk.wide || J(desk.side) !== J([false, false, true, true, true]) || J(desk.arrows) !== J([false, false, true, true, true])) throw new Error('the desk hub: ' + J(desk));
+    if (cat[0].length || cat[1].length) throw new Error('the hub and the catalogue of games disagree: ' + J(cat)); if (!(moved > 200)) throw new Error('the arrow did not move its row: ' + moved);
+    if (phone.shown !== 51 || !phone.same || !phone.wide || J(phone.toggles) !== J(['false', 'false', 'false']) || phone.arrows.some(Boolean)) throw new Error('the phone hub: ' + J(phone));
+    if (J(opened.toggles) !== J(['false', 'true', 'false']) || J(opened.side.slice(2)) !== J([true, false, true]) || !opened.wide) throw new Error('«All» opens its own shelf only: ' + J(opened));
   });
 
   await check('v318 — who governs whom (handoff 12, 13d): the Zabt lab reads «جاء أبرهة من اليمن بجيش كبير» as mebni · ←جَاءَ · mebni · ←مِنَ · attached · follower of بِجَيْشٍ from the stored lines, reads text the corpus does not hold by the DabtEngine\'s rules, outlines the governor of the tapped word; the word sheet of يَهْدِمَ outlines أَنْ and moves to it on a tap', async () => {
@@ -28123,11 +28133,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const g = __play376('gRole'), right = [1, 1, 1, 0, 1, 1, 0, 1]; const elo0 = JSON.stringify(state.elo); let run3 = '';
       const N = +document.querySelector('.q-bar').getAttribute('aria-valuemax'); right.slice(0, N).forEach((k, i) => { g.answer(!!k); if (i === 2) run3 = Joy376.sacred(sheetInner.textContent) ? 'calm' : (document.querySelector('.dock376 .combo') || {}).textContent; g.next(); });
       const e = document.querySelector('.end376'); o.n = N; o.run3 = run3; o.head = e && e.querySelector('h3').textContent; o.segs = e && [e.querySelectorAll('.seg376 .ok').length, e.querySelectorAll('.seg376 .no').length]; o.miss = e && e.querySelectorAll('.e-miss li').length; o.why = e && [...e.querySelectorAll('.e-miss .game-why')].every(x => x.textContent.trim().length > 5); o.held = e && e.querySelectorAll('.e-held li').length;
-      o.primary = e && e.querySelectorAll('.btn.primary').length; o.tap = e && [...e.querySelectorAll('.btn, summary')].every(b => b.getBoundingClientRect().height >= 44); o.over = sheetInner.scrollWidth > sheetInner.clientWidth + 1; const elo1 = JSON.stringify(state.elo); o.moved = elo1 !== elo0;
+      o.learnt = e && [!!e.querySelector('.learn491 .w'), !!(e.querySelector('.learn491').compareDocumentPosition(e.querySelector('.e-miss')) & 4)].join(); o.primary = e && e.querySelectorAll('.btn.primary').length; o.tap = e && [...e.querySelectorAll('.btn, summary')].every(b => b.getBoundingClientRect().height >= 44); o.over = sheetInner.scrollWidth > sheetInner.clientWidth + 1; const elo1 = JSON.stringify(state.elo); o.moved = elo1 !== elo0;
       document.getElementById('end376Go').click(); o.retry = document.querySelector('.q-bar').getAttribute('aria-valuemax'); document.querySelector('.opts [data-o]').click(); o.unscored = JSON.stringify(state.elo) === elo1;
       Fx376.set('end', false); const h = __play376('gCase'); for (let i = 0; i < N; i++) { h.answer(true); h.next(); } o.off = !document.querySelector('.end376') && !!document.querySelector('.opts [data-o]:not(:disabled)'); Fx376.set('end', true);
       o.own = [Joy376.ends({ restart() {}, chq: 1 }), Joy376.ends({ restart() {}, deadline: 9 }), Joy376.ends({ restart() {}, back() {} }), Joy376.ends({ restart() {}, doneLabel: 'x' }), Joy376.ends({ restart() {} })]; return o; });
-    if (r.n !== 8 || r.head !== '8 soruda 6 doğru' || String(r.segs) !== '6,2' || r.miss !== 2 || !r.why || r.held < 1 || r.primary !== 1 || !r.tap || r.over || !r.moved || r.retry !== '2' || !r.unscored || !r.off || String(r.own) !== 'false,false,false,false,true' || !(r.run3 === 'calm' || /^3 doğru/.test(r.run3))) throw new Error(JSON.stringify(r));
+    if (r.n !== 8 || r.head !== '8 soruda 6 doğru' || String(r.segs) !== '6,2' || r.miss !== 2 || !r.why || r.held < 1 || r.primary !== 1 || r.learnt !== 'true,true' || !r.tap || r.over || !r.moved || r.retry !== '2' || !r.unscored || !r.off || String(r.own) !== 'false,false,false,false,true' || !(r.run3 === 'calm' || /^3 doğru/.test(r.run3))) throw new Error(JSON.stringify(r));
   });
   await check('v376-GAM — quiet by default and quiet over what is recited: sound and vibration are off until asked for, every switch is in Settings and holds, a verse or a ḥadīth gets no motion, no run and no sound, reduced motion and the switch stop the motion', async () => {
     const r = await G376(async () => { const o = {}; const d = Fx376.get(); o.def = [d.fx, d.snd, d.vib, d.end, d.quest]; o.sac = [['قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ'], ['قَالَ تَعَالَى: ﴿إِنَّا أَعْطَيْنَاكَ﴾'], ['جَاءَ زَيْدٌ مِنَ السُّوقِ'], ['قَالَ: أُخْبِرْتُ عَنْ أَبِي الْيَمَانِ الْحِمْصِيِّ عَنْ جَرِيرِ بْنِ عُثْمَانَ'], ['حَدَّثَنَا حُمَيْدٌ الطَّوِيلُ'], ['وَهُوَ ثَلَاثَةُ أَنْوَاعٍ: صُلْحٌ عَنْ إِقْرَارٍ وَصُلْحٌ عَنْ إِنْكَارٍ']].map(x => Joy376.sacred(x[0]));
@@ -28243,6 +28253,50 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       } finally { runQuiz = R; state.deck = D; persistDeck(); CUR = cur; } return o; });
     if (r.bad.length || r.n < 90 || !r.key || r.duel[1] < 16 || r.duel[0] < r.duel[1] * .8 || !r.slips) throw new Error(JSON.stringify(r));
   });
+  await check('v491-OYN — a tab is a place: Games, Atölye, the deck and progress fill the screen (320, 390, 1440) with nothing behind them; the back key goes one step up (a lab → the index → the reader), then leaves; Escape and ✕ close; focus and the scroll of the library come back; what opens from a place stays in it, and a story\'s word is a sheet as before', async () => {
+    const was = page.viewportSize(), o = {}, st = () => page.evaluate(() => { const b = sheet.getBoundingClientRect(), mid = document.elementFromPoint(innerWidth / 2, 3); return { show: sheet.classList.contains('show'), page: sheet.classList.contains('page491'), full: b.left === 0 && b.top === 0 && Math.round(b.width) === document.documentElement.clientWidth && Math.round(b.height) === innerHeight, top: !!mid && (sheet.contains(mid) || !!mid.closest('.tabbar')), nav: NAV_AT, lab: conjState.lab, n: Page491.n }; });
+    try { for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) { await page.setViewportSize({ width: w, height: h }); await page.evaluate(() => { closeSheet(); renderLibrary(); }); await page.waitForTimeout(80);
+        for (const k of ['deck', 'games', 'atolye', 'progress']) { await page.evaluate(k => { conjState.lab = 'home'; TAB_NAV[k](); }, k); const x = await st(); if (!(x.show && x.page && x.full && x.top && x.nav === k)) throw new Error('not a place: ' + JSON.stringify([w, k, x])); }
+        await page.evaluate(() => closeSheet()); }
+      await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { conjState.lab = 'home'; renderLibrary(); scrollTo(0, 500); }); await page.waitForTimeout(150); const y0 = await page.evaluate(() => scrollY), url = page.url();
+      await page.locator('#tabbar [data-nav="atolye"]').click(); await page.waitForTimeout(80); if (await page.evaluate(() => conjState.lab !== 'home')) await page.locator('.labrail [data-lab="home"]').click(); await page.waitForTimeout(900); o.a = await st();
+      await page.locator('.lab-tile[data-tool="jadhr"]').first().click(); await page.waitForTimeout(150); o.b = await st(); await page.goBack(); await page.waitForTimeout(250); o.c = await st(); await page.goBack(); await page.waitForTimeout(250); o.d = await st(); o.y = await page.evaluate(() => scrollY) === y0 && page.url() === url;
+      await page.locator('#tabbar [data-nav="games"]').click(); await page.waitForTimeout(100); await page.keyboard.press('Escape'); await page.waitForTimeout(250); o.e = await st(); await page.locator('#tabbar [data-nav="games"]').click(); await page.waitForTimeout(100); o.f0 = await st(); await page.locator('#sheetClose').click(); await page.waitForTimeout(300); o.f = await st();
+      o.in = await page.evaluate(() => { openGames(); openRef(''); const a = sheet.classList.contains('page491'); closeSheet(); openRef(''); const b = sheet.classList.contains('page491'); closeSheet(); return [a, b, document.documentElement.classList.contains('page491')]; });
+    } finally { await page.setViewportSize(was); await page.evaluate(() => { closeSheet(); conjState.lab = 'sarf'; scrollTo(0, 0); }); }
+    const J = JSON.stringify, at = x => [x.show, x.nav, x.n];
+    if (J(at(o.a)) !== J([true, 'atolye', 1]) || J([...at(o.b), o.b.lab]) !== J([true, 'atolye', 2, 'jadhr']) || J([...at(o.c), o.c.lab]) !== J([true, 'atolye', 1, 'home']) || J(at(o.d)) !== J([false, null, 0]) || !o.y || J(at(o.e)) !== J([false, null, 0]) || J(at(o.f0)) !== J([true, 'games', 1]) || J(at(o.f)) !== J([false, null, 0]) || J(o.in) !== J([true, false, false])) throw new Error(J(o));
+  });
+
+  await check('v491-OYN — the hub and the index read plainly: one large card first and it starts the level\'s own round; no emoji and no raw count; every description two lines at most at 320, 390 and 1440 in both languages; nothing under 13 px, taps 44 px; the contrast 4.5:1 in every theme', async () => {
+    const was = page.viewportSize(), bad = [], keep = await page.evaluate(() => ({ lang: state.uiLang, th: document.documentElement.dataset.theme || '', lv: state.myLevel, lab: conjState.lab }));
+    try { for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) for (const lg of ['tr', 'en']) { await page.setViewportSize({ width: w, height: h });
+        bad.push(...await page.evaluate(async ([w, lg]) => { const out = [], at = w + ' ' + lg + ' '; state.uiLang = lg; state.myLevel = 4; conjState.lab = 'home'; const px = e => parseFloat(getComputedStyle(e).fontSize), lines = e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight));
+          openGames(); await new Promise(r => setTimeout(r, 60)); const hub = sheetInner.querySelector('.hub491'), first = hub.querySelector('button'); if (first.id !== 'hubReco' || !first.matches('.play491')) out.push(at + 'the first card is ' + first.id); const seen = hub.cloneNode(true); seen.querySelectorAll('[hidden]').forEach(x => x.remove()); if (/\p{Extended_Pictographic}/u.test(seen.textContent.replace(/[™©®]/g, '')) && [...hub.querySelectorAll('.game-pick, .play491, .hub-reco')].some(x => /\p{Extended_Pictographic}/u.test(x.innerText))) out.push(at + 'emoji');
+          for (const b of hub.querySelectorAll('.g-row > button')) { if (/\d{2}/.test(b.innerText.replace(/60/, ''))) out.push(at + 'a count on ' + b.id); const d = b.querySelector('.gd:not(.fade)'); if (!d || lines(d) > 2) out.push(at + b.id + ' says it in ' + (d && lines(d))); }
+          const small = root => { const T = document.createTreeWalker(root, 4); let n; while ((n = T.nextNode())) { const e = n.parentElement; if (!n.textContent.trim() || e.closest('[hidden], [aria-hidden="true"], .pl-pic') || !e.getBoundingClientRect().height) continue; if (px(e) < 12.9) out.push(at + 'small: ' + n.textContent.trim().slice(0, 24) + ' ' + px(e)); } }; small(hub);
+          for (const b of hub.querySelectorAll('button')) { const r = b.getBoundingClientRect(); if (r.height && getComputedStyle(b).visibility !== 'hidden' && (r.height < 43.5 || r.width < 43.5)) out.push(at + 'tap ' + (b.id || b.className) + ' ' + Math.round(r.height)); }
+          openConjugator(); await new Promise(r => setTimeout(r, 30)); small(sheetInner.querySelector('.lab-home')); for (const x of sheetInner.querySelectorAll('.lt491 small')) if (lines(x) > 3) out.push(at + 'the index: ' + x.textContent); return out; }, [w, lg])); }
+      for (const th of ['paper', 'murekkep', 'gece', 'bahce', 'dark']) bad.push(...await page.evaluate(async th => { document.documentElement.dataset.theme = th; state.uiLang = 'tr'; const out = []; const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const rgb = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; }, over = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1), L = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+        const bg = e => { const st = []; for (let x = e; x; x = x.parentElement) { const c = rgb(getComputedStyle(x).backgroundColor); if (c[3]) st.push(c); if (c[3] > .99) break; } return st.reverse().reduce((b, c) => over(c, b), [255, 255, 255, 1]); };
+        const look = (root, tag) => { const T = document.createTreeWalker(root, 4), done = new Set(); let n; while ((n = T.nextNode())) { const e = n.parentElement; if (!n.textContent.trim() || done.has(e) || e.closest('[hidden], button:disabled, [aria-hidden="true"]') || !e.getBoundingClientRect().height) continue; done.add(e); const b = bg(e), f = over(rgb(getComputedStyle(e).color), b), a = L(f), c = L(b), r = (Math.max(a, c) + .05) / (Math.min(a, c) + .05); if (r < 4.5) out.push(th + ' ' + tag + ' ' + r.toFixed(2) + ' ' + (e.className || e.tagName) + ': ' + n.textContent.trim().slice(0, 20)); } };
+        openGames(); await new Promise(r => setTimeout(r, 40)); look(sheetInner, 'hub'); conjState.lab = 'home'; openConjugator(); look(sheetInner, 'index'); conjState.lab = 'jadhr'; openConjugator(); look(sheetInner.querySelector('.labrail'), 'rail'); look(sheetInner.querySelector('.tool-head'), 'head'); return [...new Set(out)]; }, th));
+      const go = await page.evaluate(() => { let hit = ''; state.myLevel = 4; openGames(); const b = document.getElementById('hubReco'), g = document.getElementById(b.dataset.game); g.addEventListener('click', e => { hit = g.id; e.stopImmediatePropagation(); }, true); b.click(); return hit === b.dataset.game; }); if (!go) bad.push('the large card starts nothing');
+    } finally { await page.setViewportSize(was); await page.evaluate(k => { state.uiLang = k.lang; state.myLevel = k.lv; conjState.lab = k.lab; if (k.th) document.documentElement.dataset.theme = k.th; else delete document.documentElement.dataset.theme; closeSheet(); }, keep); }
+    if (bad.length) throw new Error(bad.length + ': ' + bad.slice(0, 14).join(' | '));
+  });
+
+  await check('v491-OYN — a game that waits for the shelf says so on its card; on a metered line, where nothing more would come, it offers the rest of the library, and the yes is one tap; the large card says it on itself; closing the wait puts everything back', async () => {
+    const r = await page.evaluate(() => { const o = {}, on = Part491.on, met = Part491.met, thin = BODY341.thin, all = BODY341.all491, pump = BODY341.pump; let yes = 0; state.uiLang = 'tr'; state.myLevel = 4;
+      try { BODY341.pump = () => {}; BODY341.all491 = () => { yes++; }; openGames(); Part491.on = () => true; Part491.met = () => false; sheetInner.querySelector('.game-pick').addEventListener('click', Part491.tap, true); const q = () => sheetInner.querySelector('.need491'), c = document.getElementById('gCase');
+        BODY341.thin = () => false; c.click(); o.plain = [!!sheetInner.querySelector('.hub491'), c.getAttribute('aria-busy'), !!q()]; Part491.drop();
+        BODY341.thin = () => true; c.click(); o.offer = [c.getAttribute('aria-busy'), !!q(), q() && q().previousElementSibling === c.closest('.row491'), q() && q().querySelector('button').getBoundingClientRect().height >= 44]; q().querySelector('button').click(); o.yes = [yes >= 1, q().textContent === ui().g491Wait]; Part491.drop(); o.back = [!!q(), c.hasAttribute('aria-busy')];
+        const h = document.getElementById('hubReco'), was = h.querySelector('.pl-go b').textContent; h.click(); o.hero = [h.getAttribute('aria-busy'), h.querySelector('.pl-go b').textContent === ui().oyn491Wait, q() && q().previousElementSibling === h]; Part491.drop(); o.heroBack = [h.hasAttribute('aria-busy'), h.querySelector('.pl-go b').textContent === was];
+      } finally { Part491.on = on; Part491.met = met; BODY341.thin = thin; BODY341.all491 = all; BODY341.pump = pump; Part491.pend = null; closeSheet(); } return o; });
+    if (JSON.stringify(r) !== JSON.stringify({ plain: [true, 'true', false], offer: ['true', true, true, true], yes: [true, true], back: [false, false], hero: ['true', true, true], heroBack: [false, true] })) throw new Error(JSON.stringify(r));
+  });
+
   await check('v376-GAM — the masʾala map: the six worship chapters open as the book\'s own tree in its own words, a branch opens on a tap, an entry opens the text at its sentence, the note stands over it, and no other story shows the button', async () => {
     const r = await G376(async () => { const o = { bad: [] }; state.uiLang = 'tr'; const D = Masala378.data(); o.ids = Object.keys(D.maps).sort().join() === [...MASALA_IDS378].sort().join();
       for (const id of Object.keys(D.maps)) { const st = STORIES.find(s => s.id === id), m = D.maps[id]; if (!st) { o.bad.push(id); continue; } openStory(st); document.getElementById('msChip378').click(); const li = sheetInner.querySelectorAll('.ms378 [data-ms]'); if (li.length !== m.nodes.length || !sheetInner.querySelector('.ms-n').textContent.includes('fetva değildir') || [...sheetInner.querySelectorAll('.ms-a')].some(x => !/[\u0621-\u064A]/.test(x.textContent)) || sheetInner.scrollWidth > sheetInner.clientWidth + 1) o.bad.push(id); document.getElementById('ms378All').click(); if ([...sheetInner.querySelectorAll('details')].some(d => !d.open)) o.bad.push(id + ' all'); const bs = [...sheetInner.querySelectorAll('button, summary')].filter(b => b.offsetParent); if (Math.min(...bs.map(b => b.getBoundingClientRect().height)) < 44) o.bad.push(id + ' small'); }
