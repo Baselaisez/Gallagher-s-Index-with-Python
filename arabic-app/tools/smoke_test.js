@@ -176,7 +176,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     // it plays from the whole library. The reading controls still hide.
     for (const id of ['playAll', 'ulToggle', 'fontPlus'])
       if (await page.locator('#' + id).isVisible()) throw new Error('reader control visible in library: ' + id);
-    if (!(await page.locator('#gamesOpen').isVisible())) throw new Error('Games must be reachable from the library');
+    if (!(await page.locator('#tabbar [data-nav="games"]').isVisible())) throw new Error('Games must be reachable from the library');   /* (v491-GOR) on a wide screen too the way there is the bar, at the top; the old header button is not drawn */
   });
 
   await check('open story renders \' + wasiyyaStats.chapters + \' chapters', async () => {
@@ -2842,12 +2842,13 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
           const r = [...document.querySelectorAll('#story > .lib-card')].map(c => forYouRank(STORIES.find(s => s.id === c.dataset.storyId)));
           if (rows) { if (was === null) localStorage.removeItem('qissa-libview'); else localStorage.setItem('qissa-libview', was); toDoor(); }
           return r; })(),
-        rows: typeof Door368 !== 'undefined' && Door368.view() === 'rows' ? { lvs: [...document.querySelectorAll('#story .lv368')].map(s => +s.dataset.lv),
+        rows: typeof Door368 !== 'undefined' && Door368.view() === 'rows' ? { y: scrollY, win: Math.round((document.querySelector('#vit491 .sp491') || document.body).getBoundingClientRect().top), lvs: [...document.querySelectorAll('#story .lv368')].map(s => +s.dataset.lv),
           mine: (() => { const s = document.querySelector('#story .lv368.my'); return s ? [+s.dataset.lv, Math.round(s.getBoundingClientRect().top), innerHeight, !!s.querySelector('.you368')] : null; })() } : null,
         chip: (document.getElementById('myLevelChip') || {}).textContent || '',
       }));
-      if (after.rows && (after.rows.lvs.some((l, i) => i && l < after.rows.lvs[i - 1]) || !after.rows.mine || String(after.rows.mine[0]) !== mid || after.rows.mine[1] < 0 || after.rows.mine[1] > after.rows.mine[2] * 0.6 || !after.rows.mine[3]))
-        throw new Error('rows: the levels in order and the chosen level scrolled into view: ' + JSON.stringify(after.rows));
+      /* (v491-GOR) the student's own level is the first row under the shop window (it was scrolled to, past everything above it), the others keep their order; the window's painting is what the screen opens on */
+      if (after.rows && (String(after.rows.lvs[0]) !== mid || after.rows.lvs.slice(1).some((l, i, a) => i && l < a[i - 1]) || new Set(after.rows.lvs).size !== after.rows.lvs.length || !after.rows.mine || String(after.rows.mine[0]) !== mid || !(after.rows.win > 0 && after.rows.win < after.rows.mine[2] * 0.4) || after.rows.y !== 0 || !after.rows.mine[3]))
+        throw new Error('rows: the chosen level first, then the others in order, under the window: ' + JSON.stringify(after.rows));
       if (!after.ranks.length) throw new Error('the list view held no card');
       if (after.level !== mid) throw new Error('level not persisted: ' + after.level);
       if (after.sort !== 'foryou') throw new Error('choosing a level did not select "For you"');
@@ -6193,7 +6194,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   });
 
   await check('the front door states where you are, and the numbers are the deck\'s own', async () => {
-    await page.evaluate(() => renderLibrary());
+    await page.evaluate(() => { renderLibrary(); const tx = document.getElementById('tx368'); if (tx && tx.getAttribute('aria-expanded') === 'false') tx.click(); });   /* (v491-GOR) Today's lesson is one row on a wide screen too; the tiles stand in it when it is opened */
     await page.waitForSelector('#statStrip', { timeout: 10000 });
     const r = await page.evaluate(() => {
       const tiles = [...document.querySelectorAll('#statStrip .st-tile')];
@@ -6206,6 +6207,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         real: [String(state.streak.days || 0), String(d.due), String(d.mature)],
       };
     });
+    await page.evaluate(() => { const tx = document.getElementById('tx368'); if (tx && tx.getAttribute('aria-expanded') === 'true') tx.click(); });   // as it was
     if (r.n !== 3) throw new Error('three tiles, got ' + r.n);
     if (r.keys.join() !== 'streak,due,known') throw new Error('tiles: ' + r.keys);
     if (r.shown.join() !== r.real.join())
@@ -8060,7 +8062,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       throw new Error('مَا فِي الدَّارِ: the frame ma is the negation, a particle: ' + r.maHouse);
     if (r.maManar !== 'noun')
       throw new Error('…and the Manar mawsula keeps its ism reading: ' + r.maManar);
-    if (r.fsBig !== '35.2px' || r.fsDef !== '27.2px')
+    if (r.fsBig !== '38.4px' || r.fsDef !== '30px')   // (v491-GOR) the four steps are 1.6 · 1.875 · 2.125 · 2.4 rem: the owner found the type small (they were 1.45 · 1.7 · 1.95 · 2.2)
       throw new Error('the Aa steps drive the one arSize state: ' + r.fsBig + '/' + r.fsDef);
     if (!/245, 237, 218/.test(r.bgSepia || ''))
       throw new Error('the sepia tint paints the story column: ' + r.bgSepia);
@@ -11696,7 +11698,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         supply,
         gfOk: !!gf, gfMin: gf ? gf.min : -1,
         comboCss: /\.combo\s*\{/.test(css),
-        pattern: /data:image\/svg/.test(getComputedStyle(document.querySelector('header.app')).backgroundImage),
+        pattern: (() => { const b = document.body, was = b.className, h = document.querySelector('header.app'), lv = h.dataset.lvlc; b.className = ''; h.dataset.lvlc = '1'; const ok = /data:image\/svg/.test(getComputedStyle(document.querySelector('header.app')).backgroundImage); b.className = was; if (lv) h.dataset.lvlc = lv; else delete h.dataset.lvlc; return ok; })(),   // (v491-ACL) the arabesque is the story's header; the library's wears the city of the day
         frame: /shart-frame/.test(frameHtml) && /sf-nukta/.test(frameHtml),
         doc6: Object.keys(ShartEngine.DOC).length === 6,
       };
@@ -18828,7 +18830,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const cache = {}; const bad = r.lines.filter(([f, ar]) => { const p = pathx.join('research/sources', pathx.basename(f)); if (!(p in cache)) cache[p] = fsx.existsSync(p) ? fsx.readFileSync(p, 'utf8') : null; return !cache[p] || !(cache[p].includes(ar) || cache[p].replace(/\s*\[print: [^\]]*\]/g, '').includes(ar)); });   // the transcriber's own «[print: …]» remarks in a source file are not the book's words
     if (r.lines.length < 20 || bad.length) throw new Error('every book line is a substring of its source file: ' + r.lines.length + ' lines, ' + bad.length + ' not: ' + J(bad.slice(0, 2)));
     if (r.steps !== 'read,collect,check,strong' || r.n !== 4 || !r.subHas || !/Günün kaidesi/.test(r.sub)) throw new Error('folded into «Pekiştir», four rows: ' + J([r.steps, r.sub]));
-    if (r.card3 !== r.cardNo || r.card3 > 640 || r.card1 > 640) throw new Error('the door pin: the first shelf card at ' + r.card3 + ' px (without the rule ' + r.cardNo + ', at level 1 ' + r.card1 + '; pin 640)');
+    if (r.card3 !== r.cardNo || r.card3 > 760 || r.card1 > 760) throw new Error('the door pin: the first shelf card at ' + r.card3 + ' px (without the rule ' + r.cardNo + ', at level 1 ' + r.card1 + '; pin 760)');   // (v491-GOR) 640 → 760: the shop window, itself the first story on the screen (v340 holds its own pin, 130 px), stands above; the rule of the day still costs nothing
     if (!r.sheet || !r.sheet.bq || !r.sheet.own || !r.sheet.title || !/\S/.test(r.sheet.cap) || !/aynen/.test(r.sheet.cap) || r.sheet.btns.join() !== 'Notu aç,Bir tur oyna') throw new Error('the rule card: ' + J(r.sheet));
     if (!/(شُذُورُ|تَصْرِيفُ|مَرَاحُ|قَوَاعِدُ)/.test(r.sheet.cap) || !/(ص \d+|satır \d+)/.test(r.sheet.cap)) throw new Error('book and page (or line): ' + r.sheet.cap);
     if (r.over) throw new Error('the rule card overflows 390 px');
@@ -21078,8 +21080,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.cnt !== 1 || r.stored !== 1 || !r.streak || r.lessonAfter !== null || !r.done2 || r.n0 !== '0/4' || r.n1 !== '1/4') throw new Error('a pass from the card counts in the day: ' + J([r.cnt, r.stored, r.streak, r.lessonAfter, r.done2, r.n0, r.n1]));
     if (!/مِنْ/.test(r.sub2 || '') || !/"id":"I-A02"/.test(r.key || '') || r.keyBytes > 120) throw new Error('the next unit after one is passed, stored small: ' + J([r.sub2, r.key, r.keyBytes]));
     if (r.cnt2 !== 1 || /مِنْ/.test(r.sub3 || '')) throw new Error('a pass outside the card does not count; the row moves on: ' + J([r.cnt2, r.sub3]));
-    const bad = r.shape.filter(x => x.rows !== 4 || x.card > 640 || x.card !== x.card0 || /izhar/.test(x.ids0) || x.h < 44 || x.over || !x.lbl);
-    if (bad.length || r.shape.find(x => x.lg === 'en').lbl === r.shape.find(x => x.lg === 'tr').lbl) throw new Error('the card at 390 px, three themes, tr and en (four rows, first shelf card ≤ 640 and where it sits without the course row): ' + J(bad.length ? bad : r.shape));
+    const bad = r.shape.filter(x => x.rows !== 4 || x.card > 760 /* (v491-GOR) under the shop window, as in v344 */ || x.card !== x.card0 || /izhar/.test(x.ids0) || x.h < 44 || x.over || !x.lbl);
+    if (bad.length || r.shape.find(x => x.lg === 'en').lbl === r.shape.find(x => x.lg === 'tr').lbl) throw new Error('the card at 390 px, three themes, tr and en (four rows, first shelf card ≤ 760 and where it sits without the course row): ' + J(bad.length ? bad : r.shape));
   });
   await check('v355-T — the Iẓhār row on the split copy: the door builds it from the stored title with every body held and reads no body; the tap waits for the story\'s body and then opens the unit', async () => {
     const fsx = require('fs'), pathx = require('path'), cp = require('child_process'), os = require('os'), http = require('http'), J = JSON.stringify;

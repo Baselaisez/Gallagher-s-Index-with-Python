@@ -24812,3 +24812,8 @@ Merged in this order: spd, dsa, sta, mod, eng, emb, fst (first wave); drs, ust w
 - **The code split measured again** (`tools/split_measure.js`): 493 KB before the first card → 476 KB (limit 480), core code 227 KB. The room is 4 KB: the next feature on the door must take something out first (the catalogue slice grew from 98 to 125 KB in this version).
 - **Sizes and colours**: `tools/contrast_check.py` refuses a written size under 12.9 px and white on a theme colour.
 - The models were fitted again on the merged engines (`gen_irab_model`, drills, chapter model, figures, noun, gate and rule fixtures, `ustad_votes.json`); 324 unit tests.
+- **GitHub's first whole run on the merge: 21 red.** Real faults: «← back to …» stood in the wide reader's one-line toolbar and pushed the way back to the library off the screen (it takes a line of its own now; fourteen of the reds were this one, followed by what
+  a story left open does to the next check); the pronoun map was wider than a phone; the card titles' upper marks were cut by 1 px; the governor fell under the first screen of a word sheet; the split page passed 600,000 characters (`pubsplit.py` drops the
+  indentation of the style sheets). Old measures renewed openly: the way to Games is the bar; the chosen level is the FIRST row; the first shelf card may stand at 760 px (v344, v355-T: 640 before the shop window); the four sizes are 1.6 · 1.875 · 2.125 · 2.4 rem;
+  the arabesque is the story's header only. The old welcome's twelve strings are on record in `content/inventory-accepted.jsonl`.
+- **A check that fails with a story open makes the next ones red** (the shared page): read the FIRST red of a shard, mend it, run again, before believing the others.

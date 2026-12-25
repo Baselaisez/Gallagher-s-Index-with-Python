@@ -283,6 +283,8 @@ if os.environ.get("QISSA_FONT_INLINE")!="1":
 # (v374-WEB) the hosted page without its stylesheets' comments (the design's notes: a sixth of the page's gzip); the rules are untouched
 if CODESPLIT:
     page=re.sub(r"(<style[^>]*>)(.*?)(</style>)",lambda m: m[1]+re.sub(r"[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n?",lambda c: "\n" if c[0].endswith("\n") else " ",m[2])+m[3],page,flags=re.S)
+# (v491) … and, in every split copy, without the indentation of their lines and the spaces about a rule's braces (the wave-150 floor: the page stays under 600,000 characters)
+page=re.sub(r"(<style[^>]*>)(.*?)(</style>)",lambda m: m[1]+re.sub(r";? \}","}",re.sub(r" \{ ","{",re.sub(r"\n\s+","\n",m[2])))+m[3],page,flags=re.S)
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
 names+=fonts   # (v491-DSA)

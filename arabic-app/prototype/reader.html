@@ -1623,6 +1623,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   table.conj.em359 td.em-tail { font-size: var(--t-sm); white-space: nowrap; color: var(--ink-soft); } table.conj.em359 .em-end { font-size: var(--t-md); color: var(--accent); }
   table.conj.em359 .em-ar { display: block; font-size: var(--ar-sm); color: var(--ink-soft); } table.conj.em359 th.person { white-space: normal; font-size: var(--t-xs); }
   table.conj.em359 td.em-tail { white-space: normal; } table.conj.em359.em-map td { font-size: var(--t-md); padding-inline: .15rem; } table.conj.em359.em-map th.em-kh { white-space: normal; } table.conj.em359 .em-m { display: block; font-size: var(--t-xs); color: var(--ink-soft); white-space: normal; }
+  @media (max-width: 480px) { table.conj.em359.em-map th.em-kh { font-size: .9rem; } table.conj.em359.em-map td, table.conj.em359.em-map th { padding-inline: 0; } table.conj.em359.em-map .em-go { padding-inline: .1rem; } }   /* six columns on a phone */
   table.conj.em359 th.em-kh { font-size: var(--ar-sm); font-family: var(--ar-font); font-weight: 600; }
   table.conj.em359 .em-hid { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
   table.conj.em359 .em-go { min-height: 44px; min-width: 44px; padding: 0 .3rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
@@ -2870,6 +2871,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .ch-pill[data-state="qdone"]::after { color: var(--accent); }
   .ch-pill[data-state="recalled"]::after { content: " ★"; color: var(--ok); }
   .vm-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s2) 0; }
+  @media (max-width: 480px) { .vm-row:has(> .vm-report) { flex-wrap: nowrap; } .vm-report { flex: none; } }   /* the mark and «report» stay one row, so that the governor is on the first screen */
   .vmark { display: inline-block; font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); padding: 2px var(--s2);
     border: 1px dashed var(--line); border-radius: var(--r-full); }
   .vmark.ok { color: var(--ok); border: 1px solid var(--ok); }
@@ -4101,7 +4103,7 @@ table.conj th[lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); letter-spa
 .pn491 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .pn491.in { opacity: 1; }
 #story.rows368 .cover.pt491::after { background: rgba(10, 14, 22, .08); }
-#story.rows368 .cd368 .t { flex: none; display: -webkit-box; height: auto; max-height: calc(4.2rem + 6px); padding: 5px 2px 1px; font: 700 1.375rem/2.1rem var(--ar-font); text-align: left; }
+#story.rows368 .cd368 .t { flex: none; display: -webkit-box; height: auto; max-height: calc(4.2rem + 9px); padding: 7px 2px 2px; font: 700 1.375rem/2.1rem var(--ar-font); text-align: left; }
 #story.rows368 .cd368.t2 .t { font-size: 1.25rem; line-height: 1.95rem; }
 #story.rows368 .cd368 .tt491 { flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; padding: 0 2px; font: 600 var(--t-md)/1.35 var(--ui-font); color: var(--ink); text-wrap: pretty; }
 #story.rows368 .cd368 .meta-row { flex: none; justify-content: flex-start; height: 1.375rem; margin: 2px 0 0; padding: 0 2px; }
@@ -4271,6 +4273,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
   body:not(.lib-mode) :is(.controls [aria-label="Tashkeel"], #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
   body:not(.lib-mode) nav.controls { justify-content: center; flex-wrap: nowrap; gap: .75rem; padding-block: .5rem; }
+  body:not(.lib-mode) nav.controls:has(#back380) { flex-wrap: wrap; }   /* «back to …» takes a line of its own: in one line it pushed the way back to the library off the screen */
   body:not(.lib-mode) nav.controls :is(.tbtn, .seg button) { min-height: var(--tap); white-space: nowrap; } body:not(.lib-mode) nav.controls .seg button { padding-inline: 1rem; } body:not(.lib-mode) #modeSeg .m-en { font-size: var(--t-sm); }
   #readCtrlBtn { display: inline-flex; align-items: center; min-width: var(--tap); justify-content: center; }
   body:not(.lib-mode) #story > .chapter-head:first-child, body:not(.lib-mode) #story > .ch-nav:first-child + .chapter-head { margin-top: 1rem; }
