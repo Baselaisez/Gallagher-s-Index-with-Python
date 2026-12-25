@@ -231,7 +231,7 @@ def main():
         toks = sn.get("tokens", [])
         for ti, t in enumerate(toks):
             e = gl.get(pkg, {}).get(t.get("lex") or "")
-            if not e or e.get("pos") != "verb" or e.get("form") != "I": continue
+            if not e or t.get("lahn") or e.get("pos") != "verb" or e.get("form") != "I": continue
             root = tuple((e.get("root") or "").split())
             if len(root) != 3 or root[1] in "وي" and root[2] not in "وي" or root[1] == root[2]: continue   # hollow and geminate: their vowels hide
             w = (t.get("surface") or {}).get("full") or ""

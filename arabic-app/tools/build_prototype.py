@@ -107,7 +107,7 @@ def build_story(pkg: Path, irab_tr=None):
                 if tok.get("pos"):
                     t["pos"] = tok["pos"]
                 for key in ("grammar", "punctAfter", "quoteBefore", "quoteAfter",
-                            "irab", "phrase"):
+                            "irab", "phrase", "lahn", "lahnNote"):   # (v491-STA) lahn: a mistake the text quotes on purpose
                     if tok.get(key):
                         t[key] = tok[key]
                 if t.get("irab") and t["irab"].get("en") and not t["irab"].get("tr"):
@@ -210,6 +210,8 @@ def build_grammar(grammar_dir: Path):
                              "why": bilingual(m.get("why"))}
                             for m in g.get("commonMistakes", [])]
         # The dependency links the atlas draws — ids only, resolved in the reader.
+        if g.get("tales"):   # (v491-STA) the stories whose point is this rule
+            note["tales"] = list(g["tales"])
         if g.get("relatedNotes"):
             note["related"] = list(g["relatedNotes"])
         # (v359-E) the Amthila notes' tables — engine-made cells, re-derived by the smoke check «v359»; pubsplit moves them to the grammar slice

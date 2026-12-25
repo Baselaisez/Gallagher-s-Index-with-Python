@@ -12,6 +12,7 @@ import os
 import sys
 import unittest
 
+from qissa_core.core_grammar.nahw.istilah import Istilah
 from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
 from qissa_core.core_grammar.nahw.oracle import GivenOracle
 from qissa_core.core_grammar.nahw.text import strip_ar
@@ -299,6 +300,19 @@ class TestTheDoorAndTheRefusals(unittest.TestCase):
         self.assertEqual([s["id"] for s in by_arrival([new, old])], ["b", "a"])
         same = [{"id": "a"}, old]
         self.assertIs(by_arrival(same), same)
+
+    def test_a_later_story_does_not_outvote_the_older_ones(self):
+        def story(i, day, lex, lemma, root, mudari):
+            return {"id": i, "published": day, "glossary": {lex: {"lemma": lemma, "root": root, "pos": "verb", "form": "II"}}, "morph": {lex: {"mudari": [mudari]}},
+                    "chapters": [{"sentences": [{"tokens": [{"lex": lex}]}]}]}
+        lose, waste = ("adaa", "أَضَاعَ", "ض ي ع", "يُضِيعُ"), ("dayyaa", "ضَيَّعَ", "ض ي ع", "يُضَيِّعُ")
+        old = [story("a", "2026-07-10", *lose), story("b", "2026-07-10", *waste)]
+        for day, lemma in (("2026-12-24", "ضَيَّعَ"), ("2026-12-25", "أَضَاعَ")):              # one story more, counted and not counted
+            ix = VerbIndex.from_stories(old + [story("c", day, *waste)], NounLexicon.from_stories(old, Istilah.load()), MostRecitedFirst())
+            self.assertEqual(ix.lookup("يضيع").lemma, lemma, day)
+        alone = VerbIndex.from_stories([story("c", "2026-12-25", *waste)], NounLexicon.from_stories(old, Istilah.load()), MostRecitedFirst())
+        self.assertEqual(alone.lookup("يضيع").lemma, "ضَيَّعَ")                              # a word no older story has is the later one's
+        self.assertLess(alone.weight.lexemes["dayyaa"], 1)
 
     def test_the_passive_and_its_object(self):
         ix = index({"kataba": ("كَتَبَ", "ك ت ب", {"mazi": ["كَتَبَ"], "majhulMudari": "يُكْتَبُ"}, 1), "ata": ("أَعْطَى", "ع ط و", {"mazi": ["أَعْطَى"], "majhulMudari": "يُعْطَى"}, 1)})

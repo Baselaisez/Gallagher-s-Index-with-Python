@@ -1,0 +1,63 @@
+{
+ "tag": "sta491",
+ "wave": "v491-STA",
+ "date": "2026-12-25",
+ "note": "The eight received tales of the quoted mistake and al-Qudūrī's chapter on the prayer of the sick. tools/grammar_audit.js over the whole shelf of 274 texts, and the same tool over v490's own page of 265: 1,479 contradictions against 1,474. The 1,474 of the older texts are the same ones, key for key: none new, none gone. The five new ones stand in the new tales, all judged by the line, E = the engine is wrong. No quoted mistake is among them: the audits pass over a marked word. Judged by the writer's side, not by a scholar.",
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "uyun-ziyad-wa-al-mirath:1:s3:4",
+   "pkg": "uyun-ziyad-wa-al-mirath",
+   "ch": "1",
+   "sen": "s3",
+   "word": "ضَيَّعْتَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«مَا ضَيَّعْتَ مِنْ نَفْسِكَ أَكْثَرُ»: «مَا» is the relative and the mubtadaʾ, the verb its ṣila with the returning pronoun dropped (ضَيَّعْتَهُ), «أَكْثَرُ» the khabar. The engine passes over the opening of the speech and describes «زِيَادٌ»."
+  },
+  {
+   "engine": "sign",
+   "key": "adhkiya-al-asmai-wa-al-qirba:1:s3:12",
+   "pkg": "adhkiya-al-asmai-wa-al-qirba",
+   "ch": "1",
+   "sen": "s3",
+   "word": "بِفِيهَا",
+   "verdict": "E",
+   "cite": null,
+   "why": "«بِفِيهَا» is one of the five nouns, in jarr with the yāʾ; the tale is about that. The engine takes «فِي» for a manqūṣ with a pronoun and asks for a kasra."
+  },
+  {
+   "engine": "case",
+   "key": "adhkiya-al-asmai-wa-al-qirba:1:s1:3",
+   "pkg": "adhkiya-al-asmai-wa-al-qirba",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بَيْنَا",
+   "verdict": "E",
+   "cite": null,
+   "why": "«بَيْنَا» is the ẓarf of time before a clause, built on the sukūn; the engine reads a noun with tanwīn («بَيْنًا»)."
+  },
+  {
+   "engine": "case",
+   "key": "iqd-shurayh-wa-al-mirath:1:s1:3",
+   "pkg": "iqd-shurayh-wa-al-mirath",
+   "ch": "1",
+   "sen": "s1",
+   "word": "لِشُرَيْحٍ",
+   "verdict": "E",
+   "cite": null,
+   "why": "The speech begins at «مَا تَقُولُ»; the engine annexes «شُرَيْح» to «مَا» and drops the tanwīn of the name."
+  },
+  {
+   "engine": "taalluq",
+   "key": "iqd-al-shabi-wa-al-hajjaj:1:s8:9",
+   "pkg": "iqd-al-shabi-wa-al-hajjaj",
+   "ch": "1",
+   "sen": "s8",
+   "word": "قَبْلَهُ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«بِفَضْلِ الْقَوْلِ قَبْلَهُ»: what came before him is the speaking, so the ẓarf belongs to the maṣdar beside it; the engine takes it back to «الْمُسْتَطِيلِ»."
+  }
+ ]
+}

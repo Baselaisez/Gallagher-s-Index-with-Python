@@ -241,6 +241,10 @@ def segment_skeleton(text: str) -> str:
     return text
 
 
+LAHN_MAX = 160
+LAHN_LINE = re.compile("(?:لَحْنٌ|لَفْظٌ مَوْضُوعٌ) مَحْكِيٌّ")
+
+
 def check_token(tok: dict, where: str, glossary: dict, grammar_ids: set,
                 rep: Report, stats: dict):
     surface = tok.get("surface")
@@ -283,6 +287,21 @@ def check_token(tok: dict, where: str, glossary: dict, grammar_ids: set,
             stats["used_lex"].add(slex)
         if not seg.get("form"):
             rep.error(f"{where}: segment missing 'form'")
+
+    # (v491-STA) a mistake the text quotes on purpose: `lahn` is true or absent, one short line names the right form, and the iʿrāb line says that the word is quoted
+    ar_line = (tok.get("irab") or {}).get("ar") or ""
+    if "lahn" in tok or "lahnNote" in tok:
+        note = tok.get("lahnNote")
+        if tok.get("lahn") is not True:
+            rep.error(f"{where}: 'lahn' must be true where it stands (and 'lahnNote' needs it)")
+        if not isinstance(note, dict) or any(not isinstance(note.get(k), str) or not note[k].strip() for k in ("ar", "en", "tr")):
+            rep.error(f"{where}: a quoted mistake needs 'lahnNote' with 'ar', 'en' and 'tr' (the right form, in one short line)")
+        elif any(len(note[k]) > LAHN_MAX or "\n" in note[k] for k in ("ar", "en", "tr")):
+            rep.error(f"{where}: 'lahnNote' is one line of at most {LAHN_MAX} characters")
+        if not LAHN_LINE.match(ar_line):
+            rep.error(f"{where}: the i'rab line of a quoted mistake must begin with «لَحْنٌ مَحْكِيٌّ» (a made-up word: «لَفْظٌ مَوْضُوعٌ مَحْكِيٌّ»)")
+    elif LAHN_LINE.match(ar_line):
+        rep.error(f"{where}: the i'rab line calls '{full}' a quoted mistake, but the token has no 'lahn': true")
 
     phrase = tok.get("phrase")
     if phrase:
@@ -611,6 +630,13 @@ def check_grammar_notes(grammar_dir: Path, rep: Report) -> set:
         title = note.get("title", {})
         if "ar" not in title or "en" not in title:
             rep.error(f"{path.name}: title must contain 'ar' and 'en'")
+        # (v491-STA) the stories whose point is this rule: each is on the shelf and has a word whose first link is this note, so tale and note open each other
+        for sid in note.get("tales", []):
+            files = sorted((grammar_dir.parent / "samples" / str(sid) / "chapters").glob("*.json"))
+            if not files:
+                rep.error(f"{path.name}: tales names '{sid}', which is no package")
+            elif not any((t.get("grammar") or [None])[0] == nid for f in files for s in (load_json(f, rep) or {}).get("sentences", []) for t in s.get("tokens", [])):
+                rep.error(f"{path.name}: the tale '{sid}' has no word whose first grammar link is '{nid}'")
         # The madrasah "edat" test: which interrogative the word answers. Both
         # languages are required and both must be non-empty — a half-translated
         # question test is worse than none, because the reader is told to ask a

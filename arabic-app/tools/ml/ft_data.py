@@ -69,6 +69,7 @@ import argparse, collections, glob, hashlib, json, os, pathlib, random, re, subp
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "ml"))
+sys.path.insert(0, str(ROOT)); from qissa_core.lahn491 import any_in as lahn491   # (v491-STA) a sentence that quotes a mistake on purpose teaches it: it stays out
 import tk369 as T
 import tashkil_common as C
 import ft_iarab372 as I372   # (v372-DATA) the classical iʿrāb corpora: sources, licences, the hashed wall of the locked ḥadīth test
@@ -371,7 +372,8 @@ def shelf_sentences():
     for p in pk:
         for cf in sorted((p / "chapters").glob("*.json"), key=lambda x: (len(x.stem), x.stem)):
             ch = json.loads(cf.read_text(encoding="utf-8"))
-            for sen in ch.get("sentences", []): yield p.name, "%s:%s:%s" % (p.name, cf.stem, sen.get("id")), sen.get("tokens", [])
+            for sen in ch.get("sentences", []):
+                if not lahn491(sen): yield p.name, "%s:%s:%s" % (p.name, cf.stem, sen.get("id")), sen.get("tokens", [])
 
 
 def page_roles(lines, work):

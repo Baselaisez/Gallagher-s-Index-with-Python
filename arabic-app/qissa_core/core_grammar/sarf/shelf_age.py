@@ -4,6 +4,9 @@ A word that several lexemes own went to the first story of the ALPHABET: one new
 older stories hold («يصح» went from صَحَّ to صَاحَ, «نهب» from نَهَبَ to وَهَبَ). The indexes walk the shelf in the order it arrived: the stories published
 up to ``BASE`` as before, by name, and every later day's behind them. A new story adds its words and takes none.
 
+HOW OFTEN the shelf tells a verb and writes a word is counted the same way (v491-STA; ``vote`` and ``told``): on the stories published up to ``COUNTED``. A later story
+counts only for what no older one has, and then for next to nothing. One tale with «ضَيَّعْتَ» had turned six older «يُضِيعُ» into «يُضَيِّعُ».
+
 ``published`` stands in every manifest. A shelf with no later story comes back as it was given (the same object), so no older run changes.
 """
 
@@ -12,6 +15,7 @@ from __future__ import annotations
 from typing import Any, List, Mapping, Sequence
 
 BASE = "2026-12-23"
+COUNTED = "2026-12-24"
 
 
 def arrival_day(story: Mapping[str, Any]) -> str:
@@ -26,4 +30,14 @@ def by_arrival(stories: Sequence[Mapping[str, Any]]) -> Sequence[Mapping[str, An
     return out
 
 
-__all__ = ["BASE", "arrival_day", "by_arrival"]
+def vote(story: Mapping[str, Any]) -> float:
+    """What one story adds to a count: 1, or next to nothing when it came after ``COUNTED``."""
+    return 1 / 1024 if str(story.get("published") or "") > COUNTED else 1
+
+
+def told(n: float) -> float:
+    """The count itself: where an older story speaks, the later ones are left out."""
+    return int(n) if n >= 1 else n
+
+
+__all__ = ["BASE", "COUNTED", "arrival_day", "by_arrival", "told", "vote"]

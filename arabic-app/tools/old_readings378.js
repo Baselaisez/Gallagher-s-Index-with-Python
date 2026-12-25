@@ -38,7 +38,7 @@ function child(which, sample, part) {
   const f = function () { const I = JSON.parse(__in378), S = new Set(I.old), nf = x => String(x || '').normalize('NFC'), H = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return h >>> 0; };
     if (I.which === 'old') { const keep = STORIES.filter(s => S.has(s.id)); STORIES.splice(0, STORIES.length, ...keep); }   /* before any index is built */
     const out = [], known = {}, n = STORIES.length; let k = 0; const KN = new Set(I.known.map(x => x.replace(/:\d+$/, '')));
-    for (const st of STORIES) { if (!S.has(st.id)) continue; for (const ch of st.chapters) for (const s of ch.sentences) { const key = st.id + ':' + ch.n + ':' + s.id;
+    for (const st of STORIES) { if (!S.has(st.id)) continue; for (const ch of st.chapters) for (const s of ch.sentences) { if (Lahn491.any(s)) continue; const key = st.id + ':' + ch.n + ':' + s.id;
       if (KN.has(key)) { let w = []; try { w = DabtEngine.vowel(s.tokens.map(t => stripAr(nf(t.s.full)) + (t.punctAfter || '')).join(' '), 'full').words || []; } catch (e) {} for (const a of I.known) if (a.replace(/:\d+$/, '') === key) known[a] = [nf((w[+a.split(':').pop()] || {}).out), nf((s.tokens[+a.split(':').pop()] || { s: {} }).s.full)]; }
       if (I.sample > 1 ? H(key) % I.sample : k++ % I.n !== I.i) continue;
       const T = s.tokens.map(t => stripAr(nf(t.s.full)) + (t.punctAfter || '')).join(' '); let R = [], V = [];

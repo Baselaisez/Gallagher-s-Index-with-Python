@@ -107,7 +107,7 @@ class MemoryStore:
             for sentence in doc.get("sentences", []):
                 for tok in sentence.get("tokens", []):
                     e = entries.get(tok.get("lex"))
-                    if not isinstance(e, dict) or tok.get("lex") in verbs or tok.get("segments") or not e.get("root"):
+                    if not isinstance(e, dict) or tok.get("lex") in verbs or tok.get("segments") or tok.get("lahn") or not e.get("root"):
                         continue
                     if "prop" in str(e.get("pos", "")) or "name" in str(e.get("pos", "")):
                         continue

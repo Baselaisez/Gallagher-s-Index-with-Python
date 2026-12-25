@@ -52,7 +52,9 @@ SLUGS376 = ("kitab-al-luqata", "kitab-al-mawat", "kitab-al-sawm-al-hilal", "kita
             # stage four: al-Mukhtār itself, the matn, for the student's first authority text
             "fiqh-mukhtar-al-tarawih", "fiqh-mukhtar-al-sawm", "fiqh-mukhtar-al-akl", "fiqh-mukhtar-al-adhan", "fiqh-mukhtar-al-miyah",
             # stage five: three contracts of trust in the matn of al-Mukhtār
-            "fiqh-mukhtar-al-luqata", "fiqh-mukhtar-al-ariya", "fiqh-mukhtar-al-wadia")
+            "fiqh-mukhtar-al-luqata", "fiqh-mukhtar-al-ariya", "fiqh-mukhtar-al-wadia",
+            # stage six (v491-STA): the prayer of the sick, al-Qudūrī; its script sets its own date
+            "kitab-al-salat-al-marid")
 PUBLISHED = "2026-12-23"
 
 _src = inspect.getsource(_kc.finish).replace('p.startswith("khasais-")', "p in SLUGS376").replace("Khaṣāʾiṣ reading", "v376-FQH package")
@@ -101,7 +103,7 @@ def guard(slug, CHAPS, fix=()):
     return len(src), ours, spelt, changed
 
 WORDS5 = {"fiqh-mukhtar-al-tarawih", "fiqh-mukhtar-al-sawm", "fiqh-mukhtar-al-akl", "fiqh-mukhtar-al-adhan", "fiqh-mukhtar-al-miyah",
-          "fiqh-mukhtar-al-luqata", "fiqh-mukhtar-al-ariya", "fiqh-mukhtar-al-wadia"}
+          "fiqh-mukhtar-al-luqata", "fiqh-mukhtar-al-ariya", "fiqh-mukhtar-al-wadia", "kitab-al-salat-al-marid"}
 def words5(x):
     """The shared kit's English says «conjoined to the word before to «X»» and «An adjective (naʿt) «X»»; and «لِلصَّلَوَاتِ» names its noun «وَلصَّلَوَاتِ».
     The new packages say it rightly; the older ones (61 packages) are not touched here: their iʿrāb text is guarded."""

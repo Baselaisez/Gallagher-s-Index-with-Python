@@ -284,6 +284,8 @@ class NounLexicon:
         gl = story.get("glossary") or {}
         for lex in gl:
             e = gl[lex]
+            if isinstance(e, Mapping) and e.get("lahn"):   # (v491-STA) a word made up for a joke is no word of the language
+                continue
             self._homograph(e)
             if not _js_truthy(e) or not _js_truthy(e.get("gloss")):
                 continue

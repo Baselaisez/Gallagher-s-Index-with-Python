@@ -55,7 +55,7 @@ const SENT = keys => keys.map(([a, c, d]) => {
   await page.waitForFunction(() => typeof window.__qissaBootedAt === 'number' && typeof STORIES !== 'undefined' && STORIES.length > 10, null, { timeout: 600000 });
   page.setDefaultTimeout(0);
   if (arg('--alama')) { console.log(await page.evaluate(() => JSON.stringify(AlamaEngine.write('كِتَابٌ', 'nasb', {})))); await browser.close(); return; }
-  let keys = await page.evaluate(() => { const k = []; STORIES.forEach((st, a) => st.chapters.forEach((ch, c) => ch.sentences.forEach((s, d) => k.push([a, c, d, st.id + ':' + ch.n + ':' + s.id])))); return k; });
+  let keys = await page.evaluate(() => { const k = []; STORIES.forEach((st, a) => st.chapters.forEach((ch, c) => ch.sentences.forEach((s, d) => { if (!Lahn491.any(s)) k.push([a, c, d, st.id + ':' + ch.n + ':' + s.id]); }))); return k; });
   keys = keys.filter(k => !have.has(k[3])); if (arg('--limit')) { const n = +arg('--limit'), step = Math.max(1, Math.floor(keys.length / n)); keys = keys.filter((_, i) => i % step === 0).slice(0, n); }
   console.log(`edu_facts: ${keys.length} sentences to run (${have.size} already in ${out})`); const t0 = Date.now();
   for (let x = 0; x < keys.length; x += 50) { const lines = await page.evaluate(SENT, keys.slice(x, x + 50).map(k => k.slice(0, 3)));

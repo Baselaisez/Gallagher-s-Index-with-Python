@@ -3847,6 +3847,101 @@
    "verdict": "E",
    "why": "«أَلَا لَا يَجْهَلَنْ أَحَدٌ»: the light nūn of emphasis, so the verb is built on the fatḥa; the engine sees the verb now, but gives it the jazm of «لَا» (before v490 it read a noun).",
    "by": "v490-RUL"
+  },
+  {
+   "engine": "case371",
+   "key": "adhkiya-al-asmai-wa-al-qirba:1:s2:0",
+   "pkg": "adhkiya-al-asmai-wa-al-qirba",
+   "ch": "1",
+   "sen": "s2",
+   "tok": 0,
+   "word": "إِذَا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "K",
+   "verdict": "C",
+   "why": "«إِذَا» of surprise: a letter for al-Akhfash, a ẓarf of place for al-Mubarrad, of time for al-Zajjāj (Mughnī); the line names the letter (or both), the claim the built ẓarf",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 898,
+    "ar": "وَهِي حرف عِنْد الْأَخْفَش ويرجحه قَوْلهم خرجت فَإِذا إِن زيدا بِالْبَابِ كسر إِن لِأَن إِن لَا يعْمل مَا بعْدهَا فِيمَا قبلهَا وظرف مَكَان عِنْد الْمبرد وظرف زمَان عِنْد الزّجاج وَاخْتَارَ الأول ابْن مَالك وَالثَّانِي ابْن عُصْفُور وَالثَّ"
+   },
+   "by": "v491-STA"
+  },
+  {
+   "engine": "case371",
+   "key": "adhkiya-al-asmai-wa-al-qirba:1:s3:11",
+   "pkg": "adhkiya-al-asmai-wa-al-qirba",
+   "ch": "1",
+   "sen": "s3",
+   "tok": 11,
+   "word": "بِفِيهَا",
+   "engineClaim": "mabni",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "One of the five nouns behind the jarr letter, in jarr with the yāʾ; the engine reads the letter «فِي» with its pronoun.",
+   "by": "v491-STA"
+  },
+  {
+   "engine": "case371",
+   "key": "iqd-al-shabi-wa-al-hajjaj:1:s7:2",
+   "pkg": "iqd-al-shabi-wa-al-hajjaj",
+   "ch": "1",
+   "sen": "s7",
+   "tok": 2,
+   "word": "لِيَلْحَنَ",
+   "engineClaim": "nasb",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "The claim (naṣb by the hidden «أَنْ» after the lām of denial) and the line agree; the reader of the line stops at «حَرْفُ جَرٍّ», which is said of the lām.",
+   "by": "v491-STA"
+  },
+  {
+   "engine": "case371",
+   "key": "iqd-al-shabi-wa-al-hajjaj:1:s7:4",
+   "pkg": "iqd-al-shabi-wa-al-hajjaj",
+   "ch": "1",
+   "sen": "s7",
+   "tok": 4,
+   "word": "فَأُعْرِبَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "A present of the first person joined to «يَلْحَنَ» in naṣb; the engine sees a passive past «أُعْرِبَ» in the same letters and vowels.",
+   "by": "v491-STA"
+  },
+  {
+   "engine": "case371",
+   "key": "iqd-shurayh-wa-al-mirath:1:s5:3",
+   "pkg": "iqd-shurayh-wa-al-mirath",
+   "ch": "1",
+   "sen": "s5",
+   "tok": 3,
+   "word": "فَمَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«فَمَا أَصْنَعُ»: a question, so «مَا» is the noun of asking and the object put first; the engine calls it the letter of denial.",
+   "by": "v491-STA"
+  },
+  {
+   "engine": "case371",
+   "key": "kitab-al-salat-al-marid:3:s3:4",
+   "pkg": "kitab-al-salat-al-marid",
+   "ch": "3",
+   "sen": "s3",
+   "tok": 4,
+   "word": "قَدَرَ",
+   "engineClaim": "nasb",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«ثُمَّ قَدَرَ عَلَى الرُّكُوعِ»: a past verb; the engine reads the noun «قَدَر» joined to what stands before it.",
+   "by": "v491-STA"
   }
  ],
  "corrected_other": [
@@ -4412,5 +4507,11 @@
   "by": "v490-RUL",
   "date": "2026-12-24",
   "note": "Ten disagreements that came when Kalima376 (al-Mufaṣṣal, al-Mumtiʿ) read a verb where a noun had been read: three where the authored line is wrong (listed for the hoca, not edited), seven where the engine still errs or a quoted form is weighed. Thirteen more were faults of the new rules and are mended."
+ },
+ "v491": {
+  "by": "v491-STA",
+  "date": "2026-12-25",
+  "added": 6,
+  "note": "The nine new texts bring six disagreements (1,237 listed on the shelf of 274 texts), one «إِذَا» of surprise (K) and five E. No older text brings a new one."
  }
 }

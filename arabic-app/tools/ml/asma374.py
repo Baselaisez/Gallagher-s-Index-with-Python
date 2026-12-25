@@ -40,6 +40,7 @@ def build():
     for f in sorted(glob.glob(str(ROOT / "content/samples/*/chapters/*.json"))):
         for s in json.loads(pathlib.Path(f).read_text(encoding="utf-8")).get("sentences", []):
             for t in s.get("tokens", []):
+                if t.get("lahn"): continue   # (v491-STA) a mistake quoted on purpose is no form of the word
                 W = X.words((t.get("surface") or {}).get("full") or "")
                 if len(W) != 1: continue
                 w = W[0]; pre, n = split(w); st = stem(n); b = X.bare(w); forms[b].add(X.norm(w))

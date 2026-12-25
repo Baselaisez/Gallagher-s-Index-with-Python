@@ -23933,6 +23933,20 @@ day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rul
   The order pin 3229/1182/1 → 3248/1186/1 (branch 3171/1171/1 → 3190/1175/1). Audit: 6 records, all E: a verb joined by «ف» to the condition («فَإِنْ آجَرَهَا فَهَلَكَتْ ضَمِنَ») taken for its answer.
 - **The hoca's sheet**: `research/fiqh-hoca-v376.md` (Turkish). Of the first 47 rows 27 are closed with book and page, 6 are for information, 14 wait; rows 48–52 come from the eight new texts. Old numbers are kept.
 
+## v491-STA — eight received jokes where one vowel is the point, and the prayer of the sick (2026-12-24)
+- **A mistake quoted on purpose.** The tales quote wrong endings («بِدِرْهَمَانِ», «إِنَّ أَبِينَا هَلَكَ»). Such a token carries `lahn: true` and `lahnNote: {ar, en, tr}` with the right form; its iʿrāb line opens with «لَحْنٌ مَحْكِيٌّ» (a made-up word: «لَفْظٌ مَوْضُوعٌ مَحْكِيٌّ»).
+  The word is NEVER put right in the text. `tools/validate_content.py` wants all three together. The page draws a dotted line under the word and says so first in its sheet.
+- **One predicate: `Lahn491.quoted(sen, i)`**, twin `qissa_core/lahn491.py`. Asked by `GamePool` (every pool), `Pick376.round`, `clozeItems`, `tahlilSentences`, the chapter questions, Slip378, Build378, Place378; by the word and noun indexes, the case and order audits, the exports for training and the shelf typed
+  bare. A question about one word is dropped when that word is marked, a question about a whole sentence when the sentence holds one. **A new drawer of questions, index or audit must ask it too.** «v491-STA guard» walks every generator, then plants marked words and must turn red.
+- **The tales**, on the shelf «akhbār» (sentences / words, measured index → level): Ibn al-Jawzī `adhkiya-al-asmai-wa-al-qirba` 4/38 3.61 L4, `hamqa-al-qassab-wa-al-nahwi` 3/17 2.62 L3, `hamqa-abu-alqama-wa-al-tabib` 7/48 3.61 L4; Ibn ʿAbd Rabbih `iqd-shurayh-wa-al-mirath` 5/27 1.87 L2 (the first
+  received tale that measures at 2), `iqd-al-shabi-wa-al-hajjaj` 9/52 2.99 L3, `iqd-abu-bakr-wa-bai-al-thawb` 4/28 2.58 L3; Ibn Qutayba `uyun-al-arabi-fi-al-suq` 4/15 3.01 L3, `uyun-ziyad-wa-al-mirath` 3/27 3.75 L4. Jokes about grammar on the shelf: 1 → 9. 11 marked words in five tales.
+  Letters corrected: 0. Printed vowels changed: 1 («فوهاً» → «فُوهَا», a muḍāf). Books and pages: `research/sources/README.md`, list `research/stories491.json`. Kit `nukat491_common.py`: `finish()` refuses a letter that is not the source file's. Edit the author scripts, not the JSON.
+- **Tale and note open each other**: a note's `tales` list (five-nouns, al-muthanna, inna-wa-akhawatuha, al-fasl-wa-al-wasl, afal-khamsa, maful-bihi) draws the button, and the tale's words name the note.
+- **The chapter** `kitab-al-salat-al-marid` (al-Qudūrī p. 36, 13 sentences, 139 words, 4.44 L4), kit `fiqh376_common.py`. Two misprints corrected on al-Jawhara 1:80 and al-Lubāb 1:100 («رجله» → «رِجْلَيْهِ», «بعينه» → «بِعَيْنَيْهِ»). A sentence that both commentaries have and this print has not
+  («ومن صلى قاعدا … بنى على صلاته قائما») is named in the note, not added. Seventh map in `content/masala_map.json` (25 entries); the id must stand in `tools/authoring/build_masala_map.py` AND in `MASALA_IDS378`.
+- **Covers**: skinmouth, unevenscale, twosacks, cleaverblock, marketrow, emptychest, robepeg, thymebowl, sickbed: 7,955 B. The files were at 195,897 of 196,000, so both limits went up by 16,000 (212,000 files, 233,000 page), for this wave and the next: what is left is the next wave's.
+- **For the hoca**: `research/hoca-nukat-sta491.md`, 24 points; first the report on Abū Bakr, which has no chain.
+
 ## v376-LLM — the first educational language model, ready to train; exercises and a hint ladder whose facts the engines confirm (2026-12-23)
 
 **Nothing here is in the app, and no weights are in the repository.** The page is unchanged.
