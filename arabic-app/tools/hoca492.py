@@ -2,7 +2,7 @@
 """v492-KAY — a hoca reads a story: the sheet he reads from, and the place his answer is kept.
 
     python3 tools/hoca492.py sheet ID [ID …] --out DIR     a printable sheet for each story: every sentence, every word with its iʿrāb, a box to tick, room to write
-    python3 tools/hoca492.py enter ID --hash H --name NAME --date YYYY-MM-DD     his answer, from the signed sheet (H stands on it)
+    python3 tools/hoca492.py enter ID --hash H --name NAME --date YYYY-MM-DD [--hide-name]     his answer, from the signed sheet (H stands on it)
     python3 tools/hoca492.py check          every entry: does it still hold?
 
 An entry says «read», never an ijāza. It holds the fingerprint of the chapters, the glossary, the verb tables and the title; `sealed()` gives an entry only while the
@@ -115,11 +115,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest="do", required=True)
     a = sub.add_parser("sheet"); a.add_argument("id", nargs="+"); a.add_argument("--out", required=True)
     b = sub.add_parser("enter"); b.add_argument("id"); [b.add_argument(x, required=True) for x in ("--hash", "--name", "--date")]
+    b.add_argument("--hide-name", action="store_true", help="he ticked «hayır» at «Uygulamada adım yazılsın»: the app says only that a hoca has read it")
     sub.add_parser("check"); o = ap.parse_args()
     if o.do == "sheet":
         for i in o.id: sheet(i, Path(o.out))
     elif o.do == "enter":
-        pkg = folder(o.id); fp = fingerprint(pkg); e = {"id": json.loads((pkg / "manifest.json").read_text(encoding="utf-8"))["id"], "hash": o.hash.strip().lower(), "name": o.name.strip(), "date": o.date}
+        pkg = folder(o.id); fp = fingerprint(pkg); e = {"id": json.loads((pkg / "manifest.json").read_text(encoding="utf-8"))["id"], "hash": o.hash.strip().lower(), "name": o.name.strip(), "date": o.date, **({"show": False} if o.hide_name else {})}
         why = good(e) or ("" if e["hash"] == fp else f"the sheet was printed from another text (it says {e['hash']}, the text is {fp} now): print a new sheet")
         if why: sys.exit(f"hoca492: not entered: {why}")
         d = json.loads(FILE.read_text(encoding="utf-8")); d["entries"] = [x for x in d["entries"] if not (x["id"] == e["id"] and x["hash"] == fp)] + [e]

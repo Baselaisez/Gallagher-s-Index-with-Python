@@ -116,10 +116,11 @@ def about(sid, attribution, D, seal=None):
     line, rows = {}, {}
     for l in LANGS:
         T = D["texts"][l]; work = s.get("line_" + l) or w.get(l, ""); page = s.get("p_" + l, "")
+        short = page.split(",")[0] + {"tr": " ve başka yerler", "en": " and elsewhere"}[l] if s.get("w") == "kuran" and page.count(",") >= 2 else page   # the line under the title; the six lines name every place
         by, ed = s.get("by_" + l) or w.get("by_" + l, ""), s.get("ed_" + l) or w.get("ed_" + l, "")
         read = seal_line(D, seal, l) if seal else T["wait"]
-        line[l] = " · ".join(x for x in (T["kind"][s["k"]].upper() if l == "en" else T["kind"][s["k"]].replace("i", "İ").upper(), ", ".join(x for x in (work, page) if x), read) if x)
-        rows[l] = [work, by, "; ".join(x for x in (ed, page) if x), T["c"][s["c"]], T["v"][s["v"]], T["seal"].format(name=seal["name"], date=day(seal["date"], l)) if seal else T["unread"]]
+        line[l] = " · ".join(x for x in (T["kind"][s["k"]].upper() if l == "en" else T["kind"][s["k"]].replace("i", "İ").upper(), ", ".join(x for x in (work, short) if x), read) if x)
+        rows[l] = [work, by, "; ".join(x for x in (ed, page) if x), T["c"][s["c"]], T["v"][s["v"]], (T["seal"].format(name=seal["name"], date=day(seal["date"], l)) if seal.get("show", True) else read + ".") if seal else T["unread"]]
         note = s.get("note_" + l)
         raw = note if note else attribution.get(l, "")
         out[l] = reader_note(raw, l, s.get("fix_" + l, ()))
