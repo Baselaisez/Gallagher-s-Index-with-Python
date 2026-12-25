@@ -3007,3 +3007,68 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **The owner since the last entry:** no message. He was told not to run the deploy form yet.
 
 **Waiting on people.** Owner: which ideas for v492; written leave for Qaṣaṣ al-nabiyyīn; the look; the lessons' decisions; `edu2_sonuc.zip`. After green: the same commit to the dev branch, green there, then the deploy table to him.
+## 2026-12-25 14:34 UTC — v491 green on `v491` and on the development branch, ready for the owner's deploy; v492's seven engineers near their end
+
+- The owner, ~12:26 UTC: «Ok. Nadwi is not problem put it. Apply all 11 you have suggested. Also I want neden section for each words i'rab section … all i'rab matris of awamil shapes has to be included in the neden section. Keep developing (with speed and optimisation)». Read as: all twelve ranked ideas (the list had 12), al-Nadwī stays, «Neden?» in whole sentences with the matrix of shapes. Round v492 started ~12:32: workflow v492-wave-1, seven engineers (ned, ilk, diz, fil, thl, kay, hiz 492) and two checkers, briefs in scratchpad/v492. Second wave: word card, Emsile road, first book, voice. Thirteen merged clean worktrees removed (branches kept).
+- v491's branch at 3066c767 was red twice on GitHub (run 51783738852, two attempts): the door's budget (best of three 1,856 / 1,893 ms against 1,800) and a check that hung after a reload. Both had real causes, not the machine's. (1) A reload could put the reader outside the app: the last visit's history entries were taken back at the start and asked for again every 700 ms (answer held 1.7 s: three times, tab at about:blank; reload in the moment a story opens: 2 of 24, after the mend 0 of 36). (2) The door was 17 % slower than v490's (median 1,145 → 1,340 ms, 15 openings each, shared machine): the width read while the rows were drawn (159 ms) and the browser's date words (52 ms). Mended in 58b1fc8a; d4f7883e (with the trace entries merged) pushed to `v491` at 13:43. Two checks of v491-DSA read the old page after a reload: mended, demands unchanged.
+- d4f7883e green on GitHub on `v491` (run 51794188893, every check); the same commit pushed to the development branch at 14:00.
+- Development branch, run 51796165787: attempt 1 red by one check only, «v341 — speed: the door before the bodies» (best of three 1,853 ms, budget 1,800; the same commit had passed on `v491` an hour before); attempt 2 of that job green (14:32), nothing changed in between. The check stands close to its limit: pure CPU time to the door, 15 openings each, twice: v490 191 / 184 ms, v491 216 / 216 ms (about 15 % more, mostly script 57 → 83 ms). Not mended in v491; carried to v492 as an open fault, no budget moved.
+- `tools/ml/web/harekele_test.js` hung on its data-saver visit since v491 (it waited for stories that v491 holds back on purpose there). With that one wait mended: all 13 checks pass on the release package. The mended tool goes in with v492.
+- v491 is ready for the owner's deploy at d4f7883e4a1201f3597fe599d810e29b627f58a2. Not deployed yet; the live site still shows v489, which gives an empty page to a reader with two or more cards due.
+- v492 wave 1 (run wf_9f5c9cf3-6c4, scratch folders `<tag>492`, branches `tmp/<tag>492`, nothing merged, figures the engineers' own, the two checkers have not begun): ned 1 commit, e9b05d9f (the İ'rab tab says why for every word, table of all shapes); ilk 4, cff72e3d; diz 4, 95443d01; fil 9, bcbafff5, reported; thl 5, 9a427eef (book sentences 375 → 383, long re-run going); kay 4, db4c8155; hiz 5, d17971f2 (parsed stories 122 → 97 MB; first download 475 → 370 KB gzip, but the main thread's CPU to the door is NOT lower than v491's: 224 against 220 ms, my measure).
+- Waiting on people: the owner's deploy; the look; a hoca for the lessons; a speaker; Colab `edu2_sonuc.zip`.
+## 2026-12-25 16:23 UTC — v491 IS LIVE (the owner's deploy, 15:37–15:45); v492's seven engineers done, the checkers at work
+
+- The owner ran the deploy himself: run 51808247384, green at the first attempt, 452 files, 60 MB, stamp `qissa-v491`. The run's own last step read the live site back: «live sw.js: qissa-v491 (this build: qissa-v491)». He left source_ref at the branch's name instead of the number I gave; the branch head then was 5386ea89 = the tested d4f7883e plus one trace entry, so the app is the tested one. The site cannot be opened from this machine: what a reader sees there has not been looked at by me.
+- With v491 live the empty page for readers with two or more cards due (in v489 and v490) should be gone from the site.
+- v492 wave 1 (run wf_9f5c9cf3-6c4), all seven engineers finished, NOTHING MERGED, figures their own: ned d039e54e (6 commits), ilk cff72e3d (4), diz 705cfd1a (6; front page 479.53 KB against 480), fil bcbafff5 (9), thl b3541917 (7), kay e7b3d3f7 (9), hiz 36b1f1aa (6).
+- Correction to the entry of 14:34: hiz492's «parsed stories 122 → 97 MB» is no gain in the page itself (549 against 555 MB) and hiz492 took it out again.
+- Found by the checker chk-urun (scratch `chk-urun`, began 15:58) so far: four names used by two branches each (Soru492 ilk/diz; Css492 and its id diz/kay; class go492 diz/kay; sd492 kay/thl), which would have clashed on merging: renamed on diz and kay; the Arabic note of the three Qaṣaṣ al-nabiyyīn volumes still forbade the text after the owner's permission: mended; ilk's hint line stays after the tiles, and at 320×568 the tiles are below the fold: noted, open. hiz492 reports the underlines check red 3 of 3 on its branch (1 of 3 on the base), with no cause named in its last lines: to be settled before the merge.
+- chk-dil (ned, fil, thl): no scratch folder of its own yet, state not known.
+- Open: the start costs about 15 % more CPU than v490's.
+- Waiting on people: the look; a hoca for the lessons; a speaker; Colab `edu2_sonuc.zip`.
+## 2026-12-25 18:22 UTC — v492 wave 1: both checkers at work and mending; nothing merged
+
+**Running:** workflow `wf_9f5c9cf3-6c4`, its last step: two checkers. All seven engineers have reported. Nothing of v492 is merged or pushed; it lives on local branches `tmp/<tag>`.
+
+- **chk-urun** (first lesson, practice and games, links and print, speed; scratch `chk-urun/`): commits since 16:23, each on the branch it mends:
+  - ilk492 `f50cadf3`: «Tap the letters first» goes as soon as he has begun; `7158a14b`: on a short phone the picture is small beside the field, so that field and letters are in sight.
+  - diz492 `3636380a`: Sarf at levels 1 and 2 reads its pool on until it holds a round of plain verbs, so a slow phone's first round is not the weak ones.
+  - kay492 `31b51037`: the sheet of an address uses its whole width.
+  - hiz492 `4fb3ec26`: the full word card waits only for the indexes a card reads; by its message 2 to 3 s sooner at 4x CPU. Not measured again by the main conversation.
+- **chk-dil** (Neden, verb meanings, analysis guard; scratch `chk-dil/`, no progress file, read from its commits):
+  - ned492 `6680fe8c`: a khabar of a dropped mubtada was called a mubtada (about 1,190 words); `68e98680`: letters, built words and a poet's long alif called maqsur, a munada called majrur, and the like (170 words); `7017b5ef`: the sentence after «qala» was tied to the verb and not to the saying (744 words), and the jazm of lam was given to the condition. So the «Neden» sentences, reported ready at 15:48, were wrong or misleading on about 2,100 words of the shelf until these three commits. Each came with a check over the shelf.
+  - fil492 `2e71a5ba`: wrong form of the meaning on 49 verbs of the shelf (a passive read as active, «thou» as «he», «lan» as «yes»), with a check over the shelf. Uncommitted work still in its tree.
+- thl492's last four commits (`3f44fa22` to `a596c4b0`, 17:49) are in too; by its own count 0 contradictions over the shelf, bare and vowelled.
+
+**Failed or red, open:**
+- «v491-DSA underlines» fails often on the branches: 6 of the 7 runs shown at the end of the checker's last log. Its own probe points at the cause: opened as a file, a page sometimes loses its storage at a reload (3 reloads and 2 new pages lost in one series); the hosted copies of ilk492 and hiz492 lost none in the same probe. This speaks for the test's way of opening and not the app; not yet settled.
+- «v492-DIZ, a round of his level» was red in one of two rounds on the checker's machine; `3636380a` is its mending. «v376-GAM» was red in both rounds; the checker is looking at it. One red of «v341, the door before the bodies» under load.
+- The door's extra CPU cost of v491 (about 15 % over v490) is still open.
+
+**Landed since the last entry:** no code on any pushed branch. No new CI run. v491 stays live (deploy run 51808247384).
+
+**Housekeeping:** four old speed copies removed from the scratch folder; 3.9 GB of disk free.
+
+**The owner:** no message since 12:26 UTC. Waiting on him: the look, the lessons' decisions, the Colab result `edu2_sonuc.zip`, a speaker for the voice.
+## 2026-12-25 20:22 UTC — v492: seven branches on one tree, the suite at its speed pass, three reds; second wave written as v493
+
+**Workflow `wf_9f5c9cf3-6c4` ended** (nine agents, 6 h 35 min; both verdicts «can be merged»; full text in scratch `v492/RESULT_w1.json`). Last commits of the branches: ned492 `7017b5ef`, fil492 `bbd221a7`, thl492 `d82ec6d1`, ilk492 `7158a14b`, diz492 `10999d78`, kay492 `31b51037`, hiz492 `4fb3ec26`. Named by the checkers and still true:
+- the full word card of the first tap comes 2 to 3.5 s later than in v491 at 4x CPU (the short card stands meanwhile);
+- bookish Turkish in the large line of some verbs («ilkâ etti», «vaz' etti»), because glossaries may not be changed;
+- in the sentence lab only words the engine marks certain get the whole «Neden» chain;
+- no hoca has read any of the new sentences.
+
+**Merged, local only** (`tmp/v492`, worktree q-fst491, from d4f7883e; order hiz, diz, ilk, kay, ned, fil, thl). Page data made again; 332 + 90 Python tests OK; inventory OK (0 iʿrab and 0 glossary hashes changed; the four «about» strings and the Model lab are recorded as removed on purpose).
+
+**Found at the merge:** two expressions that Safari before 16.4 cannot read, refused by hiz492's new guard; written another way, same answers over 2,055,088 strings of the shelf. **The live v491 holds seven such lines** (count in its source): by the guard's own words a file with one does not run at all there, so on an iPhone before iOS 16.4 the live app must be taken as broken. Read from the code, not tried on a device. v492 mends it.
+
+**Whole suite:**
+- First start 19:14, lost at 19:35 when the container was restarted. It had one red, «v491-GOR front»: on a wide screen the first sentence stood at 553 px, limit 540, under kay492's new line. Mended in the layout, limit untouched, green twice.
+- Second start 19:43: all 13 blocks ended (915 checks, the timed ones apart); the speed pass runs. **Three reds so far**, causes not yet looked at: «v332, the mafʿul mutlaq», «v371-R, the sign is heard before an office is stated», «v358 speed, the Alfiyya course» (a command of the test's own failed). Nothing is pushed until they are explained and mended.
+
+**Written, not started:** the second wave, as **v493**: krt493 (the word card no longer covers the sentence), ems493 (the Emsile road goes on), kit493 («İlk Kitabım»), ses493 (the place for one human voice; the door's 15 % extra CPU). Briefs in scratch `v493/`.
+
+**Housekeeping:** three stray files of agents taken out of the main checkout into scratch `stray/`. 3.1 GB of disk free.
+
+**The owner:** no message since 12:26 UTC. Waiting on him: the look, the lessons' decisions, `edu2_sonuc.zip`, a speaker for the voice, a hoca.
