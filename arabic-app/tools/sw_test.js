@@ -10,7 +10,7 @@
  *   5  the same page again, its files not all there yet (a second visit on a slow line): the worker fetches nothing on its own
  *   6–10  a file missing on the host; the host's own page in place of the app or of a file; a first visit that was cut off; failed builds piling up
  *         (from the review of 9cfa72f6)
- *   11–17  (v491-SPD) an update by deltas (tools/delta.js writes them into the bundle, as at a release): every rebuilt file is the new one byte for byte, code, packs
+ *   11–19  (v491-SPD) an update by deltas (tools/delta.js writes them into the bundle, as at a release): every rebuilt file is the new one byte for byte, code, packs
  *         and the stored form; the old file not in the cache, another file's delta, a cut one, none on the host, the host's page in its place, a line that breaks,
  *         a browser that cannot unpack, a learner two builds behind: whole files, and a build that opens without a network
  *   18  a metered line: an update brings the new form of what the device has, and no more
@@ -106,6 +106,10 @@ const begin = async (sw0, x) => { const sw = OLD ? T('sw.js', OLD) : sw0, w = ne
       const w = new World(); w.line = line; up(w, a); const v1 = w.worker(w.net.get(B + 'sw.js')); await v1.install(); await v1.activate(); await v1.get('reader.html'); for (const f of [0, 1, 2, 4]) await v1.get(a.L[f]); await tick(5); up(w, b); const asked = []; w.slow = async k => { asked.push(k.slice(B.length)); };
       const v2 = w.worker(w.net.get(B + 'sw.js')); await v2.install(); await v2.activate(); w.slow = null; const c = await w.caches.open('qissa-data'), have = []; for (const f of b.L) if (await c.match(f)) have.push(b.L.indexOf(f)); const r = await offline(w, v2);
       say(n, r.html === b.html && have.join() === (whole ? '0,1,2,3,4,5' : '0,1,2,4') && asked.filter(f => /^delta/.test(f)).length === 4 && asked.filter(f => b.L.includes(f)).length === whole, have.join() + ' ' + asked.join(' ')); }
+    { // the page itself asks for a stored form (the same build put up in it, no new worker): made from the plain copy; and noise (a host that lost the label) is not kept
+      const w = new World(); up(w, a); const v1 = w.worker(w.net.get(B + 'sw.js')); await v1.install(); await v1.activate(); for (const f of a.L) await v1.get(f); await tick(5); up(w, as); const asked = []; w.slow = async k => { asked.push(k.slice(B.length)); }; const bad2 = []; for (const f of as.L) if (!same(await open(await v1.get(f)), D.raw(fs.readFileSync(path.join(as.dir, f))))) bad2.push(f);
+      say('19 a page of the stored form over a device that has the plain files: each is made from them, none is fetched', !asked.length && !bad2.length, asked.join(' ') + ' // ' + bad2.join(' '));
+      const n = new World(); up(n, as); for (const f of as.L) n.net.set(B + f, Buffer.from([0x8b, 3, 1, 2, 3, 4, 5, 6, 7, 8])); const v = n.worker(n.net.get(B + 'sw.js')); await v.install(); await v.activate(); for (const f of as.L) await v.get(f); await tick(10); say('19b … and a stored form that arrives as noise is not kept', ![...n.stores.get('qissa-data') || []].length, [...n.stores.get('qissa-data').keys()].join(' ')); }
     fs.rmSync(tmp, { recursive: true, force: true }); }
   console.log(bad ? bad + ' failure(s)' : 'the offline cache stays whole while a new build arrives'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('sw_test could not run: ' + (e.stack || e)); process.exit(2); });

@@ -24433,7 +24433,7 @@ and `deploy_upload.sh` does it by itself with the files that lie on the host (`D
   `DecompressionStream`: the whole file, as before. A file that only changed its form (`.b.` ↔ plain) is made from the other form without a request.
 - **Never change `patch491` without `delta.js`**: the tool cuts that very function out of the bundle's `sw.js` and puts every file together with it before it writes a delta.
 - Bytes of an update on the host (files + reader.html; `site_size.js`' model): v488 → v489 5,770,301 → 1,126,218 (nine packs were new); v489 → v490's tree 5,216,280 → 328,995 (172,011 of them reader.html).
-- `sw_test.js` had stopped working when v490 added an icon to the install list, and nobody saw it: it reads the list from the worker now, runs in CI and in `local_gate.sh`, and has cases 11–18.
+- `sw_test.js` had stopped working when v490 added an icon to the install list, and nobody saw it: it reads the list from the worker now, runs in CI and in `local_gate.sh`, and has cases 11–19.
 
 **C · A metered line** (`BODY341.thin()`: data saver, mobile data, 2g/3g by what the browser says; Safari and Firefox say nothing = a normal line). The page brings the code, the story in hand and the next one (`Next380.of`), and of tables and packs only what the
 device has. One line over the shelf offers the rest (`Rest491`), a word's first sheet offers it too. A tap on anything that needs the shelf is a yes (`BODY341.wait` without a story: every such door goes through it), for this visit. A tool that reads only tables brings

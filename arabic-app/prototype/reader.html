@@ -6769,11 +6769,11 @@ const Read380 = {
     rest380(st); return n; },
   chapter(st, ch){ if (!this.mark(st, [ch])) return; Chap376.fresh(st, ch); const b = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"] button`); if (b) b.focus({ preventScroll: true }); if (Next378.done(st)) this.end(st); },
   // «Finish the story»: the same for every chapter still open, then the story's sheet at once
-  story(st){ if (this.mark(st, st.chapters) && Next378.done(st)) { Week378.note("s", st.id); Keep491.first(); /* (v491-SPD) */ } openStoryEnd(st); },
+  story(st){ if (this.mark(st, st.chapters) && Next378.done(st)) { Week378.note("s", st.id); Late374.when(() => Keep491.first()); /* (v491-SPD) */ } openStoryEnd(st); },
   earned(st, ch){ const p = state.progress[st.id] || {}, one = st.chapters.length === 1; return Xp.READ * ch.sentences.filter(s => (p[progKey(s, ch, st)] || (one && p[s.id])) === 1).length; },
   // the story is read to its end. Polite: the sheet comes only if the reader is still in this story, nothing else is open, and they have not tapped
   // or typed since — a sheet that lands on top of what someone just opened steals their tap. The card at the story's foot offers it at any time.
-  end(st){ const t0 = Date.now(); showToast(ui().storyDone); Keep491.first(); /* (v491-SPD) */ if (!Late374.code()) Week378.note("s", st.id);   /* (v376-GAM) */
+  end(st){ const t0 = Date.now(); showToast(ui().storyDone); Late374.when(() => Keep491.first()); /* (v491-SPD) */ if (!Late374.code()) Week378.note("s", st.id);   /* (v376-GAM) */
     setTimeout(() => { if (CUR === st && !sheet.classList.contains("show") && LAST_TOUCH <= t0) openStoryEnd(st); }, 700); },
 };
 function setHeader(titleAr, sub, chipsHtml){
