@@ -4340,6 +4340,9 @@ body.op491on { overflow: hidden; } body.op491on #wait374, body.op491on #toast { 
 #see491 img { display: block; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; } #see491 p { margin: 0 0 var(--s1); font: 400 var(--t-md)/1.35 var(--ui-font); } #see491 .btn { min-height: var(--tap); padding-inline: var(--s4); } #see491 .x491 { align-self: start; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font: 400 1.5rem/1 var(--ui-font); cursor: pointer; }
 body:not(.lib-mode) #see491, body.sheet-open347 #see491, body.op491on #see491 { display: none; } @media (max-height: 700px) { #see491 { display: none; } }   /* a short screen: it would lie on «read the story» */ @media (min-width: 861px) { #see491 { left: auto; right: 24px; bottom: 24px; transform: none; } }
 /* the one line of the first story ever opened */
+/* ==== v492-HIZ BEGIN — before the app's code runs: the head's ground alone, and room for the bar's names ==== */
+body.pre492 :is(nav.controls, #story, .legend, footer.note) { display: none; } body.pre492 #tabbar { visibility: hidden; } body.pre492 header.app { min-height: 100vh; }
+/* ==== v492-HIZ END ==== */
 #tip491 { margin: var(--s3) 0; padding: var(--s3) var(--s4); border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); color: var(--ink); font: 600 1rem/1.45 var(--ui-font); } #tip491.gone { visibility: hidden; } body.lib-mode #tip491 { display: none; }
 /* ==== v491-ACL END ==== */
 /* ==== v491-OYN BEGIN · a tab is a place (Page491), the games hub, the Atölye index and its labs (DESIGN.md «Places»; CLAUDE.md «v491-OYN») */
@@ -4393,6 +4396,7 @@ window.__op491 = function(o){ var d = D.getElementById("op491"), p = L.protocol 
   d.load = function(i){ return new Promise(function(ok, no){ var m = d.querySelectorAll("img")[i]; m.onload = function(){ m.className = "in"; ok(); }; m.onerror = no; m.src = F[i]; }); };
   D.body.appendChild(d); d.lit = p ? Promise.all([0, 6, 7].map(d.load)).then(function(){ d.classList.add("lit"); d.t0 = Date.now(); }) : Promise.reject(); d.lit.catch(function(){}); return d; };
 if (get("qissa-welcomed") !== "1" && !get("qissa-mylevel") && !L.hash) window.__op491(); })();</script>
+<script id="pre492js">document.body.classList.add("lib-mode", "rows369", "pre492"); /* (v492-HIZ) before the app's code is there only the library's own ground stands: the reading tools and the key of the colours used to be painted first, in English, and then jumped away */</script>
 <div class="wrap">
   <header class="app">
     <div class="eyebrow" id="eyebrow"></div>
@@ -57196,8 +57200,8 @@ function renderLibrarySkeleton(){
   CUR = null;
   document.body.classList.add("lib-mode", "data-pending");
   document.getElementById("backLib").hidden = true;
-  setHeader("\u0642\u0650\u0635\u0651\u064e\u0629", ui().libSub, `<span class="chip level">${CATALOG.length} ${ui().stories}</span>`);
-  storyEl.innerHTML = "";
+  setHeader(ui().library, ui().libSub, ""); doorHeader340();   // (v492-HIZ) the very head the shelf will wear: nothing under it moves when the stories are in
+  document.body.classList.remove("pre492"); storyEl.innerHTML = "";
   if (Door368.rows()) { storyEl.classList.add("rows368"); document.body.classList.add("rows369"); Front491.put(CATALOG); Door368.build(null, true); shelf350(); return; }   // (v368-D) the skeleton in the door's own shape: the levels' rows
   storyEl.classList.remove("rows368", "open491"); document.body.classList.remove("rows369");
   const my = state.myLevel || 0;
@@ -57218,7 +57222,7 @@ function bootWithData(){
   hydrateStories148();   // (wave 148) the bodies become lazy getters before anything reads a story
   BODY341.init();        // (v341-S) the hosted copy's bodies arrive after the door, in slices
   window.__qissaBootedAt = performance.now();   // the moment the stories are in — the speed gate reads it
-  document.body.classList.remove("data-pending");
+  document.body.classList.remove("data-pending", "pre492");
   if (STORIES.length === 1) openStory(STORIES[0]); else renderLibrary();
   if (PENDING_OPEN) { const st = STORIES.find(x => x.id === PENDING_OPEN); PENDING_OPEN = null; if (st) openStory(st); }
   // A newcomer lands on a flat shelf where an L6 fiqh text sits beside an L1
