@@ -4202,33 +4202,13 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (a.ms > 1500) throw new Error('cross-validation took ' + a.ms + 'ms — too slow for a one-time idle cost (the ceiling follows the corpus: 4.5 s at 76 chapters, v178; 5.2 s at 42 texts, v228; 6.2 – 7.3 s at 57 texts, v287; at 78 texts, v333, 10.9 s alone — 2.7 s featurising 68,931 rows, 8.1 s for 78 leave-one-story-out folds — and 11.8 – 12.3 s under the full suite. The lab runs it sliced, a chapter or a fold per step, so it never holds the reader)');
     await page.evaluate(() => { conjState.lab = 'jumla'; });
     await page.locator('#conjOpen').click();
-    await page.waitForSelector('.ml-score', { timeout: 30000 });   // (wave 61) the lab re-runs the folds on open; the speed is gated above, the paint only has to arrive
-    await page.waitForFunction(() => /\d/.test((document.querySelector('.ml-score') || {}).textContent || ''), null, { timeout: 30000 });   // (wave 32p) the score follows the paint
-    const line = await page.locator('.ml-score').textContent();
-    if (!line.includes(String(a.n))) throw new Error('the panel must state the real size: ' + line);
-    // and it must lead with the HELD-OUT figure, never the resubstitution one
-    if (!line.includes(String(a.shown))) throw new Error('the panel must lead with the held-out score: ' + line);
-    // compare the PERCENTAGES, not the bare digits: the panel also prints the
-    // corpus size, and «3536 labelled words» contains «53», so a bare indexOf
-    // found the resubstitution figure inside a number that is not a score.
-    if (line.indexOf(String(a.resShown) + "%") < 0)
-      throw new Error('the resubstitution figure is missing from the panel: ' + line);
-    if (line.indexOf(String(a.shown) + "%") > line.indexOf(String(a.resShown) + "%"))
-      throw new Error('resubstitution is quoted before the held-out score: ' + line);
-    // …and the panel must also show the two RULE-trained taggers, filled in
-    // after paint because grading them costs ~2s
-    await page.waitForFunction(() => {
-      const el = document.getElementById('mlTagLine');
-      return el && el.textContent.length > 40;
-    }, { timeout: 10000 });
-    const tag = await page.locator('#mlTagLine').textContent();
-    const nums = await page.evaluate(() => {
-      const v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen();
-      return { v: Math.round(v.top1 * 100), i: Math.round(i.top1 * 100),
-               vn: v.examples, inn: i.examples };
-    });
-    for (const [k, n] of Object.entries(nums))
-      if (!tag.includes(String(n))) throw new Error('the tagger line omits ' + k + '=' + n + ': ' + tag);
+    /* (v492-THL) the owner's yes, 25 December: the old model's percentages are no part of a learner's answer. Until then this pinned them as printed; now it pins that none is,
+       and that the three grades themselves are still made and still honest (held-out under resubstitution, thousands of examples) for whoever reads them. */
+    await page.waitForFunction(() => document.querySelectorAll('#jumlaOut li.vrow').length > 0, null, { timeout: 30000 });
+    const said = await page.evaluate(() => { const o = document.getElementById('jumlaOut'), v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen();
+      return { pct: (o.textContent.match(/[^\s]*\s?%\s?\d*|\d+\s?%/g) || []).slice(0, 4), score: document.querySelectorAll('.ml-score, .ml-tag, #mlTagLine, .vchip.ml').length, v: [v.top1, v.examples], i: [i.top1, i.examples] }; });
+    if (said.pct.length || said.score) throw new Error('a figure of the old model stands in the answer: ' + JSON.stringify(said));
+    if (!(said.v[0] > .3 && said.v[1] > 1000 && said.i[0] > .3 && said.i[1] > 1000)) throw new Error('the rule-trained taggers are no longer graded: ' + JSON.stringify(said));
     await page.evaluate(() => { conjState.lab = 'sarf'; closeSheet(); });
   });
 
@@ -4249,7 +4229,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (!r.hasHoca) throw new Error('the walkthrough panel is missing');
     if (!r.asksWho) throw new Error('after the verb the chain must ask who?');
     if (!r.jazm) throw new Error('lam must be named a jazm governor');
-    if (!r.ml) throw new Error('the model votes are missing from the rows');
+    if (r.ml) throw new Error('the old model\'s vote is back on the cards (v492-THL took it off)');
   });
 
   // The vocative engine derives its rulings; the stories state theirs. If the
@@ -8584,59 +8564,13 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (!(await page.locator('.game-why').count()))
       throw new Error("the stored i'rab must answer, not the model");
     await page.evaluate(() => { closeSheet(); renderLibrary(); });
-    // the Model lab: belief bars in the role palette, evidence chips, and
-    // the honest stand-down on verbs and closed-class words.
-    await page.evaluate(() => {
-      conjState.lab = 'model';
-      conjState.model = 'كَتَبَ الْوَلَدُ الدَّرْسَ فِي الْبَيْتِ';
-      openConjugator();
-    });
-    await page.waitForSelector('#modelOut', { timeout: 10000 });
-    await page.waitForTimeout(300);
-    await page.waitForFunction(() => /\d/.test((document.querySelector('.ml-score') || {}).textContent || '') && document.querySelectorAll('.mbar').length > 0, null, { timeout: 60000 });   // (wave 32p) the score and the bars follow the paint
-    const lab = await page.evaluate(() => ({
-      bars: document.querySelectorAll('.mbar').length,
-      fills: [...document.querySelectorAll('.mbar-fill')].every(f =>
-        /var\(--role-/.test(f.getAttribute('style') || '')),
-      chips: document.querySelectorAll('.feat-chip').length,
-      skips: document.querySelectorAll('.model-skip').length,
-      score: (document.querySelector('.ml-score') || {}).textContent || '',
-      heldout: Math.round(IrabModel.crossVal().top1 * 100),
-    }));
-    if (lab.bars < 3) throw new Error('the model lab must draw belief bars: ' + lab.bars);
-    if (!lab.fills) throw new Error('a belief bar wears its role color from the palette, not a literal');
-    if (lab.chips < 5) throw new Error('the evidence chips are missing: ' + lab.chips);
-    if (lab.skips < 1) throw new Error('a verb must get the stand-down line, not a guess');
-    if (!lab.score.includes(String(lab.heldout)))
-      throw new Error('the lab must lead with the held-out score: ' + lab.score);
-    // live ablation (v147): withholding a chip must move the belief, mark the
-    // chip, and a second tap must restore the card EXACTLY — nothing is
-    // retrained, so the roundtrip is byte-identical.
-    const abl = await page.evaluate(() => {
-      /* (v365-F) the typed cards now carry the neighbourhood chips (pp-verb, pp-verb×sign, fn — hoodRows, the owner's fix list): the
-         doer card الْوَلَدُ stands at 100 % on five concurring chips, and withholding any ONE of them leaves it at 100 % (measured: none of
-         its 15 chips moves it). The check takes the first card and chip — ×-chips first — whose withholding moves that card's bars (each
-         probe undone at once), and asserts the same three things on it. */
-      let target = null, mc = 0;
-      for (const card of [...document.querySelectorAll('[id^="mbars"]')]) { const k = card.id.slice(5), b = card.innerHTML;
-        const chips = [...document.querySelectorAll('.feat-chip[data-mc="' + k + '"]')];
-        for (const c of [...chips.filter(c => c.textContent.includes('×')), ...chips.filter(c => !c.textContent.includes('×'))]) { c.click(); const moved = card.innerHTML !== b; c.click(); if (moved) { target = c; mc = k; break; } }
-        if (target) break; }
-      target = target || [...document.querySelectorAll('.feat-chip[data-mc="0"]')].pop();
-      const b0 = document.getElementById('mbars' + mc).innerHTML;
-      target.click();
-      const b1 = document.getElementById('mbars' + mc).innerHTML;
-      const off = target.classList.contains('off');
-      target.click();
-      const b2 = document.getElementById('mbars' + mc).innerHTML;
-      return { hint: !!document.querySelector('.model-hint'),
-               changed: b0 !== b1, off, roundtrip: b0 === b2,
-               restored: !target.classList.contains('off') };
-    });
-    if (!abl.hint) throw new Error('the ablation hint is missing');
-    if (!abl.changed) throw new Error('withholding evidence must move the belief bars');
-    if (!abl.off || !abl.restored) throw new Error('the chip must mark itself withheld and restore on the second tap');
-    if (!abl.roundtrip) throw new Error('restore must reproduce the original bars exactly');
+    /* (v492-THL, the owner's yes) the Model lab left the Atelier; the duel keeps the model. No tool, no renderer, no string of it is left, and a device whose last tool was «model» opens a page that stands */
+    const gone = await page.evaluate(async () => { const o = { tool: LAB_TOOLS.some(t => t.id === 'model'), fn: ['renderModelOut', 'renderModelBook', 'modelBarsHtml', 'modelSentChipsHtml', 'modelVerdictHtml'].filter(n => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } }) };
+      o.strings = Object.keys(L.en).concat(Object.keys(L.tr)).filter(k => /^(?:model(?:Intro|Honest|Off|Ph|Hint|Tally)|mlScore|tagScore|labModel)/.test(k));
+      const keep = conjState.lab; conjState.lab = 'model'; openConjugator(); await new Promise(res => setTimeout(res, 300)); o.body = (document.getElementById('labBody') || {}).textContent.trim().length; o.bars = document.querySelectorAll('.mbar, .model-card, #modelOut').length;
+      o.ranks = IrabModel.rank(IrabModel.features('زَيْدًا', 1, 3, 'verb', { prevFull: 'رَأَيْتُ', nextFull: null })).length; conjState.lab = keep; return o; });
+    if (gone.tool || gone.fn.length || gone.strings.length || gone.bars) throw new Error('the Model lab is still about: ' + JSON.stringify(gone));
+    if (gone.body < 40 || gone.ranks < 5) throw new Error('an old road to the lab must open a page, and the duel must keep its model: ' + JSON.stringify(gone));
     // …and the shipped conjunction features fire where their parents meet
     const conj = await page.evaluate(() =>
       IrabModel.features('زَيْدًا', 1, 3, 'verb', { prevFull: 'رَأَيْتُ', nextFull: null })
@@ -12886,35 +12820,6 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (!r.hiddenAfter || r.active || r.pressed !== 'false') throw new Error('stop must lower the pill and release Listen: ' + JSON.stringify(r));
     if (!r.trFirst || r.enSmall !== 'EN' || !r.enFirst) throw new Error('the word head leads with the reader\'s language: ' + JSON.stringify(r));
   });
-  await check('wave 81 — the Model lab judged by the book: a sentence of the open text is offered as chips, its role-bearing words become cards with belief bars, evidence chips and the book\'s own line as the verdict, the tally counts the agreements, withholding evidence re-judges the card, and typed text keeps the free analysis', async () => {
-    const r = await page.evaluate(() => {
-      const out = {};
-      openStory(STORIES.find(x => x.id === 'ashab-al-fil') || STORIES[0]);
-      conjState.lab = 'model'; conjState.model = ''; conjState.modelSen = null; openConjugator();
-      const chips = [...document.querySelectorAll('#modelSents [data-model-sen]')];
-      out.chips = chips.length;
-      if (!chips.length) return out;
-      chips[0].click();
-      out.filled = (document.getElementById('modelIn') || {}).value === conjState.model;
-      const cards = [...document.querySelectorAll('#modelOut .model-card[data-book-card]')];
-      out.cards = cards.length;
-      out.verdicts = cards.filter(c => c.querySelector('.model-verdict[data-book]')).length;
-      out.bars = cards.filter(c => c.querySelector('.mbar-fill')).length;
-      const tally = document.getElementById('modelTally'); out.tally = tally ? tally.textContent : '';
-      const sen = conjState.modelSen; out.roles = sen.tokens.filter(t => RoleEngine.of(t)).length;
-      const chip = cards[0].querySelector('.feat-chip'); const v0 = cards[0].querySelector('.model-verdict').outerHTML;
-      chip.click(); out.off = chip.classList.contains('off'); out.reJudged = !!cards[0].querySelector('.model-verdict'); chip.click(); out.back = cards[0].querySelector('.model-verdict').outerHTML === v0;
-      conjState.modelSen = null; conjState.model = 'ضَرَبَ زَيْدٌ عَمْرًا.'; renderModelOut();
-      out.freeCards = document.querySelectorAll('#modelOut .model-card').length; out.freeVerdicts = document.querySelectorAll('#modelOut .model-verdict').length;
-      document.getElementById('scrim').click(); renderLibrary();
-      return out;
-    });
-    if (r.chips < 1 || !r.filled) throw new Error('sentence chips: ' + JSON.stringify(r));
-    if (r.cards < 1 || r.cards !== r.roles || r.verdicts !== r.cards || r.bars !== r.cards) throw new Error('one card per role-bearing word, each judged: ' + JSON.stringify(r));
-    if (!/\d+/.test(r.tally)) throw new Error('the tally: ' + JSON.stringify(r));
-    if (!r.off || !r.reJudged || !r.back) throw new Error('withholding evidence must re-judge and restore: ' + JSON.stringify(r));
-    if (r.freeCards < 1 || r.freeVerdicts !== 0) throw new Error('typed text keeps the free analysis, with no book line: ' + JSON.stringify(r));
-  });
   await check('wave 82 — «Musa and Pharaoh», an original Level-1 story in the graded-reader manner: six chapters, sixty-three sentences, every token with trilingual i\'rab, free, pending review; the ḍabṭ engine re-derives its endings', async () => {
     const r = await page.evaluate(() => {
       const st = STORIES.find(x => x.id === 'musa-wa-firawn');
@@ -16904,7 +16809,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     }
   });
 
-  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; the index\'s shelves hold every tool once (v491-OYN: «Başlangıç» 6 · Sarf 10 · Nahiv 23 · Belâgat 5 = 44; the science of a tool, LAB_TOOLS.group, is what it was: 13 · 20 · 5 · 6), each with a line that says what it is for in both languages, and the rail is not drawn over its own index (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
+  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; the index\'s shelves hold every tool once (v491-OYN: «Başlangıç» 6 · Sarf 10 · Nahiv 22 · Belâgat 5 = 43 since v492-THL took the Model lab out; the science of a tool, LAB_TOOLS.group: 13 · 19 · 5 · 6), each with a line that says what it is for in both languages, and the rail is not drawn over its own index (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
     const J = JSON.stringify;
     const keep = await page.evaluate(() => { const k = conjState.lab; try { localStorage.removeItem('qissa-lab-recent'); } catch (e) {} conjState.lab = 'home'; conjState.labQ = ''; openConjugator(); return k; });
     await page.waitForSelector('.sheet.show .lab-home', { timeout: 10000 });
@@ -16913,9 +16818,9 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       mute: LAB_TOOLS.filter(t => !Lab491.D[t.id] || Lab491.D[t.id].length !== 2 || Lab491.D[t.id].some(x => !x || x.length > 52)).map(t => t.id), told: [...document.querySelectorAll('.lab-tile small')].every(x => x.textContent.length > 8), railUp: document.querySelector('.labrail').getBoundingClientRect().height,
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.sci) !== J({ sarf: 13, nahw: 20, fahm: 6, balagha: 5 }) || !r0.once || r0.mute.length || !r0.told || r0.railUp !== 0) throw new Error('the index: ' + J([r0.sci, r0.once, r0.mute, r0.told, r0.railUp]));
-    if (J(r0.groups) !== J([['start', 6], ['sarf', 10], ['nahw', 23], ['balagha', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v371-S) + «huruf», the Ḥurūf al-Maʿānī course, to Naḥw: 19 → 20 (the new tool, nothing else) */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
-    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 44 || new Set(r0.table).size !== 44)   /* (v371-S) + «huruf» = 44 */   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
+    if (J(r0.sci) !== J({ sarf: 13, nahw: 19, fahm: 6, balagha: 5 }) || !r0.once || r0.mute.length || !r0.told || r0.railUp !== 0) throw new Error('the index: ' + J([r0.sci, r0.once, r0.mute, r0.told, r0.railUp]));
+    if (J(r0.groups) !== J([['start', 6], ['sarf', 10], ['nahw', 22], ['balagha', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v371-S) + «huruf», the Ḥurūf al-Maʿānī course, to Naḥw: 19 → 20 (the new tool, nothing else) */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
+    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 43 || new Set(r0.table).size !== 43)   /* (v492-THL) without «model» */   /* (v371-S) + «huruf» = 44 */   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
     const find = async q => { await page.fill('#labSearch', q); await page.waitForTimeout(260); return page.$$eval('#labHits .lab-tile', t => t.map(x => x.dataset.tool)); };
     const hits = { ilal: await find('ilal'), ILAL: await find("İ'LÂL"), jadhr: await find('جذر'), kok: await find('kok'), none: await find('qqqq') };
@@ -17053,8 +16958,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       conjState.lab = 'dabt'; conjState.dabt = 'جاء أبرهة من اليمن بجيش كبير'; conjState.dabtPick = 1; openConjugator(); await new Promise(res => setTimeout(res, 50));
       const db = [(document.querySelector('.tool-ref [data-note]') || {}).dataset || {}].map(d => d.note)[0] || null;
       conjState.dabt = ''; conjState.dabtPick = -1; conjState.ilalShape = keepShape; conjState.lab = keep; closeSheet(); return { heads, il, il2, db }; });
-    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' || k === 'qatr' || k === 'huruf' ? 'src' : 'rule'));   /* (v371-S) the particles course is read from the books: «src» */   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
-    if (Object.keys(r.heads).length !== 44 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v371-S) + «huruf»: 44 */   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head; (v365-N) + «jana», a book's table: «src» */
+    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' || k === 'qatr' || k === 'huruf' ? 'src' : 'rule'));   /* (v371-S) the particles course is read from the books: «src» */   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
+    if (Object.keys(r.heads).length !== 43 || r.heads.model || bad.length) throw new Error('the heads: ' + J(bad));   /* (v371-S) + «huruf»: 44 */   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head; (v365-N) + «jana», a book's table: «src» */
     if (!/bāb 5|5\. bâb/.test(r.il[0]) || J(r.il[1]) !== J(['sarf', 'jadhr']) || !/bāb 4|4\. bâb/.test(r.il2)) throw new Error('İʿlāl reference: ' + J([r.il, r.il2]));
     if (!r.db) throw new Error('Zabt has no note for أَبْرَهَةُ');
   });
@@ -17374,26 +17279,14 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // >>> v334-C — the Atölye audit, group C (balāgha and the reading tools)
-  await check('v334-C — Model lab: every open noun\'s card carries the RULES\' verdict beside the model\'s raw scores, and says when the model is overruled (C01: قَامَ زَيْدٌ … إِنَّ زَيْدًا قَائِمٌ — Iẓhār L149)', async () => {
-    const r = await page.evaluate(() => {
-      const want = [['قَامَ زَيْدٌ', 1, 'fail'], ['ضَرَبَ زَيْدٌ عَمْرًا', 1, 'fail'], ['ضَرَبَ زَيْدٌ عَمْرًا', 2, 'maful'], ['فَتَحَ زَيْدٌ الْبَابَ', 1, 'fail'], ['رَأَيْتُ زَيْدًا', 1, 'maful'],
-        ['مَرَرْتُ بِزَيْدٍ', 1, 'jarr'], ['كَانَ زَيْدٌ قَائِمًا', 1, 'kanaIsm'], ['كِتَابُ زَيْدٍ جَدِيدٌ', 0, 'mubtada'], ['إِنَّ زَيْدًا قَائِمٌ', 1, 'innaIsm']];
-      let d = document.getElementById('modelOut'); if (!d) { d = document.createElement('div'); d.id = 'modelOut'; document.body.appendChild(d); }
-      const bad = [];
-      for (const [t, i, rule] of want) {
-        conjState.modelSen = null; conjState.model = t; try { renderModelOut(); } catch (e) { bad.push(t + ' THROW ' + e.message); continue; }
-        const rows = SentenceAnalyzer.analyze(t); const nounsBefore = rows.slice(0, i).filter(x => (x.kind || '').startsWith('noun')).length;
-        const card = d.querySelectorAll('.model-card')[nounsBefore]; const line = card ? card.querySelector('.model-rule') : null;
-        const R = DabtEngine.RULE[rule];
-        if (!line || !R || line.textContent.indexOf(R.ar) < 0) { bad.push(t + ' #' + i + ' rule line: ' + (line ? line.textContent : 'none')); continue; }
-        const role = { fail: 'fail', maful: 'maful', jarr: 'jarr', kanaIsm: 'mubtada', innaIsm: 'mubtada', mubtada: 'mubtada' }[rule];
-        const top = card.querySelector('.mbar-lbl') ? card.querySelector('.mbar-lbl').textContent : '';
-        const agrees = top.indexOf(DUEL_ROLES[role].ar) >= 0;
-        if (line.classList.contains('ok') !== agrees || card.classList.contains('model-overruled') === agrees) bad.push(t + ' #' + i + ' agree flag wrong: ' + line.className + ' top=' + top);
-      }
-      return { bad, honest: /NOT calibrated/.test(ui().modelHonest) && /overrule/.test(ui().modelIntro) };
-    });
-    if (r.bad.length || !r.honest) throw new Error(JSON.stringify(r));
+  /* (v492-THL) this pinned that the Model lab says when the rules overrule the old model. The lab is gone; what was worth pinning is the rules' own verdict, now on the learner's card itself, with no figure beside it */
+  await check('v334-C — the RULES give the verdict of an open noun on its card in the sentence lab, and no score of the old model stands beside it (C01: قَامَ زَيْدٌ … إِنَّ زَيْدًا قَائِمٌ — Iẓhār L149)', async () => {
+    const r = await page.evaluate(() => { const want = [['قَامَ زَيْدٌ', 1, 'fail'], ['ضَرَبَ زَيْدٌ عَمْرًا', 1, 'fail'], ['ضَرَبَ زَيْدٌ عَمْرًا', 2, 'maful'], ['فَتَحَ زَيْدٌ الْبَابَ', 1, 'fail'], ['رَأَيْتُ زَيْدًا', 1, 'maful'],
+        ['مَرَرْتُ بِزَيْدٍ', 1, 'majrur'], ['كَانَ زَيْدٌ قَائِمًا', 1, 'ismKana'], ['كِتَابُ زَيْدٍ جَدِيدٌ', 0, 'mubtada'], ['إِنَّ زَيْدًا قَائِمٌ', 1, 'ismInna']]; const bad = [], keep = conjState.jumla;
+      for (const [t, i, role] of want) { conjState.jumla = t; const d = new DOMParser().parseFromString('<div>' + Gen334.drain(null, null, () => jumlaGen367()) + '</div>', 'text/html'), li = d.querySelectorAll('li.vrow')[i], line = li && li.querySelector('.murib');
+        const got = line ? Yaqin369.read(line.textContent).role : null; if (got !== role) bad.push(t + ' #' + i + ' ' + got + ' for ' + role); if (/%/.test(d.body.textContent) || d.querySelector('.vchip.ml, .model-card')) bad.push(t + ' a score'); }
+      conjState.jumla = keep; return bad; });
+    if (r.length) throw new Error(JSON.stringify(r));
   });
   await check('v334-C — Understand (Fahm): the typed tāʾ of the doer is the speaker (C02, ʿIzzī\'s māḍī table), مَا أَفْعَلَ is the wonder, عمرا is ʿAmr, no doer-noun from a passive-only verb (C03, Iẓhār L149)', async () => {
     const r = await page.evaluate(() => { const m = (t, l) => { try { return FahmEngine.analyze(t, l).meaning[l]; } catch (e) { return 'THROW ' + e.message; } };
@@ -17535,10 +17428,10 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       closeSheet(); openAtolye(); const b = document.querySelector('.labrail [data-lab="jumla"]'); if (b) b.click();   /* the harness analyses the lab's sentence in the click (RENDER_SYNC) */
       await new Promise(res => setTimeout(res, 0));
       const tasks = []; const po = new PerformanceObserver(l => l.getEntries().forEach(e => tasks.push(Math.round(e.duration)))); po.observe({ type: "longtask" });
-      const t2 = Date.now(); while (!((document.getElementById("mlTagLine") || {}).textContent || "").trim() && Date.now() - t2 < 120000) await new Promise(res => setTimeout(res, 100));
-      await new Promise(res => setTimeout(res, 50)); po.disconnect(); undo.forEach(u => u()); out.per = per;
-      out.lab = { line: ((document.getElementById("mlTagLine") || {}).textContent || "").trim().slice(0, 60), ms: Date.now() - t2, longest: Math.max(0, ...tasks) };
-      out.labSame = JSON.stringify(Relax.get("tagger-eval", true)) === JSON.stringify({ v: { top1: SarfTagger._eval.top1, top2: SarfTagger._eval.top2, examples: SarfTagger._eval.examples, roots: SarfTagger._eval.roots }, i: { top1: IsmTagger._eval.top1, top2: IsmTagger._eval.top2, examples: IsmTagger._eval.examples, roots: IsmTagger._eval.roots, shapes: IsmTagger._eval.shapes } });
+      const t2 = Date.now(); while (!document.querySelector("#jumlaOut li.vrow") && Date.now() - t2 < 120000) await new Promise(res => setTimeout(res, 100));
+      await new Promise(res => setTimeout(res, 1500)); po.disconnect(); undo.forEach(u => u()); out.per = per;   /* (v492-THL) the lab prints no grade any more: it must not pay for one either */
+      out.lab = { rows: document.querySelectorAll("#jumlaOut li.vrow").length, ms: Date.now() - t2, longest: Math.max(0, ...tasks) };
+
       closeSheet();
       return out;
     });
@@ -17549,8 +17442,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       if (!e.same || e.steps < 20 || !(e.n > 1000) || !(e.top1 > 0.3)) throw new Error('the sliced held-out grade differs from the whole run: ' + k + ' ' + JSON.stringify(e));
       if (e.longest > 250) throw new Error('a held-out slice held the thread: ' + k + ' ' + JSON.stringify(e));   // measured 4–25 ms at 1×; the whole run was one 6-s task at 1× (24 s at 4×) before
       if (e.wholeMs > 3500) throw new Error('the held-out grade is slow again: ' + k + ' ' + JSON.stringify(e)); }
-    if (!r.lab.line || !r.labSame) throw new Error('the Jumla lab\'s grade line did not fill from the sliced grade: ' + JSON.stringify(r.lab));
-    if (!(r.per.sarfStep >= 0) || Math.max(r.per.sarfStep, r.per.ismStep || 0) > 250) throw new Error('the Jumla lab held the thread while it graded: ' + JSON.stringify([r.per, r.lab]));   // each slice ≤ 25 ms at 1×; v333 graded in one 6-s task at 1× (24 s at 4×)
+    if (!r.lab.rows || Object.keys(r.per).length) throw new Error('the sentence lab graded the old models though it prints no grade: ' + JSON.stringify([r.per, r.lab]));   // v333 graded in one 6-s task at 1× (24 s at 4×), v334 in slices ≤ 25 ms, v492 not at all
   });
 
   await check('v334-S — the five corpus walks the games and labs read (the ʿalāma audit, the adab lint, the tartīb audit, the ḥadhf and wujūh audits, the ḥadhf and wujūh game walks) run as generators: a walk in slices equals the walk drained in one go; the games hub fills those counts from slices, the same numbers', async () => {
@@ -26479,7 +26371,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         /* (v371-T) the long-task entries reach the observer AFTER their task: the last task of the reading (the release's whole render, ~1 s at 4×)
            was never in __lt367 when it was read at once, so «worst» missed it on both pages — read it once the observer has delivered */
         const tDone = performance.now(); o.first = Math.round(tDone - t0); await W(250); o.firstWorst = worst(t0, tDone);
-        o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = typeof Jumla367 !== 'undefined' && Jumla367.after === null;
+        o.scoreAfter = !document.querySelector('#jumlaScore, #mlTagLine, .ml-score'); o.scoreQueued = typeof Jumla367 !== 'undefined' && !Jumla367.after;   /* (v492-THL) the score lines are gone: none stands, none is queued */
         await W(1500);
         // 2 · a typed 12-word sentence: the skeleton, then the whole reading
         const S = 'ذهب الطالب المجتهد إلى المدرسة في الصباح ليقرأ كتابا جديدا عن التاريخ', out = document.getElementById('jumlaOut'), inp = document.getElementById('jumlaIn');
@@ -26499,7 +26391,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
     for (const r of ab.runs.today) {
       console.log(`      at 4×: first reading ${r.first} ms (worst ${r.firstWorst}); typed 12 words: skeleton ${r.skel} ms, whole ${r.typed} ms (worst task ${r.typedWorst}); Harfler page ${r.jana} ms, ${r.rows} rows (${r.cv})`);
-      if (!r.busy || !r.scoreAfter || !r.scoreQueued) throw new Error('the lab paints «…», the score lines wait for the first reading: ' + JSON.stringify(r));
+      if (!r.busy || !r.scoreAfter || !r.scoreQueued) throw new Error('the lab paints «…», and no score line stands or waits (v492-THL): ' + JSON.stringify(r));
       if (!r.sawSkel || !r.same) throw new Error('the skeleton shows first, the stepped page equals the one-shot render: ' + JSON.stringify(r));
       if (r.rows !== 97 || r.cv !== 'auto') throw new Error('97 Harfler rows, laid out near the screen only: ' + JSON.stringify(r)); }
     if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
@@ -29555,6 +29447,60 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v491-GOR
+  // >>> v492-THL — the analysis says less and does not contradict itself
+  await check('v492-THL — one word, one office, one case in every panel of the sentence lab (the line, the case chip, the map, the ledger, the question, the notes, the verb\'s own doer): every 60th sentence of the shelf, typed bare and with its vowels, and the 213 classroom sentences of tools/thl492_class.txt — not one word of which two panels disagree; with the guard taken out the same sentences do contradict themselves', async () => {
+    const G = require('./coherence492.js'), root = path.resolve(__dirname, '..'), shelf = G.sentences('shelf', root).filter((x, i) => i % 60 === 0), cls = G.sentences('class', root); if (shelf.length < 140 || cls.length < 150) throw new Error('the lists shrank: ' + shelf.length + ', ' + cls.length);
+    const run = async L => { let n = 0, named = 0, open = 0; const bad = []; for (let i = 0; i < L.length; i += 30) for (const o of await page.evaluate(G.pageProbe, L.slice(i, i + 30))) { if (o.err) throw new Error(o.s + ' ' + o.err); o.w.forEach((w, j) => { n++; if (w.role) named++; if (w.tier === 'open') open++; const c = G.clashes(w, j, o.w); if (c.length) bad.push(o.s.slice(0, 40) + ' · ' + w.w + ' ' + c[0]); }); } return { n, named, open, bad }; };
+    const T = {}; for (const [k, L] of [['shelf bare', shelf.map(x => G.strip(x.text))], ['shelf vowelled', shelf.map(x => x.text)], ['class bare', cls.map(x => G.strip(x.text))], ['class vowelled', cls.map(x => x.text)]]) { T[k] = await run(L); if (T[k].bad.length) throw new Error(k + ': ' + T[k].bad.length + ' words contradict themselves: ' + T[k].bad.slice(0, 6).join(' | ')); }
+    console.log('      ' + Object.entries(T).map(([k, t]) => k + ' ' + t.n + ' words, ' + t.named + ' with an office, ' + t.open + ' open, 0 contradictions').join(' · '));
+    if (T['class bare'].named < 400 || T['class vowelled'].named < 420) throw new Error('the guard must not win by silence: ' + JSON.stringify(Object.entries(T).map(([k, t]) => [k, t.named])));
+    const undo = await page.evaluate(() => { const k = { settle: Tutarli492.settle, edges: Tutarli492.edges, checks: Tutarli492.checks, notes: Tutarli492.notes }; window.__thl492 = () => Object.assign(Tutarli492, k);
+      Tutarli492.settle = (rows, C) => C.map(c => c.v = Tutarli492.verdict(c.mb && c.mb.ar)); Tutarli492.edges = (rows, E) => E; Tutarli492.checks = (rows, c) => c; Tutarli492.notes = (rows, V, i) => rows[i].notes || []; return true; });
+    let raw; try { raw = await run(cls.map(x => G.strip(x.text))); } finally { await page.evaluate(() => { window.__thl492(); delete window.__thl492; }); }
+    if (!undo || raw.bad.length < 60) throw new Error('without the guard the same list should contradict itself (142 words before v492): ' + raw.bad.length);
+  });
+
+  await check('v492-THL — the causes, each with its negative: «أخي / أبي / ابني» are the doer and the object, never the kunya («أبي حنيفة», «أبي الصبي»); «جاره», «عمه» are nouns with a pronoun, «ضربه زيد» stays a verb; علي; عاد … مسرورًا is a ḥāl; an adverb is no object; the passive is offered for «سرق المال»; a missing alif is told; the trap list of tools/thl492_class.txt: at least 32 of 36 bare and 35 vowelled', async () => {
+    const card = s => page.evaluate(s => { const keep = conjState.jumla; conjState.jumla = s; const d = new DOMParser().parseFromString('<div>' + Gen334.drain(null, null, () => jumlaGen367()) + '</div>', 'text/html'); conjState.jumla = keep;
+      return { w: [...d.querySelectorAll('li.vrow')].map(li => { const v = Yaqin369.read((li.querySelector('.murib') || {}).textContent || ''); return [li.querySelector('.vw').textContent, v.role || v.cls, li.dataset.alts || '', li.textContent]; }), say: [...d.querySelectorAll('.sd-say')].map(x => x.textContent).join(' '), led: (d.querySelector('.qw-ledger') || {}).textContent || '' }; }, s);
+    const bad = [], W = [['قَرَأَ أَخِي الْكِتَابَ', { 1: 'fail', 2: 'maful' }], ['قرأ أخي الكتاب', { 1: 'fail', 2: 'maful' }], ['زار أخي جدي', { 1: 'fail', 2: 'maful' }], ['أبي معلم', { 0: 'mubtada', 1: 'khabar' }], ['كَانَ أَبِي مَرِيضًا', { 1: 'ismKana', 2: 'khabarKana' }], ['أكل ابني الخبز', { 1: 'fail', 2: 'maful' }], ['سَلَّمْتُ عَلَى أَبِي', { 2: 'majrur' }],
+      ['زُرْتُ قَبْرَ أَبِي حَنِيفَةَ', { 2: 'mudafIlayh', 3: 'mudafIlayh' }], ['مَرَرْتُ بِأَبِي الصَّبِيِّ', { 1: 'majrur', 2: 'mudafIlayh' }], ['مررت بأبي الصبي', { 1: 'majrur', 2: 'mudafIlayh' }], ['رَحِمَ اللهُ أَبَا حَنِيفَةَ', { 2: 'maful', 3: 'mudafIlayh' }],
+      ['سَاعَدَ الرَّجُلُ جَارَهُ', { 1: 'fail', 2: 'maful' }], ['زار الرجل عمه', { 1: 'fail', 2: 'maful' }], ['قال الرجل ضربه زيد', { 2: 'verb', 3: 'fail' }], ['رأى الرجل ولدا ضربه', { 2: 'maful', 3: 'verb' }], ['زَارَ حَسَنٌ عَلِيًّا', { 1: 'fail', 2: 'maful' }], ['زار حسن عليا', { 2: 'maful' }],
+      ['عَادَ الْمُسَافِرُ مَسْرُورًا', { 1: 'fail', 2: 'hal' }], ['نصر زيد عمرا', { 0: 'verb', 1: 'fail', 2: 'maful' }], ['نصر الله قريب', { 0: 'mubtada', 1: 'mudafIlayh', 2: 'khabar' }], ['سَأَلَ الْوَلَدُ أَبَاهُ', { 1: 'fail', 2: 'maful' }], ['كان الولد طويل', { 1: 'ismKana', 2: 'khabarKana' }]];
+    for (const [s, want] of W) { const c = await card(s); for (const [i, r] of Object.entries(want)) if (!c.w[i] || c.w[i][1] !== r) bad.push(s + ' #' + i + ' ' + (c.w[i] || [])[1] + ' for ' + r); if (s === 'كان الولد طويل' ? !/طويلا/.test(c.say) : c.say) bad.push(s + ' the spelling remark: «' + c.say + '»'); }
+    const m = await card('سرق المال'); if (!/naib/.test(m.w[1][2])) bad.push('سرق المال: the passive is not offered: ' + m.w[1][2]); if (/مِفْعَال/.test(m.w[1][3])) bad.push('مال is still a measure of tools'); const m2 = await card('شرب الولد الماء'); if (/naib/.test(m2.w[1][2].split(',')[0]) && m2.w[1][1] === 'naib') bad.push('شرب الولد الماء became passive');
+    const y = await card('سَافَرَ الرَّجُلُ يَوْمًا'); if (/مَفْعُول(?:ٌ|ًا)? بِهِ/.test(y.led) || y.w[2][1] === 'maful') bad.push('«يَوْمًا» is called an object: ' + y.w[2][1]);
+    if (await page.evaluate(() => Vekil492.err)) bad.push('Vekil492: ' + await page.evaluate(() => Vekil492.err));
+    const G = require('./coherence492.js'), Tr = require('./trap492.js'), root = path.resolve(__dirname, '..'), L = G.sentences('class', root), gold = Tr.gold('class'), keys = [...gold.keys()], rows = []; for (const mode of ['bare', 'vowelled']) for (let i = 0; i < L.length; i += 40) (await page.evaluate(G.pageProbe, L.slice(i, i + 40).map(x => mode === 'bare' ? G.strip(x.text) : x.text))).forEach((o, k) => rows.push({ k: keys[i + k], mode, w: o.w }));
+    const all = Tr.score(rows, gold, false), trap = Tr.score(rows, gold, true); console.log('      right offices: ' + ['bare', 'vowelled'].map(m => m + ' ' + all[m].ok + ' of ' + all[m].n + ', the trap list ' + trap[m].ok + ' of ' + trap[m].n).join(' · '));
+    if (trap.bare.n !== 36 || trap.bare.ok < 32 || trap.vowelled.ok < 35 || all.bare.ok < 390 || all.vowelled.ok < 420) bad.push('the list: ' + JSON.stringify([all.bare.ok, all.vowelled.ok, trap.bare.ok, trap.vowelled.ok])); if (bad.length) throw new Error(bad.join(' | '));
+  });
+
+  await check('v492-THL — «تركيب» at levels 1 and 2: every sentence of «الْغُرَابُ وَجَارُهُ» opens as the coloured sentence, its meaning and one line, under 60 words and with no line about the program (median 573 words and 9 such lines before); one tap opens the whole analysis and it is the old one; «Hocayım» opens it so from the start; at level 3 nothing changed', async () => {
+    const r = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), o = { bad: [], n: 0, words: [] }, keep = localStorage.getItem('qissa-tahlil492'), keepR = window.__QISSA_RENDER_SYNC; window.__QISSA_RENDER_SYNC = true; try { localStorage.removeItem('qissa-tahlil492'); } catch (e) {} const N = t => t.split(/\s+/).filter(Boolean).length, ENG = /motor|engine|%|JSON|🧠|makine|\.js\b|\.html\b/i;
+      const st = STORIES.find(s => s.id === 'al-ghurab-wa-jaruh'), was = state.uiLang; for (const lang of ['tr', 'en']) { state.uiLang = lang; openStory(st); for (const c of st.chapters) for (const sn of c.sentences) { openIrabSheet(sn); await w(5); const t = sheetInner.innerText; o.n++; o.words.push(N(t)); if (N(t) >= 60) o.bad.push(sn.id + ' ' + N(t) + ' words'); if (ENG.test(t)) o.bad.push(sn.id + ' speaks of the program'); if (!t.includes(T(sn.translation).slice(0, 12))) o.bad.push(sn.id + ' no meaning'); } }
+      const sn = st.chapters[0].sentences[1]; openIrabSheet(sn); const b = [...sheetInner.querySelectorAll('button')].find(x => /Medrese|Full|madrasa/i.test(x.textContent)); o.btn = b ? Math.round(b.getBoundingClientRect().height) : 0; const n0 = N(sheetInner.innerText); if (b) { b.click(); await w(60); } o.opened = [n0, N(sheetInner.innerText)]; const first = sn.tokens.find(t => t.irab && t.irab.ar); o.whole = !!first && sheetInner.innerText.includes(first.irab.ar.slice(0, 14));
+      localStorage.setItem('qissa-tahlil492', '1'); openIrabSheet(sn); await w(30); o.hoca = N(sheetInner.innerText); localStorage.removeItem('qissa-tahlil492');
+      const s3 = STORIES.find(s => s.level === 3 && s.chapters && s.chapters[0].sentences.length); openStory(s3); openIrabSheet(s3.chapters[0].sentences[0]); await w(30); o.l3 = [N(sheetInner.innerText), !!sheetInner.querySelector('.md492-all, .sd492')];
+      if (keep) localStorage.setItem('qissa-tahlil492', keep); else localStorage.removeItem('qissa-tahlil492'); window.__QISSA_RENDER_SYNC = keepR; state.uiLang = was; closeSheet(); renderLibrary(); return o; });
+    const med = r.words.sort((a, b) => a - b)[r.words.length >> 1]; console.log('      ' + r.n + ' sheets, median ' + med + ' words, most ' + r.words[r.words.length - 1] + '; opened ' + r.opened.join(' → '));
+    if (r.n !== 26 || r.bad.length) throw new Error(r.bad.slice(0, 6).join(' | ') + ' of ' + r.n); if (r.btn < 44 || r.opened[1] < r.opened[0] * 3 || !r.whole) throw new Error('one tap to the whole analysis: ' + JSON.stringify([r.btn, r.opened, r.whole])); if (r.hoca < r.opened[0] * 3) throw new Error('a hoca meets the whole analysis at once: ' + r.hoca); if (r.l3[0] < 60) throw new Error('level 3 keeps its sheet: ' + JSON.stringify(r.l3));
+  });
+
+  await check('v492-THL — the sentence lab at 390 px: five sentences of 2 to 5 words stand whole in 1,000 px before any tap (2,042 to 3,776 before), in Turkish and in English, with no score, no file name and no claim of a review; «Medrese tahlili» opens everything; the vowelling lab turns no wrong ending green (10 of 10) and no right one red (12 of 12)', async () => {
+    const vp = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 }); let r;
+    try { r = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), o = { h: [], bad: [] }, was = state.uiLang, keep = [conjState.lab, conjState.jumla, conjState.dabt, conjState.dabtMode], sy = window.__QISSA_RENDER_SYNC; window.__QISSA_RENDER_SYNC = true;
+      for (const lang of ['tr', 'en']) { state.uiLang = lang; for (const s of ['نصر زيد', 'سرق المال', 'لم يكتب الطالب', 'كَانَ الْوَلَدُ مَرِيضًا', 'لم يكتب الطالب في الدفتر']) { conjState.lab = 'jumla'; conjState.jumla = s; openConjugator(); await w(40); const x = document.getElementById('jumlaOut'), h = Math.round(x.getBoundingClientRect().height); o.h.push(h); if (h > 1000 || h < 150) o.bad.push(lang + ' ' + s + ' ' + h + ' px');
+          const t = x.innerText; if (/\d\s?%|%\s?\d|🧠|\.js\b|\.html\b|\.json\b|gözden geçirilmiştir|has been reviewed/i.test(x.textContent)) o.bad.push(lang + ' ' + s + ' says too much'); if (x.scrollWidth > x.clientWidth + 1) o.bad.push(lang + ' ' + s + ' runs sideways'); if (!/[ء-ي]/.test(t)) o.bad.push('empty'); } }
+      state.uiLang = 'tr'; const x = document.getElementById('jumlaOut'), b = x.querySelector('.md492-all'), h0 = x.getBoundingClientRect().height; o.btn = b ? b.getBoundingClientRect().height : 0; if (b) b.click(); await w(60); o.open = [Math.round(h0), Math.round(x.getBoundingClientRect().height), b && b.getAttribute('aria-expanded')];
+      const RIGHT = ['رَأَيْتُ الْوَلَدَ فِي الْبَيْتِ', 'كَتَبَ الْوَلَدُ الدَّرْسَ', 'هٰذَا كِتَابٌ جَدِيدٌ', 'كَانَ النَّاسُ أَمْوَاتًا', 'أَكْرَمَ زَيْدًا عَمْرٌو', 'قَرَأَ أَخِي الْكِتَابَ', 'إِنَّ الْوَلَدَ مُجْتَهِدٌ', 'جَاءَ الطَّالِبُ مُسْرِعًا', 'عِنْدِي عِشْرُونَ كِتَابًا', 'مَرَرْتُ بِأَحْمَدَ', 'كَانَ الْجَوُّ بَارِدًا', 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ'];
+      const WRONG = ['رَأَيْتُ الْوَلَدُ فِي الْبَيْتِ', 'كَتَبَ الْوَلَدُ الدَّرْسُ', 'هٰذَا كِتَابٌ جَدِيدٍ', 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةُ', 'قَرَأَ الْوَلَدَ الْكِتَابَ', 'إِنَّ الْوَلَدُ مُجْتَهِدٌ', 'كَانَ الْجَوُّ بَارِدٌ', 'شَرِبَ الْوَلَدُ الْحَلِيبُ', 'الْبَيْتُ كَبِيرًا', 'رَأَيْتُ قِطَّةٌ'];
+      conjState.lab = 'dabt'; conjState.dabtMode = 'endings'; const verdict = async s => { conjState.dabt = s; conjState.dabtPick = -1; openConjugator(); await w(20); const v = document.querySelector('#dabtOut .dabt-verdict'); return v ? /\bok\b/.test(v.className) ? 'green' : /\bbad\b/.test(v.className) ? 'red' : 'part' : 'none'; };
+      for (const s of RIGHT) { const v = await verdict(s); if (v === 'red' || v === 'none') o.bad.push('right, but ' + v + ': ' + s); } for (const s of WRONG) { const v = await verdict(s); if (v !== 'red' && v !== 'part') o.bad.push('wrong, but ' + v + ': ' + s); }
+      conjState.dabt = ''; [conjState.lab, conjState.jumla, conjState.dabt, conjState.dabtMode] = keep; window.__QISSA_RENDER_SYNC = sy; state.uiLang = was; closeSheet(); renderLibrary(); return o; }); } finally { await page.setViewportSize(vp); }
+    console.log('      ' + r.h.join(', ') + ' px; opened ' + r.open.join(' → ')); if (r.bad.length) throw new Error(r.bad.join(' | ')); if (r.btn < 44 || r.open[1] < r.open[0] + 300 || r.open[2] !== 'true') throw new Error('the whole analysis in one tap: ' + JSON.stringify([r.btn, r.open]));
+  });
+  // <<< v492-THL
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
