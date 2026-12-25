@@ -150,6 +150,25 @@ def check(B=None, D=None):
 def pages(rows): return "\n".join(f"  page {n}  {sid:<11} {k:>3} words, {d} new · {pct:5.1f} % known · {' '.join(new)}" for n, sid, k, d, pct, new in rows)
 
 
+OPEN = """1. «بَيْتٌ» için temiz tek ev resmimiz yok; adımlarda iki evli bir sokak resmi duruyor. Yeter mi?
+2. «إِنْ خَرَجْتَ سَرِيعًا، تَرَكْتُكَ» (7. sayfa): şart cümlesini, ilk hikâyenin «إِنْ تَرَكْتَنِي، خَدَمْتُكَ يَوْمًا» cümlesine hazırlık diye koyduk. Bu kadar erken mi?
+3. «وَضَحِكَتِ النَّاقَةُ» (9. sayfa): sondaki تْ, ال önünde تِ oldu. Sayfada açıklaması yok.
+4. «يَا مَلِكَ الْغَابَةِ», «يَا بَابُ», «يَا فَأْرُ»: seslenmenin iki hâli var, sayfada kaidesi söylenmiyor.
+5. «وَأَنَا صَغِيرٌ جِدًّا» sözünü Türkçede «ben ise çok küçüğüm» diye çevirdik.
+6. Adımlardan çıkan kelimeler: كِتَابٌ, حِمَارٌ, كَتَبَ, فَتَحَ. Yerlerine فَأْرٌ, بَيْتٌ, فَمٌ, خَرَجَ geldi. Eskileri öğrenmiş olan kartlarını olduğu gibi tutuyor.
+7. Kitapta iʿrab satırı yok, yalnız anlam var. İmzalanırsa eklenebilir.
+"""
+
+
+def sheet(B, D, rows):
+    W, F = B["words"], B["forms"]; o = [f"# İlk Kitabım: «{B['title']['ar']}» ({B['title']['tr']})", "", "Hoca onayı bekliyor (`pending-scholarly-review`). Masalı biz yazdık; bir kitaptan alınmadı. Bu sayfayı `python3 tools/kitab493.py --sheet` yazar, elle değiştirilmez.", "", "Bakılacak olan: Arapça doğru ve tabii mi, her son hareke yerinde mi, anlamlar tutuyor mu, kelime sırası yeni başlayana uyar mı.", ""]
+    for p, (n, sid, k, d, pct, _) in zip(B["pages"], rows):
+        s = next(s for s in D["steps"] if s["id"] == sid); o += [f"## {n}. sayfa (adım: {s['tr']}; {k} kelime, %{pct:.1f} önceden öğretilmiş)", "", "| | Arapça | Türkçe | İngilizce | Doğru / düzeltme |", "|---|---|---|---|---|"] + [f"| {n}.{i} | {l['ar']} | {l['tr']} | {l['en']} | |" for i, l in enumerate(p["lines"], 1)]
+        o += ["", "Yeni kelimeler: " + ", ".join(f"{W[x][0]} ({W[x][2]})" for x in p["new"]) + "."] + (["", "Sayfanın notu: " + p["note"]["tr"]] if p.get("note") else []) + [""]
+    o += ["## Kelimeler ve sayfadaki hâlleri", "", "| Kelime | Türkçe | İngilizce | Metindeki hâlleri |", "|---|---|---|---|"] + [f"| {a} | {tr} | {en} | " + ", ".join(f"{f} «{x[2]}»" for f, x in F.items() if x[0] == k) + " |" for k, (a, en, tr) in W.items()]
+    return "\n".join(o + ["", "## Hocaya sorular", "", OPEN])
+
+
 if __name__ == "__main__":
     a = sys.argv[1:] or ["--check"]; D = json.loads(Path(a[1] if a[0] == "--count" and len(a) > 1 else ROOT / "content/first_steps.json").read_text(encoding="utf-8"))
     if a[0] == "--check":
@@ -165,3 +184,5 @@ if __name__ == "__main__":
         B = json.loads((ROOT / "content/kitab493.json").read_text(encoding="utf-8")); know = taught(D)[-1][1]; mine = {norm(B["words"][k][0]) for p in B["pages"] for k in p["new"]}; c, st = Counter(), Counter()
         for sid, _ in level1(): L = [t[0] for _, _, s in story(sid) for t in s]; c.update(L); st.update(set(L))
         for l, n in c.most_common(int(a[1]) if len(a) > 1 else 60): print(f"{n:>5} {st[l]:>3} stories  {l:<14} {'step' if l in know else 'book' if l in mine else ''}")
+    if a[0] == "--sheet":
+        B, D, bad, rows = check(); (ROOT / "research/kitab493-hoca.md").write_text(sheet(B, D, rows), encoding="utf-8"); print("research/kitab493-hoca.md · " + ("; ".join(bad) or "ok"))

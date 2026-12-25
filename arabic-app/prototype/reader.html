@@ -64664,7 +64664,7 @@ const Ilk379 = {
   endOf(s){ const r = this.load()[s.id]; return r && !r.v && s.end0 ? Object.assign({}, s.end, s.end0) : s.end; },
   uses(s){ const L = this.data().lines; return new Set((JSON.stringify([s.pool, s.items.map(i => [i.w, i.f, i.x])]).match(/\w+/g) || []).flatMap(k => L[k] ? [k, L[k].s, L[k].o] : [k])); },
   fresh(){ const D = this.data(), d = this.load(); if (!D || !D.steps.some(s => d[s.id] && !d[s.id].v)) return new Set(); const f = new Set(D.fresh); D.steps.forEach(s => { if ((d[s.id] || {}).v) this.uses(s).forEach(k => f.delete(k)); }); return f; },
-  warm(st, q){ const W = this.data().words, u = this.uses(st); return [...this.fresh()].filter(w => W[w] && u.has(w) && !q.some(i => i.k === "see" && i.w === w)).flatMap(w => [{ k: "see", w }, { k: "p2w", w, x: ["bab"], ph: "half" }]).concat(q); },
+  warm(st, q){ const W = this.data().words, u = this.uses(st); return [...this.fresh()].filter(w => W[w] && u.has(w) && !q.some(i => i.k === "see" && i.w === w)).flatMap(w => W[w].pic ? [{ k: "see", w }, { k: "p2w", w, x: ["bab"], ph: "half" }] : [{ k: "see", w }]).concat(q); },
   same(a, b){ return !!a && !!b && Object.keys(a).every(k => Array.isArray(b[k]) && b[k].slice().sort().join() === a[k].slice().sort().join()); },
   /* ==== v493-KIT END ==== */
   lang(){ return state.uiLang === "tr" ? "tr" : "en"; },
