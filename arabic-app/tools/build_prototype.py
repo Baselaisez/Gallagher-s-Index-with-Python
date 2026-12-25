@@ -21,6 +21,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gloss_here   # (v491-ANL)
+import hoca492, kunye492   # (v492-KAY)
+
+KUNYE492 = kunye492.data()
 
 START = "// __DATA_START__"
 END = "// __DATA_END__"
@@ -151,6 +154,7 @@ def build_story(pkg: Path, irab_tr=None):
             chapter["audioFile"] = ch["audioFile"]
         chapters.append(chapter)
 
+    seal492 = hoca492.sealed(manifest["id"], pkg)   # (v492-KAY) a hoca has read this very text and analysis
     return {
         "id": manifest["id"],
         "group": manifest.get("storyGroup", manifest["id"]),
@@ -164,7 +168,8 @@ def build_story(pkg: Path, irab_tr=None):
         "review": manifest.get("attribution", {}).get("reviewStatus", ""),
         # Wave 77: the provenance note ships to the reader (the «About this text» sheet) — what is received text,
         # what is editorial, what is in copyright, what still awaits a scholar. Honesty is a feature of the page.
-        "about": {k: v for k, v in manifest.get("attribution", {}).items() if k in ("ar", "en", "tr") and isinstance(v, str) and v.strip()},
+        "about": kunye492.about(manifest["id"], {k: v for k, v in manifest.get("attribution", {}).items() if k in ("ar", "en", "tr") and isinstance(v, str) and v.strip()}, KUNYE492, seal492),   # (v492-KAY) said to a reader; `k`: the line and the six lines
+        **({"seal": {l: kunye492.seal_line(KUNYE492, seal492, l) for l in ("tr", "en")}} if seal492 else {}),   # (v492-KAY) only a story a hoca has read carries it
         "glossary": gloss_here.cut(pkg.name, glossary),   # (v491-ANL) an aside written for one story is not shown in the others
         "morph": morph,
         "chapters": chapters,
@@ -764,6 +769,10 @@ def main():
         is_full_discovery = True
     if not pkgs:
         raise SystemExit("no packages found")
+    if is_full_discovery:   # (v492-KAY) no text without its kind, no note that speaks of files
+        bad = kunye492.check(KUNYE492)[0]
+        if bad:
+            raise SystemExit("tools/kunye492.py: " + "; ".join(bad[:8]))
 
     irab_tr = load_irab_tr()
     stories = [build_story(p, irab_tr) for p in pkgs]
