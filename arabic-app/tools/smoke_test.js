@@ -11006,7 +11006,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       out.stats = STORIES.every(st => st.stats && typeof st.stats.sentences === "number" && typeof st.stats.chapters === "number" && Array.isArray(st.lexNew));
       // the shelf's numbers are the walk's numbers
       const bad = [];
-      STORIES.forEach(st => { void st.chapters; const chs = st.chapters; let sen = 0; const seen = new Set(); chs.forEach(c => c.sentences.forEach(sn => { sen++; sn.tokens.forEach(t => { const e = st.glossary[t.lex]; if (e && e.level >= 1) seen.add(t.lex); }); }));
+      STORIES.forEach(st => { void st.chapters; const chs = st.chapters; let sen = 0; const seen = new Set(); chs.forEach(c => c.sentences.forEach(sn => { sen++; sn.tokens.forEach(t => { const e = st.glossary[t.lex]; if (e && e.level >= 1 && e.pos !== "propn" /* (v492-DIZ) a name is no word to learn */) seen.add(t.lex); }); }));
         if (sen !== st.stats.sentences || chs.length !== st.stats.chapters || seen.size !== st.lexNew.length || storyStats(st).total !== sen || storyNewWords(st, new Set()) !== seen.size || chapterCount148(st) !== chs.length) bad.push(st.id); });
       out.bad = bad;
       out.parsedArrays = STORIES.every(st => Array.isArray(st.chapters) && (st.morph === undefined || typeof st.morph === "object"));

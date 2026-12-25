@@ -3906,6 +3906,12 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .ch-nav-row .ch-pill[data-state="read"]::before, .ch-nav-row .ch-pill[data-state="qdone"]::before { content: "\2713"; order: 1; } .ch-nav-row .ch-pill[data-state="recalled"]::before { content: "\2605"; order: 1; color: var(--ok); }
 @media (hover: hover) and (pointer: fine) { .ch-nav.ch-nav-row { scrollbar-width: thin; } .ch-nav-row::-webkit-scrollbar { display: block; height: 6px; } }
 .same377 { display: grid; gap: var(--s2); list-style: none; margin: var(--s3) 0 0; padding: 0; } .same377 button { width: 100%; text-align: start; display: grid; gap: var(--s1); padding: var(--s3); min-height: 44px; }
+/* v492-DIZ BEGIN */
+#story.rows368 .cd368 .chip.sr492, .lib-card .chip.sr492 { white-space: normal; overflow: visible; text-align: start; }
+.kt492 button { grid-template-columns: 1.5rem minmax(0, 1fr) auto 3rem; align-items: center; column-gap: var(--s2); padding-block: var(--s2); } .kt492 i { grid-column: 1; font: 700 var(--t-md)/1 var(--ui-font); color: var(--ink-soft); text-align: center; } .kt492 b { grid-column: 3; grid-row: 1; } .kt492 button > span { grid-column: 2; grid-row: 1; font-size: var(--t-md); color: var(--ink); } .kt492 em { grid-column: 4; justify-self: end; font: 400 var(--t-sm)/1 var(--ui-font); color: var(--ink-soft); } .kt492 em svg { width: 20px; height: 20px; color: var(--accent); } .kt492 .on { border-color: var(--accent); }
+.go492 { width: 100%; min-height: 48px; margin-top: var(--s3); } .bk492 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); } .bk492 [lang], .asl492 { font-family: var(--ar-font); font-size: 1.6rem; line-height: 1.7; font-weight: 400; margin: 0; }
+.nw492 { list-style: none; margin: var(--s3) 0; padding: 0; } .nw492 li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 var(--s3); padding: var(--s2) 0; border-top: 1px solid var(--line); } .nw492 b { grid-column: 2; grid-row: 1; font-family: var(--ar-font); font-size: 1.5rem; font-weight: 400; line-height: 1.7; } .nw492 span { font-size: var(--t-md); } .nw492 q { quotes: none; grid-column: 1 / 3; font-family: var(--ar-font); font-size: 1.3rem; line-height: 1.8; color: var(--ink-soft); } .nw492 mark { background: none; color: var(--accent); }
+/* v492-DIZ END */
 .same377 b { font-family: var(--ar-font); font-size: 1.35rem; font-weight: 400; line-height: 1.7; } .same377 span { font-size: var(--t-sm); font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
 @media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 24svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pic377 header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377 header.app > .meta-row > * { flex: none; } }
@@ -7018,7 +7024,7 @@ function storyEndWords(st, limit = 14){
   const chs = (st === CUR && typeof CHAPTERS !== "undefined" && CHAPTERS.length) ? CHAPTERS : st.chapters, gl = st.glossary || GLOSSARY;
   chs.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => {
     const e = gl[tok.lex];
-    if (e && e.level >= 1 && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e });
+    if (learn492(e) && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e });
   })));
   return [...seen.values()];
 }
@@ -7084,7 +7090,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
 // take from the deck, «Add all», then the v338 questions as the one primary action. Opened from the chapter's foot.
 function chapterEndWords(st, ch){
   const seen = new Map(), gl = st.glossary || GLOSSARY;
-  ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => { const e = gl[tok.lex]; if (e && e.level >= 1 && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e }); }));
+  ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => { const e = gl[tok.lex]; if (learn492(e) && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e }); }));
   return [...seen.values()];
 }
 function openChapterEnd(st, ch){
@@ -7136,18 +7142,38 @@ function openChapterEnd(st, ch){
 // story at the learner's level (Next378.best), or at the level nearest to it. Where the text was too hard (Down378) no card: «one level lower» leads on. Only what may be opened and is not finished; no picture and no motion,
 // so it stands as it is under a text from the Quran too. Late code: only the late sheets call it.
 const Next380 = {
-  num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },
+  num(st){ return Seri492.num(st); },
   of(st){ const open = s => s !== st && !storyLocked(s) && !Next378.done(s), me = this.num(st);
-    if (me) { const row = STORIES.map(s => [s, this.num(s)]).filter(x => x[1] && x[1].k === me.k).sort((a, b) => a[1].n - b[1].n).map(x => x[0]), up = row.slice(row.indexOf(st) + 1).find(s => !Next378.done(s)); if (up && open(up)) return up; const left = !up && row.find(open); if (left) return left; }
+    { const a = STORIES.find(s => s.id === Seri492.ASL[st.id]); if (a && open(a)) return a; }   /* (v492-DIZ) after the easy retelling its original */
+    if (me) { const up = Seri492.parts(me.k).find(s => s !== st && !Next378.done(s)); if (up && open(up)) return up; }   /* (v492-DIZ) the first part not read, never a later one */
     else { const g = STORIES.filter(s => s.group && s.group === st.group), i = g.indexOf(st), x = g.slice(i + 1).concat(g.slice(0, i)).find(s => open(s) && s.level >= st.level); if (x) return x; }
-    const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
+    const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && Seri492.ok(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
   ask(st){ const c = st.chapters[st.chapters.length - 1]; return c && chapterRead(st, c) && !chqOf(st, c) ? c : null; },
   html(st){ const s = Down378.hard(st) ? null : this.of(st); if (!s) return ""; const U = ui(), E = escapeAttr, n = storyStats(s);
-    return `<div class="se-head"><span>${U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
+    return `<div class="se-head"><span>${Seri492.ASL[st.id] === s.id ? U.dz492Asl : U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
   lead(st){ return `${this.ask(st) ? `<div class="se-actions"><button class="btn primary" type="button" data-se-check>${ui().chqOffer.replace("{n}", 3)}</button></div>` : ""}${this.html(st)}`; },
   bind(st){ const c = sheetInner.querySelector("[data-se-check]"), b = sheetInner.querySelector("[data-nx380]"); if (c) c.addEventListener("click", () => startChapterCheck(st, this.ask(st)));
-    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s) openStory(s, storyStats(s).read > 0); }); },
+    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s && Seri492.ASL[st.id] === s.id) Kitap492.asl(s); /* (v492-DIZ) */ else if (s) openStory(s, storyStats(s).read > 0); }); },
 };
+/* ==== v492-DIZ BEGIN · the book's sheet (one main button, the parts under it) and the screen between an easy retelling and its original: the words of the original
+   the reader has not met, each in its own phrase of the text, nothing asked. Late code. */
+Object.assign(L.en, { dz492Go1: "Read part {k}", dz492Cont: "Go on with part {k}", dz492Again: "Read from part 1 again", dz492Read: "read", dz492Asl: "Now read the original", dz492AslP: "This is the text as it stands in the old book. {n} words in it are new to you:", dz492AslP1: "This is the text as it stands in the old book. One word in it is new to you:", dz492More: "{n} easier ones are new too. Tap a word in the text to see its meaning.", dz492Text: "Read the text" });
+Object.assign(L.tr, { dz492Go1: "{k}. bölümü oku", dz492Cont: "{k}. bölüme devam et", dz492Again: "1. bölümden yeniden oku", dz492Read: "okundu", dz492Asl: "Şimdi aslını oku", dz492AslP: "Metin, eski kitaptaki hâliyle. İçinde henüz görmediğin {n} kelime var:", dz492AslP1: "Metin, eski kitaptaki hâliyle. İçinde henüz görmediğin bir kelime var:", dz492More: "Daha kolay {n} yeni kelime daha var. Anlamını görmek için metinde kelimeye dokun.", dz492Text: "Metni oku" });
+const Kitap492 = {
+  open(k, at){ const U = ui(), E = escapeAttr, ps = Seri492.parts(k), b = Seri492.shelf(ps)[0]; if (!b) return; const nx = ps.find(s => !Next378.done(s) && !storyLocked(s)), go = nx || ps[0], n = Seri492.num(go).n, l = nx ? storyStats(nx).read ? U.dz492Cont : U.dz492Go1 : U.dz492Again, tail = (t, sep) => { const i = t.lastIndexOf(sep); return i < 0 ? t : t.slice(i + 1).trim(); };
+    sheetInner.innerHTML = `<h3 class="welcome-h bk492"><span lang="ar" dir="rtl">${b.title.ar}</span> <span>${E(T(b.title))}</span></h3><p class="ref-intro">${E(T(b.subtitle))} · ${E(U.level)} ${b.level}</p><button class="btn primary go492" type="button" data-sid="${E(go.id)}">${l.replace("{k}", n)}</button>
+      <ol class="same377 kt492">${ps.map(s => { const st = storyStats(s), d = st.total && st.read >= st.total; return `<li><button class="btn${s.id === at ? " on" : ""}" type="button" data-sid="${E(s.id)}"${s.id === at ? ' aria-current="true"' : ""}><i>${Seri492.num(s).n}</i><span>${E(tail(T(s.title), ":"))}</span><b lang="ar" dir="rtl">${E(tail(s.title.ar, ":"))}</b><em>${d ? `<span role="img" aria-label="${U.dz492Read}">${IconSet.svg("check", true)}</span>` : st.read ? `${st.read}/${st.total}` : ""}</em></button></li>`; }).join("")}</ol>`;
+    sheetInner.querySelectorAll("[data-sid]").forEach(x => x.addEventListener("click", () => { const s = STORIES.find(y => y.id === x.dataset.sid); if (s) openStory(s, storyStats(s).read > 0); })); showSheet(); sheet.scrollTop = 0; },
+  // the words of a text the reader has not met: not in a story he finished, not answered in his deck, no name
+  fresh(st){ const met = new Set(); for (const x of STORIES) if (Next378.done(x)) for (const l of x.lexNew || []) met.add(l); for (const d of state.deck) if (d.type === "word" && d.srs && d.srs.reps) met.add(d.lex); const e = STORIES.find(x => x.id === Seri492.twin(st.id)), same = new Set(e && Next378.done(e) && BODY341.ready(e.id) ? Object.values(e.glossary || {}).map(g => stripAr(g.lemma || "")) : []); return storyEndWords(st).filter(w => !met.has(w.tok.lex) && !same.has(stripAr(w.e.lemma)) && T(w.e.gloss)); },
+  // ten at the most: the hardest ones, in the order of the text
+  ten(all){ const t = new Set(all.slice().sort((a, b) => b.e.level - a.e.level).slice(0, 10)); return all.filter(w => t.has(w)); },
+  asl(st){ if (bodyGate341(() => this.asl(st), st.id)) return; const U = ui(), E = escapeAttr, all = this.fresh(st), ws = this.ten(all), go = () => { LESSON = null; openStory(st, storyStats(st).read > 0); }; if (!ws.length) return go();
+    const ph = w => { const t = w.sen.tokens, a = Math.max(0, w.ti - 1), z = Math.min(t.length, w.ti + 2); return t.slice(a, z).map((x, i) => a + i === w.ti ? `<mark>${x.s.full}</mark>` : x.s.full).join(" "); };
+    sheetInner.innerHTML = `<h3 class="welcome-h">${U.dz492Asl}</h3><p class="asl492" lang="ar" dir="rtl">${E(st.title.ar)}</p><p class="ref-intro">${(all.length === 1 ? U.dz492AslP1 : U.dz492AslP).replace("{n}", all.length)}</p><ul class="nw492">${ws.map(w => `<li><b lang="ar" dir="rtl">${w.e.lemma}</b><span>${E(T(w.e.gloss))}</span><q lang="ar" dir="rtl">${ph(w)}</q></li>`).join("")}</ul>${all.length > ws.length ? `<p class="ref-intro">${U.dz492More.replace("{n}", all.length - ws.length)}</p>` : ""}<div class="se-actions"><button class="btn primary" type="button" data-asl492>${U.dz492Text}</button></div>`;
+    sheetInner.querySelector("[data-asl492]").addEventListener("click", go); showSheet(); sheet.scrollTop = 0; },
+};
+/* ==== v492-DIZ END */
 // (v380-ID) A finished story read without its vowels. A sentence that holds a verse keeps them, always; most verses on the shelf carry no sign, so
 // tools/ayat380.py finds them and writes here, for each story it read, the sentences to keep («q»: chapter:sentences) and the story's fingerprint
 // («h»). A story whose fingerprint is not here is not offered. Never edit the line by hand.
@@ -7199,6 +7225,7 @@ function storyStats(st){
   let total = 0;
   if (st.stats && typeof st.stats.sentences === "number") total = st.stats.sentences; else st.chapters.forEach(c => total += c.sentences.length);
   // composite keys count; a legacy bare key counts only where it cannot collide (one chapter)
+  if (st.ser) return { total, read: st.ser.ps.reduce((n, s) => n + (typeof s.stats === "object" ? storyStats(s).read : 0), 0) };   /* (v492-DIZ) a book: its parts together */
   const one = chapterCount148(st) === 1;
   const read = Object.keys(state.progress[st.id] || {}).filter(k => k.includes(":") || one).length;
   return {total, read: Math.min(read, total)};
@@ -7207,13 +7234,14 @@ function storyStats(st){
 // level (proper nouns are level 0) that are not already saved. The library
 // shows it so "what do I read next" can be answered by vocabulary payoff, not
 // only by level. Segments are not counted — the reader meets the whole token.
+const learn492 = e => !!e && e.level >= 1 && e.pos !== "propn";   // (v492-DIZ) a word to learn: a name is none
 function storyNewWords(st, have){
   if (typeof st.lexNew === "number") { if (have.size) Late374.lexN = true; return st.lexNew; }   /* (v374-WEB) the hosted split: the count first; the list, against a deck, with the grammar slice (Late374.lexIn) */
   if (Array.isArray(st.lexNew)) { let n = 0; for (const k of st.lexNew) if (!have.has(k)) n++; return n; }   /* (wave 148) the build's list, the same walk */
   const seen = new Set();
   st.chapters.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach(tok => {
     const e = st.glossary[tok.lex];
-    if (e && e.level >= 1 && !have.has(tok.lex)) seen.add(tok.lex);
+    if (learn492(e) && !have.has(tok.lex)) seen.add(tok.lex);
   })));
   return seen.size;
 }
@@ -7446,7 +7474,7 @@ function renderLibrary(){
   if (!open368 && !state.premium && premiumIds().length) storyEl.insertAdjacentHTML("beforeend", `<p class="free-line" id="freeLine">${escapeAttr(ui().freeLine340
     .replace("{n}", Math.min(FREE_ROTATION, premiumIds().length)).replace("{d}", daysLeftInRotation()))}</p>`);
   const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex));
-  if (rows368) Door368.build(have); else if (open368) Front491.grid(have); else storiesSorted().filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
+  if (rows368) Door368.build(have); else if (open368) Front491.grid(have); else Seri492.shelf(storiesSorted()).filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
     const {total, read} = storyStats(st);
     const nw = storyNewWords(st, have);
     const card = document.createElement("button");
@@ -7470,7 +7498,7 @@ function renderLibrary(){
         ${nw ? `<span class="chip newwords">${ui().newWordsChip.replace("{n}", nw)}</span>` : ""}
       </div>
       <div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`;
-    card.addEventListener("click", () => openStory(st));
+    card.addEventListener("click", () => st.ser ? Seri492.open(st.ser.k) : openStory(st));
     storyEl.appendChild(card);
   });
   shelf350();
@@ -7680,10 +7708,10 @@ function openReadCtrls(){
 }
 function openVocab(){
   if (!CUR) return;
-  const seen = new Map();
+  const seen = new Map(), names = new Set();
   CHAPTERS.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach(tok => {
     const e = GLOSSARY[tok.lex];
-    if (e && e.level >= 1 && !seen.has(tok.lex)) seen.set(tok.lex, tok);
+    if (learn492(e) && !seen.has(tok.lex)) seen.set(tok.lex, tok); else if (e && e.pos === "propn") names.add(e.lemma);
   })));
   const rows = [...seen.keys()].sort((a, b) =>
     GLOSSARY[a].level - GLOSSARY[b].level || GLOSSARY[a].lemma.localeCompare(GLOSSARY[b].lemma));
@@ -7697,7 +7725,7 @@ function openVocab(){
         <span class="chip level">L${e.level}</span>
         <button data-vocab-save="${escapeAttr(lex)}" class="${on ? "saved" : ""}">${
           on ? ui().saved : ui().save}</button></li>`;
-    }).join("") + `</ul>`;
+    }).join("") + `</ul>` + (names.size ? `<p class="ref-intro names492">${ui().dz492Names} <span lang="ar" dir="rtl">${[...names].join(" · ")}</span></p>` : "");
   sheetInner.querySelectorAll("[data-vocab-save]").forEach(b =>
     b.addEventListener("click", () => {
       const lex = b.dataset.vocabSave;
@@ -7770,7 +7798,7 @@ function openStory(st, resume){
   const back = document.getElementById("backLib");
   back.hidden = STORIES.length < 2;
   back.textContent = ui().backLib;
-  const siblings = STORIES.filter(s => s.group === st.group && s.id !== st.id);
+  const siblings = Seri492.kin(st);   /* (v492-DIZ) its group, and the original or the easy retelling of the same tale */
   // Every teachable word of this story, counted once \u2014 the chip opens the list.
   // (v372-OOP) counted once per body: the count is kept with the story's chapters and glossary it was read from (a new body, a new count)
   const vocabCount = (() => {
@@ -7778,7 +7806,7 @@ function openStory(st, resume){
     const s = new Set();
     st.chapters.forEach(c => c.sentences.forEach(x => x.tokens.forEach(t => {
       const e = st.glossary[t.lex];
-      if (e && e.level >= 1) s.add(t.lex);
+      if (learn492(e)) s.add(t.lex);
     })));
     VOCAB372.set(st, { chapters: st.chapters, glossary: st.glossary, n: s.size });
     return s.size;
@@ -55642,7 +55670,7 @@ function openGames(tab){
 }
 
 let M = null;
-const matchable = ([k, e]) => e && e.level > 0 && e.gloss && e.lemma && e.lemma.length > 1;
+const matchable = ([k, e]) => learn492(e) && e.gloss && e.lemma && e.lemma.length > 1;
 // The lexicon a round draws on: the open story's own glossary, or every
 // story's merged when none is open. Same rule as gameStories(), one level up.
 function gameGlossary(){
@@ -56455,6 +56483,30 @@ function bindHubTask(){
 // round finished from the card (qissa-today.strong). Nothing here grades, schedules or scores on its own.
 // (v379-BEG) the way into the first steps for a new learner of level 1: offered first, a story one tap away beside them. The door reads one small key and nothing
 // of the steps themselves (they are late code); N is their number (tools/first_steps.py holds it to content/first_steps.json)
+/* ==== v492-DIZ BEGIN (core) · a serial is one book: its parts are offered in order, and it stands on the shelf as one card. What opens it, and the original after its
+   retelling, is late code (Kitap492). Each part keeps its own id: links, progress, search and the deck know nothing of the book. */
+Object.assign(L.en, { dz492Start: "{n} parts · begin with part 1", dz492Go: "{n} parts · go on with part {k}", dz492Done: "{n} parts · all read", dz492Parts: "Parts", dz492Names: "Names in it:" });
+Object.assign(L.tr, { dz492Start: "{n} bölüm · 1. bölümden başla", dz492Go: "{n} bölüm · {k}. bölüme devam et", dz492Done: "{n} bölüm · hepsi okundu", dz492Parts: "Bölümler", dz492Names: "İçindeki adlar:" });
+const Seri492 = {
+  BOOK: /^(kalila|rihla)-\d/,   // these stand as one card; the order alone holds for every numbered series
+  // an easy retelling and the original it retells (research/retellings377.json, «received»)
+  ASL: { "sahl-al-ijl-wa-al-jarra": "hamqa-al-ijl-wa-al-jubb", "sahl-al-arnab-wa-al-dabb": "mathal-fi-baytihi-yuta-al-hakam", "sahl-nakhlat-urqub": "mathal-mawaid-urqub", "sahl-bair-habannaqa": "mathal-ahmaq-min-habannaqa", "sahl-al-sabi-wa-al-taam": "adhkiya-al-sabi-wa-al-taam", "sahl-al-qamis-al-ahmar": "hamqa-al-sabi-ala-atiqihi" },
+  twin(id){ return this.ASL[id] || Object.keys(this.ASL).find(k => this.ASL[k] === id) || ""; },
+  kin(st){ const t = this.twin(st.id); return STORIES.filter(s => s !== st && (s.group === st.group || s.id === t)); },
+  num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },
+  len(st){ return st.stats ? st.stats.sentences : st.sentences; },
+  done(st){ const p = state.progress[st.id]; return !!p && (st.stats ? Next378.done(st) : Object.keys(p).length >= st.sentences); },
+  parts(k, list){ return (list || STORIES).map(s => [s, this.num(s)]).filter(x => x[1] && x[1].k === k).sort((a, b) => a[1].n - b[1].n).map(x => x[0]); },
+  // may this text be offered? A part only when it is the first one not read
+  ok(st, list){ const m = this.num(st); return !m || this.parts(m.k, list).find(s => !this.done(s)) === st; },
+  // the shelf's list: a book in the place of its parts. The card is the next part's (its id, level, painting) under the book's name, counted over all its parts
+  shelf(list){ const seen = {}; return list.filter(st => { const m = this.BOOK.exec(st.id); return !m || !seen[m[1]] && (seen[m[1]] = 1); }).map(st => { const m = this.BOOK.exec(st.id); if (!m) return st;
+    const ps = this.parts(m[1], list), nx = ps.find(s => !this.done(s)) || ps[0], n = ps.length, sum = ps.reduce((a, s) => a + this.len(s), 0), r = ps.filter(s => this.done(s)).length, x = Object.create(nx), k = r === n ? "dz492Done" : ps.some(s => state.progress[s.id]) ? "dz492Go" : "dz492Start", cut = (t, re) => t.replace(re, "").trim();
+    const sub = l => l[k].replace("{n}", n).replace("{k}", this.num(nx).n), put = (key, value) => Object.defineProperty(x, key, { value, enumerable: true }); put("ser", { k: m[1], ps }); put("title", { ar: cut(nx.title.ar, /\s*\(.*/), en: cut(nx.title.en, /\s*\d+:.*/), tr: cut(nx.title.tr, /\s*\d+:.*/) }); put("subtitle", { ar: "", en: sub(L.en), tr: sub(L.tr) });
+    if (nx.stats) put("stats", { chapters: n, sentences: sum, tokens: 0 }); else { put("sentences", sum); put("chapters", n); } return x; }); },
+  open(k, at){ Late374.need(() => Kitap492.open(k, at)); },
+};
+/* ==== v492-DIZ END (core) ==== */
 Object.assign(L.en, { il379Door: "First steps", il379Straight: "Straight to a story" });
 Object.assign(L.tr, { il379Door: "İlk adımlar", il379Straight: "Doğrudan hikâyeye" });
 const Adim379 = {
@@ -56514,7 +56566,7 @@ function chapterRecalled(st, ch){
 function lessonStory(){
   const go = continueStory(); if (go) return { st: go, cont: true };
   const lv = state.myLevel || 1;
-  const open = storiesSorted().filter(st => { if (storyLocked(st)) return false; const { total, read } = storyStats(st); return total && read < total; });
+  const open = storiesSorted().filter(st => { if (storyLocked(st) || !Seri492.ok(st)) return false; const { total, read } = storyStats(st); return total && read < total; });
   const st = Next378.best(open.filter(s => s.level === lv)) /* (v376-GAM) the most familiar words first */ || open.find(s => s.level <= lv) || open[0];
   return st ? { st, cont: false } : null;
 }
@@ -56568,7 +56620,7 @@ function todayCardHtml(steps, fresh){
     </div>
     ${fresh ? `<p class="tc-first" id="tcFirst">${U.lsFirst}</p>` : ""}
     ${all ? `<div class="tc-done"><span class="goal-ring" style="--pct:100%"><span>${IconSet.svg("check", true)}</span></span><span>${U.lsDone}</span></div>`
-      : adim ? `<span class="tc-go tc-two${adim === 2 ? "" : " rev"}"><button class="btn${adim === 2 ? " primary" : ""}" id="todayAdim">${sit ? escapeAttr(sit.sit) : U.il379Door}</button><button class="btn${adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${next.id}">${adim === 2 ? U.il379Straight : nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button></span>`   /* (v379-BEG) */
+      : adim ? `<span class="tc-go tc-two${adim === 2 ? "" : " rev"}"><button class="btn${adim === 2 ? " primary" : ""}" id="todayAdim">${sit ? escapeAttr(sit.sit) : U.il379Door}</button><button class="btn${adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${adim === 2 ? "read" /* (v492-DIZ) what the button says: a story, not the deck */ : next.id}">${adim === 2 ? U.il379Straight : nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button></span>`   /* (v379-BEG) */
       : next ? `<button class="btn primary tc-go" id="todayGo" data-ls="${next.id}">${nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button>` : ""}
     <ol class="tc-steps">${steps.map((s, i) => `<li><button class="tc-step${s.done ? " done" : ""}${next === s ? " next" : ""}" data-ls="${s.id}"${s.run ? "" : " disabled"}>
       <span class="tc-i">${s.done ? IconSet.svg("check", true) : i + 1}</span><span class="tc-t"><b>${s.label}</b><small>${s.sub}</small></span></button></li>`).join("")}</ol>${adim && !sit ? `<button type="button" class="ac491-quiet" id="todayHide491">${U.ac491Hide}</button>` : ""}
@@ -59888,7 +59940,7 @@ const Door369 = {
     return " cv369 m-" + m; },
   cover(st, m, inner){ const c = this.cls(m); return c ? `<div class="cover${c}">${inner || ""}</div>` : `<div class="cover" style="background-image:url('${coverArt(st)}')">${inner || ""}</div>`; },
   // one name for a screen reader: the title, the level, the length, where the reader stands in it, what kind of access
-  label(st, skel){ const U = ui(), p = [T(st.title) || st.title.ar, `${U.level} ${st.level || 1}`];
+  label(st, skel){ const U = ui(), p = [T(st.title) || st.title.ar, `${U.level} ${st.level || 1}`]; if (st.ser) p.push(T(st.subtitle));
     if (!skel) { const { total, read } = storyStats(st); p.push(U.len368.replace("{n}", total)); if (total && read === total) p.push(U.finishedLbl); else if (read > 0) p.push(U.p366Story.replace("{r}", read).replace("{n}", total));
       if (isNewStory(st)) p.push(U.newBadge); if (st.access === "premium" && !isFreeThisWeek(st)) p.push(accessLabel(st)); }
     return p.join(" · "); },
@@ -59898,7 +59950,7 @@ const Door369 = {
   cv: null, cuts: new Map(), font: "",
   // v491-DSA BEGIN — the titles were measured before the page's own Arabic face was there: measured again once it is, and a drawn card whose cut
   // changed gets its new words (the text of the title alone; its card, its place and its label stay)
-  recut491(){ this.cuts.clear(); this.font = ""; let list = []; try { list = STORIES; } catch (e) { try { list = CATALOG; } catch (x) {} } const by = new Map(list.map(s => [s.id, s])); let n = 0;
+  recut491(){ this.cuts.clear(); this.font = ""; let list = []; try { list = STORIES; } catch (e) { try { list = CATALOG; } catch (x) {} } const by = new Map(Seri492.shelf(list).map(s => [s.id, s])); let n = 0;
     document.querySelectorAll("#story .it368 [data-sid368] .t, #story .it368 [data-story-id] .t").forEach(t => { const c = t.closest("[data-sid368],[data-story-id]"), st = by.get(c.dataset.sid368 || c.dataset.storyId);
       if (!st || !t.firstChild || t.childNodes.length !== 1 || t.firstChild.nodeType !== 3) return; const s = this.cut(st); if (s !== t.textContent) { t.textContent = s; n++; } }); return n; },
   face491(){ try { const f = getComputedStyle(document.documentElement).getPropertyValue("--ar-font"); return Promise.all(["", "700 "].map(w => document.fonts.load(w + "16px " + f, "ق"))).then(() => document.fonts.ready).then(() => this.recut491()).catch(() => 0); } catch (e) { return Promise.resolve(0); } },
@@ -61905,16 +61957,16 @@ const Door368 = {
   lvChip(st){ const U = ui(); return `<span class="chip level">${ladder366(st.level)}<span class="lw368"><span class="lx368">${U.level} </span>${st.level}</span><span class="ln368"> · ${levelName(st)}</span></span>`; },
   // the card's parts: the list card's own (cover, title, summary, the same chips, the bar) + the read mark on the cover and the length
   inner(st, m){ const U = ui(), E = this.E, head = `<div class="t" lang="ar" dir="rtl">${Door369.cut(st)}</div><div class="s">${T(st.subtitle) || T(st.title) || ""}</div>`;
-    if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368">${U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
+    if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
     const { total, read } = storyStats(st), nw = storyNewWords(st, this.have), done = !!total && read === total, part = read > 0 && !done, fw = isFreeThisWeek(st);
     const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>` : "";   // (v377-ART) a story in hand: one mark, the bar (Card377.mark)
     return `${Door369.cover(st, m, Card377.mark(st, read, total) /* (v377-ART) */ + mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
-      `<span class="chip len368">${U.len368.replace("{n}", total)}</span>${done ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
+      `<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", total)}</span>${done || st.ser ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
       `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
       `<div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`; },
   // one card: a level row's is THE story's .lib-card (data-story-id); a shelf row's is a second door to it (.bk368, data-sid368)
   card(st, full, shelf, m){ const lvc = Math.min(4, Math.max(1, st.level || 1)), id = this.E(st.id), cls = (shelf ? "bk368" : "lib-card") + " cd368" + this.size(st) + (this.skel ? " skel" : "");
-    return `<div class="it368" role="listitem"><button type="button" class="${cls}${full ? "" : " ph368"}" ${shelf ? "data-sid368" : "data-story-id"}="${id}" data-lvlc="${lvc}" data-mo="${m || ""}" aria-label="${this.E(Door369.label(st, this.skel || !full))}">${full ? this.inner(st, m) : ""}</button></div>`; },
+    return `<div class="it368" role="listitem"><button type="button" class="${cls}${full ? "" : " ph368"}" ${shelf ? "data-sid368" : "data-story-id"}="${id}" data-lvlc="${lvc}"${st.ser ? ` data-ser492="${st.ser.k}"` : ""} data-mo="${m || ""}" aria-label="${this.E(Door369.label(st, this.skel || !full))}">${full ? this.inner(st, m) : ""}</button></div>`; },
   rowHtml(list, n, shelf, all, lbl){ const U = ui(); let pm = "";   // (v369-D) pm: the picture of the card to the left — its neighbour takes another
     return `<div class="row368" role="list" dir="ltr" aria-label="${this.E(lbl)}">${list.map((st, i) => this.card(st, i < n, shelf, pm = Door369.pick(st, pm))).join("")}` +
       (all ? `<div class="it368 end368" role="listitem"><button type="button" class="more368" data-all368="${all}"><b>${U.lv368All}</b><small>${U.lv368N.replace("{n}", list.length)}</small><span aria-hidden="true">→</span></button></div>` : "") + `</div>`; },
@@ -61922,7 +61974,7 @@ const Door368 = {
     return `<div class="lh368"><h2 class="lt368" id="${id}">${title}</h2>${extra || ""}<span class="lc368">${sub}</span>${all ? `<button type="button" class="all368" data-all368="${all}" aria-describedby="${id}">${U.lv368AllS}<span aria-hidden="true"> ›</span></button>` : ""}</div>`; },
   // the whole door under the filter row: the level sections, then (with the stories in) the shelves and the courses
   build(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
-    const all = skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted(), src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
+    const all = Seri492.shelf(skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted()) /* (v492-DIZ) */, src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
     for (const st of list) { const lv = Math.min(6, Math.max(1, st.level || 1)); if (!byLv.has(lv)) byLv.set(lv, []); byLv.get(lv).push(st); }
@@ -61973,7 +62025,7 @@ const Door368 = {
     set(o); b.addEventListener("click", () => { const on = !c.classList.contains("x368"); set(on); try { if (on) localStorage.setItem(this.TKEY, "1"); else localStorage.removeItem(this.TKEY); } catch (e) {} }); },
   // «see all»'s head: back to the rows, what is listed, and the filter sheet's button
   backBar(){ const U = ui(), o = this.open, row = document.createElement("div"); row.className = "lib-filter lb368r"; row.id = "libFilterRow";
-    const a = activeLibSource(), n = STORIES.filter(st => this.keep(st) && (!a || sourceOf(st) === a)).length, s = o.k === "src" ? LIB_SOURCES.find(x => x.id === o.v) : null;
+    const a = activeLibSource(), n = Seri492.shelf(STORIES).filter(st => this.keep(st) && (!a || sourceOf(st) === a)).length, s = o.k === "src" ? LIB_SOURCES.find(x => x.id === o.v) : null;
     const name = o.k === "lv" ? `${ladder366(o.v)}${U.level} ${o.v} · ${this.E(levelLabel(levelNameOf(o.v)))}` : this.E(s ? U["src" + s.k] : "");
     row.innerHTML = `<button type="button" class="lib-filter-b lb368" id="lb368"><span aria-hidden="true">←</span><span>${o.k === "lv" ? U.lv368Back : U.sh368Back}</span></button>
       <h2 class="lbh368" id="lbh368">${name}<small>${U.lv368N.replace("{n}", n)}</small></h2>
@@ -61989,6 +62041,7 @@ const Door368 = {
     if (t.dataset.all368) { const i = t.dataset.all368.indexOf(":"); this.seeAll(t.dataset.all368.slice(0, i), t.dataset.all368.slice(i + 1)); return; }
     if (t.dataset.co368) { if (t.dataset.co368 === "izhar") Izhar351.open(); else if (t.dataset.co368 === "alfiyya") Alfiyya358.open(); return; }
     const id = t.dataset.storyId || t.dataset.sid368; if (!id) return;
+    if (t.dataset.ser492 && !this.skel) return Seri492.open(t.dataset.ser492);   /* (v492-DIZ) */
     if (this.skel || t.classList.contains("skel")) { PENDING_OPEN = id; showToast(ui().loadingStory); return; }
     const st = STORIES.find(s => s.id === id); if (st) openStory(st); },
   // ← → Home End walk a row's cards (the row follows the focus); a card reached by the keyboard is filled first
@@ -62043,15 +62096,17 @@ const Front491 = {
   // the days' stories: painted, never a recited or a creed text, the nearest levels to the reader's own, turned by the date; a finished or begun one steps back
   // the choice holds for the whole day (KEY: the day, the level, the ids), so a story opened at noon is still today's in the evening
   KEY: "qissa-win491", painted(xs){ const C = SCENES377.c || {}; return xs.filter(st => C[st.id]).concat(xs.filter(st => !C[st.id])); },
-  pick(list){ const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), my = state.myLevel || 1; try { const k = JSON.parse(localStorage.getItem(this.KEY) || "null"); if (k && k.d === day && k.l === my) { const xs = k.i.map(id => list.find(st => st.id === id)).filter(st => st && (SCENES377.s || {})[st.id]); if (xs.length === this.N) return xs; } } catch (e) {}
+  pick(list){ const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), my = state.myLevel || 1; try { const k = JSON.parse(localStorage.getItem(this.KEY) || "null"); if (k && k.d === day && k.l === my) { const xs = k.i.map(id => list.find(st => st.id === id)).filter(st => st && (this.fit(st, my) && (Seri492.ok(st, list) || Seri492.done(st)))); if (xs.length === this.N) return xs; } } catch (e) {}
     const xs = this.choose(list, my, day); try { if (xs.length) localStorage.setItem(this.KEY, JSON.stringify({ d: day, l: my, i: xs.map(st => st.id) })); } catch (e) {} return xs; },
-  choose(list, my, day){ const S = SCENES377.s || {}, P = state.progress || {}, xs = list.filter(st => S[st.id] && !Scene377.QUIET.test(st.id)).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
+  // (v492-DIZ) painted, or from level 3 on, where nothing is painted yet, a short tale of his own level; of a serial only the first part not read; and the tale the first steps are telling is not given away while they run
+  fit(st, my){ return !Scene377.QUIET.test(st.id) && !!((SCENES377.s || {})[st.id] || my > 2 && (st.level || 1) === my && /^(hikaya|akhbar|amthal|tabaqat)$/.test(sourceOf(st) || "") && Seri492.len(st) <= 40); },
+  choose(list, my, day){ const P = state.progress || {}, xs = list.filter(st => this.fit(st, my) && Seri492.ok(st, list) && !(my === 1 && st.id === "al-asad-wa-al-far" && Adim379.open())).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
     let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
     const at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
     return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
   dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; try { return new Date(Date.now() + k * 864e5).toLocaleDateString(state.uiLang === "tr" ? "tr-TR" : "en-GB", { weekday: "long" }); } catch (e) { return "+" + k; } },
   arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
-  slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id]), name = T(st.title) || st.title.ar;
+  slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id] || SCENES377.s[Seri492.twin(st.id)]), name = T(st.title) || st.title.ar;
     return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
       <button type="button" class="sp491" data-open491="${E(st.id)}" aria-label="${E(U.v491Read + " · " + name)}"><span class="cover${Door369.cls(Door369.pick(st, ""))}"></span>${f ? `<img class="pn491${Pic491.got.has(f) ? " in" : ""}" ${Pic491.got.has(f) ? "src" : "data-pn"}="${f}" width="780" height="390" alt="" decoding="async">` : ""}</button>
       <div class="sx491"><h3 class="sn491"><span>${E(name)}</span><span lang="ar" dir="rtl">${st.title.ar}</span></h3><p class="ln491" lang="ar" dir="rtl"></p><p class="gl491" role="status">${U.v491Hint}</p>
@@ -62076,7 +62131,7 @@ const Front491 = {
       b.innerHTML = `<span class="cc-art${Door369.cls(Door369.pick(st, ""))}" aria-hidden="true">${Pic491.tag(st.id)}</span><span class="cc-title" lang="ar">${st.title.ar}</span><span class="cc-foot"><span class="cc-main"><span class="cc-row"><span class="cc-sub">${E(T(st.title) || "")}</span><span class="cc-count">${s.read}/${s.total} ${U.heroSent340}</span></span><span class="progress cc-bar"><span style="width:${Math.round(100 * s.read / s.total)}%"></span></span></span></span>`; it(b); }
     Pic491.watch(row); },
   // «all»: one level or shelf as a grid of the same cards
-  grid(have){ const src = activeLibSource(), D = Door368, xs = storiesSorted().filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); const ys = state.libSort === "new" || state.libSort === "foryou" ? xs : this.painted(xs); let pm = "";
+  grid(have){ const src = activeLibSource(), D = Door368, xs = Seri492.shelf(storiesSorted()).filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); const ys = state.libSort === "new" || state.libSort === "foryou" ? xs : this.painted(xs); let pm = "";
     storyEl.insertAdjacentHTML("beforeend", `<div class="grid491" role="list" dir="ltr">${ys.map(st => D.card(st, true, false, pm = Door369.pick(st, pm))).join("")}</div>`); Door369.after(); Pic491.watch(storyEl); },
   row(b){ const s = b.closest("section"); return s && s.querySelector(".vr491, .row368"); },
   go(b){ if (b.getAttribute("aria-disabled") === "true") return; const r = this.row(b); if (!r || !r.firstElementChild) return; if (r.classList.contains("row368")) Door368.fillRow(r); const st = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth, n = r.classList.contains("vr491") ? 1 : Math.max(1, Math.floor((r.clientWidth - 2 * parseFloat(getComputedStyle(r).paddingLeft) + 20) / st)); const from = r.to491 != null ? r.to491 : r.scrollLeft; this.slideTo(r, Math.max(0, Math.min(r.scrollWidth - r.clientWidth, from + b.dataset.go491 * n * st))); },
@@ -64024,7 +64079,7 @@ const Place378 = {
     sheetInner.querySelectorAll("[data-pl]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.pl, o = q.opts[i]; if (s.q !== q) return; s.q = null; s.log.push({ q, lv: q.lv, ok: !!(o && o.ok), dk: i < 0 }); this.ask(); }));
     document.getElementById("pl378Skip").addEventListener("click", () => this.leave()); },
   leave(){ const f = this.s && this.s.from; this.s = null; if (f === "onb") { closeSheet(); Onboarding.open(); } else openLevelPicker(); },
-  first(lv){ const xs = STORIES.filter(st => st.level === lv && !storyLocked(st) && !Next378.done(st)); return Next378.best(xs) || STORIES.find(st => st.level === lv && !storyLocked(st)) || null; },
+  first(lv){ const xs = STORIES.filter(st => st.level === lv && !storyLocked(st) && !Next378.done(st) && Seri492.ok(st)); return Next378.best(xs) || STORIES.find(st => st.level === lv && !storyLocked(st)) || null; },
   end(){ const s = this.s, U = ui(), log = s.log, lv = log.length ? this.level(log) : state.myLevel || 1, ok = log.filter(a => a.ok).length, miss = log.filter(a => !a.ok), st = this.first(lv); s.lv = lv;
     sheetInner.classList.toggle("fx376", Fx376.get().fx);
     sheetInner.innerHTML = `<section class="end376 place378" aria-labelledby="pl378T"><div class="e-top378"><h3 id="pl378T" tabindex="-1">${U.pl378End.replace("{l}", lv)}<small>${levelLabel(levelNameOf(lv))}</small></h3></div>
@@ -64582,12 +64637,13 @@ const Scene377 = {
 };
 /* the other texts of the same story (its group): none, no button; one, a button that says its level and goes there, or nothing where it is of the same level; more, one button and the list */
 const Same377 = {
-  chip(st, L){ const U = ui(); if (!L.length || (L.length === 1 && L[0].level === st.level)) return "";
+  chip(st, L){ const U = ui(); const sr = Seri492.BOOK.exec(st.id); if (sr) return `<button class="chip sib" id="ser492" data-ser492="${sr[1]}" aria-haspopup="dialog">${U.dz492Parts} · ${Seri492.num(st).n}/${Seri492.parts(sr[1]).length}</button>`;   /* (v492-DIZ) */
+    if (!L.length || (L.length === 1 && L[0].level === st.level)) return "";
     return L.length === 1 ? `<button class="chip sib" data-sid="${L[0].id}">${U.alsoAt.replace("{l}", `${U.level} ${L[0].level}`)}</button>` : `<button class="chip sib" id="same377Go" aria-haspopup="dialog">${U.same377.replace("{n}", L.length)}</button>`; },
   // the access line of a text whose head would grow a third row (a locked one, one that is free this week, one with other texts); "" otherwise
-  low(st, L){ L = L || STORIES.filter(s => s.group === st.group && s.id !== st.id); const U = ui(), lock = storyLocked(st), free = isFreeThisWeek(st); if (!lock && !free && !this.chip(st, L)) return "";
+  low(st, L){ L = L || Seri492.kin(st); const U = ui(), lock = storyLocked(st), free = isFreeThisWeek(st); if (!lock && !free && !this.chip(st, L)) return "";
     return [accessLabel(st), lock ? U.previewLbl : "", lock && st.chapters.length > 1 ? `${st.chapters.length} ${U.chaptersWord}` : "", free ? `${U.freeWeek} \u00b7 ${U.freeWeekLeft.replace("{n}", daysLeftInRotation())}` : ""].filter(Boolean).join(" \u00b7 "); },
-  bind(row, L){ row.querySelectorAll(".sib").forEach(b => b.addEventListener("click", () => { if (b.id === "same377Go") return this.open(L); const t = STORIES.find(s => s.id === b.dataset.sid); if (t) openStory(t); })); },
+  bind(row, L){ row.querySelectorAll(".sib").forEach(b => b.addEventListener("click", () => { if (b.id === "same377Go") return this.open(L); if (b.id === "ser492") return Seri492.open(b.dataset.ser492, CUR && CUR.id); const t = STORIES.find(s => s.id === b.dataset.sid); if (t) openStory(t); })); },
   open(L){ const U = ui(), E = escapeAttr, by = L.slice().sort((a, b) => a.level - b.level);
     sheetInner.innerHTML = `<h3 class="welcome-h">${E(U.same377H)}</h3><ul class="same377">${by.map(s => { const n = storyStats(s), sub = T(s.subtitle) || T(s.title) || "";
       return `<li><button class="btn" type="button" data-sid="${s.id}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b>${sub ? `<span>${E(sub)}</span>` : ""}<span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></li>`; }).join("")}</ul>`;
