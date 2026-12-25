@@ -61506,7 +61506,7 @@ const Vis366 = {
       <div class="dg366-row">${k.nodes.map(node).join('<span class="dg366-l" aria-hidden="true"></span>')}</div></figure>`; },
   // ---- the Atölye's group glyphs (24-grid, one stroke): ṣarf the mīzān · naḥw the ʿāmil acting on its maʿmūl · balāgha speech with
   // its ornament · understanding the open book ----
-  G: { sarf: '<path d="M12 4v15M8 19.5h8M4.5 7h15M4.5 7 2 13h5zM19.5 7 17 13h5z"/>', nahw: '<rect x="2.5" y="8" width="7" height="8" rx="1.5"/><rect x="14.5" y="8" width="7" height="8" rx="1.5"/><path d="M14 12H10.5M12 10l-2 2 2 2"/>',
+  G: { start: '<path d="M6 21V4M6 4.5h11l-2.5 4 2.5 4H6"/>', sarf: '<path d="M12 4v15M8 19.5h8M4.5 7h15M4.5 7 2 13h5zM19.5 7 17 13h5z"/>', nahw: '<rect x="2.5" y="8" width="7" height="8" rx="1.5"/><rect x="14.5" y="8" width="7" height="8" rx="1.5"/><path d="M14 12H10.5M12 10l-2 2 2 2"/>',
     balagha: '<path d="M4 5h16v10h-9l-4 4v-4H4z"/><path d="M12 7.5v5M9.5 10h5"/>', fahm: '<path d="M12 6.5C10 5 7 4.5 4 5v12.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19"/>' },
   glyph(g){ return this.G[g] ? `<svg class="pg366" viewBox="0 0 24 24" aria-hidden="true" data-g="${g}">${this.G[g]}</svg>` : ""; },
   // ---- a course's map: one cell per unit, a row per part / bāb ----
