@@ -24629,3 +24629,28 @@ in one `SMOKE_ONLY` set (it leaves a story open); the first does so without this
 **Speed**: the word card, 300 openings at a quarter of the CPU's speed: median 7.5 ms with the button's work, 7.3 ms without; 95 % 14.1 and 14.1. The core code grew by 8 bytes gzip (250.7 KB), the page by 0.3 KB. Everything before the first card measures 493.7 KB gzip on this branch and measured 493.4 before this task: over the 480 KB
 budget already, by the slices of tools/pubsplit.py as `web_launch_test.js` counts them.
 
+
+## v491-ANL — the word card in plain words (2026-12-25)
+
+**1 · Asides that wandered.** A gloss shared by several packages could carry an aside written for one of them: رَجُل said «adam; (burada) erkek çocuklar» in 89 stories and it is true in one
+(bad-al-amali 3:s15); هِشَام al-Dastuwāʾī was called the Umayyad caliph, الْعَاص b. Wāʾil the Umayyad governor. `content/rules/gloss_here.json` holds 33 words with the aside as the glossary writes it and the
+packages, or the sentences, where it is true: 212 records, every occurrence read by hand (by an engineer, no hoca). In 161 of them (39 at levels 1–2) it was false in the whole story.
+- **No glossary file is changed.** `build_prototype.py` cuts the aside (`gloss_here.cut`) from what the page carries, so the card, the games, the placement test and the search read one clean gloss.
+  `Burada491` (late part) puts it back in the listed sentences and cleans deck cards made earlier; the card's own data stays.
+- A new package that shares such a text makes `python3 tools/gloss_here.py` fail until somebody has read it (`--table` prints the list). «everywhere» names the 16 shared texts that are true, or are the word's own meaning.
+- For the hoca (`hoca` in the file): «be's» alone explains little; amal-governing stands on 20 words of al-usul-al-munifa and 1 of al-maqamat-birgivi where الْعَمَل is a man's deed.
+
+**2 · Terms.** `content/i18n/plain_terms.json`: 58 terms, one sentence of at most ten words in TR and EN, pending-scholarly-review. `Terim491.mark` turns the first occurrence in the line, the governor card and the
+ladder into a button (aria-expanded, 44 px hit area under the words); the sentence opens under that line inside the card, with the grammar note, whose «back» returns to the word. Levels 1–2, iʿrāb tab only.
+- Not marked: anything between « », Arabic, the ladder's shut summary line. Not in the list: a form with two senses («müfred», bare «gizli», EN «dropped»). «nâkıs» is also said of بَكَى and رَأَى, so its
+  sentence («needs a khabar») is shown for كان and its kind alone (`only`); the first draft said it of «ağladı», found by reading 20 contexts a term.
+- Counted over the 16,990 words of 83 stories of levels 1–2 (Turkish line): fâil 3,606 · merfû 3,289 · mansûb 3,114 · mebnî 3,010 · fetha 2,544 · mecrûr 2,434 · mâzî 2,315 · mahallen 2,125 · haber 2,040 · muzâf 1,614.
+
+**3 · The workshop** («Zabt motoru», «Kaide motoru», «ML modeli») lies under one shut fold «Bu bilgi nereden?» at levels 1–2; the author's mark stays outside. Its line «Model kararsız» is therefore folded too.
+**4 · One language.** The other gloss comes with one tap and is remembered (`qissa-gloss2`), at every level.
+
+**5 · Gauge** (`tools/gauge491.js [PAGE] [tr|en]`, the same 60 words of ten level 1 stories), before → after, Turkish: words in the meaning tab 34.4 → 32.3, in the iʿrāb tab 142.9 → 115.0; terms without a plain
+sentence 296 → 10 (all ten are «cer» in «cer harfi» and «zamir» in «bitişik zamir», whose longer term can be tapped); asides out of place 1 → 0; other language shown 60 → 0; workshop lines 55 → 0; mark hidden 0 → 0.
+English: 36.3 → 34.7, 178.1 → 147.5, 327 → 5, 1 → 0, 60 → 0, 56 → 0.
+- Cost: marking a card median 1.4 ms, 95 % 3.1 at CPU ×4 (the first one 64, the expression is built then); core code +179 B gzip.
+- **Not done:** glosses with an aside in ONE package only were not read; the placement test and the games were checked through the glossary they read, not screen by screen.

@@ -1,11 +1,13 @@
 {
  "id": "gloss-here",
  "review": "pending-scholarly-review",
- "about": "(v491-ANL) A gloss shared by several packages sometimes carries an aside written for one of them. tr / en: the aside, exactly as the glossary writes it; at: the packages where it is true (true = in every sentence of it that has the word; else the chapter:sentence it is true in), read sentence by sentence. Everywhere else the page is built without the aside; no glossary file is changed. tools/gloss_here.py checks.",
+ "about": "(v491-ANL) A gloss shared by several packages sometimes carries an aside written for one of them. tr / en: the aside, exactly as the glossary writes it; at: the packages where it is true (true = in every sentence of it that has the word; else the chapter:sentence it is true in), read sentence by sentence. Everywhere else the page is built without the aside; no glossary file is changed. everywhere: shared texts whose «burada / here» was read and is true in all their packages, or is the word's own meaning. tools/gloss_here.py checks.",
  "hoca": [
   "bas: without its aside the Turkish gloss is only «be's»; it wants a plain meaning (sıkıntı, zarar, güç) in al-sira-al-nabawiyya-nadwi, al-usul-al-munifa, izhar-al-asrar, qisas-al-nabiyyin-4, talkhis-al-miftah",
   "aw: «not a doubt» was kept for muallaqat-imri-al-qays 12:s4 only, where the line itself speaks of two kinds; is it meant for the other verses too?",
-  "rajul: «sons» stands in bad-al-amali 3:s15 beside daughters; everywhere else the word is «man»"
+  "rajul: «sons» stands in bad-al-amali 3:s15 beside daughters; everywhere else the word is «man»",
+  "amal-governing: the whole gloss («âmilin tesiri») does not fit al-usul-al-munifa (20 words) and al-maqamat-birgivi 3:s6, where الْعَمَل is a man's deed; the word needs another entry there",
+  "muallaqat-amr-ibn-kulthum 5:s1 «أَبَا هِنْدٍ»: whose name is Hind here?"
  ],
  "lexes": {
   "dhakara": {
@@ -144,6 +146,196 @@
     "tabaqat-said-wa-abd-al-malik": true,
     "tabaqat-said-yuzawwiju-ibnatahu": true
    }
+  },
+  "hisham": {
+   "tr": "; burada Emevî halifesi Hişâm b. Abdülmelik (hilâfeti 105–125); Zeyd b. Ali onun devrinde şehit edildi",
+   "en": "; here the Umayyad caliph Hishām ibn ʿAbd al-Malik (r. 105–125 AH), in whose reign Zayd ibn ʿAlī was killed",
+   "at": {
+    "muhammad-ibn-zayd-wa-al-umawi": true
+   }
+  },
+  "al-as": {
+   "tr": "; burada Saîd b. el-Âs (ö. 59), Kûfe ve Medine'nin Emevî valisi",
+   "en": "; here Saʿīd ibn al-ʿĀṣ (d. 59 AH), the Umayyad governor of Kufa and Medina",
+   "at": {
+    "mathal-ati-al-qaws-bariha": true
+   }
+  },
+  "said-name": {
+   "tr": "; burada Emevî valisi Saîd b. el-Âs",
+   "en": "; here Saʿīd ibn al-ʿĀṣ, the Umayyad governor",
+   "at": {
+    "mathal-ati-al-qaws-bariha": true
+   }
+  },
+  "ziyad-name": {
+   "tr": "; burada Târık b. Ziyâd'ın babası",
+   "en": "; here the father of Ṭāriq ibn Ziyād",
+   "at": {
+    "tariq-ibn-ziyad": true
+   }
+  },
+  "ata-name": {
+   "tr": "; burada Mekke fakihi Atâ b. Ebî Rebâh (ö. 114)",
+   "en": "; here ʿAṭāʾ ibn Abī Rabāḥ (d. 114 AH), the jurist of Mecca",
+   "at": {
+    "siyar-abi-hanifa": true
+   }
+  },
+  "rabi-name": {
+   "tr": "; burada Halife Mansûr'un hâcibi Rebî' b. Yûnus (ö. y. 169)",
+   "en": "; here al-Rabīʿ ibn Yūnus (d. c. 169 AH), the chamberlain (ḥājib) of the caliph al-Manṣūr",
+   "at": {
+    "muhammad-ibn-zayd-wa-al-umawi": true,
+    "siyar-abi-hanifa": [
+     "5:s3"
+    ]
+   }
+  },
+  "mundhir-name": {
+   "tr": "; burada Hîre kralı, Amr b. Hind'in babası Münzir",
+   "en": "; here al-Mundhir, king of al-Ḥīra, father of ʿAmr ibn Hind",
+   "at": {
+    "muallaqat-al-harith": true
+   }
+  },
+  "hind": {
+   "tr": ": burada Hîre kralı Amr b. Hind'in annesi; oğlu onun adıyla anılır",
+   "en": ": here the mother of ʿAmr ibn Hind, king of al-Ḥīra, who is named after her",
+   "at": {
+    "muallaqat-al-harith": [
+     "1:s4",
+     "7:s5"
+    ],
+    "muallaqat-amr-ibn-kulthum": [
+     "1:s1",
+     "1:s2",
+     "1:s3",
+     "1:s6",
+     "1:s7",
+     "9:s4",
+     "9:s5"
+    ]
+   }
+  },
+  "muhal": {
+   "tr": "; burada şer'an câiz olmayan",
+   "en": "; here, what the Law forbids",
+   "at": {
+    "bad-al-amali": true
+   }
+  },
+  "anif": {
+   "tr": "; burada bineğine sert davranan binici",
+   "en": "; here a rider who is rough with his mount",
+   "at": {
+    "muallaqat-imri-al-qays": true
+   }
+  },
+  "naa-weigh": {
+   "tr": "; burada Zevzenî'ye göre: «uzaklaşmak» anlamındaki نَأَى'nın maklûbu",
+   "en": "; here, after al-Zawzanī: نَأَى «to be far» turned about",
+   "at": {
+    "muallaqat-imri-al-qays": true
+   }
+  },
+  "kutub": {
+   "tr": " — amel defterleri",
+   "en": " — here the records of deeds",
+   "at": {
+    "bad-al-amali": true,
+    "al-usul-al-munifa": [
+     "29:s3"
+    ]
+   }
+  },
+  "amal-governing": {
+   "tr": "; burada i'râbın kendisi",
+   "en": "; here the iʿrab itself",
+   "at": {
+    "izhar-al-asrar": [
+     "1:s3"
+    ]
+   }
+  },
+  "sin-letter": {
+   "tr": "; burada yakın gelecek sîni",
+   "en": "; here the prefix of the near future",
+   "at": {
+    "al-kafiya": true,
+    "tasrif-al-izzi": true,
+    "izhar-al-asrar": [
+     "1:s7",
+     "5:s8",
+     "44:s2"
+    ],
+    "marah-al-arwah": [
+     "18:s7"
+    ]
+   }
+  },
+  "ta-letter": {
+   "tr": "; burada kasem tâsı",
+   "en": "; here the tāʾ of the oath (تَاللهِ)",
+   "at": {
+    "al-kafiya": [
+     "29:s6",
+     "32:s2"
+    ],
+    "izhar-al-asrar": [
+     "1:s19"
+    ],
+    "shudhur-al-dhahab": [
+     "46:s2"
+    ]
+   }
+  },
+  "lam-letter": {
+   "tr": " — burada لِ edatı",
+   "en": " — here the particle لِ",
+   "at": {
+    "al-kafiya": [
+     "21:s2",
+     "21:s11",
+     "29:s6",
+     "31:s1",
+     "39:s1"
+    ],
+    "izhar-al-asrar": [
+     "1:s19",
+     "2:s7",
+     "14:s4",
+     "34:s5",
+     "64:s4"
+    ],
+    "shudhur-al-dhahab": [
+     "35:s2",
+     "45:s4",
+     "45:s8",
+     "46:s1",
+     "46:s6",
+     "47:s6"
+    ],
+    "talkhis-al-miftah": true
+   }
   }
- }
+ },
+ "everywhere": [
+  "ab",
+  "yusuf",
+  "said-name",
+  "ahmad",
+  "layla-alam",
+  "ali",
+  "habib",
+  "sad-name",
+  "rahman",
+  "imran",
+  "markab",
+  "huna",
+  "hadir",
+  "hahuna",
+  "dunaka",
+  "ilayka-ism-fil"
+ ]
 }

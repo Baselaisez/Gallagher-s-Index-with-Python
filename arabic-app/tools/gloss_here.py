@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gloss_here.py (v491-ANL) — the asides a shared gloss carries for one story only: «adam; (burada) erkek çocuklar».
 
-  python3 tools/gloss_here.py            the check: every aside «(burada …)», «(here …)», «(as here …)» that two or more packages share word for word stands in
+  python3 tools/gloss_here.py            the check: every aside with «burada» / «here» that two or more packages share word for word stands in
                                          content/rules/gloss_here.json with the packages where it is true; every package and sentence named there exists and has
                                          the word; the aside is written exactly so in the glossary. Exit 1 with the list. Run it after packages are added.
   python3 tools/gloss_here.py --table    the words, the count of packages, and where each aside is true
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "content/rules/gloss_here.json"
-ASIDE = re.compile(r"\((?:burada|here|as here)\b")
+ASIDE = re.compile(r"\b(?:burada|burada:|here)\b|amel defterleri")
 _T = None
 
 def table():
@@ -36,6 +36,7 @@ def packages():
         yield f.parent, json.loads(f.read_text(encoding="utf-8"))["entries"]
 
 def check():
+    EV = set(json.loads(FILE.read_text(encoding="utf-8"))["everywhere"])
     bad, seen, have = [], defaultdict(list), defaultdict(dict)
     for p, G in packages():
         for lex, e in G.items():
@@ -45,9 +46,9 @@ def check():
         if len(ps) < 2: continue
         r = table().get(lex)
         if not r:
-            if "(burada" in (tr or "") or "(here)" in (en or ""): bad.append(f"{lex}: {len(ps)} packages share «{tr}» and it is not in gloss_here.json: " + ", ".join(ps[:6]))
+            if lex not in EV: bad.append(f"{lex}: {len(ps)} packages share «{tr}» and it is not in gloss_here.json: " + ", ".join(ps[:6]))
             continue
-        if r["tr"] not in tr or r["en"] not in en: bad.append(f"{lex}: the aside is written otherwise in the glossary: «{tr}» «{en}»")
+        if (r["tr"] not in tr or r["en"] not in en) and lex not in EV: bad.append(f"{lex}: the aside is written otherwise in the glossary: «{tr}» «{en}»")
     for lex, r in table().items():
         for pid, w in r["at"].items():
             if r["tr"] not in (have.get(pid, {}).get(lex, {}).get("tr") or ""): bad.append(f"{lex}: {pid} has no such gloss"); continue
@@ -61,6 +62,6 @@ if __name__ == "__main__":
     bad, seen = check()
     if "--table" in sys.argv:
         for (lex, tr, en), ps in sorted(seen.items(), key=lambda x: -len(x[1])):
-            if lex in table() and len(ps) > 1: print(f"{lex}\t{len(ps)}\t{table()[lex]['tr'].strip(' ;')}\t" + "; ".join(k if v is True else k + " " + ",".join(v) for k, v in table()[lex]["at"].items()))
-    n = sum(len(ps) for (lex, _, _), ps in seen.items() if lex in table() and len(ps) > 1)
+            if lex in table() and table()[lex]["tr"] in (tr or ""): print(f"{lex}\t{len(ps)}\t{table()[lex]['tr'].strip(' ;')}\t" + "; ".join(k if v is True else k + " " + ",".join(v) for k, v in table()[lex]["at"].items()))
+    n = sum(len(ps) for (lex, tr, _), ps in seen.items() if lex in table() and table()[lex]["tr"] in (tr or ""))
     print("\n".join(bad) or f"gloss_here: {len(table())} words, {n} records, each aside only where it is true: ok"); sys.exit(1 if bad else 0)
