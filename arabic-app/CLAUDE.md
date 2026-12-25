@@ -24604,3 +24604,28 @@ pattern read the بَـ of «بَعْدَ لَا النَّافِيَةِ» as t
 - **Circles.** At levels 1 and 2 the family step said the same thing twice in 1,575 of 10,029 steps, not in 28: «Harf-i cerle mecrûr mecrûrâttandır; bu yüzden mecrûr …» 1,429 and «Muzâri fiil meczûmdur; bu yüzden meczûm …» 146. The muḍāriʿ's other 1,306 steps drew its family from its own case. The step stays
   (no floor moved) and names the cause: «Cer harfinden sonra gelen isim …», «Cezm harfinden sonra muzâri …», «Bir nasb harfinin etkilediği muzâri …». After: 0, in both languages (`v491-UST ladder`).
 - For the hoca, lines of the shelf that name a wrong governor: al-usul-al-munifa ch. 1 s7 «بِسْمِ»: «مَجْرُورٌ بِـ«الْعَالِم»». The line was not touched.
+
+**1 · `Olgu491` — what is known of a word, and how surely.** `Olgu491.of(tok, sentence)` → `{office, kase, sign, ending, governor, tier, source, quote?}` or null (no question, no button).
+- **certain** (`source` rule, or book where a grammar note gives the page): the sentence's note states the office without reserve (`Khatwa378.facts … sure`), the engine, asked blind of the note, is certain of the same office, and the regular ending is SEEN; or a muḍāriʿ right after لَمْ / لَنْ. **likely** (note): both say
+  the same and the engine is not certain; the line then says «Bu cümlenin i'rab notundan. Hoca onayı bekliyor.» **open**: they differ; «Emin değilim; iki ihtimal var. Hocana sor.» An object, a mubtadaʾ and a khabar are never certain.
+- Null: verse, ḥadīth, God's name in the sentence, any verse mark anywhere in the chapter (this costs 118 of 2,256 sentences at levels 1–2 and 371 of 1,063 at level 3), an ending one cannot see, a built word, a vowel that stands on a pronoun («يَدِهِ»), a governor that is not beyond doubt.
+- The engine costs about 19 ms a sentence and up to 6.4 s when it wakes cold, so its answer is kept: `content/rules/ustad_votes.json` (`VOTES491`, 137 stories of levels 1–3, 26 KB raw / 8 KB gzip), written by `tools/ustad_votes.js`. After a change of the engine, of a story or of `Olgu491.note`: `node tools/ustad_votes.js`, then
+  build; `--check` compares all of it, the suite four stories.
+- Levels 1–3: certain 1,328 (1,011 at levels 1–2), likely 1,993, open 173.
+
+**2 · `Ustad491.turn(item, given, state)`** — fixed sentences (`content/ustad.json`, pending-scholarly-review), no model, no network, no typing. Ask → one hint → tell (after two misses or on «Cevabı söyle») → always a like word from another sentence → «Bugünlük yeter.»; three words at most. How it knows is part of `text`, so no caller can
+leave it out. `state` is plain data; `state.helped` means: no Elo. A wrong option is offered only if it cannot be defended (`NOT`). A lesson's question `{ask, options, hint, tell, like?}` runs the same steps with its own words (for drs491).
+- No Turkish or English suffix ever stands on a slot; the suite looks.
+
+**3 · The word card** at levels 1–3 has one new button, «Neden böyle bitiyor?», only for tier certain. Nothing is stored.
+
+**4 · The bench** `tools/ustad_replay.js`: 64 written talks, 213 turns, both languages. The step, the governor and the tier of each turn are written by hand in the file; every line word for word is in `tools/ustad_talks.txt`, which a hoca can read (`--print` shows it, `--write` renews it: read the difference first).
+
+**Read by eye**: 200 button words of levels 1–2 drawn at random: 0 false; reading on through the other muḍāf and verb rows found one class to close (`pron`, «يَدِهِ») and an imprecise name («لِقَوْلِ» for «قَوْلِ»); a fresh 200 (158 not seen before): 0 false. The reader was the engineer, no hoca.
+
+**What went wrong on the way**: «خبر لمبتدإ محذوف» is read as mubtadaʾ by `Illa346.read` (about 11 lines; the «Neden?» ladder says so still; Khatwa378 depends on it, so it was left and only filtered here). `v346 — the four surfaces` and `v357 … where the reasons show` time out when they run after «a word card shows its derived sarf»
+in one `SMOKE_ONLY` set (it leaves a story open); the first does so without this task's button too, and both pass alone.
+
+**Speed**: the word card, 300 openings at a quarter of the CPU's speed: median 7.5 ms with the button's work, 7.3 ms without; 95 % 14.1 and 14.1. The core code grew by 8 bytes gzip (250.7 KB), the page by 0.3 KB. Everything before the first card measures 493.7 KB gzip on this branch and measured 493.4 before this task: over the 480 KB
+budget already, by the slices of tools/pubsplit.py as `web_launch_test.js` counts them.
+
