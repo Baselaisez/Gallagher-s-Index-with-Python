@@ -24418,3 +24418,36 @@ two incidental bugs», «v330 — the ism fiʿl»), for the reason above: they a
 a whole run compared check by check, and after a planted wrong reading has turned the converted checks red. The ten cuts of `smoke_shards.json` here belong to it (their seconds are estimates); the release keeps the four old ones.
 
 **A check sets its own viewport.** «v369-T roles» passed only because a speed check before it had left the page at 1280 px; at 390 px the summary moved the cards by 12.3 px. It now sets 1280 and measures 390 as well.
+
+## v491-FST — the first question of a game, and the doors that no longer wait for the last story (2026-12-25)
+
+The owner: «Oyunlar atölye opens so slow». Two causes: on a first visit every door of the hosted copy waited for the LAST story, and a game's first tap read the whole shelf in one task.
+- **A. A round asks for a few stories.** `GamePool.chapters` gives units that name a chapter; the text is parsed when `scan` reads `u.ch`. `Pick376.near491` and `verbs491` draw a round for the nūn, the idghām and the diminutive from the stories
+  near the reader's level; without a number these three still give the whole list (the counts). «Match» takes the glossary of 12 stories (`roundGlossary491`). The duel is untouched: its model looks words up in the whole lexicon.
+- **B. `Part491`: Games opens with six to eight short stories near the level** (their own small files, no Qurʾān, ḥadīth or tafsīr text). `FEW` names the games that start on them, `NONE` those that read no story; every other card says «The questions are being prepared. It starts by itself.» and does.
+  **Before you add a game to `FEW`**: play it with the packs held back (`tools/smoke_test.js`, «v491-FST», and by hand twenty rounds and more: the faults are rare words, the kinds of the noun failed one round in fourteen). An engine that looks a word up builds its index from the stories it sees and KEEPS it, so one look at the few spoils the whole visit.
+  That is why Tasgīr, the kinds of the noun, the pause and the hamza's seat wait, and why the word's reason chain (Illa346) is not built before the shelf is whole: a line stands in its place, and the chain takes it.
+  Nothing of the few is a count: a pool's scope is `__part<n>`, `GameFactory.supplyOf` answers null, nothing is stored. `tools/pubsplit.py` keeps FIRST379, VERSE379 and LIKE379 in the core slice: no game that could draw a verse starts without the mask.
+- **C. Each door asks for what it reads** (`codeGate491`, `deckGate491`): the progress page and the search field ask for the code alone; the deck too, unless it holds a note or a catechism card (the grammar tables) or a card that asks in a sentence (the shelf). Text hits come by themselves with the last story.
+  The full word card still waits: it reads the engines, and so the shelf.
+- **D. `RootFinder.indexGen491`**: the verb index a story a slice, `_index` set only when it is whole; the strings' dedup is now the LAST early step, after the useful warm-up.
+- **E. The guard counts, it does not time**: `node tools/web_launch_test.js --first` refuses every pack: the three doors ask for no story, Games and four games ask on small files of at most 5 % of the packs' weight; the smoke checks count the stories unpacked at a tap.
+
+**Measured** (the packed site, phone at CPU 4x, the tap 3 s after the shelf, seconds). Before = v489, from the diagnosis; after = this branch before its last small repairs, one run each, load 3–7. A single run on a shared machine: read the order of size, not the decimal.
+
+| first visit | before | after |
+|---|---|---|
+| Games opens, 8 / 3 / 1.5 Mbps | 10.0–10.6 / 29.6–30.0 / 61.3 | 0.4–0.6 / 3.5 / 8.6 |
+| deck, progress, search field, 8 Mbps | 10.1 / 10.2 / 10.2 | 0.2 / 0.3 / 0.15 |
+| search field, 3 Mbps | 29.5 | 3.0 |
+| first question, 8 Mbps: iʿrāb, ḥarakāt, match | 2.1–2.8, 1.7–2.9, 0.7–1.1 | 0.19, 0.11, 0.18 |
+| full word card, 8 Mbps (not touched) | 10.7 | 10.5 |
+
+| returning reader, first question | before | after |
+|---|---|---|
+| iʿrāb / ḥarakāt / idghām / match | 1.5 / 1.9 / 2.1 / 0.9 | 0.23 / 0.86 (load 9) / 0.22 / 0.17 |
+
+- **Slower than it looks on a slow line**: «iʿrāb», «role» and «ḥarakāt» also wait for the grammar tables: at 1.5 Mbps the hub stood after 8.6 s and the iʿrāb question 8 s after its tap (3.9 s at 3 Mbps). Text hits in the search still come only with the last story.
+- **Tasgīr** still holds a returning reader's tap for 1.4 s (where the time goes was not looked for); on a first visit it waits for the shelf.
+- Size: core code 220 KB (≤ 260), all before the first card 455 KB (≤ 480), with v490's measured split list. The three small tables cost the core slice about 25 KB.
+- The door check of v341 (≤ 1,800 ms) stood at 1.52 and 1.67 s, the base at 1.30 and 1.79 s in turn; at load 13 and more it is red on this machine, as other clocks are.
