@@ -1,0 +1,149 @@
+{
+ "id": "gloss-here",
+ "review": "pending-scholarly-review",
+ "about": "(v491-ANL) A gloss shared by several packages sometimes carries an aside written for one of them. tr / en: the aside, exactly as the glossary writes it; at: the packages where it is true (true = in every sentence of it that has the word; else the chapter:sentence it is true in), read sentence by sentence. Everywhere else the page is built without the aside; no glossary file is changed. tools/gloss_here.py checks.",
+ "hoca": [
+  "bas: without its aside the Turkish gloss is only «be's»; it wants a plain meaning (sıkıntı, zarar, güç) in al-sira-al-nabawiyya-nadwi, al-usul-al-munifa, izhar-al-asrar, qisas-al-nabiyyin-4, talkhis-al-miftah",
+  "aw: «not a doubt» was kept for muallaqat-imri-al-qays 12:s4 only, where the line itself speaks of two kinds; is it meant for the other verses too?",
+  "rajul: «sons» stands in bad-al-amali 3:s15 beside daughters; everywhere else the word is «man»"
+ ],
+ "lexes": {
+  "dhakara": {
+   "tr": "; (burada) ayıplayarak anmak",
+   "en": "; (here) to speak of with blame",
+   "at": {
+    "qisas-al-nabiyyin-1": [
+     "2:s21"
+    ]
+   }
+  },
+  "rajul": {
+   "tr": "; (burada) erkek çocuklar",
+   "en": "; (here) sons",
+   "at": {
+    "bad-al-amali": true
+   }
+  },
+  "zawj": {
+   "tr": " (burada: hanım)",
+   "en": " (here: wife)",
+   "at": {
+    "adam-wa-iblis": true,
+    "qisas-al-nabiyyin-4": true,
+    "qisas-al-nabiyyin-1": [
+     "5:s13",
+     "5:s18",
+     "5:s19",
+     "7:s17",
+     "11:s22",
+     "22:s21"
+    ]
+   }
+  },
+  "bas": {
+   "tr": "; (burada) sekerât-ı mevt",
+   "en": "; (here) the death-throes",
+   "at": {
+    "bad-al-amali": true
+   }
+  },
+  "shama-hr": {
+   "tr": "; (burada) benekli koyun — «zâtu şâme» (Zevzenî)",
+   "en": "; (here) a ewe with a spot — «ذَاتُ شَامَةٍ» (al-Zawzanī)",
+   "at": {
+    "muallaqat-al-harith": true
+   }
+  },
+  "fiqh": {
+   "tr": "; (burada) anlaşılan delil",
+   "en": "; (here) the understood proof",
+   "at": {
+    "bad-al-amali": true
+   }
+  },
+  "khasla": {
+   "tr": "; (burada) ameller",
+   "en": "; (here) deeds",
+   "at": {
+    "bad-al-amali": true
+   }
+  },
+  "salama-name": {
+   "tr": " (burada Kûfeli râvî Seleme b. Küheyl)",
+   "en": " (here Salama ibn Kuhayl, the Kufan transmitter)",
+   "at": {
+    "al-usul-al-munifa": true
+   }
+  },
+  "tarjuman": {
+   "tr": "; (burada) tekrarlayıp anlaşılır kılan",
+   "en": "; (here) one who repeats and makes plain",
+   "at": {
+    "talkhis-al-miftah": true
+   }
+  },
+  "salat": {
+   "tr": " (burada Peygamber için dua)",
+   "en": " (here, in the prayer for the Prophet)",
+   "at": {
+    "fiqh-hidaya-al-wadia": true,
+    "fiqh-hidaya-khata-al-zakat": true,
+    "fiqh-hidaya-waqt-al-zuhr": true
+   }
+  },
+  "nuaym": {
+   "tr": " (burada Nuaym b. Hammâd el-Mervezî, ö. 228)",
+   "en": " (here Nuʿaym ibn Ḥammād al-Marwazī, d. 228 AH)",
+   "at": {
+    "siyar-ibn-al-mubarak-fi-al-kuttab": true
+   }
+  },
+  "manhaj": {
+   "tr": "; (burada) belli, açık",
+   "en": "; (as here) plain, clear",
+   "at": {
+    "mathal-asa-al-ghuwayr-abusan": true
+   }
+  },
+  "kala-measure": {
+   "tr": "; (burada istiâre ile — Zevzenî) kısas için kanın «ölçülmesi»",
+   "en": "; (here, by borrowing — al-Zawzanī) blood «measured» for retaliation",
+   "at": {
+    "muallaqat-al-harith": true
+   }
+  },
+  "aw": {
+   "tr": " (burada: tenvî için, şek için değil)",
+   "en": " (here: giving a variety, not a doubt)",
+   "at": {
+    "muallaqat-imri-al-qays": [
+     "12:s4"
+    ]
+   }
+  },
+  "asim-name": {
+   "tr": " (burada Amr b. Âsım el-Kilâbî'nin babası)",
+   "en": " (here ʿAmr ibn ʿĀṣim al-Kilābī's father)",
+   "at": {
+    "tabaqat-ata-yunsitu": true,
+    "tabaqat-said-wa-abd-al-malik": true
+   }
+  },
+  "miskin-name": {
+   "tr": " (burada Sellâm b. Miskîn'in babası)",
+   "en": " (here the father of Sallām ibn Miskīn)",
+   "at": {
+    "tabaqat-said-wa-abd-al-malik": true,
+    "tabaqat-said-yuzawwiju-ibnatahu": true
+   }
+  },
+  "sallam-name": {
+   "tr": " (burada Basralı Sellâm b. Miskîn el-Ezdî)",
+   "en": " (here Sallām ibn Miskīn al-Azdī of Baṣra)",
+   "at": {
+    "tabaqat-said-wa-abd-al-malik": true,
+    "tabaqat-said-yuzawwiju-ibnatahu": true
+   }
+  }
+ }
+}

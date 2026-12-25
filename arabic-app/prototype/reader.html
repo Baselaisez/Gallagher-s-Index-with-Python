@@ -25394,7 +25394,7 @@ function openWord(tok, el, tab, ctx){
   if (tab !== "sarf") sarfUserPick = false;
   if (activeWordEl) activeWordEl.classList.remove("active");
   activeWordEl = el; if (el) el.classList.add("active");
-  const entry = GLOSSARY[tok.lex] || {lemma: tok.s.full, gloss:{en:"—",tr:"—"}, pos:""};
+  const entry = Burada491.entry(GLOSSARY[tok.lex], tok.lex, wordCtx) || {lemma: tok.s.full, gloss:{en:"—",tr:"—"}, pos:""};   /* (v491-ANL) */
   const morph = MORPH[tok.lex];
   const hasGrammar = tok.grammar && tok.grammar.length;
   const mode = tab || "word";
@@ -45125,8 +45125,8 @@ function buildDeckExport(){
     if (c.type === "slip") return [esc(c.lemma), esc(T(c.gloss)), "qissa grammar"];   /* (v376-GAM) */
     if (c.type === "verb")
       return [esc(c.lemma || c.lex), esc(ui().conjCard), "qissa sarf"];
-    return [esc(c.lemma || c.bare), esc((c.gloss && c.gloss.en) || "") +
-      ((c.gloss && c.gloss.tr) ? " / " + esc(c.gloss.tr) : ""), "qissa vocab"];
+    const g = Burada491.card(c);   /* (v491-ANL) */
+    return [esc(c.lemma || c.bare), esc(g.en || "") + (g.tr ? " / " + esc(g.tr) : ""), "qissa vocab"];
   }).map(r => r.join("\t")).join("\n");
 }
 function exportDeck(){
@@ -45526,7 +45526,7 @@ function deckMatches(d){
   }
   const q = stripAr(deckQuery).trim().toLowerCase();
   if (!q) return true;
-  const hay = [d.lemma, d.bare, T(d.gloss || {}), g ? g.title.ar : "", g ? T(g.title) : "", qi ? T(qi.q) : "", qi ? T(qi.a) : "", qi ? (qi.ar || []).join(" ") : ""]
+  const hay = [d.lemma, d.bare, T(Burada491.card(d)), g ? g.title.ar : "", g ? T(g.title) : "", qi ? T(qi.q) : "", qi ? T(qi.a) : "", qi ? (qi.ar || []).join(" ") : ""]
     .filter(Boolean).map(x => stripAr(String(x)).toLowerCase()).join(" ");
   return hay.includes(q);
 }
@@ -45608,7 +45608,7 @@ function renderDeck(){
     } else {
       front = reviewStep === 0 ? card.bare : card.lemma;
       back = reviewStep === 2
-        ? `<div style="margin-top:.4rem">${T(card.gloss)}</div>`
+        ? `<div style="margin-top:.4rem">${T(Burada491.card(card))}</div>`
           + cardSarfStrip(card)
           + (card.ctx ? `<div class="card-ctx" lang="ar" dir="rtl">${card.ctx.pre} <b>${card.ctx.word}</b> ${card.ctx.post}</div>` : "")
         : "";
@@ -45651,7 +45651,7 @@ function renderDeck(){
     const sub = d.type === "verb" ? ui().conjCard : d.type === "slip" ? ui().sl378Kind + " · " + T(d.gloss) /* (v376-GAM) */ : d.type === "step" ? ui().il379T + " · " + T(d.gloss)
               : qi ? ui().qaCard + " · " + T(qi.bank.title) + " · " + qi.n
               : g ? ui().noteCard + " · " + T(g.title)
-              : T(d.gloss);
+              : T(Burada491.card(d));   /* (v491-ANL) */
     return `<li><span class="w${qi ? " qa" : ""}"${qi ? "" : ` lang="ar"`}>${head}</span><span class="g">${sub}</span><span class="due-tag">${fmtDue(d)}</span><button data-del="${i}">${ui().remove}</button></li>`;
   }).join("") + `</ul>`;
   if (state.deck.length && !shown.length)
@@ -64427,6 +64427,22 @@ const Ustad491 = {
     box.querySelectorAll("[data-us]").forEach(b => b.addEventListener("click", () => { this.show(box, item, this.turn(item, b.dataset.us, t.state)); this.see(box); })); },
 };
 /* ==== v491-UST END ==== */
+/* ==== v491-ANL BEGIN · the word card in plain words (CLAUDE.md «v491-ANL»)
+   Burada491: a gloss that several stories share may carry an aside written for one of them («adam; (burada) erkek çocuklar»). content/rules/gloss_here.json
+   (→ HERE491) says where each aside is true; tools/build_prototype.py leaves it out everywhere else, so the card, the games, the placement test and the
+   search read a clean gloss. What is left for the page: the few asides true in one sentence of a story, and deck cards made before. */
+const Burada491 = {
+  _d: undefined,
+  data(){ if (this._d === undefined) { if (typeof HERE491 !== "string") return {}; try { this._d = JSON.parse(HERE491); } catch (e) { this._d = {}; } } return this._d; },
+  // gloss(entry, storyId, lang, {lex, at}?) → the gloss as it is true there; `at` is «chapter:sentence». An entry without an aside comes back untouched.
+  gloss(entry, storyId, lang, o){ let t = (entry && entry.gloss && entry.gloss[lang]) || ""; const D = this.data(); for (const k in D) { const r = D[k], w = r.at[storyId], here = w === true || !!(o && o.at && Array.isArray(w) && w.includes(o.at)); if (t.includes(r[lang])) { if (!here) t = t.replace(r[lang], ""); } else if (here && w !== true && o.lex === k) t += r[lang]; } return t; },
+  both(entry, storyId, o){ return { tr: this.gloss(entry, storyId, "tr", o), en: this.gloss(entry, storyId, "en", o) }; },
+  // the word card: the entry itself, or a copy where the aside is true in this very sentence
+  entry(e, lex, ctx){ const r = e && e.gloss && this.data()[lex], w = r && CUR && r.at[CUR.id]; if (!Array.isArray(w) || !ctx || !ctx.sen) return e; const ch = chapterOf(CUR, ctx.sen), at = ch && chN(ch) + ":" + ctx.sen.id; return w.includes(at) ? Object.assign({}, e, { gloss: this.both(e, CUR.id, { lex, at }) }) : e; },
+  // a deck card keeps what it was saved with; only what is shown changes
+  card(c){ return c && c.gloss && (c.type || "word") === "word" ? this.both(c, c.ctx && c.ctx.story) : (c && c.gloss) || {}; },
+};
+/* ==== v491-ANL END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

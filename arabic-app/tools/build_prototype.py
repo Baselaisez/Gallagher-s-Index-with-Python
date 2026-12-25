@@ -19,6 +19,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gloss_here   # (v491-ANL)
+
 START = "// __DATA_START__"
 END = "// __DATA_END__"
 
@@ -162,7 +165,7 @@ def build_story(pkg: Path, irab_tr=None):
         # Wave 77: the provenance note ships to the reader (the «About this text» sheet) — what is received text,
         # what is editorial, what is in copyright, what still awaits a scholar. Honesty is a feature of the page.
         "about": {k: v for k, v in manifest.get("attribution", {}).items() if k in ("ar", "en", "tr") and isinstance(v, str) and v.strip()},
-        "glossary": glossary,
+        "glossary": gloss_here.cut(pkg.name, glossary),   # (v491-ANL) an aside written for one story is not shown in the others
         "morph": morph,
         "chapters": chapters,
     }
@@ -796,6 +799,7 @@ def main():
         js("LIKE379", load_like379()),   # (v379-BAL)
         # (v491-UST) the small teacher: its frames, and the engine's own word on the endings of levels 1 to 3 (tools/ustad_votes.js) — two lazy strings (the last body slice on the hosted copy)
         js("USTAD491", json.dumps({k: v for k, v in json.loads((ROOT / "content/ustad.json").read_text(encoding="utf-8")).items() if k not in ("note", "review")}, ensure_ascii=False, separators=(",", ":"))),
+        js("HERE491", json.dumps({k: {x: v[x] for x in ("tr", "en", "at")} for k, v in gloss_here.table().items()}, ensure_ascii=False, separators=(",", ":"))),   # (v491-ANL)
         js("VOTES491", (ROOT / "content/rules/ustad_votes.json").read_text(encoding="utf-8").strip()),
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
