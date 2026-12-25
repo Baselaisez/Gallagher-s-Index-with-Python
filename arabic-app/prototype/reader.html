@@ -7799,7 +7799,7 @@ function caseSignOf(full){
   return null;
 }
 function startCaseGame(){
-  const items = Pick376.round(caseItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(caseItems(8), 8, Sure491.of("gCase"));   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
    
@@ -7891,7 +7891,7 @@ function roleWhyNot(it, picked){
             : `Its job here is ${nm(right)}${q(right) ? ` — «${q(right)}»` : ""}.`;
 }
 function startRoleGame(){
-  const items = Pick376.round(roleItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(roleItems(8), 8, Sure491.of("gRole"));   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
    
@@ -8069,7 +8069,7 @@ function startDuel(){
   // questions the model gets wrong. A round the model aces teaches only
   // respect; the questions it fumbles are where the learner can win — and
   // where its misreading, revealed, teaches the most.
-  const pool = Pick376.round(duelItems(160), 40), sn376 = new Set(); /* (v376-GAM) */   /* (wave 140) a sampled pool; the model is asked only until the round is seated */
+  const pool = Sure491.first("gDuel", Pick376.round(duelItems(160), 40, Sure491.of("gDuel"))), sn376 = new Set(); /* (v376-GAM) */   /* (wave 140) a sampled pool; the model is asked only until the round is seated */
   const wrong = [], right = [];
   for (const it of pool) { if ((wrong.length >= 3 && right.length >= 5) || (sn376.has(it.sen) && wrong.length + right.length >= 8)) break; sn376.add(it.sen); it.pred = modelPredictFor(it.sen, it.ti); (!it.pred[0] || it.pred[0].r !== it.key ? wrong : right).push(it); }
   const w3 = wrong.slice(0, 3);
@@ -8089,7 +8089,7 @@ function startDuel(){
     // the distractors are the model's own runners-up: the wrong readings a
     // statistical reader finds most plausible for THIS word, ranked.
     options: it => {
-      const wrongs = it.pred.filter(p => p.r !== it.key).slice(0, 3);
+      const wrongs = it.pred.filter(p => p.r !== it.key && !Sure491.fits(it, p.r)).slice(0, 3);   /* (v491-OYN) no second answer that could be defended */
       return shuffle([{ html: duelOptHtml(it.key), ok: true, k: it.key },
         ...wrongs.map(p => ({ html: duelOptHtml(p.r), ok: false, k: p.r }))]);
     },
@@ -53111,7 +53111,7 @@ function signItems(){
   SIGN_ITEMS = out; return out;
 }
 function startSign(){
-  const items = Pick376.round(signItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(signItems(), 8, Sure491.of("gSign"));   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const lang = state.uiLang === "tr" ? "tr" : "en", E = escapeAttr;
   const perCase = {}; for (const C of Object.values(SignEngine.CLASSES)) for (const [k, s] of Object.entries(C.signs)) (perCase[k] = perCase[k] || new Set()).add(s[0]);
@@ -63612,9 +63612,10 @@ const Pick376 = {
     const seen = new Set(); for (const st of this.near491(readyStories491())) { const M = st.morph || {}, G = st.glossary || {}; for (const lex of shuffle(Object.keys(M))) { const e = G[lex]; if (seen.has(lex) || !e || !e.root) continue; seen.add(lex); yield { lex, m: M[lex], root: e.root, lemma: e.lemma, gloss: e.gloss, own491: e }; } } },   // which chapters a sampled pool reads first
   // a round: the pool shuffled and put in heaps by distance from the learner's level; the nearest heaps are joined until three rounds' worth of
   // sentences is there (or a small level would ask the same eight every time), then drawn in shuffled order. `hard` is asked only of what is drawn.
-  round(items, n){ items = Lahn491.sift(items.slice()); const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
+  // `sure` (v491-OYN): a question whose own line does not settle it is asked last of all
+  round(items, n, sure){ items = Lahn491.sift(items.slice()); const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
     for (const it of shuffle(items.slice())) { const f = this.far(this.lvl(it)); if (!heaps.has(f)) heaps.set(f, []); heaps.get(f).push(it); }
-    const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen)) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
+    const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen) || (sure && !sure(it))) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
     if (my && my < 6 && n >= 4) take((heaps.get(1) || []).filter(it => this.lvl(it) === my + 1), Math.floor(n / 4));   // a quarter of the round reaches one level up: the way to the next level is counted there
     const had = new Set(out), fs = [...heaps.keys()].sort((x, y) => x - y); let near = [], sens = new Set();
     for (const f of fs) { const hs = heaps.get(f).filter(it => !had.has(it)); if (f >= 1 && near.length) { take(shuffle(near), n); near = []; if (out.length >= n) break; }
@@ -63747,6 +63748,18 @@ const Step378 = {
   put(cfg, G, opts){ try { const g = Quest376.games().get(cfg.restart), give = this.GIVE[g], it = cfg.items[G.i], tok = give && it.sen && it.sen.tokens[it.ti], o = opts[G.answered]; if (!tok || !tok.irab || o.ok || typeof Khatwa378 === "undefined") return;
     const x = Khatwa378.check({ line: tok.irab.ar, w: tok.s.full, tok }, give(o)), box = document.getElementById("qWhy"); if (!x || !box) return; const h = this.html(x); if (!h) return; const w = box.querySelector(".game-wrongwhy"); if (w) w.innerHTML = h; else { const c = box.querySelector(".game-correct"); if (c) c.insertAdjacentHTML("afterend", `<div class="game-wrongwhy">${h}</div>`); } } catch (e) {} },
 };
+// (v491-OYN) A QUESTION THAT SETTLES ITSELF. The key of a game is found by a pattern in the word's iʿrāb line; the line as Khatwa378 reads it may say another thing: «قَوْمِهِ» with the line
+// «مَجْرُورٌ … وَالْهَاءُ مُضَافٌ إِلَيْهِ» had «muzâfun ileyh» for its key, «مِنْهُمْ» was asked for a case it has not, a quoted word stands outside the grammar. Such a question has no step to
+// show and often no single right answer, so a round takes the others first. `of(g)` is Pick376.round's third word; `fits` finds a wrong option that the line would bear.
+const Sure491 = {
+  facts(it){ const t = it && it.sen && it.sen.tokens[it.ti]; if (!t || !t.irab || !t.irab.ar) return null; try { return Khatwa378.facts({ line: t.irab.ar, w: t.s.full, tok: t }); } catch (e) { return null; } },
+  offices(k, duel){ const id = Khatwa378.id(k), W = Khatwa378.WIDE[k]; return duel && W ? W.of : duel && Khatwa378.DUEL[id] || [id]; },
+  ok(g, it){ const f = this.facts(it); if (!f) return false; if (g === "gCase") return !!f.kase && f.kase === Khatwa378.KASE_ID[it.key]; if (g === "gSign") return !!f.sign && f.sign === it.sign;
+    return f.kind === "noun" && f.sure && !!f.role && this.offices(it.key, g === "gDuel").includes(f.role); },
+  of(g){ return it => Sure491.ok(g, it); },
+  first(g, xs){ const no = []; return xs.filter(it => this.ok(g, it) || (no.push(it), false)).concat(no); },   // the duel draws forty and seats eight
+  fits(it, k){ const f = this.facts(it); return !!f && !!f.role && this.offices(k, true).includes(f.role); },
+};
 // The masʾala map: a worship chapter as the book's own tree (content/masala_map.json, v376-FQH). A branch opens on a tap, so the learner can first say
 // what stands under it; every entry opens the text at its own words. Nothing is played, counted or celebrated here.
 const Masala378 = {
@@ -63840,7 +63853,7 @@ Object.assign(L.tr, { rh378T: "Rihle, ilim yolculuğu", rh378Six: "altı şehir"
 // and a chapter read. A goal left undone is simply gone tomorrow; nothing is lost, nothing is counted against anyone.
 const Quest376 = {
   R: "qissa-rule376", D: "qissa-quest376", NEED: 2, RUN: 5,
-  games(){ return this._g || (this._g = new Map([[startRoleGame, "gRole"], [startCaseGame, "gCase"], [startSign, "gSign"], [startShop, "gShop"], [startWujuh, "gWujuh"], [startTartib, "gTartib"], [startKinds, "gKinds"], [startIdgham, "gIdgham"], [startTahlil, "gTahlil"], [startWajh, "gWajh"], [startShart, "gShart"]])); },
+  games(){ return this._g || (this._g = new Map([[startRoleGame, "gRole"], [startCaseGame, "gCase"], [startSign, "gSign"], [startDuel, "gDuel"], [startShop, "gShop"], [startWujuh, "gWujuh"], [startTartib, "gTartib"], [startKinds, "gKinds"], [startIdgham, "gIdgham"], [startTahlil, "gTahlil"], [startWajh, "gWajh"], [startShart, "gShart"]])); },
   read(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } },
   save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   weak(){ const r = this.read(this.R); let best = null; for (const k of Object.keys(r)) { const s = String(r[k] || ""), n = s.length, m = (s.match(/0/g) || []).length; if (n >= 3 && m >= 2) { const p = m / n; if (!best || p > best.p) best = { k, p }; } } return best ? best.k : ""; },

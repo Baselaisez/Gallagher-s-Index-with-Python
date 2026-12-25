@@ -24525,6 +24525,23 @@ The owner: «Oyunlar atölye opens so slow». Two causes: on a first visit every
 - Size: core code 220 KB (≤ 260), all before the first card 455 KB (≤ 480), with v490's measured split list. The three small tables cost the core slice about 25 KB.
 - The door check of v341 (≤ 1,800 ms) stood at 1.52 and 1.67 s, the base at 1.30 and 1.79 s in turn; at load 13 and more it is red on this machine, as other clocks are.
 
+## v491-OYN — a question settles itself; Games and Atölye as pages (2026-12-25)
+
+- **E. «Which step went wrong» showed no step for one miss in five, now for less than one in a hundred.** Forty plays of the check's own loop (two rounds each of role and case, one of sign and duel, every answer clicked, the switch inside one page),
+  the share of the misses that show the five steps:
+
+| reader's level | before: mean, worst play, plays under 70 % | after |
+|---|---|---|
+| 1 | 82.4 %, 69 %, 1 | 100 %, 100 %, 0 |
+| 3 (the check's) | 79.4 %, 61 %, 2 | 99.9 %, 97 %, 0 |
+| 5 | 75.2 %, 51 %, 9 | 99.7 %, 97 %, 0 |
+
+  Three causes. (1) **The duel never showed one**: 0 of 232 misses. `Quest376.games()` did not know `startDuel`, and `Step378.put`, `Slip378.add` and the day's goal all find a game there; so a miss in the duel did not come back as a card either. Together that is a sixth of the
+  check's misses: the ceiling stood at 83 %, and the floor of 70 % was missed by the draw alone. (2) **Bad questions**: the key of a game is found by a pattern in the line. «مِنْهُمْ» was asked for its case (a letter with its pronoun has none), «قَوْمِهِ» had «muzâfun ileyh» for the right answer
+  in the duel because its line names the PRONOUN so. (3) At levels 4 and up the quoted words of the grammar books («لَفْظٌ مَحْكِيٌّ»), on which Khatwa378 is silent by design.
+  `Sure491` asks Khatwa378's reading of the line: one office, case or sign, and the same as the key. `Pick376.round(items, n, sure)` takes the others last of all; the duel drops a wrong option that the line would bear (`fits`). The floor, Khatwa378 and the pools' counts are as they were.
+  **A new game that asks for an office, a case or a sign**: enter its start function in `Quest376.games()` and pass `Sure491.of(id)`, or its misses teach nothing.
+
 ## v491-SPD — the GitHub check on eleven machines, an update that sends what changed, a metered line, will the browser keep the data (2026-12-24)
 
 **A · GitHub.** Before: one machine, one row of checks, 44–72 minutes a run; a commit pushed to a branch with an open pull request ran twice, and a trace commit started runs of its own, because GitHub
