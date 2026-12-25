@@ -6163,7 +6163,7 @@ function renderStory(open362){
       if (playAllActive) stopPlayAll(); // a manual tap always wins over continuous play
       markRead(sen, ch); speak(sen, sec);
     });
-    tools.appendChild(play);
+    tools.appendChild(play); Ses493.sen(sen, tools, play);   // (v493-SES)
     if (ReviewNotes.on()) tools.appendChild(ReviewNotes.button(sen, ch, sec));   // (wave 32) the reviewer's flag
     if (sen.tokens.some(t => t.irab)) {
       const irb = document.createElement("button");
@@ -7807,6 +7807,7 @@ function buildSenAudio(){
       if (sen.audio) SEN_AUDIO.set(sen.id, { src, span: sen.audio });
     });
   });
+  Ses493.aud();   // (v493-SES)
 }
 // The story a returning reader is offered to pick back up: the last one they
 // opened, as long as it exists and is not finished.
@@ -56289,6 +56290,25 @@ const Seri492 = {
   open(k, at){ Late374.need(() => Kitap492.open(k, at)); },
 };
 /* ==== v492-DIZ END (core) ==== */
+/* ==== v493-SES BEGIN (core) · THE PLACE FOR ONE HUMAN VOICE (CLAUDE.md «v493-SES»; tools/voice493.py; content/voice493.json → SES493)
+   SES493 is null until a second person has heard a recording and passed it: then nothing here draws, binds or fetches anything. A recording is found by the letters and vowels of the
+   text it stands beside (key = the tool's key()), so a text that changes loses its button by itself. Never a made voice: these buttons know recordings only. */
+Object.assign(L.en, { ses493Hear: "Hear the teacher" }); Object.assign(L.tr, { ses493Hear: "Hocayı dinle" });
+const Ses493 = {
+  get c(){ return typeof SES493 !== "undefined" && SES493 ? SES493.c : null; }, get by(){ return typeof SES493 !== "undefined" && SES493 ? SES493.by : ""; },
+  key(t){ let h = 2166136261; for (const c of t.normalize("NFC").replace(/[^\u0621-\u063A\u0641-\u0652\u0670\u0671 ]/g, "").replace(/ +/g, " ").trim()) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(16).padStart(8, "0"); },
+  of(t){ const c = this.c; return (c && c[this.key(t)]) || null; },
+  url(r){ return "narration/hoca/" + r[0]; },
+  btn(t){ if (!this.of(t)) return ""; this.bind(); const w = ui().ses493Hear; return `<button type="button" class="hoca493" data-hoca="${this.key(t)}" aria-label="${w}" title="${w}">${IconSet.svg("play", true)}</button>`; },
+  row(t){ const b = this.btn(t); return b && `<div class="il-v h493">${b}<span aria-hidden="true">${ui().ses493Hear}</span></div>`; },   // under a line of a lesson
+  // in a story: the round button in the place of the sentence's own (which speaks with the phone's voice), and the whole story read aloud plays the recordings too
+  sen(sen, tools, play){ const h = this.c && this.btn(sentenceText(sen).text); if (!h) return; play.style.display = "none"; tools.insertAdjacentHTML("beforeend", h); },
+  aud(){ if (this.c) CHAPTERS.forEach(ch => ch.sentences.forEach(s => { const r = !SEN_AUDIO.has(s.id) && this.of(sentenceText(s).text); if (r) SEN_AUDIO.set(s.id, { src: this.url(r), span: [0, r[1]] }); })); },
+  bind(){ if (this._b) return; this._b = true; const st = document.createElement("style"); st.textContent = `.hoca493{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--panel);color:var(--accent)}.hoca493 svg{width:20px;height:20px}.hoca493.on{background:var(--accent);color:var(--accent-ink)}
+.ben493{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:var(--s2) auto 0;padding:0;max-width:34rem;font-family:var(--ui-font)}.sent-tools+.ben493{justify-content:flex-start;margin-inline:0}.ben493 .btn{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px}.ben493 .btn svg{width:18px;height:18px}.ben493 p{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-soft);text-align:center}.sent-tools+.ben493 p{text-align:start}.dr-tab .hoca493{margin:2px auto 2px 0;width:44px;height:44px}.h493{grid-auto-flow:column;justify-content:center;gap:10px;font-size:var(--t-sm);color:var(--ink-soft)}`;
+    document.head.appendChild(st); document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hoca]"); if (b) Late374.need(() => Hoca493.tap(b)); }); },
+};
+/* ==== v493-SES END (core) ==== */
 Object.assign(L.en, { il379Door: "First steps", il379Straight: "Straight to a story" });
 Object.assign(L.tr, { il379Door: "İlk adımlar", il379Straight: "Doğrudan hikâyeye" });
 const Adim379 = {
@@ -64665,7 +64685,7 @@ const Ilk379 = {
   // Arabic inside a Turkish or English line keeps its own face and direction
   mix(s){ return escapeAttr(s).replace(/[\u0621-\u065F\u0670\u0671]+(?: [\u0621-\u065F\u0670\u0671]+)*/g, m => `<span lang="ar" dir="rtl">${m}</span>`); },
   ar(s){ return `<span lang="ar" dir="rtl">${s}</span>`; },
-  voice(t){ return arVoice && typeof Say368 !== "undefined" ? Say368.btn(t) : ""; },   // the voice's place: nothing at all where the phone has no Arabic voice (v377-VOI's recordings go in here)
+  voice(t){ return Ses493.row(t) || (arVoice && typeof Say368 !== "undefined" ? Say368.btn(t) : ""); },   // the voice's place: nothing at all where the phone has no Arabic voice (v377-VOI's recordings go in here)
   next(after){ const D = this.data(), d = this.load(); return D ? D.steps.slice(after ? D.steps.findIndex(s => s.id === after) + 1 : 0).find(s => !d[s.id]) || null : null; },
   // all the steps are behind him: the story to open is the lesson's own pick (the one in hand, else the first of his level)
   // (v491-DRS) every step has told a part of ONE story: while that one is unread it is the one the last step opens, so what was promised is what comes
@@ -64953,11 +64973,11 @@ const Ders491 = {
   mark(t){ return t.replace(/\[/g, '<span class="il-new">').replace(/\]/g, "</span>"); },
   forms(ar, hide, fresh){ const g = this.groups(ar); return `<p class="dr-f${g.length > 5 ? " many" : ""}${this.G.s.unit === "bina" ? " pairs" : ""}" lang="ar" dir="rtl">${g.map(x => `<span>${x.map(i => hide && hide(i) ? `<span class="dr-cov" aria-hidden="true">${ar[i][0].replace(/[\[\]]/g, "")}</span>` : fresh === i ? `<span class="il-new">${ar[i][0].replace(/[\[\]]/g, "")}</span>` : this.mark(ar[i][0])).join(" ")}</span>`).join(" ")}</p>`; },
   // GÖR: the rule
-  drawRule(){ const G = this.G, U = ui(), R = G.s.rule; this.frame(U.dr491P2, U.dr491Rule, R.ar.some(x => /\[/.test(x[0])) ? U.dr491RuleTip : "", `${this.forms(R.ar)}<p class="il-n">${this.mix(R[this.lang()])}</p>`, this.foot(U.dr491Next)); this.on("drGo", () => this.next()); },
+  drawRule(){ const G = this.G, U = ui(), R = G.s.rule; this.frame(U.dr491P2, U.dr491Rule, R.ar.some(x => /\[/.test(x[0])) ? U.dr491RuleTip : "", `${this.forms(R.ar)}${Ses493.row(R.ar.map(x => x[0]).join(" "))}<p class="il-n">${this.mix(R[this.lang()])}</p>`, this.foot(U.dr491Next)); this.on("drGo", () => this.next()); },
   // BIRLIKTE: a line said, covered, said again, uncovered; then one whose last part is missing from the start
-  drawWork(x){ const G = this.G, U = ui(), w = x.w, v = G.v, gap = w.gap; if (v.s === undefined) v.s = gap === undefined ? 0 : 1; this.frame(U.dr491P3, U.dr491Say, v.s === 1 ? U.dr491SayNow : U.dr491SayTip, `${this.forms(w.ar, v.s === 1 ? i => gap === undefined || i === gap : null, v.s === 2 ? gap : undefined)}<p class="dr-t${v.s === 1 && gap === undefined ? " cov" : ""}">${this.mix(w[this.lang()])}</p>`, this.foot([U.dr491Cover, U.dr491Uncover, U.dr491Next][v.s]));
+  drawWork(x){ const G = this.G, U = ui(), w = x.w, v = G.v, gap = w.gap; if (v.s === undefined) v.s = gap === undefined ? 0 : 1; this.frame(U.dr491P3, U.dr491Say, v.s === 1 ? U.dr491SayNow : U.dr491SayTip, `${this.forms(w.ar, v.s === 1 ? i => gap === undefined || i === gap : null, v.s === 2 ? gap : undefined)}${v.s === 1 ? "" : Ses493.row(w.ar.map(x => x[0]).join(" "))}<p class="dr-t${v.s === 1 && gap === undefined ? " cov" : ""}">${this.mix(w[this.lang()])}</p>`, this.foot([U.dr491Cover, U.dr491Uncover, U.dr491Next][v.s]));
     this.on("drGo", () => { if (v.s === 2) return this.next(); v.s++; this.draw(true); this.$("drGo").focus({ preventScroll: true }); }); },
-  drawTable(){ const G = this.G, U = ui(), R = G.s.table.rows, v = G.v; v.n = v.n || 0; const all = v.n >= R.length; this.frame(U.dr491P3, U.dr491Table, U.dr491TableTip, `<p class="dr-f" lang="ar" dir="rtl">${G.s.worked[1].ar[0][0]}</p><ol class="dr-tab">${R.map((t, i) => `<li${i === v.n - 1 ? ' class="now"' : ""}><i>${i + 1}</i>${i < v.n ? `<span lang="ar" dir="rtl">${t}</span>` : '<span class="dr-line" aria-hidden="true"></span>'}</li>`).join("")}</ol>`, this.foot(all ? U.dr491Next : U.dr491Uncover));
+  drawTable(){ const G = this.G, U = ui(), R = G.s.table.rows, v = G.v; v.n = v.n || 0; const all = v.n >= R.length; this.frame(U.dr491P3, U.dr491Table, U.dr491TableTip, `<p class="dr-f" lang="ar" dir="rtl">${G.s.worked[1].ar[0][0]}</p><ol class="dr-tab">${R.map((t, i) => `<li${i === v.n - 1 ? ' class="now"' : ""}><i>${i + 1}</i>${i < v.n ? `<span lang="ar" dir="rtl">${t}</span>${Ses493.btn(t)}` : '<span class="dr-line" aria-hidden="true"></span>'}</li>`).join("")}</ol>`, this.foot(all ? U.dr491Next : U.dr491Uncover));
     this.on("drGo", () => { if (all) return this.next(); v.n++; this.draw(true); this.$("drGo").focus({ preventScroll: true }); }); },
   // ---- A QUESTION: the thing asked and its options, drawn alike on the screen, in the teacher's box and on a card of the deck. o: the options' order · bad: those tried · done: the right one shows
   text(q, i){ const o = q.opts[i]; return typeof o === "string" ? { ar: o } : Array.isArray(o) ? { ar: o.join(" ") } : o; },
@@ -65016,6 +65036,39 @@ const Ders491 = {
   cardBind(){ sheetInner.querySelectorAll(".dr-card [data-o]").forEach(b => b.addEventListener("click", () => { const q = this.Q; if (!q || q.pick >= 0) return; q.pick = +b.dataset.o; Joy376.feel(q.pick === q.q.right, null, 1); const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); })); },
 };
 /* ==== v491-DRS END ==== */
+/* ==== v493-SES BEGIN · after the teacher, the learner: he may say it once and hear the two one after the other. The take stays in this phone's own store (Studio347's), it is sent nowhere and
+   no mark is given; a phone without a microphone, or a «no» to it, loses nothing but this row. */
+Object.assign(L.en, { ses493Stop: "Stop", ses493Say: "Now you say it", ses493End: "I am done", ses493T: "The teacher", ses493You: "You", ses493Del: "Delete my recording", ses493Keep: "Your recording stays on this phone. Nobody hears it, no mark is given.", ses493NoMic: "The microphone did not open. You can go on listening without it.", ses493Off: "The recording cannot be reached now. Hear it once while online; after that it plays offline too.", ses493By: "Read by {n}" });
+Object.assign(L.tr, { ses493Stop: "Durdur", ses493Say: "Şimdi sen söyle", ses493End: "Bitirdim", ses493T: "Hoca", ses493You: "Sen", ses493Del: "Kaydımı sil", ses493Keep: "Kaydın bu telefonda kalır. Kimse duymaz, not verilmez.", ses493NoMic: "Mikrofon açılmadı. Onsuz da dinlemeye devam edebilirsin.", ses493Off: "Kayda şu an ulaşılamıyor. İnternet varken bir kere dinle; sonra internetsiz de çalar.", ses493By: "Okuyan: {n}" });
+const Hoca493 = {
+  a: null, now: "", mr: null, urls: {}, HOLD: 20000,
+  can(){ return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); },
+  quiet(){ try { if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); } Voice347.stop(); } catch (e) {} },
+  stop(){ if (this.a) { this.a.onended = null; this.a.pause(); } this.now = ""; this.paint(); },
+  paint(){ const U = ui(); document.querySelectorAll("[data-hoca]").forEach(b => { const on = this.now === "h" + b.dataset.hoca; if (b.classList.contains("on") === on) return; b.classList.toggle("on", on); const w = on ? U.ses493Stop : U.ses493Hear; b.setAttribute("aria-label", w); b.title = w; b.innerHTML = IconSet.svg(on ? "pause" : "play", true); }); },
+  // kept offline after the first listen, in the recordings' own cache; asked for only by a tap
+  async src(k){ if (this.urls[k]) return this.urls[k]; const u = Ses493.url(Ses493.c[k]); if (!window.caches || !/^https?:$/.test(location.protocol)) return u;
+    const c = await caches.open("qissa-narration"); let r = await c.match(u); if (!r) { r = await fetch(u); if (!r.ok) throw new Error(r.status); await c.put(u, r.clone()); } return (this.urls[k] = URL.createObjectURL(await r.blob())); },
+  play(id, src){ this.quiet(); const a = this.a || (this.a = new Audio()); a.pause(); a.src = src; this.now = id; this.paint(); return new Promise((ok, no) => { a.onended = () => { this.now = ""; this.paint(); ok(); }; a.onerror = no; const p = a.play(); if (p) p.catch(e => e.name === "AbortError" ? 0 : no(e)); }); },
+  async tap(b){ const k = b.dataset.hoca; if (this.mr) return; const sec = b.closest(".sentence"), f = sec && SENTENCE_FLAT.find(x => x.sec === sec); if (f) markRead(f.sen, f.ch); if (this.now === "h" + k) return this.stop(); this.box(b, k); const t = await Studio347.get("takes", "hoca/" + k); if (t) this.draw(b, k, t);   // what he said before is there at once
+    try { await this.play("h" + k, await this.src(k)); } catch (e) { this.stop(); return this.draw(b, k, t, ui().ses493Off); } if (b.isConnected && !this.mr) this.draw(b, k, await Studio347.get("takes", "hoca/" + k), ""); },
+  box(b, k){ const at = b.closest(".sent-tools, .h493, .dr-tab") || b, n = at.nextElementSibling; if (n && n.classList.contains("ben493")) { if (n.dataset.k !== k) { n.dataset.k = k; n.innerHTML = ""; } return n; } at.insertAdjacentHTML("afterend", `<div class="ben493" data-k="${k}"></div>`); return at.nextElementSibling; },
+  draw(b, k, take, msg){ if (!b.isConnected) return; const box = this.box(b, k), U = ui(), E = escapeAttr, by = Ses493.by ? `<p>${E(U.ses493By.replace("{n}", Ses493.by))}</p>` : "", B = (id, w, ic, cls) => `<button type="button" class="btn${cls || ""}" data-b="${id}">${ic ? IconSet.svg(ic, true) : ""}${E(w)}</button>`;
+    box.innerHTML = (this.mr ? B("end", U.ses493End, "check", " primary") : take ? B("t", U.ses493T, "play") + B("you", U.ses493You, "play") + B("del", U.ses493Del) : this.can() && !msg ? B("say", U.ses493Say) : "") + (msg ? `<p role="status">${E(msg)}</p>` : this.mr || take || this.can() ? `<p>${E(U.ses493Keep)}</p>` : "") + by;
+    const on = (id, f) => { const x = box.querySelector(`[data-b="${id}"]`); if (x) x.addEventListener("click", f); }, go = id => { const x = box.querySelector(`[data-b="${id}"]`); if (x) x.focus({ preventScroll: true }); };
+    on("say", () => this.rec(b, k).then(() => go("end"))); on("end", () => { if (this.mr) this.mr.stop(); });
+    on("t", async () => { try { await this.play("h" + k, await this.src(k)); } catch (e) { this.stop(); } });
+    on("you", () => { if (this.mine) URL.revokeObjectURL(this.mine); this.mine = URL.createObjectURL(take.blob); this.play("me", this.mine).catch(() => this.stop()); });
+    on("del", async () => { this.stop(); await this.drop(k); this.draw(b, k, null); go("say"); }); },
+  async drop(k){ const key = "hoca/" + k, d = await Studio347.db(); if (!d) { Studio347.mem.delete("takes:" + key); return; } await new Promise(r => { const t = d.transaction("takes", "readwrite"); t.objectStore("takes").delete(key); t.oncomplete = t.onerror = r; }); },
+  async rec(b, k){ this.stop(); this.quiet(); let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); } catch (e) { return this.draw(b, k, null, ui().ses493NoMic); }
+    const mime = Studio347.mime(), parts = [], mr = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 48000 }, mime ? { mimeType: mime } : {})), cut = setTimeout(() => { if (mr.state !== "inactive") mr.stop(); }, this.HOLD), gone = setInterval(() => { if (!b.isConnected && mr.state !== "inactive") mr.stop(); }, 500);   // the page was left: the microphone closes
+    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    mr.onstop = async () => { clearTimeout(cut); clearInterval(gone); st.getTracks().forEach(t => t.stop()); this.mr = null; if (!b.isConnected) return; const take = parts.length ? { blob: new Blob(parts, { type: mr.mimeType || mime || "audio/webm" }), at: Date.now() } : null; if (take) await Studio347.put("takes", "hoca/" + k, take); this.draw(b, k, take);
+      const y = this.box(b, k).querySelector('[data-b="t"]'); if (y) y.focus({ preventScroll: true }); };
+    mr.start(); this.mr = mr; this.draw(b, k, null); },
+};
+/* ==== v493-SES END ==== */
 /* ==== v492-ILK BEGIN · letter tiles, questions made from verbs, what was answered rightly (CLAUDE.md «v492-ILK»; content/lessons491.json → more)
    Harf492   a pad of letter tiles for any field: the word's own letters and a few that look like them, shuffled. What stands in the field is the one truth,
              so a tapped tile and the device's keyboard may be mixed. Harf492.attach(field, box, word) and nothing else.
