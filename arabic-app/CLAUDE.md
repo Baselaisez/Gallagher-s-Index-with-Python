@@ -24842,3 +24842,115 @@ Figures: the hosted bundle, 3 runs each, 4× CPU, one machine shared with other 
 - **Reading faces** come after the code: first card about 0.4 s sooner on the slow line, the face itself 0.3–0.5 s later.
 - **Tried and taken out**: one string for one text at parse time. In node 122 → 97 MB; in the page no gain (heap after collection 219–235 against 228–234 MB), because Early343 already does it later.
 - **Open**: memory (about 550 MB after a collection) is not lower. `pack_test` «a new story: one more pack» is red on the base too. Smoke «v491-DSA underlines» is unstable here on both trees (base red 3 of 6, this one 4 of 6: the reload of the one-file page sometimes loses its storage).
+
+## v492-DIZ — books in parts, and games that fit the reader (2026-12-25)
+
+**1 · A book in parts** (`Seri492`, core). `Seri492.ok(st)`: a text with a number in its id is offered only when it is the first part not read. The window (`Front491.choose`), Today's card, `Place378.first` and «read next» (`Next380.of`) ask it. The window
+keeps its choice for the day, but gives a part up when it may no longer be offered. From level 3 on the window shows the reader's own level: almost nothing is painted there, so a short tale (≤ 40 sentences) without a painting is allowed; before,
+level 3 got the paintings of level 2.
+- **One card a book**: `Seri492.shelf(list)` puts one card in the place of the parts of `kalila-*` and `rihla-*`. The card is made with `Object.create(next part)`: the next part's id, level and painting under the book's name, «10 bölüm · 1. bölümden başla». A
+  tap opens the list of the parts (`Kitap492.open`, late); in a part a button «Bölümler · 3/10» opens the same list. Progress, links, search, deck: each part's own id, unchanged. **A list of cards must go through `Seri492.shelf`, a list of texts must not.**
+- **An easy retelling** (`Seri492.ASL`, six pairs from `research/retellings377.json`) ends with «Şimdi aslını oku»: a sheet with the words of the original the reader has not met (at most ten, each with its phrase), then the original.
+- **Names** (`pos: "propn"`) are no words to learn: `learn492` filters the word chip, the word sheet and the end card; the names stand on one line of their own, «İçindeki adlar».
+
+**2 · The hub** (`Oyun492`, late). `G491` stays the catalogue of all 51. `LV` is the level from which a game has enough questions of the reader's own level (counted over the shelf); below it the card stands in the fold «İleride», still playable. `KIND`: a game
+that asks what another card asks is a button inside that card. `NOTE`: ten small balāgha games stand at the end of their grammar note, one tap; the search finds games by name. Nothing is deleted (check «the hub fits the reader» presses all 51 at every level).
+
+**3 · Rounds of his level.** `Oyun492.near` orders a pool by the distance from the reader's level: at most 1 question in 20 from two or more levels above, for İbâre, Tahlil, Hızlı tur, Sarf and Endam. Sarf asks a level 1 reader the plain forms of the sound verb only.
+Endam does not ask a word again in a visit while others are left. `GamePool` reads the shelf in slices; when the reader changes his level the unread part is ordered again and as many items are read again (`lv`, `at`) — without that every pool kept the old level.
+
+**4 · The first nine steps.** Until they are done «Pekiştir» is `Bugun492.round()`: four to eight questions of today's words and of the ones missed. The rule of the day comes back afterwards; at level 1 it never picks the fourteen forms of لَمْ يَنْصُرْ.
+
+**5 · Questions** (`Sual492`). A gap does not print its own answer elsewhere in the sentence; the choices for an ending are endings that can stand there (no stillness before a comma); wrong answers are of the same kind as the right one; the figure games show a
+clean one-line note in place of the author's; a meaning is not followed by the grammarian's parenthesis.
+
+**Figures** (before = v491, after = this; 60 simulated days at each level, or every question of a pool):
+
+| | before | after |
+|---|---|---|
+| middle parts handed out in 60 days, level 1 / 2 | 19 / 28 | 0 / 0 (0 at all six) |
+| window at level 3: texts of level 3 | 0 of 300 | 300 of 300 |
+| cards of levels 1 and 2 on the shelf | 83 | 65 |
+| retellings that lead to their original | 0 of 6 | 6 of 6 |
+| game cards in sight, level 1 … 6 | 51 at each | 15 · 18 · 22 · 28 · 32 · 33 |
+| level 1, questions from two or more levels above: İbâre / Tahlil / Hızlı tur / Endam | 60 of 60 / 124 of 131 / 48 of 48 / 32 of 32 | 0 / 0 / 0 / 0 |
+| Endam, words asked twice in ten rounds, level 1 | 23 of 32 | 0 |
+| Sarf at level 1, different forms asked | 22 | 5 |
+| figure games: questions with a fault of the kinds in 5 | 942 | 0 |
+| days of 60 on which level 1 is offered the forms of لَمْ | 60 candidates | 0 |
+
+**What went wrong on the way.**
+- The first bundle had 482 KB before the first card (limit 480). The new style rules went into the late code (`Css492`), and with them 10 KB of old rules of the figure panels (`.bd-*`): 479.5 KB now (core 231), so half a kilobyte is free: measure after a merge. Moving a rule behind the page's other rules changes who
+  wins: two rules (`.bd-rcpt` dotted, `.bd-comp-chip` double) had always lost against `.ts-chip` and began to win. All 813 different computed looks of the panels were compared before and after; the two dead rules are gone and the looks are the same.
+- **The door's pin of 730 px held only on some days.** A name of more than about 28 letters took two lines in the window and pushed the shelf down by 18 px; v491 had such days too. Long names take a smaller line on a phone (`.ln492`), and our check
+  draws every text the window can ever show. The same with the first sentence on a wide screen: a story in chapters has one row more (576 px, pin 540), so its painting is 45 px lower there (`.ch492`).
+- **«Boşluğu doldur» stayed empty for a new reader**: its count was kept for the whole visit, so a reader who looked into the games, read his first story and came back found the same dead card. The count's key carries what he has read and kept now
+  (`GameFactory.supplyKey`). An older fault, found because our check opened the hub twice.
+- Three of our own checks were wrong first (a sentence's id is not unique over the shelf; Endam's key needs the story's id).
+
+**Checks**: six named «v492-DIZ», all red on the page of v491 (`SMOKE_READER`). **Existing checks rewritten, as strictly**: whoever counts cards counts `Seri492.shelf` now («library lists», «v317 shelves», «v334-S», «v340 filter», «v368-D», «v369-D», «v491-GOR
+front»); «v380-ID last page» expects the first part not read in place of the next number; «v377-ART head of a story» expects the button of the parts; «v491-GOR front» allows an unpainted text of the reader's own level from level 3 on; the two hub checks count
+33 cards + 8 kinds + 10 notes = 51; the five checks of the small balāgha games go in through the notes; «v491-OYN waits» reads the line of the card around a kind.
+
+`web_launch_test.js --only worn` works now (that step could not be asked for alone). «games: role game» is red when it runs without the checks before it, on the page of v491 too.
+
+A book's card stands on the shelf where its next part stands (its level, its date), so «by level», «newest» and «for you» stay true orders. The word list of a story leaves out proper names and shows them in one line below. The last row of a sheet stood 1 px behind the thumb bar (also on v491): `.sheet-inner` now has `--s5` under it.
+
+**Open.** The `LV` numbers are counts, not a teacher's judgement: which game belongs to which level is `pending-scholarly-review`. The six retelling pairs come from our own research file. Series other than the two books (`qisas-al-nabiyyin-1` and the like) keep their
+cards; only the order is held. The door is shorter by 18 cards, not redesigned.
+
+**Where each of the 51 games is now** (level = the reader's):
+
+| game | shelf | where it is now |
+|---|---|---|
+| Eşleştir (`gMatch`) | Kelimeler | its own card, from level 1 |
+| Boşluğu doldur (`gCloze`) | Kelimeler | its own card, from level 1 |
+| İbâre — Türkçeye (`gIbaraTr`) | Tercüme | its own card, from level 1 |
+| İbâre — Arapçaya (`gIbaraAr`) | Tercüme | a button inside the card «İbâre — Türkçeye» |
+| Sarf alıştırması (`gSarf`) | Sarf ve aded | its own card, from level 1 |
+| Nûnu bitiştir (`gTawkid`) | Sarf ve aded | its own card; under «İleride» below level 4 |
+| İdgam: hangi hüküm? (`gIdgham`) | Sarf ve aded | its own card; under «İleride» below level 4 |
+| Tasgîr mi nisbet mi? (`gTasgir`) | Sarf ve aded | a button inside the card «İsmin hangi kısmı?» |
+| İsmin hangi kısmı? (`gKinds`) | Sarf ve aded | its own card, from level 1 |
+| Hangi bâb? (`gBab35`) | Sarf ve aded | its own card; under «İleride» below level 3 |
+| Sayılar (اَلْعَدَد) (`gAdad`) | Sarf ve aded | its own card, from level 1 |
+| Altmış zamir (`gDamir`) | Sarf ve aded | its own card, from level 1 |
+| Hemzenin kürsüsü (`gKursi`) | Sarf ve aded | its own card; under «İleride» below level 2 |
+| Son harekeler (i'rab) (`gHarakat`) | Nahiv | its own card, from level 1 |
+| Hangi i'rab? (`gCase`) | Nahiv | a button inside the card «Son harekeler (i'rab)» |
+| Cümledeki görevi ne? (`gRole`) | Nahiv | its own card, from level 1 |
+| Çağrılan nasıl durur? (`gNida`) | Nahiv | its own card, from level 1 |
+| Son kelimede dur (`gWaqf`) | Nahiv | its own card, from level 1 |
+| Kelimeyi kur (`gIsht`) | Nahiv | its own card, from level 1 |
+| Endam (`gShop`) | Nahiv | a button inside the card «Hangi alâmet?», under «İleride» below level 2 |
+| Kesre mi fetha mı? (`gInna`) | Nahiv | a button inside the card «İnne mi enne mi?», under «İleride» below level 3 |
+| Hangi vecih? (`gWujuh`) | Nahiv | its own card; under «İleride» below level 3 |
+| Mahzuf ne? (`gHadhf`) | Nahiv | its own card; under «İleride» below level 4 |
+| Hangi âdâb? (`gAdab`) | Nahiv | its own card; under «İleride» below level 4 |
+| Hangi alâmet? (`gSign`) | Nahiv | its own card; under «İleride» below level 2 |
+| Maksûd soruyor (`gMaqsud`) | Nahiv | a button inside the card «Sarf alıştırması» |
+| Neden bu sıra? (`gTartib`) | Nahiv | its own card; under «İleride» below level 4 |
+| İnne mi enne mi? (`gHamza`) | Nahiv | its own card; under «İleride» below level 3 |
+| Sual-Cevap (`gCatechism`) | Nahiv | its own card, from level 1 |
+| Hangi şart edatı? (`gShart`) | Nahiv | its own card; under «İleride» below level 3 |
+| Hatayı bul (`gSpot`) | Nahiv | its own card, from level 1 |
+| Hızlı tur — 60 saniye (`gHizli`) | Nahiv | its own card, from level 1 |
+| Tahlil — rehberli i'râb (`gTahlil`) | Nahiv | a button inside the card «Cümledeki görevi ne?» |
+| Modele Karşı (`gDuel`) | Nahiv | a button inside the card «Cümledeki görevi ne?» |
+| Hayâlet (`gGhost`) | Nahiv | its own card; under «İleride» below level 2 |
+| Kimin görüşü? (`gKhilaf`) | Nahiv | its own card; under «İleride» below level 5 |
+| لِمَاذَا؟ — Neden? (`gLimadha`) | Nahiv | its own card; under «İleride» below level 4 |
+| Hangi alâka? (`gAlaqa`) | Belâgat | its own card; under «İleride» below level 5 |
+| Hangi vecih? (`gWajh`) | Belâgat | its own card; under «İleride» below level 5 |
+| Sanatı adlandır (`gBadi`) | Belâgat | its own card; under «İleride» below level 5 |
+| İki kelime, bir ses (`gJinas`) | Belâgat | at the end of its note (`jinas`); named under «İleride»; in the search |
+| Ne aranıyor? (`gKinaya`) | Belâgat | at the end of its note (`kinaya`); named under «İleride»; in the search |
+| Her birine kendininki (`gTaqsim`) | Belâgat | at the end of its note (`taqsim`); named under «İleride»; in the search |
+| Hangi ikisi ayrılır? (`gTafriq`) | Belâgat | at the end of its note (`tafriq`); named under «İleride»; in the search |
+| Ne kadarı fazla? (`gMubalagha`) | Belâgat | at the end of its note (`mubalagha-maqbula`); named under «İleride»; in the search |
+| Bulut niçin yağar? (`gTalil`) | Belâgat | at the end of its note (`husn-al-talil`); named under «İleride»; in the search |
+| Medih mi, zem mi? (`gTakid`) | Belâgat | at the end of its note (`takid-al-madh-wal-dhamm`); named under «İleride»; in the search |
+| Bilen bilmezlenir (`gTajahul`) | Belâgat | at the end of its note (`tajahul-al-arif`); named under «İleride»; in the search |
+| Son başa döner (`gRadd`) | Belâgat | at the end of its note (`radd-al-ajuz`); named under «İleride»; in the search |
+| Hangi seci? (`gSaj`) | Belâgat | at the end of its note (`saj`); named under «İleride»; in the search |
+| Hangi bahir? (`gBahr`) | Belâgat | its own card; under «İleride» below level 6 |

@@ -256,7 +256,7 @@ def lazy_bodies(stories):
                 for t in sn.get("tokens") or []:
                     toks += 1
                     lx = t.get("lex"); e = gl.get(lx) if lx is not None else None
-                    if e and isinstance(e.get("level"), (int, float)) and e.get("level") >= 1 and lx not in seenset:
+                    if e and isinstance(e.get("level"), (int, float)) and e.get("level") >= 1 and e.get("pos") != "propn" and lx not in seenset:   # (v492-DIZ) a name is no word to learn
                         seenset.add(lx); seen.append(lx)
         st["stats"] = {"chapters": len(chs), "sentences": sent, "tokens": toks}
         st["lexNew"] = seen

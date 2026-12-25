@@ -1876,7 +1876,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
        the body's flow. The sheet needs the clearance itself.
        One rule covers every sheet in the app, since they all share this class. */
     .sheet-inner {
-      padding-bottom: calc(var(--tap) + var(--s4) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(var(--tap) + var(--s5) + env(safe-area-inset-bottom, 0px)) /* (v492-DIZ) the bar is 61 px high; with s4 the last row stood 1 px behind it */;
     }
   }
 
@@ -2330,10 +2330,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .kn-ghost { fill: var(--ink-soft); font-size: var(--t-lg); }
   .kn-svg .ts-lbl { font-size: 14px; }
   /* the tibaq poles: two contraries facing across one sentence */
-  .bd-frame { display: flex; align-items: center; justify-content: center; gap: var(--s3); flex-wrap: wrap; direction: rtl; margin: var(--s2) 0; }
-  .bd-pole { font-family: var(--ar-font); font-size: var(--t-xl); color: var(--ink); border: 1.5px solid var(--irab-ink); border-radius: var(--r-md); padding: var(--s1) var(--s3); background: var(--panel); }
-  .bd-pole.bd-neg { border-style: dashed; } .bd-pole .bd-negw { color: var(--danger); }
-  .bd-vs { font-size: var(--t-xl); color: var(--accent); }
   /* the doors of the bayan a sentence opens — lit where a layer is present */
   .bayan-doors { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin: var(--s3) 0 var(--s2); font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
   .bayan-doors .door { display: inline-flex; align-items: center; gap: .25em; border: 1px dashed var(--line); border-radius: var(--r-full); padding: .1rem .55rem; opacity: .55; }
@@ -2355,101 +2351,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   #ghostLegend { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); padding: 0 var(--s3) var(--s2); }
   .kn-corpus li button { font-size: var(--t-sm); }
   /* the badiʿ panels (design wave 19): rows and ties for the muqabala and the laff wa-nashr, the crossed ʿaks, the irsad's dotted arrow, the rujuʿ's strike, the tawriya's two faces */
-  .bd-rows { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
   /* wave 20 — the list figures, the tajrid, the mubalagha, the kalami */
-  .bd-jam { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
-  .bd-brace { width: 72%; height: 10px; border: 2px solid var(--accent); border-bottom: none; border-radius: 9px 9px 0 0; }
-  .bd-jam-rule { display: flex; align-items: center; gap: 4px; }
-  .bd-ruling { border-color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
-  .bd-neq { font-size: 1.35em; color: var(--accent); font-weight: 700; padding: 0 4px; }
-  .bd-dim { opacity: .55; }
-  .bd-pair { display: inline-flex; align-items: center; gap: 2px; }
-  .bd-taqsim .bd-tie { color: var(--accent); }
-  .bd-tajrid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .bd-src { border-style: solid; }
-  .bd-out { border-style: dashed; transform: translateY(-5px); background: var(--paper, transparent); }
-  .bd-step { color: var(--accent); font-size: 1.2em; }
-  .bd-letter { font-family: var(--ar-font); font-size: var(--t-sm); color: var(--muted); border: 1px dotted var(--muted); border-radius: 999px; padding: 0 8px; }
-  .bd-dial { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: var(--s2) 0; }
-  .bd-dial-stops { display: flex; align-items: center; gap: 0; direction: rtl; }
-  .bd-stop { font-family: var(--ar-font); border: 1px solid var(--muted); border-radius: 999px; padding: 2px 10px; opacity: .5; }
-  .bd-stop.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft, rgba(0,0,0,.06)); font-weight: 600; }
-  .bd-dial-line { width: 22px; height: 2px; background: var(--muted); }
-  .bd-receipt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
-  .bd-degree-note { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--muted); margin: 2px 0 0; text-align: center; }
-  .bd-kalami { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .bd-premise { border-color: var(--accent); } .bd-conseq { border-style: dashed; }
-  .bd-therefore { font-size: 1.3em; color: var(--accent); line-height: 1; }
   /* wave 21 — the cause-arrow, the tafriʿ hinge */
-  .bd-talil { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
-  .bd-radd { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
-  .bd-radd .bd-frame { display: flex; align-items: center; gap: 10px; direction: rtl; }
-  .bd-radd-arc { font-size: 1.5em; color: var(--accent); line-height: 1; transform: translateY(-4px); }
-  .bd-saj, .bd-tashtir, .bd-muwazana, .bd-qalb, .bd-tashri, .bd-luzum { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
-  .bd-tashtir-cut { color: var(--accent); font-size: 1.1em; line-height: 1; }
-  .bd-muwazana .bd-eq { color: var(--accent); font-size: 1.3em; line-height: 1; }
-  .bd-arud .arud-line { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0; }
-  .bd-arud .arud-foot { border: 1px solid var(--line); border-radius: var(--r-md); padding: 4px 10px; text-align: center; min-width: 3.4rem; background: var(--bg); }
-  .bd-arud .af-text { font-family: var(--ar-font); font-size: 1.1em; line-height: 1.7; }
-  .bd-arud .af-name { font-family: var(--ar-font); font-size: .82em; color: var(--accent); }
-  .bd-arud .af-pat { font-size: max(var(--t-xs), .68em); letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .bd-arud .arud-cut { text-align: center; color: var(--muted); font-size: .8em; margin: -2px 0; }
-  .bd-triplet .tp-row { display: flex; gap: var(--s2); margin: var(--s2) 0; }
-  .bd-triplet .tp-cell { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s2) var(--s1); text-align: center; background: var(--bg); }
-  .bd-triplet .tp-case { font-size: max(var(--t-xs), .68em); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
-  .bd-triplet .tp-word { font-family: var(--ar-font); font-size: 1.35em; line-height: 1.8; margin: 2px 0; }
-  .bd-triplet .tp-sign { font-size: .8em; color: var(--accent); }
-  .bd-triplet .tp-by { font-size: max(var(--t-xs), .68em); color: var(--ink-soft); }
-  .bd-triplet .tp-cell.tp-letter { border-style: dashed; }
-  .bd-arud .arud-units { font-size: max(var(--t-xs), .72em); letter-spacing: .1em; color: var(--muted); word-break: break-all; margin: var(--s2) 0; }
-  .bd-arud .arud-qafiya { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s2); font-size: .86em; }
-  .bd-arud .aq-l { color: var(--muted); }
-  .bd-arud .aq-item { border: 1px dashed var(--line); border-radius: 999px; padding: 1px 9px; }
-  .bd-arud .aq-rawi { display: inline-block; border: 2px solid var(--accent); border-radius: 6px; padding: 0 6px; font-family: var(--ar-font); font-weight: 700; }
-  .bd-received { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 4px; padding: 0 .15em; box-shadow: inset 0 -2px 0 var(--accent); }
-  .bd-iq-with { opacity: .7; font-size: .85em; }
-  .bd-sariqa .bd-line { font-family: var(--ar-font); font-size: 1.1em; line-height: 2; }
-  .bd-sariqa .bd-shared { border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
-  .bd-sariqa .bd-sariqa-from { color: var(--muted); font-size: .82em; margin: 2px 0; }
-  .bd-qalb-mirror { display: flex; gap: var(--s2); align-items: center; font-size: 1.05em; letter-spacing: .06em; color: var(--ink-2, var(--ink)); }
-  .bd-qalb-arrow { color: var(--accent); }
-  .bd-stop { color: var(--accent); font-weight: 700; margin: 0 2px; }
-  .bd-luzum-l { font-weight: 700; }
-  .bd-cause { border-color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
-  .bd-quality { border-style: dashed; } .bd-ghost { color: var(--muted); font-size: var(--t-sm); }
-  .bd-because { font-size: 1.35em; color: var(--accent); }
-  .bd-rcpt { border-style: dotted; }
-  .bd-tafri { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
-  .bd-tafri .bd-pred { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
-  .bd-hinge { display: flex; align-items: center; gap: 4px; color: var(--accent); }
-  .bd-takid { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
-  .bd-tajahul { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
-  .bd-q { font-family: var(--ar-font); font-size: 1.5em; color: var(--accent); font-weight: 700; }
-  .bd-ittirad { margin: var(--s2) 0; } .bd-ibn { font-family: var(--ar-font); color: var(--muted); align-self: center; padding: 0 2px; }
-  .bd-face { color: var(--accent); font-size: 1.2em; }
-  .bd-takid .bd-frame { flex-wrap: wrap; justify-content: center; }
-  .bd-hinge-adat { display: inline-flex; align-items: center; padding: 0 2px; border-bottom: 2px solid var(--accent); }
-  .bd-praise { border-color: var(--ok, #2f7d4f); } .bd-blame { border-color: var(--danger); }
-  .bd-compounds { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s2) 0 0; }
-  .bd-comp-chip { border-style: double; }
   .fp-badge { margin-bottom: var(--s2); }
-  .bd-side, .bd-row { display: flex; gap: var(--s2); flex-wrap: wrap; justify-content: center; direction: rtl; }
-  .bd-ties { display: flex; gap: var(--s2); justify-content: center; direction: rtl; color: var(--accent); font-size: var(--t-md); }
-  .bd-tie { display: inline-block; min-width: 2.4em; text-align: center; } .bd-tie-x { color: var(--danger); }
-  .bd-cross { color: var(--accent); font-size: var(--t-xl); line-height: 1; }
-  .bd-set { text-align: center; margin: var(--s2) 0; } .bd-field { display: inline-block; font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); border: 1px dashed var(--line); border-radius: var(--r-full); padding: .1rem .6rem; margin-bottom: var(--s1); }
-  .bd-field [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); }
-  .bd-pole.bd-borrowed { border-style: dashed; border-color: var(--accent); color: var(--accent); }
-  .bd-pole.bd-epi { background: var(--accent-soft); border-color: var(--accent); } .bd-pole.bd-close { background: var(--accent-soft); }
-  .bd-pole.bd-fore { border-style: dotted; } .bd-pole.bd-word { border-width: 2.5px; border-color: var(--accent); } .bd-pole.bd-comp { border-style: dashed; }
-  .bd-pole.bd-yoke { background: var(--accent-soft); } .bd-pole.bd-ref { border-style: dashed; border-color: var(--accent); }
-  .bd-pole.bd-struck { text-decoration: line-through; text-decoration-color: var(--danger); text-decoration-thickness: 2px; } .bd-pole.bd-bala { background: var(--accent-soft); border-color: var(--accent); }
-  .bd-pole.bd-a { border-color: var(--role-jarr, var(--irab-ink)); } .bd-pole.bd-b { border-color: var(--accent); } .bd-pole.bd-missing { opacity: .5; }
-  .bd-arrow { color: var(--accent); font-size: var(--t-lg); } .bd-dots { letter-spacing: -.1em; }
-  .bd-arcs { display: flex; flex-direction: column; gap: var(--s1); align-items: center; } .bd-arc { display: flex; align-items: center; gap: var(--s2); direction: rtl; } .bd-arc-n { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
-  .bd-ghost { font-family: var(--ar-font); font-size: var(--t-md); color: var(--ink-soft); border: 1px dashed var(--ink-soft); border-radius: var(--r-full); padding: 0 .5em; align-self: center; }
-  .bd-faces { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s2); } .bd-face { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s2); } .bd-face.bd-far { border-color: var(--accent); background: var(--accent-soft); }
-  .bd-sense { display: flex; flex-direction: column; gap: 2px; font-family: var(--ui-font); font-size: var(--t-sm); margin-top: var(--s1); } .bd-sense-l { color: var(--ink-soft); font-size: var(--t-xs); } .bd-sense-l [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); }
   .ts-agree-n { font-family: var(--ui-font); font-size: var(--t-xs); opacity: .8; margin-inline-start: .4em; }
   /* the jinas: letters aligned, shared cells lit */
   .jn-pair { display: flex; align-items: center; justify-content: center; gap: var(--s3); flex-wrap: wrap; direction: rtl; margin: var(--s2) 0; }
@@ -3901,6 +3805,9 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .ch-nav-row .ch-pill[data-state="read"]::before, .ch-nav-row .ch-pill[data-state="qdone"]::before { content: "\2713"; order: 1; } .ch-nav-row .ch-pill[data-state="recalled"]::before { content: "\2605"; order: 1; color: var(--ok); }
 @media (hover: hover) and (pointer: fine) { .ch-nav.ch-nav-row { scrollbar-width: thin; } .ch-nav-row::-webkit-scrollbar { display: block; height: 6px; } }
 .same377 { display: grid; gap: var(--s2); list-style: none; margin: var(--s3) 0 0; padding: 0; } .same377 button { width: 100%; text-align: start; display: grid; gap: var(--s1); padding: var(--s3); min-height: 44px; }
+/* v492-DIZ BEGIN */
+#story.rows368 .cd368 .chip.sr492, .lib-card .chip.sr492 { white-space: normal; overflow: visible; text-align: start; } #story.rows368 .cd368 .meta-row:has(.sr492) { height: auto; overflow: visible; }
+/* v492-DIZ END */
 .same377 b { font-family: var(--ar-font); font-size: 1.35rem; font-weight: 400; line-height: 1.7; } .same377 span { font-size: var(--t-sm); font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
 @media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 24svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pic377 header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377 header.app > .meta-row > * { flex: none; } }
@@ -4150,6 +4057,7 @@ body.lib-mode.rows369 header.app .chip { color: var(--hero-ink); border-color: v
 .sx491 { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .sn491 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: .5rem 0 0; font: 700 var(--t-xl)/1.3 var(--ui-font); }
 .sn491 [lang="ar"] { margin-left: auto; text-align: right; font: 700 var(--ar-lg)/1.6 var(--ar-font); }
+@media (max-width: 860px) { .ln492 > :first-child { font-size: 1rem; line-height: 1.7; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 .ln491 { margin: 0; min-height: 3.1rem; font: 400 var(--ar-md)/3.1rem var(--ar-font); text-align: right; text-wrap: pretty; }
 .w491 { appearance: none; display: inline; margin: 0; padding: .2em .12em; border: 0; border-radius: .3em; background: none; color: inherit; font: inherit; cursor: pointer; }
 .w491.on { background: var(--hero-ac); color: #1B1507; }
@@ -4270,7 +4178,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   body:not(.lib-mode) :is(header.app, nav.controls) { margin-inline: calc(50% - var(--desk491) / 2); }
   body:not(.lib-mode) header.app { padding: 1.25rem 1.1rem .75rem; border-bottom: 0; } body:not(.lib-mode) header.app > .eyebrow { display: none; }
   body:not(.lib-mode) header.app.has377 { padding-top: 1.2rem; }
-  .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
+  .pic377:not(.lib-mode) .scn377.ch492 { height: clamp(7rem, 17svh, 11rem); } .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
   .pic377:not(.lib-mode) header.app > .story-sub { margin-block: 0 .25rem; }
   body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
   body:not(.lib-mode) :is(.controls [aria-label="Tashkeel"], #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
@@ -4343,7 +4251,7 @@ body.pre492 :is(nav.controls, #story, .legend, footer.note) { display: none; } b
 /* ==== v491-OYN BEGIN · a tab is a place (Page491), the games hub, the Atölye index and its labs (DESIGN.md «Places»; CLAUDE.md «v491-OYN») */
 :root { --bar491: 24px; --s13: max(13px, var(--t-xs, 13px)); }
 .pg-t491 { display: none; }
-html.page491 { overflow: hidden; } html.page491 .top369 { display: none; }   /* the library's own «to the top» */
+html.page491 { overflow: hidden; } html.page491 #top369, .sheet.show ~ #top369 { display: none; }   /* the library's own «to the top» */
 .sheet.page491 { inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; transform: none; transition: none; border: 0; border-radius: 0; box-shadow: none; background: var(--ground); }
 .sheet.page491:not(.show) { visibility: hidden; }
 .page491 > .sheet-top { background: var(--ground); border-radius: 0; padding: 0; height: var(--bar491); } .page491 > .sheet-top .grab { display: none; }
@@ -6597,7 +6505,7 @@ function setLibSource(id){
 function renderSourceShelf(){
   const box = document.createElement("div");
   box.className = "src-shelf";
-  const counts = {}; STORIES.forEach(st => { const k = sourceOf(st); if (k) counts[k] = (counts[k] || 0) + 1; });
+  const counts = {}; Seri492.shelf(STORIES).forEach(st => { const k = sourceOf(st); if (k) counts[k] = (counts[k] || 0) + 1; });
   box.innerHTML = `<div class="src-head"><span>${ui().srcHead}</span>${activeLibSource() ? `<span class="src-clear">${ui().srcClear}</span>` : ""}</div>
     <div class="src-row" role="group" aria-label="${escapeAttr(ui().srcHead)}">${LIB_SOURCES.filter(s => counts[s.id]).map(s => {
       const on = activeLibSource() === s.id;
@@ -7028,7 +6936,7 @@ const Part491 = {
     const f = this.FEW[id]; if (!f) return true; try { return f().length >= this.ROUND; } catch (e) { return false; } },
   // a card tapped in the hub (the listener stands on the shelf of cards and is asked before the card)
   tap(e){ const b = e.target.closest && e.target.closest('button[id^="g"]'), P = Part491; if (!b || b.disabled || !P.on()) return; if (P.met(b.id)) { P.drop(); return; }
-    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = b.querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } BODY341.pump(); Hub491.wait(b); /* (v491-OYN) */ },
+    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = (b.closest(".kart492") || b).querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } BODY341.pump(); Hub491.wait(b); /* (v491-OYN) */ },
   drop(){ const p = this.pend; this.pend = null; if (!p) return; Hub491.done(); p.b.removeAttribute("aria-busy"); if (p.d) { p.d.removeAttribute("role"); p.d.innerHTML = p.was; } },
   later(it, ok){ this.chain = [it, ok]; return `<p class="ref-intro illa-w491" role="status">${ui().g491Chain}</p>`; },
   settle(){ const w = this.chain && !this.on() ? document.querySelector(".illa-w491") : null; if (!this.on()) { if (w) w.outerHTML = Illa346.quizHtml(...this.chain); this.chain = null; const s = document.querySelector(".game-scope.all .gs-t"); if (s) s.textContent = ui().scopeAll; } const p = this.pend; if (!p) return; if (!p.b.isConnected || !sheet.classList.contains("show")) { this.pend = null; return; } if (!this.met(p.b.id)) return; this.drop(); setTimeout(() => { if (p.b.isConnected && sheet.classList.contains("show")) p.b.click(); }, 0); },
@@ -7049,7 +6957,7 @@ function storyEndWords(st, limit = 14){
   const chs = (st === CUR && typeof CHAPTERS !== "undefined" && CHAPTERS.length) ? CHAPTERS : st.chapters, gl = st.glossary || GLOSSARY;
   chs.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => {
     const e = gl[tok.lex];
-    if (e && e.level >= 1 && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e });
+    if (learn492(e) && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e });
   })));
   return [...seen.values()];
 }
@@ -7115,7 +7023,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
 // take from the deck, «Add all», then the v338 questions as the one primary action. Opened from the chapter's foot.
 function chapterEndWords(st, ch){
   const seen = new Map(), gl = st.glossary || GLOSSARY;
-  ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => { const e = gl[tok.lex]; if (e && e.level >= 1 && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e }); }));
+  ch.sentences.forEach(sen => sen.tokens.forEach((tok, ti) => { const e = gl[tok.lex]; if (learn492(e) && !seen.has(tok.lex)) seen.set(tok.lex, { tok, sen, ti, e }); }));
   return [...seen.values()];
 }
 function openChapterEnd(st, ch){
@@ -7167,18 +7075,256 @@ function openChapterEnd(st, ch){
 // story at the learner's level (Next378.best), or at the level nearest to it. Where the text was too hard (Down378) no card: «one level lower» leads on. Only what may be opened and is not finished; no picture and no motion,
 // so it stands as it is under a text from the Quran too. Late code: only the late sheets call it.
 const Next380 = {
-  num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },
+  num(st){ return Seri492.num(st); },
   of(st){ const open = s => s !== st && !storyLocked(s) && !Next378.done(s), me = this.num(st);
-    if (me) { const row = STORIES.map(s => [s, this.num(s)]).filter(x => x[1] && x[1].k === me.k).sort((a, b) => a[1].n - b[1].n).map(x => x[0]), up = row.slice(row.indexOf(st) + 1).find(s => !Next378.done(s)); if (up && open(up)) return up; const left = !up && row.find(open); if (left) return left; }
+    { const a = STORIES.find(s => s.id === Seri492.ASL[st.id]); if (a && open(a)) return a; }   /* (v492-DIZ) after the easy retelling its original */
+    if (me) { const up = Seri492.parts(me.k).find(s => s !== st && !Next378.done(s)); if (up && open(up)) return up; }   /* (v492-DIZ) the first part not read, never a later one */
     else { const g = STORIES.filter(s => s.group && s.group === st.group), i = g.indexOf(st), x = g.slice(i + 1).concat(g.slice(0, i)).find(s => open(s) && s.level >= st.level); if (x) return x; }
-    const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
+    const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && Seri492.ok(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
   ask(st){ const c = st.chapters[st.chapters.length - 1]; return c && chapterRead(st, c) && !chqOf(st, c) ? c : null; },
   html(st){ const s = Down378.hard(st) ? null : this.of(st); if (!s) return ""; const U = ui(), E = escapeAttr, n = storyStats(s);
-    return `<div class="se-head"><span>${U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
+    return `<div class="se-head"><span>${Seri492.ASL[st.id] === s.id ? U.dz492Asl : U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
   lead(st){ return `${this.ask(st) ? `<div class="se-actions"><button class="btn primary" type="button" data-se-check>${ui().chqOffer.replace("{n}", 3)}</button></div>` : ""}${this.html(st)}`; },
   bind(st){ const c = sheetInner.querySelector("[data-se-check]"), b = sheetInner.querySelector("[data-nx380]"); if (c) c.addEventListener("click", () => startChapterCheck(st, this.ask(st)));
-    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s) openStory(s, storyStats(s).read > 0); }); },
+    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s && Seri492.ASL[st.id] === s.id) Kitap492.asl(s); /* (v492-DIZ) */ else if (s) openStory(s, storyStats(s).read > 0); }); },
 };
+/* ==== v492-DIZ BEGIN · the book's sheet (one main button, the parts under it) and the screen between an easy retelling and its original: the words of the original
+   the reader has not met, each in its own phrase of the text, nothing asked. Late code. */
+Object.assign(L.en, { dz492Go1: "Read part {k}", dz492Cont: "Go on with part {k}", dz492Again: "Read from part 1 again", dz492Read: "read", dz492Asl: "Now read the original", dz492AslP: "This is the text as it stands in the old book. {n} words in it are new to you:", dz492AslP1: "This is the text as it stands in the old book. One word in it is new to you:", dz492More: "{n} easier ones are new too. Tap a word in the text to see its meaning.", dz492Text: "Read the text" });
+Object.assign(L.tr, { dz492Go1: "{k}. bölümü oku", dz492Cont: "{k}. bölüme devam et", dz492Again: "1. bölümden yeniden oku", dz492Read: "okundu", dz492Asl: "Şimdi aslını oku", dz492AslP: "Metin, eski kitaptaki hâliyle. İçinde henüz görmediğin {n} kelime var:", dz492AslP1: "Metin, eski kitaptaki hâliyle. İçinde henüz görmediğin bir kelime var:", dz492More: "Daha kolay {n} yeni kelime daha var. Anlamını görmek için metinde kelimeye dokun.", dz492Text: "Metni oku" });
+const Kitap492 = {
+  open(k, at){ const U = ui(), E = escapeAttr, ps = Seri492.parts(k), b = Seri492.shelf(ps)[0]; if (!b) return; const nx = ps.find(s => !Next378.done(s) && !storyLocked(s)), go = nx || ps[0], n = Seri492.num(go).n, l = nx ? storyStats(nx).read ? U.dz492Cont : U.dz492Go1 : U.dz492Again, tail = (t, sep) => { const i = t.lastIndexOf(sep); return i < 0 ? t : t.slice(i + 1).trim(); };
+    sheetInner.innerHTML = `<h3 class="welcome-h bk492"><span lang="ar" dir="rtl">${b.title.ar}</span> <span>${E(T(b.title))}</span></h3><p class="ref-intro">${E(T(b.subtitle))} · ${E(U.level)} ${b.level}</p><button class="btn primary go492" type="button" data-sid="${E(go.id)}">${l.replace("{k}", n)}</button>
+      <ol class="same377 kt492">${ps.map(s => { const st = storyStats(s), d = st.total && st.read >= st.total; return `<li><button class="btn${s.id === at ? " on" : ""}" type="button" data-sid="${E(s.id)}"${s.id === at ? ' aria-current="true"' : ""}><i>${Seri492.num(s).n}</i><span>${E(tail(T(s.title), ":"))}</span><b lang="ar" dir="rtl">${E(tail(s.title.ar, ":"))}</b><em>${d ? `<span role="img" aria-label="${U.dz492Read}">${IconSet.svg("check", true)}</span>` : st.read ? `${st.read}/${st.total}` : ""}</em></button></li>`; }).join("")}</ol>`;
+    sheetInner.querySelectorAll("[data-sid]").forEach(x => x.addEventListener("click", () => { const s = STORIES.find(y => y.id === x.dataset.sid); if (s) openStory(s, storyStats(s).read > 0); })); showSheet(); sheet.scrollTop = 0; },
+  // the words of a text the reader has not met: not in a story he finished, not answered in his deck, no name
+  fresh(st){ const met = new Set(); for (const x of STORIES) if (Next378.done(x)) for (const l of x.lexNew || []) met.add(l); for (const d of state.deck) if (d.type === "word" && d.srs && d.srs.reps) met.add(d.lex); const e = STORIES.find(x => x.id === Seri492.twin(st.id)), same = new Set(e && Next378.done(e) && BODY341.ready(e.id) ? Object.values(e.glossary || {}).map(g => stripAr(g.lemma || "")) : []); return storyEndWords(st).filter(w => !met.has(w.tok.lex) && !same.has(stripAr(w.e.lemma)) && T(w.e.gloss)); },
+  // ten at the most: the hardest ones, in the order of the text
+  ten(all){ const t = new Set(all.slice().sort((a, b) => b.e.level - a.e.level).slice(0, 10)); return all.filter(w => t.has(w)); },
+  asl(st){ if (bodyGate341(() => this.asl(st), st.id)) return; const U = ui(), E = escapeAttr, all = this.fresh(st), ws = this.ten(all), go = () => { LESSON = null; openStory(st, storyStats(st).read > 0); }; if (!ws.length) return go();
+    const ph = w => { const t = w.sen.tokens, a = Math.max(0, w.ti - 1), z = Math.min(t.length, w.ti + 2); return t.slice(a, z).map((x, i) => a + i === w.ti ? `<mark>${x.s.full}</mark>` : x.s.full).join(" "); };
+    sheetInner.innerHTML = `<h3 class="welcome-h">${U.dz492Asl}</h3><p class="asl492" lang="ar" dir="rtl">${E(st.title.ar)}</p><p class="ref-intro">${(all.length === 1 ? U.dz492AslP1 : U.dz492AslP).replace("{n}", all.length)}</p><ul class="nw492">${ws.map(w => `<li><b lang="ar" dir="rtl">${w.e.lemma}</b><span>${E(T(w.e.gloss))}</span><q lang="ar" dir="rtl">${ph(w)}</q></li>`).join("")}</ul>${all.length > ws.length ? `<p class="ref-intro">${U.dz492More.replace("{n}", all.length - ws.length)}</p>` : ""}<div class="se-actions"><button class="btn primary" type="button" data-asl492>${U.dz492Text}</button></div>`;
+    sheetInner.querySelector("[data-asl492]").addEventListener("click", go); showSheet(); sheet.scrollTop = 0; },
+};
+// the look of all this comes with the code: nothing of it stands before the first card
+const Css492 = (() => { if (document.getElementById("css492")) return true; const s = document.createElement("style"); s.id = "css492"; s.textContent = `
+/* the figure panels (design waves 19 to 21), moved here from the page */
+.bd-frame { display: flex; align-items: center; justify-content: center; gap: var(--s3); flex-wrap: wrap; direction: rtl; margin: var(--s2) 0; }
+.bd-pole { font-family: var(--ar-font); font-size: var(--t-xl); color: var(--ink); border: 1.5px solid var(--irab-ink); border-radius: var(--r-md); padding: var(--s1) var(--s3); background: var(--panel); }
+.bd-pole.bd-neg { border-style: dashed; } .bd-pole .bd-negw { color: var(--danger); }
+.bd-vs { font-size: var(--t-xl); color: var(--accent); }
+.bd-rows { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
+.bd-jam { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
+.bd-brace { width: 72%; height: 10px; border: 2px solid var(--accent); border-bottom: none; border-radius: 9px 9px 0 0; }
+.bd-jam-rule { display: flex; align-items: center; gap: 4px; }
+.bd-ruling { border-color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
+.bd-neq { font-size: 1.35em; color: var(--accent); font-weight: 700; padding: 0 4px; }
+.bd-dim { opacity: .55; }
+.bd-pair { display: inline-flex; align-items: center; gap: 2px; }
+.bd-taqsim .bd-tie { color: var(--accent); }
+.bd-tajrid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bd-src { border-style: solid; }
+.bd-out { border-style: dashed; transform: translateY(-5px); background: var(--paper, transparent); }
+.bd-step { color: var(--accent); font-size: 1.2em; }
+.bd-letter { font-family: var(--ar-font); font-size: var(--t-sm); color: var(--muted); border: 1px dotted var(--muted); border-radius: 999px; padding: 0 8px; }
+.bd-dial { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: var(--s2) 0; }
+.bd-dial-stops { display: flex; align-items: center; gap: 0; direction: rtl; }
+.bd-stop { font-family: var(--ar-font); border: 1px solid var(--muted); border-radius: 999px; padding: 2px 10px; opacity: .5; }
+.bd-stop.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft, rgba(0,0,0,.06)); font-weight: 600; }
+.bd-dial-line { width: 22px; height: 2px; background: var(--muted); }
+.bd-receipt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.bd-degree-note { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--muted); margin: 2px 0 0; text-align: center; }
+.bd-kalami { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bd-premise { border-color: var(--accent); } .bd-conseq { border-style: dashed; }
+.bd-therefore { font-size: 1.3em; color: var(--accent); line-height: 1; }
+.bd-talil { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
+.bd-radd { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
+.bd-radd .bd-frame { display: flex; align-items: center; gap: 10px; direction: rtl; }
+.bd-radd-arc { font-size: 1.5em; color: var(--accent); line-height: 1; transform: translateY(-4px); }
+.bd-saj, .bd-tashtir, .bd-muwazana, .bd-qalb, .bd-tashri, .bd-luzum { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
+.bd-tashtir-cut { color: var(--accent); font-size: 1.1em; line-height: 1; }
+.bd-muwazana .bd-eq { color: var(--accent); font-size: 1.3em; line-height: 1; }
+.bd-arud .arud-line { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0; }
+.bd-arud .arud-foot { border: 1px solid var(--line); border-radius: var(--r-md); padding: 4px 10px; text-align: center; min-width: 3.4rem; background: var(--bg); }
+.bd-arud .af-text { font-family: var(--ar-font); font-size: 1.1em; line-height: 1.7; }
+.bd-arud .af-name { font-family: var(--ar-font); font-size: .82em; color: var(--accent); }
+.bd-arud .af-pat { font-size: max(var(--t-xs), .68em); letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bd-arud .arud-cut { text-align: center; color: var(--muted); font-size: .8em; margin: -2px 0; }
+.bd-triplet .tp-row { display: flex; gap: var(--s2); margin: var(--s2) 0; }
+.bd-triplet .tp-cell { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s2) var(--s1); text-align: center; background: var(--bg); }
+.bd-triplet .tp-case { font-size: max(var(--t-xs), .68em); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.bd-triplet .tp-word { font-family: var(--ar-font); font-size: 1.35em; line-height: 1.8; margin: 2px 0; }
+.bd-triplet .tp-sign { font-size: .8em; color: var(--accent); }
+.bd-triplet .tp-by { font-size: max(var(--t-xs), .68em); color: var(--ink-soft); }
+.bd-triplet .tp-cell.tp-letter { border-style: dashed; }
+.bd-arud .arud-units { font-size: max(var(--t-xs), .72em); letter-spacing: .1em; color: var(--muted); word-break: break-all; margin: var(--s2) 0; }
+.bd-arud .arud-qafiya { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s2); font-size: .86em; }
+.bd-arud .aq-l { color: var(--muted); }
+.bd-arud .aq-item { border: 1px dashed var(--line); border-radius: 999px; padding: 1px 9px; }
+.bd-arud .aq-rawi { display: inline-block; border: 2px solid var(--accent); border-radius: 6px; padding: 0 6px; font-family: var(--ar-font); font-weight: 700; }
+.bd-received { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 4px; padding: 0 .15em; box-shadow: inset 0 -2px 0 var(--accent); }
+.bd-iq-with { opacity: .7; font-size: .85em; }
+.bd-sariqa .bd-line { font-family: var(--ar-font); font-size: 1.1em; line-height: 2; }
+.bd-sariqa .bd-shared { border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+.bd-sariqa .bd-sariqa-from { color: var(--muted); font-size: .82em; margin: 2px 0; }
+.bd-qalb-mirror { display: flex; gap: var(--s2); align-items: center; font-size: 1.05em; letter-spacing: .06em; color: var(--ink-2, var(--ink)); }
+.bd-qalb-arrow { color: var(--accent); }
+.bd-stop { color: var(--accent); font-weight: 700; margin: 0 2px; }
+.bd-luzum-l { font-weight: 700; }
+.bd-cause { border-color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
+.bd-quality { border-style: dashed; } .bd-ghost { color: var(--muted); font-size: var(--t-sm); }
+.bd-because { font-size: 1.35em; color: var(--accent); }
+.bd-tafri { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
+.bd-tafri .bd-pred { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
+.bd-hinge { display: flex; align-items: center; gap: 4px; color: var(--accent); }
+.bd-takid { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
+.bd-tajahul { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--s2) 0; }
+.bd-q { font-family: var(--ar-font); font-size: 1.5em; color: var(--accent); font-weight: 700; }
+.bd-ittirad { margin: var(--s2) 0; } .bd-ibn { font-family: var(--ar-font); color: var(--muted); align-self: center; padding: 0 2px; }
+.bd-face { color: var(--accent); font-size: 1.2em; }
+.bd-takid .bd-frame { flex-wrap: wrap; justify-content: center; }
+.bd-hinge-adat { display: inline-flex; align-items: center; padding: 0 2px; border-bottom: 2px solid var(--accent); }
+.bd-praise { border-color: var(--ok, #2f7d4f); } .bd-blame { border-color: var(--danger); }
+.bd-compounds { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s2) 0 0; }
+.bd-side, .bd-row { display: flex; gap: var(--s2); flex-wrap: wrap; justify-content: center; direction: rtl; }
+.bd-ties { display: flex; gap: var(--s2); justify-content: center; direction: rtl; color: var(--accent); font-size: var(--t-md); }
+.bd-tie { display: inline-block; min-width: 2.4em; text-align: center; } .bd-tie-x { color: var(--danger); }
+.bd-cross { color: var(--accent); font-size: var(--t-xl); line-height: 1; }
+.bd-set { text-align: center; margin: var(--s2) 0; } .bd-field { display: inline-block; font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); border: 1px dashed var(--line); border-radius: var(--r-full); padding: .1rem .6rem; margin-bottom: var(--s1); }
+.bd-field [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); }
+.bd-pole.bd-borrowed { border-style: dashed; border-color: var(--accent); color: var(--accent); }
+.bd-pole.bd-epi { background: var(--accent-soft); border-color: var(--accent); } .bd-pole.bd-close { background: var(--accent-soft); }
+.bd-pole.bd-fore { border-style: dotted; } .bd-pole.bd-word { border-width: 2.5px; border-color: var(--accent); } .bd-pole.bd-comp { border-style: dashed; }
+.bd-pole.bd-yoke { background: var(--accent-soft); } .bd-pole.bd-ref { border-style: dashed; border-color: var(--accent); }
+.bd-pole.bd-struck { text-decoration: line-through; text-decoration-color: var(--danger); text-decoration-thickness: 2px; } .bd-pole.bd-bala { background: var(--accent-soft); border-color: var(--accent); }
+.bd-pole.bd-a { border-color: var(--role-jarr, var(--irab-ink)); } .bd-pole.bd-b { border-color: var(--accent); } .bd-pole.bd-missing { opacity: .5; }
+.bd-arrow { color: var(--accent); font-size: var(--t-lg); } .bd-dots { letter-spacing: -.1em; }
+.bd-arcs { display: flex; flex-direction: column; gap: var(--s1); align-items: center; } .bd-arc { display: flex; align-items: center; gap: var(--s2); direction: rtl; } .bd-arc-n { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft); }
+.bd-ghost { font-family: var(--ar-font); font-size: var(--t-md); color: var(--ink-soft); border: 1px dashed var(--ink-soft); border-radius: var(--r-full); padding: 0 .5em; align-self: center; }
+.bd-faces { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s2); } .bd-face { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s2); } .bd-face.bd-far { border-color: var(--accent); background: var(--accent-soft); }
+.bd-sense { display: flex; flex-direction: column; gap: 2px; font-family: var(--ui-font); font-size: var(--t-sm); margin-top: var(--s1); } .bd-sense-l { color: var(--ink-soft); font-size: var(--t-xs); } .bd-sense-l [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); color: var(--irab-ink); }
+.kt492 button { grid-template-columns: 1.5rem minmax(0, 1fr) auto 3rem; align-items: center; column-gap: var(--s2); padding-block: var(--s2); } .kt492 i { grid-column: 1; font: 700 var(--t-md)/1 var(--ui-font); color: var(--ink-soft); text-align: center; } .kt492 b { grid-column: 3; grid-row: 1; } .kt492 button > span { grid-column: 2; grid-row: 1; font-size: var(--t-md); color: var(--ink); } .kt492 em { grid-column: 4; justify-self: end; font: 400 var(--t-sm)/1 var(--ui-font); color: var(--ink-soft); } .kt492 em svg { width: 20px; height: 20px; color: var(--accent); } .kt492 .on { border-color: var(--accent); }
+.go492 { width: 100%; min-height: 48px; margin-top: var(--s3); } .bk492 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); } .bk492 [lang], .asl492 { font-family: var(--ar-font); font-size: 1.6rem; line-height: 1.7; font-weight: 400; margin: 0; }
+.nw492 { list-style: none; margin: var(--s3) 0; padding: 0; } .nw492 li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 var(--s3); padding: var(--s2) 0; border-top: 1px solid var(--line); } .nw492 b { grid-column: 2; grid-row: 1; font-family: var(--ar-font); font-size: 1.5rem; font-weight: 400; line-height: 1.7; } .nw492 span { font-size: var(--t-md); } .nw492 q { quotes: none; grid-column: 1 / 3; font-family: var(--ar-font); font-size: 1.3rem; line-height: 1.8; color: var(--ink-soft); } .nw492 mark { background: none; color: var(--accent); }
+.hub491 .game-pick .kart492 { display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); scroll-snap-align: start; min-width: 0; }
+.hub491 .game-pick .kart492.kart492 > button { border-color: transparent; background: none; min-height: 0; } .hub491 .game-pick .kart492.kart492 > button:hover { border-color: var(--accent); }
+.tur492 { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0 var(--s3) var(--s3); } .tur492.not492 { padding: 0; }
+.hub491 .game-pick .tur492 button { min-height: var(--tap); margin: 0; padding: var(--s1) var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--sf2); box-shadow: none; color: var(--ink); font: 600 var(--s13)/1.3 var(--ui-font); text-align: start; }
+.hub491 .game-pick .tur492 button:hover { border-color: var(--accent); }
+.ileri492 { grid-column: 1 / -1; margin: 0 0 var(--s5); border-top: 1px solid var(--line); } .ileri492 > summary { min-height: 52px; display: flex; align-items: center; gap: var(--s2); cursor: pointer; font: 400 var(--t-md)/1.4 var(--ui-font); color: var(--ink); list-style: none; } .ileri492 > summary::-webkit-details-marker { display: none; }
+.ileri492 > summary b { font-weight: 700; font-size: var(--t-lg); } .ileri492 > summary span { color: var(--ink-soft); font-size: var(--t-sm); } .ileri492 > summary::after { content: ""; margin-inline-start: auto; width: 9px; height: 9px; border-inline-end: 2px solid var(--ink-soft); border-block-end: 2px solid var(--ink-soft); transform: rotate(45deg); } .ileri492[open] > summary::after { transform: rotate(-135deg); }
+.ileri492 .row491.open .g-row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); } .ileri492 p { margin: 0 0 var(--s3); font: 400 var(--t-md)/1.55 var(--ui-font); color: var(--ink-soft); }
+.oyn492 { min-height: 48px; display: inline-flex; align-items: center; gap: var(--s2); } .oyn492 svg { width: 20px; height: 20px; }
+.game-q mark { background: var(--accent-soft); color: inherit; border-radius: var(--r-sm); padding: 0 .2em; }
+.seed-row { display: flex; flex-wrap: wrap; gap: var(--s2); } .seed-row .seed { min-height: var(--tap); padding: var(--s2) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 1.25rem/1.8 var(--ar-font); cursor: pointer; } .seed-row .seed:hover { border-color: var(--accent); }
+#sualBook { min-height: 48px; width: 100%; max-width: 100%; box-sizing: border-box; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 16px/1.4 var(--ui-font); }`; document.head.append(s); return true; })();
+/* THE HUB, SMALLER. G491 stays the catalogue of all 51 games; this says where each of them is met. LV: the level from which a game has enough questions of
+   the learner's own (counted over the shelf, 25 Dec 2026). KIND: a game that asks what another card asks, in another way: a button inside that card.
+   NOTE: ten games of 3 to 16 questions about ONE figure of speech: each stands at the end of the note that teaches it, and in the search.
+   No game is gone: every id of the first two groups stays in the hub, the later ones under «İleride», the ten answer to `data-game492` anywhere. */
+Object.assign(L.en, { dz492Later: "Later on", dz492LaterP: "Their questions come from harder texts. You can still play them now.", dz492Lv: "Level {n}", dz492Kinds: "More of this kind", dz492NoteH: "Ten small games", dz492NoteP: "Each stands at the end of its own note.", dz492Play: "Play this note's game", dz492ToNote: "Back to the note", dz492ToSearch: "Back to the search", dz492Hits: "Games",
+  dz492Round: "Today's words", dz492Mean: "What does this word mean?", dz492Find: "Which word says this?", dz492Whose: "The meaning you chose belongs to another sentence: {s}", dz492WhoseAr: "The sentence you chose says something else: «{s}»" });
+Object.assign(L.tr, { dz492Later: "İleride", dz492LaterP: "Soruları daha zor metinlerden gelir. İstersen şimdi de oynayabilirsin.", dz492Lv: "{n}. seviye", dz492Kinds: "Bunun başka türleri", dz492NoteH: "On küçük oyun", dz492NoteP: "Her biri kendi konusunun sonunda durur.", dz492Play: "Bu konunun oyununu oyna", dz492ToNote: "Konuya dön", dz492ToSearch: "Aramaya dön", dz492Hits: "Oyunlar",
+  dz492Round: "Bugünün kelimeleri", dz492Mean: "Bu kelime ne demek?", dz492Find: "Bunu hangi kelime söyler?", dz492Whose: "Seçtiğin anlam başka bir cümlenin: {s}", dz492WhoseAr: "Seçtiğin cümle başka bir şey söylüyor: «{s}»" });
+const Oyun492 = {
+  KIND: { gMaqsud: "gSarf", gTasgir: "gKinds", gCase: "gHarakat", gTahlil: "gRole", gDuel: "gRole", gShop: "gSign", gInna: "gHamza", gIbaraAr: "gIbaraTr" },
+  NOTE: { gJinas: "jinas", gKinaya: "kinaya", gTaqsim: "taqsim", gTafriq: "tafriq", gMubalagha: "mubalagha-maqbula", gTalil: "husn-al-talil", gTakid: "takid-al-madh-wal-dhamm", gTajahul: "tajahul-al-arif", gRadd: "radd-al-ajuz", gSaj: "saj" },
+  LV: { gKursi: 2, gSign: 2, gGhost: 2, gHamza: 3, gShart: 3, gBab35: 3, gWujuh: 3, gTawkid: 4, gIdgham: 4, gTartib: 4, gAdab: 4, gLimadha: 4, gHadhf: 4, gKhilaf: 5, gAlaqa: 5, gWajh: 5, gBadi: 5, gBahr: 6 },
+  GO: () => ({ gMatch: startMatch, gCloze: startCloze, gIbaraTr: () => startIbara("toTr"), gIbaraAr: () => startIbara("toAr"), gSarf: startSarfGame, gTawkid: startTawkid, gIdgham: startIdgham, gTasgir: startTasgir, gKinds: startKinds, gBab35: startBab35, gAdad: startAdadGame, gDamir: startDamirGame, gKursi: startKursiGame,
+    gHarakat: startHarakat, gCase: startCaseGame, gRole: startRoleGame, gNida: startNida, gWaqf: startWaqf, gIsht: startIsht, gShop: startShop, gInna: startInna, gWujuh: startWujuh, gHadhf: startHadhf, gAdab: startAdab, gSign: startSign, gMaqsud: startMaqsud, gTartib: startTartib, gHamza: startHamza, gCatechism: startCatechism, gShart: startShart, gSpot: startSpot, gHizli: startHizli, gTahlil: startTahlil, gDuel: startDuel, gGhost: startGhost, gKhilaf: startKhilaf, gLimadha: startLimadha,
+    gAlaqa: startAlaqa, gWajh: startWajh, gBadi: startBadi, gJinas: startJinas, gKinaya: startKinaya, gTaqsim: startTaqsim, gTafriq: startTafriq, gMubalagha: startMubalagha, gTalil: startTalil, gTakid: startTakid, gTajahul: startTajahul, gRadd: startRadd, gSaj: startSaj, gBahr: startBahr }),
+  // the level the hub is drawn for: his own, or the one of the story in hand when it is higher; nothing chosen yet = all of them
+  my(){ const l = state.myLevel || 0; return l ? Math.max(l, (CUR && CUR.level) || 0) : 6; },
+  lv(id){ return this.LV[this.KIND[id] || id] || 1; },
+  name(r){ return arIn491(escapeAttr(ui()[r[2]])); },
+  /* a card and, inside it, the games that ask the same in another way */
+  card(r, extra){ const ks = Object.keys(this.KIND).filter(k => this.KIND[k] === r[0]).map(k => Hub491.row(k)), c = Hub491.card(r, extra); if (!ks.length) return c;
+    return `<div class="kart492">${c}<span class="tur492" role="group" aria-label="${escapeAttr(ui().dz492Kinds)}">${ks.map(k => { const n = GameFactory.supplyKnown(k[0]), dead = n !== null && n !== undefined && n < 1; return `<button type="button" id="${k[0]}" title="${escapeAttr(Hub491.say(k))}"${dead ? ' disabled data-empty="1"' : ""}>${this.name(k)}</button>`; }).join("")}</span></div>`; },
+  here(cards, now){ const my = this.my(); return cards.filter(r => !this.KIND[r[0]] && !this.NOTE[r[0]] && (this.lv(r[0]) <= my) === now); },
+  later(){ const U = ui(), rs = G491.flatMap(g => this.here(g[2], false)).sort((a, b) => this.lv(a[0]) - this.lv(b[0])), ns = Object.keys(this.NOTE).filter(id => GRAMMAR[this.NOTE[id]]);
+    return `<details class="ileri492"><summary><b>${rs.length ? U.dz492Later : U.dz492NoteH}</b> <span>${rs.length + ns.length}</span></summary>${rs.length ? `<p>${U.dz492LaterP}</p><section class="row491 open"><div class="g-row">${rs.map(r => this.card(r, `<span class="gd fade">${U.dz492Lv.replace("{n}", this.lv(r[0]))}</span>`)).join("")}</div></section>` : ""}
+      <p>${rs.length ? `<b>${U.dz492NoteH}.</b> ` : ""}${U.dz492NoteP}</p><div class="tur492 not492">${ns.map(id => `<button type="button" data-note492="${this.NOTE[id]}">${this.name(Hub491.row(id))}</button>`).join("")}</div></details>`; },
+  bind(){ const go = this.GO(); for (const id in go) { const b = document.getElementById(id); if (b) b.addEventListener("click", () => go[id]()); } },
+  // a note's own game, one tap from its end; the round's way back leads to the note (or to the search it was found in)
+  end(gid){ const id = Object.keys(this.NOTE).find(k => this.NOTE[k] === gid); return id ? `<div class="sheet-actions"><button type="button" class="btn primary oyn492" data-game492="${id}">${IconSet.svg("play", true)} ${ui().dz492Play}</button></div>` : ""; },
+  run: null,
+  start(id, back, lbl){ const fn = this.GO()[id]; if (!fn || bodyGate341(() => this.start(id, back, lbl))) return; this.run = { fn, back, lbl }; fn(); },
+  dress(cfg){ const r = this.run; if (r && cfg.restart === r.fn && !cfg.back) { cfg.back = r.back; cfg.backLabel = `← ${r.lbl}`; } else if (r && cfg.restart !== r.fn) this.run = null; },
+  fold(s){ return Names380.ws(String(s)).join(" "); },
+  search(q){ const U = ui(), w = this.fold(q); if (w.length < 2) return ""; const hs = G491.flatMap(g => g[2]).filter(r => [U[r[2]], L.en[r[2]], L.tr[r[2]]].concat(this.NOTE[r[0]] && GRAMMAR[this.NOTE[r[0]]] ? [GRAMMAR[this.NOTE[r[0]]].title.tr, GRAMMAR[this.NOTE[r[0]]].title.en, GRAMMAR[this.NOTE[r[0]]].title.ar] : []).some(n => (" " + this.fold(n)).includes(" " + w))).slice(0, 4); if (!hs.length) return "";
+    return `<section class="srch492"><div class="hit-lex" role="heading" aria-level="4"><span class="hl-gl">${U.dz492Hits}</span><span class="hl-n">${hs.length}</span></div>${hs.map(r => `<button type="button" class="txt-hit" data-game492="${r[0]}" data-from492="search"><div class="h-tr"><b>${this.name(r)}</b></div><div class="h-src">${arIn491(escapeAttr(Hub491.say(r)))}</div></button>`).join("")}</section>`; },
+  on: (() => { document.addEventListener("click", e => { const t = e.target.closest ? e.target : null, g = t && t.closest("[data-game492]"), n = t && t.closest("[data-note492]"); if (n) { openRef(n.dataset.note492); return; } if (!g) return;
+      const id = g.dataset.game492, U = ui(); g.dataset.from492 ? Oyun492.start(id, () => openSearch(), U.dz492ToSearch) : Oyun492.start(id, () => openRef(Oyun492.NOTE[id]), U.dz492ToNote); }); return true; })(),
+  /* ---- a round of his level: the questions up to one level above his own, while there are `min` of them; inside a story he opened, that story */
+  near(items, min, of){ const my = state.myLevel || 0, lv = of || (it => Pick376.lvl(it)); if (!my || (CUR && !GAME_SCOPE_FALLBACK)) return items; for (let up = 1; up < 6; up++) { const xs = items.filter(it => (lv(it) || 0) <= my + up); if (xs.length >= min) return xs; } return items; },
+  // a verb's own difficulty: three sound letters, nothing doubled, first pattern = where the forms are learnt
+  sarfLv(it){ const v = String(it.lemma).normalize("NFC"), b = stripAr(v); return /ّ/.test(v) || /[اويىأإؤئءآ]/.test(b) ? (b.length === 3 ? 4 : 5) : b.length === 3 ? 1 : 3; },
+  BASIC: new Set(["Fiil-i mâzî", "Fiil-i muzâri", "Masdar (gayr-i mîmî)", "İsm-i fâil", "İsm-i mef'ûl", "Emr-i hâzır"]),
+  easyRows(){ const my = state.myLevel || 0; return my === 1 || my === 2; },
+  // (the past itself is never asked: the verb is shown by its past)
+  sarf(items){ const e = this.easyRows(), fit = it => it.ri > 0 && (!e || this.BASIC.has(it.rows[it.ri].tr)), c = SARF_POOL._c, my = state.myLevel, t0 = performance.now();
+    // the pool still being read may hold hardly one plain verb: it is read on until there are twelve, else the round went up to the weak ones
+    if (e && (!CUR || GAME_SCOPE_FALLBACK)) while (!SARF_POOL.complete(c) && performance.now() - t0 < 120 && items.filter(it => fit(it) && this.sarfLv(it) <= my + 1).length < 12) SARF_POOL._step(c);
+    const xs = items.filter(fit); return this.near(xs, 12, this.sarfLv); },
+  // the shop's round: questions not asked in this visit, near his level; the drip goes on reading while there are fewer than a round
+  first(q){ return q.sort((a, b) => Pick376.far(a.st.level) - Pick376.far(b.st.level)); },
+  shop(n){ shopItems(n); const C = SHOP_CACHE, u = C.used || (C.used = new Set()); if (C.last) C.last.forEach(it => u.add(it)); const t0 = performance.now(), my = state.myLevel || 0, free = !my || (CUR && !GAME_SCOPE_FALLBACK), fresh = far => C.items.filter(it => !u.has(it) && (far || free || Pick376.lvl(it) <= my + 1)); let xs = fresh();
+    for (let k = 0; k < 6 && xs.length < n && performance.now() - t0 < (xs.length ? 90 : 160); k++) { const had = C.items.length; shopItems(had + n - xs.length); xs = fresh(); if (C.items.length === had && !C.queue.length) break; }
+    if (!xs.length) xs = this.near(fresh(true), 1); if (!xs.length) { u.clear(); xs = this.near(C.items, n); } return xs; },
+};
+/* WHAT A QUESTION MAY SHOW. The texts keep every word; here only what is PRINTED WITH a question is cut: the author's note about his own restoring, the frame
+   that names the answer («Zemde mübalağa için … dediği gibi»), the explaining tail after the quotation, and the capitals that point at the answer. */
+const Sual492 = {
+  NOTE: /\s*\((?:Geri yaz|Restored|The source's own)[^()]*(?:\([^()]*\)[^()]*)*\)/g,
+  clean(s){ return String(s == null ? "" : s).replace(this.NOTE, ""); },
+  NAME: /^(LEYL|LAYLA|HARŞENE|KHARSHANA|RUMLAR|ROMANS|YAHUD|HRİST|JEW|CHRIST|MÜSLÜMAN|MUSLIM|YAHY|HÂRİS|AL-HARITH|ŞİHÂB|SHIHAB|UT[EA]Y|İBNÜ|IBN$|AL-HASHRAJ|SEBE|SABA$)/,
+  low(s, l){ const g = l || (state.uiLang === "tr" ? "tr" : "en"), up = w => w.charAt(0).toLocaleUpperCase(g) + w.slice(1);
+    return s.replace(/(?<![\p{L}'’])\p{Lu}(?:[\p{Lu}'’ʿ-]*\p{Lu})(?!\p{Ll})/gu, (w, i) => { const low = w.toLocaleLowerCase(g); if (this.NAME.test(w)) return low.split("-").map((x, k) => /^al$/.test(x) ? x : up(x)).join("-"); return /(^|[.?!:»]["”]?\s*|[«(“"])$/.test(s.slice(0, i).replace(/\s+$/, "")) || !s.slice(0, i).trim() ? up(low) : low; }); },
+  // where the quotation begins in the Arabic: after «كَقَوْلِ» and the one who says it, «كَقَوْلِهِ تَعَالَى», «نَحْوَ»; never past a word the question is about
+  from(it){ const s = it.sen, h = it.h || {}, n = s.tokens.length, B = i => stripAr(s.tokens[i].s.full), quoted = /«/.test((s.translation || {}).tr || ""); if (!quoted) return 0; let at = 0;
+    for (let i = 0; i < Math.min(n - 2, 16); i++) { const b = B(i), m = /^[وف]?ك?قول(ه|هم|ك|نا|هما)?$/.exec(b); if (b === "نحو" && /»\s*(\([^)]*\)\s*)?gibi/.test(s.translation.tr)) { at = i + 1; break; } if (!m) continue; at = i + 1; if (m[1]) { if (/^(تعالى|ﷺ|سبحانه)$/.test(B(at))) at++; else if (B(at) === "كناية") while (at < n - 1 && !/:/.test(s.tokens[at++].punctAfter || "")); } else while (at < n - 1 && at - i < 6 && /مَجْرُور|مُضَافٌ إِلَيْهِ/.test((s.tokens[at].irab && s.tokens[at].irab.ar) || "")) at++; break; }
+    const hs = [h.word, h.companion, ...(h.pair || []), ...(h.first || []), ...(h.second || []), ...(h.span ? [h.span[0]] : [])].filter(x => typeof x === "number" && x >= 0); at = Math.min(at, ...hs, n - 1); return n - at < 2 ? 0 : at; },
+  ar(it, mark){ const a = this.from(it), P = t => (t.punctAfter || "").replace("*", " ✽"); return it.sen.tokens.map((t, k) => k < a ? "" : (mark && mark(k) ? `<mark>${t.s.full}</mark>` : t.s.full) + P(t)).filter(Boolean).join(" "); },
+  tr(it, tail){ let s = this.clean(T(it.sen.translation)); const m = /«[^»]*»(?:\s*(?:ve|ile|and|,)\s*«[^»]*»)*/.exec(s); if (m && (this.from(it) || /»\s*(\([^)]*\))?\.?\s*—(\s|$)/.test(s))) s = m[0]; if (tail) s = s.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, ""); return this.low(s); },
+  q(it, mark, tail){ return `<div class="game-q" lang="ar">${this.ar(it, mark)}</div><p class="ref-intro">${this.tr(it, tail)}</p>`; },
+  // the words a wrong answer may be made of: inside the quotation only
+  inside(it, xs){ const a = this.from(it), ys = xs.filter(i => i >= a); return ys.length ? ys : xs; },
+  // whole pairs of the quotation's own words, as long as the right pair: [first words, second words]
+  pairs(it){ const f = it.h.first, s = it.h.second, len = f.length, used = new Set([...f, ...s]), n = it.sen.tokens.length, runs = []; for (let i = this.from(it); i + len <= n; i++) { const r = Array.from({ length: len }, (_, k) => i + k); if (r.some(x => used.has(x))) continue; runs.push(r); i += len - 1; }
+    const w = runs.length > 1 ? [[runs[0], runs[runs.length - 1]]] : []; if (runs.length) { w.push([f, runs[runs.length - 1]], [runs[0], s]); } return w; },
+  // the endings a gap may offer: no stillness where the voice may stop (it would be right there), no tanwīn on a verb or after «ال»
+  ends(it){ const t = it.sen.tokens[it.ti], stop = !!t.punctAfter || it.ti === it.sen.tokens.length - 1, noTan = /^[وفبكل]?ال/.test(stripAr(it.base)) || /^لل/.test(stripAr(it.base)) || /فِعْل|مُضَارِع|مَاض|أَمْر|مَبْنِيّ|حَرْف|ظَرْف|مُضَافٌ(?! إِلَيْهِ)|ضَمِير/.test((it.irab && it.irab.ar) || "") && !/[\u064B-\u064D]/.test(it.last); return HARAKAT_SET.filter(x => x !== it.last && !(noTan && TANWIN_SET.includes(x)) && !(stop && x === "\u0652")); },
+  // which form of the doubled verb is asked about: its tense and its person
+  TENSE: { mazi: ["mâzî", "past"], mudari: ["muzâri", "present"], amr: ["emir", "command"], mansub: ["mansub muzâri", "present, manṣūb"], majzum: ["cezimli muzâri", "present, majzūm"], majzum2: ["cezimli muzâri", "present, majzūm"] },
+  WHO: ["هُوَ", "هُمَا", "هُمْ", "هِيَ", "هُمَا", "هُنَّ", "أَنْتَ", "أَنْتُمَا", "أَنْتُمْ", "أَنْتِ", "أَنْتُمَا", "أَنْتُنَّ", "أَنَا", "نَحْنُ"],
+  form(r){ const t = this.TENSE[r.tense], w = this.WHO[r.tense === "amr" ? r.idx + 6 : r.idx]; return t ? `${t[state.uiLang === "tr" ? 0 : 1]}${w ? ` · <span lang="ar" dir="rtl">${w}</span>` : ""}` : ""; },
+};
+/* «PEKİŞTİR» IN THE FIRST DAYS: until the nine first steps are done, one short round (six questions at most) of the words he met today: the ones he missed, the
+   ones he tapped, the words of the sentences he read, the words of the steps he did. It asks what a word means, or which word says it; nothing else. */
+const Bugun492 = {
+  KEY: "qissa-bugun492", N: 6,
+  on(){ return state.myLevel === 1 && Adim379.done().length < Adim379.N; },
+  load(){ try { const d = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; return d.d === todayKey() ? d : { d: todayKey(), t: [], m: [] }; } catch (e) { return { d: todayKey(), t: [], m: [] }; } },
+  put(k, st, sen, lex){ if (!this.on() || !st || !sen || !lex) return; const d = this.load(), key = [st.id, sen.id, lex].join("|"); d[k] = [key, ...d[k].filter(x => x !== key)].slice(0, 12); try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch (e) {} },
+  tap(tok, ctx){ if (tok && ctx && ctx.sen) this.put("t", CUR, ctx.sen, tok.lex); },
+  mark(cfg, it, ok){ if (ok || !it || !it.sen || !(it.tok && it.tok.lex)) return; const a = typeof cfg.area === "function" ? cfg.area(it) : cfg.area; if (a === "vocab") this.put("m", Pick376.story(it.sen) || CUR, it.sen, it.tok.lex); },
+  word(st, sen, ti){ const t = sen.tokens[ti], e = t && st.glossary[t.lex]; return e && e.lemma && e.gloss && /^(noun|verb)$/.test(e.pos) && Easy379.gl(e) ? { lex: t.lex, e, sen, ti } : null; },
+  words(){ const out = [], add = w => { if (w && !out.some(x => x.lex === w.lex || Easy379.near(x.e, w.e))) out.push(w); }, d = this.load();
+    for (const key of [...d.m, ...d.t]) { const [sid, sen, lex] = key.split("|"), st = STORIES.find(s => s.id === sid); if (!st || !BODY341.ready(sid)) continue; for (const ch of st.chapters) { const s = ch.sentences.find(x => String(x.id) === sen), ti = s ? s.tokens.findIndex(t => t.lex === lex) : -1; if (ti >= 0) { add(this.word(st, s, ti)); break; } } }
+    const F = Ilk379.data(), done = Ilk379.load(); if (F) for (const s of F.steps.slice().reverse()) if (done[s.id]) for (const k of shuffle([].concat(s.pool.a || [], s.pool.f || [], s.pool.c || []))) add(this.step(F.words[k]));
+    const rd = lessonStory(); if (rd && rd.cont && BODY341.ready(rd.st.id)) for (const ch of rd.st.chapters) for (const s of ch.sentences) if (out.length < 14 && senRead(state.progress[rd.st.id] || {}, s, ch, rd.st)) shuffle(s.tokens.map((t, i) => i)).slice(0, 2).forEach(i => add(this.word(rd.st, s, i)));
+    return out; },
+  step(w){ return w ? { lex: w.lex, e: { lemma: w.ar.replace(/[\u064B-\u064D]$/, ""), gloss: { tr: w.tr, en: w.en }, pos: "noun", root: null } } : null; },
+  items(){ const ws = this.words(), F = Ilk379.data(), more = F ? Object.values(F.words).map(w => this.step(w)) : [], g = x => Easy379.gl(x.e);
+    return ws.slice(0, this.N).map((w, i) => { const wrong = []; for (const o of [...shuffle(ws.filter(x => x !== w && x.e.pos === w.e.pos)), ...shuffle(more.slice()), ...shuffle(ws.filter(x => x !== w && x.e.pos !== w.e.pos))]) if (wrong.length < 2 && o.lex !== w.lex && !Easy379.near(o.e, w.e) && ![w, ...wrong].some(x => x.lex === o.lex || g(x) === g(o))) wrong.push(o); return { w, wrong, ar: i % 2 === 1, tok: { lex: w.lex }, entry: w.e }; }).filter(x => x.wrong.length === 2); },
+  go(){ const items = this.items(); if (items.length < 3) { Adim379.go(); return; } const U = ui(), g = x => escapeAttr(Easy379.gl(x.e)); showSheet();
+    runQuiz({ title: U.dz492Round, ask: "", items, area: "vocab", lvl: () => 1, itemKey: it => it.w.lex, restart: () => Bugun492.go(), back: () => { QUIZ_RESUME = null; LESSON = null; toDoor(); }, backLabel: `← ${U.backToLesson}`,
+      question: it => `<p class="chq-ask">${it.ar ? U.dz492Find : U.dz492Mean}</p>` + (it.ar ? `<div class="game-q" lang="${state.uiLang}">${g(it.w)}</div>` : it.w.sen ? `<div class="game-q" lang="ar">${senWithSlot(it.w.sen, it.w.ti, t => `<b class="target">${t.s.full}</b>`)}</div>` : `<div class="game-q" lang="ar">${it.w.e.lemma}</div>`),
+      options: it => shuffle([it.w, ...it.wrong]).map(x => it.ar ? { html: x.e.lemma, ar: true, ok: x === it.w, x } : { html: g(x), ok: x === it.w, x }),
+      whyNot: (it, p) => p.x ? `<span lang="ar" dir="rtl">${p.x.e.lemma}</span> — ${g(p.x)}` : "",
+      why: it => `<span lang="ar" dir="rtl" style="font-family:var(--ar-font);font-size:1.3em">${it.w.e.lemma}</span> — ${g(it.w)}${it.w.sen ? Easy379.tr(it.w.sen) : ""}` }); },
+};
+/* ==== v492-DIZ END */
 // (v380-ID) A finished story read without its vowels. A sentence that holds a verse keeps them, always; most verses on the shelf carry no sign, so
 // tools/ayat380.py finds them and writes here, for each story it read, the sentences to keep («q»: chapter:sentences) and the story's fingerprint
 // («h»). A story whose fingerprint is not here is not offered. Never edit the line by hand.
@@ -7230,6 +7376,7 @@ function storyStats(st){
   let total = 0;
   if (st.stats && typeof st.stats.sentences === "number") total = st.stats.sentences; else st.chapters.forEach(c => total += c.sentences.length);
   // composite keys count; a legacy bare key counts only where it cannot collide (one chapter)
+  if (st.ser) return { total, read: st.ser.ps.reduce((n, s) => n + (typeof s.stats === "object" ? storyStats(s).read : 0), 0) };   /* (v492-DIZ) a book: its parts together */
   const one = chapterCount148(st) === 1;
   const read = Object.keys(state.progress[st.id] || {}).filter(k => k.includes(":") || one).length;
   return {total, read: Math.min(read, total)};
@@ -7238,13 +7385,14 @@ function storyStats(st){
 // level (proper nouns are level 0) that are not already saved. The library
 // shows it so "what do I read next" can be answered by vocabulary payoff, not
 // only by level. Segments are not counted — the reader meets the whole token.
+const learn492 = e => !!e && e.level >= 1 && e.pos !== "propn";   // (v492-DIZ) a word to learn: a name is none
 function storyNewWords(st, have){
   if (typeof st.lexNew === "number") { if (have.size) Late374.lexN = true; return st.lexNew; }   /* (v374-WEB) the hosted split: the count first; the list, against a deck, with the grammar slice (Late374.lexIn) */
   if (Array.isArray(st.lexNew)) { let n = 0; for (const k of st.lexNew) if (!have.has(k)) n++; return n; }   /* (wave 148) the build's list, the same walk */
   const seen = new Set();
   st.chapters.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach(tok => {
     const e = st.glossary[tok.lex];
-    if (e && e.level >= 1 && !have.has(tok.lex)) seen.add(tok.lex);
+    if (learn492(e) && !have.has(tok.lex)) seen.add(tok.lex);
   })));
   return seen.size;
 }
@@ -7477,7 +7625,7 @@ function renderLibrary(){
   if (!open368 && !state.premium && premiumIds().length) storyEl.insertAdjacentHTML("beforeend", `<p class="free-line" id="freeLine">${escapeAttr(ui().freeLine340
     .replace("{n}", Math.min(FREE_ROTATION, premiumIds().length)).replace("{d}", daysLeftInRotation()))}</p>`);
   const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex));
-  if (rows368) Door368.build(have); else if (open368) Front491.grid(have); else storiesSorted().filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
+  if (rows368) Door368.build(have); else if (open368) Front491.grid(have); else Seri492.shelf(storiesSorted()).filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
     const {total, read} = storyStats(st);
     const nw = storyNewWords(st, have);
     const card = document.createElement("button");
@@ -7501,7 +7649,7 @@ function renderLibrary(){
         ${nw ? `<span class="chip newwords">${ui().newWordsChip.replace("{n}", nw)}</span>` : ""}
       </div>
       <div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`;
-    card.addEventListener("click", () => openStory(st));
+    card.addEventListener("click", () => st.ser ? Seri492.open(st.ser.k) : openStory(st));
     storyEl.appendChild(card);
   });
   shelf350();
@@ -7711,10 +7859,10 @@ function openReadCtrls(){
 }
 function openVocab(){
   if (!CUR) return;
-  const seen = new Map();
+  const seen = new Map(), names = new Set();
   CHAPTERS.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach(tok => {
     const e = GLOSSARY[tok.lex];
-    if (e && e.level >= 1 && !seen.has(tok.lex)) seen.set(tok.lex, tok);
+    if (learn492(e) && !seen.has(tok.lex)) seen.set(tok.lex, tok); else if (e && e.pos === "propn") names.add(e.lemma);
   })));
   const rows = [...seen.keys()].sort((a, b) =>
     GLOSSARY[a].level - GLOSSARY[b].level || GLOSSARY[a].lemma.localeCompare(GLOSSARY[b].lemma));
@@ -7728,7 +7876,7 @@ function openVocab(){
         <span class="chip level">L${e.level}</span>
         <button data-vocab-save="${escapeAttr(lex)}" class="${on ? "saved" : ""}">${
           on ? ui().saved : ui().save}</button></li>`;
-    }).join("") + `</ul>`;
+    }).join("") + `</ul>` + (names.size ? `<p class="ref-intro names492">${ui().dz492Names} <span lang="ar" dir="rtl">${[...names].join(" · ")}</span></p>` : "");
   sheetInner.querySelectorAll("[data-vocab-save]").forEach(b =>
     b.addEventListener("click", () => {
       const lex = b.dataset.vocabSave;
@@ -7801,7 +7949,7 @@ function openStory(st, resume){
   const back = document.getElementById("backLib");
   back.hidden = STORIES.length < 2;
   back.textContent = ui().backLib;
-  const siblings = STORIES.filter(s => s.group === st.group && s.id !== st.id);
+  const siblings = Seri492.kin(st);   /* (v492-DIZ) its group, and the original or the easy retelling of the same tale */
   // Every teachable word of this story, counted once \u2014 the chip opens the list.
   // (v372-OOP) counted once per body: the count is kept with the story's chapters and glossary it was read from (a new body, a new count)
   const vocabCount = (() => {
@@ -7809,7 +7957,7 @@ function openStory(st, resume){
     const s = new Set();
     st.chapters.forEach(c => c.sentences.forEach(x => x.tokens.forEach(t => {
       const e = st.glossary[t.lex];
-      if (e && e.level >= 1) s.add(t.lex);
+      if (learn492(e)) s.add(t.lex);
     })));
     VOCAB372.set(st, { chapters: st.chapters, glossary: st.glossary, n: s.size });
     return s.size;
@@ -7989,6 +8137,7 @@ function gameScopeBanner(){
   </div>`;
 }
 function runQuiz(cfg){
+  Oyun492.dress(cfg);   /* (v492-DIZ) */
   Lahn491.sift(cfg.items);   /* (v491-STA) the last wall: whoever drew the round, a quoted mistake is no answer key */
   // combo counts CONSECUTIVE right answers (drawn in the dock since v376-GAM); it survives a resume because it
   // lives in G with the round, and it resets on the first miss — the little
@@ -8009,14 +8158,14 @@ function runQuiz(cfg){
     }
     const it = cfg.items[G.i];
     // options are drawn ONCE per question — a resume must not reshuffle them
-    if (G.optsFor !== G.i) { G.opts = cfg.options(it); G.optsFor = G.i; G.answered = null; }
+    if (G.optsFor !== G.i) { G.opts = cfg.options(it); G.opts.forEach(o => { o.html = Sual492.clean(o.html); }); G.optsFor = G.i; G.answered = null; }
     const opts = G.opts;
     const done = G.answered != null;
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${cfg.backLabel || ui().back2}</button></div>
       <div class="q-head"><div class="tabs q-title"><span class="on">${cfg.title}<span class="q-count"> · ${G.i + 1}/${cfg.items.length}</span></span></div>
         <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cfg.items.length}" aria-valuenow="${G.i + (done ? 1 : 0)}" aria-label="${escapeAttr(ui().qProg340.replace("{i}", G.i + 1).replace("{n}", cfg.items.length))}"><i style="width:${Math.round(100 * (G.i + (done ? 1 : 0)) / Math.max(1, cfg.items.length))}%"></i></div></div>
       <p class="ref-intro">${cfg.ask}</p>
-      ${cfg.question(it)}
+      ${Sual492.clean(cfg.question(it))}
       <div class="opts">` + opts.map((o, oi) =>
         `<button data-o="${oi}"${o.ar ? ' lang="ar"' : ""}${done ? " disabled" : ""} class="${
           done && o.ok ? "right" : (done && oi === G.answered ? "wrongpick" : "")}"${
@@ -8048,6 +8197,7 @@ function runQuiz(cfg){
         // a game may keep its own running state off the answer — the duel's
         // tally lives on this hook. A resume never lands here (same guarantee
         // as the Elo line above), so nothing double-counts.
+        Bugun492.mark(cfg, it, opts[G.answered].ok);   /* (v492-DIZ) */
         if (cfg.onAnswer) try { cfg.onAnswer(it, opts[G.answered].ok); } catch (e) {}
         try { Joy376.mark(cfg, it, opts, G); } catch (e) {}   /* (v376-GAM) the round's own record, before the page is redrawn */
         draw();
@@ -8063,7 +8213,7 @@ function runQuiz(cfg){
       `${picked.ok ? "" :
         `<div class="game-correct">${ui().correctWas} <b${right.ar ? ' lang="ar"' : ""}>${right.html}</b></div>` +
         (cfg.whyNot ? `<div class="game-wrongwhy">${cfg.whyNot(it, picked)}</div>` : "")}
-       <div class="game-why">${cfg.why(it)}</div>
+       <div class="game-why">${Sual492.clean(cfg.why(it))}</div>
        ${cfg.after ? cfg.after(it) : ""}
        ${cfg.illa && (typeof cfg.illa !== "function" || cfg.illa(it)) ? Illa346.quizHtml(it, picked.ok) : ""}
        <div class="sheet-actions">` +
@@ -8095,16 +8245,16 @@ function irabWhy(irab){
 // of the SAME verb, so the learner must know the sigha, not just the root.
 function sarfItems(need){ return SARF_POOL.items(need); }   /* (wave 142) */
 function startSarfGame(){
-  const items = Pick376.round(sarfItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(Oyun492.sarf(sarfItems(8)), 8);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   runQuiz({
     title: ui().sarfGame, ask: ui().sarfGameAsk, items, restart: startSarfGame,
-    area: "sarf", lvl: () => 4, itemKey: it => it.lex + "#" + it.ri,
+    area: "sarf", lvl: it => Math.min(4, Oyun492.sarfLv(it) + (Oyun492.BASIC.has(it.rows[it.ri].tr) ? 0 : 1)), itemKey: it => it.lex + "#" + it.ri,   /* (v492-DIZ) */
     question: it => `<div class="game-q"><span lang="ar" style="font-family:var(--ar-font);font-size:1.6rem">${it.lemma}</span>
       <div class="sigha">${state.uiLang === "tr" ? it.rows[it.ri].tr : it.rows[it.ri].en}</div></div>`,
     options: it => {
       const right = it.rows[it.ri];
-      const others = it.rows.filter((r, k) => k !== it.ri && r.ar !== right.ar);
+      const easy = Oyun492.easyRows(), others = it.rows.filter((r, k) => k !== it.ri && r.ar !== right.ar && (!easy || Oyun492.BASIC.has(r.tr)));   /* (v492-DIZ) */
       return shuffle([{ html: right.ar, ok: true, ar: true, row: right },
         ...shuffle(others).slice(0, 3).map(r => ({ html: r.ar, ok: false, ar: true, row: r }))]);
     },
@@ -8341,12 +8491,14 @@ class GamePool {
   /* (v491-FST) the units are named, not read: a chapter's text is parsed when scan() asks for it. The order of a round looks at the level alone, and listing the
      units used to parse every story of the shelf inside the tap (1.2 s of a 1.4-s task at 4×) */
   static chapters(){ return gameStories().flatMap(st => Array.from({ length: storyParsed148(st, "chapters") ? (st.chapters || []).length : chapterCount148(st) }, (_, i) => ({ st, i, get ch(){ return st.chapters[i]; } }))); }
-  _state(){ const sc = GamePool.scope(); if (this._c.scope !== sc) this._c = { scope: sc, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() }; return this._c; }
+  _state(){ const sc = GamePool.scope(), lv = state.myLevel; if (this._c.scope !== sc) this._c = { scope: sc, lv, at: 0, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() };
+    else if (this._c.lv !== lv) { const c = this._c; c.lv = lv; c.at = c.items.length; if (!c.full) c.order = c.order.slice(0, c.done).concat(Pick376.order(c.order.slice(c.done))); }   /* (v492-DIZ) he changed his level: what is still unread is ordered for the new one, and a round reads as many again */
+    return this._c; }
   _step(c){ if (c.done >= c.order.length) return false; const u = c.order[c.done++]; try { this.scan(u, c.items, c); } catch (e) {} return true; }
   complete(c){ return c.done >= c.order.length; }
   full(){ const c = this._state(); if (c.full) return c.full; while (this._step(c)) {} c.full = c.items; return c.full; }
   sample(n){ const c = this._state(); if (c.full) return c.full; const t0 = performance.now(), want = Math.max(n, this.minSample);
-    while (!this.complete(c) && (c.items.length < n || (c.items.length < want && performance.now() - t0 < this.budget))) this._step(c);
+    while (!this.complete(c) && (c.items.length - c.at < n || (c.items.length - c.at < want && performance.now() - t0 < this.budget))) this._step(c);
     if (this.complete(c)) c.full = c.items; else this.warm(); return c.items; }
   warm(){ const s0 = GamePool.scope(), sc = /^__part/.test(s0) ? "__lib" : s0; if (this._c.scope === sc && this._c.full) return; const self = this;   /* (wave 148) no state built here: the job builds it, idle, after the stories are parsed */
     Quiet.add("pool:" + this.id, b => { if (GamePool.scope() !== sc) return true; const s = self._state(); if (s.full) return true; const t0 = performance.now(); while (!self.complete(s) && performance.now() - t0 < Math.min(b || 20, 20)) self._step(s); if (self.complete(s)) { s.full = s.items; return true; } return false; }); }
@@ -8582,9 +8734,7 @@ function startWajh(){
   runQuiz({
     title: ui().wajhGame, ask: ui().wajhAsk, items, restart: startWajh,
     area: "balagha", lvl: () => 5, itemKey: it => "wajh:" + it.sen.id,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map(t =>
-        t.s.full + (t.punctAfter || "")).join(" ")}</div>
-      <p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it, null, 1),   /* (v492-DIZ) */
     options: it => shuffle([
       { html: `<span lang="ar">${it.doc.ar}</span>`, ok: true, k: it.key },
       ...shuffle(others(it)).slice(0, 3).map(o =>
@@ -8768,11 +8918,11 @@ function tahlilSentences(need){
 function startTahlil(){
   const pools = tahlilSentences(1);
   if (!pools.length) { openGames(); return; }
-  const items = pools[Math.floor(Math.random() * pools.length)];
+  const items = Pick376.round(pools.map(l => ({ sen: l[0].sen, l })), 1)[0].l;   /* (v492-DIZ) a sentence of his own level */
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
    
     title: ui().tahlil, ask: ui().tahlilAsk, items, restart: startTahlil,
-    area: "nahw", lvl: () => 4,
+    area: "nahw", lvl: Pick376.at(4),
     question: it => `<div class="game-q" lang="ar">${senWithSlot(it.sen, it.ti,
       t => `<b class="target">${t.s.full}</b>`)}</div>
       <p class="ref-intro">${T(it.sen.translation)}</p>`,
@@ -25691,7 +25841,7 @@ function openWord(tok, el, tab, ctx){
   const morph = MORPH[tok.lex];
   const hasGrammar = tok.grammar && tok.grammar.length;
   const mode = tab || "word";
-  let html = ""; if (ctx) Down378.tap(tok, ctx);   /* (v376-GAM) */
+  let html = ""; if (ctx) { Down378.tap(tok, ctx); Bugun492.tap(tok, ctx); }   /* (v376-GAM) (v492-DIZ) */
   // (v340) one header for every tab, as the design draws it: the part of speech, the meaning large at the start and the word
   // large at the end, the dictionary form under the meaning, then Listen · Add to deck in one row; the tabs below are ONE
   // segmented row with short labels (the Arabic names ride in the title and the accessible name, not inline)
@@ -26044,7 +26194,7 @@ function renderNote(gid){
   const engN = QawaidAtlas.engineOf(gid);
   html += `<div class="sheet-actions"><button class="btn ${noteSaved(gid) ? "saved" : ""}" data-note-save="${gid}" ${
     noteFull ? "disabled" : ""}>${noteSaved(gid) ? ui().noteAdded : noteFull ? ui().deckFull : ui().addNote}</button>${
-    engN ? `<button class="btn lab-door" data-note-lab="${escapeAttr(engN.lab)}" title="${escapeAttr(engN.name)}">⚙ ${ui().noteOpenLab}</button>` : ""}</div>`;
+    engN ? `<button class="btn lab-door" data-note-lab="${escapeAttr(engN.lab)}" title="${escapeAttr(engN.name)}">⚙ ${ui().noteOpenLab}</button>` : ""}</div>` + Oyun492.end(gid);
   return html + `</div>`;
 }
 /* (v380-ID) A RULE IN THE STORY THAT IS OPEN. Before a note's stored examples: at most two short sentences of this story in which the note is the word's
@@ -26457,7 +26607,7 @@ function openSearch(q){
           .replace("{n}", rows.length - 4)}</div>`;
     });
   }
-  body = names380 + body;
+  body = names380 + (searchQuery.trim().length < 2 ? "" : Oyun492.search(searchQuery)) + body;   /* (v492-DIZ) a game by its name */
   const tail343 = () => { let t = "";
     if (searchQuery.trim().length >= 2 && !pending) { try { t += InText.html(searchQuery); } catch (e) {} }   // v319 (v334-S: after the index)
     if (searchQuery.trim().length >= 2 && !out491) { try { t += DoctrineSearch.html(searchQuery); } catch (e) {} }   // wave 74
@@ -53217,16 +53367,17 @@ function shopItems(need){
   if (SHOP_CACHE.scope !== scope || !SHOP_CACHE.items) {
     const stored = Relax.get("shop:" + scope, true); const items = [], seen = new Set();
     (stored || []).forEach(r => { const x = senFromRef32(r); if (!x || !x.sen.tokens[r.ti]) return; seen.add(r.st + "/" + r.ch + ":" + r.sid); items.push({ st: x.st, ch: x.ch, sen: x.sen, ti: r.ti, tok: x.sen.tokens[r.ti], e: r.e, sign: r.sign, k: r.k }); });
-    SHOP_CACHE = { scope, items, seen, queue: shortFirst142(shuffle(shopCandidates(16).slice())), dripping: false, fallback: false, refilled: false, round: null };   /* (wave 152) sixteen candidates sampled at the tap — forty-eight cost 470 ms at 4× CPU before the pool was warm */
+    SHOP_CACHE = { scope, lv: state.myLevel, items, seen, queue: Oyun492.first(shortFirst142(shuffle(shopCandidates(16).slice()))), dripping: false, fallback: false, refilled: false, round: null };   /* (wave 152) sixteen candidates sampled at the tap — forty-eight cost 470 ms at 4× CPU before the pool was warm */
   }
-  const C = SHOP_CACHE;
+  const C = SHOP_CACHE; if (C.lv !== state.myLevel) { C.lv = state.myLevel; C.queue = []; C.refilled = false; }   /* (v492-DIZ) he changed his level: the sentences still unread are drawn again */
   const persist = () => { try { Relax.set("shop:" + scope, C.items.slice(0, 40).map(it => ({ ...senRef32(it.st, it.ch, it.sen), ti: it.ti, e: it.e, sign: it.sign, k: it.k })), true); } catch (e) {} };
-  const refill = () => { if (C.refilled) return; C.refilled = true; const key = c => c.st.id + "/" + (c.ch.n !== undefined ? c.ch.n : c.ch.chapter) + ":" + c.sen.id; const whole = SHOPC_POOL._c && SHOPC_POOL._c.scope === GamePool.scope() && SHOPC_POOL._c.full; C.queue = shortFirst142(shuffle(shopCandidates(whole ? undefined : C.seen.size + 24).slice()).filter(c => !C.seen.has(key(c)))); if (!whole && C.queue.length) C.refilled = false; };   /* (wave 152) the pool still building is sampled a little further, not swept whole mid-round */   /* (wave 142) the sampled list ran dry: the whole pool now */
+  const refill = () => { if (C.refilled) return; C.refilled = true; const key = c => c.st.id + "/" + (c.ch.n !== undefined ? c.ch.n : c.ch.chapter) + ":" + c.sen.id; const whole = SHOPC_POOL._c && SHOPC_POOL._c.scope === GamePool.scope() && SHOPC_POOL._c.full; C.queue = Oyun492.first(shortFirst142(shuffle(shopCandidates(whole ? undefined : C.seen.size + 24).slice()).filter(c => !C.seen.has(key(c)))));   /* (v492-DIZ) his level first */ if (!whole && C.queue.length) C.refilled = false; };   /* (wave 152) the pool still building is sampled a little further, not swept whole mid-round */   /* (wave 142) the sampled list ran dry: the whole pool now */
   if (!C.queue.length && C.items.length < want) refill();
   const t0w = performance.now(); let tried = 0; while (C.items.length < want && C.queue.length && tried < (C.items.length ? 8 : 24) && (C.items.length < 2 || performance.now() - t0w < 40)) { shopReadSentence(C.queue.shift(), C); tried++; }   /* (wave 161) forty ms after the second item */   /* a run of sentences the shop cannot read (the shortest first) is no empty round: up to twenty-four are tried until the first item */   /* (wave 152) two items at the tap, then the clock; the round fills the rest while it is played */   // (wave 140) the round's own need, now — four items at least, then the clock decides; the drip brings the rest
   if (tried) persist();
-  if (!C.dripping && C.items.length < 24 && C.queue.length) { C.dripping = true;   // the rest in a drip — one sentence a slice, never during a round
-    (function step(){ if (SHOP_CACHE !== C) return; if (!C.queue.length) refill(); if (C.items.length >= 24 || !C.queue.length) { C.dripping = false; persist(); return; }
+  const many = 24 + (C.used ? C.used.size : 0);   /* (v492-DIZ) what was asked in this visit is not counted */
+  if (!C.dripping && C.items.length < many && C.queue.length) { C.dripping = true;   // the rest in a drip — one sentence a slice, never during a round
+    (function step(){ if (SHOP_CACHE !== C) return; if (!C.queue.length) refill(); if (C.items.length >= many || !C.queue.length) { C.dripping = false; persist(); return; }
       const R = C.round, inRound = sheet.classList.contains("show") && !!document.querySelector(".game-q"), filling = !!R && inRound && R.items.length < R.want;   /* (wave 152) a round that started on two items takes the next ones as they are read */
       if (!filling && (inRound || !Quiet.ok() || (typeof Warm341 !== "undefined" && !Warm341.done))) { setTimeout(step, 600); return; }   /* (wave 130) (v354-S) and after the engines' warm-up: the first read paid DabtEngine's cold reading in one 0.4–0.9-s task */
       const n0 = C.items.length; shopReadSentence(C.queue.shift(), C); if (R && C.items.length > n0) { C.items.slice(n0).forEach(it => { if (R.items.length < R.want) R.items.push(it); }); roundCount152(R); } if ((C.items.length % 6) === 0) persist(); setTimeout(step, filling ? 300 : 400); })(); }
@@ -53235,9 +53386,9 @@ function shopItems(need){
 }
 function roundCount152(R){ try { const tb = document.querySelector(".tabs .on"); if (tb && document.querySelector(".game-q") && /\/\d+$/.test(tb.textContent)) tb.textContent = tb.textContent.replace(/\/\d+$/, "/" + R.items.length); } catch (e) {} }   /* (wave 152) the round's counter follows its list as the fill lengthens it; the runner repaints the whole card only at the next question */
 function startShop(){
-  const items = Pick376.round(shopItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(Oyun492.shop(8), 8);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
-  if (SHOP_CACHE) SHOP_CACHE.round = items.length < 8 ? { items, want: 8 } : null;   /* (wave 152) the live list the drip fills during the round — the runner reads its length as it grows */
+  if (SHOP_CACHE) { SHOP_CACHE.last = items; SHOP_CACHE.round = items.length < 8 ? { items, want: 8 } : null; }   /* (wave 152) the live list the drip fills during the round — the runner reads its length as it grows */
   const S = IrabShopEngine, SIGNS = Object.keys(S.SIGN);
   const lang = state.uiLang === "tr" ? "tr" : "en";
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
@@ -53987,7 +54138,7 @@ function startBadi(){
   runQuiz({
     title: ui().badiGame, ask: ui().badiAsk, items, restart: startBadi,
     area: "balagha", lvl: () => 6, itemKey: it => "badi:" + it.sen.id,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map(t => t.s.full + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it),
     options: it => shuffle([{ html: `<span lang="ar">${BadiEngine.LBL[it.kind].ar}</span>`, ok: true, ar: true, k: it.kind }, ...shuffle(KINDS.filter(k => k !== it.kind)).slice(0, 3).map(k => ({ html: `<span lang="ar">${BadiEngine.LBL[k].ar}</span>`, ok: false, ar: true, k }))]),
     whyNot: (it, picked) => picked.k && BadiEngine.LBL[picked.k] ? (state.uiLang === "tr" ? BadiEngine.LBL[picked.k].tr : BadiEngine.LBL[picked.k].en) : "",
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${BadiEngine.LBL[it.kind].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? BadiEngine.LBL[it.kind].tr : BadiEngine.LBL[it.kind].en}</span></div>`,
@@ -54049,7 +54200,7 @@ function startTaqsim(){
   runQuiz({
     title: ui().taqsimGame, ask: ui().taqsimAsk, items, restart: startTaqsim,
     area: "balagha", lvl: () => 6, itemKey: it => "taqsim:" + it.sen.id + ":" + it.k,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map(t => t.s.full + (t.punctAfter || "")).join(" ")}</div><div class="jn-pair" lang="ar" dir="rtl"><span class="bd-pole bd-a">${escapeAttr(tw(it.sen, it.a))}</span><span class="bd-vs">⇣</span><span class="bd-pole">؟</span></div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => `<div class="game-q" lang="ar">${Sual492.ar(it)}</div><div class="jn-pair" lang="ar" dir="rtl"><span class="bd-pole bd-a">${escapeAttr(tw(it.sen, it.a))}</span><span class="bd-vs">⇣</span><span class="bd-pole">؟</span></div><p class="ref-intro">${Sual492.tr(it)}</p>`,
     options: it => shuffle(it.h.second.map((b, k) => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, b))}</span>`, ok: k === it.k, ar: true, k }))),
     whyNot: () => ui().taqsimWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.a))} ⇣ ${escapeAttr(tw(it.sen, it.b))}</span><span class="fr-doc">${state.uiLang === "tr" ? BadiEngine.LBL.taqsim.tr : BadiEngine.LBL.taqsim.en}</span></div>`,
@@ -54073,12 +54224,9 @@ function startTafriq(){
   runQuiz({
     title: ui().tafriqGame, ask: ui().tafriqAsk, items, restart: startTafriq,
     area: "balagha", lvl: () => 6, itemKey: it => "tafriq:" + it.sen.id,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map(t => t.s.full + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it),
     options: it => { const right = { html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.first))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, it.h.second))}</span>`, ok: true, ar: true };
-      const pool = shuffle(it.others.slice()); const wrong = []; const seen = new Set([it.h.first.join(",") + "|" + it.h.second.join(",")]);
-      for (let q = 0; q + 1 < pool.length && wrong.length < 3; q += 2) { const a = [pool[q]], b = [pool[q + 1]]; const key = a.join(",") + "|" + b.join(","); if (seen.has(key)) continue; seen.add(key);
-        wrong.push({ html: `<span lang="ar">${escapeAttr(tw(it.sen, a))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, b))}</span>`, ok: false, ar: true }); }
-      if (wrong.length < 1) { const a = [it.h.first[0]], b = [pool[0]]; wrong.push({ html: `<span lang="ar">${escapeAttr(tw(it.sen, a))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, b))}</span>`, ok: false, ar: true }); }
+      const wrong = Sual492.pairs(it).slice(0, 3).map(([a, b]) => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, a))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, b))}</span>`, ok: false, ar: true }));   /* (v492-DIZ) whole pairs of the quotation, never its frame */
       return shuffle([right, ...wrong]); },
     whyNot: () => ui().tafriqWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.h.first))} ≠ ${escapeAttr(tw(it.sen, it.h.second))}</span><span class="fr-doc">${state.uiLang === "tr" ? BadiEngine.LBL.tafriq.tr : BadiEngine.LBL.tafriq.en}</span></div>`,
@@ -54099,7 +54247,7 @@ function startMubalagha(){
   runQuiz({
     title: ui().mubalaghaGame, ask: ui().mubalaghaAsk, items, restart: startMubalagha,
     area: "balagha", lvl: () => 6, itemKey: it => "mubalagha:" + it.sen.id,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map(t => t.s.full + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it),
     options: it => shuffle(DEG.map(k => ({ html: `<span lang="ar">${L[k].ar}</span> <span class="learn-meta">${escapeAttr(String(L[k][state.uiLang === "tr" ? "tr" : "en"]).split(" — ")[1] || "")}</span>`, ok: k === it.h.sub, ar: true, k }))),
     whyNot: () => ui().mubalaghaWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.sub].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en}${it.h.receipt && it.h.receipt !== "none" && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
@@ -54279,7 +54427,7 @@ function startIdgham(){
   runQuiz({
     title: ui().idghamGame, ask: ui().idghamAsk, items, restart: startIdgham,
     area: "sarf", lvl: () => 5, itemKey: it => "idgham:" + it.lemma + ":" + it.r.tense + ":" + it.r.idx,
-    question: it => `<div class="game-q"><span lang="ar" style="font-family:var(--ar-font);font-size:1.6rem">${E(it.r.allowed[0])}</span><div class="sigha">${E(it.lemma)}${it.gloss ? " · " + E(T(it.gloss)) : ""}</div></div>`,
+    question: it => `<div class="game-q"><span lang="ar" style="font-family:var(--ar-font);font-size:1.6rem">${E(it.r.allowed[0])}</span><div class="sigha">${E(it.lemma)}${it.gloss ? " · " + E(T(it.gloss)) : ""}<br>${Sual492.form(it.r)}</div></div>`,
     options: it => shuffle(RUL.map(k => ({ html: lbl(k), ok: k === it.r.ruling, ar: true }))),
     whyNot: () => ui().idghamWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name">${lbl(it.r.ruling)}</span></div><p class="game-q"><span lang="ar" dir="rtl">${E(it.r.fakk)}</span> → <span lang="ar" dir="rtl">${E(it.r.allowed.join(" / "))}</span></p><p lang="ar" dir="rtl">${it.r.reasonLbl.ar}</p><p class="ref-intro">${E(it.r.reasonLbl[lg])}</p>`,
@@ -54304,7 +54452,7 @@ function startSaj(){
   runQuiz({
     title: ui().sajGame, ask: ui().sajAsk, items, restart: startSaj,
     area: "balagha", lvl: () => 6, itemKey: it => "saj:" + it.sen.id + ":" + it.h.pair.join("-"),
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map((t, k) => ((k === it.h.pair[0] || k === it.h.pair[1]) ? `<mark>${t.s.full}</mark>` : t.s.full) + (t.punctAfter && t.punctAfter !== "*" ? t.punctAfter : (t.punctAfter === "*" ? " ✽" : ""))).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it, k => k === it.h.pair[0] || k === it.h.pair[1]),
     options: it => shuffle(KINDS.map(k => ({ html: lbl(k), ok: k === it.h.sub, ar: true }))),
     whyNot: () => ui().sajWhyNot,
     why: it => { const wa = SajEngine.wazn(tw(it.sen, it.h.pair[0])), wb = SajEngine.wazn(tw(it.sen, it.h.pair[1]));
@@ -54329,8 +54477,8 @@ function startRadd(){
   runQuiz({
     title: ui().raddGame, ask: ui().raddAsk, items, restart: startRadd,
     area: "balagha", lvl: () => 6, itemKey: it => "radd:" + it.sen.id + ":" + it.h.pair[1],
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map((t, k) => (k === it.h.pair[1] ? `<mark>${t.s.full}</mark>` : t.s.full) + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
-    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.pair[0]))}</span>`, ok: true, ar: true }, ...shuffle(it.others.slice()).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
+    question: it => Sual492.q(it, k => k === it.h.pair[1]),
+    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.pair[0]))}</span>`, ok: true, ar: true }, ...shuffle(Sual492.inside(it, it.others)).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
     whyNot: () => ui().raddWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.h.pair[0]))} ↶ ${escapeAttr(tw(it.sen, it.h.pair[1]))}</span><span class="fr-doc">${it.h.kind2 && RL[it.h.kind2] ? `<span lang="ar">${RL[it.h.kind2].ar}</span> — ${RL[it.h.kind2][lg()]}` : ""}${it.h.at && RL[it.h.at] ? ` · <span lang="ar">${RL[it.h.at].ar}</span> — ${RL[it.h.at][lg()]}` : (it.h.at ? "" : ` · ${RL.nathr[lg()]}`)}</span></div>`,
     extras: [{ label: () => `📖 ${ui().wajhNote}`, run: () => openRef("radd-al-ajuz"), show: () => !!GRAMMAR["radd-al-ajuz"] }, { label: () => `${arSpan("إِعْرَاب")} ${ui().sheetTitle}`, run: it => openIrabSheet(it.sen) }]
@@ -54353,8 +54501,8 @@ function startTalil(){
   runQuiz({
     title: ui().talilGame, ask: ui().talilAsk, items, restart: startTalil,
     area: "balagha", lvl: () => 6, itemKey: it => "talil:" + it.sen.id,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map((t, k) => (k === it.h.companion ? `<mark>${t.s.full}</mark>` : t.s.full) + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
-    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.word))}</span>`, ok: true, ar: true }, ...shuffle(it.others.slice()).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
+    question: it => Sual492.q(it, k => k === it.h.companion),
+    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.word))}</span>`, ok: true, ar: true }, ...shuffle(Sual492.inside(it, it.others)).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
     whyNot: () => ui().talilWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.h.word))}</span><span class="fr-doc">${it.h.sub && L[it.h.sub] ? (state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en) : ""}${it.h.receipt && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
     extras: [{ label: () => `📖 ${ui().wajhNote}`, run: () => openRef("husn-al-talil"), show: () => !!GRAMMAR["husn-al-talil"] }, { label: () => `${arSpan("إِعْرَاب")} ${ui().sheetTitle}`, run: it => openIrabSheet(it.sen) }]
@@ -54375,7 +54523,7 @@ function startTakid(){
   runQuiz({
     title: ui().takidGame, ask: ui().takidAsk, items, restart: startTakid,
     area: "balagha", lvl: () => 6, itemKey: it => "takid:" + it.sen.id + ":" + it.h.word,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map((t, k) => (k === it.h.word ? `<mark>${t.s.full}</mark>` : t.s.full) + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it, k => k === it.h.word),
     options: it => shuffle([it.h.sub, ...shuffle(KINDS.filter(k => k !== it.h.sub)).slice(0, 3)].map(k => ({ html: `<span lang="ar">${L[polar(k)].ar}</span> <span class="learn-meta">${escapeAttr(String(L[k][state.uiLang === "tr" ? "tr" : "en"]).split(" — ")[0])}</span>`, ok: k === it.h.sub, ar: true, k }))),
     whyNot: (it, picked) => picked.k && L[picked.k] ? (state.uiLang === "tr" ? L[picked.k].tr : L[picked.k].en) : "",
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.kind].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en}${it.h.receipt && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
@@ -54396,7 +54544,7 @@ function startTajahul(){
   runQuiz({
     title: ui().tajahulGame, ask: ui().tajahulAsk, items, restart: startTajahul,
     area: "balagha", lvl: () => 6, itemKey: it => "tajahul:" + it.sen.id,
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map((t, k) => (k === it.h.word ? `<mark>${t.s.full}</mark>` : t.s.full) + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it, k => k === it.h.word),
     options: it => shuffle(AIMS.map(k => ({ html: `<span lang="ar">${L[k].ar}</span> <span class="learn-meta">${escapeAttr(String(L[k][state.uiLang === "tr" ? "tr" : "en"]))}</span>`, ok: k === it.h.sub, ar: true, k }))),
     whyNot: () => ui().tajahulWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.sub].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en}${it.h.receipt && it.h.receipt !== "none" && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
@@ -54417,7 +54565,7 @@ function startKinaya(){
   runQuiz({
     title: ui().kinayaGame, ask: ui().kinayaAsk, items, restart: startKinaya,
     area: "balagha", lvl: () => 6, itemKey: it => "kinaya:" + it.sen.id + ":" + it.h.span.join("-"),
-    question: it => `<div class="game-q" lang="ar">${it.sen.tokens.map((t, k) => (k >= it.h.span[0] && k <= it.h.span[1] ? `<mark>${t.s.full}</mark>` : t.s.full) + (t.punctAfter || "")).join(" ")}</div><p class="ref-intro">${T(it.sen.translation)}</p>`,
+    question: it => Sual492.q(it, k => k >= it.h.span[0] && k <= it.h.span[1]),
     options: it => shuffle([{ html: `<span lang="ar">${L[it.h.kind].ar}</span>`, ok: true, ar: true, k: it.h.kind }, ...KINDS.filter(k => k !== it.h.kind).map(k => ({ html: `<span lang="ar">${L[k].ar}</span>`, ok: false, ar: true, k })), { html: `<span lang="ar">${L.tashbih ? L.tashbih.ar : "تَشْبِيهٌ"}</span>`, ok: false, ar: true, k: "tashbih" }]),
     whyNot: (it, picked) => picked.k && L[picked.k] ? (state.uiLang === "tr" ? L[picked.k].tr : L[picked.k].en) : "",
     why: it => { const lad = KinayaEngine.ladder(it.h); return `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.kind].ar}${lad ? " · " + (lad.near ? L.qariba.ar : L.baida.ar) : ""}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.kind].tr : L[it.h.kind].en}${it.h.lazim ? "<br>→ " + escapeAttr(state.uiLang === "tr" ? it.h.lazim.tr : it.h.lazim.en) : ""}</span></div>`; },
@@ -55371,13 +55519,15 @@ class GameFactory {
     const g = this.get(id);
     if (!g || !g.supply) return null;
     const persist = !/^(gMatch|gCloze)$/.test(id);   // the two vocabulary drills follow the learner's deck and reading; the rest follow the build
-    const k = "supply:" + this.scopeKey() + ":" + id;
+    const k = this.supplyKey(id);
     const have = Relax.get(k, persist); if (have !== undefined) return have;   /* (wave 32p) */
     if (Part491.on()) return null;   /* (v491-FST) no count before the shelf is whole, and none is written down */
     let n; try { n = g.supply(); } catch (e) { n = 0; }
     return Relax.set(k, n, persist);
   }
-  static supplyKnown(id){ const g = this.get(id); if (!g || !g.supply) return null; return Relax.get("supply:" + this.scopeKey() + ":" + id, !/^(gMatch|gCloze)$/.test(id)); }
+  static supplyKnown(id){ const g = this.get(id); if (!g || !g.supply) return null; return Relax.get(this.supplyKey(id), !/^(gMatch|gCloze)$/.test(id)); }
+  // (v492-DIZ) what those two can ask grows with every sentence read and every word kept, so their count is kept only while neither has changed: the empty card of the first minute stayed empty until the page was loaded again
+  static supplyKey(id){ return "supply:" + this.scopeKey() + ":" + id + (/^(gMatch|gCloze)$/.test(id) ? ":" + Object.values(state.progress || {}).reduce((n, p) => n + Object.keys(p || {}).length, 0) + "/" + state.deck.length : ""); }
   static playable(id){
     const n = this.supplyOf(id);
     return n === null || n >= (this.get(id) || {}).min;
@@ -55490,9 +55640,9 @@ function ibaraExplain(it){
   </div>`;
 }
 function startIbara(dir){
-  const pool = ibaraItems(24);
+  const pool = Oyun492.near(ibaraItems(24), 12);   /* (v492-DIZ) */
   if (pool.length < 4) { openGames(); return; }
-  const items = shuffle(pool).slice(0, 6);
+  const items = Pick376.round(pool, 6);
   const toAr = dir === "toAr";
   runQuiz({
     title: toAr ? ui().ibaraToAr : ui().ibaraToTr,
@@ -55507,11 +55657,11 @@ function startIbara(dir){
       // the three HARDEST wrong answers, not three random ones
       const others = DistractorEngine.near(pool, it, 3);
       const mk = x => toAr
-        ? { html: `<span lang="ar">${x.ar}</span>`, ar: true, ok: x === it }
-        : { html: escapeAttr(x.tr), ok: x === it };
+        ? { html: `<span lang="ar">${x.ar}</span>`, ar: true, ok: x === it, x }
+        : { html: escapeAttr(x.tr), ok: x === it, x };
       return shuffle([mk(it), ...others.map(mk)]);
     },
-    whyNot: (it) => tr_ibaraWhyNot(it),
+    whyNot: (it, p) => p.x ? (toAr ? ui().dz492WhoseAr.replace("{s}", escapeAttr(Sual492.clean(p.x.tr))) : ui().dz492Whose.replace("{s}", `<span lang="ar" dir="rtl">${p.x.ar}</span>`)) + " " + tr_ibaraWhyNot(it) : tr_ibaraWhyNot(it),   /* (v492-DIZ) */
     why: it => `<div class="ib-answer"><span lang="ar">${it.ar}</span>
         <div class="ib-tr">${escapeAttr(it.tr)}</div></div>` + ibaraExplain(it),
   });
@@ -55521,8 +55671,8 @@ function tr_ibaraWhyNot(it){
   const p = it.pairs[0];
   if (!p) return tr ? "Başka bir cümlenin tercümesini seçtiniz." : "That is another sentence's rendering.";
   return tr
-    ? `Seçtiğiniz tercüme bu cümlenin değil. Bu cümlede <b lang="ar">${p.amil.s.full}</b> âmildir ve <b lang="ar">${p.mamul.s.full}</b> onun ma'mûlüdür — mana bu bağdan doğar.`
-    : `That rendering belongs to another sentence. Here <b lang="ar">${p.amil.s.full}</b> is the amil and <b lang="ar">${p.mamul.s.full}</b> is what it governs — the meaning comes out of that link.`;
+    ? `Bu cümlede <b lang="ar">${p.amil.s.full}</b> âmildir ve <b lang="ar">${p.mamul.s.full}</b> onun ma'mûlüdür — mana bu bağdan doğar.`
+    : `Here <b lang="ar">${p.amil.s.full}</b> is the amil and <b lang="ar">${p.mamul.s.full}</b> is what it governs — the meaning comes out of that link.`;
 }
 
 // ---------- game: the vocative ----------
@@ -55611,61 +55761,11 @@ function openGames(tab){
   if (Part491.on()) { Part491.pend = null; sheetInner.querySelector(".game-pick").addEventListener("click", Part491.tap, true); }   /* (v491-FST) */
   Hub491.bind();   // (v491-OYN) the rows' arrows and «All»
   bindHubTask();   // wave 79: the recommendation card clicks the shelf's own card
-  document.getElementById("gMatch").addEventListener("click", startMatch);
-  document.getElementById("gHarakat").addEventListener("click", startHarakat);
-  document.getElementById("gSpot").addEventListener("click", startSpot);
-  document.getElementById("gHizli").addEventListener("click", startHizli);
-  document.getElementById("gCloze").addEventListener("click", startCloze);
-  document.getElementById("gSarf").addEventListener("click", startSarfGame);
-  document.getElementById("gAdad").addEventListener("click", startAdadGame);
-  document.getElementById("gDamir").addEventListener("click", startDamirGame);
-  document.getElementById("gKursi").addEventListener("click", startKursiGame);
-  document.getElementById("gCase").addEventListener("click", startCaseGame);
-  document.getElementById("gRole").addEventListener("click", startRoleGame);
-  document.getElementById("gHamza").addEventListener("click", startHamza);
-  document.getElementById("gCatechism").addEventListener("click", startCatechism);
-  document.getElementById("gShart").addEventListener("click", startShart);
-  document.getElementById("gAlaqa").addEventListener("click", startAlaqa);
-  document.getElementById("gNida").addEventListener("click", startNida);
-  document.getElementById("gWaqf").addEventListener("click", startWaqf);
-  { const b158 = document.getElementById("gIsht"); if (b158) b158.addEventListener("click", startIsht); }
-  document.getElementById("gShop").addEventListener("click", startShop);
-  document.getElementById("gInna").addEventListener("click", startInna);
-  document.getElementById("gWujuh").addEventListener("click", startWujuh);
-  document.getElementById("gHadhf").addEventListener("click", startHadhf);
-  document.getElementById("gAdab").addEventListener("click", startAdab);
-  document.getElementById("gSign").addEventListener("click", startSign);
-  document.getElementById("gMaqsud").addEventListener("click", startMaqsud);
-  document.getElementById("gTartib").addEventListener("click", startTartib);
-  document.getElementById("gTasgir").addEventListener("click", startTasgir);
-  document.getElementById("gKinds").addEventListener("click", startKinds);
-  document.getElementById("gBab35").addEventListener("click", startBab35);
-  document.getElementById("gKhilaf").addEventListener("click", startKhilaf);
-  document.getElementById("gLimadha").addEventListener("click", startLimadha);
-  document.getElementById("gIbaraTr").addEventListener("click", () => startIbara("toTr"));
-  document.getElementById("gIbaraAr").addEventListener("click", () => startIbara("toAr"));
-  document.getElementById("gTahlil").addEventListener("click", startTahlil);
-  document.getElementById("gDuel").addEventListener("click", startDuel);
-  document.getElementById("gWajh").addEventListener("click", startWajh);
-  document.getElementById("gGhost").addEventListener("click", startGhost);
-  document.getElementById("gBadi").addEventListener("click", startBadi);
-  document.getElementById("gJinas").addEventListener("click", startJinas);
-  document.getElementById("gKinaya").addEventListener("click", startKinaya);
-  document.getElementById("gTaqsim").addEventListener("click", startTaqsim);
-  document.getElementById("gTafriq").addEventListener("click", startTafriq);
-  document.getElementById("gMubalagha").addEventListener("click", startMubalagha);
-  document.getElementById("gTalil").addEventListener("click", startTalil);
-  document.getElementById("gTakid").addEventListener("click", startTakid);
-  document.getElementById("gTajahul").addEventListener("click", startTajahul);
-  document.getElementById("gRadd").addEventListener("click", startRadd);
-  document.getElementById("gSaj").addEventListener("click", startSaj);
-  document.getElementById("gBahr").addEventListener("click", startBahr);
-  document.getElementById("gTawkid").addEventListener("click", startTawkid);
-  document.getElementById("gIdgham").addEventListener("click", startIdgham);
+  Oyun492.bind();   /* (v492-DIZ) every card and kind to its round */
   showSheet();
   // (wave 32p) the counts still owed, one game per slice, remembered per build — the hub is live meanwhile
   const hub491 = ++GAMES_GEN, count491 = () => { const gen = ++GAMES_GEN;
-    const owed = GameFactory.CATALOGUE.map(g => g.id).filter(id => GameFactory.supplyKnown(id) === undefined);
+    const owed = GameFactory.CATALOGUE.map(g => g.id).filter(id => document.getElementById(id) && GameFactory.supplyKnown(id) === undefined);
     /* (v334-S) a count whose corpus walk is unfinished advances that walk a slice per task (SUPPLY_STEP334) and is read when it is whole */
     const sc343 = GameFactory.scopeKey(), gone343 = () => GAMES_GEN !== gen || GameFactory.scopeKey() !== sc343;   /* (v343-S) a count for a scope the hub no longer shows is not computed (a story opened after the hub drained the library's walk in one task);
        and none is read before the engines' data warm-up is whole (bodies, bare index, taggers…: gWaqf's first unit trained a tagger in its task, 2.6 s at 4×) */
@@ -55673,14 +55773,14 @@ function openGames(tab){
       const spec = GameFactory.get(id) || { min: 1 }; const num = b.querySelector(".g-n"); const dead = n !== null && n < 1, thin = !dead && n !== null && n < spec.min;
       if (num) { if (n === null || dead) num.remove(); else { num.textContent = n; num.classList.remove("g-wait"); } }
       if (dead) { b.disabled = true; b.dataset.empty = "1"; const d = b.querySelector(".gd"); if (d) d.textContent = Hub491.shut(); const x = b.querySelector(".g-thin"); if (x) x.remove(); }
-      else if (thin && !b.querySelector(".g-thin")) { const t = document.createElement("div"); t.className = "g-thin"; t.textContent = ui().gameThin.replace("{n}", n).replace("{m}", spec.min); b.appendChild(t); } },
+      else if (thin && b.querySelector(".gd") && !b.querySelector(".g-thin")) { const t = document.createElement("div"); t.className = "g-thin"; t.textContent = ui().gameThin.replace("{n}", n).replace("{m}", spec.min); b.appendChild(t); } },
       () => { if (GAMES_GEN !== gen) return; setTimeout(() => { if (GAMES_GEN !== gen) return; try { shopItems(0); jinasItems(0); } catch (e) {} }, 150); }, 8); };
   /* (v491-FST) the counts are the whole shelf's: they begin when it is in, if this hub is still the open one */
   if (!Part491.on()) count491(); else BODY341.wait(() => { if (GAMES_GEN === hub491 && document.getElementById("gCase") && sheet.classList.contains("show")) count491(); }, undefined, "count:hub");   // then the two slow pools warm in a drip while the hub is read
 }
 
 let M = null;
-const matchable = ([k, e]) => e && e.level > 0 && e.gloss && e.lemma && e.lemma.length > 1;
+const matchable = ([k, e]) => learn492(e) && e.gloss && e.lemma && e.lemma.length > 1;
 // The lexicon a round draws on: the open story's own glossary, or every
 // story's merged when none is open. Same rule as gameStories(), one level up.
 function gameGlossary(){
@@ -55769,8 +55869,7 @@ function startHarakat(){
       // Definite (ال-prefixed) nouns never take tanwin — keep distractors
       // plausible by excluding tanwin marks for those bases. The correct mark
       // is excluded from the pool, so a distractor can never equal the answer.
-      const definite = /^ال/.test(stripAr(it.base));
-      const candidates = HARAKAT_SET.filter(x => x !== it.last && !(definite && TANWIN_SET.includes(x)));
+      const candidates = Sual492.ends(it);   /* (v492-DIZ) nor a stillness where the voice may stop, nor a tanwin on a verb */
       return shuffle([{ html: it.full, ok: true, ar: true },
         ...shuffle(candidates).slice(0, 2).map(x => ({ html: it.base + x, ok: false, ar: true }))]);
     },
@@ -55805,8 +55904,8 @@ function hizliItems(){
   const out = [];
   Pick376.round(harakatItems(14), 14).forEach(it => out.push({ k: "harakat", it }));   /* (v380-ID) both near the learner's level, as in their own games */
   Pick376.round(Spot380.items(), 8).forEach(it => out.push({ k: "spot", it }));
-  const pool = ibaraItems(24);
-  if (pool.length >= 4) shuffle(pool).slice(0, 8).forEach(it => out.push({ k: "ibara", it, pool }));
+  const pool = Oyun492.near(ibaraItems(24), 16);   /* (v492-DIZ) */
+  if (pool.length >= 4) Pick376.round(pool, 8).forEach(it => out.push({ k: "ibara", it, pool }));
   return shuffle(out);
 }
 function startHizli(){
@@ -55821,8 +55920,7 @@ function startHizli(){
       : x.k === "ibara" ? `<div class="game-q"><div class="ib-src ar" lang="ar">${x.it.ar}</div></div>` : "",
     options: x => {
       if (x.k === "harakat") {
-        const it = x.it; const definite = /^ال/.test(stripAr(it.base));
-        const candidates = HARAKAT_SET.filter(c => c !== it.last && !(definite && TANWIN_SET.includes(c)));
+        const it = x.it, candidates = Sual492.ends(it);
         return shuffle([{ html: it.full, ok: true, ar: true }, ...shuffle(candidates).slice(0, 2).map(c => ({ html: it.base + c, ok: false, ar: true }))]);
       }
       if (x.k === "spot") return shuffle([NoteText379.opt(x.it, "right"), NoteText379.opt(x.it, "wrong")]);
@@ -56493,6 +56591,31 @@ function bindHubTask(){
 // round finished from the card (qissa-today.strong). Nothing here grades, schedules or scores on its own.
 // (v379-BEG) the way into the first steps for a new learner of level 1: offered first, a story one tap away beside them. The door reads one small key and nothing
 // of the steps themselves (they are late code); N is their number (tools/first_steps.py holds it to content/first_steps.json)
+/* ==== v492-DIZ BEGIN (core) · a serial is one book: its parts are offered in order, and it stands on the shelf as one card. What opens it, and the original after its
+   retelling, is late code (Kitap492). Each part keeps its own id: links, progress, search and the deck know nothing of the book. */
+Object.assign(L.en, { dz492RoundSub: "A short round of today's words", dz492Start: "{n} parts · begin with part 1", dz492Go: "{n} parts · go on with part {k}", dz492Done: "{n} parts · all read", dz492Parts: "Parts", dz492Names: "Names in it:" });
+Object.assign(L.tr, { dz492RoundSub: "Bugünün kelimeleriyle kısa bir tur", dz492Start: "{n} bölüm · 1. bölümden başla", dz492Go: "{n} bölüm · {k}. bölüme devam et", dz492Done: "{n} bölüm · hepsi okundu", dz492Parts: "Bölümler", dz492Names: "İçindeki adlar:" });
+const Seri492 = {
+  BOOK: /^(kalila|rihla)-\d/,   // these stand as one card; the order alone holds for every numbered series
+  // an easy retelling and the original it retells (research/retellings377.json, «received»)
+  ASL: { "sahl-al-ijl-wa-al-jarra": "hamqa-al-ijl-wa-al-jubb", "sahl-al-arnab-wa-al-dabb": "mathal-fi-baytihi-yuta-al-hakam", "sahl-nakhlat-urqub": "mathal-mawaid-urqub", "sahl-bair-habannaqa": "mathal-ahmaq-min-habannaqa", "sahl-al-sabi-wa-al-taam": "adhkiya-al-sabi-wa-al-taam", "sahl-al-qamis-al-ahmar": "hamqa-al-sabi-ala-atiqihi" },
+  twin(id){ return this.ASL[id] || Object.keys(this.ASL).find(k => this.ASL[k] === id) || ""; },
+  kin(st){ const t = this.twin(st.id); return STORIES.filter(s => s !== st && (s.group === st.group || s.id === t)); },
+  num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },
+  len(st){ return st.stats ? st.stats.sentences : st.sentences; },
+  done(st){ const p = state.progress[st.id]; return !!p && (st.stats ? Next378.done(st) : Object.keys(p).length >= st.sentences); },
+  parts(k, list){ return (list || STORIES).map(s => [s, this.num(s)]).filter(x => x[1] && x[1].k === k).sort((a, b) => a[1].n - b[1].n).map(x => x[0]); },
+  // may this text be offered? A part only when it is the first one not read
+  ok(st, list){ const m = this.num(st); return !m || this.parts(m.k, list).find(s => !this.done(s)) === st; },
+  // the shelf's list: a book in the place of its parts. The card is the next part's (its id, level, painting) under the book's name, counted over all its parts
+  // (it stands where that part stands, so every order of the shelf stays true)
+  shelf(list){ const B = {}, of = k => B[k] || (B[k] = this.parts(k, list)); return list.filter(st => { const m = this.BOOK.exec(st.id); return !m || st === (of(m[1]).nx = of(m[1]).nx || of(m[1]).find(s => !this.done(s)) || of(m[1])[0]); }).map(st => { const m = this.BOOK.exec(st.id); if (!m) return st;
+    const ps = of(m[1]), nx = st, n = ps.length, sum = ps.reduce((a, s) => a + this.len(s), 0), r = ps.filter(s => this.done(s)).length, x = Object.create(nx), k = r === n ? "dz492Done" : ps.some(s => state.progress[s.id]) ? "dz492Go" : "dz492Start", cut = (t, re) => t.replace(re, "").trim();
+    const sub = l => l[k].replace("{n}", n).replace("{k}", this.num(nx).n), put = (key, value) => Object.defineProperty(x, key, { value, enumerable: true }); put("ser", { k: m[1], ps }); put("title", { ar: cut(nx.title.ar, /\s*\(.*/), en: cut(nx.title.en, /\s*\d+:.*/), tr: cut(nx.title.tr, /\s*\d+:.*/) }); put("subtitle", { ar: "", en: sub(L.en), tr: sub(L.tr) });
+    if (nx.stats) put("stats", { chapters: n, sentences: sum, tokens: 0 }); else { put("sentences", sum); put("chapters", n); } return x; }); },
+  open(k, at){ Late374.need(() => Kitap492.open(k, at)); },
+};
+/* ==== v492-DIZ END (core) ==== */
 Object.assign(L.en, { il379Door: "First steps", il379Straight: "Straight to a story" });
 Object.assign(L.tr, { il379Door: "İlk adımlar", il379Straight: "Doğrudan hikâyeye" });
 const Adim379 = {
@@ -56552,7 +56675,7 @@ function chapterRecalled(st, ch){
 function lessonStory(){
   const go = continueStory(); if (go) return { st: go, cont: true };
   const lv = state.myLevel || 1;
-  const open = storiesSorted().filter(st => { if (storyLocked(st)) return false; const { total, read } = storyStats(st); return total && read < total; });
+  const open = storiesSorted().filter(st => { if (storyLocked(st) || !Seri492.ok(st)) return false; const { total, read } = storyStats(st); return total && read < total; });
   const st = Next378.best(open.filter(s => s.level === lv)) /* (v376-GAM) the most familiar words first */ || open.find(s => s.level <= lv) || open[0];
   return st ? { st, cont: false } : null;
 }
@@ -56585,7 +56708,8 @@ function lessonSteps(){
   const strong = { id: "strong", label: U.lsStrong, done: !!t.strong, sub: U.lsStrongSub.replace("{g}", rp.title || ""),
     run: () => { LESSON = { step: "strong", a0: Xp.answersToday() }; openGames(); const b = document.getElementById("hubReco"); if (b) b.click(); } };
   // a brand-new learner has nothing to recall: reading leads, and «collect your first words» points back at it
-  RuleDay344.fold(strong);   // (v344) «Günün kaidesi» folded into «Pekiştir»: a fifth row would push the first shelf card past the v340 pin (646 > 640 px)
+  if (state.myLevel === 1 && Adim379.done().length < Adim379.N) { strong.sub = U.dz492RoundSub; strong.run = () => { LESSON = { step: "strong", a0: Xp.answersToday() }; Late374.need(() => Bugun492.go()); }; }   /* (v492-DIZ) the first days: his own words, no rule of the day */
+  else RuleDay344.fold(strong);   // (v344) «Günün kaidesi» folded into «Pekiştir»: a fifth row would push the first shelf card past the v340 pin (646 > 640 px)
   const chk = IzToday355.fold(check, ct);   // (v355-T) the Iẓhār course's next unit takes «Kendini dene»'s place on a day it has nothing to check: four rows, the v340 pin holds
   return state.deck.length ? [recall, read, chk, strong] : [read, recall, chk, strong];
 }
@@ -56606,7 +56730,7 @@ function todayCardHtml(steps, fresh){
     </div>
     ${fresh ? `<p class="tc-first" id="tcFirst">${U.lsFirst}</p>` : ""}
     ${all ? `<div class="tc-done"><span class="goal-ring" style="--pct:100%"><span>${IconSet.svg("check", true)}</span></span><span>${U.lsDone}</span></div>`
-      : adim ? `<span class="tc-go tc-two${adim === 2 ? "" : " rev"}"><button class="btn${adim === 2 ? " primary" : ""}" id="todayAdim">${sit ? escapeAttr(sit.sit) : U.il379Door}</button><button class="btn${adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${next.id}">${adim === 2 ? U.il379Straight : nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button></span>`   /* (v379-BEG) */
+      : adim ? `<span class="tc-go tc-two${adim === 2 ? "" : " rev"}"><button class="btn${adim === 2 ? " primary" : ""}" id="todayAdim">${sit ? escapeAttr(sit.sit) : U.il379Door}</button><button class="btn${adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${adim === 2 ? "read" /* (v492-DIZ) what the button says: a story, not the deck */ : next.id}">${adim === 2 ? U.il379Straight : nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button></span>`   /* (v379-BEG) */
       : next ? `<button class="btn primary tc-go" id="todayGo" data-ls="${next.id}">${nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button>` : ""}
     <ol class="tc-steps">${steps.map((s, i) => `<li><button class="tc-step${s.done ? " done" : ""}${next === s ? " next" : ""}" data-ls="${s.id}"${s.run ? "" : " disabled"}>
       <span class="tc-i">${s.done ? IconSet.svg("check", true) : i + 1}</span><span class="tc-t"><b>${s.label}</b><small>${s.sub}</small></span></button></li>`).join("")}</ol>${adim && !sit ? `<button type="button" class="ac491-quiet" id="todayHide491">${U.ac491Hide}</button>` : ""}
@@ -56959,7 +57083,7 @@ const RuleDay344 = {
     return { ar: x.ar, book: b[1], page: pg ? +pg[1] : null, line: ln ? +ln[1] : null, file: x.cite.split(":")[0], gloss: x.gloss }; },
   lines(g){ return (g.examples || []).map(x => this.bookLine(x)).filter(Boolean); },
   candidates(area, lv){ const gs = this.AREA_GROUPS[area] || [];
-    return Object.keys(GRAMMAR).filter(id => { const g = GRAMMAR[id]; return gs.includes(g.group) && (g.level || 1) <= lv && this.lines(g).length; }).sort(); },
+    return Object.keys(GRAMMAR).filter(id => { const g = GRAMMAR[id]; return gs.includes(g.group) && (lv > 1 || g.group !== "emsile") && (g.level || 1) <= lv && this.lines(g).length; }).sort(); },
   // deterministic for the day: the date seeds the choice; a note shown in the 14 days before today is left out
   pick(dateKey){ const lv = state.myLevel || 0; if (!lv) return null; dateKey = dateKey || todayKey(); const d = this.load();
     const from = dayShift344(dateKey, -14), recent = id => d.seen[id] && d.seen[id] < dateKey && d.seen[id] >= from;
@@ -59926,7 +60050,7 @@ const Door369 = {
     return " cv369 m-" + m; },
   cover(st, m, inner){ const c = this.cls(m); return c ? `<div class="cover${c}">${inner || ""}</div>` : `<div class="cover" style="background-image:url('${coverArt(st)}')">${inner || ""}</div>`; },
   // one name for a screen reader: the title, the level, the length, where the reader stands in it, what kind of access
-  label(st, skel){ const U = ui(), p = [T(st.title) || st.title.ar, `${U.level} ${st.level || 1}`];
+  label(st, skel){ const U = ui(), p = [T(st.title) || st.title.ar, `${U.level} ${st.level || 1}`]; if (st.ser) p.push(T(st.subtitle));
     if (!skel) { const { total, read } = storyStats(st); p.push(U.len368.replace("{n}", total)); if (total && read === total) p.push(U.finishedLbl); else if (read > 0) p.push(U.p366Story.replace("{r}", read).replace("{n}", total));
       if (isNewStory(st)) p.push(U.newBadge); if (st.access === "premium" && !isFreeThisWeek(st)) p.push(accessLabel(st)); }
     return p.join(" · "); },
@@ -59936,7 +60060,7 @@ const Door369 = {
   cv: null, cuts: new Map(), font: "",
   // v491-DSA BEGIN — the titles were measured before the page's own Arabic face was there: measured again once it is, and a drawn card whose cut
   // changed gets its new words (the text of the title alone; its card, its place and its label stay)
-  recut491(){ this.cuts.clear(); this.font = ""; let list = []; try { list = STORIES; } catch (e) { try { list = CATALOG; } catch (x) {} } const by = new Map(list.map(s => [s.id, s])); let n = 0;
+  recut491(){ this.cuts.clear(); this.font = ""; let list = []; try { list = STORIES; } catch (e) { try { list = CATALOG; } catch (x) {} } const by = new Map(Seri492.shelf(list).map(s => [s.id, s])); let n = 0;
     document.querySelectorAll("#story .it368 [data-sid368] .t, #story .it368 [data-story-id] .t").forEach(t => { const c = t.closest("[data-sid368],[data-story-id]"), st = by.get(c.dataset.sid368 || c.dataset.storyId);
       if (!st || !t.firstChild || t.childNodes.length !== 1 || t.firstChild.nodeType !== 3) return; const s = this.cut(st); if (s !== t.textContent) { t.textContent = s; n++; } }); return n; },
   face491(){ try { const f = getComputedStyle(document.documentElement).getPropertyValue("--ar-font"); return Promise.all(["", "700 "].map(w => document.fonts.load(w + "16px " + f, "ق"))).then(() => document.fonts.ready).then(() => this.recut491()).catch(() => 0); } catch (e) { return Promise.resolve(0); } },
@@ -61943,16 +62067,16 @@ const Door368 = {
   lvChip(st){ const U = ui(); return `<span class="chip level">${ladder366(st.level)}<span class="lw368"><span class="lx368">${U.level} </span>${st.level}</span><span class="ln368"> · ${levelName(st)}</span></span>`; },
   // the card's parts: the list card's own (cover, title, summary, the same chips, the bar) + the read mark on the cover and the length
   inner(st, m){ const U = ui(), E = this.E, head = `<div class="t" lang="ar" dir="rtl">${Door369.cut(st)}</div><div class="s">${T(st.subtitle) || T(st.title) || ""}</div>`;
-    if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368">${U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
+    if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
     const { total, read } = storyStats(st), nw = storyNewWords(st, this.have), done = !!total && read === total, part = read > 0 && !done, fw = isFreeThisWeek(st);
     const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>` : "";   // (v377-ART) a story in hand: one mark, the bar (Card377.mark)
     return `${Door369.cover(st, m, Card377.mark(st, read, total) /* (v377-ART) */ + mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
-      `<span class="chip len368">${U.len368.replace("{n}", total)}</span>${done ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
+      `<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", total)}</span>${done || st.ser ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
       `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
       `<div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`; },
   // one card: a level row's is THE story's .lib-card (data-story-id); a shelf row's is a second door to it (.bk368, data-sid368)
   card(st, full, shelf, m){ const lvc = Math.min(4, Math.max(1, st.level || 1)), id = this.E(st.id), cls = (shelf ? "bk368" : "lib-card") + " cd368" + this.size(st) + (this.skel ? " skel" : "");
-    return `<div class="it368" role="listitem"><button type="button" class="${cls}${full ? "" : " ph368"}" ${shelf ? "data-sid368" : "data-story-id"}="${id}" data-lvlc="${lvc}" data-mo="${m || ""}" aria-label="${this.E(Door369.label(st, this.skel || !full))}">${full ? this.inner(st, m) : ""}</button></div>`; },
+    return `<div class="it368" role="listitem"><button type="button" class="${cls}${full ? "" : " ph368"}" ${shelf ? "data-sid368" : "data-story-id"}="${id}" data-lvlc="${lvc}"${st.ser ? ` data-ser492="${st.ser.k}"` : ""} data-mo="${m || ""}" aria-label="${this.E(Door369.label(st, this.skel || !full))}">${full ? this.inner(st, m) : ""}</button></div>`; },
   rowHtml(list, n, shelf, all, lbl){ const U = ui(); let pm = "";   // (v369-D) pm: the picture of the card to the left — its neighbour takes another
     return `<div class="row368" role="list" dir="ltr" aria-label="${this.E(lbl)}">${list.map((st, i) => this.card(st, i < n, shelf, pm = Door369.pick(st, pm))).join("")}` +
       (all ? `<div class="it368 end368" role="listitem"><button type="button" class="more368" data-all368="${all}"><b>${U.lv368All}</b><small>${U.lv368N.replace("{n}", list.length)}</small><span aria-hidden="true">→</span></button></div>` : "") + `</div>`; },
@@ -61960,7 +62084,7 @@ const Door368 = {
     return `<div class="lh368"><h2 class="lt368" id="${id}">${title}</h2>${extra || ""}<span class="lc368">${sub}</span>${all ? `<button type="button" class="all368" data-all368="${all}" aria-describedby="${id}">${U.lv368AllS}<span aria-hidden="true"> ›</span></button>` : ""}</div>`; },
   // the whole door under the filter row: the level sections, then (with the stories in) the shelves and the courses
   build(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
-    const all = skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted(), src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
+    const all = Seri492.shelf(skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted()) /* (v492-DIZ) */, src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
     for (const st of list) { const lv = Math.min(6, Math.max(1, st.level || 1)); if (!byLv.has(lv)) byLv.set(lv, []); byLv.get(lv).push(st); }
@@ -62011,7 +62135,7 @@ const Door368 = {
     set(o); b.addEventListener("click", () => { const on = !c.classList.contains("x368"); set(on); try { if (on) localStorage.setItem(this.TKEY, "1"); else localStorage.removeItem(this.TKEY); } catch (e) {} }); },
   // «see all»'s head: back to the rows, what is listed, and the filter sheet's button
   backBar(){ const U = ui(), o = this.open, row = document.createElement("div"); row.className = "lib-filter lb368r"; row.id = "libFilterRow";
-    const a = activeLibSource(), n = STORIES.filter(st => this.keep(st) && (!a || sourceOf(st) === a)).length, s = o.k === "src" ? LIB_SOURCES.find(x => x.id === o.v) : null;
+    const a = activeLibSource(), n = Seri492.shelf(STORIES).filter(st => this.keep(st) && (!a || sourceOf(st) === a)).length, s = o.k === "src" ? LIB_SOURCES.find(x => x.id === o.v) : null;
     const name = o.k === "lv" ? `${ladder366(o.v)}${U.level} ${o.v} · ${this.E(levelLabel(levelNameOf(o.v)))}` : this.E(s ? U["src" + s.k] : "");
     row.innerHTML = `<button type="button" class="lib-filter-b lb368" id="lb368"><span aria-hidden="true">←</span><span>${o.k === "lv" ? U.lv368Back : U.sh368Back}</span></button>
       <h2 class="lbh368" id="lbh368">${name}<small>${U.lv368N.replace("{n}", n)}</small></h2>
@@ -62027,6 +62151,7 @@ const Door368 = {
     if (t.dataset.all368) { const i = t.dataset.all368.indexOf(":"); this.seeAll(t.dataset.all368.slice(0, i), t.dataset.all368.slice(i + 1)); return; }
     if (t.dataset.co368) { if (t.dataset.co368 === "izhar") Izhar351.open(); else if (t.dataset.co368 === "alfiyya") Alfiyya358.open(); return; }
     const id = t.dataset.storyId || t.dataset.sid368; if (!id) return;
+    if (t.dataset.ser492 && !this.skel) return Seri492.open(t.dataset.ser492);   /* (v492-DIZ) */
     if (this.skel || t.classList.contains("skel")) { PENDING_OPEN = id; showToast(ui().loadingStory); return; }
     const st = STORIES.find(s => s.id === id); if (st) openStory(st); },
   // ← → Home End walk a row's cards (the row follows the focus); a card reached by the keyboard is filled first
@@ -62081,18 +62206,20 @@ const Front491 = {
   // the days' stories: painted, never a recited or a creed text, the nearest levels to the reader's own, turned by the date; a finished or begun one steps back
   // the choice holds for the whole day (KEY: the day, the level, the ids), so a story opened at noon is still today's in the evening
   KEY: "qissa-win491", painted(xs){ const C = SCENES377.c || {}; return xs.filter(st => C[st.id]).concat(xs.filter(st => !C[st.id])); },
-  pick(list){ const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), my = state.myLevel || 1; try { const k = JSON.parse(localStorage.getItem(this.KEY) || "null"); if (k && k.d === day && k.l === my) { const xs = k.i.map(id => list.find(st => st.id === id)).filter(st => st && (SCENES377.s || {})[st.id]); if (xs.length === this.N) return xs; } } catch (e) {}
+  pick(list){ const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), my = state.myLevel || 1; try { const k = JSON.parse(localStorage.getItem(this.KEY) || "null"); if (k && k.d === day && k.l === my) { const xs = k.i.map(id => list.find(st => st.id === id)).filter(st => st && (this.fit(st, my) && (Seri492.ok(st, list) || Seri492.done(st)))); if (xs.length === this.N) return xs; } } catch (e) {}
     const xs = this.choose(list, my, day); try { if (xs.length) localStorage.setItem(this.KEY, JSON.stringify({ d: day, l: my, i: xs.map(st => st.id) })); } catch (e) {} return xs; },
-  choose(list, my, day){ const S = SCENES377.s || {}, P = state.progress || {}, xs = list.filter(st => S[st.id] && !Scene377.QUIET.test(st.id)).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
+  // (v492-DIZ) painted, or from level 3 on, where nothing is painted yet, a short tale of his own level; of a serial only the first part not read; and the tale the first steps are telling is not given away while they run
+  fit(st, my){ return !Scene377.QUIET.test(st.id) && !!((SCENES377.s || {})[st.id] || my > 2 && (st.level || 1) === my && /^(hikaya|akhbar|amthal|tabaqat)$/.test(sourceOf(st) || "") && Seri492.len(st) <= 40); },
+  choose(list, my, day){ const P = state.progress || {}, xs = list.filter(st => this.fit(st, my) && Seri492.ok(st, list) && !(my === 1 && st.id === "al-asad-wa-al-far" && Adim379.open())).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
     let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
     const at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
     return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
   dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; /* by hand: the browser's date words cost 52 ms at 4x CPU on the first call */ return (state.uiLang === "tr" ? "Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi" : "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday").split(",")[new Date(Date.now() + k * 864e5).getDay()]; },
   arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
-  slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id]), name = T(st.title) || st.title.ar;
+  slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id] || SCENES377.s[Seri492.twin(st.id)]), name = T(st.title) || st.title.ar;
     return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
       <button type="button" class="sp491" data-open491="${E(st.id)}" aria-label="${E(U.v491Read + " · " + name)}"><span class="cover${Door369.cls(Door369.pick(st, ""))}"></span>${f ? `<img class="pn491${Pic491.got.has(f) ? " in" : ""}" ${Pic491.got.has(f) ? "src" : "data-pn"}="${f}" width="780" height="390" alt="" decoding="async">` : ""}</button>
-      <div class="sx491"><h3 class="sn491"><span>${E(name)}</span><span lang="ar" dir="rtl">${st.title.ar}</span></h3><p class="ln491" lang="ar" dir="rtl"></p><p class="gl491" role="status">${U.v491Hint}</p>
+      <div class="sx491"><h3 class="sn491${name.length > 27 ? " ln492" : ""}"><span>${E(name)}</span><span lang="ar" dir="rtl">${st.title.ar}</span></h3><p class="ln491" lang="ar" dir="rtl"></p><p class="gl491" role="status">${U.v491Hint}</p>
       <div class="sf491"><button type="button" class="go491" data-open491="${E(st.id)}">${U.v491Read}</button><small>${ladder366(st.level)}${U.level} ${st.level || 1}${n ? " · " + U.len368.replace("{n}", n) : ""}</small></div></div></article>`; },
   html(list){ this.days = this.pick(list); if (!this.days.length) return ""; const U = ui();
     return `<section class="vit491" id="vit491" aria-label="${this.E(U.v491Win)}"><div class="vb491">${this.days.map((st, k) => `<button type="button" class="vt491${k ? "" : " on"}" data-day491="${k}" aria-pressed="${!k}">${this.E(this.dayName(k))}</button>`).join("")}${this.arrows()}</div>
@@ -62114,7 +62241,7 @@ const Front491 = {
       b.innerHTML = `<span class="cc-art${Door369.cls(Door369.pick(st, ""))}" aria-hidden="true">${Pic491.tag(st.id)}</span><span class="cc-title" lang="ar">${st.title.ar}</span><span class="cc-foot"><span class="cc-main"><span class="cc-row"><span class="cc-sub">${E(T(st.title) || "")}</span><span class="cc-count">${s.read}/${s.total} ${U.heroSent340}</span></span><span class="progress cc-bar"><span style="width:${Math.round(100 * s.read / s.total)}%"></span></span></span></span>`; it(b); }
     Pic491.watch(row); },
   // «all»: one level or shelf as a grid of the same cards
-  grid(have){ const src = activeLibSource(), D = Door368, xs = storiesSorted().filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); const ys = state.libSort === "new" || state.libSort === "foryou" ? xs : this.painted(xs); let pm = "";
+  grid(have){ const src = activeLibSource(), D = Door368, xs = Seri492.shelf(storiesSorted()).filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); const ys = state.libSort === "new" || state.libSort === "foryou" ? xs : this.painted(xs); let pm = "";
     storyEl.insertAdjacentHTML("beforeend", `<div class="grid491" role="list" dir="ltr">${ys.map(st => D.card(st, true, false, pm = Door369.pick(st, pm))).join("")}</div>`); Door369.after(); Pic491.watch(storyEl); },
   row(b){ const s = b.closest("section"); return s && s.querySelector(".vr491, .row368"); },
   go(b){ if (b.getAttribute("aria-disabled") === "true") return; const r = this.row(b); if (!r || !r.firstElementChild) return; if (r.classList.contains("row368")) Door368.fillRow(r); const st = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth, n = r.classList.contains("vr491") ? 1 : Math.max(1, Math.floor((r.clientWidth - 2 * parseFloat(getComputedStyle(r).paddingLeft) + 20) / st)); const from = r.to491 != null ? r.to491 : r.scrollLeft; this.slideTo(r, Math.max(0, Math.min(r.scrollWidth - r.clientWidth, from + b.dataset.go491 * n * st))); },
@@ -64066,7 +64193,7 @@ const Place378 = {
     sheetInner.querySelectorAll("[data-pl]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.pl, o = q.opts[i]; if (s.q !== q) return; s.q = null; s.log.push({ q, lv: q.lv, ok: !!(o && o.ok), dk: i < 0 }); this.ask(); }));
     document.getElementById("pl378Skip").addEventListener("click", () => this.leave()); },
   leave(){ const f = this.s && this.s.from; this.s = null; if (f === "onb") { closeSheet(); Onboarding.open(); } else openLevelPicker(); },
-  first(lv){ const xs = STORIES.filter(st => st.level === lv && !storyLocked(st) && !Next378.done(st)); return Next378.best(xs) || STORIES.find(st => st.level === lv && !storyLocked(st)) || null; },
+  first(lv){ const xs = STORIES.filter(st => st.level === lv && !storyLocked(st) && !Next378.done(st) && Seri492.ok(st)); return Next378.best(xs) || STORIES.find(st => st.level === lv && !storyLocked(st)) || null; },
   end(){ const s = this.s, U = ui(), log = s.log, lv = log.length ? this.level(log) : state.myLevel || 1, ok = log.filter(a => a.ok).length, miss = log.filter(a => !a.ok), st = this.first(lv); s.lv = lv;
     sheetInner.classList.toggle("fx376", Fx376.get().fx);
     sheetInner.innerHTML = `<section class="end376 place378" aria-labelledby="pl378T"><div class="e-top378"><h3 id="pl378T" tabindex="-1">${U.pl378End.replace("{l}", lv)}<small>${levelLabel(levelNameOf(lv))}</small></h3></div>
@@ -64213,8 +64340,8 @@ const Css491 = (() => { if (document.getElementById("css491")) return true; cons
 .row491.fits .g-ar { visibility: hidden; } .hub491 .game-pick .row491.fits:not(.open) .g-all, .hub491 .row491.open .g-ar { display: none; }
 .g-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 66vw); gap: var(--s3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * var(--s4)); padding: 2px var(--s4) var(--s1); scroll-padding-inline: var(--s4); } .g-row::-webkit-scrollbar { display: none; }
 .row491.open .g-row { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); overflow: visible; }
-.hub491 .game-pick .g-row > button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: var(--s3); row-gap: var(--s2); min-height: 122px; margin: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); box-shadow: none; text-align: start; font-family: var(--ui-font); scroll-snap-align: start; cursor: pointer; transform: none; overflow: hidden; }
-.hub491 .game-pick .g-row > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } @media (hover: hover) { .hub491 .game-pick .g-row > button:not([disabled]):hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); } }
+.hub491 .game-pick :is(.g-row, .kart492) > button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: var(--s3); row-gap: var(--s2); min-height: 122px; margin: 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); box-shadow: none; text-align: start; font-family: var(--ui-font); scroll-snap-align: start; cursor: pointer; transform: none; overflow: hidden; }
+.hub491 .game-pick :is(.g-row, .kart492) > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } @media (hover: hover) { .hub491 .game-pick :is(.g-row, .kart492) > button:not([disabled]):hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); } }
 .hub491 .game-pick .gi { margin: 0; min-width: 48px; height: 48px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font: 400 1.35rem/1 var(--ar-font); opacity: 1; } .hub491 .game-pick .gi svg { width: 24px; height: 24px; } .hub491 .gi span { line-height: 1.6; white-space: nowrap; }
 .hub491 .game-pick .gt { font: 600 var(--t-md)/1.3 var(--ui-font); display: block; min-width: 0; overflow-wrap: break-word; } .hub491 .game-pick .g-n[hidden] { display: none; }
 .hub491 .game-pick .gd { grid-column: 1 / -1; margin: 0; font: 400 var(--t-sm)/1.5 var(--ui-font); color: var(--ink-soft); } .hub491 .game-pick .gd.fade, .hub491 .game-pick .g-thin { grid-column: 1 / -1; font: 600 var(--s13)/1.45 var(--ui-font); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); margin: 0; }
@@ -64357,7 +64484,7 @@ const Hub491 = {
   /* a tapped card that must wait for the shelf (Part491.tap): the large card says so on itself; on a metered line nothing more would ever come, so the wait
      is an offer: what is needed, how much it is, one button (Rest491's own, and its yes) */
   wait(b){ const U = ui(), thin = BODY341.thin(), hero = this.from, box = sheetInner.querySelector(".hub491"); if (!box) return; this.done(); if (hero && hero.matches(".play491")) { const go = hero.querySelector(".pl-go b"); go.dataset.was = go.textContent; if (!thin) go.textContent = U.oyn491Wait; hero.setAttribute("aria-busy", "true"); }
-    if (!thin) return; const say = b.querySelector(".gd[role]"); if (say) say.textContent = U.oyn491Need; const p = document.createElement("p"); p.className = "need491"; p.setAttribute("role", "status"); p.innerHTML = Rest491.html(U.oyn491Need); (hero || b.closest(".row491")).after(p); p.scrollIntoView({ block: "nearest" });
+    if (!thin) return; const say = (b.closest(".kart492") || b).querySelector(".gd[role]"); if (say) say.textContent = U.oyn491Need; const p = document.createElement("p"); p.className = "need491"; p.setAttribute("role", "status"); p.innerHTML = Rest491.html(U.oyn491Need); (hero || b.closest(".row491")).after(p); p.scrollIntoView({ block: "nearest" });
     p.querySelector("button").addEventListener("click", () => { BODY341.all491(); p.textContent = U.g491Wait; if (say) say.textContent = U.oyn491Wait; if (hero && hero.matches(".play491")) hero.querySelector(".pl-go b").textContent = U.oyn491Wait; }); },
   done(){ sheetInner.querySelectorAll(".need491").forEach(x => x.remove()); const h = sheetInner.querySelector(".play491[aria-busy]"); if (h) { h.removeAttribute("aria-busy"); const go = h.querySelector(".pl-go b"); go.textContent = go.dataset.was; } },
 };
@@ -64366,9 +64493,9 @@ function gamesHub491(){ const U = ui(), nf = fadingWords(3).length;
   const fade = nf ? `<span class="gd fade">${U.fadingHub.replace("{n}", nf)}</span>` : "", step = Ilk379.next491(), reco = Hub491.reco();
   const hero = step ? Hub491.play(step) : Hub491.play(Object.assign({}, reco, { desc: `${reco.what} ${reco.desc}` }));
   const small = (step ? Hub491.small(reco) : Ilk379.hubHtml()) + Like379.hubHtml();
-  const rows = G491.map(([ar, label, cards]) => `<section class="row491${cards.length > 2 ? "" : " two"}"><div class="game-group"><h3><span class="ar" lang="ar">${ar}</span>${U[label]}</h3>${cards.length > 4 ? `<button type="button" class="g-all" aria-expanded="false">${U.gAll.replace("{n}", cards.length)}</button>` : ""}<span class="g-ar"><button type="button" data-go="-1" aria-label="${U.oyn491Prev}">${IconSet.svg("chev")}</button><button type="button" data-go="1" aria-label="${U.oyn491Next}">${IconSet.svg("chev")}</button></span></div>
-      <div class="g-row">${cards.map(r => Hub491.card(r, r[0] === "gMatch" || r[0] === "gCloze" ? fade : "")).join("")}</div></section>`).join("");
-  return `<div class="hub491"><div class="top491${small ? "" : " one"}">${hero}<div class="side491">${hubTaskHtml()}${small}</div></div>${gameScopeBanner()}<div class="game-pick">${rows}</div>${Quest376.html() /* (v376-GAM) */}</div>`; }
+  const rows = G491.map(([ar, label, all]) => [ar, label, Oyun492.here(all, true)]).filter(g => g[2].length).map(([ar, label, cards]) => `<section class="row491${cards.length > 2 ? "" : " two"}"><div class="game-group"><h3><span class="ar" lang="ar">${ar}</span>${U[label]}</h3>${cards.length > 4 ? `<button type="button" class="g-all" aria-expanded="false">${U.gAll.replace("{n}", cards.length)}</button>` : ""}<span class="g-ar"><button type="button" data-go="-1" aria-label="${U.oyn491Prev}">${IconSet.svg("chev")}</button><button type="button" data-go="1" aria-label="${U.oyn491Next}">${IconSet.svg("chev")}</button></span></div>
+      <div class="g-row">${cards.map(r => Oyun492.card(r, r[0] === "gMatch" || r[0] === "gCloze" ? fade : "")).join("")}</div></section>`).join("");
+  return `<div class="hub491"><div class="top491${small ? "" : " one"}">${hero}<div class="side491">${hubTaskHtml()}${small}</div></div>${gameScopeBanner()}<div class="game-pick">${rows}${Oyun492.later()}</div>${Quest376.html() /* (v376-GAM) */}</div>`; }
 /* THE ATÖLYE: the index says of every lab what it is for, in one plain line, and begins with the ones a new learner can use at once. The science a lab
    belongs to (LAB_TOOLS.group, the chip in its head) is untouched; only the shelf of the index is asked here. The rail is the index's own list, so it is not
    drawn over it: inside a lab it is the way back and the search, and on a wide screen the list beside the lab. */
@@ -64615,7 +64742,7 @@ const Scene377 = {
   // the scene of the open story, at the head of its page: the place is made with the title (nothing moves later), the file is asked for after the first sentence is on the screen
   head(){ const app = document.querySelector("header.app"), old = document.getElementById("scn377"), st = CUR, f = st && SCENES377.s ? this.file(SCENES377.s[st.id]) : "";
     app.classList.toggle("has377", !!f); document.body.classList.toggle("pic377", !!f); if (!f) { if (old) old.remove(); return; } if (old && old.dataset.f === f) return; if (old) old.remove();
-    const d = document.createElement("div"); d.id = "scn377"; d.dataset.f = f; d.setAttribute("aria-hidden", "true"); d.className = "scn377" + (Fx376.get().fx ? " fx" : "") + Door369.cls(Door369.pick(st, "")); app.prepend(d);
+    const d = document.createElement("div"); d.id = "scn377"; d.dataset.f = f; d.setAttribute("aria-hidden", "true"); d.className = "scn377" + (chapterCount148(st) > 1 ? " ch492" : "") + (Fx376.get().fx ? " fx" : "") + Door369.cls(Door369.pick(st, "")); app.prepend(d);
     const go = () => { if (!d.isConnected) return; const i = new Image(780, 390); i.alt = ""; i.decoding = "async"; i.onerror = () => i.remove(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(() => d.classList.add("on"))); i.src = f; d.appendChild(i); };
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 0))); },
   // «watch again», in the settings: only where the opening can play
@@ -64624,12 +64751,13 @@ const Scene377 = {
 };
 /* the other texts of the same story (its group): none, no button; one, a button that says its level and goes there, or nothing where it is of the same level; more, one button and the list */
 const Same377 = {
-  chip(st, L){ const U = ui(); if (!L.length || (L.length === 1 && L[0].level === st.level)) return "";
+  chip(st, L){ const U = ui(); const sr = Seri492.BOOK.exec(st.id); if (sr) return `<button class="chip sib" id="ser492" data-ser492="${sr[1]}" aria-haspopup="dialog">${U.dz492Parts} · ${Seri492.num(st).n}/${Seri492.parts(sr[1]).length}</button>`;   /* (v492-DIZ) */
+    if (!L.length || (L.length === 1 && L[0].level === st.level)) return "";
     return L.length === 1 ? `<button class="chip sib" data-sid="${L[0].id}">${U.alsoAt.replace("{l}", `${U.level} ${L[0].level}`)}</button>` : `<button class="chip sib" id="same377Go" aria-haspopup="dialog">${U.same377.replace("{n}", L.length)}</button>`; },
   // the access line of a text whose head would grow a third row (a locked one, one that is free this week, one with other texts); "" otherwise
-  low(st, L){ L = L || STORIES.filter(s => s.group === st.group && s.id !== st.id); const U = ui(), lock = storyLocked(st), free = isFreeThisWeek(st); if (!lock && !free && !this.chip(st, L)) return "";
+  low(st, L){ L = L || Seri492.kin(st); const U = ui(), lock = storyLocked(st), free = isFreeThisWeek(st); if (!lock && !free && !this.chip(st, L)) return "";
     return [accessLabel(st), lock ? U.previewLbl : "", lock && st.chapters.length > 1 ? `${st.chapters.length} ${U.chaptersWord}` : "", free ? `${U.freeWeek} \u00b7 ${U.freeWeekLeft.replace("{n}", daysLeftInRotation())}` : ""].filter(Boolean).join(" \u00b7 "); },
-  bind(row, L){ row.querySelectorAll(".sib").forEach(b => b.addEventListener("click", () => { if (b.id === "same377Go") return this.open(L); const t = STORIES.find(s => s.id === b.dataset.sid); if (t) openStory(t); })); },
+  bind(row, L){ row.querySelectorAll(".sib").forEach(b => b.addEventListener("click", () => { if (b.id === "same377Go") return this.open(L); if (b.id === "ser492") return Seri492.open(b.dataset.ser492, CUR && CUR.id); const t = STORIES.find(s => s.id === b.dataset.sid); if (t) openStory(t); })); },
   open(L){ const U = ui(), E = escapeAttr, by = L.slice().sort((a, b) => a.level - b.level);
     sheetInner.innerHTML = `<h3 class="welcome-h">${E(U.same377H)}</h3><ul class="same377">${by.map(s => { const n = storyStats(s), sub = T(s.subtitle) || T(s.title) || "";
       return `<li><button class="btn" type="button" data-sid="${s.id}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b>${sub ? `<span>${E(sub)}</span>` : ""}<span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></li>`; }).join("")}</ul>`;
