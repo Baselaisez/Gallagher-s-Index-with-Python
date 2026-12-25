@@ -27,7 +27,7 @@ const look = () => { const seen = e => { const r = e.getBoundingClientRect(); if
     }
     // the back key from a word card inside a story
     await p.evaluate(() => { try { closeSheet(); } catch (e) {} const t = document.querySelector('#t351Skip'); if (t) t.click(); openStory(STORIES.find(s => s.level === 1)); }); await Z(900); await p.evaluate(() => { const t = document.querySelector('#t351Skip'); if (t) t.click(); document.querySelector('#story .word').click(); }); await Z(700); const where = () => p.evaluate(() => location.pathname === '/before' ? 'out of the app' : document.querySelector('.sheet.show') ? 'sheet' : document.body.classList.contains('lib-mode') ? 'shelf' : 'story'); r.back = [await where()];
-    for (let i = 0; i < 4 && r.back[r.back.length - 1] !== 'out of the app'; i++) { await p.evaluate(() => { history.back(); }); await Z(900); r.back.push(await where()); }
+    for (let i = 0; i < 4 && r.back[r.back.length - 1] !== 'out of the app'; i++) { await p.evaluate(() => { history.back(); }).catch(() => {}); await Z(1100); r.back.push(await where().catch(() => 'out of the app')); }
     out.push(r); console.log(`${lang}: first right answer after ${r.first} taps, first step finished after ${r.step} taps${r.dead ? ', DEAD END at ' + r.dead : ''}; ${r.before} words read before it; screens: ${r.screens.join(' → ')}; back key: ${r.back.join(' → ')}${errs.length ? '; ERRORS ' + errs.join(' | ').slice(0, 300) : ''}`); await c.close(); }
   } finally { await b.close(); srv.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

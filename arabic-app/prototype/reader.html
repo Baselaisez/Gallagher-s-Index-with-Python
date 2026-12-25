@@ -4047,6 +4047,7 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
   #op491:not(.solo) .o-logo { right: auto; width: var(--col); top: 50%; transform: translateY(-60%); } #op491 .o-ask { right: auto; top: 0; width: var(--col); max-height: none; padding: var(--s5) var(--s6); border-radius: 0; transform: none; opacity: 0; display: grid; align-content: center; } #op491.asking .o-ask { opacity: 1; transition: opacity .3s ease .16s; } #op491.bare .o-logo { left: var(--col); width: auto; right: 0; } }
 @media (min-width: 900px) and (max-height: 640px) { #op491 .o-ask { align-content: start; } }
 @media (max-height: 620px) and (max-width: 899px) { #op491 .o-ask { max-height: calc(100% - 92px); padding-inline: var(--s4); } .ac491-ways > button { min-height: 52px; padding-block: var(--s1); } .o-ask h2 { margin-block: var(--s2); font-size: var(--t-xl); } .ac491-pics { max-width: 17rem; } }
+@media (max-width: 860px) { #story.rows368 .today-card:not(.x368) #todayHide491 { display: none; } #story.rows368 .today-card.x368 #todayHide491 { grid-column: 1 / -1; } }   /* the folded card keeps its one row */
 #todayHide491 { margin-block: 0; font-size: var(--t-md, 14px); font-weight: 400; color: var(--ink-soft); }
 body.op491on { overflow: hidden; } body.op491on #wait374, body.op491on #toast { z-index: 3100; }
 /* the city of the reader's level, behind the library's head: the first child of header.app, the ground's own colour over it wherever words stand */
@@ -7430,7 +7431,7 @@ function openStory(st, resume){
   document.body.classList.remove("lib-mode");
   const back = document.getElementById("backLib");
   back.hidden = STORIES.length < 2;
-  back.textContent = ui().backLib; Tip491.after();   /* (v491-ACL) */
+  back.textContent = ui().backLib;
   const siblings = STORIES.filter(s => s.group === st.group && s.id !== st.id);
   // Every teachable word of this story, counted once \u2014 the chip opens the list.
   // (v372-OOP) counted once per body: the count is kept with the story's chapters and glossary it was read from (a new body, a new count)
@@ -7468,6 +7469,7 @@ function openStory(st, resume){
   closeSheet();
   const at362 = WIN362.at != null ? WIN362.at : resume ? resumeCh362(st) : null, alone371 = WIN362.alone && WIN362.at != null; WIN362.at = null; WIN362.alone = false;
   renderStory({ at: at362, alone: alone371 });   // (v362-S) the window opens at the chapter read next (or the deep link's); (v371-W) a deep link's chapter alone, the window after it a frame later
+  Tip491.after();   /* (v491-ACL) */
   window.scrollTo(0, 0);
   if (resume) resumeScroll();
 }
@@ -63960,7 +63962,8 @@ const Open491 = {
   sharp(){ const d = this.el; if (!this.lamp || d.slow || this.strip.offsetWidth * (window.devicePixelRatio || 1) < 760) return; const im = d.querySelectorAll(".o-strip > img"); d.lit.then(() => (d.still ? [0, 1] : [0, 1, 2, 3, 4, 5]).reduce((p, k) => p.then(() => { if (d.gone) return; const n = new Image(); n.fetchPriority = "low"; n.src = d.F[8 + k]; return n.decode().then(() => { im[k].src = n.src; im[k].className = "in"; }, () => {}); }), Promise.resolve())).catch(() => {}); },
   // the app is ready: the welcome comes up beside the walk. The brand goes first, so that two texts never stand in one place
   ask(){ const d = this.take({ still: !document.getElementById("op491") }); if (!d) return; this.sharp(); const p = document.createElement("section"); p.className = "o-ask"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "ac491H"); d.insertBefore(p, d.querySelector(".o-skip")); this.panel = p;
-    this.hidden = [...document.body.children].filter(e => e !== d && !e.inert && !/^(wait374|toast)$/.test(e.id) && !/^(SCRIPT|STYLE)$/.test(e.tagName)); this.hidden.forEach(e => { e.inert = true; }); this.main(); void p.offsetHeight; d.classList.add("asking"); this.focus(); },
+    this.hidden = [...document.body.children].filter(e => e !== d && !e.inert && !/^(wait374|toast)$/.test(e.id) && !/^(SCRIPT|STYLE)$/.test(e.tagName)); this.hidden.forEach(e => { e.inert = true; }); this.main(); void p.offsetHeight; d.classList.add("asking"); this.focus();
+    setTimeout(() => { try { const s = d.gone ? null : (lessonStory() || {}).st; if (s && s.level === 1) { this.one = s; if (BODY341.slices) BODY341.hurry(s.id); } } catch (e) {} }, 350); },   /* the first easy story (9–14 KB) comes while the question is read */
   focus(){ const h = document.getElementById("ac491H"); if (h) try { h.focus({ preventScroll: true }); } catch (e) {} if (this.panel) this.panel.scrollTop = 0; },
   leave(){ const d = this.el; if (!d) return; this.halt(); this.el = this.panel = null; this.view = ""; d.gone = 1; this.hidden.forEach(e => { e.inert = false; }); this.hidden = []; document.body.classList.remove("op491on"); d.classList.add("bye"); setTimeout(() => d.remove(), 260); if (Back491.later) Back491.later(); },
   key(e){ if (!Open491.el || e.key !== "Escape") return; e.preventDefault(); e.stopImmediatePropagation(); if (!Open491.back()) Open491.el.skip(); },
@@ -63972,8 +63975,8 @@ const Open491 = {
   ways(xs, fs){ return { html: `<div class="ac491-ways">${fs.map((f, i) => `<button type="button" data-w="${i}"><b>${xs[2 * i]}</b><small>${xs[2 * i + 1]}</small>${IconSet.svg("chev", false)}</button>`).join("")}</div>`, bind: () => this.panel.querySelectorAll("[data-w]").forEach(b => { b.onclick = () => fs[+b.dataset.w](); }) }; },
   main(){ const U = ui(), w = this.ways(U.ac491W, [() => this.first(), () => this.story(1), () => this.story(2), () => { this.toCity(3); this.med(); this.focus(); }]); this.draw("main", `<h2 id="ac491H" tabindex="-1">${U.ac491H}</h2>${w.html}<button type="button" class="ac491-quiet" data-ac="teach">${U.ac491Teach}</button>`); w.bind(); this.panel.querySelector("[data-ac=teach]").onclick = () => { this.tea(); this.focus(); }; },
   toCity(lv){ if (this.el) { this.el.held = 1; this.el.classList.add("walk"); this.go((lv - 1) * 260 + 130, 900); } },
-  level(lv){ state.myLevel = lv; localStorage.setItem("qissa-mylevel", String(lv)); state.libSort = "foryou"; localStorage.setItem("qissa-libsort", "foryou"); setTimeout(() => { if (!CUR && !sheet.classList.contains("show")) renderLibrary(); }, 60); },   /* the shelf is drawn after the answer is on the screen */
-  story(lv){ this.toCity(lv); this.level(lv); const l = lessonStory(); this.leave(); if (l) openStory(l.st); },
+  level(lv, quiet){ state.myLevel = lv; localStorage.setItem("qissa-mylevel", String(lv)); state.libSort = "foryou"; localStorage.setItem("qissa-libsort", "foryou"); if (!quiet) setTimeout(() => { if (!CUR && !sheet.classList.contains("show")) renderLibrary(); }, 60); },   /* the shelf is drawn after the answer is on the screen */
+  story(lv){ this.toCity(lv); this.level(lv, true); const s = lv === 1 && this.one || (lessonStory() || {}).st; this.leave(); if (s) openStory(s); },   /* no shelf drawn on the way: «Kütüphane» draws it */
   late(f){ Late374.need(() => { this.leave(); f(); }); },
   med(){ const U = ui(), w = this.ways(U.ac491Med, [() => { this.level(3); this.late(() => openRef("emsile-00-amthila")); }, () => this.late(() => Place378.open("onb")), () => this.story(3)]);
     this.draw("med", `<h2 id="ac491H" tabindex="-1">${U.ac491MedH}</h2>${w.html}<p class="ac491-p" style="margin-top:var(--s4)">${U.ac491Own}</p><div class="ac491-lv">${levelChoices().map(([n, en]) => `<button type="button" data-lv="${n}">${n}<small>${levelLabel(en)}</small></button>`).join("")}</div>`, 1); w.bind(); this.panel.querySelectorAll("[data-lv]").forEach(b => { b.onclick = () => { const n = +b.dataset.lv; this.leave(); setMyLevel(n); }; }); },
@@ -64020,7 +64023,7 @@ const Back491 = {
 const Tip491 = {
   KEY: "qissa-tip491", get(){ try { return localStorage.getItem(this.KEY); } catch (e) { return "1"; } }, put(v){ try { localStorage.setItem(this.KEY, v); } catch (e) {} },
   before(){ if (this.get() === null) this.put(state.lastRead || state.deck.length || Object.keys(state.progress).length || STORIES.length < 2 ? "1" : "0"); },
-  after(){ let p = document.getElementById("tip491"); if (this.get() !== "0" || !CUR) { if (p) p.remove(); return; } if (!p) { p = document.createElement("p"); p.id = "tip491"; storyEl.before(p); } p.className = ""; p.textContent = ui().ac491Tip; },
+  after(){ let p = document.getElementById("tip491"); if (this.get() !== "0" || !CUR) { if (p) p.remove(); return; } const s = storyEl.querySelector(".sentence"); if (!s) return; if (!p) { p = document.createElement("p"); p.id = "tip491"; } s.after(p);   /* under the first sentence: reading comes first */ p.className = ""; p.textContent = ui().ac491Tip; },
   tap(e){ const p = document.getElementById("tip491"); if (p && e.target.closest && e.target.closest("#story .word")) { Tip491.put("1"); p.className = "gone"; } },
 };
 document.addEventListener("click", Tip491.tap, true);
