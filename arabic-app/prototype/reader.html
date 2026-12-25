@@ -6740,7 +6740,7 @@ const Pack375 = {
 };
 /* </pack375> */
 // (v491-DSA) the hosted copy's font files, as its own page names them (none in the one-file page: they are inside it)
-const Files491 = { fonts(){ return [...document.querySelectorAll('link[rel="preload"][as="font"]')].map(l => l.getAttribute("href")); },
+const Files491 = { fonts(){ return [...document.querySelectorAll('meta[name="font492"]')].map(l => l.content); },   /* (v492-HIZ) not preloaded: the code comes first */
   // a story drawn before the face is there keeps the device's face until something is drawn anew (this story, another one, the door): a line that breaks
   // elsewhere would push the text away under the reader's eyes. The face has .3 s to come with the story, which is how it comes from a cache or a page in one file.
   there(){ if (this.in) return true; try { const f = getComputedStyle(document.documentElement).getPropertyValue("--ar-font").split(",")[0]; this.in = ["", "700 "].every(w => document.fonts.check(w + "16px " + f, "ق")); } catch (e) { this.in = true; } return this.in; },
@@ -6791,7 +6791,7 @@ const BODY341 = {
   parse492(st, b){ if (storyParsed148(st, "chapters")) return true; let J = this.j492; try { if (!J || J.st !== st) { const P = this.src492.get(st.id), g = P && P.each(st.id); if (!g) { void st.chapters; return true; } J = this.j492 = { st, g, out: [] }; }
       for (const t0 = performance.now();;) { const n = J.g.next(); if (n.done) break; J.out.push(JSON.parse(n.value)); if (performance.now() - t0 > b) return false; }
       this.j492 = null; st.chapters = J.out; (window.__parsed148 = window.__parsed148 || []).push(st.id + ":chapters"); } catch (e) { this.j492 = null; void st.chapters; } return true; },
-  packGone(){ this.packs--; if (!this.packs && this.missing && !this.missing.size && this.slices.every((x, i) => this.state[i] === 2)) this.base375 = null; },   // every story is built: the base goes too
+  packGone(){ this.packs--; if (!this.packs && this.missing && !this.missing.size && this.slices.every((x, i) => this.state[i] === 2)) { this.base375 = null; this.src492.clear(); } },   // every story is built: the base goes too
   async pack(u, base){ const t = await Pack375.get(u), b = base ? await (this.base375 || (this.base375 = Pack375.get(base).then(x => Pack375.base(x)).catch(e => { this.base375 = null; throw e; }))) : null; this.packs++; this.arrivePack(Pack375.open(t, b)); },
   got(p, end){ this.inflight++; p.then(() => { this.inflight--; end(true); Late374.net(true); this.pump(); }, () => { this.inflight--; end(false); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); }); },
   // the story the reader waits for: true while its file is on the way. Its own small file — unless its pack is in the offline cache already, or the small

@@ -270,7 +270,7 @@ def appfile(text):
 late_names=[]
 if CODESPLIT:
     app=split492[0]   # (v492-HIZ) split above, before the core slice was written
-    for k,x in enumerate(split492[1:]): late_names.append(appfile(("\n".join(LATE492)+"\n" if not k else "")+minify(x)))
+    for k,x in enumerate(split492[1:]): y=minify(x); c=y.find("*/")+2 if y.startswith("/*!") else 0; late_names.append(appfile(y[:c]+("\n"+"\n".join(LATE492)+"\n" if not k and LATE492 else "")+y[c:]))   # (the rights line stays the first)
 appname=appfile(minify(app))
 data_names=list(names)
 # (v492-HIZ) what each file weighs on the line, in KB: the waiting pill counts these (Late374.sum492); raw: the code files' bytes as the browser reads them
@@ -312,7 +312,8 @@ if os.environ.get("QISSA_FONT_INLINE")!="1":
     a=page.find("/*ARFONT491[*/"); z=page.find("/*]ARFONT491*/")
     if 0<=a<z:
         page=page[:a]+re.sub(r'(@font-face\{font-family:"([^"]+)";font-style:normal;font-weight:(\d+);[^{}]*?url\()data:font/woff2;base64,([A-Za-z0-9+/=]+)(\))',fontfile,page[a:z])+page[z:]
-        page=page.replace('<link rel="manifest"',"".join('<link rel="preload" as="font" type="font/woff2" crossorigin href="'+n+'">\n' for n in fonts)+'<link rel="manifest"',1)
+        # (v492-HIZ) named, not preloaded: 104 KB of faces ran beside the code the first card needs (1.6 Mbps: that card 0.4 s later). The style sheet asks for them when the first card is laid out; nothing moves when they come (layout shift 0.005 as before)
+        page=page.replace('<link rel="manifest"',"".join('<meta name="font492" content="'+n+'">\n' for n in fonts)+'<link rel="manifest"',1)
 # v491-DSA END
 # (v374-WEB) the hosted page without its stylesheets' comments (the design's notes: a sixth of the page's gzip); the rules are untouched
 if CODESPLIT:

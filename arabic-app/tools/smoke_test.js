@@ -29171,7 +29171,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.texts < 5000 || r.hits < 20000) bad.push('too few read: ' + JSON.stringify(r)); bad.push(...r.bad); if (bad.length) throw new Error(bad.slice(0, 5).join(' | '));
   });
   await check('v492-HIZ — the word card\'s indexes in slices are the ones a single walk makes: the shelf\'s word counts by lexeme and by lemma built with no budget at all equal those of one step, in the same order, with a pause inside the longest story', async () => {
-    const r = await page.evaluate(() => { const R = RootFinder, keep = [R._lf333, R._lf333For, R._lm335, R._lm335For], J = m => JSON.stringify([...m]); try { R.lexFreqStep341(1e9); const a = [J(R.lexFreq333()), J(R._lm335)]; R._lf333 = null; R._lfP341 = null; let n = 0, inside = 0; while (!R.lexFreqStep341(0)) { n++; if (R._lfP341 && R._lfP341.c) inside++; if (n > 1e5) break; }
+    const r = await page.evaluate(() => { const R = RootFinder, keep = [R._lf333, R._lf333For, R._lm335, R._lm335For], J = m => JSON.stringify([...m]); try { R.lexFreqStep341(1e9); const a = [J(R.lexFreq333()), J(R._lm335)]; R._lf333 = null; R._lfP341 = null; let n = 0, inside = 0; while (!R.lexFreqStep341(1e-6)) { n++; if (R._lfP341 && R._lfP341.c) inside++; if (n > 1e5) break; }
         return { n, inside, same: J(R._lf333) === a[0] && J(R._lm335) === a[1], size: R._lf333.size, need: Late374.NEED492.every(k => typeof Warm341.PIECES343[k] === 'function') }; } finally { if (keep[0]) [R._lf333, R._lf333For, R._lm335, R._lm335For] = keep; } });
     if (!r.same || r.size < 1000 || r.inside < 200 || !r.need) throw new Error(JSON.stringify(r));
   });
