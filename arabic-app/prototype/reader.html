@@ -4131,6 +4131,7 @@ body.lib-mode.rows369 header.app > * { position: relative; z-index: 1; }
 body.lib-mode.rows369 header.app > :is(.eyebrow, h1.story-title) { color: var(--hero-ink); }
 body.lib-mode.rows369 header.app > h1.story-title { font-family: var(--ui-font); font-weight: 700; letter-spacing: -.02em; }   /* interface words are in the interface's face on every device (DESIGN.md): the reading serif fell back to whatever serif the device had */
 body.lib-mode.rows369 header.app .door-b { background: var(--hero-soft); border-color: transparent; color: var(--hero-ink); }
+body.lib-mode.rows369 header.app.lit491 .door-b { background: color-mix(in srgb, var(--hero-ink) 16%, var(--hero)); }   /* solid: the city stands behind it */
 body.lib-mode.rows369 header.app .door-streak svg { color: var(--hero-ac); }
 body.lib-mode.rows369 header.app .chip { color: var(--hero-ink); border-color: var(--hero-soft); background: none; }
 /* the shop window */
@@ -4327,7 +4328,7 @@ body.op491on { overflow: hidden; } body.op491on #wait374, body.op491on #toast { 
 /* once after the update: the opening offered to a reader who came before it */
 #see491 { position: fixed; z-index: 40; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); box-sizing: border-box; width: min(100% - 1.5rem, 30rem); display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); box-shadow: 0 8px 28px rgba(8, 24, 26, .28); }
 #see491 img { display: block; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; } #see491 p { margin: 0 0 var(--s1); font: 400 var(--t-md)/1.35 var(--ui-font); } #see491 .btn { min-height: var(--tap); padding-inline: var(--s4); } #see491 .x491 { align-self: start; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font: 400 1.5rem/1 var(--ui-font); cursor: pointer; }
-body:not(.lib-mode) #see491, body.sheet-open347 #see491, body.op491on #see491 { display: none; } @media (min-width: 861px) { #see491 { left: auto; right: 24px; bottom: 24px; transform: none; } }
+body:not(.lib-mode) #see491, body.sheet-open347 #see491, body.op491on #see491 { display: none; } @media (max-height: 700px) { #see491 { display: none; } }   /* a short screen: it would lie on «read the story» */ @media (min-width: 861px) { #see491 { left: auto; right: 24px; bottom: 24px; transform: none; } }
 /* the one line of the first story ever opened */
 #tip491 { margin: var(--s3) 0; padding: var(--s3) var(--s4); border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); color: var(--ink); font: 600 1rem/1.45 var(--ui-font); } #tip491.gone { visibility: hidden; } body.lib-mode #tip491 { display: none; }
 /* the head's own ground and ink, the values the new library gives it (NOTE-gor-to-all): where gor491 is merged this small block goes out */
@@ -61968,7 +61969,7 @@ const Door368 = {
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
     for (const st of list) { const lv = Math.min(6, Math.max(1, st.level || 1)); if (!byLv.has(lv)) byLv.set(lv, []); byLv.get(lv).push(st); }
-    if (skel || !LIB_SORTS[state.libSort] || state.libSort === "level") for (const k of byLv.keys()) byLv.set(k, Front491.painted(byLv.get(k)));   // (v491-GOR) by level: the painted stories stand first among equals
+    if (skel || !LIB_SORTS[state.libSort] || state.libSort === "level" || state.libSort === "foryou" && !state.deck.length && !Object.keys(state.progress).length) for (const k of byLv.keys()) byLv.set(k, Front491.painted(byLv.get(k)));   // (v491-GOR) by level: the painted stories stand first among equals; so too for whoever has read nothing yet: «for you» knows nothing of him
     const lvs = [...byLv.keys()].sort((a, b) => (b === my) - (a === my) || a - b);   // (v491-GOR) the reader's own level stands first; no landing scrolls past the window
     let h = "";
     lvs.forEach((lv, k) => { const xs = byLv.get(lv), near = k < 3 || (my && (lv === my || lv === my + 1)), n = sync ? xs.length : near ? (wide ? xs.length : Door369.first()) : 0;
