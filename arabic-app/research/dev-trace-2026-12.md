@@ -2885,3 +2885,92 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **The owner:** nothing new since ~21:28 UTC («You can stop at 06.00 morning İstanbul time…»). Wind-down from 02:22, end at 03:00 UTC.
 
 **Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.
+
+## 2026-12-25 02:22 UTC — v490 is green on GitHub; the fast doors are built; the two Emsile tales are written but not green
+
+**Running**
+- The whole suite without the speed pass on branch tmp/v491 (9921e2fe = the fast doors + v490; worktree q-fst491, scratch `v491`, logs `logsA`): first shard 42 checks, 0 failures; the rest has no verdict yet.
+- v491 wave 1 (`w3flvddxi`, 3 of 8 agents reported, nothing merged): spd491 a127a756 (v490 merged in, proofs run again), dsa491 c7744632 (4 files not committed, its job waits), sta491 83cb64ad (6 files not committed), mod491 e16d0fa3 (done, waits for its review), eng491 59818be1 (object 345/433, pair 501/538, joined word 145/145, certain wrong 0 and 2).
+- Plan of the live faults and the new look (`wvtmiyyoz`, scratch `live491`, 2 of 5 reported): three drafts drawn, the judge has not chosen.
+
+**Since the last entry**
+- 00:48 the bundle of v490 with the new split list: launch test all green (core 218 KB of 260, before the first card 430 of 480; v489 233 and 444); update v489 → v490: 7 files, 8.5 MB. The three update failures were the test's (5338ffad).
+- 00:40 task fst491 started (one engineer, worktree q-fst491 from the merged q-hom381, base 7d88f343): remedies 1, 2, 5, 7, 10 of the speed diagnosis (live491/diag-speed.json). Cause found: all doors wait for all 265 stories (10 s at 8 Mbps, 30 s at 3); the trial patch gave 0.45 and 3 s.
+- 00:49 rehearsal of GitHub's steps on a fresh clone started (int377/v490/rehearse.sh).
+- 01:05 the whole suite without the speed pass on 7d88f343, the shelf shared between checks: 809 of 809. Against the unshared run of 24 Dec: 29 of 29 shelf sums equal, no check lost its verdict (the two redraw races now pass). After it only the split list and the launch test changed (5338ffad), both tested on their own.
+- 00:55 rehearsal on a fresh clone: 303 + 90 unit tests, the deploy's build step, 387 files equal to the local bundle.
+- 01:06 v490 PUSHED: baa97b86. GitHub runs 51699045221 and 51699048899.
+- speed checks: 38 of them were not run again as a whole after bffef6c8; the last whole speed pass had 4 of 39 red (v341, v343, v362, v367), judged above.
+- 01:2x workflow v492-ustadh ended (9 agents): plan in scratch r492/result.json, one brief a task r492/task-*.md; wave 1 drs491, emb491, ust491, anl491, ilk491; wave 2 ems492, bin492, sor492, hoc492, dil492. Shown to the owner with three drawings and five questions (which hoca, old print of Emsile/Bina, server, watching 3-5 beginners, the third button «Dersler»). No learner and no hoca has seen it.
+- 01:25 task emb491 started (one author-engineer, worktree q-emb491 from the merged q-noterep380, base baa97b86): two tales and the first sittings.
+- 01:28 `shelf377.js --test` passed: shared and fresh shelf say the same, planted changes are seen. Task sui377 is proven.
+- 01:30–01:36 the queue gave way: a job of eng491 had waited three hours (v490 held both places). Extra places were opened while memory was free; checks run in that window ran under load 5–17.
+- ~02:05 GitHub on baa97b86: both runs green (51699045221, 51699048899). **v490 is green**; the owner has the deploy table (source_ref baa97b86, protocol ftps). It does not mend his complaints of 24 Dec (slow doors, unseen paintings, opening, small type); told to him.
+- 02:0x fst491 finished (ae2aebce, 2ab8727d, 23dc2e5b, d5bba4eb, 349d1913, 407e320b, a7231521): at 8 Mbps Games opens in 0.4–0.6 s instead of 10; deck, progress, search 0.15–0.29 s. One run per figure at load 3–9, before the last repairs. The full word card still waits 10.5 s. The paired speed run of the final code never got a place.
+- 02:09 branch tmp/v491 = fst491 + v490 (9921e2fe); the whole suite without the speed pass started on it, no result yet.
+- 02:16 emb491 finished (e385316b, e9ea5ad3, 2ad15907, 8e7038fb): two animal tales, five Emsile sittings and one Bina sitting, 46 questions, marked pending-scholarly-review, hoca's sheet written. NOT green: 2 of 316 unit tests red (page records do not know the new tales yet), never opened in a browser, no smoke check run. Doubt: the new word «قِطّ» may change the reading of bare «قط».
+- 02:19 three drafts of the new look (vitrin, yol, sakin) shown to the owner side by side; the judge of workflow v491-live-faults has not reported.
+- wave 1 of v491 (nothing merged): spd491 a127a756, dsa491 c7744632 (4 files open), sta491 83cb64ad (6 files open), mod491 e16d0fa3 done, eng491 59818be1; 3 of 8 agents reported.
+
+**The owner**
+- No new message since the last entry. His words of 24 Dec stand: the work stops at 06:00 Istanbul (03:00 UTC). From this entry on nothing new is started; what is green may be pushed, the rest stays committed on its branches.
+
+**Waiting on people**
+- The owner: the deploy of v490; which of the three drafts he likes; the five questions of the lessons plan; the Colab results (25 Dec).
+- A hoca: the sheet of the two tales and six sittings, and the older sheets.
+
+## 2026-12-25 02:54 UTC — the night is closed at the owner's hour: v490 green, v491 not pushed (one check red once)
+
+**v491, first part (tmp/v491, 9921e2fe: the fast doors + v490): NOT green, not pushed**
+- The whole suite without the speed pass: 812 of 813. Red: «v376-GAM — which step went wrong», 22 of 32 wrong answers showed the five steps, the floor is 0.7 (22.4). No planted fault inside («bad» empty).
+- Alone it passed 7 of 7 on the new branch and 5 of 5 on v490. The share itself, 7 runs each with a temporary copy of the test (deleted): new branch 184/249 = 0.739, lowest 0.610; v490 198/252 = 0.786, lowest 0.722. So a chance draw is not proven: the few stories a round now reads may give more questions without a certain step. The floor is not touched. To look at: which questions show no step, and in which stories.
+- Owed besides: the speed pass, the paired speed run of the final code, the update from a live build, the stamp.
+
+**Stopped at 02:51 by the main conversation, for the owner's hour (03:00 UTC)**
+- Workflow `w3flvddxi` (wave 1, 3 of 8 agents had reported) and `wvtmiyyoz` (new look, 3 of 5 reported; the judge had not chosen). Their waiting jobs were stopped by process id.
+- Open files were committed as «wip», unproven: spd491 3d998290, dsa491 cfc813b4, sta491 e4eb284c, eng491 65cf7ad3 (its job was in the middle of its smoke checks). Done and unreviewed: mod491 e16d0fa3. Not green: emb491 8e7038fb (2 of 316 unit tests; no browser look).
+- All of these branches exist on this machine only.
+
+**Next, in this order**
+1. The red check above, then the speed pass; then tmp/v491 can carry the rest.
+2. Merge spd491, dsa491, sta491, mod491, eng491 one by one with their owed checks; read mod491's figures again.
+3. emb491: the two page records, the probe in the browser, the bare «قط», the smoke checks that count stories.
+4. The new look: the judge's choice (or the owner's), then the build: paintings on the cards, the type scale with «Yazı boyu», the wide layout with sideways rows, the opening.
+5. ust491 part 0, drs491, anl491, ilk491 (briefs in scratch `r492`). The full word card's 10.5 s wait.
+6. The Colab results when they come (`tools/llm/edu_intake.py` of mod491).
+7. The 47 original paintings (128 MB, scratch only) need a durable place.
+
+**Told to the owner**: v490 may go live (baa97b86, ftps); three drafts of the look; the lessons plan with five questions.
+
+## 2026-12-25 06:23 UTC — the owner says go on: seven branches pushed, all merged into one v491, five new tasks started
+
+**Running**
+- Refit of the merged tree tmp/v491 (81f6edce, worktree q-fst491, scratch `v491`, `refit.sh`), then push to the branch v491 for the whole suite on GitHub.
+- Second wave (scratch `r493` for the sheets): gor491 c594e3b1 (47 paintings cut for the cards, 647 KB, shown on the cards with the translated title; first commit), ust491 316607d2 (part 0: the ladder names a governor only where the line names one), acl491, oyn491 and drs491 have read their sheets, no commit yet.
+- GitHub: spd491 **green** (51736953136). v491 (9921e2fe), mod491, eng491 still running. Red: sta491 and emb491 at the unit tests (page records), dsa491 at «reader.html, catalog.json and page_data.lock.json are up to date».
+
+**Since the last entry**
+- 06:05 the owner: «Yes, push the branches no backup but reel and go on with v491». Read as: push them as real working branches, and go on. 06:07 pushed: v491 9921e2fe, spd491 3d998290, dsa491 cfc813b4, sta491 e4eb284c, mod491 e16d0fa3, eng491 65cf7ad3, emb491 8e7038fb. Checked first: no exam sentence, no key, no mail address in their added lines. GitHub runs the suite on each; sta491, dsa491, emb491 red so far (as single branches their page records were not made again; dsa491's reason not read).
+- 06:08–06:10 all seven merged into tmp/v491 (81f6edce, 276 stories). Conflicts by hand: the pool's constructor (sta) with the named chapters (fst), the verb index's walk (fst) with the frozen counts (sta), one double of the tanwin rule dropped (eng had it in asl.py). Unit tests 321 of 323; the two page records are being made again.
+- 06:14 second wave started from 81f6edce, five agents: gor491 (library, paintings, type, wide screen), acl491 (opening, first minute), oyn491 (Games and Atölye as pages; first the red check), drs491 (Dersler), ust491 (Kissa Ustadi). Sheets in scratch r493. The working choice of the look (Vitrin, Yol for the opening) is mine; the owner has not chosen.
+
+**Waiting on people**
+- The owner: the deploy of v490; the choice of the look; the five questions of the lessons plan; the Colab results.
+- A hoca: the sheets.
+## 2026-12-25 08:27 UTC — v491: fourteen red checks mended and pushed; five agents still at work; the owner asks for a brainstorm of ideas only
+
+- 06:52 refit of the merged tree done. Two unit tests were red: the Python twin asked the lexicon about «غائبة» where the page had already turned the word away (order of two conditions put as the page has it), and the rule khabar-jarr had its only example in the sampled shelf, which eleven new stories moved (a probe sentence added). 06:57: 323 of 323.
+- oyn491 found the cause of «which step went wrong»: not chance alone. The duel never showed a step (0 of 232 misses), and rounds drew words whose own line does not settle the question. After 95939b03, 40 plays at level 3: mean 79.4 → 99.9 %, worst 61 → 97 %; floor untouched. Merged into v491.
+- «the first question asks for a few stories» was red 3 of 8 times on the merged tree. Two causes, both in the app: the pause game built the whole lexicon (about 200 stories) when a round met a three-letter word like «شيئا»; the diminutive list lost «دنيا» when «الدنيا» came first. Mended (dea0f59f); 10 of 10 after. I had first loosened the test's match for the second one, saw that the test was right, took the change back and mended the game.
+- 07:07 pushed to the branch v491: dea0f59f (whole suite on GitHub). The speed pass and the launch test have not been run on it.
+- about 07:12 the owner: «Brainstorm when this tasks ended. Do not apply just ideas, look what to do for levelling up. I will make v491 live». Read as: (1) after the five running tasks end, a deep brainstorm, IDEAS ONLY, nothing built from it before he chooses; (2) he skips v490 on the site and deploys v491, so v491 must be green with its deploy table first. Ultracode is on again, so the brainstorm may run as a workflow.
+- GitHub's run on dea0f59f (07:20): 14 red checks. Causes and mends: v491's new rules called «مَا» only «مَا», not «مَا الْحِجَازِيَّةِ»; the second khabar was claimed for two words with «ال» («الْغَفُورُ الْوَدُودُ», where a naʿt is as good); one rule id stood twice (now istifham-mubtada); a function other code reads was hidden by a wrapper; «قِطٌّ» (a cat) was read as «قَطُّ» (never) in seven places; «أَيْضًا» was called an object; the order audit's count moved because of the two Emsile tales (proof: without them it audits 3468/1322/1 as before; my first «proof» was worthless, the engine had kept its earlier audit); three contradictions of the two tales judged as the engine's error (research/story-audit-triage-delta-emb491.json) and one more («جَارَهُ» read as a verb).
+- Line comparison of v490 and v491, 9,557 shared sentences: 600 lines changed; against the authored iʿrāb 335 nearer, 73 farther, 192 neither. Many of the 73 are old authored lines that are themselves doubtful; the true faults were guarded. The comparison also found what no check had: built words (أَنْتَ، مَا، مَنْ) had been called «اسْمٌ، مَرْفُوعٌ». Mended.
+- Hidden doers found: v490 90.3 %, v491 before the mend 89.5 % (under its floor of 90), after 91.1 %.
+- One of my own guards silenced a right rule for words typed bare (maful-wears); a unit test caught it; the guard now holds for written endings only. 323 of 323 unit tests.
+- 08:17 pushed 65ddf938 to the branch v491; the whole suite runs on GitHub.
+- Seven old worktrees of mine, all merged, removed for disk room; their branches are kept.
+- Second line comparison, on the mended page: 838 lines changed against v490 (the composer now also writes the seat of built words); 368 nearer to the authored iʿrāb, 59 farther, 411 neither. The 59 were listed, not all mended: «وَتَنْوِينُ» read as a verb in al-Kāfiya 44, a relative «مَا» called an object where the line only names its ṣila, «فَرِيضَةٌ» called the doer of «طَلَبَ الْعِلْمِ».
+- Running (scratch folder = the name): gor491 6f8db5e8 (paintings, type sizes, wide screen; notes written) · acl491 63fb7be7 (opening and first minute; first story as early as before, core 228 KB) · oyn491 4175e7b2 (Games and Atölye as full pages) · drs491 45a02a6a (Dersler; 15 of 15 checks; the speed reds v341, v343, v350, v354 traced to the model not refitted) · ust491 7f9d81f9 (Kıssa Üstâdı, stage one; word card in plain words at levels 1–2). None merged yet. A dry merge shows 1–3 clashing places between any two of them.
+- On GitHub: the whole suite on 65ddf938 (branch v491), no result yet at 08:26.
+- Waiting on the owner: the look, the five lesson decisions, `edu2_sonuc.zip`, the hoca's answers; the deploy of v491 waits for green, the merge of the five and a refit.
