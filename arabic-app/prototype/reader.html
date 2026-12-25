@@ -9755,7 +9755,7 @@ function showSheet(){
   /* (v366-D) a sheet opened from closed starts at its top: it kept the last sheet's scroll, so a new sheet's head (and the Atölye's rail)
      opened under the close bar. Only when nothing scrolled it since it closed (a caller that places it first keeps its place). */
   if (!sheet.classList.contains("show") && sheet.dataset.y366 != null) { const y = +sheet.dataset.y366; if (sheet.scrollTop === y || sheet.scrollTop === sheet.scrollHeight - sheet.clientHeight) sheet.scrollTop = 0; delete sheet.dataset.y366; }
-  if (!sheet.classList.contains("show")) { sheet.classList.remove("page491"); sheet.setAttribute("aria-label", ui().sheet491); }   /* (v491-OYN) the last place's page */
+  if (!sheet.classList.contains("show")) { sheet.setAttribute("aria-label", ui().sheet491); if (sheet.classList.contains("page491")) { sheet.style.transition = "none"; sheet.classList.remove("page491"); void sheet.offsetWidth; sheet.style.transition = ""; } }   /* (v491-OYN) the last place's page: put below without a move, or the sheet would slide in from the side */
   sheet.classList.add("show"); scrim.classList.add("show"); document.body.classList.add("sheet-open347");
   const x = document.getElementById("sheetClose"); if (x) { const c = ui().close340 || "Close"; x.setAttribute("aria-label", c); x.title = c; }
   if (!sheet.contains(ae) && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { try { sheet.focus({ preventScroll: true }); } catch (e) {} }
