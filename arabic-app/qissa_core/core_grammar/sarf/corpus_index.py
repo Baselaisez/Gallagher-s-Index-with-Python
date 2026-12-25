@@ -48,7 +48,7 @@ from ..nahw.oracle import GateOracle
 from ..nahw.text import js_str, nfc, strip_ar
 from .bab import attested
 from .paradigm import Cell, Paradigm
-from .shelf_age import by_arrival
+from .shelf_age import by_arrival, told, vote
 from .written_word import MARK, NOT_MARK, WrittenWord, letters_of, rx
 
 _HEAD = re.compile("[()\\s\ufeff،]")
@@ -156,12 +156,21 @@ class ShelfWeight:
                     lex = tok.get("lex")
                     if lex:
                         here[lex] = here.get(lex, 0) + 1
-        for lex, n in here.items():
+        share = vote(story)
+        for lex, times in here.items():
+            n = times * share
             self.lexemes[lex] = self.lexemes.get(lex, 0) + n
             e = glossary.get(lex)
             if e and e.get("lemma"):
                 k = _head(e["lemma"])
                 self.lemmas[k] = self.lemmas.get(k, 0) + n
+
+    def settle(self) -> "ShelfWeight":
+        """(v491) the last story is counted: a later story's share goes where an older story has the word (``shelf_age.told``)."""
+        for counts in (self.lexemes, self.lemmas):
+            for k, n in counts.items():
+                counts[k] = told(n)
+        return self
 
     def of(self, entry: VerbEntry) -> int:
         return self.lexemes.get(entry.lex, 0)
@@ -610,13 +619,15 @@ class VerbIndex:
         weight, found, times, glosses = ShelfWeight(), {}, {}, {}      # type: ignore[var-annotated]
         for st in stories:
             weight.add_story(st)
+            share = vote(st)
             glossary = st.get("glossary") or {}
             for lex, m in (st.get("morph") or {}).items():
                 e = glossary.get(lex)
                 if e and e.get("gloss"):
                     glosses.setdefault((lex, e.get("lemma")), []).append(e["gloss"])
-                times[lex] = times.get(lex, 0) + 1
-                if times[lex] > 1 or not e or not e.get("root"):
+                first = lex not in times
+                times[lex] = times.get(lex, 0) + share
+                if not first or not e or not e.get("root"):
                     continue
                 form = e.get("form")
                 if not form:                                           # (wave 129) the morphology recites the form the glossary left out
@@ -624,9 +635,9 @@ class VerbIndex:
                     form = at.form if at else None
                 found[lex] = VerbEntry(lex, e["root"], e.get("lemma"), form, m.get("bab") or None, e.get("gloss"), Paradigm(m))
         for lex, v in found.items():
-            v.stories = times[lex]
+            v.stories = told(times[lex])
             v.gloss = order.gloss(v.gloss, glosses[lex, v.lemma]) if (lex, v.lemma) in glosses else v.gloss
-        ix = cls(list(found.values()), weight, nouns, order)
+        ix = cls(list(found.values()), weight.settle(), nouns, order)
         ix._ledger_of = lambda: TransitivityLedger.from_stories(stories, ix.root_of)
         return ix
 

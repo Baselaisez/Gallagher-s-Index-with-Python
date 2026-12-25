@@ -569,6 +569,17 @@ class Kalima376:
         if len(f) >= 3 and b.endswith(f) and re.fullmatch("[وف]?[لس]?", b[:len(b) - len(f)]):
             r["enc"] = None
 
+    def tanwin_alif(self, r: Row, x: Fact) -> None:
+        """«دِرْهَمًا، حُكْمًا» in bare letters: «هما / كما» at the end is the last radical with the alif of the tanwīn, where the stem alone is no word and the word less its alif is one."""
+        if r.get("enc") not in ("هما", "كما") or x.k != "noun" or r.get("lemma") or r.get("gloss"):
+            return
+        h = x.b[:-1]
+        n = next((n for n in (self.q.ask("lex", g) for g in (h, sub1("^[وف]", "", h)) if len(g) > 2) if n), None)
+        lem = letters(re.split("[()\\s]", str((n or {}).get("lemma") or ""))[0])
+        if not n or t("verb|part|pron", str(n.get("pos") or "")) or lem not in (h, sub1("^[وف](?=[ء-ي]{4})", "", h)):
+            return
+        r.update(enc=None, lemma=n["lemma"], gloss=n.get("gloss") or r.get("gloss"))
+
     @staticmethod
     def clash(w: str, r: Row) -> bool:
         """The noun the lexicon gives is written with other vowels than the word bears («صَرَّفْنَا» is no «صَرْف»)."""
@@ -622,6 +633,7 @@ class Kalima376:
             if len(x.w) < 3:
                 continue
             self.own(r, R, i)
+            self.tanwin_alif(r, x)
             s = Sitta.at(x, self)
             if s:
                 Sitta.take(r, s)

@@ -23,7 +23,7 @@ from uyun380_common import _k, _ns, ROOT, VK
 
 SLUGS491 = tuple(json.loads((ROOT / "research/stories491.json").read_text(encoding="utf-8"))["slugs"])
 _k.SLUGS376 = tuple(sorted(set(_k.SLUGS376) | set(SLUGS491))); _ns["SLUGS376"] = _k.SLUGS376
-_k.PUBLISHED = "2026-12-24"
+_k.PUBLISHED = "2026-12-25"
 
 VK.update({
  "ptum": ("فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِضَمِيرِ الرَّفْعِ الْمُتَحَرِّكِ، وَتُمْ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلٍ",

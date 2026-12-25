@@ -8,7 +8,7 @@ import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fiqh376_common as _k
 from fiqh376_common import *
-_k.PUBLISHED = "2026-12-24"
+_k.PUBLISHED = "2026-12-25"
 
 SLUG = "kitab-al-salat-al-marid"
 MR = ("الْمَرِيضِ", "the sick man", "hasta"); SH = ("الصَّحِيحِ", "the healthy man", "sağlam kimse"); PRY = ("الصَّلَاةِ", "the prayer", "namaz"); MN = ("«مَنْ»", "«whoever»", "«men»"); FV = ("خَمْسِ الصَّلَوَاتِ", "the five prayers", "beş vakit"); TH = ("«شَيْئًا»", "«a thing»", "«şey'en»")

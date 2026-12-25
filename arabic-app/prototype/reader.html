@@ -13821,6 +13821,11 @@ function updateTaqdirMode(){
    A new story adds its words and takes none. Python twin: qissa_core/core_grammar/sarf/shelf_age.py. `ShelfAge.off = true` before the indexes are built gives the alphabet's order */
 class ShelfAge {
   static off = false; static BASE = "2026-12-23";
+  /* (v491-STA) HOW OFTEN the shelf tells a verb and writes a word is counted on the stories up to COUNTED; a later story counts only for what no older one has, and then for next to nothing. One new tale with «ضَيَّعْتَ» made ضَيَّعَ's stories five against
+     four, and six older words went from «يُضِيعُ» to «يُضَيِّعُ»; another with «رَبِحَ» took «رِبْحٍ» from its noun. Python twin: shelf_age.py. `offCount491 = true` before the indexes are built: every story counts alike */
+  static COUNTED = "2026-12-24"; static offCount491 = false;
+  static vote(st){ return !this.off && !this.offCount491 && String((st && st.published) || "") > this.COUNTED ? 1 / 1024 : 1; }
+  static told(n){ return n >= 1 ? Math.floor(n) : n; }
   static day(st){ const d = String((st && st.published) || ""); return d > this.BASE ? d : ""; }
   static order(S){ return this.off || !S.some(st => this.day(st)) ? S : S.map((st, i) => [this.day(st), i, st]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]); }
 }
@@ -13831,11 +13836,11 @@ class RootFinder {
     this._index = [];
     const seen = new Map();   // the lexeme → how many stories recite it, its first entry, that entry's place in the gloss count (v378-FIX)
     const gl378 = this.gloss378 ? new Map() : null;
-    for (const st of ShelfAge.order(STORIES)) { const M378 = st.morph || {}, G378 = st.glossary; for (const lex of Object.keys(M378)) {
+    for (const st of ShelfAge.order(STORIES)) { const M378 = st.morph || {}, G378 = st.glossary, q491 = ShelfAge.vote(st); for (const lex of Object.keys(M378)) {
       const s378 = seen.get(lex);
-      if (s378) { s378.n++; if (gl378) { const e = G378[lex], a = s378.e; if (e && a && s378.g && e.gloss && e.gloss.en === a.gloss.en && e.lemma === a.lemma) s378.g[s378.i]++; else this.countGloss378(gl378, lex, e); } continue; }
+      if (s378) { s378.n += q491; if (gl378) { const e = G378[lex], a = s378.e; if (e && a && s378.g && e.gloss && e.gloss.en === a.gloss.en && e.lemma === a.lemma) s378.g[s378.i]++; else this.countGloss378(gl378, lex, e); } continue; }
       const m = M378[lex], e = G378[lex], g378 = gl378 ? this.countGloss378(gl378, lex, e) : null;
-      seen.set(lex, { n: 1, e, g: g378, i: this._gi378 + 1 });
+      seen.set(lex, { n: q491, e, g: g378, i: this._gi378 + 1 });
       if (!e || !e.root) continue;
       // (wave 129) a glossary entry without «form» no longer leaves the index blind: the morphology recites the form
       let form129 = e.form || null;
@@ -13844,7 +13849,7 @@ class RootFinder {
                          bab: m.bab || null, gloss: e.gloss });
     } }
     if (gl378) for (const x of this._index) x.gloss = this.topGloss378(gl378, x.lex, x.lemma) || x.gloss;
-    const n378 = new Map(); for (const [lex, s] of seen) n378.set(lex, s.n); this._st378 = { idx: this._index, n: n378 };
+    const n378 = new Map(); for (const [lex, s] of seen) n378.set(lex, ShelfAge.told(s.n)); this._st378 = { idx: this._index, n: n378 };
     if (this.sense378) this.order378(this._index, n378);
     return this._index;
   }
@@ -13974,9 +13979,10 @@ class RootFinder {
     /* (v379-WEB) one walk of the shelf for both counts, by lexeme and by lemma: a story's tokens are counted by lexeme, then added to the two maps (the same
        sums in the same order as before). lemFreq335 walked every token a second time, in one task, inside the first sentence that asked. */
     const P = this._lfP341 && this._lfP341.idx === idx ? this._lfP341 : (this._lfP341 = { idx, k: 0, f: new Map(), l: new Map() }), S = typeof STORIES !== "undefined" ? STORIES : [];
-    while (P.k < S.length) { const st = S[P.k++], g = st.glossary || {}, cnt = new Map(); for (const ch of st.chapters || []) for (const sen of ch.sentences || []) for (const t of sen.tokens || []) if (t.lex) cnt.set(t.lex, (cnt.get(t.lex) || 0) + 1);
-      for (const [lex, n] of cnt) { P.f.set(lex, (P.f.get(lex) || 0) + n); const e = g[lex]; if (e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); P.l.set(k, (P.l.get(k) || 0) + n); } }
+    while (P.k < S.length) { const st = S[P.k++], g = st.glossary || {}, q491 = ShelfAge.vote(st), cnt = new Map(); for (const ch of st.chapters || []) for (const sen of ch.sentences || []) for (const t of sen.tokens || []) if (t.lex) cnt.set(t.lex, (cnt.get(t.lex) || 0) + 1);
+      for (const [lex, n0] of cnt) { const n = n0 * q491; P.f.set(lex, (P.f.get(lex) || 0) + n); const e = g[lex]; if (e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); P.l.set(k, (P.l.get(k) || 0) + n); } }
       if (P.k < S.length && performance.now() - t0 > (b || 20)) return false; }
+    if (S.some(st => ShelfAge.vote(st) < 1)) for (const M of [P.f, P.l]) for (const [k, n] of M) if (n % 1) M.set(k, ShelfAge.told(n));
     this._lf333 = P.f; this._lf333For = idx; this._lm335 = P.l; this._lm335For = idx; this._lfP341 = null; return true; }
   static lexFreq333(){ this.lexFreqStep341(1e9); return this._lf333; }
   /* (v335) the same weight by LEMMA (a noun or a particle has no paradigm to weigh): tokens of each lemma across the shelf */
@@ -57234,6 +57240,9 @@ class Rasm368 {
     try { const c = RootFinder.fromCorpus(w); if (c && c.cell) return true; } catch (e) {}
     return false;
   }
+  /* (v491-STA) «وَاخْفِضْ صَوْتَكَ» typed bare: the hamza was put on because a new text has the noun «أَخْفَض», which no older story has, and the command was lost. A noun of the later stories alone
+     (ShelfAge.vote) puts no hamza on a word that, less its joiner, is a verb as it was typed */
+  static later491(x, w){ try { const n = DabtEngine.lex(x), k = n ? RootFinder.lemN335(n.lemma) : 0; if (!(k > 0 && k < 1) || (RootFinder.fromCorpus(x) || {}).cell) return false; return !!(RootFinder.fromCorpus(w.replace(/^[وف][\u064B-\u0652]*/, "")) || {}).cell; } catch (e) { return false; } }
   static typed368(s){
     let w = s, hit = false; const mk = /[ً-ْ]/.test(s);
     if (!mk && /ى[«»،.:!؟؛]*$/.test(w)) { const b = stripAr(w).replace(/[^ء-ي]/g, "");
@@ -57245,7 +57254,7 @@ class Rasm368 {
     const wasl368 = mk && m && m[2] === "" && /^[ء-ي]ْ/.test(w.slice(m[0].length));
     if (m && !wasl368 && !/[أإآ]/.test(w) && stripAr(w).replace(/[^ء-ي]/g, "").length >= 2 && !this.known368(w)) {
       const rest = w.slice(m[0].length), opts = m[2] === "َ" || m[2] === "ُ" ? ["أ"] : m[2] === "ِ" ? ["إ"] : ["أ", "إ"];
-      const ok = opts.map(h => m[1] + h + m[2] + rest).filter(x => this.known368(x));
+      const ok = opts.map(h => m[1] + h + m[2] + rest).filter(x => this.known368(x) && !this.later491(x, w));
       if (ok.length === 1) { w = ok[0]; hit = true; } }
     if (!hit && !mk && /[ء-ي]ا[ء-ي]/.test(w) && !/[أإآؤئء]/.test(w) && w.length >= 3 && w.length <= 9 && !this.known368(w)) {   /* «رايت», «سال», «يسال»: the hamza left off an inner alif */
       const ok = []; for (let i = 1; i < w.length - 1 && ok.length < 2; i++) if (w[i] === "ا") { const x = w.slice(0, i) + "أ" + w.slice(i + 1); if (this.known368(x)) ok.push(x); }
