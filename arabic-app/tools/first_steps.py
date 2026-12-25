@@ -7,7 +7,9 @@
   2  «this / that is …» = the demonstrative of the word's own gender + the word, letter for letter; no dagger alif, no vowel on a connecting alif;
   3  a question has two to four different options and exactly one right one; what it uses was shown on a screen before it;
   4  one new thing at a time: between two screens that bring something new there is at least one question;
-  5  the closing sentence is the story's own tokens, letter for letter; every text is there in English and Turkish.
+  5  the closing sentence is the story's own tokens, letter for letter; every text is there in English and Turkish;
+     (v491-DRS) all the closing sentences come from ONE story, told in parts: each has «tell» (what happened) and «hook» (what comes next);
+     a written word («wr») is one single word, shown on a screen before it;
   7  a changed form (ال, tanwin, an attached pronoun, a person of the past verb, a line of verb, doer and done-to) is built here again from its word by rule and must be the one written out; an ending
      asked for is asked among forms that share the rest of the word; a form is asked only after its kind had a screen of its own;
   6  the page draws near and far with a dot and a dotted line only: no person, face, hand or silhouette (the owner's picture rule);
@@ -41,8 +43,8 @@ def form(t, w, near, verb):
     return w[:-1] + ("\u0650" if t == "i" else "\u064F") + PRO[t]
 
 
-def check():
-    D = json.loads((ROOT / "content/first_steps.json").read_text(encoding="utf-8")); bad = []; W, M = D["words"], D["dem"]
+def check(D=None):
+    D = D or json.loads((ROOT / "content/first_steps.json").read_text(encoding="utf-8")); bad = []; W, M = D["words"], D["dem"]
     pk = {p.name: p for p in l12()}; gl = {}
     for p in pk.values():
         for k, e in json.loads((p / "glossary.json").read_text(encoding="utf-8"))["entries"].items():
@@ -87,6 +89,10 @@ def check():
                     if n: bad.append(f"{at}: a second new thing before a question")
                     n = 1; kinds.add(f["t"]); continue
                 n = 0
+                if k == "wr":   # (v491-DRS) typed, not chosen: one word, met before; in a line it is the word at «at»
+                    if (f["b"] in LN) != ("at" in it) or " " in (f["ar"].split()[it["at"]] if "at" in it else f["ar"]): bad.append(f"{at}: one word is written, not a line")
+                    if f["t"] not in kinds or (f["b"] in W and f["b"] not in met): bad.append(f"{at}: what is written was not shown before")
+                    continue
                 if k == "end":   # one word of a line shown before, its own ending and one or two of the other two; the line stands there with its meaning
                     w = f["ar"].split()[it["at"]]; r = next((v for v, c in VOW.items() if w[-1] == c), None)
                     if not r or not w.startswith("ال") or r in it["x"] or not 1 <= len(it["x"]) <= 2 or len(set(it["x"])) != len(it["x"]) or not set(it["x"]) <= set(VOW): bad.append(f"{at}: the endings")
@@ -113,6 +119,10 @@ def check():
                     if not it.get("new") and d not in dm: bad.append(f"{at}: «{d}» is not taught yet")
                     dm.add(d)
                 met |= {w, P.get(w, w)}; continue
+            if k == "wr":
+                n = 0
+                if w not in met: bad.append(f"{at}: «{w}» was not shown before")
+                continue
             n = 0; X = it["x"]; need = [w]
             if not 1 <= len(X) <= 3: bad.append(f"{at}: options")
             if k == "dem":
@@ -132,8 +142,10 @@ def check():
             got = " ".join(t["surface"]["full"] + (t.get("punctAfter") or "" if t is not ts[-1] else "") for t in ts) + (ts[-1].get("punctAfter") or "" if e["ar"][-1] in "!؟" else "")
             if got != e["ar"]: bad.append(f"{s['id']}: the closing words are «{got}» in the story")
         except Exception as x: bad.append(f"{s['id']}: closing sentence {x!r}")
-        for o in [s, *s.get("why", {}).values(), s["aim"], e, e["say"], *e["w"], *[i["note"] for i in s["items"] if i.get("note")], *([s["name"]] if s.get("name") else [])]:
+        for o in [s, *s.get("why", {}).values(), s["aim"], e, e.get("tell") or {}, e.get("hook") or {}, *e["w"], *[i["note"] for i in s["items"] if i.get("note")], *([s["name"]] if s.get("name") else [])]:
             if not (o.get("en") and o.get("tr")): bad.append(f"{s['id']}: a text without its English or Turkish")
+    tales = sorted({s["end"]["st"] for s in D["steps"]})
+    if len(tales) != 1: bad.append(f"the closing sentences come from {len(tales)} stories, not one: {', '.join(tales)}")
     if not re.search(r"const Adim379 = \{\s*N: %d," % len(D["steps"]), (ROOT / "prototype/reader.html").read_text(encoding="utf-8")): bad.append("Adim379.N in the page is not the number of the steps")
     t = json.dumps(D, ensure_ascii=False)
     if re.search("\u0670|ٱ|ا[\u064B-\u0652]", t): bad.append("a dagger alif, a waṣla sign or a vowel on a bare alif")
