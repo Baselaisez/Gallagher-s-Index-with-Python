@@ -20,7 +20,7 @@ const P = JSON.parse(fs.readFileSync(path.join(R, "content/i18n/plain_terms.json
         for (const tab of ["word", "irab"]) { openWord(t, document.body, tab, { sen, ti }); await w(30); const tx = document.getElementById("sheetInner").innerText, k = tx.split(/\s+/).filter(x => /\p{L}/u.test(x)).length; o[tab === "word" ? "wordsM" : "wordsI"] += k; o.words += k; all += "\n" + tx;
           if (tab === "word") { const g2 = document.querySelector("#sheetInner .w-g2"); if (g2 && g2.checkVisibility()) o.other++; }
           else { if (/ML modeli|Zabt motoru|ML model|Ḍabṭ engine/i.test(tx)) o.shop++; if (!document.querySelector("#sheetInner .vm-row .vmark") || !document.querySelector("#sheetInner .vm-row .vmark").checkVisibility()) o.noMark++;
-            const has = new Set([...document.querySelectorAll("#sheetInner .tr491")].map(x => x.dataset.term)), root = [...document.querySelectorAll("#sheetInner .irab-en, #sheetInner .illa-one, #sheetInner .gov-card > p")].map(x => x.innerText.replace(/«[^»]*»/g, "«»")).join("\n");
+            const has = new Set([...document.querySelectorAll("#sheetInner .tr491")].map(x => x.dataset.term)), root = [...document.querySelectorAll("#sheetInner .irab-en, #sheetInner .n492-l > li, #sheetInner .illa-one, #sheetInner .gov-card > p")].map(x => x.innerText.replace(/«[^»]*»/g, "«»")).join("\n");
             re.forEach(([id, x]) => { if (x.test(root)) { o.terms++; if (!has.has(id)) { o.bare++; o.bareIds[id] = (o.bareIds[id] || 0) + 1; } } }); } }
         const r = H[t.lex], at = r && r.at[st.id]; if (r && at === undefined && all.includes(r[lang].replace(/^[;\s]+/, ""))) o.asides++; } }
     return o; }, { P, H, lang });

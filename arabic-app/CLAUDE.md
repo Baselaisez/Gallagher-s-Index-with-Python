@@ -24823,3 +24823,29 @@ Merged in this order: spd, dsa, sta, mod, eng, emb, fst (first wave); drs, ust w
 - **A used device got an empty page: live in v489, in v490 too, since the code split of v374.** Two due cards were enough: `dueCards()` in the core sorts by `struggleScore`, which was in the late code, so the reader stopped at boot. Nothing was lost; the page just never opened. Every check had a new device or one with one card. Now `tools/used_device.json` is a device after weeks of use, and `tools/web_launch_test.js` («worn: …») opens the hosted copy on it with the late code held back. It found three more: a saved question stopped the end of the boot (`pruneDeck` now waits for the tables, and so drops no card it cannot judge yet), a windowed text's chapter pills did nothing (`ensureChapter362`), a finished story's end asked for `AYAT380`. `tools/split_measure.js` has the same device as a scenario. **A new name read by the core at boot, on the shelf or in a story must be tried on this device, not on a new one.**
 - **`Warm341` waits for the frame the tap asked for.** Its first slice parsed one long story (25 ms, 100 at 4× CPU) before the sentence lab's first picture: 125 → 40 ms at 4×.
 - **A reloaded `file://` page now and then has an empty storage in the test browser** (5 of 19 traced runs; 0 of 8 served). A check of what is kept over a reload uses a served page.
+
+## v492-NED — «Neden?» in whole sentences for every word, and the table of all shapes (2026-12-25)
+
+**What.** The iʿrāb tab says right under the author's line, open, why the word is read as it is: (1) its work in the sentence, (2) its governor and family («Fâil, merfû olan ma'mûllerdendir. Onu ref' eden âmil: «نَصَرَ»»),
+(3) its shape and the sign that shape takes, (4) how it is therefore read. The owner asked for it («it is zaydun because it is the fāʿil of naṣara …», and not only for singular nouns); it replaces the folded one-line
+summary he asked for on 2026-11-26. The older ladder with the books' words lies one fold deeper («Kitapların sözüyle»). «Bütün şekiller» opens the table: nine shapes, the estimated rows, the built ones; a sign and a vowelled
+example in every cell, this word's cell marked and named in a sentence; on a phone only this word's row is open until asked. Source line: Birgivī, Iẓhār, third bāb, pp. 148–155.
+- `Neden492.of(tok, ctx, chain)` (late code) builds on `Illa346.chain`, `Naw357`, `SignEngine` and `AmilEngine`; it says only what the line states or an engine holds for certain. An uncertain step is left out and named
+  («Emin değilim, bu yüzden söylenmedi: …»). `Matrix492.ROWS` is the table; `cell(row, case)` is what the sweep holds the sentences to.
+- A game's explanation carries the same sentences, with the governor. The sentence lab says them only for a word marked certain; for the others it names the open step and says what the typed ending alone proves.
+  **So for a typed «نَصَرَ زَيْدٌ عَمْرًا» only the verb gets the whole chain today**: the lab does not mark زيد and عمرا certain, and this work did not touch its marks.
+- Six more plain terms (ma'mûl, munsarif, maksûr, mankûs, the sound feminine and the broken plural): 64 in all. No line, vowel or glossary was changed. Every sentence is ours: hoca onayı bekliyor.
+
+**Figures** (112,581 words). Before, the ladder: no step 2,309 · one 3,800 · two 6,029 · three or more 100,443. After: the whole chain 110,161 · shorter 2,314 · none 106. The open step, where one is open: the work 1,184, the shape 598,
+the governor 744 (most: built pronouns «في محل رفع» whose work the line does not name 899, tamyīz without a governor 189, muḍāriʿ with an unnamed governor 106).
+- No contradiction: 62,627 words meet their cell of the table; the exceptions were looked at one by one: 43 maqṣūr diptotes whose line writes an estimated fatḥa for the kasra (the cell shows the line's sign), and 12 lines that
+  themselves name two states (a munādā «مرفوع … مبني في محل نصب», a clause «في محل جر» after a verb). Every cell of the table is met by a word of the shelf.
+- About 200 outputs were read as a strict teacher would, 12 and more a class; the faults found went back into the rules (إثبات, ذات, حياة taken for feminine plurals; «müfred» said of a plural; a jarr phrase with a place of its own;
+  an extra bāʾ; the hidden أن; five nouns with a pronoun). No hoca has read them.
+- The iʿrāb tab at 4× CPU, 60 taps: median 44.4 / 37.5 ms before, 39.1 after. Core code +14 B gzip, late code +29 KB before minifying; nothing more before the first card.
+
+**Faults of the shelf's own lines seen on the way (left as they are, for the hoca):** «يَقْتُلُونِ», «تَعَنَّتَ», «انْظُرُوا» (built on sukūn), «يَسْتَحِقُّوا», «يُسَمَّ», «رَأَوْا» / «وَآتَوُا» / «اهْتَدَوْا» with a hidden هو, «نُونَ التَّأْكِيدِ» called a sound plural, and
+25 lines that begin with a blank (al-usul-al-munifa, al-maqamat-birgivi).
+**Checks rewritten** (the owner's new wish): v346, v357, v361 held the governor's card on the first screen of the word sheet at 390 px; now the sentence that names the governor stands there, whole and above the tab bar (v361's verb has no
+governor and the longest line: there the reasons begin above the bar), the ladder is shut and the card follows.
+**What failed on the way:** the first rules read verbs and particles as nouns, and the governor of a ẓarf was named as if written; both are guarded now. A rule about shape must look at the word's class first.
