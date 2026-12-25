@@ -694,3 +694,10 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   - Ibn ʿAbd Rabbih (d. 328), «العقد الفريد», DKI 1404 (23789): `iqd-al-shabi-wa-al-hajjaj-src.txt` 2:6, `iqd-shurayh-wa-al-mirath-src.txt` 2:310, `iqd-abu-bakr-wa-bai-al-thawb-src.txt` 2:322.
   - Ibn Qutayba (d. 276), «عيون الأخبار», DKI 1418 (23790): `uyun-al-arabi-fi-al-suq-src.txt` and `uyun-ziyad-wa-al-mirath-src.txt`, both 2:174.
 - v491, the prayer of the sick: `kitab-al-salat-al-marid-src.txt` — al-Qudūrī (d. 428), «المختصر», DKI 1418/1997 (124336), printed p. 36; its two misprints were read on al-Jawhara (21596) 1:80 and al-Lubāb (21496) 1:100.
+- v494 (2026-12-25), «The worth of time»: six reports that ʿAbd al-Fattāḥ Abū Ghudda (d. 1417) gathers in «قيمة الزمن عند العلماء», each taken from its FIRST source, never from his book, and saved before the package was written, with its Shamela page (list: `research/stories494-zem.json`):
+  - al-Dhahabī (d. 748), «سير أعلام النبلاء», al-Risāla (3974): `zaman-qalam-bi-dinar-src.txt` 10:629.
+  - al-Khaṭīb (d. 463), «الجامع لأخلاق الراوي», ed. al-Ṭaḥḥān (4770): `zaman-ubayd-wa-ukhtuhu-src.txt` 2:178, no. 1542.
+  - Ibn ʿAsākir (d. 571), «تبيين كذب المفتري» (2286): `zaman-sulaym-wa-al-qalam-src.txt` p. 263.
+  - al-Tirmidhī (d. 279), «الشمائل المحمدية», Mecca 1413 (4793): `zaman-nass-amlihi-alayya-src.txt` p. 70, the report after no. 60; the ḥadīth itself is not copied.
+  - Ibn al-Jawzī (d. 597), «صيد الخاطر», Dār al-Qalam 1425 (4435): `zaman-nass-ibn-al-jawzi-src.txt` p. 13, with the differing wording of p. 241 named.
+  - al-Nawawī (d. 676), «بستان العارفين», Dār al-Rayyān (4620): `zaman-nass-al-siraj-src.txt` pp. 79–80.

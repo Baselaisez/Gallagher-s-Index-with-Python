@@ -18,6 +18,7 @@
    "note": "Kitabın sözüdür; ayrıldığımız yerler ayrıntılı notta yazılı.",
    "raw": "Metin henüz bir baskıyla karşılaştırılmadı.",
    "retold": "Olayı kendi sade kelimelerimizle anlattık; kitabın metni değildir.",
+   "retold2": "1. bölümde olayı kendi sade kelimelerimizle anlattık; 2. bölüm kitabın kendi sözüdür.",
    "ours": "Cümleleri biz yazdık.",
    "gather": "Bilinen tarifleri biz bir araya getirdik; bir kitabın sayfası değildir."
   },
@@ -46,6 +47,7 @@
    "note": "The words are the book's; where we differ, the long note says so.",
    "raw": "The text has not yet been compared with a print.",
    "retold": "We told the event in our own simple words; it is not the book's text.",
+   "retold2": "In chapter 1 we told the event in our own simple words; chapter 2 is the book's own text.",
    "ours": "We wrote the sentences.",
    "gather": "We gathered well-known definitions; it is not a page of one book."
   },
@@ -59,6 +61,10 @@
  }
 },
 "works": {
+  "camiravi": {"tr": "el-Câmi' li-ahlâki'r-râvî", "en": "al-Jāmiʿ li-akhlāq al-rāwī", "by_tr": "Hatîb el-Bağdâdî (ö. 463)", "by_en": "al-Khaṭīb al-Baghdādī (d. 463 AH)", "ed_tr": "thk. Mahmûd et-Tahhân, Mektebetü'l-Maârif, Riyad", "ed_en": "ed. Maḥmūd al-Ṭaḥḥān, Maktabat al-Maʿārif, Riyadh"},
+  "tebyin": {"tr": "Tebyînü kezibi'l-müfterî", "en": "Tabyīn kadhib al-muftarī", "by_tr": "İbn Asâkir (ö. 571)", "by_en": "Ibn ʿAsākir (d. 571 AH)", "ed_tr": "Dârü'l-Kitâbi'l-Arabî, Beyrut", "ed_en": "Dār al-Kitāb al-ʿArabī, Beirut"},
+  "semail": {"tr": "eş-Şemâilü'l-Muhammediyye", "en": "al-Shamāʾil al-Muḥammadiyya", "by_tr": "Tirmizî (ö. 279)", "by_en": "al-Tirmidhī (d. 279 AH)", "ed_tr": "thk. Seyyid el-Celîmî, Mekke, 1413", "ed_en": "ed. Sayyid al-Jalīmī, Mecca, 1413 AH"},
+  "bustan": {"tr": "Bustânü'l-ârifîn", "en": "Bustān al-ʿārifīn", "by_tr": "Nevevî (ö. 676)", "by_en": "al-Nawawī (d. 676 AH)", "ed_tr": "Dârü'r-Reyyân", "ed_en": "Dār al-Rayyān"},
   "ezkiya": {"tr": "Kitâbü'l-Ezkiyâ", "en": "Kitāb al-Adhkiyāʾ", "by_tr": "İbnü'l-Cevzî (ö. 597)", "by_en": "Ibn al-Jawzī (d. 597 AH)", "ed_tr": "Mektebetü'l-Gazâlî", "ed_en": "Maktabat al-Ghazālī"},
   "hamka": {"tr": "Ahbârü'l-Hamkâ", "en": "Akhbār al-Ḥamqā", "by_tr": "İbnü'l-Cevzî (ö. 597)", "by_en": "Ibn al-Jawzī (d. 597 AH)", "ed_tr": "Dârü'l-Fikri'l-Lübnânî, 1. bs., 1990", "ed_en": "Dār al-Fikr al-Lubnānī, 1st ed., 1990"},
   "sayd": {"tr": "Saydü'l-hâtır", "en": "Ṣayd al-khāṭir", "by_tr": "İbnü'l-Cevzî (ö. 597)", "by_en": "Ibn al-Jawzī (d. 597 AH)", "ed_tr": "haz. Hasan el-Mesâhî Süveydân, Dârü'l-Kalem, Dımaşk, 2004", "ed_en": "ed. Ḥasan al-Masāḥī Suwaydān, Dār al-Qalam, Damascus, 2004"},
@@ -392,6 +398,15 @@
   "wasiyyat-abi-hanifa-samti": {"k": "asil", "w": "samti", "v": "given", "c": "none2", "fix_tr": [["Harekeli tam Arapça metin proje sahibi tarafından verilmiştir (2026-07-29) ve iki dipnotuyla birlikte research/sources/wasiyya-samti-arabic.txt dosyasında aynen saklanmaktadır.", "Harekeli tam Arapça metin bize 29 Temmuz 2026'da verildi; iki dipnotuyla birlikte aynen saklıyoruz. Hangi baskıdan alındığı bilinmiyor."], ["Bu ilk bölüm çerçeve anlatı ile açılış nasihatini kapsar; metnin devamı sonraki sürümlerde işlenecektir.", "İlk bölüm çerçeve anlatı ile açılış nasihatini kapsar."]], "fix_en": [["The full, vocalized Arabic text was supplied by the project owner (2026-07-29) and is preserved verbatim in research/sources/wasiyya-samti-arabic.txt, including its two footnotes.", "The full, vowelled Arabic text was given to us on 29 July 2026; we keep it as it came, with its two footnotes. Which print it was taken from is not known."], ["This first chapter covers the narrative frame and opening counsel; the remainder of the received text will be authored in later releases.", "The first chapter covers the narrative frame and the opening counsel."]]},
   "wasiyyat-abi-yusuf-L5": {"k": "asil", "w": "yusuf", "v": "ours", "c": "raw", "note_tr": "İmam Ebû Hanîfe'nin (ö. 150) talebesi Ebû Yûsuf'a (Ya'kūb b. İbrâhîm el-Ensârî) vasiyetinin başı, klasik kaynaklarda korunduğu lafızla. Metin sadeleştirilmiş bir anlatım değildir; biz yalnızca cümlelere böldük ve bütünüyle harekeledik. Lafız, yayımdan önce ilmî bir baskıyla karşılaştırılmalıdır."},
   "yunus-wa-al-hut": {"k": "yeniden", "w": "kuran", "p_tr": "Enbiyâ 87–88, Sâffât 139–148", "p_en": "21:87–88, 37:139–148", "c": "retold", "v": "ours", "note_tr": "Yûnus aleyhisselâm kıssasının, Kur'ân'da anlatıldığı şekliyle (Enbiyâ 21:87–88; Sâffât 37:139–148) 1. seviye için yeniden anlatımı. Bu uygulamanın okurları için yazıldı; tek bir kaynağın çevirisi değildir. 10. ve 11. cümlelerdeki dua (لا إله إلا أنت سبحانك إني كنت من الظالمين) Enbiyâ 21:87'deki duanın kendisidir; mushaf imlâsıyla değil, bugünkü imlâ ile yazıldı. Kur'ân'da olmayan bir söz veya bir sened uydurulmadı.", "fix_en": [["; see suggested-notes.json for provenance and reviewer flags", ""]]},
-  "zakariyya-wa-yahya": {"k": "yeniden", "w": "kuran", "p_tr": "Âl-i İmrân 37–41, Meryem 2–15", "p_en": "3:37–41, 19:2–15", "c": "retold", "v": "ours"}
+  "zakariyya-wa-yahya": {"k": "yeniden", "w": "kuran", "p_tr": "Âl-i İmrân 37–41, Meryem 2–15", "p_en": "3:37–41, 19:2–15", "c": "retold", "v": "ours"},
+  "zaman-qalam-bi-dinar": {"k": "yeniden", "w": "siyer", "p_tr": "c. 10, s. 629", "p_en": "vol. 10, p. 629", "c": "retold2", "v": "ours"},
+  "zaman-ubayd-wa-ukhtuhu": {"k": "yeniden", "w": "camiravi", "p_tr": "c. 2, s. 178", "p_en": "vol. 2, p. 178", "c": "retold2", "v": "ours"},
+  "zaman-sulaym-wa-al-qalam": {"k": "yeniden", "w": "tebyin", "p_tr": "s. 263", "p_en": "p. 263", "c": "retold2", "v": "ours"},
+  "zaman-amlihi-alayya": {"k": "yeniden", "w": "semail", "p_tr": "s. 70", "p_en": "p. 70", "c": "retold", "v": "ours"},
+  "zaman-nass-amlihi-alayya": {"k": "asil", "w": "semail", "p_tr": "s. 70", "p_en": "p. 70", "v": "part", "c": "none"},
+  "zaman-ibn-al-jawzi-wa-al-zuwwar": {"k": "yeniden", "w": "sayd", "p_tr": "s. 240–241", "p_en": "pp. 240–241", "c": "retold", "v": "ours"},
+  "zaman-nass-ibn-al-jawzi": {"k": "asil", "w": "sayd", "p_tr": "s. 13", "p_en": "p. 13", "v": "ours", "c": "none"},
+  "zaman-al-siraj-fi-al-layl": {"k": "yeniden", "w": "bustan", "p_tr": "s. 79–80", "p_en": "pp. 79–80", "c": "retold", "v": "ours"},
+  "zaman-nass-al-siraj": {"k": "asil", "w": "bustan", "p_tr": "s. 79–80", "p_en": "pp. 79–80", "v": "ours", "c": "note"}
 }
 }
