@@ -100,7 +100,8 @@ def reader_note(text, lang, fixes=()):
 
 # what must not stand in a note a reader sees
 BAD = [("a file", re.compile(PATH)), ("the project owner", re.compile(r"proje(?:nin)? sahib|project owner|For the owner|Sahibine:|\bthe owner uploaded|the owner's (?:upload|supplied)", re.I)),
-       ("a sentence number", re.compile(rf"(?<![\w’'])s\d+\b")), ("a workshop word", re.compile(r"reviewStatus|\bv\d{3}-\w+|LLM"))]
+       ("a sentence number", re.compile(rf"(?<![\w’'])s\d+\b")), ("a workshop word", re.compile(r"reviewStatus|\bv\d{3}-\w+|LLM")),
+       ("a ban on the text", re.compile(r"dağıtılamaz|(?:must|may) not be (?:distributed|published)|لَا يُنْشَرُ"))]   # the owner put these books here on 25 Dec 2026: no language may still forbid them (the Arabic note did)
 
 
 def faults(text):
