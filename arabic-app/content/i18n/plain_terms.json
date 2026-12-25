@@ -1,0 +1,914 @@
+{
+ "id": "plain-terms",
+ "review": "pending-scholarly-review",
+ "about": "(v491-ANL) A plain sentence for the terms the word card shows at levels 1 and 2; at most ten words each, ours. forms: how the term is written in the card (Turkish forms may carry a suffix). note: the grammar note it leads to. only: the dictionary forms the sentence is true of (the same term has a second sense).",
+ "terms": [
+  {
+   "id": "marfu",
+   "tr": "merfû",
+   "en": "marfūʿ (rafʿ)",
+   "forms_tr": [
+    "merfû",
+    "merfu",
+    "ref'"
+   ],
+   "forms_en": [
+    "marfūʿ",
+    "marfu'",
+    "rafʿ",
+    "raf'"
+   ],
+   "plain_tr": "Fâilin bulunduğu hâl. Asıl işareti dammedir: ـُ",
+   "plain_en": "The doer's state. Its basic sign is ḍamma: ـُ",
+   "note": "al-marfuat-al-fail-wa-naibuh"
+  },
+  {
+   "id": "mansub",
+   "tr": "mansûb",
+   "en": "manṣūb (naṣb)",
+   "forms_tr": [
+    "mansûb",
+    "mansub",
+    "nasb"
+   ],
+   "forms_en": [
+    "manṣūb",
+    "naṣb",
+    "nasb"
+   ],
+   "plain_tr": "Nesnenin bulunduğu hâl. Asıl işareti fethadır: ـَ",
+   "plain_en": "The state of the object. Its basic sign: fatḥa ـَ",
+   "note": "al-mansubat-al-maful-al-mutlaq"
+  },
+  {
+   "id": "majrur",
+   "tr": "mecrûr",
+   "en": "majrūr (jarr)",
+   "forms_tr": [
+    "mecrûr",
+    "mecrur",
+    "cer"
+   ],
+   "forms_en": [
+    "majrūr",
+    "jarr"
+   ],
+   "plain_tr": "İsmin, harf-i cerden sonraki hâli. Asıl işareti kesredir: ـِ",
+   "plain_en": "A noun's state after «in», «from». Basic sign, kasra: ـِ",
+   "note": "al-majrur-bil-harf-wa-bil-idafa"
+  },
+  {
+   "id": "majzum",
+   "tr": "meczûm",
+   "en": "majzūm (jazm)",
+   "forms_tr": [
+    "meczûm",
+    "meczum",
+    "cezm"
+   ],
+   "forms_en": [
+    "majzūm",
+    "jazm"
+   ],
+   "plain_tr": "Muzâri fiilin bir hâli. Asıl işareti sükûndur: ـْ",
+   "plain_en": "A state of the present verb. Basic sign, sukūn: ـْ",
+   "note": "al-majzum-wal-shart-wal-jaza"
+  },
+  {
+   "id": "mabni",
+   "tr": "mebnî",
+   "en": "mabnī (built)",
+   "forms_tr": [
+    "mebnî",
+    "mebni"
+   ],
+   "forms_en": [
+    "mabnī",
+    "built"
+   ],
+   "plain_tr": "Cümledeki yeri değişse de sonu değişmeyen kelime.",
+   "plain_en": "A word whose ending does not change with its job.",
+   "note": "al-murab-wal-mabni-wal-irab"
+  },
+  {
+   "id": "murab",
+   "tr": "mu'rab",
+   "en": "muʿrab",
+   "forms_tr": [
+    "mu'rab"
+   ],
+   "forms_en": [
+    "muʿrab"
+   ],
+   "plain_tr": "Sonu, cümledeki yerine göre değişen kelime.",
+   "plain_en": "A word whose ending changes with its job.",
+   "note": "al-murab-wal-mabni-wal-irab"
+  },
+  {
+   "id": "mahallen",
+   "tr": "mahallen",
+   "en": "in the seat of",
+   "forms_tr": [
+    "mahallen",
+    "mahallî"
+   ],
+   "forms_en": [
+    "the seat of",
+    "mahallī"
+   ],
+   "plain_tr": "Hâl sonda görünmez; yalnız yeri o hâldedir.",
+   "plain_en": "The ending does not show it; only the place does.",
+   "note": "al-taqdiri-al-sabi-wal-mahalli-wal-mabni-wa-aqsamuh"
+  },
+  {
+   "id": "taqdiri",
+   "tr": "takdîrî",
+   "en": "estimated",
+   "forms_tr": [
+    "takdîrî",
+    "takdirî"
+   ],
+   "forms_en": [
+    "estimated",
+    "taqdīrī"
+   ],
+   "plain_tr": "İşaret söylenmez, ama orada var sayılır.",
+   "plain_en": "Not pronounced, but counted as there.",
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal"
+  },
+  {
+   "id": "lafzi",
+   "tr": "lafzî",
+   "en": "lafẓī",
+   "forms_tr": [
+    "lafzî"
+   ],
+   "forms_en": [
+    "lafẓī"
+   ],
+   "plain_tr": "Sesle söylenen, kulakla duyulan.",
+   "plain_en": "Pronounced aloud; you can hear it.",
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal"
+  },
+  {
+   "id": "amil",
+   "tr": "âmil",
+   "en": "governor",
+   "forms_tr": [
+    "âmil"
+   ],
+   "forms_en": [
+    "governor",
+    "governing word"
+   ],
+   "plain_tr": "Başka bir kelimenin sonunu belirleyen.",
+   "plain_en": "What decides the ending of another word.",
+   "note": "al-amil-wa-aqsamuh"
+  },
+  {
+   "id": "fail",
+   "tr": "fâil",
+   "en": "doer (fāʿil)",
+   "forms_tr": [
+    "fâil"
+   ],
+   "forms_en": [
+    "doer",
+    "fāʿil",
+    "fa'il"
+   ],
+   "plain_tr": "Fiilin söylediği işi yapan veya o hâlde olan.",
+   "plain_en": "Who does the action, or is in that state.",
+   "note": "fail"
+  },
+  {
+   "id": "naib",
+   "tr": "nâib-i fâil",
+   "en": "deputy doer",
+   "forms_tr": [
+    "nâib-i fâil",
+    "nâibu'l-fâil"
+   ],
+   "forms_en": [
+    "deputy doer",
+    "nāʾib al-fāʿil"
+   ],
+   "plain_tr": "Yapan söylenmeyince onun yerine geçen kelime.",
+   "plain_en": "Takes the doer's place when the doer is not named.",
+   "note": "naib-al-fail"
+  },
+  {
+   "id": "mafulbih",
+   "tr": "mef'ûlün bih",
+   "en": "object",
+   "forms_tr": [
+    "mef'ûlün bih",
+    "mef'ûl-i bih"
+   ],
+   "forms_en": [
+    "direct object",
+    "the object",
+    "its object",
+    "verb's object"
+   ],
+   "plain_tr": "İşin kendisine yapıldığı kişi veya şey.",
+   "plain_en": "The person or thing the action is done to.",
+   "note": "maful-bihi"
+  },
+  {
+   "id": "mubtada",
+   "tr": "mübtedâ",
+   "en": "mubtadaʾ",
+   "forms_tr": [
+    "mübtedâ",
+    "mübteda"
+   ],
+   "forms_en": [
+    "mubtadaʾ"
+   ],
+   "plain_tr": "İsimle başlayan cümlede kendisinden söz edilen.",
+   "plain_en": "What a sentence that begins with a noun is about.",
+   "note": "mubtada-khabar"
+  },
+  {
+   "id": "khabar",
+   "tr": "haber",
+   "en": "khabar (predicate)",
+   "forms_tr": [
+    "haber"
+   ],
+   "forms_en": [
+    "khabar",
+    "predicate"
+   ],
+   "plain_tr": "İsim cümlesinde konu hakkında söylenen söz.",
+   "plain_en": "What is said about the subject of a noun sentence.",
+   "note": "mubtada-khabar"
+  },
+  {
+   "id": "mudaf",
+   "tr": "muzâf",
+   "en": "muḍāf (annexed)",
+   "forms_tr": [
+    "muzâf"
+   ],
+   "forms_en": [
+    "muḍāf",
+    "annexed"
+   ],
+   "plain_tr": "Tamlamanın ilk parçası: «Zeyd'in kitabı»nda «kitap».",
+   "plain_en": "First part of the pair: «book» in «book of Zayd».",
+   "note": "al-mudaf-wa-nawa-al-idafa"
+  },
+  {
+   "id": "mudafilayh",
+   "tr": "muzâfun ileyh",
+   "en": "muḍāf ilayh (second term)",
+   "forms_tr": [
+    "muzâfun ileyh"
+   ],
+   "forms_en": [
+    "muḍāf ilayh",
+    "second term"
+   ],
+   "plain_tr": "Tamlamanın ikinci parçası: «Zeyd'in kitabı»nda «Zeyd».",
+   "plain_en": "Second part of the pair: «Zayd» in «book of Zayd».",
+   "note": "al-mudaf-wa-nawa-al-idafa"
+  },
+  {
+   "id": "idafa",
+   "tr": "izâfet",
+   "en": "iḍāfa",
+   "forms_tr": [
+    "izâfet",
+    "izafet"
+   ],
+   "forms_en": [
+    "iḍāfa",
+    "idafa"
+   ],
+   "plain_tr": "İki kelimenin tamlaması: «Zeyd'in kitabı».",
+   "plain_en": "Two words joined as one: «the book of Zayd».",
+   "note": "al-mudaf-wa-nawa-al-idafa"
+  },
+  {
+   "id": "harfjarr",
+   "tr": "cer harfi",
+   "en": "jarr letter",
+   "forms_tr": [
+    "cer harfi",
+    "harf-i cer",
+    "cer harfleri"
+   ],
+   "forms_en": [
+    "jarr letter",
+    "jarr letters"
+   ],
+   "plain_tr": "İsmin önüne gelen kısa kelime: -de, -den, ile.",
+   "plain_en": "A short word before a noun: in, from, with.",
+   "note": "huruf-jarr"
+  },
+  {
+   "id": "jarmajrur",
+   "tr": "câr-mecrûr",
+   "en": "jarr phrase",
+   "forms_tr": [
+    "câr-mecrûr",
+    "câr mecrûr"
+   ],
+   "forms_en": [
+    "jarr phrase"
+   ],
+   "plain_tr": "Harf-i cer ile ardından gelen isim, ikisi birden.",
+   "plain_en": "A jarr letter and its noun, taken together.",
+   "note": "al-majrur-bil-harf-wa-bil-idafa"
+  },
+  {
+   "id": "mutaallik",
+   "tr": "müteallik",
+   "en": "hangs on",
+   "forms_tr": [
+    "müteallik"
+   ],
+   "forms_en": [
+    "hangs on"
+   ],
+   "plain_tr": "Bağlı: anlamı o kelimeyle tamamlanır.",
+   "plain_en": "It belongs to that word and completes its meaning.",
+   "note": "al-amil-wa-aqsamuh"
+  },
+  {
+   "id": "damir",
+   "tr": "zamir",
+   "en": "pronoun",
+   "forms_tr": [
+    "zamir"
+   ],
+   "forms_en": [
+    "pronoun"
+   ],
+   "plain_tr": "İsmin yerini tutan kelime: o, sen, ben.",
+   "plain_en": "A word that stands for a name: he, you, I.",
+   "note": "emsile-17-damir-map"
+  },
+  {
+   "id": "muttasil",
+   "tr": "bitişik zamir",
+   "en": "attached pronoun",
+   "forms_tr": [
+    "bitişik zamir",
+    "muttasıl zamir"
+   ],
+   "forms_en": [
+    "attached pronoun"
+   ],
+   "plain_tr": "Önündeki kelimeye yapışık yazılan zamir.",
+   "plain_en": "A pronoun joined to the word before it.",
+   "note": "emsile-17-damir-map"
+  },
+  {
+   "id": "munfasil",
+   "tr": "munfasıl zamir",
+   "en": "detached pronoun",
+   "forms_tr": [
+    "munfasıl zamir"
+   ],
+   "forms_en": [
+    "detached pronoun",
+    "separate pronoun"
+   ],
+   "plain_tr": "Tek başına duran zamir: «هُوَ» gibi.",
+   "plain_en": "A pronoun that stands alone, like «هُوَ».",
+   "note": "emsile-13-damir-raf-munfasil"
+  },
+  {
+   "id": "gizli",
+   "tr": "gizli zamir",
+   "en": "hidden pronoun",
+   "forms_tr": [
+    "gizli zamir",
+    "müstetir zamir",
+    "fâili gizli"
+   ],
+   "forms_en": [
+    "hidden pronoun",
+    "concealed pronoun"
+   ],
+   "plain_tr": "Yazılmayan, fiilden anlaşılan zamir.",
+   "plain_en": "Not written; the verb itself tells you who.",
+   "note": "al-mustatir-jawazan"
+  },
+  {
+   "id": "madi",
+   "tr": "mâzî",
+   "en": "past verb (māḍī)",
+   "forms_tr": [
+    "mâzî",
+    "mâzi",
+    "mazi"
+   ],
+   "forms_en": [
+    "past verb",
+    "māḍī"
+   ],
+   "plain_tr": "Geçmiş zaman fiili: «yazdı».",
+   "plain_en": "The past tense verb: «he wrote».",
+   "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+  },
+  {
+   "id": "mudari",
+   "tr": "muzâri",
+   "en": "present verb (muḍāriʿ)",
+   "forms_tr": [
+    "muzâri",
+    "muzârî"
+   ],
+   "forms_en": [
+    "present verb",
+    "muḍāriʿ"
+   ],
+   "plain_tr": "Şimdiki veya gelecek zaman fiili: «yazıyor».",
+   "plain_en": "The present or future verb: «he writes».",
+   "note": "mudari-marfu"
+  },
+  {
+   "id": "amr",
+   "tr": "emir fiili",
+   "en": "imperative",
+   "forms_tr": [
+    "emir fiili",
+    "emr-i hâzır"
+   ],
+   "forms_en": [
+    "imperative"
+   ],
+   "plain_tr": "İş isteyen fiil: «yaz!»",
+   "plain_en": "A verb that asks for something: «write!»",
+   "note": "imperative-amr"
+  },
+  {
+   "id": "kana",
+   "tr": "nâkıs fiil",
+   "en": "defective verb",
+   "forms_tr": [
+    "nâkıs fiil",
+    "nâkıs mâzî"
+   ],
+   "forms_en": [
+    "defective verb",
+    "defective past verb"
+   ],
+   "plain_tr": "Fâille yetinmeyen, haber de isteyen fiil: «idi».",
+   "plain_en": "A verb that also needs a khabar: «was».",
+   "note": "kana-wa-akhawatuha",
+   "only": [
+    "كان",
+    "ليس",
+    "أصبح",
+    "أمسى",
+    "أضحى",
+    "ظل",
+    "بات",
+    "صار",
+    "زال",
+    "ما زال",
+    "برح",
+    "فتئ",
+    "انفك",
+    "دام",
+    "كاد",
+    "عسى",
+    "أوشك"
+   ]
+  },
+  {
+   "id": "damme",
+   "tr": "damme",
+   "en": "ḍamma",
+   "forms_tr": [
+    "damme",
+    "zamme"
+   ],
+   "forms_en": [
+    "ḍamma",
+    "damma"
+   ],
+   "plain_tr": "«u» okutan işaret: ـُ",
+   "plain_en": "The mark read «u»: ـُ",
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal"
+  },
+  {
+   "id": "fetha",
+   "tr": "fetha",
+   "en": "fatḥa",
+   "forms_tr": [
+    "fetha"
+   ],
+   "forms_en": [
+    "fatḥa",
+    "fatha"
+   ],
+   "plain_tr": "«a» okutan işaret: ـَ",
+   "plain_en": "The mark read «a»: ـَ",
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal"
+  },
+  {
+   "id": "kesre",
+   "tr": "kesre",
+   "en": "kasra",
+   "forms_tr": [
+    "kesre"
+   ],
+   "forms_en": [
+    "kasra"
+   ],
+   "plain_tr": "«i» okutan işaret: ـِ",
+   "plain_en": "The mark read «i»: ـِ",
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal"
+  },
+  {
+   "id": "sukun",
+   "tr": "sükûn",
+   "en": "sukūn",
+   "forms_tr": [
+    "sükûn"
+   ],
+   "forms_en": [
+    "sukūn",
+    "sukun"
+   ],
+   "plain_tr": "Harfin harekesiz okunduğunu gösterir: ـْ",
+   "plain_en": "The letter is read with no vowel: ـْ",
+   "note": "al-murab-wal-mabni-wal-irab"
+  },
+  {
+   "id": "gayrimunsarif",
+   "tr": "gayr-i munsarif",
+   "en": "diptote",
+   "forms_tr": [
+    "gayr-i munsarif",
+    "gayr-i munsarıf"
+   ],
+   "forms_en": [
+    "diptote"
+   ],
+   "plain_tr": "Tek başına tenvin ve kesre almayan isim.",
+   "plain_en": "A noun that alone takes no tanwīn and no kasra.",
+   "note": "mamnu-min-sarf"
+  },
+  {
+   "id": "tenvin",
+   "tr": "tenvin",
+   "en": "tanwīn",
+   "forms_tr": [
+    "tenvin",
+    "tenvîn"
+   ],
+   "forms_en": [
+    "tanwīn",
+    "tanwin"
+   ],
+   "plain_tr": "Sondaki «n» sesi: ـٌ ـً ـٍ",
+   "plain_en": "The «n» sound at the end: ـٌ ـً ـٍ",
+   "note": "kalla-wa-ta-al-tanith-wal-tanwin-fil-kafiya"
+  },
+  {
+   "id": "ozelisim",
+   "tr": "özel isim",
+   "en": "proper name",
+   "forms_tr": [
+    "özel isim"
+   ],
+   "forms_en": [
+    "proper name",
+    "proper noun"
+   ],
+   "plain_tr": "Bir kişinin veya yerin adı.",
+   "plain_en": "The name of one person or place.",
+   "note": "al-marifa-al-mudmarat-wal-alam"
+  },
+  {
+   "id": "sifat",
+   "tr": "sıfat (na't)",
+   "en": "adjective (naʿt)",
+   "forms_tr": [
+    "sıfat",
+    "na't"
+   ],
+   "forms_en": [
+    "adjective",
+    "naʿt"
+   ],
+   "plain_tr": "Bir ismi niteleyen kelime: «büyük ev»de «büyük».",
+   "plain_en": "A word that describes a noun: «big» in «big house».",
+   "note": "naat-sifa"
+  },
+  {
+   "id": "atif",
+   "tr": "atıf",
+   "en": "conjunction",
+   "forms_tr": [
+    "atıf harfi",
+    "atıf"
+   ],
+   "forms_en": [
+    "conjunction",
+    "coordinating"
+   ],
+   "plain_tr": "İki sözü birbirine bağlayan kelime: ve, sonra, veya.",
+   "plain_en": "A word that joins two parts: and, then, or.",
+   "note": "atf-nasaq"
+  },
+  {
+   "id": "matuf",
+   "tr": "ma'tûf",
+   "en": "maʿṭūf",
+   "forms_tr": [
+    "ma'tûf"
+   ],
+   "forms_en": [
+    "maʿṭūf"
+   ],
+   "plain_tr": "Bağlaçtan sonra gelen, öncekinin hâlini alan.",
+   "plain_en": "Comes after «and»; takes the state before it.",
+   "note": "atf-nasaq"
+  },
+  {
+   "id": "zarf",
+   "tr": "zarf",
+   "en": "adverb (ẓarf)",
+   "forms_tr": [
+    "zaman zarfı",
+    "mekân zarfı",
+    "zarf"
+   ],
+   "forms_en": [
+    "adverb",
+    "ẓarf"
+   ],
+   "plain_tr": "İşin zamanını veya yerini bildiren kelime.",
+   "plain_en": "It tells when or where.",
+   "note": "maful-fih"
+  },
+  {
+   "id": "nefiy",
+   "tr": "nefiy",
+   "en": "negating",
+   "forms_tr": [
+    "nefiy"
+   ],
+   "forms_en": [
+    "negating"
+   ],
+   "plain_tr": "Olumsuz yapan: «değil», «yok», «-medi».",
+   "plain_en": "It says no: «not», «did not».",
+   "note": "la-nafiya"
+  },
+  {
+   "id": "makul",
+   "tr": "mekūlü'l-kavl",
+   "en": "what is said",
+   "forms_tr": [
+    "mekūlü'l-kavl",
+    "mekûlü'l-kavl"
+   ],
+   "forms_en": [
+    "what is said"
+   ],
+   "plain_tr": "«Dedi» fiilinden sonra gelen sözün kendisi.",
+   "plain_en": "The very words that come after «he said».",
+   "note": "mawadi-irab-al-jumla"
+  },
+  {
+   "id": "khamsafil",
+   "tr": "ef'âl-i hamse",
+   "en": "the five verbs",
+   "forms_tr": [
+    "ef'âl-i hamse"
+   ],
+   "forms_en": [
+    "five verbs"
+   ],
+   "plain_tr": "Merfû iken sonu nûn olan beş muzâri kalıbı.",
+   "plain_en": "Five present forms that end in nūn when marfūʿ.",
+   "note": "afal-khamsa"
+  },
+  {
+   "id": "khamsaism",
+   "tr": "esmâ-i hamse",
+   "en": "the five nouns",
+   "forms_tr": [
+    "esmâ-i hamse"
+   ],
+   "forms_en": [
+    "five nouns"
+   ],
+   "plain_tr": "Hareke yerine harf alan beş isim: «baba» gibi.",
+   "plain_en": "Five nouns that take a letter as sign: like «father».",
+   "note": "five-nouns"
+  },
+  {
+   "id": "celal",
+   "tr": "lafza-i celâl",
+   "en": "the Name of God",
+   "forms_tr": [
+    "lafza-i celâl",
+    "lafzatullah"
+   ],
+   "forms_en": [
+    "the name of majesty"
+   ],
+   "plain_tr": "«Allah» kelimesi.",
+   "plain_en": "The word «Allah».",
+   "note": "al-marifa-al-mudmarat-wal-alam"
+  },
+  {
+   "id": "isaret",
+   "tr": "ism-i işâret",
+   "en": "demonstrative",
+   "forms_tr": [
+    "ism-i işâret"
+   ],
+   "forms_en": [
+    "demonstrative"
+   ],
+   "plain_tr": "Bir şeyi gösteren kelime: bu, şu.",
+   "plain_en": "A word that points: this, that.",
+   "note": "asma-al-ishara"
+  },
+  {
+   "id": "mevsul",
+   "tr": "ism-i mevsûl",
+   "en": "relative noun",
+   "forms_tr": [
+    "ism-i mevsûl"
+   ],
+   "forms_en": [
+    "relative noun",
+    "relative pronoun"
+   ],
+   "plain_tr": "Ardından gelen cümleyle tamamlanan isim: «الَّذِي».",
+   "plain_en": "A noun completed by the clause after it: «الَّذِي».",
+   "note": "ism-mawsul"
+  },
+  {
+   "id": "sila",
+   "tr": "sıla",
+   "en": "ṣila",
+   "forms_tr": [
+    "sıla"
+   ],
+   "forms_en": [
+    "ṣila"
+   ],
+   "plain_tr": "İsm-i mevsûlü tamamlayan cümle.",
+   "plain_en": "The clause that completes «who» or «which».",
+   "note": "ism-mawsul"
+  },
+  {
+   "id": "mahzuf",
+   "tr": "mahzûf",
+   "en": "omitted",
+   "forms_tr": [
+    "mahzûf",
+    "mahzuf"
+   ],
+   "forms_en": [
+    "omitted"
+   ],
+   "plain_tr": "Söylenmemiş, ama anlaşılan.",
+   "plain_en": "Not said, but understood.",
+   "note": "hadhf-wa-taqdir"
+  },
+  {
+   "id": "masdar",
+   "tr": "masdar",
+   "en": "maṣdar",
+   "forms_tr": [
+    "masdar"
+   ],
+   "forms_en": [
+    "maṣdar",
+    "verbal noun"
+   ],
+   "plain_tr": "İşin adı: «yazmak».",
+   "plain_en": "The name of the action: «writing».",
+   "note": "masdar"
+  },
+  {
+   "id": "mutlak",
+   "tr": "mef'ûl-i mutlak",
+   "en": "absolute object",
+   "forms_tr": [
+    "mef'ûl-i mutlak"
+   ],
+   "forms_en": [
+    "absolute object"
+   ],
+   "plain_tr": "İşi pekiştiren veya nasıl olduğunu bildiren masdar.",
+   "plain_en": "A maṣdar that stresses the action or tells its kind.",
+   "note": "maful-mutlaq"
+  },
+  {
+   "id": "hal",
+   "tr": "hâl",
+   "en": "ḥāl",
+   "forms_tr": [
+    "=hâl"
+   ],
+   "forms_en": [
+    "ḥāl",
+    "=hal"
+   ],
+   "plain_tr": "İş olurken kişinin nasıl olduğunu söyler: «gülerek».",
+   "plain_en": "It tells how someone was during the action: «smiling».",
+   "note": "hal"
+  },
+  {
+   "id": "ismifail",
+   "tr": "ism-i fâil",
+   "en": "active participle",
+   "forms_tr": [
+    "ism-i fâil"
+   ],
+   "forms_en": [
+    "active participle",
+    "ism al-fāʿil"
+   ],
+   "plain_tr": "İşi yapanı anlatan isim: «yazan».",
+   "plain_en": "A noun for the one who does it: «writer».",
+   "note": "ism-fail"
+  },
+  {
+   "id": "ismimaful",
+   "tr": "ism-i mef'ûl",
+   "en": "passive participle",
+   "forms_tr": [
+    "ism-i mef'ûl"
+   ],
+   "forms_en": [
+    "passive participle",
+    "ism al-mafʿūl"
+   ],
+   "plain_tr": "Üzerine iş yapılanı anlatan isim: «yazılan».",
+   "plain_en": "A noun for what the action is done to: «written».",
+   "note": "ism-maful"
+  },
+  {
+   "id": "munada",
+   "tr": "münâdâ",
+   "en": "the one called",
+   "forms_tr": [
+    "münâdâ"
+   ],
+   "forms_en": [
+    "munādā"
+   ],
+   "plain_tr": "Kendisine seslenilen: «ey Zeyd!»",
+   "plain_en": "The one who is called: «O Zayd!»",
+   "note": "vocative-munada"
+  },
+  {
+   "id": "bedel",
+   "tr": "bedel",
+   "en": "badal",
+   "forms_tr": [
+    "bedel"
+   ],
+   "forms_en": [
+    "badal"
+   ],
+   "plain_tr": "Öncekiyle asıl kastedileni söyleyen kelime.",
+   "plain_en": "It names what was really meant by the word before.",
+   "note": "badal"
+  },
+  {
+   "id": "teklik-tesniye",
+   "tr": "tesniye",
+   "en": "dual",
+   "forms_tr": [
+    "tesniye"
+   ],
+   "forms_en": [
+    "dual"
+   ],
+   "plain_tr": "İki kişi veya şey için olan.",
+   "plain_en": "For two persons or things.",
+   "note": "al-muthanna"
+  },
+  {
+   "id": "cemimuzsalim",
+   "tr": "cem-i müzekker sâlim",
+   "en": "sound masculine plural",
+   "forms_tr": [
+    "cem-i müzekker sâlim"
+   ],
+   "forms_en": [
+    "sound masculine plural"
+   ],
+   "plain_tr": "Sonuna «-ûn» veya «-în» eklenen çoğul.",
+   "plain_en": "A plural made by adding -ūn or -īn.",
+   "note": "jam-mudhakkar-salim"
+  }
+ ]
+}
