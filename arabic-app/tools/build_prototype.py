@@ -862,6 +862,18 @@ def main():
         op = json.dumps(sc.pop("o", []))   # the opening's seven files, in the small script that runs before the code
         html = html[:si] + "\n".join([SCN_START, js("SCENES377", sc), SCN_END]) + html[sj + len(SCN_END):]
         html = re.sub(r"/\*OP377\[\*/.*?/\*\]OP377\*/", lambda _: "/*OP377[*/" + op + "/*]OP377*/", html, count=1)
+    # v491-DSA BEGIN — the Arabic face: its bytes in this page, its files' addresses in the entrance page. A page with an Arabic letter or mark the face
+    # does not draw is not built (tools/ar_font.py: the one constant FACE).
+    import ar_font
+    ar_font.require(html)
+    html = ar_font.put(html, ar_font.inline())
+    if is_full_discovery and args.html.resolve() == (ROOT / "prototype/reader.html").resolve():
+        door = ROOT / "prototype/welcome.html"
+        was = door.read_text(encoding="utf-8")
+        ar_font.require(was)
+        now = ar_font.put(was, ar_font.linked())
+        if now != was: page_data.write_over(str(door), now.encode("utf-8"))
+    # v491-DSA END
     raw = html.encode("utf-8")
     del html
     page_data.write_over(str(args.html), raw)

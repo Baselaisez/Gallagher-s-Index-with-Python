@@ -14,7 +14,17 @@
 <meta name="apple-mobile-web-app-title" content="Qissa">
 <!-- The entrance (v334): a small page that paints at once, says what Qissa is and how to install it, and warms the
      offline cache with the app while it is read — so «Open» is instant. The app itself is reader.html (+ app.js, data/*.js),
-     which the Home-Screen icon opens directly (manifest start_url). No external fonts, scripts or trackers. -->
+     which the Home-Screen icon opens directly (manifest start_url). No fonts, scripts or trackers from elsewhere. -->
+<!-- v491-DSA: the reader's own Arabic face, from fonts/ (tools/ar_font.py writes this block) -->
+<style id="arfont491">/*ARFONT491[*/
+/* Noto Naskh Arabic © 2022 The Noto Project Authors, SIL Open Font License 1.1 (fonts/OFL-noto-naskh-arabic.txt, https://openfontlicense.org). Written by tools/ar_font.py */
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/noto-naskh-arabic-400-9cc2d2e90f.woff2") format("woff2")}
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/noto-naskh-arabic-700-d2d8e6b155.woff2") format("woff2")}
+@font-face{font-family:"Qissa fallback FreeSerif";src:local("FreeSerif");size-adjust:109.15%;ascent-override:97.94%;descent-override:58.09%;line-gap-override:0%}
+@font-face{font-family:"Qissa fallback DejaVu Sans";src:local("DejaVu Sans"),local("DejaVuSans");size-adjust:86.09%;ascent-override:124.17%;descent-override:73.64%;line-gap-override:0%}
+@font-face{font-family:"Qissa fallback device";src:local("Geeza Pro"),local("GeezaPro"),local("NotoNaskhArabic-Regular"),local("Noto Naskh Arabic UI"),local("Droid Arabic Naskh"),local("Traditional Arabic"),local("Times New Roman");size-adjust:100%;ascent-override:106.9%;descent-override:63.4%;line-gap-override:0%}
+:root{--ar-font:"Noto Naskh Arabic", "Qissa fallback device", "Qissa fallback FreeSerif", "Qissa fallback DejaVu Sans", "Geeza Pro", "Traditional Arabic",serif;--ul-off:.46em}
+/*]ARFONT491*/</style>
 <style>
   :root {
     --bg: #FAF6EE; --card: #FFFDF7; --ink: #22303A; --muted: #5A6B76; --line: #E4DCCB;
@@ -39,7 +49,7 @@
   .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .9rem; font-weight: 600; min-width: 44px; min-height: 44px; padding: 0 .9rem; cursor: pointer; }
   .lang button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .hero { text-align: center; padding: 2rem 0 1.25rem; }
-  .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", "Damascus", "Traditional Arabic", serif; font-size: 2.6rem; line-height: 1.6; color: var(--brand); margin: 0; direction: rtl; }
+  .ar { font-family: var(--ar-font); font-size: 2.6rem; line-height: 1.6; color: var(--brand); margin: 0; direction: rtl; }
   h1 { font-size: 1.45rem; margin: .25rem 0 .5rem; }
   .lead { color: var(--muted); margin: 0 auto; max-width: 28rem; }
   .open { display: block; width: 100%; margin: 1.5rem 0 .6rem; padding: 1rem 1.25rem; border: 0; border-radius: 14px;
@@ -56,7 +66,7 @@
   .feats li { border-top: 1px solid var(--line); padding: .75rem 0; }
   .demo { margin: 1.5rem 0; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
   .demo .ar { font-size: 1.6rem; line-height: 2.1; color: var(--ink); } .demo mark { background: var(--brand); color: var(--brand-ink); border-radius: 6px; padding: 0 .12em; }
-  .demo p { margin: 0; color: var(--muted); font-size: .92rem; } .demo p + p { margin-top: .5rem; } .demo .w { display: block; font: 400 1.25rem/1.8 "Noto Naskh Arabic", "Geeza Pro", serif; color: var(--brand); border-top: 1px solid var(--line); padding-top: .5rem; }
+  .demo p { margin: 0; color: var(--muted); font-size: .92rem; } .demo p + p { margin-top: .5rem; } .demo .w { display: block; font: 400 1.25rem/1.8 var(--ar-font); color: var(--brand); border-top: 1px solid var(--line); padding-top: .5rem; }
   .feats b { display: block; }
   .feats span { color: var(--muted); font-size: .92rem; }
   h2 { font-size: 1.1rem; margin: 2rem 0 .6rem; }
@@ -217,7 +227,7 @@
     // the code is a <script src>; the data files are named in the page's loader list (pubsplit inserts the core after a frame,
     // the shell fetches the body slices after the door — v341-S)
     const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1])
-      .concat([...html.matchAll(/["'](data\/(?!o\d)[\w.-]+\.(?:js|bin)|app-[0-9a-f]{10}(?:\.b)?\.js)["']/g)].map(m => m[1]))   // (v375-WEB) .bin: the packs (data/o….bin, one story's own file, is the reader's business); (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
+      .concat([...html.matchAll(/["'](data\/(?!o\d)[\w.-]+\.(?:js|bin)|app-[0-9a-f]{10}(?:\.b)?\.js|fonts\/[\w-]+\.woff2)["']/g)].map(m => m[1]))   // (v491-DSA) + the Arabic face; (v375-WEB) .bin: the packs (data/o….bin, one story's own file, is the reader's business); (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
       .filter((s, i, a) => !/^(https?:)?\/\//.test(s) && a.indexOf(s) === i)
       .filter(s => !/(^|\/)narration\//.test(s));   // (v349) never a voice or narration file: those are fetched on a story's first listen
 

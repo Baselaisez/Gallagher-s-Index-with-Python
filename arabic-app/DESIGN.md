@@ -57,11 +57,32 @@ one of the two steps.
 --lh-tight 1.25   --lh-body 1.6   --track-caps .1em
 ```
 
+`--t-xs` is the smallest size of the interface (v491-DSA). Below it stand only the meaning under a word in
+«Medium» (`.w-gl`, .68rem, because a longer line of meanings breaks the Arabic line), a mark that is not
+text, and the figures inside a drawing. In the high-contrast mode `--t-xs` is .8rem and `--t-sm` .88rem, so
+write the token, never its value.
+
 Arabic is **not** on this scale. It rides `--ar-font` at sizes chosen per
 surface, because naskh at 0.94rem is unreadable while Latin at 0.94rem is
 comfortable — a shared scale across scripts would be a false economy. Arabic
 display sizes in this app run 1.05rem (an inline rule) to 1.7rem (a headline
 form) and always carry `direction: rtl`.
+
+**The Arabic face (v491-DSA)** is Noto Naskh Arabic, 400 and 700, shipped with the app: before, each
+device drew its own. `FACE` in `tools/ar_font.py` is the one place that names it; the build writes the
+`@font-face` rules, `--ar-font` and `--ul-off` into `style#arfont491` of the reader and the entrance page.
+Never name an Arabic family in a rule: write `var(--ar-font)`. The files draw Arabic only; «», full stops
+and figures come from the fallback, as before. The fallback is set to the face's own ascent and descent,
+so a line keeps its height when the file arrives. Bold is a real weight: use 400 or 700, nothing between.
+Amiri stands ready beside it (`FACE = "amiri"`): 12 % narrower, taller marks, twice the bytes. After a
+change of face look again at the line heights, the underline's distance and the card titles. The same
+lines in the three faces that were compared: `research/design/font_specimen_v491.webp`.
+
+**A line under a word is a statement (v491-DSA).** «New words», the default, underlines only a word above
+the reader's level (the story's while he has chosen none) that is not in his deck: solid for one level up,
+dotted for two or more, one quiet colour. «All words» is the older look, a colour per level; «Off» stays
+off. A new kind of underline in the text needs a reason stronger than these. Its distance is `--ul-off`
+(.46em for Noto Naskh Arabic: 1.4 % of the shelf's words touch the line; at the 7 px before, 56 %), never px.
 
 Small-caps labels (`.k`, `.if-lbl`, `.game-group`) are `--t-xs`, weight 600–700,
 `letter-spacing: --track-caps`, `text-transform: uppercase`, `opacity: .55–.6`.
@@ -245,11 +266,22 @@ manual toggle. **Never define a colour in only one of the three.** The
 toggle cycles auto → light → dark, and the smoke suite asserts that an
 explicit choice beats the OS.
 
+**High contrast (v491-DSA)** is not a fifth theme: it is a set of `--hc-*` colours laid over whichever theme is
+on. It comes from the device (`prefers-contrast: more`) or from the learner (`:root[data-contrast]`, one row
+auto / on / off in the reading sheet and in Settings; `Contrast491`). The list of tokens stands twice, because
+a media query and a selector cannot be joined; `python3 tools/contrast_check.py` compares the two lists and
+measures every theme without a browser: `--ink-soft` and `--accent` on `--ground` and `--panel` at least
+4.5 : 1, in the mode 7 : 1. A new theme brings its own `--hc-accent`; a new colour token that carries
+meaning goes into both lists.
+
 ## 5. Accessibility
 
 - Focus is visible everywhere: `2px solid var(--accent)`, `offset: 2px`.
 - Colour is never the only signal — the role layer pairs hue with a legend,
   the games pair right/wrong colour with a ✔ and a written refutation.
+- Under forced colours (Windows' contrast themes) every ground is painted alike: what is said by a filled
+  ground alone needs an outline in `@media (forced-colors: active)`. There now: the word in hand, the word
+  being read, a chosen tab or segment, the right option (solid) and the wrong one (dashed).
 - Every string is bilingual EN/TR; the i18n gate fails the release if a key
   exists in one language and not the other.
 - Wide content scrolls inside its own container; the body never scrolls
@@ -1226,8 +1258,8 @@ willing to give. The same frame lines appear under the Jumla lab's muʿrib, so t
 ## Phone: the text first (wave 72)
 
 Below 860px the sticky bar carries three things — the reading mode, Listen, «Aa» — and the reading sheet carries the
-rest (vowel layer, level underlines, speed, size, tint, role colours, estimated pronouns), each sheet button clicking
-the bar's own hidden control. Gated at 390×844: the first sentence of a story and the first card of the library sit in
+rest (vowel layer, underlines, speed, size, tint, role colours, estimated pronouns), each sheet button clicking
+the bar's own hidden control (the underlines are a segment of three of their own, v491-DSA). Gated at 390×844: the first sentence of a story and the first card of the library sit in
 the upper half of the first screen (measured 293px / 335px; gate = measurement + 45px). Desktop keeps the full bar.
 
 ## The design package: four themes, one icon set, the goal ring, the walk (waves 79–80)
