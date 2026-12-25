@@ -734,38 +734,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .alf-src [lang="ar"] { font-family: var(--ar-font); }
   .alf-play { margin: var(--s2) 0 0; }
   .alf-opt { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.9; white-space: pre-line; }
-  /* ==== v492-NED BEGIN (CSS) — «Neden?» in sentences and the table of all shapes; tokens only */
-  .n492 { margin: var(--s2) 0; font-family: var(--ui-font); color: var(--ink); }
-  .n492-h { margin: 0 0 var(--s1); font-family: var(--ui-font); font-size: var(--t-md); font-weight: 600; color: var(--ink); }
-  .n492-l { margin: 0; padding: 0; list-style: none; }
-  .n492-l > li { margin: 0; padding: var(--s1) 0; font-size: var(--t-md); line-height: var(--lh-body); overflow-wrap: anywhere; }
-  .n492-l > li[data-k="end"] { font-weight: 600; }
-  .n492-l > li[data-k="parts"], .n492-l > li[data-k="pron"], .n492-l > li[data-k="clause"] { font-size: var(--t-sm); }
-  .n492 bdi, .n492-m bdi { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; line-height: 1.5; color: var(--irab-ink); }
-  .n492-open, .n492-pend, .n492-foot { margin: var(--s1) 0 0; font-size: var(--t-xs); line-height: var(--lh-body); color: var(--ink-soft); }
-  .n492-all > summary, .n492-b > summary, .n492-r > summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); cursor: pointer; font-size: var(--t-sm); color: var(--ink); }
-  .n492-all > summary, .n492-b > summary { color: var(--accent); font-weight: 600; }
-  .n492-r > summary > span { flex: 1 1 auto; min-width: 0; }
-  .n492-all > summary::before, .n492-b > summary::before, .n492-r > summary::before { content: "›"; flex: 0 0 auto; width: 1em; text-align: center; color: var(--accent); }
-  .n492-all[open] > summary::before, .n492-b[open] > summary::before, .n492-r[open] > summary::before { transform: rotate(90deg); }
-  .n492-here { margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: var(--lh-body); }
-  .n492-g { margin: var(--s3) 0 0; font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
-  .n492-r { border-top: 1px solid var(--line); }
-  .n492-r.me { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--s2); }
-  .n492-me { flex: 0 0 auto; font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
-  .n492-r table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-  .n492-r th { padding: var(--s1); font-size: var(--t-xs); font-weight: 600; text-align: start; color: var(--ink-soft); }
-  .n492-r td { padding: var(--s1); vertical-align: top; border: 1px solid var(--line); overflow-wrap: anywhere; }
-  .n492-r td.on { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
-  .n492-sg { display: block; font-size: var(--t-xs); line-height: var(--lh-tight); color: var(--ink); }
-  .n492-ex { display: block; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; color: var(--ink); }
-  .n492-q { margin: var(--s1) 0 var(--s2); color: var(--ink-soft); font-size: var(--t-xs); }
-  .n492-q [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; color: var(--ink); }
-  .n492-q small { font-size: var(--t-xs); }
-  .n492-f { padding: 0 var(--s3); }
-  p.n492-open.n492 { padding: 0 var(--s3); }
-  .n492-b { margin: 0 var(--s3) var(--s2); }
-  /* ==== v492-NED END (CSS) ==== */
   .illa-tab { width: 100%; border-collapse: collapse; margin-top: var(--s1); font-size: var(--t-xs); }
   .illa-tab td { padding: 2px var(--s1); border-bottom: 1px solid var(--line); color: var(--ink); }
   .illa-list { list-style: none; margin: 0; padding: 0 var(--s2) var(--s2); }
@@ -65432,6 +65400,7 @@ const Neden492 = {
       verb: { mudari: "{w} muzâri fiildir.", madi: "{w} mâzî fiildir.", amr: "{w} emir fiilidir.", fiil: "{w} fiildir." }, vraf: "Önünde onu nasbeden ya da cezmeden bir âmil yoktur; böyle muzâri merfûdur.", vrafM: " Âmili mânevîdir: bu âmillerden uzak olması.", vnasb: "Nasb harfinden sonra gelen muzâri mansûb olur.", vjazm: "Cezm edatından sonra gelen muzâri meczûm olur.", vjawab: "Şartın cevabıdır; şartın cevabı olan muzâri meczûm olur.", vtalab: "Bir isteğin cevabıdır; isteğin cevabı olan muzâri meczûm olur.", vtabiG: "Önceki bir kelimeye atfedilmiştir; onun i'rabını alır, burada {d}.", vtabi: "Önceki muzâriye atfedilmiştir; onun i'rabını alır, burada {d}.",
       vb: { base: "Bu fiil mebnîdir: sonu âmile göre değişmez.", fath: "Burada fetha üzere mebnîdir.", fathQ: "Fetha üzere mebnîdir; son harfi elif olduğu için fetha söylenmez (takdîrî).", sukun: "Sonuna harekeli bir fâil zamiri bitiştiği için sükûn üzere mebnîdir.", damm: "Sonuna çoğul vâvı bitiştiği için damme üzere mebnîdir.", dammQ: "Çoğul vâvı bitişmiş, sondaki illet harfi düşmüştür; damme, o düşen harf üzerinde takdîrîdir.",
         asukun: "Emir, muzârinin cezm alâmeti üzere mebnîdir; burada sükûn üzere.", ahadhfNun: "Emir, muzârinin cezm alâmeti üzere mebnîdir; burada sondaki nûn düşmüştür.", ahadhfIlla: "Emir, muzârinin cezm alâmeti üzere mebnîdir; burada son harf düşmüştür.", afath: "Te'kîd nûnu bitiştiği için fetha üzere mebnîdir.", mn: "Kadınlar için olan nûn bitişince muzâri sükûn üzere mebnî olur.", mt: "Te'kîd nûnu doğrudan bitişince muzâri fetha üzere mebnî olur." },
+      jointN: "{w} bir isimdir.", joint: "{w} bitişik yazılmış birden çok kelimedir; sondaki parça bir isimdir.", jointJ: "Bu isim cer harfinden sonra gelir; öyle isimler mecrûrdur. Onu cerreden âmil, önündeki cer harfidir.", jointB: "Bu isim mebnîdir: sonu âmile göre değişmez.",
       vend: "Bu yüzden {w} diye okunur; i'rabda yeri yoktur.", vendM: "Bu yüzden {w} diye okunur; yeri {r} yeridir (mahallen {s}).", vendN: "Bu yüzden {w} diye okunur.",
       part: "{w} harftir: {k}.", partX: "{w} edattır: {k}.", pk: { jarr: "cer harfi", inna: "«<bdi lang=\"ar\">إِنَّ</bdi>» ailesinden bir harf", nasb: "nasb harfi", jazm: "cezm harfi", atf: "atıf harfi", nida: "nidâ harfi", nafy: "nefy (olumsuzluk) harfi", istifham: "soru harfi", shart: "şart harfi", istithna: "istisnâ harfi", istinaf: "isti'nâf harfi", hasr: "hasr edatı", other: "tek başına değil, başka kelimelerle anlam verir" },
       pdo: { jarr: "Kendinden sonraki ismi cerreder.", inna: "İsmini nasb, haberini ref' eder.", nasb: "Kendinden sonraki muzâriyi nasbeder.", jazm: "Kendinden sonraki muzâriyi cezmeder.", atf: "Sonrakini öncekine bağlar.", nida: "Seslenmek içindir.", nafy: "Olumsuz kılar.", istifham: "Soru sorar.", shart: "Bir cevabı bir şarta bağlar.", istithna: "Sonrakini hükmün dışında bırakır.", istinaf: "Yeni bir cümle başlatır.", hasr: "«Ancak, yalnız» anlamı verir." },
@@ -65492,6 +65461,7 @@ const Neden492 = {
       verb: { mudari: "{w} is a present verb (muḍāriʿ).", madi: "{w} is a past verb (māḍī).", amr: "{w} is an imperative.", fiil: "{w} is a verb." }, vraf: "Nothing before it puts it in naṣb or jazm; such a muḍāriʿ is marfūʿ.", vrafM: " Its governor is one of meaning: its being free of them.", vnasb: "A muḍāriʿ after a naṣb particle is manṣūb.", vjazm: "A muḍāriʿ after a jazm particle is majzūm.", vjawab: "It is the answer of a condition; such a muḍāriʿ is majzūm.", vtalab: "It is the answer of a demand; such a muḍāriʿ is majzūm.", vtabiG: "It is coupled to a word before it and takes its iʿrāb: here it is {d}.", vtabi: "It is coupled to a muḍāriʿ before it and takes its iʿrāb: here it is {d}.",
       vb: { base: "This verb is built (mabnī): its end does not change with a governor.", fath: "Here it is built on fatḥa.", fathQ: "It is built on fatḥa; its last letter is alif, so the fatḥa is not pronounced (estimated).", sukun: "A doer pronoun with a vowel is joined to its end, so it is built on sukūn.", damm: "The wāw of the plural is joined to its end, so it is built on ḍamma.", dammQ: "The wāw of the plural is joined to it and the weak last letter has dropped; the ḍamma is estimated on that letter.",
         asukun: "The imperative is built on what the muḍāriʿ shows in jazm: here on sukūn.", ahadhfNun: "The imperative is built on what the muḍāriʿ shows in jazm: here the last nūn has dropped.", ahadhfIlla: "The imperative is built on what the muḍāriʿ shows in jazm: here the last letter has dropped.", afath: "The nūn of emphasis is joined to it, so it is built on fatḥa.", mn: "With the nūn of the women the muḍāriʿ is built on sukūn.", mt: "With a nūn of emphasis joined straight to it the muḍāriʿ is built on fatḥa." },
+      jointN: "{w} is a noun.", joint: "{w} is more than one word written together; its last part is a noun.", jointJ: "This noun comes after a jarr letter; such nouns are majrūr. What puts it in jarr is the letter before it.", jointB: "This noun is built (mabnī): its ending does not change with a governor.",
       vend: "So it is read {w}; it has no place in iʿrāb.", vendM: "So it is read {w}; its place is one of {r} (it is {s} by place).", vendN: "So it is read {w}.",
       part: "{w} is a particle: {k}.", partX: "{w} is a tool word: {k}.", pk: { jarr: "a jarr letter", inna: "one of the «<bdi lang=\"ar\">إِنَّ</bdi>» family", nasb: "a naṣb particle", jazm: "a jazm particle", atf: "a conjunction", nida: "a particle of calling", nafy: "a particle of denial", istifham: "a question particle", shart: "a conditional particle", istithna: "a particle of exception", istinaf: "a letter that opens a new sentence", hasr: "a tool of restriction (ḥaṣr)", other: "it gives a meaning only with other words" },
       pdo: { jarr: "It puts the noun after it in jarr.", inna: "It puts its subject in naṣb and its khabar in rafʿ.", nasb: "It puts the muḍāriʿ after it in naṣb.", jazm: "It puts the muḍāriʿ after it in jazm.", atf: "It joins what follows to what came before.", nida: "It is for calling.", nafy: "It denies.", istifham: "It asks.", shart: "It ties an answer to a condition.", istithna: "It leaves what follows out of the statement.", istinaf: "It opens a new sentence.", hasr: "It means «only»." },
@@ -65541,7 +65511,7 @@ const Neden492 = {
     if (/(الهاء|هاء|(?<!^)الكاف|الياء|ياء|«?نا»?|«?وهم»?|«?وها»?|«?ونا»?|«?هم»?|«?هما»?|«?كم»?|«?كما»?|«?ها»?|«?هن»?|ضمير)(\s|$|[،»])/.test(L) || (ch && ch.enc)) { const rs = rest.replace(/م[\u064F\u0650]$/, "مْ"), h = r && r.verb ? SignEngine.stripEnc(rs, true) : this.strip(rest, YA.test(L)); const lm = this.S(ch && ch.lemma).replace(/^ال/, ""), rb = this.S(rest).replace(/^ال/, ""); if (h !== rs && h !== rest && !(lm && (rb === lm || rb === lm + "ا"))) { out.enc = rest.slice(h.length); out.stem = h; if (r && r.verb && /^نِ/.test(out.enc) && out.enc.length > 2) out.enc = out.enc.slice(2); } }
     return out; },
   // ── the word before the governor's own letters (وَنَصَرَ → نَصَرَ)
-  gw(t){ if (!t || !t.s) return ""; const l = this.S(t.irab && t.irab.ar).split(/،/)[0], w = SignEngine.nfc(t.s.full); return /^«?(الواو|الفاء|واو|فاء|و|ف)»?(\s|$)/.test(l) && /^[وف]َ/.test(w) && w.length > 4 ? w.slice(2) : w; },
+  gw(t){ if (!t || !t.s) return ""; const l = this.S(t.irab && t.irab.ar).split(/،/)[0], w = SignEngine.nfc(t.s.full); return (/^«?(الواو|الفاء|واو|فاء|و|ف)»?(\s|$)/.test(l) || /^[وف](?:ما|لا|إن|أن|كان|ليس|لم|لن)$/.test(this.S(w))) && /^[وف]َ/.test(w) && w.length > 4 ? w.slice(2) : w; },
   verbTok(t){ return !!t && (t.pos === "verb" || /^(و?«?[^\s»]*»?\s?)?(فعل|ماض|مضارع|أمر)/.test(this.S(t.irab && t.irab.ar).split(/،/)[0])); },
   // ── the facts, one place for all readers. ch: Illa346.chain(tok, ctx); ctx: the same object (its _amx is the governor AmilEngine named)
   facts(tok, ctx, ch){
@@ -65561,10 +65531,19 @@ const Neden492 = {
     if (tok && tok.pos === "verb" && !(r.role && r.sign && !f.verb)) { const s0 = whole.split(" — ")[0]; f.role = ""; if (!f.verb) { f.verb = /(^|\s)(?:ال)?مضارع/.test(whole) ? "mudari" : /(^|\s)(?:فعل )?ماض(\s|$|[،.])/.test(whole) ? "madi" : /(^|\s)(?:فعل )?أمر(\s|$|[،.])/.test(whole) ? "amr" : ""; if (!f.verb && r.mahall === "jazm") f.verb = "madi"; else if (!f.verb && r.mahall && !/جملة/.test(whole)) { f.cls = "named"; f.kase = r.mahall; return f; } else if (!f.verb && r.kase && !r.mahall) f.verb = "mudari"; }
       if (!f.verb) { f.cls = "fiil"; return f; } if (f.verb === "mudari" && !k) { const m = s0.match(/(مرفوع|منصوب|مجزوم)(?=\s|[،.]|$)/); if (m) { k = SignEngine.CASE_WORD[m[1]]; by = "line"; } } }
     if (tok && /^(prep|part|conj)$/.test(tok.pos || "") && f.role && !k && !r.mahall && /^(في|من|إلى|على|عن|لا|ما|إلا|حتى|أو|ثم|بل|أم)$/.test(this.S(f.h).replace(/[^ء-ي]/g, ""))) { f.cls = "part"; f.pk = /^(في|من|إلى|على|عن)$/.test(this.S(f.h).replace(/[^ء-ي]/g, "")) ? "jarr" : /عطف/.test(whole) ? "atf" : ""; return f; }
+    // «حَرْفُ غَايَةٍ، وَالْفِعْلُ بَعْدَهُ مَنْصُوبٌ …», «حَرْفُ جَوَابٍ …»: the state in the line is the next word's
+    if (!f.verb && !f.p.pre.length && /^حرف (?:غاية|جواب|جر)(?=\s|[،.]|$)/.test(whole) && /^(?:حتى|إذن|ب)$/.test(this.S(f.h))) { f.cls = "part"; f.pk = /^حرف (?:غاية و)?جر/.test(whole) && !/الفعل|المضارع|«أن»/.test(whole) ? "jarr" : ""; f.role = ""; return f; }
     if (/^(لا|ما)$/.test(this.S(f.h).replace(/[^ء-ي]/g, "")) && f.p.pre.length && /(لا|ما|وما|ولا) (?:زائدة|نافية|مصدرية)/.test(whole)) { f.cls = "part"; f.pk = /نافية|للنفي|النفي/.test(whole) ? "nafy" : ""; f.role = ""; return f; }
     if (f.verb && this.inna(f.h)) return null;   // the line of another word stands under «أَنَّهُ»
     // «الْبَاءُ لِلْحَالِ: مُرْتَجِلًا»: the line speaks of the letter, the noun after it shows its kasra
-    if (r.part && !f.role && tok && /^(noun|propn|adj)$/.test(tok.pos) && f.p.pre.some(p => p.k === "jarr") && this.seen("kasra", f.stem) && this.S(f.stem).length > 2) { f.role = "majrur"; k = "jarr"; by = "rule"; } const nopart = !!(f.role && r.part);
+    if (r.part && !f.role && tok && /^(noun|propn|adj)$/.test(tok.pos) && f.p.pre.some(p => p.k === "jarr") && this.seen("kasra", f.stem) && this.S(f.stem).length > 2) { f.role = "majrur"; k = "jarr"; by = "rule"; }
+    if (r.part && !f.role && !f.verb) { const s0 = whole.split(" — ")[0];
+      if (!/^(?:(?:ال\S+ [^،]+، )?و?)?(?:«[^»]+» )?(?:حرف|أداة|ما المصدرية)|للمفاجأة|للتنزيه|حرف ناسخ|عند قوم/.test(s0)) {
+        const vm = s0.match(/فعل ماض(?=\s|[،.]|$)|(?:^|\s)(?:فعل )?أمر (?:من |ال|«|مبني)|فعل مضارع|الفعل مضارع/), nm = /اسم (?:موصول|إشارة|استفهام|شرط)|ضمير منفصل|ظرف بمعنى/.test(s0);
+        if (vm) { f.verb = /ماض/.test(vm[0]) ? "madi" : /أمر/.test(vm[0]) ? "amr" : "mudari"; if (f.verb === "mudari") { const m = s0.match(/(مرفوع|منصوب|مجزوم)(?=\s|[،.]|$)/); if (m) { k = SignEngine.CASE_WORD[m[1]]; by = "line"; } } }
+        else if (nm && f.p.pre.some(p => p.k === "jarr") && /في محل جر/.test(s0) && [this.PRON, this.ISH, this.MAW].some(x => x.test(this.S(f.h).replace(/[^ء-ي]/g, "")))) { f.role = "majrur"; k = "jarr"; by = "line"; }
+        else if (nm) { const m = s0.match(/في محل (رفع|نصب|جر)(?=\s|[،.]|$)/); f.cls = "joint"; f.kase = m ? Naw357.K[m[1]] : ""; f.by = "line"; if (f.kase === "jarr" && !/حرف (?:ال)?جر|لام (?:ل|ال)?تعليل|اللام للتعليل|بالباء|الكاف/.test(s0)) f.kase = ""; return f; } } }
+    const nopart = !!((f.role || f.verb) && r.part);
     if (/ما التعجبية/.test(whole) && this.S(f.h).replace(/[^ء-ي]/g, "") === "ما") { f.cls = "mabni"; f.kind = "mabniN"; f.role = "mubtada"; f.kase = "raf"; f.by = "line"; return f; }
     if (!k && f.role === "majrur" && !r.mahall) { k = "jarr"; by = "line"; }
     if (!k) { const s = step("follow"); if (s && s.st && f.role) { k = s.st; by = "head"; } }
@@ -65595,7 +65574,7 @@ const Neden492 = {
     if (!f.role && !f.verb && !r.part) { if (/^(?:و\s?)?(?:ال)?مفعول (?:به )?(?:ال)?(?:أول|ثاني|ثان|ثالث)(?=\s|[،.]|$)/.test(own)) f.role = "mafulBih"; else if (/^(?:و\s?)?اسم «?(?:تك|يك|أك|نك|أكن|نكن)»?(?=\s|$)/.test(own)) f.role = "ismKana"; else if (k === "nasb" && /^(?:و\s?)?(?:نائب عن )?ظرف(?=\s|$)/.test(own)) f.role = "mafulFih";
       const b1 = this.S(f.h).replace(/[^ء-ي]/g, ""), h1 = whole.split(/ — |؛/)[0]; if (/^(لا|ما)$/.test(b1) && !k && /(?:لا|ما|وما|ولا)»? (?:ال)?(?:نافية|ناهية|حجازية|مصدرية|زائدة|كافة)/.test(h1)) { f.cls = "part"; f.pk = /ناهية/.test(h1) ? "jazm" : /نافية|حجازية/.test(h1) ? "nafy" : ""; return f; } }
     if ((r.part && !nopart) || (!f.role && !f.verb && !k && this.isPart(tok, r))) { f.cls = "part"; return f; }
-    if (f.verb === "madi" || f.verb === "amr" || (nw && nw.cls === "mudariB") || (f.verb === "mudari" && !r.sign && (r.mahall || /مبني على/.test(whole)) && /توكيد|تأكيد|نسوة|النون فاعل/.test(whole))) { f.cls = "vmabni"; f.kase = r.mahall || ((whole.split(" — ").slice(0, 2).join(" ").match(/(?:ماض|أمر)[^،]*? في محل (جزم|نصب)/) || [])[1] ? Naw357.K[whole.match(/في محل (جزم|نصب)/)[1]] : "") || ""; return f; }
+    if (f.verb === "madi" || f.verb === "amr" || (nw && nw.cls === "mudariB") || (f.verb === "mudari" && !r.sign && (r.mahall || /مبني على/.test(whole)) && /توكيد|تأكيد|نسوة|النون فاعل/.test(whole))) { f.cls = "vmabni"; f.kase = r.mahall || ((whole.split(" — ").slice(0, 2).join(" ").match(/(?:ماض|أمر)[^،]*? في محل (جزم|نصب)/) || [])[1] ? Naw357.K[whole.match(/في محل (جزم|نصب)/)[1]] : "") || ""; if ((f.verb === "madi" || f.verb === "amr") && f.kase !== "jazm") f.kase = ""; return f; }
     if (f.verb && !k) { f.may = "raf"; }
     // the jarr phrase whose noun is a pronoun («لَهُ»)
     const bare = this.S(f.h).replace(/[^ء-ي]/g, "");
@@ -65613,7 +65592,10 @@ const Neden492 = {
     f.lemma = o.lemma; f.plural = o.plural; const V = !!f.verb, OK = c => { const K = SignEngine.CLASSES[c]; return !!K && (K.part === "fil") === V; };
     const YA = this.YA, alt = V ? SignEngine.stripEnc(f.h.replace(/م[\u064F\u0650]$/, "مْ"), V) : this.strip(f.h, YA.test(this.S(r.orig || r.full || ""))), whole = this.S(r.orig || r.full || ""), num2 = !V && /^(?:ال)?(?:اثنا|اثني|اثنتا|اثنتي|ثنتا|ثنتي)$/.test(this.S(f.stem).replace(/[^ء-ي]/g, "")), own0 = this.S(f.stem) === this.S(o.lemma); const tryK = k => { let c = null; try { c = SignEngine.classify(f.w, Object.assign({}, o, { kase: k })); } catch (e) { c = null; } let cls = c && c.cls; if (r.sign) { const a = Illa346.classOf(r, f.w, o); if (a) cls = a.cls; } if (num2) cls = "muthanna"; if (!V && (!cls || cls === "sahih") && /ِي$/.test(f.stem.replace(/\u0651/g, "")) && !f.p.enc && k !== "nasb" && /[ٍ]$|ِي$/.test(String(o.lemma || "").replace(/\u0651/g, ""))) cls = "manqus"; if (cls === "jamMuannath" && this.noM3(f)) cls = "sahih"; if (!V && !f.p.enc && cls !== "sahih" && /ظاهرة/.test(r.own || "") && /^(maqsur|manqus|mudafYa)$/.test(cls)) cls = "sahih"; if (!V && f.p.enc && cls === "manqus" && /\u0651/.test(f.stem.slice(-3))) cls = "sahih"; if (!cls || !OK(cls)) return null;
       if (cls === "mudafYa" && !/المتكلم|المناسبة|الياء|ياء/.test(whole)) return null; let turn = false; const b0 = this.S(f.stem), al0 = SignEngine.hasAl(f.h); if (cls === "mamnu" && k === "jarr" && (al0 || f.p.enc || /مضاف(?! إليه)/.test(r.own || "")) && this.seen("kasra", f.stem)) { cls = "sahih"; turn = true; }
-      if ((cls === "sahih" || cls === "mamnu") && /[ىا]$/.test(b0) && !/ا[\u064B]|\u064B[اى]?$|\u064E?اء$/.test(f.stem) && (/[ىا]$/.test(this.S(o.lemma)) || /مقدر/.test(r.own || "") || /ى$/.test(b0) || f.p.enc)) { if (cls === "mamnu" && k === "jarr" && !al0) f.dp = true; cls = "maqsur"; }
+      if (cls === "mamnu" && !/ممنوع|الصرف|نيابة عن/.test(whole) && !(k === "jarr" && r.sign === "fatha") && (/^(?:أربع|غير|معشر|أرض|أنداء|ضوضاء)$/.test(b0.replace(/^ال/, "").replace(/^(أرض)(?:ه|ك|ها|هم|نا|ي)$/, "$1")) || (/^آخ\u0650/.test(f.stem)) || (b0 === "أسماء" && (tok && tok.pos) !== "propn"))) cls = "sahih";
+      // «سُنَّتِي» is the noun سُنَّة with «my», whatever reason the line gives for the unseen sign: it is no manqūṣ
+      if (cls === "manqus" && o.lemma && !SignEngine.hasAl(f.h) && !/[يى]$|\u064D/.test(String(o.lemma)) && this.S(f.stem).replace(/^ال/, "") === this.S(o.lemma).replace(/^ال/, "").replace(/ة$/, "ت") + "ي") cls = "mudafYa";
+      if ((cls === "sahih" || cls === "mamnu") && /[ىا]$/.test(b0) && !/ا[\u064B]|\u064B[اى]?$|\u064E?اء$/.test(f.stem) && !(/\u064Bا$/.test(f.stem.replace(/\u0651/g, "")) && !/مقدر/.test(whole)) && (/[ىا]$/.test(this.S(o.lemma)) || /مقدر/.test(r.own || "") || /ى$/.test(b0) || f.p.enc)) { if (cls === "mamnu" && k === "jarr" && !al0) f.dp = true; cls = "maqsur"; }
       const e = SignEngine.expect(cls, k, f.w); if (!e) return null; const dip = cls === "maqsur" && k === "jarr" && (r.sign === "fatha" || (f.dp && !r.sign)); let sign = dip ? "fatha" : e.sign, q = e.manner === "taqdiri"; if (r.sign && r.sign !== sign) return null; if (!V && q && /[\u064B-\u0650]$/.test(f.stem.replace(/\u0651/g, "")) && cls === "manqus" && !/ٍ$/.test(f.stem)) return null;
       const end = f.stem.replace(/\u0651/g, ""), sees0 = this.seen(sign, f.stem); let sees = sees0; if (!sees && !q && !f.p.enc && !own0 && alt !== f.h && this.seen(sign, alt)) { sees = true; f.stem = alt; f.p.enc = f.h.slice(alt.length); } if (!sees && sign === "sukun" && /[\u064E\u064F\u0650]$/.test(f.stem) && (/التقاء الساكنين/.test(whole) || (nx && /^ٱ|^ا[^\u064E-\u0650]/.test(nx.s.full)))) sees = null; else if (!r.sign && f.poem && !q && f.by === "line") sees = sees || null; else if (!r.sign) { if (q ? !(cls === "maqsur" ? /[اىً]$/.test(end) : cls === "manqus" ? /ي$|ٍ$/.test(end) : cls === "mudafYa" ? /ي[\u064E\u0652]?$/.test(this.p0(f)) : /[اىوي]$/.test(end)) : !sees) return null; }
       return { cls, sign, q, sees, dip, turn }; };
@@ -65626,17 +65608,50 @@ const Neden492 = {
   tag(t, g){ return !!(t && Array.isArray(t.grammar) && t.grammar.includes(g)); },
   p0(f){ return SignEngine.nfc(f.h).replace(/\u0651/g, ""); },
   // ── the sentences: [{k, tr, en}] in both languages at once
-  of(tok, ctx, ch0){
+  // its CSS comes with the first use, not with the page (the page before the first card stands at its budget)
+  css(){ this._css = true; if (document.getElementById("n492css")) return; const s = document.createElement("style"); s.id = "n492css"; s.textContent = `.n492 { margin: var(--s2) 0; font-family: var(--ui-font); color: var(--ink); }
+  .n492-h { margin: 0 0 var(--s1); font-family: var(--ui-font); font-size: var(--t-md); font-weight: 600; color: var(--ink); }
+  .n492-l { margin: 0; padding: 0; list-style: none; }
+  .n492-l > li { margin: 0; padding: var(--s1) 0; font-size: var(--t-md); line-height: var(--lh-body); overflow-wrap: anywhere; }
+  .n492-l > li[data-k="end"] { font-weight: 600; }
+  .n492-l > li[data-k="parts"], .n492-l > li[data-k="pron"], .n492-l > li[data-k="clause"] { font-size: var(--t-sm); }
+  .n492 bdi, .n492-m bdi { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; line-height: 1.5; color: var(--irab-ink); }
+  .n492-open, .n492-pend, .n492-foot { margin: var(--s1) 0 0; font-size: var(--t-xs); line-height: var(--lh-body); color: var(--ink-soft); }
+  .n492-all > summary, .n492-b > summary, .n492-r > summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); cursor: pointer; font-size: var(--t-sm); color: var(--ink); }
+  .n492-all > summary, .n492-b > summary { color: var(--accent); font-weight: 600; }
+  .n492-r > summary > span { flex: 1 1 auto; min-width: 0; }
+  .n492-all > summary::before, .n492-b > summary::before, .n492-r > summary::before { content: "›"; flex: 0 0 auto; width: 1em; text-align: center; color: var(--accent); }
+  .n492-all[open] > summary::before, .n492-b[open] > summary::before, .n492-r[open] > summary::before { transform: rotate(90deg); }
+  .n492-here { margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: var(--lh-body); }
+  .n492-g { margin: var(--s3) 0 0; font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
+  .n492-r { border-top: 1px solid var(--line); }
+  .n492-r.me { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--s2); }
+  .n492-me { flex: 0 0 auto; font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
+  .n492-r table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .n492-r th { padding: var(--s1); font-size: var(--t-xs); font-weight: 600; text-align: start; color: var(--ink-soft); }
+  .n492-r td { padding: var(--s1); vertical-align: top; border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .n492-r td.on { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+  .n492-sg { display: block; font-size: var(--t-xs); line-height: var(--lh-tight); color: var(--ink); }
+  .n492-ex { display: block; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; color: var(--ink); }
+  .n492-q { margin: var(--s1) 0 var(--s2); color: var(--ink-soft); font-size: var(--t-xs); }
+  .n492-q [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.7; color: var(--ink); }
+  .n492-q small { font-size: var(--t-xs); }
+  .n492-f { padding: 0 var(--s3); }
+  p.n492-open.n492 { padding: 0 var(--s3); }
+  .n492-b { margin: 0 var(--s3) var(--s2); }`; document.head.append(s); },
+  of(tok, ctx, ch0){ if (!this._css) this.css();
     ctx = ctx || {}; let ch = ch0; if (!ch) try { ch = Illa346.chain(tok, ctx); } catch (e) { ch = null; } if (!ch || !ch.r) return null;
     const f = this.facts(tok, ctx, ch); if (!f) return null; const T = this.T, steps = [], o = { f, steps, open: f.open, cls: f.cls, kase: f.kase || "", sign: f.sign || "", q: !!f.q, row: f.row || "", col: f.kase || "", ch };
     const say = (k, fn, x) => { const tr = fn(T.tr, "tr"), en = fn(T.en, "en"); if (tr && en) steps.push(Object.assign({ k, tr, en }, x || {})); };
     const fill = (s, m) => s.replace(/\{(\w+)\}/g, (a, k) => m[k] === undefined ? a : m[k]), W = this.B(f.h), full = this.B(SignEngine.nfc(f.w)), P = f.p;
     // several words written as one
     if (P.pre.length && f.cls !== "part") say("parts", (t) => { const L = P.pre.map(p => this.B(p.ar) + " " + (t.pc[p.k] || t.pc.other)); L.push(this.B(f.h) + (f.cls === "jpron" ? " " + t.pron : "")); return fill(t.parts, { n: t.num[L.length] || L.length, l: L.length > 1 ? L.slice(0, -1).join(", ") + t.and + L[L.length - 1] : L[0] }); });
+    if (f.g && f.g.w && (f.cls === "verb" && (f.kase === "nasb" || f.kase === "jazm") && /^(?:مِن[\u064E\u0652]?|إِلَى|عَن[\u0650\u0652]?|عَلَى|فِي)$/.test(f.g.w) || f.role === "mafulFih" && /متعلق (?:ب«?\S+»? )?(?:ب(?:فعل )?)?محذوف|بفعل محذوف|بمحذوف/.test(this.S(f.r.orig || f.r.full || "")))) f.g = null;
     const g = f.g && f.g.w ? this.B(f.g.w) : "", gv = f.g && (f.g.t ? this.verbTok(f.g.t) : ctx.gov ? true : null);
     if (f.cls === "cited") { say("role", t => fill(t.cited, { w: P.pre.length ? W : full })); say("shape", t => t.cited2); if (f.kase) say("end", t => fill(t.place, { r: t.ref[f.kase], s: t.st[f.kase] })); o.row = f.kase ? "hik" : ""; o.full = true; return o; }
     if (f.cls === "named") { say("role", t => fill(t.ex, { w: W })); say("shape", t => t.cited2); say("end", t => fill(t.place, { r: t.ref[f.kase], s: t.st[f.kase] })); o.row = "hik"; o.full = true; return o; }
     if (f.cls === "part") { const pk = this.partKind(f, tok), harf = pk !== "edat"; say("role", t => (harf ? fill(t.part, { w: W || full, k: t.pk[pk] }) + (t.pdo[pk] ? " " + t.pdo[pk] : "") : "")); if (harf) { say("shape", t => t.pbuilt); say("end", t => t.pnone); } this.prons(f, ch, say, fill); o.full = harf && steps.length >= 3; if (!harf) f.open.push("role"); return o; }
+    if (f.cls === "joint") { const lp = P.pre[P.pre.length - 1]; say("role", t => lp && (lp.k === "jarr" || f.kase !== "jarr") ? fill(t.jointN, { w: W }) : fill(t.joint, { w: full })); if (f.kase === "jarr") say("amil", t => t.jointJ); else f.open.push("role"); say("shape", t => t.jointB); if (f.kase) say("end", t => fill(t.place, { r: t.ref[f.kase], s: t.st[f.kase] })); o.full = f.kase === "jarr"; o.row = f.kase ? "bn" : ""; return o; }
     if (f.cls === "vmabni") { this.verbB(f, tok, ctx, ch, say, fill, W); this.clause(ch, say, fill); this.prons(f, ch, say, fill); o.full = !f.open.length; o.row = f.kase ? "bv" : ""; return o; }
     if (f.cls === "fiil") { say("role", t => fill(t.verb.fiil, { w: W })); this.clause(ch, say, fill); this.prons(f, ch, say, fill); f.open.push("shape", "state"); o.full = false; return o; }
     // 1 · the word's work
@@ -65655,9 +65670,9 @@ const Neden492 = {
     if (!k) f.open.push("state");
     else if (f.extra && f.extra !== "jarr") say("amil", t => fill(t.lm, { d: t.dir[f.extra], s: t.st[f.extra] }));
     else if (/مجرور لفظا|جر لفظا/.test(f.r.own || "") && f.r.lm357) say("amil", t => fill(t.lm, { d: t.dir[SignEngine.CASE_WORD[f.r.lm357]], s: t.st[SignEngine.CASE_WORD[f.r.lm357]] }));
-    else if (f.cls === "verb") { const tb = f.x && f.x.kind === "tabi" && k !== "raf", F0 = f.r.full || "", jw = k === "jazm" && /جواب (?:ال)?شرط/.test(F0), tl = k === "jazm" && /جواب (?:ال)?(?:طلب|أمر|نهي)/.test(F0), tg = !tb && k !== "raf" && !g && /معطوف/.test(F0);
+    else if (f.cls === "verb") { const tb0 = f.x && f.x.kind === "tabi" && k !== "raf", F0 = f.r.full || "", s0 = this.S(f.r.orig || F0).split(" — ")[0], an = /أن[»)]? (?:ال)?مضمرة/.test(s0) && !/معطوف/.test(s0), jw = k === "jazm" && /جواب (?:ال)?شرط/.test(F0), tl = k === "jazm" && /جواب (?:ال)?(?:طلب|أمر|نهي)/.test(F0), tb = tb0 && !an, tg = !tb && !an && k !== "raf" && !g && /معطوف/.test(F0);
       if (k === "raf") say("amil", t => t.vraf + t.vrafM); else if (jw || tl) say("amil", t => jw ? t.vjawab : t.vtalab); else if (tg) say("amil", t => fill(t.vtabiG, { d: t.dir[k] })); else if (tb) say("amil", t => fill(t.vtabi, { d: t.dir[k] }));
-      else { const hid = k === "nasb" && (!!f.x && f.x.kind === "hidden" || (!g && /السببية|المعية|(?:ب|«)?أن»? (?:ال)?مضمرة|لام التعليل|اللام (?:ل|لام )?(?:ال)?تعليل/.test(this.S(f.r.orig || f.r.full || "")))); if (!g && !hid) f.open.push("amil"); say("amil", t => (k === "nasb" ? t.vnasb : t.vjazm) + (hid ? " " + t.govHid : g ? " " + fill(t.gov, { a: t.act[k], g }) : "")); } }
+      else { const hid = k === "nasb" && (!!f.x && f.x.kind === "hidden" || an || /أن[»)]? (?:ال)?مضمرة/.test(this.S(f.r.orig || f.r.full || "")) || (!g && /السببية|المعية|(?:ب|«)?أن»? (?:ال)?مضمرة|لام التعليل|اللام (?:ل|لام )?(?:ال)?تعليل/.test(this.S(f.r.orig || f.r.full || "")))); if (!g && !hid) f.open.push("amil"); say("amil", t => (k === "nasb" ? t.vnasb : t.vjazm) + (hid ? " " + t.govHid : g ? " " + fill(t.gov, { a: t.act[k], g }) : "")); } }
     else if (R || f.cls === "jpron") { const rn = f.cls === "jpron" ? "majrur" : R, tabi = /^(naat|atf|badal|atfBayan|tawkid)$/.test(rn);
       if (tabi) { const s = ch.steps.find(x => x.kind === "follow"), ok = s && s.st === k; say("amil", t => fill(t.tabi, { r: t.name[rn] }) + " " + (ok ? fill(t.tabiH[s.fh] || t.tabiH.lafz, { g: this.B(this.gw({ s: { full: s.ar } })), s: s.fh === "lafz" ? t.dir[k] : t.dir[k], d: t.dir[k] }) : fill(t.tabiX, { s: t.dir[k], d: t.dir[k] }))); }
       else { const F = T.tr.name[rn] && this.famK(rn), agree = F === k, self = P.pre.find(p => p.k === "jarr" || p.k === "qasam"), man = rn === "mubtada" || rn === "khabar"; let gt = t => "";
