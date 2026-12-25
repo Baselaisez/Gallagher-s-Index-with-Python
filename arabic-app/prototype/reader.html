@@ -49685,8 +49685,10 @@ class SignEngine {
        is in jarr) — «لَوْ قُتِلَ أَخِي يَوْمَ الْيَمَامَةِ» (tabaqat-umar-wa-mutammim 1:s8, a ẓarf), «يَا أَخِي كَيْفَ أَنْتَ» (tabaqat-uways 1:s3): the yāʾ is the
        speaker's, and the five nouns annexed to it take the estimated vowels, not the letters («وشرط ذا الإعراب أن يضفن لا لليا», Ibn ʿAqīl). Only before a ẓarf of
        time or a question word: before a name the fatḥa may be the diptote's jarr («إِلَى مُعَلِّمِهِ أَبِي حَنِيفَةَ»). Switch SignEngine.offInt372 */
-    const yaNotJarr372 = !SignEngine.offInt372 && any(/^(ابي|اخي|حمي)$/) && !!opt.next && /[َُ]$/.test(nxw.replace(/[«»"،؛.:!؟]/g, "").replace(/ّ/g, ""))
-      && /^(يوم|ليلة|ساعة|حين|وقت|عام|شهر|غداة|عشية|صباح|مساء|كيف|اين|متى|انى)$/.test(this.bare(nxw).replace(/[أإآ]/g, "ا"));   // a ẓarf or a question word, never a name (أَبِي حَنِيفَةَ: the diptote's fatḥa IS its jarr)
+    /* (v491 gate) «قَرَأَ أَخِي الْكِتَابَ», «فِي دَارِ أَبِي أَحْسَنُ»: a noun with the article and a written fatḥa (not the plural's ـِينَ), and any noun with a written ḍamma, stands in no jarr either */
+    const nx491 = nxw.replace(/[«»"،؛.:!؟]/g, "").replace(/ّ/g, "");
+    const yaNotJarr372 = !SignEngine.offInt372 && any(/^(ابي|اخي|حمي)$/) && !!opt.next && /[َُ]$/.test(nx491)
+      && (/ُ$/.test(nx491) || (this.hasAl(nxw) && !/ِينَ$/.test(nx491)) || /^(يوم|ليلة|ساعة|حين|وقت|عام|شهر|غداة|عشية|صباح|مساء|كيف|اين|متى|انى)$/.test(this.bare(nxw).replace(/[أإآ]/g, "ا")));   // a ẓarf or a question word, never a name (أَبِي حَنِيفَةَ: the diptote's fatḥa IS its jarr)
     const annexed5 = annexed || (!yaNotJarr372 && !!opt.next && /^(noun|propn)$/.test(opt.next.pos || "") && !/^[وف]َ/.test(nxw) && (propn || (!this.TANWIN.test(nxw) && !this.hasAl(nxw))));
     /* (v363-E) «مِنْ أَبِي الصَّبِيِّ»: أَبِي before a NOUN with the article (not an adjective, which would be «my father»'s naʿt) is annexed to it —
        one of the five nouns in jarr by the yāʾ (al-Ājurrūmiyya, the signs of jarr) */
