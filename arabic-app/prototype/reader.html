@@ -877,7 +877,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   /* Interlinear (medium mode): each word is a column — Arabic over its gloss. */
   .word.stacked { display: inline-flex; flex-direction: column; align-items: center;
     vertical-align: top; line-height: 1.35; }
-  .word.stacked .w-gl { font-family: var(--ui-font); font-size: .68rem; color: var(--ink-soft);
+  .word.stacked .w-gl { font-family: var(--ui-font); font-size: var(--t-xs); color: var(--ink-soft);
     direction: ltr; letter-spacing: 0; margin-top: .1rem; max-width: 10rem;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .word.stacked.active .w-gl { color: var(--accent-ink); }
@@ -4112,18 +4112,19 @@ body.lib-mode.rows369 .wrap { max-width: 80rem; padding-inline: var(--pad491); }
 body.lib-mode.rows369 header.app { position: relative; margin-inline: calc(50% - 50vw); padding: calc(.8rem + env(safe-area-inset-top, 0px)) var(--gut491) .6rem; border: 0; background: var(--hero); color: var(--hero-ink); }
 body.lib-mode.rows369 header.app > * { position: relative; z-index: 1; }
 body.lib-mode.rows369 header.app > :is(.eyebrow, h1.story-title) { color: var(--hero-ink); }
+body.lib-mode.rows369 header.app > h1.story-title { font-family: var(--ui-font); font-weight: 700; letter-spacing: -.02em; }   /* interface words are in the interface's face on every device (DESIGN.md): the reading serif fell back to whatever serif the device had */
 body.lib-mode.rows369 header.app .door-b { background: var(--hero-soft); border-color: transparent; color: var(--hero-ink); }
 body.lib-mode.rows369 header.app .door-streak svg { color: var(--hero-ac); }
 body.lib-mode.rows369 header.app .chip { color: var(--hero-ink); border-color: var(--hero-soft); background: none; }
 /* the shop window */
-.vit491 { margin-inline: calc(50% - 50vw); background: var(--hero); color: var(--hero-ink); font-family: var(--ui-font); padding-block: .25rem 1.25rem; }
+.vit491 { margin-inline: calc(50% - 50vw); background: var(--hero); color: var(--hero-ink); font-family: var(--ui-font); padding-block: .25rem .875rem; }
 .vb491 { display: none; }
 .vr491 { display: flex; gap: 1rem; margin: 0; padding: 0 var(--gut491); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut491); overscroll-behavior-x: contain; scrollbar-width: none; }
 .vr491::-webkit-scrollbar { display: none; }
 .sl491 { flex: none; width: calc(100vw - 2 * var(--gut491) - 1.1rem); max-width: 34rem; scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; }
 .sd491 { margin: 0 0 .4rem; font: 700 var(--t-lg)/1.35 var(--ui-font); }
 .sp491 { display: block; position: relative; flex: none; width: 100%; aspect-ratio: 2 / 1; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--hero-soft); cursor: pointer; }
-.sp491 .cover { position: absolute; inset: 0; background-position: center; background-size: contain; background-repeat: no-repeat; }
+.sp491 .cover { position: absolute; inset: 0; background-position: center; background-size: contain; background-repeat: no-repeat; background-color: #F4E8CC; }   /* until the painting is there (and in the file copy) the drawing stands on its own ground */
 .sx491 { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .sn491 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: .5rem 0 0; font: 700 var(--t-xl)/1.3 var(--ui-font); }
 .sn491 [lang="ar"] { margin-left: auto; text-align: right; font: 700 var(--ar-lg)/1.6 var(--ar-font); }
@@ -4175,7 +4176,7 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 @media (min-width: 861px) {
   body { padding-top: 4rem; } html { scroll-padding-top: 4.5rem; }
   nav.controls { top: 4rem; }
-  body.lib-mode.rows369 nav.controls, body.lib-mode.rows369.lang-unset nav.controls { display: none; }
+  body.lib-mode.rows369:not(.lang-unset) nav.controls { display: none; } body.lib-mode.rows369.lang-unset nav.controls { justify-content: flex-end; border-bottom: 0; } body.lib-mode.rows369.lang-unset nav.controls > :not(#uiLangSeg) { display: none !important; }   /* until a language is chosen its switch stays in sight */
   /* the one navigation of a wide screen: the phone's five places, at the top, between the name and the tools */
   .tabbar { display: flex; inset: 0 0 auto 0; height: 4rem; align-items: center; gap: .25rem; padding: 0 max(1.75rem, calc((100vw - 80rem) / 2 + 2rem)); background: var(--hero); color: var(--hero-ink); border: 0; box-shadow: none; }
   .tabbar button[data-nav] { flex: none; flex-direction: row; min-height: var(--tap); padding: 0 1.15rem; border-radius: var(--r-full); color: var(--hero-ink); }
@@ -4198,7 +4199,7 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
   .lib-mode #story.rows368 > :is(.vit491, .cont491) { flex-basis: 100vw; margin-inline: calc(50% - 50vw); }
   .vit491 { padding-block: .5rem 2.25rem; }
   .vb491 { display: flex; align-items: center; gap: 2.25rem; padding: 0 var(--gut491); margin-bottom: .9rem; }
-  .vt491 { padding: 0; min-height: var(--tap); border: 0; border-bottom: 3px solid transparent; background: none; color: color-mix(in srgb, var(--hero-ink) 82%, var(--hero)); font: 500 var(--t-md) var(--ui-font); cursor: pointer; }
+  .vt491 { padding: 0; min-height: var(--tap); min-width: var(--tap); border: 0; border-bottom: 3px solid transparent; background: none; color: color-mix(in srgb, var(--hero-ink) 82%, var(--hero)); font: 500 var(--t-md) var(--ui-font); cursor: pointer; }
   .vt491.on { color: var(--hero-ink); font-weight: 700; border-bottom-color: var(--hero-ac); }
   .vb491 .ar491 { margin-inline-start: auto; }
   .vr491 { gap: 3rem; }
@@ -4230,7 +4231,7 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 @media (max-width: 860px) { #story.rows368 #contH { margin-top: .9rem; } #story.rows368 .vit491 + .today-card { margin-top: 1rem; } }
 .sheet:not(.show) { box-shadow: none; }   /* a closed sheet's shadow stood at the foot of the page */
 .lib-sort .seg button { font: 500 var(--t-sm) var(--ui-font); min-height: 2.5rem; } #story.rows368 > .lib-sort .newchip { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 72%, var(--ink)); letter-spacing: 0; }
-@media (max-width: 860px) { #story.rows368 .today-card:not(.x368):has(> .tc-two) :is(.goal-card, .tc-goal) { display: none; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h"; } }   /* a first visit: the two ways in, no empty ring */
+@media (max-width: 860px) { #story.rows368 .today-card:not(.x368):has(> .tc-two) :is(.goal-card, .tc-goal) { display: none; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h"; } #story.rows368 .today-card:not(.x368):has(> .tc-two) { padding-block: .65rem; row-gap: .5rem; } #story.rows368 .today-card:not(.x368) > .tc-two { margin-top: 0; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tx368 { margin-block: -8px; } }   /* a first visit: the two ways in, no empty ring */
 @media print { body { padding-top: 0 !important; } }
 #story.rows368 .lb368r { gap: .75rem; }
 /* very large type on a small phone: the head's words and its three buttons, the lesson card's words and its button do not share a line */
@@ -4256,7 +4257,7 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 }
 @media (min-width: 861px) and (max-width: 1080px) { body:not(.lib-mode) #modeSeg .m-en { display: none; } }
 /* a phone: the chips under a painted title are one line that moves sideways, so the first sentence stays in the upper half */
-@media (max-width: 860px) { .pic377:not(.lib-mode) header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377:not(.lib-mode) header.app > .meta-row::-webkit-scrollbar { display: none; } .pic377:not(.lib-mode) header.app > .meta-row > * { flex: none; } }
+@media (max-width: 860px) { body:not(.lib-mode) header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } body:not(.lib-mode) header.app > .meta-row::-webkit-scrollbar { display: none; } body:not(.lib-mode) header.app > .meta-row > * { flex: none; } }
 /* v491-GOR END */
 </style>
 
@@ -59583,7 +59584,7 @@ const Yaqin369 = {
 .yq-sum .yq-k { white-space: nowrap; }
 .yq-sum .yq-chip { inline-size: 1.2em; block-size: 1.2em; margin-inline-start: var(--s1); font-size: .8em; vertical-align: -.15em; }
 .yq-sum .yq-chip::after { content: none; }
-.yq-tier { display: inline-block; margin-inline-start: var(--s2); font: 600 var(--t-xs, .75rem)/1.6 var(--ui-font); color: var(--ink-soft); }
+.yq-tier { display: inline-block; margin-inline-start: var(--s2); font: 600 var(--t-xs)/1.6 var(--ui-font); color: var(--ink-soft); }
 button.dabt-w.yq-likely, button.dabt-w.yq-open { text-decoration-line: underline; }`;
     document.head.appendChild(st);
     document.addEventListener("click", e => { const b = e.target && e.target.closest ? e.target.closest(".yq-chip") : null; if (!b) return; e.stopPropagation();
@@ -61875,6 +61876,7 @@ const Door368 = {
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
     for (const st of list) { const lv = Math.min(6, Math.max(1, st.level || 1)); if (!byLv.has(lv)) byLv.set(lv, []); byLv.get(lv).push(st); }
+    if (skel || !LIB_SORTS[state.libSort] || state.libSort === "level") for (const k of byLv.keys()) byLv.set(k, Front491.painted(byLv.get(k)));   // (v491-GOR) by level: the painted stories stand first among equals
     const lvs = [...byLv.keys()].sort((a, b) => (b === my) - (a === my) || a - b);   // (v491-GOR) the reader's own level stands first; no landing scrolls past the window
     let h = "";
     lvs.forEach((lv, k) => { const xs = byLv.get(lv), near = k < 3 || (my && (lv === my || lv === my + 1)), n = sync ? xs.length : near ? (wide ? xs.length : Door369.first()) : 0;
@@ -61971,7 +61973,8 @@ const Pic491 = {
   load(i){ const f = i.dataset.pn; if (!f) return; delete i.dataset.pn; i.onerror = () => i.remove();
     i.onload = () => { this.got.add(f); (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => { i.classList.add("in"); if (i.parentElement) i.parentElement.classList.add("pt491"); }); }; i.src = f; },
   // the cards of `root` that wait for a painting are watched; scrollMargin: a card just outside its sideways row counts as near (an older browser loads it as it comes in)
-  watch(root){ const xs = root.querySelectorAll("img[data-pn]"); if (!xs.length) return; if (!window.IntersectionObserver) { xs.forEach(i => this.load(i)); return; }
+  watch(root){ if (!window.__qissaBootedAt) { if (!this.t0) this.t0 = setTimeout(() => { this.t0 = 0; this.watch(storyEl); }, 100); return; }   /* no picture before the app answers a tap */
+    const xs = root.querySelectorAll("img[data-pn]"); if (!xs.length) return; if (!window.IntersectionObserver) { xs.forEach(i => this.load(i)); return; }
     if (!this.io) this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.io.unobserve(e.target); const i = e.target.querySelector("img[data-pn]"); if (i) this.load(i); } }, { rootMargin: "200px 0px", scrollMargin: "0px 260px" });
     xs.forEach(i => this.io.observe(i.closest(".cd368, .sl491") || i.parentElement)); },
 };
@@ -61988,9 +61991,13 @@ const Front491 = {
   N: 5, days: [],
   E(s){ return escapeAttr(s == null ? "" : String(s)); },
   // the days' stories: painted, never a recited or a creed text, the nearest levels to the reader's own, turned by the date; a finished or begun one steps back
-  pick(list){ const S = SCENES377.s || {}, my = state.myLevel || 1, P = state.progress || {}, xs = list.filter(st => S[st.id] && !Scene377.QUIET.test(st.id)).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
+  // the choice holds for the whole day (KEY: the day, the level, the ids), so a story opened at noon is still today's in the evening
+  KEY: "qissa-win491", painted(xs){ const C = SCENES377.c || {}; return xs.filter(st => C[st.id]).concat(xs.filter(st => !C[st.id])); },
+  pick(list){ const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), my = state.myLevel || 1; try { const k = JSON.parse(localStorage.getItem(this.KEY) || "null"); if (k && k.d === day && k.l === my) { const xs = k.i.map(id => list.find(st => st.id === id)).filter(st => st && (SCENES377.s || {})[st.id]); if (xs.length === this.N) return xs; } } catch (e) {}
+    const xs = this.choose(list, my, day); try { if (xs.length) localStorage.setItem(this.KEY, JSON.stringify({ d: day, l: my, i: xs.map(st => st.id) })); } catch (e) {} return xs; },
+  choose(list, my, day){ const S = SCENES377.s || {}, P = state.progress || {}, xs = list.filter(st => S[st.id] && !Scene377.QUIET.test(st.id)).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
     let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
-    const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
+    const at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
     return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
   dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; try { return new Date(Date.now() + k * 864e5).toLocaleDateString(state.uiLang === "tr" ? "tr-TR" : "en-GB", { weekday: "long" }); } catch (e) { return "+" + k; } },
   arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
@@ -62019,8 +62026,8 @@ const Front491 = {
       b.innerHTML = `<span class="cc-art${Door369.cls(Door369.pick(st, ""))}" aria-hidden="true">${Pic491.tag(st.id)}</span><span class="cc-title" lang="ar">${st.title.ar}</span><span class="cc-foot"><span class="cc-main"><span class="cc-row"><span class="cc-sub">${E(T(st.title) || "")}</span><span class="cc-count">${s.read}/${s.total} ${U.heroSent340}</span></span><span class="progress cc-bar"><span style="width:${Math.round(100 * s.read / s.total)}%"></span></span></span></span>`; it(b); }
     Pic491.watch(row); },
   // «all»: one level or shelf as a grid of the same cards
-  grid(have){ const src = activeLibSource(), D = Door368, xs = storiesSorted().filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); let pm = "";
-    storyEl.insertAdjacentHTML("beforeend", `<div class="grid491" role="list" dir="ltr">${xs.map(st => D.card(st, true, false, pm = Door369.pick(st, pm))).join("")}</div>`); Door369.after(); Pic491.watch(storyEl); },
+  grid(have){ const src = activeLibSource(), D = Door368, xs = storiesSorted().filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); const ys = state.libSort === "new" || state.libSort === "foryou" ? xs : this.painted(xs); let pm = "";
+    storyEl.insertAdjacentHTML("beforeend", `<div class="grid491" role="list" dir="ltr">${ys.map(st => D.card(st, true, false, pm = Door369.pick(st, pm))).join("")}</div>`); Door369.after(); Pic491.watch(storyEl); },
   row(b){ const s = b.closest("section"); return s && s.querySelector(".vr491, .row368"); },
   go(b){ if (b.getAttribute("aria-disabled") === "true") return; const r = this.row(b); if (!r || !r.firstElementChild) return; if (r.classList.contains("row368")) Door368.fillRow(r); const st = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth, n = r.classList.contains("vr491") ? 1 : Math.max(1, Math.floor((r.clientWidth - 2 * parseFloat(getComputedStyle(r).paddingLeft) + 20) / st)); const from = r.to491 != null ? r.to491 : r.scrollLeft; this.slideTo(r, Math.max(0, Math.min(r.scrollWidth - r.clientWidth, from + b.dataset.go491 * n * st))); },
   slideTo(r, x){ r.to491 = x; let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {} r.scrollTo({ left: x, behavior: calm ? "auto" : "smooth" }); },

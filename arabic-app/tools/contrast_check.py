@@ -79,7 +79,7 @@ def state(theme=None, dark=False, more=None, column=None):
 
 
 ROLES = ["role-" + r for r in ("fail", "maful", "mubtada", "khabar", "mudaf", "hal", "tabi", "jarr")]
-# the only fixed sizes under .72rem: the meaning under a word, an ornament, and the figures inside a drawing (px of the drawing's own scale)
+# the only fixed sizes under .8125rem, the scale's smallest (v491-GOR; .72 before): the meaning under a word, an ornament, and the figures inside a drawing (px of the drawing's own scale)
 SMALL = {".word.stacked .w-gl": "the meaning under a word", ".lib-card .t::after": "an ornament"}
 DRAWN = r"(?:^|, )(?:\.sj-[nc]|\.at-star text|\.kn-rungn|\.ts-(?:shape|sub)|\.ts-(?:rank|ta|num) text|\.map366 text)(?:$|, )"
 
@@ -92,7 +92,7 @@ def written(css):
         if re.search(r"background[\w-]*:\s*var\(--(?:accent|ok|danger|gold|fire|lvl\d)\b", body) and re.search(r"(?:^|[;\s])(?:color|fill):\s*(?:#fff\b|#ffffff\b|white\b)", body, re.I):
             out.append(f"{sel}: white on a colour of the theme (write var(--accent-ink))")
         for n, u in re.findall(r"font(?:-size)?:[^;]*?(?<![\w.])(\d*\.?\d+)(rem|px)", body):
-            if 0 < float(n) * (16 if u == "rem" else 1) < 11.5 and sel not in SMALL and not re.search(DRAWN, sel): out.append(f"{sel}: {n}{u} is smaller than --t-xs")
+            if 0 < float(n) * (16 if u == "rem" else 1) < 12.9 and sel not in SMALL and not re.search(DRAWN, sel): out.append(f"{sel}: {n}{u} is smaller than --t-xs")
     return out
 
 
@@ -121,7 +121,7 @@ def main():
                     b = [was.get({"track": "line", "fire-hero": "fire", "fire-today": "fire"}.get(x, x), "") for x in (a, g)] if more and not column else None
                     if b and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", x) for x in b) and r < ratio(*b): bad.append(f"{name}/{more}: --{a} on --{g} is worse in the mode: {r:.2f}, before {ratio(*b):.2f}")
                     if r < least: bad.append(f"{name}, contrast {more or 'as it is'}{', ' + column if column else ''}: --{a} on --{g} {r:.2f} < {least}")
-                if more and (t.get("t-xs"), t.get("t-sm")) != (".8rem", ".88rem"): bad.append(f"{name}/{more}: --t-xs {t.get('t-xs')}, --t-sm {t.get('t-sm')}")
+                if more and (t.get("t-xs"), t.get("t-sm")) != (".875rem", ".9375rem"): bad.append(f"{name}/{more}: --t-xs {t.get('t-xs')}, --t-sm {t.get('t-sm')}")
     if bad: sys.exit("contrast_check: " + "\n  ".join(bad))
     print(f"contrast: {n} pairs in 6 themes, all at or above their floor")
 
