@@ -24861,7 +24861,7 @@ clean one-line note in place of the author's; a meaning is not followed by the g
 | days of 60 on which level 1 is offered the forms of لَمْ | 60 candidates | 0 |
 
 **What went wrong on the way.**
-- The first bundle had 482 KB before the first card (limit 480). The new style rules went into the late code (`Css492`), and with them 10 KB of old rules of the figure panels (`.bd-*`): SIZE_LINE. Moving a rule behind the page's other rules changes who
+- The first bundle had 482 KB before the first card (limit 480). The new style rules went into the late code (`Css492`), and with them 10 KB of old rules of the figure panels (`.bd-*`): 479.5 KB now (core 231), so half a kilobyte is free: measure after a merge. Moving a rule behind the page's other rules changes who
   wins: two rules (`.bd-rcpt` dotted, `.bd-comp-chip` double) had always lost against `.ts-chip` and began to win. All 813 different computed looks of the panels were compared before and after; the two dead rules are gone and the looks are the same.
 - **The door's pin of 730 px held only on some days.** A name of more than about 28 letters took two lines in the window and pushed the shelf down by 18 px; v491 had such days too. Long names take a smaller line on a phone (`.ln492`), and our check
   draws every text the window can ever show. The same with the first sentence on a wide screen: a story in chapters has one row more (576 px, pin 540), so its painting is 45 px lower there (`.ch492`).
@@ -24872,6 +24872,10 @@ clean one-line note in place of the author's; a meaning is not followed by the g
 **Checks**: six named «v492-DIZ», all red on the page of v491 (`SMOKE_READER`). **Existing checks rewritten, as strictly**: whoever counts cards counts `Seri492.shelf` now («library lists», «v317 shelves», «v334-S», «v340 filter», «v368-D», «v369-D», «v491-GOR
 front»); «v380-ID last page» expects the first part not read in place of the next number; «v377-ART head of a story» expects the button of the parts; «v491-GOR front» allows an unpainted text of the reader's own level from level 3 on; the two hub checks count
 33 cards + 8 kinds + 10 notes = 51; the five checks of the small balāgha games go in through the notes; «v491-OYN waits» reads the line of the card around a kind.
+
+`web_launch_test.js --only worn` works now (that step could not be asked for alone). «games: role game» is red when it runs without the checks before it, on the page of v491 too.
+
+A book's card stands on the shelf where its next part stands (its level, its date), so «by level», «newest» and «for you» stay true orders. The word list of a story leaves out proper names and shows them in one line below. The last row of a sheet stood 1 px behind the thumb bar (also on v491): `.sheet-inner` now has `--s5` under it.
 
 **Open.** The `LV` numbers are counts, not a teacher's judgement: which game belongs to which level is `pending-scholarly-review`. The six retelling pairs come from our own research file. Series other than the two books (`qisas-al-nabiyyin-1` and the like) keep their
 cards; only the order is held. The door is shorter by 18 cards, not redesigned.

@@ -1879,7 +1879,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
        the body's flow. The sheet needs the clearance itself.
        One rule covers every sheet in the app, since they all share this class. */
     .sheet-inner {
-      padding-bottom: calc(var(--tap) + var(--s4) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(var(--tap) + var(--s5) + env(safe-area-inset-bottom, 0px)) /* (v492-DIZ) the bar is 61 px high; with s4 the last row stood 1 px behind it */;
     }
   }
 
@@ -56567,8 +56567,9 @@ const Seri492 = {
   // may this text be offered? A part only when it is the first one not read
   ok(st, list){ const m = this.num(st); return !m || this.parts(m.k, list).find(s => !this.done(s)) === st; },
   // the shelf's list: a book in the place of its parts. The card is the next part's (its id, level, painting) under the book's name, counted over all its parts
-  shelf(list){ const seen = {}; return list.filter(st => { const m = this.BOOK.exec(st.id); return !m || !seen[m[1]] && (seen[m[1]] = 1); }).map(st => { const m = this.BOOK.exec(st.id); if (!m) return st;
-    const ps = this.parts(m[1], list), nx = ps.find(s => !this.done(s)) || ps[0], n = ps.length, sum = ps.reduce((a, s) => a + this.len(s), 0), r = ps.filter(s => this.done(s)).length, x = Object.create(nx), k = r === n ? "dz492Done" : ps.some(s => state.progress[s.id]) ? "dz492Go" : "dz492Start", cut = (t, re) => t.replace(re, "").trim();
+  // (it stands where that part stands, so every order of the shelf stays true)
+  shelf(list){ const B = {}, of = k => B[k] || (B[k] = this.parts(k, list)); return list.filter(st => { const m = this.BOOK.exec(st.id); return !m || st === (of(m[1]).nx = of(m[1]).nx || of(m[1]).find(s => !this.done(s)) || of(m[1])[0]); }).map(st => { const m = this.BOOK.exec(st.id); if (!m) return st;
+    const ps = of(m[1]), nx = st, n = ps.length, sum = ps.reduce((a, s) => a + this.len(s), 0), r = ps.filter(s => this.done(s)).length, x = Object.create(nx), k = r === n ? "dz492Done" : ps.some(s => state.progress[s.id]) ? "dz492Go" : "dz492Start", cut = (t, re) => t.replace(re, "").trim();
     const sub = l => l[k].replace("{n}", n).replace("{k}", this.num(nx).n), put = (key, value) => Object.defineProperty(x, key, { value, enumerable: true }); put("ser", { k: m[1], ps }); put("title", { ar: cut(nx.title.ar, /\s*\(.*/), en: cut(nx.title.en, /\s*\d+:.*/), tr: cut(nx.title.tr, /\s*\d+:.*/) }); put("subtitle", { ar: "", en: sub(L.en), tr: sub(L.tr) });
     if (nx.stats) put("stats", { chapters: n, sentences: sum, tokens: 0 }); else { put("sentences", sum); put("chapters", n); } return x; }); },
   open(k, at){ Late374.need(() => Kitap492.open(k, at)); },

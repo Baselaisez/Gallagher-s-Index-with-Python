@@ -2021,7 +2021,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       const iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') +
                   '-' + String(now.getDate()).padStart(2, '0');
       return {
-        fresh: STORIES.filter(isNewStory).map(s => s.id),
+        fresh: Seri492.shelf(STORIES).filter(isNewStory).map(s => s.id),   // (v492-DIZ) a book's card is its next part's
         todayAge: daysSincePublished({ published: iso }),
         shippedToday: isNewStory({ published: iso }),
       };
@@ -2666,18 +2666,20 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     // package opens and its glossary resolves.
     await openStoryCard('wasiyyat-abi-hanifa-samti');
     const exp = await page.evaluate(() => {
-      const s = new Set();
+      const s = new Set(), names = new Set();   // (v492-DIZ) a proper name is no word to learn: it stands in the line of names, not in the list
       CUR.chapters.forEach(c => c.sentences.forEach(x => x.tokens.forEach(t => {
         const e = GLOSSARY[t.lex];
-        if (e && e.level >= 1) s.add(t.lex);
+        if (e && e.pos === 'propn') names.add(e.lemma); else if (e && e.level >= 1) s.add(t.lex);
       })));
-      return s.size;
+      return { n: s.size, names: names.size };
     });
-    if (!exp) throw new Error('fixture story has no teachable words');
+    if (!exp.n || !exp.names) throw new Error('fixture story has no teachable words');
     await page.locator('#vocabChip').click();
     await page.waitForSelector('.sheet.show .vocab-list', { timeout: 10000 });
     const rows = await page.locator('.vocab-list li').count();
-    if (rows !== exp) throw new Error(rows + ' rows for ' + exp + ' unique teachable words');
+    if (rows !== exp.n) throw new Error(rows + ' rows for ' + exp.n + ' unique teachable words');
+    const inLine = await page.evaluate(() => (document.querySelector('.sheet.show .names492 [lang="ar"]') || { textContent: '' }).textContent.split(' · ').filter(Boolean).length);
+    if (inLine !== exp.names) throw new Error(inLine + ' names in the line for ' + exp.names + ' proper names');
     const lv = await page.evaluate(() =>
       [...document.querySelectorAll('.vocab-list .chip.level')].map(x => +x.textContent.replace('L', '')));
     if (lv.some((v, i) => i && v < lv[i - 1])) throw new Error('not sorted easiest-first: ' + lv.join(','));
@@ -4618,7 +4620,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     await page.evaluate(() => { try { closeSheet(); } catch (e) {} openGames(); });
     await page.waitForTimeout(400);
     const missing = await page.evaluate(() =>
-      GameFactory.CATALOGUE.map(g => g.id).filter(id => !document.getElementById(id)));
+      GameFactory.CATALOGUE.map(g => g.id).filter(id => !document.getElementById(id)   // (v492-DIZ) or, for the ten small games, its button to the note that ends with it
+        && !(Oyun492.NOTE[id] && document.querySelector('#sheetInner [data-note492="' + Oyun492.NOTE[id] + '"]'))));
     await page.evaluate(() => { try { closeSheet(); } catch (e) {} });
     if (missing.length) throw new Error('the hub has no card for: ' + missing.join(','));
   });
@@ -4739,6 +4742,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
           const sheet = document.querySelector('.sheet.show');
           const bar = document.querySelector('.tabbar');
           if (!inner || !sheet || !bar || getComputedStyle(bar).display === 'none') return { skip: true };
+          inner.querySelectorAll('details.ileri492').forEach(d => { d.open = true; });   // (v492-DIZ) the fold's own buttons count too
           // the SHEET is the scroller, not its inner div
           sheet.scrollTop = sheet.scrollHeight;
           const barTop = bar.getBoundingClientRect().top;
@@ -10453,7 +10457,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (!r.booted || r.pending) throw new Error('the boot hand-off ran and the pending state cleared: ' + JSON.stringify(r));
     // the skeleton draws from the catalog alone (the function is callable after boot too)
     const sk = await page.evaluate(() => { renderLibrarySkeleton(); const n = document.querySelectorAll('.lib-card.skel').length; renderLibrary(); return n; });
-    if (sk !== r.stories) throw new Error('the skeleton shelf has a card per catalogued story: ' + sk);
+    if (sk !== await page.evaluate(() => Seri492.shelf(CATALOG).length) /* (v492-DIZ) a book in parts is one card */) throw new Error('the skeleton shelf has a card per catalogued story: ' + sk);
     // the chunked render: the Kāfiya (hundreds of sentences) shows its first sentences at once, not all; the flush completes it
     const ch = await page.evaluate(async () => {
       const wasPremium = state.premium; state.premium = true;   // the Kāfiya is premium: its locked preview is 3 sentences
