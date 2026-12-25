@@ -6071,7 +6071,7 @@ function renderStory(open362){
     tr.hidden = mode380 !== "easy";
     tools.appendChild(tr);
     sec.appendChild(tools);
-    storyEl.insertBefore(sec, at362w);
+    storyEl.insertBefore(sec, at362w); Tip491.under(sen, at362w);   /* (v491-ACL) */
     if (si === ch.sentences.length - 1 && !storyLocked(CUR)) storyEl.insertBefore(chEndEl(CUR, ch), at362w);   // (v338) the chapter's foot: its state, its three questions
   };
   const tail = () => {
@@ -7469,7 +7469,6 @@ function openStory(st, resume){
   closeSheet();
   const at362 = WIN362.at != null ? WIN362.at : resume ? resumeCh362(st) : null, alone371 = WIN362.alone && WIN362.at != null; WIN362.at = null; WIN362.alone = false;
   renderStory({ at: at362, alone: alone371 });   // (v362-S) the window opens at the chapter read next (or the deep link's); (v371-W) a deep link's chapter alone, the window after it a frame later
-  Tip491.after();   /* (v491-ACL) */
   window.scrollTo(0, 0);
   if (resume) resumeScroll();
 }
@@ -64016,14 +64015,14 @@ const Back491 = {
   have(){ return (history.state && history.state.q491) || 0; },
   sync(){ if (this.skip) return; const h = this.have(), w = this.depth(); if (w > h) for (let i = h + 1; i <= w; i++) history.pushState({ q491: i }, ""); else if (w < h) { this.skip = true; history.go(w - h); } },
   pop(){ if (this.skip) { this.skip = false; this.sync(); return; } for (let n = 0; n < 3 && this.depth() > this.have(); n++) if (onNativeBack() === "exit") break; this.sync(); },
-  start(){ if (this.on || NATIVE_SHELL || typeof MutationObserver === "undefined") return; try { history.replaceState(history.state, ""); } catch (e) { return; } this.on = true; let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => this.sync(), 0); }, mo = new MutationObserver(later), o = { attributes: true, attributeFilter: ["class"] }; mo.observe(document.body, o); mo.observe(sheet, o); mo.observe(document.body, { childList: true });
+  start(){ if (this.on || NATIVE_SHELL || typeof MutationObserver === "undefined") return; try { history.scrollRestoration = "manual"; /* taking an entry back must not move the page: the browser put the shelf back to its old place under the reader's finger */ history.replaceState(history.state, ""); } catch (e) { return; } this.on = true; let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => this.sync(), 0); }, mo = new MutationObserver(later), o = { attributes: true, attributeFilter: ["class"] }; mo.observe(document.body, o); mo.observe(sheet, o); mo.observe(document.body, { childList: true });
     window.addEventListener("popstate", () => this.pop()); this.later = later; later(); },
 };
 // the first story ever opened says one thing, once: a word can be tapped. It goes with the first tap
 const Tip491 = {
   KEY: "qissa-tip491", get(){ try { return localStorage.getItem(this.KEY); } catch (e) { return "1"; } }, put(v){ try { localStorage.setItem(this.KEY, v); } catch (e) {} },
   before(){ if (this.get() === null) this.put(state.lastRead || state.deck.length || Object.keys(state.progress).length || STORIES.length < 2 ? "1" : "0"); },
-  after(){ let p = document.getElementById("tip491"); if (this.get() !== "0" || !CUR) { if (p) p.remove(); return; } const s = storyEl.querySelector(".sentence"); if (!s) return; if (!p) { p = document.createElement("p"); p.id = "tip491"; } s.after(p);   /* under the first sentence: reading comes first */ p.className = ""; p.textContent = ui().ac491Tip; },
+  under(sen, before){ if (sen !== CHAPTERS[0].sentences[0] || this.get() !== "0") return; const p = document.createElement("p"); p.id = "tip491"; p.textContent = ui().ac491Tip; storyEl.insertBefore(p, before); },   /* under the first sentence, by whoever draws it: a redraw (size, mode, language) keeps it */
   tap(e){ const p = document.getElementById("tip491"); if (p && e.target.closest && e.target.closest("#story .word")) { Tip491.put("1"); p.className = "gone"; } },
 };
 document.addEventListener("click", Tip491.tap, true);
