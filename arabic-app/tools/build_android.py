@@ -56,6 +56,9 @@ def write_www(WWW=WWW):
     shutil.copy(WWW / "reader.html", WWW / "index.html")          # Capacitor loads index.html and nothing else
     shutil.copy(PROTO / "manifest.webmanifest", WWW / "manifest.webmanifest")
     shutil.copytree(PROTO / "icons", WWW / "icons")
+    # (v491-DSA) the Arabic face lies in the page itself; its licence goes with it as a file, as on the site (OFL 1.1, condition 2)
+    face = re.search(r'^FACE = "([a-z0-9-]+)"$', (ROOT / "tools/ar_font.py").read_text(encoding="utf-8"), re.M).group(1)
+    (WWW / "fonts").mkdir(exist_ok=True); shutil.copy(PROTO / f"fonts/OFL-{face}.txt", WWW / "fonts" / f"OFL-{face}.txt")
     if (PROTO / "privacy.html").exists(): shutil.copy(PROTO / "privacy.html", WWW / "privacy.html")   # the privacy page travels with the shell (wave 71)
     # (v347) shipped narration (tools/narration_pack.py mirrors it to prototype/narration/<story>/audio/…): plain files beside
     # the page, fetched only when a chapter is played — never part of the data slices the WebView parses at boot
@@ -116,8 +119,8 @@ def main():
     subprocess.run(["npx", "cap", "sync", "android"], cwd=ROOT, check=True)
     pub = ANDROID / "app/src/main/assets/public"
     # (v341-S) the data files are named by content hash: every one the split wrote must have reached the shell
-    need = ["index.html", "icons/icon-512.png"] + ["data/" + p.name for p in sorted((www / "data").glob("*.js"))]
-    if len(need) < 4: sys.exit("the split wrote fewer than two data files")
+    need = ["index.html", "icons/icon-512.png"] + ["fonts/" + p.name for p in (www / "fonts").glob("OFL-*.txt")] + ["data/" + p.name for p in sorted((www / "data").glob("*.js"))]
+    if len(need) < 5: sys.exit("the split wrote fewer than two data files")
     for n in need:
         if not (pub / n).exists(): sys.exit(f"cap sync did not deliver {n}")
     print("assets:", sum(p.stat().st_size for p in pub.rglob("*") if p.is_file()) // 1_000_000, "MB in", pub.relative_to(ROOT))

@@ -59,6 +59,8 @@ def css(address):
     # the measured ones last: a phone or a desktop has its own face; where there is none, FreeSerif or DejaVu draws
     fam = ", ".join(f'"{x}"' for x in [f["family"], names[-1], *names[:-1], "Geeza Pro", "Traditional Arabic"])
     out.append(f":root{{--ar-font:{fam},serif;--ul-off:{f['ul']}}}")
+    # a story drawn before the file was there keeps the fallback until something is drawn anew (Files491.draw): no line breaks again while it is read
+    out.append(f"body.late491{{--ar-font:{fam.split(', ', 1)[1]},serif}}")
     return "\n".join(out)
 
 
