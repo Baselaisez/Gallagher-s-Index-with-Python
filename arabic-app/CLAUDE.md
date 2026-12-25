@@ -24545,7 +24545,7 @@ The owner: «Oyunlar atölye opens so slow». Two causes: on a first visit every
   **A new game that asks for an office, a case or a sign**: enter its start function in `Quest376.games()` and pass `Sure491.of(id)`, or its misses teach nothing.
 - **A. A tab is a place** (`Page491`, core; late: everything it shows). The deck, Games, Atölye and progress open as `.sheet.show.page491`: the whole window, no library behind, own head; on a desk (861 px up) the five tabs stand on top
   and the content is at most 72rem. The element is the old one, so the ~190 checks that read `.sheet.show` stand. `syncTabbar` decides (`paint`, `sync`): `NAV_AT` names a place, the class is on. A story's word stays a sheet. **The back key**: one history entry a step
-  (place, then lab or round), written only after a real tap (`navigator.userActivation`), so a check or a link that opens a place leaves no entry; a back goes a lab → the index → the reader; Escape and ✕ leave at once and take their entries back.
+  (place, then lab or round); a back goes a lab → the index → the reader; Escape and ✕ leave at once and take their entries back. (Since the merge the entries are written by `Back491` alone, see «v491 gate».)
 - **B. The hub** (`gamesHub491()`, called by `openGames`; drs491 wraps it). One large card with a painting and one button that starts the round of the reader's own level (the first steps at levels 1–2, else the weakest area); then five rows
   that move sideways, cards of one size, one plain line each (`G491`: id, sign, title, TR, EN), a letter for a sign, no emoji, no numbers but «Hepsi (n)». **A new game**: a row in `G491`, or the check «v317 — the games hub» names it. `HubLayout` and the four-card fold are gone.
 - **C. The Atölye.** The index is Başlangıç 6 · Sarf 10 · Nahiv 23 · Belâgat 5 (`Lab491`; `LAB_TOOLS.group` still names the SCIENCE and did not move), each tool with one line of purpose in two languages (**a new tool**: a line in `Lab491.D`). In a lab: back, name, search; from 1100 px the list beside it,
@@ -24562,7 +24562,7 @@ The owner: «Oyunlar atölye opens so slow». Two causes: on a first visit every
 | Atölye 3 s after / a lab after that | 0.04–0.06 / 0.02–0.03 s |
 | core code / all before the first card, gzip | 251.2 / 493.2 KB (the merged base: 251.7 / 492.9) |
 
-**The door is over its limit of 480 KB, and was before this**: the merge of the first wave brought it to 492.9. **The merged page's iʿrāb model was stale** (fitted on 274 stories, the page holds 276): the page trains it in one task of 9–18 s at CPU 4x, which turns «v343 first use», «v341 first Jumla», «v350 a sheet
+(Both mended at the gate, see «v491 gate».) **The door is over its limit of 480 KB, and was before this**: the merge of the first wave brought it to 492.9. **The merged page's iʿrāb model was stale** (fitted on 274 stories, the page holds 276): the page trains it in one task of 9–18 s at CPU 4x, which turns «v343 first use», «v341 first Jumla», «v350 a sheet
 paints first» and «v368-ML» red and stops build_site.sh. The refit is the release's step and is not in these commits.
 **Smoke**: three new checks «v491-OYN — a tab is a place / the hub and the index read plainly / a game that waits». Changed openly, because they held the old look: «v317 — the games hub» (was: 51 at once on a desk, four a shelf on a phone; now: 51 in five rows, equal cards, each row's own toggle, and the hub equals the catalogue),
 «v317 — the Atölye index» (the four new groups, every tool once, the old sciences counted from the table), «the workshop rail» (was a scrolling line; now one row on a phone, every tool in the list on a desk, the open one in sight), «the games hub is shelved» (reads the rows). «v376-GAM every answer» moves the pointer away first: the hover's 1 px on the first option was read as a jump.
@@ -24799,3 +24799,16 @@ The tip was drawn by `openStory` alone and every redraw (size, mode, language) w
 page of «v374-WEB». Red in the base too, run side by side, and not mended here: «v362 … within budget» (its old page cannot be put together: `page_data.py whole`), «v338», «v341», «v343», «v351-I» (one example), «v368-ML», «v368-Q»; «wave 136» is red with that model's own message (not run on the base): the i'rab model on the page is fitted on 274 stories and the page holds 276, so the refit chain has to be run at the release.
 
 **Not done.** Emsile and Binâ in the Atölye search lead to the tools, not to the lessons (the index is being rewritten elsewhere). At 320 px in English the date line runs 12 px under the search button, as before.
+
+## v491 gate (2026-12-25): twelve branches in one page
+
+Merged in this order: spd, dsa, sta, mod, eng, emb, fst (first wave); drs, ust with anl, gor, acl, oyn (second wave). What only the merge could show:
+
+- **The browser's history has one owner.** acl491 (`Back491`) and oyn491 (`Page491`) had each written entries for the same tap. Now `Back491` alone writes and takes them back; `Page491.depth()` tells it how deep a place is (the place 1, a lab, round or
+  sitting 2). `onNativeBack()` (the phone app's key) goes the same step. **A new screen that lies over another**: count it in `Back491.depth()`, never call `history` yourself.
+- **«Dersler | Oyunlar».** The third button opens the lessons on the first visit for everybody, afterwards the tab used last (`Yol491.tab`). `openGames()` without a word means Games or the last tab; a check that wants the hub sets `Yol491.put('tab','games')`.
+- **A tab bar can stand at the top** (861 px up): a measure that takes its top edge as the lower limit asks first which half it is in.
+- **For a reader who has read nothing** «for you» puts the painted stories first in each level. The card «the opening is new» stays away on screens under 700 px high: it lay on «read the story».
+- **The code split measured again** (`tools/split_measure.js`): 493 KB before the first card → 476 KB (limit 480), core code 227 KB. The room is 4 KB: the next feature on the door must take something out first (the catalogue slice grew from 98 to 125 KB in this version).
+- **Sizes and colours**: `tools/contrast_check.py` refuses a written size under 12.9 px and white on a theme colour.
+- The models were fitted again on the merged engines (`gen_irab_model`, drills, chapter model, figures, noun, gate and rule fixtures, `ustad_votes.json`); 324 unit tests.
