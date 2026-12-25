@@ -6883,7 +6883,7 @@ const Late374 = {
   pct(){ const k = this.scope492(), [d, n] = this.sum492(k); let W = this.w492; if (!W || W.k !== k) W = this.w492 = { k, d, p0: W ? W.p : 0, p: W ? W.p : 0 }; if (n > W.d) W.p = Math.max(W.p, Math.min(99, Math.round(W.p0 + (99 - W.p0) * (d - W.d) / (n - W.d)))); return W.p; },
   /* A WORD'S FULL CARD reads the verb and noun indexes of the whole library; the first card after the last story built them in one task (1.7 to 2.2 s at 4x CPU). They are built in
      slices now, while the short card stands, by the same steps the quiet warm-up takes; then the card fills. */
-  NEED492: ["parse", "bare", "nouns", "lexf", "lex", "inv"], hot492: false, c492: false,
+  NEED492: ["bare", "nouns", "lex", "inv"], /* not every story's chapters and not the word counts: no card reads them, and they held the full card back by 2 to 3 s at 4x CPU */ hot492: false, c492: false,
   warm492(b){ if (this.hot492) return true; try { this.hot492 = Warm341.done || Warm341.stepFor343(b, this.NEED492); } catch (e) { this.hot492 = true; } return this.hot492; },
   slices492(){ if (this.c492) return; this.c492 = true; const f = () => { if (!this.warm492(14)) return next367(f); next367(() => { this.c492 = false; this.settle(); }); }; next367(f); },
   /* ==== v492-HIZ END ==== */

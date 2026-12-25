@@ -29172,8 +29172,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   await check('v492-HIZ — the word card\'s indexes in slices are the ones a single walk makes: the shelf\'s word counts by lexeme and by lemma built with no budget at all equal those of one step, in the same order, with a pause inside the longest story', async () => {
     const r = await page.evaluate(() => { const R = RootFinder, keep = [R._lf333, R._lf333For, R._lm335, R._lm335For], J = m => JSON.stringify([...m]); try { R.lexFreqStep341(1e9); const a = [J(R.lexFreq333()), J(R._lm335)]; R._lf333 = null; R._lfP341 = null; let n = 0, inside = 0; while (!R.lexFreqStep341(1e-6)) { n++; if (R._lfP341 && R._lfP341.c) inside++; if (n > 1e5) break; }
-        return { n, inside, same: J(R._lf333) === a[0] && J(R._lm335) === a[1], size: R._lf333.size, need: Late374.NEED492.every(k => typeof Warm341.PIECES343[k] === 'function') }; } finally { if (keep[0]) [R._lf333, R._lf333For, R._lm335, R._lm335For] = keep; } });
-    if (!r.same || r.size < 1000 || r.inside < 100 || !r.need) throw new Error(JSON.stringify(r));
+        return { n, inside, same: J(R._lf333) === a[0] && J(R._lm335) === a[1], size: R._lf333.size, need: Late374.NEED492.every(k => typeof Warm341.PIECES343[k] === 'function'), asks: (() => { /* what the full card waits for is what a card reads, and no more */ R._lf333 = null; const st = STORIES.find(s => s.id === 'al-asad-wa-al-far'); openStory(st); const ws = [...document.querySelectorAll('#story .sentence .word')].slice(0, 20); for (const w of ws) { w.click(); closeSheet(); } return [ws.length, !!R._lf333, Late374.NEED492.filter(k => /^(parse|lexf)$/.test(k)).length].join(); })() }; } finally { if (keep[0]) [R._lf333, R._lf333For, R._lm335, R._lm335For] = keep; } });
+    if (!r.same || r.size < 1000 || r.inside < 100 || !r.need || r.asks !== '20,false,0') throw new Error(JSON.stringify(r));
   });
   // <<< v492-HIZ
   // >>> v491-SPD
