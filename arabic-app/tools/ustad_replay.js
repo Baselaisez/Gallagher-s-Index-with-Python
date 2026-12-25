@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+/* (v491-UST) the replay bench of Qissa Ustadh: the talks below are played through Ustad491.turn on the built page, in Turkish and in English.
+     node tools/ustad_replay.js            play them and compare; exit 1 with the lines that differ
+     node tools/ustad_replay.js --print    the talks as plain text, for a teacher to read
+     node tools/ustad_replay.js --write    play them and write tools/ustad_talks.txt again: READ the difference before committing it, the file is the promise
+   Two promises per talk. `want` is written by hand: which step each turn is, what governs, and how surely it speaks. tools/ustad_talks.txt holds every line word for word.
+   A talk: [name, word "story/chapter/sentence/word" or a lesson's question, what the learner taps, want]. The first turn is always the question; "!x" as the first tap means that the
+   lesson has already heard the wrong answer x and calls turn() with it.
+   Steps: ask:OFFICE · hint:GOVERNOR · yes:TIER · tell:TIER · like:OFFICE (the like question after a telling) · close · end · endAsk · open · ruling · none */
+"use strict";
+const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".."), FILE = path.join(__dirname, "ustad_talks.txt");
+const J = "jumal-al-tadrib/";
+// a lesson's own questions (the shape drs491 sends): its hint and its telling are used, not the frames
+const L = (ask, ok, no, hint, tell, like) => ({ ask: { tr: ask[0], en: ask[1] }, options: [{ id: "a", tr: ok[0], en: ok[1], ok: true }, ...no.map((x, i) => ({ id: "bcd"[i], tr: x[0], en: x[1] }))], hint: { tr: hint[0], en: hint[1] }, tell: { tr: tell[0], en: tell[1] }, like });
+const L2 = L(["يَنْصُرُ: bu işi kim yapıyor?", "يَنْصُرُ: who does this?"], ["o (erkek)", "he"], [["o (kadın)", "she"], ["ben", "I"]], ["Baştaki harfe bak: يَـ", "Look at the first letter: يَـ"], ["Baştaki يَـ «o (erkek)» demektir.", "The يَـ at the front means «he»."]);
+const L1 = L(["نَصَرَتْ: bu işi kim yaptı?", "نَصَرَتْ: who did this?"], ["o (kadın)", "she"], [["o (erkek)", "he"], ["sen", "you"]], ["Sondaki harfe bak: تْ", "Look at the last letter: تْ"], ["Sondaki تْ «o (kadın)» demektir.", "The تْ at the end means «she»."], L2);
+const LT = L(["نَصَرَ geçmiş mi, şimdi mi?", "نَصَرَ: past or present?"], ["geçmiş", "past"], [["şimdi", "present"]], ["Başında يَـ var mı?", "Is there a يَـ at its front?"], ["Başında bir ek yok, sonu üstün: geçmiş zaman.", "Nothing is added at its front and it ends in a: the past."]);
+const TALKS = [
+  // ── right at once
+  ["the doer, right at once", J + "1/s6/1", ["fail", "done"], "ask:fail yes:certain end"],
+  ["the object, right at once: the note is named, not the rule", J + "1/s6/2", ["maful", "done"], "ask:maful yes:likely end"],
+  ["after a jarr letter, right at once", J + "1/s6/4", ["majrur", "done"], "ask:majrur yes:certain end"],
+  ["a verb after لَمْ, right at once", J + "1/s7/1", ["jazm", "done"], "ask:jazm yes:certain end"],
+  ["a verb after لَنْ, right at once", "al-qird-wa-al-sunduq/2/s3/3", ["nasb", "done"], "ask:nasb yes:certain end"],
+  ["the second of two nouns, right at once", "kalila-10-al-haqq/1/s1/4", ["mudafIlayh", "done"], "ask:mudafIlayh yes:certain end"],
+  ["the noun the sentence is about, right at once", J + "2/s5/2", ["mubtada", "done"], "ask:mubtada yes:likely end"],
+  ["what is said of it, right at once", J + "2/s1/1", ["khabar", "done"], "ask:khabar yes:likely end"],
+  ["a joined letter, right at once", "qisas-al-nabiyyin-1/13/s23/2", ["majrur", "done"], "ask:majrur yes:certain end"],
+  // ── wrong once, then right: helped
+  ["the doer, wrong then right", J + "1/s8/1", ["majrur", "fail", "done"], "ask:fail hint:خَرَجَ yes:certain end"],
+  ["the object, wrong then right", J + "1/s7/3", ["fail", "maful", "done"], "ask:maful hint:يَكْتُبْ yes:likely end"],
+  ["after a jarr letter, wrong then right", "kalila-04-al-ghurab-wa-al-hayya/1/s6/3", ["fail", "majrur", "done"], "ask:majrur hint:إِلَى yes:certain end"],
+  ["after لَمْ, wrong then right", "rihla-07-al-jalid/1/s3/5", ["nasb", "jazm", "done"], "ask:jazm hint:لَمْ yes:certain end"],
+  ["after لَنْ, wrong then right", "al-ghurab-wa-al-thalab/4/s2/4", ["bare", "nasb", "done"], "ask:nasb hint:لَنْ yes:certain end"],
+  ["two nouns, wrong then right", "qisas-al-nabiyyin-1/22/s5/6", ["majrur", "mudafIlayh", "done"], "ask:mudafIlayh hint:كَثْرَةِ yes:certain end"],
+  ["a joined letter, wrong then right", "qisas-al-nabiyyin-2/23/s1/6", ["mudafIlayh", "majrur", "done"], "ask:majrur hint:بِ yes:certain end"],
+  ["the same wrong answer twice is one miss", J + "1/s6/1", ["maful", "maful", "fail", "done"], "ask:fail hint:سَمِعَ hint:سَمِعَ yes:certain end"],
+  // ── wrong twice: it tells, and always asks a like one from another sentence
+  ["the object, wrong twice, the like one right", J + "1/s6/2", ["fail", "majrur", "maful", "done"], "ask:maful hint:سَمِعَ tell:likely+like:maful yes:likely end"],
+  ["the doer, wrong twice, the like one right", J + "1/s6/1", ["maful", "majrur", "fail", "done"], "ask:fail hint:سَمِعَ tell:certain+like:fail yes:certain end"],
+  ["after a jarr letter, wrong twice, the like one right", "al-ghurab-wa-jaruh/2/s1/6", ["fail", "mudafIlayh", "majrur", "done"], "ask:majrur hint:فِي tell:certain+like:majrur yes:certain end"],
+  ["after لَمْ, wrong twice, the like one from another story", J + "1/s7/1", ["nasb", "bare", "jazm", "done"], "ask:jazm hint:لَمْ tell:certain+like:jazm yes:certain end"],
+  ["after لَنْ, wrong twice", "musa-wal-khadir/2/s6/5", ["jazm", "bare", "nasb", "done"], "ask:nasb hint:لَنْ tell:certain+like:nasb yes:certain end"],
+  ["two nouns, wrong twice", "kalila-03-al-thawr-al-sadiq/1/s5/5", ["maful", "majrur", "mudafIlayh", "done"], "ask:mudafIlayh hint:كُلَّ tell:certain+like:mudafIlayh yes:certain end"],
+  ["the noun spoken of, wrong twice", J + "2/s5/2", ["maful", "majrur", "mubtada", "done"], "ask:mubtada hint: tell:likely+like:mubtada yes:likely end"],
+  ["what is said, wrong twice", J + "2/s1/1", ["maful", "mudafIlayh", "khabar", "done"], "ask:khabar hint: tell:likely+like:khabar yes:likely end"],
+  ["a joined letter, wrong twice", "qisas-al-nabiyyin-1/13/s23/2", ["fail", "mudafIlayh", "majrur", "done"], "ask:majrur hint:لِ tell:certain+like:majrur yes:certain end"],
+  ["wrong twice, the like one wrong once, then right", J + "1/s6/2", ["fail", "majrur", "fail", "maful", "done"], "ask:maful hint:سَمِعَ tell:likely+like:maful hint:يَكْتُبْ yes:likely end"],
+  ["everything wrong: three words, then enough, and to the teacher", J + "1/s6/2", ["fail", "majrur", "fail", "majrur", "fail", "majrur", "done"], "ask:maful hint:سَمِعَ tell:likely+like:maful hint:يَكْتُبْ tell:likely+like:maful hint:* tell:likely+close endAsk"],
+  // ── «tell me» at once
+  ["the object, told at once", J + "1/s6/2", ["tell", "maful", "done"], "ask:maful tell:likely+like:maful yes:likely end"],
+  ["the doer, told at once", J + "1/s8/1", ["tell", "fail", "done"], "ask:fail tell:certain+like:fail yes:certain end"],
+  ["after a jarr letter, told at once", J + "1/s6/4", ["tell", "majrur", "done"], "ask:majrur tell:certain+like:majrur yes:certain end"],
+  ["after لَمْ, told at once", "al-asad-wa-al-arnab/1/s2/5", ["tell", "jazm", "done"], "ask:jazm tell:certain+like:jazm yes:certain end"],
+  ["after لَنْ, told at once", "sahib-al-jannatayn/2/s2/6", ["tell", "nasb", "done"], "ask:nasb tell:certain+like:nasb yes:certain end"],
+  ["two nouns, told at once", "dhu-al-qarnayn-wa-al-sadd/1/s4/12", ["tell", "mudafIlayh", "done"], "ask:mudafIlayh tell:certain+like:mudafIlayh yes:certain end"],
+  ["told after one hint", J + "1/s6/1", ["maful", "tell", "fail", "done"], "ask:fail hint:سَمِعَ tell:certain+like:fail yes:certain end"],
+  ["told three times", J + "1/s6/1", ["tell", "tell", "tell", "done"], "ask:fail tell:certain+like:fail tell:certain+like:fail tell:certain+close endAsk"],
+  // ── a doer that does nothing
+  ["مَاتَ الثَّوْرُ: «in that state», not «does it»", "kalila-10-al-haqq/1/s3/2", ["maful", "fail", "done"], "ask:fail hint:مَاتَ yes:certain end"],
+  ["the string broke of itself", "sahl-jarrat-al-asal/", ["tell", "fail", "done"], "ask:fail tell:certain+like:fail yes:certain end", "fail certain انكسرت"],
+  // ── the engine alone is not certain: it must not claim
+  ["خَرَجَ الطُّلَّابُ مِنَ الدَّرْسِ: the note, not the rule", J + "1/s8/3", ["majrur", "done"], "ask:majrur yes:likely end"],
+  ["مِنَ الدَّرْسِ told: still the note", J + "1/s8/3", ["tell", "majrur", "done"], "ask:majrur tell:likely+like:majrur yes:* end"],
+  // ── open: the note and the engine differ
+  ["open: the object", "kalila-06-al-batta-wa-al-najm/1/s3/5", [], "open"],
+  ["open: the doer after «to him»", "kalila-09-al-qurud-wa-al-nur/1/s6/2", [], "open"],
+  ["open: the noun spoken of", "sahl-bair-habannaqa/1/s1/2", [], "open"],
+  ["open: what is said", "kalila-01-al-sawt/1/s8/3", ["khabar"], "open open"],
+  ["open: called by a lesson after a wrong answer", "sahl-al-hadid-wa-al-far/1/s9/2", ["!maful"], "open"],
+  // ── no question at all
+  ["a verse", "the first word of a verse", [], "none", "verse"],
+  ["another verse, called after a wrong answer", "the last word of a verse", ["!maful"], "none", "verse2"],
+  ["a ḥadīth", "deeds-are-by-intentions/", [], "none", "any"],
+  ["God's name", "adam-wa-iblis/1/s1/1", [], "none"],
+  ["a word beside God's name", "adam-wa-iblis/1/s1/2", [], "none"],
+  ["an unseen ending (a word ending in alif)", "an unseen ending", [], "none", "unseen"],
+  ["the vowel stands on a pronoun: يَدِهِ", "a pronoun's vowel", [], "none", "pronoun"],
+  ["a past verb: its end is no case", J + "1/s6/0", [], "none"],
+  ["a jarr letter: its end is no case", J + "1/s6/3", [], "none"],
+  ["a predicate the note calls «khabar of something dropped»", "sahl-al-arnab-wa-al-dabb/1/s6/4", [], "none"],
+  // ── a ruling
+  ["a question of ruling", { ruling: true }, [], "ruling"],
+  // ── a lesson's own questions
+  ["a lesson, right at once", L1, ["a", "done"], "ask yes end"],
+  ["a lesson, wrong then right", L1, ["b", "a", "done"], "ask hint yes end"],
+  ["a lesson, wrong twice: its telling, then its like question", L1, ["b", "c", "a", "done"], "ask hint tell+like yes end"],
+  ["a lesson, told at once", L1, ["tell", "b", "a", "done"], "ask tell+like hint yes end"],
+  ["a lesson that heard the wrong answer itself", L1, ["!b", "a", "done"], "hint yes end"],
+  ["a lesson with two choices and no like question", LT, ["b", "done"], "ask tell+close endAsk"],
+  ["a word of a story in a lesson, after its wrong answer", J + "1/s6/2", ["!fail", "maful", "done"], "hint:سَمِعَ yes:likely end"],
+  ["a word of a story in a lesson, after its right answer", J + "1/s6/1", ["!fail", "done"], "yes:certain end"],
+];
+// plays every talk in the page; run by the suite too (tools/smoke_test.js, «v491-UST talks»)
+function play(TALKS) {
+  const find = (at, how) => { if (typeof at !== "string") return at; const [a, b, c, d] = at.split("/"); if (!how) return { st: a, ch: +b, sen: c, ti: +d }; const all = function* (only) { for (const st of STORIES) if (st.level <= 3 && (!only || st.id === a)) for (const ch of st.chapters) for (const sen of ch.sentences) for (let ti = 0; ti < sen.tokens.length; ti++) yield { st, ch, sen, ti, tok: sen.tokens[ti] }; }, r = x => ({ st: x.st.id, ch: chN(x.ch), sen: x.sen.id, ti: x.ti }), S = x => Olgu491.S(x);
+    if (how === "verse" || how === "verse2") { for (const x of all()) { const V = Verse379.ids(x.st, x.ch); if (V && V.has(x.sen.id) && x.sen.tokens.length > 4 && /مرفوع|مجرور|منصوب/.test(S((x.tok.irab || {}).ar)) && (how === "verse" || x.ti === x.sen.tokens.length - 1)) return r(x); } return null; }
+    if (how === "any") { const st = STORIES.find(s => s.id === a), ch = st.chapters[0], sen = ch.sentences[0]; return { st: a, ch: chN(ch), sen: sen.id, ti: 1 }; }
+    if (how === "unseen") { for (const x of all()) if (/[اى]$/.test(S(x.tok.s.full)) && /^فاعل/.test(S((x.tok.irab || {}).ar))) return r(x); return null; }
+    if (how === "pronoun") { for (const x of all()) if (S(x.tok.s.full) === "يده" && /مضاف إليه/.test(S((x.tok.irab || {}).ar))) return r(x); return null; }
+    const [o, tier, g] = how.split(" "); for (const x of all(true)) { const f = Olgu491.of(x.tok, x.sen, x); if (f && f.office === o && f.tier === tier && (!g || S(f.governor).includes(g))) return r(x); } return null; };
+  const sen = r => { const a = r && r.st && Ustad491.at(r); return a ? a.sen.tokens.map((t, i) => (i === a.ti ? "[" + t.s.full + "]" : t.s.full) + (t.punctAfter || "")).join(" ") : ""; };
+  Ustad491.met = false; return TALKS.map(([name, at, taps, want, how]) => { const item = find(at, how), out = { name, want, at: item && item.st ? [item.st, item.ch, item.sen, item.ti].join("/") : "", sen: sen(item), turns: [] }; if (!item) { out.got = "NO SUCH WORD"; return out; }
+    let state = null, t; const code = (t, before) => { if (!t) return "none"; const s = t.state, D = Ustad491.data().fixed; if (t.text === D.open) return "open"; if (t.text === D.ruling) return "ruling"; if (t.text === D.end) return "end"; if (t.text === D.endAsk) return "endAsk"; const word = r => { const a = r && Ustad491.at(r); return a && Olgu491.of(a.tok, a.sen, a); }, w = word(s.cur), b = word(before && before.cur) || w, c = (k, v) => k + (w ? ":" + v : "");
+      return t.told ? c("tell", b && b.tier) + "+" + (t.ask ? c("like", w && w.office) : "close") : t.ok === true ? c("yes", w && w.tier) : t.ok === false ? c("hint", w && w.governor) : c("ask", w && w.office); };
+    const step = (g, st0) => { const before = st0 && JSON.parse(JSON.stringify(st0)); t = Ustad491.turn(item, g, st0); out.turns.push({ tap: g, code: code(t, before), text: t && t.text, source: t && t.source, sen: t && t.sen ? sen(t.sen) : "", ask: t && t.ask, options: t && t.options, helped: !!(t && t.state.helped), plain: !t || JSON.stringify(JSON.parse(JSON.stringify(t.state))) === JSON.stringify(t.state) }); state = t && t.state; };
+    const q = taps.slice(); if (q[0] && q[0][0] === "!") step(q.shift().slice(1), null); else step(null, null); for (const g of q) step(g, state);
+    out.got = out.turns.map(x => x.code).join(" "); return out; });
+}
+const ok = t => { const w = t.want.split(" "), g = t.got.split(" "); return w.length === g.length && w.every((x, i) => x === g[i] || (x.endsWith("*") && g[i].startsWith(x.slice(0, -1)))); };
+const print = R => R.map((t, i) => { const lines = [`${i + 1}. ${t.name}${t.at ? "  (" + t.at + ")" : ""}`]; if (t.sen) lines.push("   " + t.sen); for (const l of ["tr", "en"]) { lines.push("   — " + l.toUpperCase()); for (const x of t.turns) { if (x.tap) { const o = x.tapped && x.tapped[l]; lines.push("     > " + (o || x.tap)); } if (x.code === "none") { lines.push("     (no question, no button)"); continue; } if (x.text && x.text[l]) lines.push("     " + x.text[l]); if (x.source) lines.push("     (" + x.source[l] + ")"); if (x.sen) lines.push("     " + x.sen); if (x.ask) lines.push("     " + x.ask[l]); if (x.ask) lines.push("       " + x.options.map(o => "[" + o[l] + "]").join(" ")); } } return lines.join("\n"); }).join("\n\n") + "\n";
+// what the learner tapped, in his language: the option of the turn before
+const named = R => { for (const t of R) t.turns.forEach((x, i) => { const p = t.turns[i - 1]; x.tapped = (p && p.options && p.options.find(o => o.id === x.tap)) || null; }); return R; };
+// the rules every line keeps, whatever it says
+function rules(R) { const bad = []; for (const t of R) t.turns.forEach((x, i) => { for (const l of ["tr", "en"]) { const s = x.text && x.text[l] || "", at = `${t.name} · turn ${i + 1} · ${l}: `; if (/undefined|null|\{[A-Z]+\}/.test(s + (x.ask ? x.ask[l] : ""))) bad.push(at + "an empty slot: " + s); const n = s.replace(/Bu cümlenin i'rab notundan\. Hoca onayı bekliyor\.|From this sentence's iʿrāb note\. It awaits a teacher's approval\./, "S.").split(/[.!?](?=\s|$)/).filter(y => y.trim()).length; if (n > 3 || (n > 2 && !/^(Evet|Bu değil|Yes|Not this one)\./.test(s))) bad.push(at + n + " sentences: " + s); if ((x.ask ? (x.ask[l].match(/\?/g) || []).length : 0) > 1) bad.push(at + "two questions"); if (/[Kk]itapta böyle|[Mm]ükemmel|[Hh]arika|[Aa]ferin|[Pp]erfect|[Gg]reat/.test(s)) bad.push(at + s); }
+    if (/yes:|tell:/.test(x.code)) { const tier = /certain/.test(x.code) ? "certain" : "likely", s = x.text.tr; if ((tier === "certain") !== /Kaide bunu gösteriyor\./.test(s) || (tier === "likely") !== /Hoca onayı bekliyor\./.test(s)) bad.push(t.name + ": " + tier + " is not said: " + s); } if (!x.plain) bad.push(t.name + ": the state is no plain data"); if (/hint|tell/.test(x.code) && !x.helped) bad.push(t.name + ": helped is not marked"); if (i === t.turns.length - 1 && /^yes/.test((t.turns.slice(-2)[0] || {}).code || "") && t.turns.length === 3 && !t.turns[0].tap && x.helped) bad.push(t.name + ": helped is marked on an answer given alone"); }); return bad; }
+module.exports = { TALKS, play, ok, print, named, rules, FILE };
+if (require.main === module) (async () => { const { chromium } = require("playwright-core"), b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }), p = await b.newPage(), out = []; p.on("request", r => { if (!/^(file|data|blob):/.test(r.url())) out.push(r.url()); });
+  await p.goto("file://" + path.join(ROOT, "prototype/reader.html"), { waitUntil: "load", timeout: 600000 }); await p.waitForFunction(() => typeof Ustad491 !== "undefined" && typeof STORIES !== "undefined" && STORIES.length > 10, null, { timeout: 600000 });
+  const R = named(await p.evaluate(play, TALKS)); await b.close(); const txt = print(R), arg = process.argv[2]; if (arg === "--print") { console.log(txt); return; } if (arg === "--write") fs.writeFileSync(FILE, txt);
+  const bad = R.filter(t => !ok(t)).map(t => `${t.name}\n    want ${t.want}\n    got  ${t.got}`).concat(rules(R)); const was = fs.existsSync(FILE) ? fs.readFileSync(FILE, "utf8") : ""; if (was !== txt) { const a = was.split("\n"), c = txt.split("\n"), i = c.findIndex((x, k) => x !== a[k]); bad.push(`the lines differ from ${FILE} at line ${i + 1}:\n    was ${a[i]}\n    now ${c[i]}`); } if (out.length) bad.push("a request left the page: " + out.join(" "));
+  console.log(`ustad_replay: ${R.length} talks, ${R.reduce((n, t) => n + t.turns.length, 0)} turns, two languages · ${bad.length ? "FAIL\n" + bad.join("\n") : "ok"}`); process.exit(bad.length ? 1 : 0); })().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "review": "pending-scholarly-review",
+ "note": "(v491-UST) the frames of the small teacher (Ustad491 in prototype/reader.html). Slots: {W} the word, {ENDING} the ending seen on it, {GOVERNOR} the word that governs it, {SOURCE} a book and its page (never our own lines). No suffix may hang on a slot. Plain word first, the term in brackets after it.",
+ "fixed": {
+  "first": { "tr": "Ben bir programım. Kaideyi gösterir, birlikte düşünürüm; hocanın yerini tutmam.", "en": "I am a program. I show the rule and think with you; I do not take a teacher's place." },
+  "rule": { "tr": "Kaide bunu gösteriyor.", "en": "The rule shows this." },
+  "note": { "tr": "Bu cümlenin i'rab notundan. Hoca onayı bekliyor.", "en": "From this sentence's iʿrāb note. It awaits a teacher's approval." },
+  "open": { "tr": "Emin değilim; iki ihtimal var. Hocana sor.", "en": "I am not sure; there are two possibilities. Ask your teacher." },
+  "ruling": { "tr": "Bu bir hüküm sorusu; ben hüküm vermem. Hocana veya müftülüğe sor.", "en": "This is a question of ruling; I give no rulings. Ask your teacher or a mufti." },
+  "end": { "tr": "Bugünlük yeter.", "en": "Enough for today." },
+  "endAsk": { "tr": "Bugünlük yeter. Bu yeri hocana da sor.", "en": "Enough for today. Ask your teacher about this one too." }
+ },
+ "say": {
+  "ask": { "tr": "{W}: sonu neden {ENDING}?", "en": "{W}: why does it end in {ENDING}?" },
+  "like": { "tr": "Bir benzeri. {W}: sonu neden {ENDING}?", "en": "One like it. {W}: why does it end in {ENDING}?" },
+  "yes": { "tr": "Evet.", "en": "Yes." },
+  "no": { "tr": "Bu değil.", "en": "Not this one." },
+  "source": { "tr": "Bu bahsin yeri: {SOURCE}", "en": "Where this is treated: {SOURCE}" }
+ },
+ "button": {
+  "open": { "tr": "Neden böyle bitiyor?", "en": "Why does it end this way?" },
+  "tell": { "tr": "Cevabı söyle", "en": "Tell me the answer" },
+  "done": { "tr": "Tamam", "en": "All right" },
+  "name": { "tr": "Kıssa Üstâdı", "en": "Qissa Ustadh" }
+ },
+ "ending": {
+  "raf": { "tr": "damme (ـُ)", "en": "ḍamma (ـُ)" },
+  "raf2": { "tr": "iki damme (ـٌ)", "en": "double ḍamma (ـٌ)" },
+  "nasb": { "tr": "fetha (ـَ)", "en": "fatḥa (ـَ)" },
+  "nasb2": { "tr": "iki fetha (ـً)", "en": "double fatḥa (ـً)" },
+  "jarr": { "tr": "kesre (ـِ)", "en": "kasra (ـِ)" },
+  "jarr2": { "tr": "iki kesre (ـٍ)", "en": "double kasra (ـٍ)" },
+  "jazm": { "tr": "sükûn (ـْ)", "en": "sukūn (ـْ)" }
+ },
+ "office": {
+  "fail": {
+   "name": { "tr": "yapan ya da o hâlde olan (fâil)", "en": "the one who does it, or is in that state (fāʿil)" },
+   "hint": { "tr": "{GOVERNOR} fiiline bak: kimin ya da neyin hakkında söylenmiş?", "en": "Look at the verb {GOVERNOR}: of whom or of what is it said?" },
+   "tell": { "tr": "{W}: {GOVERNOR} fiili bunun hakkında söylenmiş; yapan ya da o hâlde olan (fâil) merfû olur, sonu {ENDING}.", "en": "{W}: the verb {GOVERNOR} is said of it; the one who does it, or is in that state (fāʿil), is marfūʿ, so it ends in {ENDING}." }
+  },
+  "maful": {
+   "name": { "tr": "fiilin nesnesi (mef'ûlün bih)", "en": "the object of the verb (mafʿūl bihi)" },
+   "hint": { "tr": "{GOVERNOR} fiiline bak: bu iş kime ya da neye yönelik?", "en": "Look at the verb {GOVERNOR}: at whom or at what is it aimed?" },
+   "tell": { "tr": "{W}: {GOVERNOR} fiilinin nesnesi (mef'ûlün bih); nesne mansûb olur, sonu {ENDING}.", "en": "{W}: it is the object of the verb {GOVERNOR} (mafʿūl bihi); an object is manṣūb, so it ends in {ENDING}." }
+  },
+  "majrur": {
+   "name": { "tr": "bir cer harfinin hemen ardındaki isim (mecrûr)", "en": "the noun right after a jarr letter (majrūr)" },
+   "hint": { "tr": "Hemen önünde duran söze bak: {GOVERNOR}", "en": "Look at what stands right before it: {GOVERNOR}" },
+   "tell": { "tr": "{W}: hemen önünde {GOVERNOR} var; bu bir cer harfidir ve ismi mecrûr kılar, sonu {ENDING}.", "en": "{W}: right before it stands {GOVERNOR}; this is a jarr letter and makes the noun majrūr, so it ends in {ENDING}." }
+  },
+  "fused": {
+   "hint": { "tr": "Kelimenin başına bitişen harfe bak: {GOVERNOR}", "en": "Look at the letter joined to the front of the word: {GOVERNOR}" },
+   "tell": { "tr": "{W}: başına {GOVERNOR} bitişmiş; bu bir cer harfidir ve ismi mecrûr kılar, sonu {ENDING}.", "en": "{W}: {GOVERNOR} is joined to its front; this is a jarr letter and makes the noun majrūr, so it ends in {ENDING}." }
+  },
+  "mudafIlayh": {
+   "name": { "tr": "önündeki isme bağlanan ikinci isim (muzâfun ileyh)", "en": "the second of two joined nouns (muḍāf ilayh)" },
+   "hint": { "tr": "Önündeki isimle birlikte oku: {GOVERNOR} {W}", "en": "Read it together with the noun before it: {GOVERNOR} {W}" },
+   "tell": { "tr": "{W}: önündeki {GOVERNOR} ismine bağlı; bağlanan ikinci isim (muzâfun ileyh) mecrûr olur, sonu {ENDING}.", "en": "{W}: it is joined to the noun {GOVERNOR} before it; the second of two joined nouns (muḍāf ilayh) is majrūr, so it ends in {ENDING}." }
+  },
+  "mubtada": {
+   "name": { "tr": "cümlenin kendisinden söz ettiği isim (mübtedâ)", "en": "the noun the sentence speaks about (mubtadaʾ)" },
+   "hint": { "tr": "Bu cümle kimden ya da neden söz ediyor?", "en": "Whom or what is this sentence about?" },
+   "tell": { "tr": "{W}: cümle bundan söz ediyor; kendisinden söz edilen isim (mübtedâ) merfû olur, sonu {ENDING}.", "en": "{W}: the sentence speaks about it; the noun spoken about (mubtadaʾ) is marfūʿ, so it ends in {ENDING}." }
+  },
+  "khabar": {
+   "name": { "tr": "mübtedâ hakkında söylenen (haber)", "en": "what is said about the mubtadaʾ (khabar)" },
+   "hint": { "tr": "Cümle, söz ettiği şey hakkında ne söylüyor?", "en": "What does the sentence say about the thing it speaks of?" },
+   "tell": { "tr": "{W}: mübtedâ hakkında söylenen söz bu; ona haber denir, merfû olur, sonu {ENDING}.", "en": "{W}: this is what is said about the mubtadaʾ; it is called khabar and is marfūʿ, so it ends in {ENDING}." }
+  },
+  "jazm": {
+   "name": { "tr": "önünde لَمْ var (cezm)", "en": "لَمْ stands before it (jazm)" },
+   "hint": { "tr": "Fiilin hemen önündeki söze bak: {GOVERNOR}", "en": "Look at what stands right before the verb: {GOVERNOR}" },
+   "tell": { "tr": "{W}: hemen önünde {GOVERNOR} var; o, muzâri fiili meczûm kılar, sonu {ENDING}.", "en": "{W}: right before it stands {GOVERNOR}; it makes a muḍāriʿ verb majzūm, so it ends in {ENDING}." }
+  },
+  "nasb": {
+   "name": { "tr": "önünde لَنْ var (nasb)", "en": "لَنْ stands before it (naṣb)" },
+   "hint": { "tr": "Fiilin hemen önündeki söze bak: {GOVERNOR}", "en": "Look at what stands right before the verb: {GOVERNOR}" },
+   "tell": { "tr": "{W}: hemen önünde {GOVERNOR} var; o, muzâri fiili mansûb kılar, sonu {ENDING}.", "en": "{W}: right before it stands {GOVERNOR}; it makes a muḍāriʿ verb manṣūb, so it ends in {ENDING}." }
+  },
+  "bare": {
+   "name": { "tr": "önünde onu değiştiren bir harf yok (ref')", "en": "no letter before it changes it (rafʿ)" }
+  }
+ }
+}

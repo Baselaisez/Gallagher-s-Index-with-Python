@@ -4070,6 +4070,27 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 /* the names screen is longer than the phone: it fades out above the button, so one sees that it goes on; at its end the text stands clear of the fade */
 .lk379:has(.lk-bk) .end-foot376::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 44px; margin-bottom: 1px; background: linear-gradient(to bottom, transparent, var(--panel)); pointer-events: none; } .lk379 .lk-bk { margin-bottom: 40px; }
 /* ==== v379-BAL END ==== */
+/* ==== v491-UST BEGIN · the small teacher in the word card: one button, and under it a quiet box */
+.us491 { margin-top: var(--s3); font-family: var(--ui-font); }
+.us-open { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: 48px; font-size: var(--t-md, .94rem); }
+.us-open svg, .us-h svg { width: 20px; height: 20px; flex: none; }
+.us-box { margin-top: var(--s2); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); }
+.us-h { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); font-size: var(--t-sm, .82rem); font-weight: 600; color: var(--accent); }
+.us-say:focus { outline: none; }
+.us-say p { margin: 0 0 var(--s3); font-size: var(--t-md, .94rem); line-height: 1.7; text-align: start; }
+.us-say p.us-ask { font-weight: 600; font-size: var(--t-lg, 1.1rem); }
+.us-say p.us-src { font-size: var(--t-sm, .82rem); color: var(--ink-soft); }
+.us-say p.us-sen { font-family: var(--ar-font); font-size: var(--ar-md, 1.5rem); line-height: 2; }
+.us-sen mark { background: var(--accent-soft); color: var(--ink); border-radius: var(--r-sm, 6px); padding: 0 .15em; box-shadow: inset 0 -2px 0 var(--accent); }
+.us-box span[lang="ar"] { font-family: var(--ar-font); font-size: max(1.35em, 20px); line-height: 1.6; }
+.us-opts { display: grid; gap: var(--s2); }
+.us-opts .btn { min-height: 48px; width: 100%; padding: var(--s2) var(--s3); font-size: var(--t-md, .94rem); line-height: 1.45; text-align: start; justify-content: flex-start; white-space: normal; }
+/* on a touch screen the finger's last place must not light up one of the new answers */
+@media (hover: none) { .us-opts .btn:hover { border-color: var(--line); box-shadow: none; } .us-opts .btn.us-tell:hover { border-color: transparent; } }
+.us-box { scroll-margin: var(--sheettop366, 56px) 0 calc(var(--s6, 24px) + 64px); }
+.us-opts .btn:only-child { justify-content: center; }
+.us-opts .btn.us-tell { text-align: center; justify-content: center; border-color: transparent; background: none; color: var(--accent); font-weight: 600; }
+/* ==== v491-UST END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -25451,6 +25472,7 @@ function openWord(tok, el, tab, ctx){
         return `<span class="seg-item">${sg.form}<small>${e ? T(e.gloss) : ""}</small></span>`;
       }).join("") + `</div>`;
     }
+    html += Ustad491.buttonHtml(tok, wordCtx);   /* (v491-UST) «why does it end this way?» */
     if (hasGrammar) html += `<div class="sheet-actions"><button class="btn" id="toGrammar">${ui().gnote}</button></div>`;
   } else if (mode === "sarf" && morph) {
     // A jamid verb does not conjugate fully — the data carries exactly the
@@ -25599,6 +25621,7 @@ function openWord(tok, el, tab, ctx){
       x.classList.toggle("in-deck", cardSaved("word:" + tok.lex)));
     openWord(tok, el, mode);   // (v340) the button lives in the header now: the open tab stays open
   });
+  if (mode === "word") Ustad491.bind(tok, wordCtx);   /* (v491-UST) */
   const tg = document.getElementById("toGrammar");
   if (tg) tg.addEventListener("click", () => openWord(tok, el, "grammar"));
   if (ctx) Down378.word();   /* (v376-GAM) */
@@ -56089,6 +56112,7 @@ class IconSet {
     chev:     { o: "M9 6l6 6-6 6", f: null },
     volume:   { o: "M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a8 8 0 0 1 0 11", f: null },
     translate:{ o: "M4 5h9 M8.5 3v2 M11 5c-.8 4-3.3 7-7 9 M6.5 9c1.5 2.5 3.5 4 6 5 M13 21l4-10 4 10 M14.5 17h5", f: null },
+    pen:      { o: "M4 20l1.2-4.6L16.6 4a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L8.6 18.8z M14.5 6.1l3.4 3.4", f: null },   /* (v491-UST) */
     sparkle:  { o: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z", f: "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" },
   };
   static svg(name, filled, extra){
@@ -64279,6 +64303,130 @@ const Like379 = {
   hubBind(){ const b = document.getElementById("lk379Hub"); if (b) b.addEventListener("click", () => this.open()); },
 };
 /* ==== v379-BAL END ==== */
+/* ==== v491-UST BEGIN · Qissa Ustadh, the small teacher (CLAUDE.md «v491-UST»; content/ustad.json → USTAD491, content/rules/ustad_votes.json → VOTES491)
+   No model, no network, no free typing: fixed sentences over facts the page already holds. Olgu491 says what is known of a word and how surely; Ustad491
+   asks, gives a hint, tells, and asks a like one. It says a thing is certain only where the sentence's own iʿrāb note, the engine and the ending one SEES
+   agree. No question on a verse, a ḥadīth or a sentence with God's name, none on an ending one cannot see; where the note and the engine differ it says
+   «I am not sure» and sends the learner to his teacher. */
+const Olgu491 = {
+  on: true, _v: undefined, _at: new WeakMap(), _quiet: new WeakMap(),
+  // the offices it speaks of: Illa346's names on the left, its own on the right; and the engine's names (Yaqin369) for the same
+  OF: { fail: "fail", mafulBih: "maful", majrur: "majrur", mudafIlayh: "mudafIlayh", mubtada: "mubtada", khabar: "khabar" },
+  SIGN: { raf: "damma", nasb: "fatha", jarr: "kasra", jazm: "sukun" },
+  JARR: /^[وف]?(?:من|إلى|على|عن|في|حتى|منذ|مذ|رب)$/,
+  S(x){ return String(x || "").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g, ""); },
+  text(sen){ return sen.tokens.map(t => t.s.full + (t.punctAfter || "")).join(" "); },
+  place(sen){ let p = this._at.get(sen); if (p) return p; const L = [typeof CUR !== "undefined" && CUR, ...STORIES].filter(Boolean); for (const st of L) for (const ch of st.chapters || []) if ((ch.sentences || []).includes(sen)) { p = { st, ch }; this._at.set(sen, p); return p; } return null; },
+  // received text: the package itself, the verses' list (a package it has not read gives nothing), the marks of a verse or a ḥadīth anywhere in the chapter, and God's name in the sentence
+  quiet(st, ch, sen){ let c = this._quiet.get(ch); if (!c) { const V = /quran|hadith|deeds-are|tafsir/i.test(st.id) ? null : Verse379.ids(st, ch); c = { V, all: !V || ch.sentences.some(s => Joy376.sacred(this.text(s)) || Joy376.sacred(s.tokens.map(t => t.s.full).join(" "))) }; if (Verse379.data()) this._quiet.set(ch, c); }
+    return c.all || c.V.has(sen.id) || /[\u06D6-\u06ED]/.test(this.text(sen)) || /(^| )(?:[وفبلت]?ا?لله|اللهم|[وفبل]?(?:ال)?رب(?:ي|نا|ك|كم|كما|ه|هم|ها|هما)?|[وفبل]?ا?لرحمن)( |$)/.test(sen.tokens.map(t => Easy379.bare(t.s.full)).join(" ")); },
+  // the ending one sees at the very end of the word: raf, nasb, jarr, jazm, with a 2 for the doubled vowel; "" where the word shows none
+  seen(w){ const s = String(w || "").normalize("NFC").replace(/\u0651/g, ""); const m = /([\u064B-\u0652])$/.exec(s) || /(\u064B)ا$/.exec(s) || /ا(\u064B)$/.exec(s); if (!m || /ى/.test(s.slice(-2))) return ""; return { "\u064F": "raf", "\u064C": "raf2", "\u064E": "nasb", "\u064B": "nasb2", "\u0650": "jarr", "\u064D": "jarr2", "\u0652": "jazm" }[m[1]] || ""; },
+  // what the sentence's own iʿrāb note states of the word (Khatwa378 reads it; null where the note leaves the matter open), and only where the ending is the regular, seen one
+  note(tok, sen, ti, st){ if (!tok || !tok.irab || !tok.irab.ar || Lahn491.tok(tok)) return null; const line = tok.irab.ar, f = Khatwa378.facts({ tok, w: tok.s.full, line }); if (!f || !f.sure) return null; const w = tok.s.full, e = this.seen(w), k = f.kase, p = ti > 0 ? sen.tokens[ti - 1] : null;
+    if (!k || e.replace("2", "") !== k || (f.sign && f.sign !== this.SIGN[k]) || f.r.manner === "taqdiri" || f.r.built || f.r.mahall || /مقدر|محل |مبني|زائد|مجرور لفظا/.test(f.r.own || "") || /ضمير متصل/.test(this.S(line)) || this.pron(tok, st)) return null;
+    if (f.r.verb) { if (f.r.verb !== "mudari" || !p) return null; const b = this.S(p.s.full); if (k === "jazm" && /^[أوف]?[وف]?لم$/.test(b)) return { office: "jazm", kase: k, sign: e, gi: ti - 1, rule: true }; if (k === "nasb" && /^[وف]?لن$/.test(b)) return { office: "nasb", kase: k, sign: e, gi: ti - 1, rule: true }; return null; }
+    const o = this.OF[f.role], b = this.S(line); if (!o || this.BUILT.test(Easy379.bare(w)) || (o === "mubtada" && (k !== "raf" || /خبر ل/.test(b))) || (o === "khabar" && (k !== "raf" || /خبر[^،]* ل|كان|محذوف/.test(b)))) return null; return { office: o, kase: k, sign: e }; },
+  // «يَدِهِ»: the vowel one sees stands on a pronoun, not on the word (the line does not always say so)
+  pron(tok, st){ const w = this.S(tok.s.full), m = /(?:هم|كم|هن|كن|ه|ك)$/.exec(w), e = m && ((st && st.glossary && st.glossary[tok.lex]) || GLOSSARY[tok.lex]); return !!m && !(e && e.lemma && this.S(e.lemma).endsWith(m[0])); },
+  // words whose last vowel is their own and no case, whatever the line leaves unsaid
+  BUILT: /^[وف]?(?:نحن|انا|انت|انتم|هو|هي|هم|هذا|هذه|هولاء|ذلك|تلك|اولئك|الذي|التي|الذين|من|ما|كيف|اين|متي|حيث|امس|الان|[ا-ي]*عشر|[ا-ي]*عشره)$/,
+  // the engine's own word on the whole sentence, asked blind of the note: per word c (certain and the same office), l (the same office, not certain), o (another office), with the governor's place.
+  // The page keeps the answers for levels 1 to 3 in VOTES491 (tools/ustad_votes.js writes them, the suite compares), so that a tap on a word asks no engine.
+  engine(sen, st){ const out = {}; let rows = null; sen.tokens.forEach((tok, ti) => { const n = this.note(tok, sen, ti, st); if (!n) return; if (!rows) { try { rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(" ")) || []; } catch (e) { rows = []; } if (rows.length !== sen.tokens.length) rows = []; }
+      let y = null, mb = null; if (rows.length) try { mb = Murib.line(rows, ti); y = mb && Yaqin369.card(rows, ti, mb, null); } catch (e) { y = null; }
+      if (rows[ti] && rows[ti].enc) return;
+      if (n.rule) { const m = mb ? this.S(mb.ar) : ""; out[ti] = { v: y && y.role === "verb" && m.includes(n.kase === "jazm" ? "مجزوم" : "منصوب") ? "l" : "o", g: n.gi }; return; }
+      const g = this.governor(n.office, tok, sen, ti, st); if (g === null) return; out[ti] = { v: !y || y.role !== n.office ? "o" : y.tier === "certain" ? "c" : "l", g }; });
+    return out; },
+  // the governor's place, or null where it is not beyond doubt: the letter right before a majrūr (or joined to it, -2), the noun right before a muḍāf ilayh, the nearest verb before a doer or an object; -1 where none is spoken
+  governor(o, tok, sen, ti, st){ if (o === "mubtada" || o === "khabar") return -1; const T = sen.tokens, p = T[ti - 1], ir = t => this.S(t && t.irab && t.irab.ar);
+    if (o === "majrur") { if (/^[وف]?(?:باء|الباء|لام|اللام|كاف|الكاف|بـ|لـ|كـ|«?ب|«?ل|«?ك)/.test(ir(tok)) || (/^[وف]?[بلك]/.test(this.S(tok.s.full)) && !(p && this.JARR.test(this.S(p.s.full))))) return this.fused(tok, st) ? -2 : null; return p && this.JARR.test(this.S(p.s.full)) && /حرف جر/.test(ir(p)) ? ti - 1 : null; }
+    if (o === "mudafIlayh") return p && !/^(?:فعل|حرف)/.test(ir(p)) && !/ضمير متصل/.test(ir(p)) && !/[\u064B-\u064D]ا?$/.test(p.s.full.normalize("NFC")) && !p.punctAfter ? ti - 1 : null;
+    if (/مقدم/.test(ir(tok))) return null; let v = -1; for (let i = ti - 1; i >= 0; i--) if (/[:.؟!؛]/.test(T[i].punctAfter || "")) return null; else if (/^(?:[^،]{0,40}، )?(?:و)?فعل /.test(ir(T[i])) || T[i].pos === "verb") { v = i; break; } if (v < 0) return null; let x = null; try { x = AmilEngine.word(sen, ti); } catch (e) { x = null; } return x && x.kind === "amil" && x.amil === v && /فعل /.test(ir(T[v])) && !/ناقص/.test(ir(T[v])) && !/^[وف]?(?:كان|يكون|تكون|ليس)/.test(Easy379.bare(T[v].s.full)) ? v : null; },
+  // the governor as it is named: the «and» or «so» written on it («وَفِي», «فَلَمْ», «وَخَرَجَ») is no part of it, unless the word itself begins so («وَجَدَ», «فَتَحَ»)
+  bare(t, st, noun){ const w = t.s.full.normalize("NFC"), j = noun ? this.fused(t, st) || (/^(?:ال)?(?:باء|لام|كاف) /.test(this.S(t.irab && t.irab.ar).replace(/^(?:الواو|الفاء)[^،]*، ?و?/, "")) && (/^(?:[وف]\u064E)?([بل]\u0650|ك\u064E)/.exec(w) || [])[1]) : ""; if (j) return w.slice(w.indexOf(j) + j.length); const m = /^[وف]\u064E(?=.{2})/.exec(w); if (!m) return w; const b = this.S(w), e = (st && st.glossary && st.glossary[t.lex]) || GLOSSARY[t.lex], L = this.JARR.test(b) || /^[وف]?ل[من]$/.test(b) ? "" : e && e.lemma ? Easy379.bare(e.lemma) : null; return L === null || (L && L[0] === b[0] && b[1] !== b[0]) ? w : w.slice(2); },
+  // a jarr letter written on the noun: بِ لِ كَ, only where the word without it is the dictionary's word (or its form with «ال»)
+  fused(tok, st){ const w = tok.s.full.normalize("NFC"), m = /^(?:[وف]\u064E)?([بل]\u0650|ك\u064E)/.exec(w), e = m && ((st && st.glossary && st.glossary[tok.lex]) || GLOSSARY[tok.lex]), L = e && e.lemma ? Easy379.bare(e.lemma) : ""; if (!L) return ""; const c = m[1][0], b = Easy379.bare(w), rest = b.slice(b.indexOf(c) + 1).replace(/^ا?ل(?=.{2})/, ""); return (L[0] === c ? rest.startsWith(L) : rest[0] === L[0] || /^[ام]/.test(rest)) ? m[1] : ""; },
+  votes(){ if (this._v === undefined) { if (typeof VOTES491 !== "string") return null; try { this._v = JSON.parse(VOTES491).st; } catch (e) { this._v = null; } } return this._v; },
+  // «s6 1c0 2l0;…» → what stands for this word; undefined where the table does not know the sentence's story
+  vote(st, ch, sen, ti){ const D = this.votes(), c = D && D[st.id]; if (!c) return undefined; const s = (c[chN(ch)] || "").split(";").find(x => x.startsWith(sen.id + " ")); const m = s && s.split(" ").find(x => new RegExp("^" + ti + "[clo]").test(x)); return m ? { v: m.replace(/^\d+/, "")[0], g: +m.replace(/^\d+[clo]/, "") } : null; },
+  /* of(tok, sentence) → { office, kase, sign, ending, governor, tier: "certain"|"likely"|"open", source: "rule"|"note"|"book", quote? } or null (no question, no button).
+     certain  the note, the engine and the seen ending agree and the engine is certain; or a muḍāriʿ right after لَمْ / لَنْ, where the rule leaves nothing else
+     likely   the note says it and the engine reads the same, but not for certain: the note is named as the source, and that no teacher has approved it yet
+     open     the note and the engine differ */
+  of(tok, sen, at){ if (!this.on || !tok || !sen || !sen.tokens) return null; const ti = sen.tokens.indexOf(tok), p = at || (ti >= 0 && this.place(sen)); if (ti < 0 || !p || !p.st || !p.ch || this.quiet(p.st, p.ch, sen)) return null;
+    let n = null; try { n = this.note(tok, sen, ti, p.st); } catch (e) { return null; } if (!n) return null; let v = this.vote(p.st, p.ch, sen, ti); if (v === undefined) v = this.engine(sen, p.st)[ti]; if (!v) return null;
+    const g = v.g === -2 ? this.fused(tok, p.st) : v.g >= 0 && sen.tokens[v.g] ? this.bare(sen.tokens[v.g], p.st, n.office === "mudafIlayh") : ""; if (v.g !== -1 && !g) return null;
+    const tier = v.v === "o" ? "open" : n.rule || v.v === "c" ? "certain" : "likely", q = tier === "certain" ? this.quote(n.office) : null;
+    return Object.assign({ office: n.office, kase: n.kase, sign: this.SIGN[n.kase], ending: n.sign, governor: g, fused: v.g === -2, tier, source: tier === "certain" ? q ? "book" : "rule" : "note", ti }, q ? { quote: q } : {}); },
+  // a book is named only where a grammar note gives its page: the place where the matter is treated, not words put in its mouth
+  NOTES: { majrur: ["huruf-jarr", /شذور.*بالحرف/], mubtada: ["mubtada-khabar", /شذور.*المبتدا/], jazm: ["nawasib-wa-jawazim-al-mudari", /شذور.*المجزومات/], nasb: ["nawasib-wa-jawazim-al-mudari", /شذور.*سبقه ناصب/] },
+  quote(o){ const N = this.NOTES[o], g = N && GRAMMAR[N[0]], x = g && (g.classicalSources || []).find(s => N[1].test(this.S(s).replace(/[أإآ]/g, "ا")) && /ص\s*\d/.test(s)); if (!x) return null; const m = /^(.*?) — (.*)، ص\s*([\d–]+)/.exec(x); return m ? { ar: m[2], book: "شُذُورُ الذَّهَبِ", tr: "İbn Hişâm, Şüzûrü'z-zeheb, s. " + m[3], en: "Ibn Hishām, Shudhūr al-dhahab, p. " + m[3], page: m[3], note: N[0] } : null; },
+};
+/* Ustad491.turn(item, given, state) → { text: {tr, en}, ask?, options?, state }
+     item   a word of a story {st, ch, sen, ti} (the objects or their ids), or a question of a lesson {ask, options: [{id, tr, en, ar?, ok?}], hint, tell, like?}, or {ruling: true}
+     given  null (the first question) · the id of an option · "tell" at any time; with state null a wrong id counts as the first miss, so that a lesson may call it after its own wrong answer
+     state  plain data, handed back as it came; state.step: ask, hint, close, end · state.helped once a hint or an answer was given: such an answer raises no Elo
+     sen    (beside the agreed fields) the word the question is on, {st, ch, sen, ti}, when it has moved to a like one
+   null where there is no question: a verse, a ḥadīth, God's name, an ending one cannot see, a note that leaves the matter open. */
+const Ustad491 = {
+  MAX: 3, met: false, _d: undefined,
+  data(){ if (this._d === undefined) { if (typeof USTAD491 !== "string") return null; try { this._d = JSON.parse(USTAD491); } catch (e) { this._d = null; } } return this._d; },
+  // for each office the wrong choices that cannot be defended (a doer beside a mubtadaʾ could be)
+  NOT: { fail: ["maful", "majrur"], maful: ["fail", "majrur"], majrur: ["fail", "mudafIlayh"], mudafIlayh: ["majrur", "maful"], mubtada: ["maful", "majrur"], khabar: ["maful", "mudafIlayh"], jazm: ["nasb", "bare"], nasb: ["jazm", "bare"] },
+  ref(x){ const id = v => v && typeof v === "object" ? v.id : v; return { st: id(x.st), ch: x.ch && typeof x.ch === "object" ? chN(x.ch) : x.ch, sen: id(x.sen), ti: x.ti }; },
+  at(r){ const st = STORIES.find(s => s.id === r.st), ch = st && (st.chapters || []).find(c => chN(c) === r.ch), sen = ch && (ch.sentences || []).find(s => s.id === r.sen), tok = sen && sen.tokens[r.ti]; return tok ? { st, ch, sen, tok, ti: r.ti } : null; },
+  key(r){ return [r.st, r.ch, r.sen, r.ti].join("|"); },
+  // both languages of a frame, the slots filled in one pass
+  fill(f, S){ const o = {}; for (const l of ["tr", "en"]) o[l] = f[l].replace(/\{([A-Z]+)\}/g, (m, k) => { const v = S && S[k]; return v && typeof v === "object" ? v[l] : v || ""; }); return o; },
+  join(...a){ const x = a.filter(Boolean); return { tr: x.map(t => t.tr).join(" "), en: x.map(t => t.en).join(" ") }; },
+  slots(f, w){ return { W: w, GOVERNOR: f.governor, ENDING: this.data().ending[f.ending] }; },
+  office(f){ const O = this.data().office; return f.fused ? Object.assign({}, O[f.office], O.fused) : O[f.office]; },
+  options(f, seed, tried){ const D = this.data(), ids = [f.office, ...this.NOT[f.office]], h = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), r = h % 3; return [...ids.slice(r), ...ids.slice(0, r)].filter(i => !(tried || []).includes(i)).map(i => ({ id: i, tr: D.office[i].name.tr, en: D.office[i].name.en })); },
+  tellBtn(){ return Object.assign({ id: "tell" }, this.data().button.tell); },
+  doneBtn(){ return Object.assign({ id: "done" }, this.data().button.done); },
+  // the line that says how it knows; it is part of the text, so no caller can leave it out
+  how(f){ const F = this.data().fixed; return f.tier === "certain" ? F.rule : F.note; },
+  first(){ if (this.met) return null; this.met = true; return this.data().fixed.first; },
+  // one like it: the same office, an ending one sees, from another sentence; the chapter first (what follows, then what came before), then the story, then other open stories no harder than this one
+  like(f, r, seen){ const a = this.at(r); if (!a) return null; const ws = new Set([Easy379.bare(a.tok.s.full)]), out = seen.map(k => k.split("|").slice(0, 3).join("|"));
+    const scan = (st, ch) => { const xs = ch.sentences || [], i = ch === a.ch ? xs.indexOf(a.sen) : -1; for (const sen of [...xs.slice(i + 1), ...xs.slice(0, Math.max(i, 0))]) { if (sen === a.sen || out.includes([st.id, chN(ch), sen.id].join("|"))) continue; for (let ti = 0; ti < sen.tokens.length; ti++) { const t = sen.tokens[ti]; if (ws.has(Easy379.bare(t.s.full))) continue; const g = Olgu491.of(t, sen, { st, ch }); if (g && g.office === f.office && g.tier !== "open" && (g.tier === f.tier || g.tier === "certain")) return { st: st.id, ch: chN(ch), sen: sen.id, ti }; } } return null; };
+    let x = scan(a.st, a.ch); if (x) return x; for (const ch of a.st.chapters) if (ch !== a.ch && (x = scan(a.st, ch))) return x;
+    for (const st of STORIES) if (st !== a.st && st.level <= a.st.level && st.level <= 3 && !storyLocked(st) && Array.isArray(st.chapters) && Olgu491.votes() && Olgu491.votes()[st.id]) for (const ch of st.chapters) if ((x = scan(st, ch))) return x; return null; },
+  // the question on a word: null, «I am not sure», or the ask with its choices
+  put(r, s, lead){ const a = this.at(r), f = a && Olgu491.of(a.tok, a.sen, a), D = this.data(); if (!f) return null; if (f.tier === "open") return { text: D.fixed.open, state: Object.assign(s, { step: "end", open: true }) };
+    const S = this.slots(f, a.tok.s.full); Object.assign(s, { step: "ask", cur: r, misses: 0, tried: [] }); s.seen.push(this.key(r)); const o = { text: lead || { tr: "", en: "" }, ask: this.fill(lead ? D.say.like : D.say.ask, S), options: [...this.options(f, this.key(r)), this.tellBtn()], state: s }; if (lead) o.sen = r; return o; },
+  turn(item, given, state){ const D = this.data(); if (!D || !item) return null; if (item.ruling) return { text: D.fixed.ruling, state: { step: "end", ruling: true } }; const lesson = !!(item.options && item.tell);
+    const s = state ? JSON.parse(JSON.stringify(state)) : { step: "ask", misses: 0, helped: false, right: 0, n: 1, seen: [], tried: [] }; if (s.step === "end") return { text: s.open ? D.fixed.open : D.fixed.end, state: s };
+    if (s.step === "close") { s.step = "end"; return { text: s.told ? D.fixed.endAsk : D.fixed.end, state: s }; }
+    return lesson ? this.lesson(item, given, s, !state) : this.word(item, given, s, !state); },
+  word(item, given, s, fresh){ const D = this.data(); if (fresh) { const q = this.put(this.ref(item), s); if (!q || q.state.step === "end" || !given) { const f = q && q.ask && this.first(); if (f) q.text = f; return q; } s = q.state; }
+    const a = this.at(s.cur), f = a && Olgu491.of(a.tok, a.sen, a); if (!f || f.tier === "open") return null; const S = this.slots(f, a.tok.s.full), O = this.office(f), tell = this.fill(O.tell, S), src = f.quote ? { source: this.fill(D.say.source, { SOURCE: { tr: f.quote.tr, en: f.quote.en } }) } : {}, sen = s.n > 1 ? { sen: s.cur } : {};
+    if (given === f.office) { s.right++; s.step = "close"; s.told = false; return Object.assign({ ok: true, text: this.join(D.say.yes, tell, this.how(f)), options: [this.doneBtn()], state: s }, src, sen); }
+    if (given !== "tell") { if (!s.tried.includes(given)) { s.tried.push(given); s.misses++; } s.helped = true; if (s.misses < 2) { s.step = "hint"; return Object.assign({ ok: false, text: this.join(D.say.no, this.fill(O.hint, S)), ask: this.fill(D.say.ask, S), options: [...this.options(f, this.key(s.cur), s.tried), this.tellBtn()], state: s }, sen); } }
+    s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, tell, this.how(f)), nx = s.n < this.MAX ? this.like(f, s.cur, s.seen) : null;
+    if (nx) { s.n++; const q = this.put(nx, s, said); if (q) return Object.assign(q, { told: true }, src); } s.step = "close"; return Object.assign({ told: true, text: said, options: [this.doneBtn()], state: s }, src, sen); },
+  // a lesson's own question: its own hint and its own answer, the same steps
+  lesson(item, given, s, fresh){ const D = this.data(); const likes = [].concat(item.like || []), it = s.n > 1 ? likes[s.n - 2] : item, right = (it.options.find(o => o.ok) || {}).id, opts = () => [...it.options.filter(o => !s.tried.includes(o.id)).map(o => { const x = Object.assign({}, o); delete x.ok; return x; }), this.tellBtn()];
+    if (fresh && !given) { s.step = "ask"; return { text: this.first() || { tr: "", en: "" }, ask: it.ask, options: opts(), state: s }; }
+    if (given === right) { s.right++; s.step = "close"; s.told = false; return { ok: true, text: this.join(D.say.yes, it.tell), options: [this.doneBtn()], state: s }; }
+    if (given !== "tell") { if (!s.tried.includes(given)) { s.tried.push(given); s.misses++; } s.helped = true; if (s.misses < 2 && it.hint && it.options.length - s.tried.length > 1) { s.step = "hint"; return { ok: false, text: this.join(D.say.no, it.hint), ask: it.ask, options: opts(), state: s }; } }
+    s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, it.tell), nx = s.n < this.MAX && likes[s.n - 1];
+    if (nx) { s.n++; s.step = "ask"; s.misses = 0; s.tried = []; return { told: true, text: said, ask: nx.ask, options: [...nx.options.map(o => { const x = Object.assign({}, o); delete x.ok; return x; }), this.tellBtn()], state: s, like: nx }; }
+    s.step = "close"; return { told: true, text: said, options: [this.doneBtn()], state: s }; },
+  // ── the word card: one button at levels 1 to 3, only on a certain fact whose ending one sees
+  fact(tok, ctx){ try { if (!ctx || !ctx.sen || !ctx.sen.tokens || ctx.sen.tokens[ctx.ti] !== tok || !CUR || !(CUR.level <= 3)) return null; const ch = chapterOf(CUR, ctx.sen); if (!ch || !Olgu491.votes() || !Olgu491.votes()[CUR.id]) return null; const f = Olgu491.of(tok, ctx.sen, { st: CUR, ch }); return f && f.tier === "certain" ? { f, item: { st: CUR, ch, sen: ctx.sen, ti: ctx.ti } } : null; } catch (e) { this.err = String(e && e.stack || e); return null; } },
+  buttonHtml(tok, ctx){ const x = this.fact(tok, ctx), D = x && this.data(); if (!D) return ""; const l = state.uiLang === "tr" ? "tr" : "en"; return `<div class="us491" id="us491"><button class="btn us-open" type="button" id="us491Open" aria-expanded="false" aria-controls="us491Box">${IconSet.svg("pen")} ${escapeAttr(D.button.open[l])}</button><div id="us491Box" hidden></div></div>`; },
+  bind(tok, ctx){ const b = document.getElementById("us491Open"), box = document.getElementById("us491Box"), x = b && this.fact(tok, ctx); if (!x) return; b.addEventListener("click", () => { if (!box.hidden) { box.hidden = true; b.setAttribute("aria-expanded", "false"); return; } box.hidden = false; b.setAttribute("aria-expanded", "true"); if (!box.firstChild) this.show(box, x.item, this.turn(x.item, null, null)); this.see(box); }); },
+  // the box is brought whole into view; taller than the room, its first line stands under the card's head
+  see(box){ const s = box.querySelector(".us-say"), b = s && s.closest(".us-box"); if (!b) return; s.focus({ preventScroll: true }); b.scrollIntoView({ block: b.offsetHeight > innerHeight * 0.6 ? "start" : "nearest" }); },
+  show(box, item, t){ if (!t) { box.innerHTML = ""; return; } const l = state.uiLang === "tr" ? "tr" : "en", D = this.data(), a = t.sen && this.at(t.sen), line = a ? `<p class="us-sen" lang="ar" dir="rtl">${a.sen.tokens.map((k, i) => (i === a.ti ? `<mark>${escapeAttr(k.s.full)}</mark>` : escapeAttr(k.s.full)) + escapeAttr(k.punctAfter || "")).join(" ")}</p>` : "", said = t.text && t.text[l] ? `<p class="us-t">${Ilk379.mix(t.text[l])}</p>` : "", src = t.source ? `<p class="us-src">${Ilk379.mix(t.source[l])}</p>` : "", ask = t.ask ? `<p class="us-ask" id="us491Ask">${Ilk379.mix(t.ask[l])}</p>` : "";
+    const sen = t.told ? said + src + line + ask : (a ? line : "") + said + src + ask, os = (t.options || []).map(o => `<button class="btn${o.id === "tell" ? " us-tell" : ""}" type="button" data-us="${escapeAttr(o.id)}">${Ilk379.mix(o[l])}</button>`).join("");
+    box.innerHTML = `<div class="us-box"><p class="us-h">${IconSet.svg("pen")} ${escapeAttr(D.button.name[l])}</p><div class="us-say" role="status" tabindex="-1">${sen}</div>${os ? `<div class="us-opts"${t.ask ? ` role="group" aria-labelledby="us491Ask"` : ""}>${os}</div>` : ""}</div>`;
+    box.querySelectorAll("[data-us]").forEach(b => b.addEventListener("click", () => { this.show(box, item, this.turn(item, b.dataset.us, t.state)); this.see(box); })); },
+};
+/* ==== v491-UST END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

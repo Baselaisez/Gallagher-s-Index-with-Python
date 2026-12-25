@@ -794,6 +794,9 @@ def main():
         js("FIRST379", load_first379()),
         js("VERSE379", (ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8")),   # (v379-BEG) sentences that hold a verse: ids
         js("LIKE379", load_like379()),   # (v379-BAL)
+        # (v491-UST) the small teacher: its frames, and the engine's own word on the endings of levels 1 to 3 (tools/ustad_votes.js) — two lazy strings (the last body slice on the hosted copy)
+        js("USTAD491", json.dumps({k: v for k, v in json.loads((ROOT / "content/ustad.json").read_text(encoding="utf-8")).items() if k not in ("note", "review")}, ensure_ascii=False, separators=(",", ":"))),
+        js("VOTES491", (ROOT / "content/rules/ustad_votes.json").read_text(encoding="utf-8").strip()),
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
         # (v371-S) the Ḥurūf al-Maʿānī course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
