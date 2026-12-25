@@ -6610,7 +6610,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (r.unknown !== null) throw new Error('an unknown class must stay null, not become a class');
     if (!/تَحْقِيقُ الْآلَة/.test(r.html)) throw new Error('the tahqiq panel did not render');
     if (!/tq-conf/.test(r.html)) throw new Error('every engine reading must carry its confidence badge');
-    if (!/generated\.json|generated/.test(r.html)) throw new Error('the panel must say where these rows are kept');
+    if (/generated\.json|content\/|\.jsonl?\b/.test(r.html.replace(/<[^>]*>/g, ' ')) || !/does not mean one side is wrong|hatalı olduğu anlamına gelmez/.test(r.html)) throw new Error('(v492-THL) the panel says that a disagreement is no fault, and names no file of the workshop');
   });
 
   // ---- Talkhis chapter 3: the three kinds of report ------------------------
@@ -22328,7 +22328,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         ps.forEach(p => p.querySelector('summary').click()); out.sheet.ded = !!d.querySelector('.illa-pron li[data-ded="1"] .illa-ded'); out.sheet.wideOpen = wide();
         const chip = d.querySelector('.illa-pron button.illa-ref[data-illa-ref^="emsile-"]'); out.chip = chip && chip.dataset.illaRef;
         if (chip) { chip.click(); out.chipOpened = (document.querySelector('#sheet') || {}).textContent.includes(GRAMMAR[out.chip].title.tr || GRAMMAR[out.chip].title.en || '@@'); }
-        openIrabSheet(at.sen); const row = document.querySelector('#sheet .illa-sen [data-illa-ti="' + at.ti + '"]'); out.sen = { row: row && row.textContent, wide: wide() };
+        openIrabSheet(at.sen); { const b = sheetInner.querySelector('.sd-btn'); if (b) b.click(); }   /* (v492-THL) levels 1 and 2 open short: the one tap */ const row = document.querySelector('#sheet .illa-sen [data-illa-ti="' + at.ti + '"]'); out.sen = { row: row && row.textContent, wide: wide() };
         // the asked role is the pronoun's (the object هُ of a verb): its ladder is the feedback
         openGames(); const host = document.getElementById('sheetInner'), dv = document.createElement('div'); dv.innerHTML = Illa346.quizHtml({ sen: at.sen, ti: at.ti, key: 'maful' }, false); host.appendChild(dv);
         const q = dv.querySelector('.illa-q'); out.game = q && { pron: q.dataset.pron, one: q.querySelector('.illa-one').textContent, n: +q.dataset.n }; dv.querySelector('.illa-q').open = true; out.gameWide = wide();
@@ -29458,7 +29458,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const undo = await page.evaluate(() => { const k = { settle: Tutarli492.settle, edges: Tutarli492.edges, checks: Tutarli492.checks, notes: Tutarli492.notes }; window.__thl492 = () => Object.assign(Tutarli492, k);
       Tutarli492.settle = (rows, C) => C.map(c => c.v = Tutarli492.verdict(c.mb && c.mb.ar)); Tutarli492.edges = (rows, E) => E; Tutarli492.checks = (rows, c) => c; Tutarli492.notes = (rows, V, i) => rows[i].notes || []; return true; });
     let raw; try { raw = await run(cls.map(x => G.strip(x.text))); } finally { await page.evaluate(() => { window.__thl492(); delete window.__thl492; }); }
-    if (!undo || raw.bad.length < 60) throw new Error('without the guard the same list should contradict itself (142 words before v492): ' + raw.bad.length);
+    if (!undo || raw.bad.length < 25) throw new Error('without the guard the same list should contradict itself (39 words with the causes mended, 142 before v492): ' + raw.bad.length);
   });
 
   await check('v492-THL — the causes, each with its negative: «أخي / أبي / ابني» are the doer and the object, never the kunya («أبي حنيفة», «أبي الصبي»); «جاره», «عمه» are nouns with a pronoun, «ضربه زيد» stays a verb; علي; عاد … مسرورًا is a ḥāl; an adverb is no object; the passive is offered for «سرق المال»; a missing alif is told; the trap list of tools/thl492_class.txt: at least 32 of 36 bare and 35 vowelled', async () => {

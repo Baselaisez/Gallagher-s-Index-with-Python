@@ -65022,14 +65022,14 @@ class Tutarli492 {
       if (v.role === "mudafIlayh" && v.k === "nasb" && /ين$/.test(this.flat(rows[i].w))) { const M = (t, L) => L.reduce((a, [x, y]) => a.split(x).join(y), String(t || "")); c.mb = { ...c.mb, ar: M(c.mb.ar, [["مَنْصُوبٌ", "مَجْرُورٌ"], ["نَصْبِهِ", "جَرِّهِ"]]), en: M(c.mb.en, [["manṣūb", "majrūr"], ["MANSUB", "MAJRUR"], ["naṣb", "jarr"]]), tr: M(c.mb.tr, [["mansûb", "mecrûr"], ["MANSÛB", "MECRÛR"], ["nasb", "cer"]]) }; c.chip = c.chip === "nasb" ? "jarr" : c.chip; c.v = this.verdict(c.mb.ar); return; }
       if (!this.fits(v.role, v.k)) { const L = this.OPEN[v.k], was = v.role; c.mb = { ...c.mb, ar: L[0], en: L[1], tr: L[2], ml: null, qaida374: null }; c.v = { cls: "noun", role: null, k: v.k }; this.open(c, was); }
       if (/^(raf|nasb|jarr)$/.test(c.chip || "") && (c.v.k ? c.v.k !== c.chip && !/لَفْظًا|مَحَلًّا/.test(c.mb.ar) : !this.fits(c.v.role, c.chip))) { c.chip = null; this.open(c); } });
-    C.forEach((c, i) => { if (c.v.cls === "verb") this.doer(C, i, rows); });
+    C.forEach((c, i) => { if (c.v.cls) this.doer(C, i, rows); });
     return C.map(c => c.v); }
   /* «وَفَاعِلُهُ «X»»: the word it names must be a doer on its own card too */
   static DOER = /،?\s*وَ(نَائِبُ فَاعِلِهِ|فَاعِلُهُ|اسْمُهَا|اسْمُهُ) «([^»]+)»(?:، أَوْ ضَمِيرٌ مُسْتَتِرٌ[^،.]*)?/;
-  static doer(C, i, rows){ const c = C[i], m = this.DOER.exec(c.mb.ar || ""); if (!m) return; const f = this.flat(m[2]); let j = -1; for (let k = i + 1; k < C.length && j < 0; k++) if (this.flat(rows[k].w) === f) j = k; for (let k = i - 1; k >= 0 && j < 0; k--) if (this.flat(rows[k].w) === f) j = k;
+  static doer(C, i, rows){ const c = C[i], m = this.DOER.exec(c.mb.ar || ""); if (!m) return; const f = this.flat(m[2]); const all = rows.map((r, k) => k).filter(k => k !== i && this.flat(rows[k].w) === f), like = all.filter(k => rows[k].w.normalize("NFC") === m[2].normalize("NFC")), near = L => L.find(k => k > i) ?? L[L.length - 1]; const j = like.length ? near(like) : near(all) ?? -1;   /* «طَابَ زَيْدٌ … نَفْسُ زَيْدٍ»: the one written as the line writes it */
     if (j < 0) return; const want = /نَائِبُ/.test(m[1]) ? "naib" : /اسْمُ/.test(m[1]) ? "ismKana" : "fail", v = C[j].v; if (v.role === want) return;
     const cut = (s, re) => String(s || "").replace(re, "").replace(/\s+([.;,])/g, "$1"); c.mb = { ...c.mb, ar: c.mb.ar.replace(this.DOER, "").replace(/([^.])$/, "$1"), en: cut(c.mb.en, /(?:\s*—|,|;)?\s*and its (?:nāʾib al-fāʿil|doer|ism)[^«]*«[^»]*»(?: — or a concealed[^;—.]*)?/), tr: cut(c.mb.tr, /(?:\s*—|,|;)?\s*ve (?:nâib-i fâili|fâili|ismi)[^«]*«[^»]*»(?: — ya da[^;—.]*)?/) };
-    this.open(C[j], want); }
+    if (c.v.cls === "verb" || this.fits(want, C[j].v.k)) this.open(C[j], want); }
   /* the governor under «Neden?» comes from the vowelling engine: kept where its office is the card's, and never for a word shown without an office */
   static gov(g, v){ const r = this.LED[g && g.rule]; return v.cls !== "noun" || !!v.role && (!r || this.kin(r) === this.kin(v.role)); }
   /* the notes under a word that speak of an office: kept only where the cards say the same */
