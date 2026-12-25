@@ -4237,6 +4237,26 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 @media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } :root[data-size="xl"] body.lib-mode.rows369 header.app > h1.story-title { font-size: 1.4rem; }
   :root[data-size="xl"] #story.rows368 .today-card:not(.x368) .tc-go { grid-column: 1 / -1; grid-row: 2; width: 100%; } }
 @media (max-width: 480px) { :root[data-size="xl"] .elo-map .em-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; } :root[data-size="xl"] .ref-list button { flex-wrap: wrap; } }
+/* D · the story page on a wide screen: a wide painting, the text in a column of 44rem, one row of reading controls; everything else is in the Aa sheet, the settings and the navigation above */
+@media (min-width: 861px) {
+  body:not(.lib-mode) { --measure: 44rem; --desk491: min(62rem, 100vw - 3.5rem); }
+  body:not(.lib-mode) .wrap { max-width: 46.2rem; }
+  body:not(.lib-mode) :is(header.app, nav.controls) { margin-inline: calc(50% - var(--desk491) / 2); }
+  body:not(.lib-mode) header.app { padding: 1.25rem 1.1rem .75rem; border-bottom: 0; } body:not(.lib-mode) header.app > .eyebrow { display: none; }
+  body:not(.lib-mode) header.app.has377 { padding-top: 1.2rem; }
+  .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
+  .pic377:not(.lib-mode) header.app > .story-sub { margin-block: 0 .25rem; }
+  body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
+  body:not(.lib-mode) :is(.controls [aria-label="Tashkeel"], #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
+  body:not(.lib-mode) nav.controls { justify-content: center; flex-wrap: nowrap; gap: .75rem; padding-block: .5rem; }
+  body:not(.lib-mode) nav.controls :is(.tbtn, .seg button) { min-height: var(--tap); white-space: nowrap; } body:not(.lib-mode) nav.controls .seg button { padding-inline: 1rem; } body:not(.lib-mode) #modeSeg .m-en { font-size: var(--t-sm); }
+  #readCtrlBtn { display: inline-flex; align-items: center; min-width: var(--tap); justify-content: center; }
+  body:not(.lib-mode) #story > .chapter-head:first-child, body:not(.lib-mode) #story > .ch-nav:first-child + .chapter-head { margin-top: 1rem; }
+  .pic377 #story > .chapter-head:first-child + .sentence { margin-top: 0; padding-top: 0; }
+}
+@media (min-width: 861px) and (max-width: 1080px) { body:not(.lib-mode) #modeSeg .m-en { display: none; } }
+/* a phone: the chips under a painted title are one line that moves sideways, so the first sentence stays in the upper half */
+@media (max-width: 860px) { .pic377:not(.lib-mode) header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377:not(.lib-mode) header.app > .meta-row::-webkit-scrollbar { display: none; } .pic377:not(.lib-mode) header.app > .meta-row > * { flex: none; } }
 /* v491-GOR END */
 </style>
 
