@@ -29726,6 +29726,13 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
         if (/مجزوم ب«?لم[» ]/.test(L) && x.kase === 'jazm') { o.lam++; if (/şartın cevabı olan muzâri/.test(s)) hit('لم', t); } }); return o; });
     if (r.bad || r.next < 700 || r.lam < 400) throw new Error(JSON.stringify(r));
   });
+  await check('v493-NED — «وَالْكَافُ ضَمِيرٌ» names the pronoun at the end, never a letter at the beginning: «لَوْنُكَ», «كَلْبَكَ», «تَوْبَتَكُمْ» are not cut in two, «بِسْمِ» still is; and no far verb is called the governor of a «جِدًّا» that follows an adjective', async () => {
+    const r = await page.evaluate(() => { const S = x => x.replace(/[\u064B-\u0652\u0670\u0640]/g, ''), o = { bad: [], kaf: 0, bism: 0, jid: 0 };
+      for (const st of STORIES) for (const c of st.chapters || []) for (const sen of c.sentences || []) sen.tokens.forEach((t, ti) => { const w = t.s.full, L = t.irab && S(t.irab.ar); if (!L) return; const kaf = /^[لكت]/.test(w) && /والكاف (?:ضمير|مضاف)/.test(L) && !/^و?(?:اللام|الكاف|التاء|لام)|حرف جر|جار ومجرور/.test(L), bism = /^بِسْمِ/.test(w) && /الباء/.test(L), jid = /^جِدًّ/.test(w) && ti && sen.tokens[ti - 1].pos !== 'verb'; if (!kaf && !bism && !jid) return;
+        const x = Neden492.of(t, { sen, ti, st }); if (!x || !x.f) return; const pre = ((x.f.p && x.f.p.pre) || []).map(p => p.ar);
+        if (kaf) { o.kaf++; if (pre.length) o.bad.push(st.id + ' ' + w + ' ' + pre); } if (bism) { o.bism++; if (pre[0] !== 'بِ') o.bad.push(st.id + ' ' + w + ' not parted'); } if (jid) { o.jid++; if (x.f.g && x.f.g.w && x.steps.some(s => s.k === 'amil' && s.tr.includes(x.f.g.w))) o.bad.push(st.id + ' ' + sen.id + ' jiddan ' + x.f.g.w); } }); return o; });
+    if (r.bad.length || r.kaf < 10 || r.bism < 2 || r.jid < 20) throw new Error(JSON.stringify(r).slice(0, 700));
+  });
   await check('v492-NED — the İ\'rab tab: the sentences stand open right under the line, in both languages; the pattern of the owner («نَصَرَ زَيْدٌ عَمْرًا») word for word; «Bütün şekiller» opens the table by keyboard, one cell is this word\'s and the sentence above names it, on a phone only its own row is open; nothing is wider than the page at 320, 390 and 1440, no target under 44 px, no text under 13 px, no vowelled Arabic under 20', async () => {
     const q = page, bad = [], vp = page.viewportSize(), done = () => page.setViewportSize(vp);
     try {
