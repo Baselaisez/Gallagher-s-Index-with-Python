@@ -25667,7 +25667,7 @@ function openWord(tok, el, tab, ctx){
       <div class="ws-main">
         <div class="w-head ws-gl"><div class="w-gl">${here && here[g1] ? `<p class="gloss w-g1">${escapeAttr(here[g1])}</p>` : Gloss380.html(entry.gloss[g1] || entry.gloss[g2])}
           ${Dil491.html(here && here[g2] ? { [g2]: escapeAttr(here[g2]) } : entry.gloss, entry.gloss[g1] ? g2 : "")/* (v491-ANL) */}
-          ${here && here[g1] ? `<p class="ws-dict w-d492">${U.wsDict340} <span lang="ar">${entry.lemma}</span> <span>${entry.gloss[g1]}</span></p>` : entry.lemma && entry.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${entry.lemma}</span></p>` : ""}</div></div>
+          ${here && here[g1] ? `<p class="ws-dict w-d492">${U.wsDict340} <span lang="ar">${entry.lemma}</span> · <span>${entry.gloss[g1]}</span></p>` : entry.lemma && entry.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${entry.lemma}</span></p>` : ""}</div></div>
         <p class="lemma ws-ar" lang="ar">${tok.s.full}</p>
       </div>
       <div class="ws-acts"><button class="btn" id="sayWord" title="${U.sayWord}">${IconSet.svg("volume")} ${U.wsListen340}</button>
