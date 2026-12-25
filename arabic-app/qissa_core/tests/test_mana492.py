@@ -1,5 +1,7 @@
 """(v492-FIL) what a verb means where it stands: the shared fixture, the endings by rule, and the shelf's own share."""
 import json
+import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -48,6 +50,29 @@ class Mana492(unittest.TestCase):
         self.assertEqual("yardım etti", mana492.of(tok, {"tokens": [tok], "translation": {}}, 0, e)["tr"])
         self.assertIsNone(mana492.of(tok, {"tokens": [tok], "translation": {"tr": "Yardım edecek."}}, 0, e))   # the line speaks of another tense
         self.assertIsNone(mana492.of(dict(tok, pos="noun"), {"tokens": [tok], "translation": {}}, 0, e))
+
+    def test_shelf_voice_and_doer(self):
+        """what the line of a verb says of itself is never turned round: a passive is no active, «thou» no «he», «lan» no «yes»"""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+        import mana492_fixture
+        n, bad = [0, 0, 0], []
+        for st, _, ch, s, i, t, e in mana492_fixture.shelf():
+            r = mana492.of(t, s, i, e)
+            if not r:
+                continue
+            a, w, f = mana492.bare(t["irab"]["ar"]), t["surface"]["full"], r["f"]
+            seg = re.sub("^[وف][ًٌٍَُِّْ]*", "", w) if re.match("^(?:الواو|الفاء)", a) else w
+            if re.search("فعل ماض", a) and re.search("^(?!اُ)[ء-ي]ُ[ء-ي]ّ?[َُِّْ]*[ء-ي]ِ|^[ء-ي]ّ?ُ[ء-ي]ّ?ِ", seg) and not re.match("(?:.ا|آ).$", mana492.bare(e["lemma"])):
+                n[0] += 1
+                f["v"] == "pas" or bad.append((st, ch, w, "voice", r["tr"]))
+            if re.search("ضمير المخاطب|تاء الفاعل", a) and re.search("ت[َِ]$", seg):
+                n[1] += 1
+                f["p"] in (6, 9) or bad.append((st, ch, w, "doer", r["tr"]))
+            if i and mana492.bare(s["tokens"][i - 1]["surface"]["full"]) in ("لن", "لم") and "لِ" not in s["tokens"][i - 1]["surface"]["full"] and re.search("مجزوم|منصوب|نون النسوة", a) and not f["cited"]:
+                n[2] += 1
+                r["neg"] or bad.append((st, ch, w, "not", r["tr"]))
+        self.assertEqual([], bad[:8])
+        self.assertTrue(n[0] > 450 and n[1] > 100 and n[2] > 220, n)
 
 
 if __name__ == "__main__":

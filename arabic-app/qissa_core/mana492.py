@@ -170,13 +170,13 @@ def _mazi(x, a, had):
         return 13
     if re.search("تّ?ُ$", x):
         return 12
-    if re.search("(?:" + _N + "|ِي)تَ$|تَّ$", x):
+    if re.search("(?:" + _N + "|ِي|ُو)تَ$|تَّ$", x):
         return 6
-    if re.search("(?:" + _N + "|ِي)تِ$|تِّ$", x):
+    if re.search("(?:" + _N + "|ِي|ُو)تِ$|تِّ$", x):
         return 9
     if re.search("ت[" + _N + _I + "]$", x) and not re.search("تاء الفاعل", a):
         return 3
-    if re.search("تَا$", x) and re.search("ألف الاثنين|والألف", a):
+    if re.search("تَا$", x) and re.search("ألف الاثنين|والألف", a) and not re.search("تاء الفاعل|للإشباع|للإطلاق", a):
         return 4
     if re.search("(?:ُو|َوْ|َوُ|ُّو)ا?$", x) and not re.search("و[" + _A + "]$", x):
         return 2
@@ -261,9 +261,11 @@ def form(tok, toks, i, entry):
         return "line and word differ"
     pas = bool(re.search("مبني للمجهول|للمجهول|لم يسم فاعله|مبني للمفعول|بني للمجهول", a.split("—")[0]))
     vow = re.match("^[ء-ي]" + _S + "?" + _U, h)
+    # said after the dash, or only by «وَنَائِبُ الْفَاعِلِ»: the vowels must agree
+    pas = pas or bool(re.search("للمجهول|ونائب (?:ال)?فاعل", a) and (vow or (t == "mazi" and re.match("^[ء-ي]" + _I + "ي", h))))
     if t == "mazi" and bool(vow) != pas and not re.match("^ا", h):
         # قُلْتُ: a hollow verb's own ḍamma before a person's ending
-        if pas or not re.match("^[ء-ي]" + _U + "[ء-ي]" + _S + "?" + "[" + _N + _S + "]", h):
+        if pas or not re.match("^(?:.ا|آ).$", bare(lemma)) or not re.match("^[ء-ي]" + _U + "[ء-ي]" + _S + "?" + "[" + _N + _S + "]", h):
             if pas and re.match("^[ء-ي]" + _I, h):
                 pass   # قِيلَ
             else:
@@ -294,7 +296,7 @@ def form(tok, toks, i, entry):
     if cited:
         if t == "mudari" and not re.search("[" + _U + "ويىا]$|ن[" + _A + _I + "]$", h):
             return "cited mood"
-        if w in ("لم", "لن", "لا", "ما", "لما", "قد", "لو", "ولو", "فلو", "إذا"):
+        if w in ("لم", "لن", "لا", "ما", "لما", "قد", "سوف", "لو", "ولو", "فلو", "إذا"):
             return "cited after a particle"
         return f
     dua = bool(re.search("دعاء|الدعاء|دعائي", a))
@@ -365,6 +367,10 @@ def form(tok, toks, i, entry):
                     return "لا/ما"
             elif w == "سوف" or any(x == "س" for x in fl):
                 f["by"] = "س"
+            elif w in ("لم", "لن") and p in (5, 11):       # لَنْ يَنْصُرْنَ: built, so its line has no «مَنْصُوبٌ»
+                f["by"], f["neg"] = w, True
+            elif w in ("أن", "كي", "لكي", "حتى") and p in (5, 11):
+                return "nasb"
             elif w == "قد":
                 return "قد"
             if not f["by"] or f["neg"]:
@@ -773,7 +779,7 @@ def en_say(s, kind, p=0, neg=False, pas=False, ing=False):
     w = s.split(" ")
     v, rest = w[0], (" " + " ".join(w[1:])) if len(w) > 1 else ""
     if pas:
-        if v == "be":
+        if v in ("be", "have", "lie", "stay"):
             return None
         rest = re.sub("^ (?:someone|something)(?= )", "", rest)
         v, rest = "be", " " + ("born" if v == "bear" and not rest else en_pp(v)) + rest
