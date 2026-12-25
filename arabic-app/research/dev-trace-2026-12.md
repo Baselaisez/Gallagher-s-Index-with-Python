@@ -3072,3 +3072,23 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **Housekeeping:** three stray files of agents taken out of the main checkout into scratch `stray/`. 3.1 GB of disk free.
 
 **The owner:** no message since 12:26 UTC. Waiting on him: the look, the lessons' decisions, `edu2_sonuc.zip`, a speaker for the voice, a hoca.
+## 2026-12-25 22:35 UTC — v492 pushed to the development branch; the second wave (v493) starts
+
+**v492 is on this branch**, commit `4374366a`, stamped `qissa-v492`. GitHub's own run 51856600934 has started and is not finished. **The live site still shows v491**; only the owner deploys.
+
+**The way there, failures included:**
+- 20:24, suite on the merged tree: 910 of 915. One red was a REAL regression of thl492: «بَكَى كَثِيرًا», «نَامَ قَلِيلًا», «ضَحِكَ كَثِيرًا» got one verdict (ḥāl) where the books hold two. Neither the engineer nor the checker had run that check. Mended, two sentences added to the check. The other four were the tools' own: v371-R's switch was answered by the new second guard; three speed checks could not build the page of v491, because `tools/page_data.py` left files out.
+- 21:04, launch test against v491: two reds, REAL: on a slow line Games and Progress read names that were still in the second late file. A fresh measurement would have put 407 KB before the first card (limit 400). The limit stayed; the names went into the first late file, which grew from 574 to about 610 KB unpacked. Core 233 KB, before the first card 375 KB.
+- 22:12, whole suite on the stamped tree: 914 of 915; launch test: one red. Both were the checks' own: the contrast check loses the browser's whole storage at a reload of a file now and then (3 of 3 green alone), the hub check compared a page with stories to one without. Both made exact, green 2 of 2 and 3 of 3. **After these two mends of test files the whole suite was NOT run again here**; the page is the same as in that run. GitHub's run is the whole one.
+
+**Known and shipped so:** the full word card of the first tap is 2 to 3.5 s later than in v491 at 4x CPU (krt493 is to mend it); no hoca has read the «Neden» sentences.
+
+**Started: workflow `v493-second-wave`** (four engineers, then four checkers), worktrees /home/user/q-<tag>, scratch <tag>/:
+- krt493: the word card no longer covers the sentence;
+- ems493: the Emsile road goes on (commands, persons of mazi and muzari);
+- kit493: «İlk Kitabım»;
+- ses493: the place for one human voice (no recording exists), and the door's extra CPU.
+
+**Housekeeping:** the seven merged worktrees of v492 removed (branches stay). 4.7 GB of disk free.
+
+**The owner:** no message since 12:26 UTC. Waiting on him as before: the look, the lessons' decisions, `edu2_sonuc.zip`, a speaker, a hoca.
