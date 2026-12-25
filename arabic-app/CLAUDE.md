@@ -24834,15 +24834,18 @@ example in every cell, this word's cell marked and named in a sentence; on a pho
   («Emin değilim, bu yüzden söylenmedi: …»). `Matrix492.ROWS` is the table; `cell(row, case)` is what the sweep holds the sentences to.
 - A game's explanation carries the same sentences, with the governor. The sentence lab says them only for a word marked certain; for the others it names the open step and says what the typed ending alone proves.
   **So for a typed «نَصَرَ زَيْدٌ عَمْرًا» only the verb gets the whole chain today**: the lab does not mark زيد and عمرا certain, and this work did not touch its marks.
-- Six more plain terms (ma'mûl, munsarif, maksûr, mankûs, the sound feminine and the broken plural): 64 in all. No line, vowel or glossary was changed. Every sentence is ours: hoca onayı bekliyor.
+- `web_launch_test.js --only worn` runs that step alone. Six more plain terms (ma'mûl, munsarif, maksûr, mankûs, the sound feminine and the broken plural): 64 in all. No line, vowel or glossary was changed. Every sentence is ours: hoca onayı bekliyor.
 
-**Figures** (112,581 words). Before, the ladder: no step 2,309 · one 3,800 · two 6,029 · three or more 100,443. After: the whole chain 110,161 · shorter 2,314 · none 106. The open step, where one is open: the work 1,184, the shape 598,
-the governor 744 (most: built pronouns «في محل رفع» whose work the line does not name 899, tamyīz without a governor 189, muḍāriʿ with an unnamed governor 106).
-- No contradiction: 62,627 words meet their cell of the table; the exceptions were looked at one by one: 43 maqṣūr diptotes whose line writes an estimated fatḥa for the kasra (the cell shows the line's sign), and 12 lines that
+**Figures** (112,581 words). Before, the ladder: no step 2,309 · one 3,800 · two 6,029 · three or more 100,443. After: the whole chain 110,126 · shorter 2,350 · none 105. The open step, where one is open: the work 1,214, the shape 598,
+the governor 746 (most: built pronouns «في محل رفع» whose work the line does not name 899, tamyīz without a governor 189, muḍāriʿ with an unnamed governor 109).
+- No contradiction: 62,637 words meet their cell of the table; the exceptions were looked at one by one: 43 maqṣūr diptotes whose line writes an estimated fatḥa for the kasra (the cell shows the line's sign), and 12 lines that
   themselves name two states (a munādā «مرفوع … مبني في محل نصب», a clause «في محل جر» after a verb). Every cell of the table is met by a word of the shelf.
-- About 200 outputs were read as a strict teacher would, 12 and more a class; the faults found went back into the rules (إثبات, ذات, حياة taken for feminine plurals; «müfred» said of a plural; a jarr phrase with a place of its own;
-  an extra bāʾ; the hidden أن; five nouns with a pronoun). No hoca has read them.
-- The iʿrāb tab at 4× CPU, 60 taps: median 44.4 / 37.5 ms before, 39.1 after. Core code +14 B gzip, late code +29 KB before minifying; nothing more before the first card.
+- About 320 outputs were read as a strict teacher would, 12 and more a class; the faults found went back into the rules (إثبات, ذات, حياة taken for feminine plurals; «müfred» said of a plural; a jarr phrase with a place of its own;
+  an extra bāʾ; the hidden أن; five nouns with a pronoun). A last reading of 120 still found 9 faulty ones, in kinds the sweep could not see: a verb or a built noun behind its letters called «harf» (313 words), «جِدًّا» called maqṣūr (48), the unsaid أن
+  named as if written (218), أربع / غير / آخِر called diptotes, a place in nasb for a māḍī. All mended over the whole shelf; the check now holds three of these kinds. **More of this sort can be left.** No hoca has read them.
+- The iʿrāb tab at 4× CPU, 60 taps, in turns on a busy machine: median 38.7 / 32.5 ms before, 41.7 / 40.7 after (p90 60.8 / 53.1 → 61.2 / 57.8). **Some milliseconds slower**, 1–2 of them the sentences, the rest the layout of the
+  text that now stands open. Core code +14 B gzip; core 230 KB, all before the first card 480 KB, both as before: the style stood in the page at first and broke the 480, so it now comes with the first use (`Neden492.css`).
+- The card is longer: words in the iʿrāb tab of the 60-word gauge 115.0 → 164.3 (TR), 147.5 → 225.0 (EN); terms without a plain sentence 5 and 0 (`gauge491.js` counts the new sentences).
 
 **Faults of the shelf's own lines seen on the way (left as they are, for the hoca):** «يَقْتُلُونِ», «تَعَنَّتَ», «انْظُرُوا» (built on sukūn), «يَسْتَحِقُّوا», «يُسَمَّ», «رَأَوْا» / «وَآتَوُا» / «اهْتَدَوْا» with a hidden هو, «نُونَ التَّأْكِيدِ» called a sound plural, and
 25 lines that begin with a blank (al-usul-al-munifa, al-maqamat-birgivi).
