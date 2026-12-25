@@ -24430,7 +24430,7 @@ holds a pull request's paths against the WHOLE pull request, not against the new
 - **Before the row of one goes**: `[serial]` in the head commit's message, or the box `serial` of a run by hand, runs the old serial form beside the machines and compares verdict by verdict (`--compare A B`). It has NOT run yet: it needs a push.
 - Computed from run 16b0c9cf's own seconds: the longest machine 322 s of checks, the speed checks 631 s, the whole ~12–13 min. On the slowest runner seen (the 72-minute row) the speed checks alone would be ~14 min. Not measured.
 
-**A · here.** Two of the longest blocks are cut in two and one more (13 blocks). A block's memory grows while it runs, so a peak alone said too much: `blocks.json` now holds each block's `curve` (ten tenths), `--learn DIR` writes it, and a
+**A · here.** The three longest blocks are cut in two (13 blocks); each of the six halves ran alone on a page of its own (235 checks, 0 FAIL), «v336-Sh — the two incidental bugs» and «v330 — the ism fiʿl» with them. A block's memory grows while it runs, so a peak alone said too much: `blocks.json` now holds each block's `curve` (ten tenths), `--learn DIR` writes it, and a
 block starts when the curves of all that run stay under the limit. The limit follows the free memory (6,000–9,000 MB; `SMOKE_MEM` sets it). Learning the peaks alone would have made the suite SLOWER (simulated 3,486 s; the last whole run's blocks took 2,165 s, of which 970 s were waiting), because a block without a figure counted 1,500 MB
 while the runs really held more. With the curves the simulation says 2,330 s at 6,000 MB and 1,824 s at 7,900 MB; the real figure comes from the next whole run. An unknown argument no longer starts the suite. **`tools/shelf377.js` was ON in v490 without its proof** (80 uses); it runs only with `SMOKE_SHARE=1` now.
 
@@ -24440,7 +24440,9 @@ and `deploy_upload.sh` does it by itself with the files that lie on the host (`D
 - `sw.js`, `store()`: the old file from the offline cache + the delta → the new file; stored under the new name only when its sha256 is the one the build wrote down. The old file missing, no delta, a cut one, another file's, the host's own page, a browser without
   `DecompressionStream`: the whole file, as before. A file that only changed its form (`.b.` ↔ plain) is made from the other form without a request.
 - **Never change `patch491` without `delta.js`**: the tool cuts that very function out of the bundle's `sw.js` and puts every file together with it before it writes a delta.
-- Bytes of an update on the host (files + reader.html; `site_size.js`' model): v488 → v489 5,770,301 → 1,126,218 (nine packs were new); v489 → v490's tree 5,216,280 → 328,995 (172,011 of them reader.html).
+- Bytes of an update on the host (files + reader.html; `site_size.js`' model): v488 → v489 5,770,301 → 1,126,218 (nine packs were new); v489 → v490 with this change in it 5,217,602 → 420,576 (172,013 of them reader.html). v490 went out without it: the
+  first update that saves anything is the one to v491. In a real browser (this machine) every file so built had the build's sha256 and none was fetched whole, from v489 and from v490, in the plain and in the stored form.
+- **A browser looks for a new worker about ten seconds after a start, and every start puts that off** (seen in the server's log). Eight starts half a second apart never got the new build: the launch test waits 13 s from the third start on.
 - `sw_test.js` had stopped working when v490 added an icon to the install list, and nobody saw it: it reads the list from the worker now, runs in CI and in `local_gate.sh`, and has cases 11–19.
 
 **C · A metered line** (`BODY341.thin()`: data saver, mobile data, 2g/3g by what the browser says; Safari and Firefox say nothing = a normal line). The page brings the code, the story in hand and the next one (`Next380.of`), and of tables and packs only what the
@@ -24450,5 +24452,7 @@ the tables. An update on such a line brings the new form of what the device has,
 **C · Will the browser keep the data** (`Keep491`): `navigator.storage.persist()` once, after the first finished story, without a word; Settings says what was answered, beside the backup, with a button to ask again. Firefox would open its own question: there only the
 button asks. The mark `keep491-asked` has no `qissa-` in front, so a backup does not carry it to another device.
 
-**D · The stored Brotli form**: `web_launch_test.js --stored --prev DIR` (DIR.b beside it) has the step `ways`: the switch turned on and off on a live site, from the build before in both forms, on hosts that lose the label, pack twice or name it gzip. `DEPLOY_STORED`
-stays 0; the deploy job has a box `stored_form` for one try, `research/web-launch.md` 5a says how, for the owner.
+**D · The stored Brotli form**: `web_launch_test.js --stored --prev DIR` (DIR.b beside it) has the step `ways`: the switch turned on and off on a live site, from the build before in both forms, on hosts that lose the label, pack twice or name it gzip.
+The proof found three faults, all mended: (a) a stored script that arrived as noise was KEPT in the offline cache by the worker and by `Late374.keep`, so every later start met it again before it asked for the plain file; (b) turning the switch on fetched all 47 files
+again (8.8 MB) though the plain ones lay on the device: they are made from those now, 0 bytes; (c) on a host that labels the files gzip the first visit never ended: a preload the browser cannot unpack is not answered at all, so a host once seen to spoil the
+form is not asked for it again (`Pack375.noB` in `Late374.fetch`). `DEPLOY_STORED` stays 0; the deploy job has a box `stored_form` for one try, `research/web-launch.md` 5a says how, for the owner.
