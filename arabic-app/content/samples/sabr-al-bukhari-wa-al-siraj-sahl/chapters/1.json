@@ -4,8 +4,8 @@
   {
    "id": "s1",
    "translation": {
-    "en": "Al-Bukhārī was on a journey, and Muḥammad the copyist was with him in one room.",
-    "tr": "Buhârî bir yolculuktaydı; Verrâk Muhammed de onunla aynı odadaydı."
+    "en": "Al-Bukhārī was on a journey.",
+    "tr": "Buhârî bir yolculuktaydı."
    },
    "tokens": [
     {
@@ -76,77 +76,22 @@
       "en": "A noun after «فِي», in jarr.",
       "tr": "İsim, mecrûr."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "With him in one room was Muḥammad the copyist.",
+    "tr": "Verrâk Muhammed de onunla aynı odadaydı."
+   },
+   "tokens": [
     {
      "surface": {
-      "full": "وَكَانَ",
-      "smart": "وَكَانَ",
-      "bare": "وكان"
-     },
-     "lex": "kana",
-     "pos": "verb",
-     "grammar": [
-      "kana-wa-akhawatuha",
-      "hollow-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَكَانَ فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ بَعْدَهُ.",
-      "en": "The waw conjoins; an incomplete past verb, built on fatḥa; its noun follows.",
-      "tr": "«ve» + Nâkıs mâzî, fetha üzere mebnî; ismi sonra gelir."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "كَانَ",
-       "lex": "kana",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "مُحَمَّدٌ",
-      "smart": "مُحَمَّدٌ",
-      "bare": "محمد"
-     },
-     "lex": "muhammad",
-     "pos": "propn",
-     "grammar": [
-      "kana-wa-akhawatuha"
-     ],
-     "irab": {
-      "ar": "اسْمُ كَانَ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The noun of kāna, in raf'.",
-      "tr": "Kâne'nin ismi, merfû."
-     }
-    },
-    {
-     "surface": {
-      "full": "الْوَرَّاقُ",
-      "smart": "الْوَرَّاقُ",
-      "bare": "الوراق"
-     },
-     "lex": "warraq",
-     "pos": "noun",
-     "grammar": [
-      "naat-sifa"
-     ],
-     "irab": {
-      "ar": "نَعْتٌ لِـ«مُحَمَّدٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "An adjective (naʿt) «Muḥammad», in raf'.",
-      "tr": "Na't («Muhammed»), merfû."
-     }
-    },
-    {
-     "surface": {
-      "full": "مَعَهُ",
-      "smart": "مَعَهُ",
-      "bare": "معه"
+      "full": "وَمَعَهُ",
+      "smart": "وَمَعَهُ",
+      "bare": "ومعه"
      },
      "lex": "maa",
      "pos": "noun",
@@ -154,11 +99,16 @@
       "maful-fih"
      ],
      "irab": {
-      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْبُخَارِيِّ — مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرِ كَانَ.",
-      "en": "An adverbial (ẓarf), in nasb, annexed; the attached pronoun is in the seat of jarr, the second term (al-Bukhārī) — it hangs on an omitted predicate of كَانَ.",
-      "tr": "Zarf, mansûb, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (Buhârî) — mahzûf kâne haberine müteallik."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَعَ ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْبُخَارِيِّ — مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
+      "en": "The waw conjoins; an adverbial (ẓarf), in nasb, annexed; the attached pronoun is in the seat of jarr, the second term (al-Bukhārī) — it hangs on an omitted predicate placed first.",
+      "tr": "«ve» + Zarf, mansûb, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (Buhârî) — öne alınmış mahzûf habere müteallik."
      },
      "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
       {
        "form": "مَعَ",
        "lex": "maa",
@@ -183,9 +133,9 @@
       "huruf-jarr"
      ],
      "irab": {
-      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرِ كَانَ.",
-      "en": "A jarr letter; the phrase hangs on an omitted predicate of كَانَ.",
-      "tr": "Cer harfi; câr-mecrûr mahzûf kâne haberine müteallik."
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
+      "en": "A jarr letter; the phrase hangs on an omitted predicate placed first.",
+      "tr": "Cer harfi; câr-mecrûr öne alınmış mahzûf habere müteallik."
      }
     },
     {
@@ -220,16 +170,50 @@
       "ar": "نَعْتٌ لِـ«بَيْتٍ» مَجْرُورٌ بِالْكَسْرَةِ.",
       "en": "An adjective (naʿt) «a room», in jarr.",
       "tr": "Na't («oda»), mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُحَمَّدٌ",
+      "smart": "مُحَمَّدٌ",
+      "bare": "محمد"
+     },
+     "lex": "muhammad",
+     "pos": "propn",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The mubtadaʾ, placed after its khabar, in raf'.",
+      "tr": "Sonraya bırakılmış mübtedâ, merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْوَرَّاقُ",
+      "smart": "الْوَرَّاقُ",
+      "bare": "الوراق"
+     },
+     "lex": "warraq",
+     "pos": "noun",
+     "grammar": [
+      "naat-sifa"
+     ],
+     "irab": {
+      "ar": "نَعْتٌ لِـ«مُحَمَّدٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "An adjective (naʿt) «Muḥammad», in raf'.",
+      "tr": "Na't («Muhammed»), merfû."
      },
      "punctAfter": "."
     }
    ]
   },
   {
-   "id": "s2",
+   "id": "s3",
    "translation": {
-    "en": "In the night al-Bukhārī got up from his sleep and lit the lamp with his own hand.",
-    "tr": "Gece Buhârî uykusundan kalktı ve kandili kendi eliyle yaktı."
+    "en": "In the night al-Bukhārī got up from his sleep.",
+    "tr": "Gece Buhârî uykusundan kalktı."
    },
    "tokens": [
     {
@@ -358,8 +342,17 @@
        "pos": "pron"
       }
      ],
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "translation": {
+    "en": "He lit the lamp with his own hand.",
+    "tr": "Kandili kendi eliyle yaktı."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "وَأَسْرَجَ",
@@ -444,7 +437,7 @@
    ]
   },
   {
-   "id": "s3",
+   "id": "s5",
    "translation": {
     "en": "He took out some ḥadīths and put a mark on them.",
     "tr": "Hadisler çıkarıp üzerlerine bir işaret koydu."
@@ -578,10 +571,10 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s6",
    "translation": {
-    "en": "Then he laid down his head, and then he got up again.",
-    "tr": "Sonra başını yere koydu, sonra tekrar kalktı."
+    "en": "Then he laid down his head.",
+    "tr": "Sonra başını yere koydu."
    },
    "tokens": [
     {
@@ -647,8 +640,17 @@
        "pos": "pron"
       }
      ],
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "translation": {
+    "en": "Then he got up again!",
+    "tr": "Sonra tekrar kalktı!"
+   },
+   "tokens": [
     {
      "surface": {
       "full": "ثُمَّ",
@@ -717,12 +719,12 @@
       "en": "An adjective (naʿt) «a time», in nasb.",
       "tr": "Na't («kere»), mansûb."
      },
-     "punctAfter": "."
+     "punctAfter": "!"
     }
    ]
   },
   {
-   "id": "s5",
+   "id": "s8",
    "translation": {
     "en": "In one night he got up fifteen times, or up to twenty!",
     "tr": "Bir gecede on beş kere, hatta yirmi kereye kadar kalktı!"
@@ -918,7 +920,7 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s9",
    "translation": {
     "en": "At the end of the night he prayed, and he did not wake Muḥammad.",
     "tr": "Gecenin sonunda namaz kıldı; Muhammed'i de uyandırmadı."
@@ -1073,7 +1075,7 @@
    ]
   },
   {
-   "id": "s7",
+   "id": "s10",
    "translation": {
     "en": "Muḥammad said to him: You do all this alone, and you do not wake me!",
     "tr": "Muhammed ona dedi ki: Bütün bunları tek başına yapıyorsun, beni uyandırmıyorsun!"
@@ -1289,7 +1291,7 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s11",
    "translation": {
     "en": "Al-Bukhārī said: You are young; I do not like to spoil your sleep.",
     "tr": "Buhârî dedi ki: Sen gençsin; uykunu bozmayı istemem."

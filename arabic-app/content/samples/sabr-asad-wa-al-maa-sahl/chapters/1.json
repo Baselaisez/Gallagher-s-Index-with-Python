@@ -164,8 +164,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "He said: I am a stranger, my money is little and your students are many. What shall I do?",
-    "tr": "Dedi ki: Ben garibim, param az, talebelerin ise çok. Ne yapayım?"
+    "en": "He said: I am a stranger, and my money is little.",
+    "tr": "Dedi ki: Ben garibim, param da az."
    },
    "tokens": [
     {
@@ -273,8 +273,17 @@
       "en": "The khabar, in raf'.",
       "tr": "Haber, merfû."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "Your students are many. What shall I do?",
+    "tr": "Talebelerin çok. Ne yapayım?"
+   },
+   "tokens": [
     {
      "surface": {
       "full": "وَطُلَّابُكَ",
@@ -367,7 +376,7 @@
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "translation": {
     "en": "Muḥammad said: Hear with the people by day, and the night is for you alone.",
     "tr": "Muhammed dedi ki: Gündüz insanlarla birlikte dinle; gece ise yalnız senin."
@@ -588,28 +597,28 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s5",
    "translation": {
-    "en": "So Asad used to spend the night in Muḥammad's house.",
-    "tr": "Esed artık geceleri Muhammed'in evinde kalırdı."
+    "en": "So Asad spent the night in Muḥammad's house.",
+    "tr": "Esed de geceyi Muhammed'in evinde geçirdi."
    },
    "tokens": [
     {
      "surface": {
-      "full": "فَكَانَ",
-      "smart": "فَكَانَ",
-      "bare": "فكان"
+      "full": "فَبَاتَ",
+      "smart": "فَبَاتَ",
+      "bare": "فبات"
      },
-     "lex": "kana",
+     "lex": "bata",
      "pos": "verb",
      "grammar": [
-      "kana-wa-akhawatuha",
+      "thulathi-mujarrad-babs",
       "hollow-verbs"
      ],
      "irab": {
-      "ar": "الْفَاءُ عَاطِفَةٌ، وَكَانَ فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ بَعْدَهُ.",
-      "en": "The fa conjoins; an incomplete past verb, built on fatḥa; its noun follows.",
-      "tr": "«bunun üzerine» + Nâkıs mâzî, fetha üzere mebnî; ismi sonra gelir."
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَبَاتَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "The fa conjoins; a past verb built on fatḥa; its doer follows.",
+      "tr": "«bunun üzerine» + Fetha üzere mebnî mâzî; fâili sonra gelir."
      },
      "segments": [
       {
@@ -618,8 +627,8 @@
        "pos": "conj"
       },
       {
-       "form": "كَانَ",
-       "lex": "kana",
+       "form": "بَاتَ",
+       "lex": "bata",
        "pos": "verb"
       }
      ]
@@ -633,30 +642,12 @@
      "lex": "asad-furat",
      "pos": "propn",
      "grammar": [
-      "kana-wa-akhawatuha"
+      "fail"
      ],
      "irab": {
-      "ar": "اسْمُ كَانَ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The noun of kāna, in raf'.",
-      "tr": "Kâne'nin ismi, merfû."
-     }
-    },
-    {
-     "surface": {
-      "full": "يَبِيتُ",
-      "smart": "يَبِيتُ",
-      "bare": "يبيت"
-     },
-     "lex": "bata",
-     "pos": "verb",
-     "grammar": [
-      "thulathi-mujarrad-babs",
-      "hollow-verbs"
-     ],
-     "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى أَسَدٍ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ خَبَرُ «كَانَ».",
-      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (Asad); the clause fills the seat of nasb as the predicate of كَانَ.",
-      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (Esed); cümle kâne'nin haberi olarak mahallen mansûb."
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
      }
     },
     {
@@ -671,9 +662,9 @@
       "huruf-jarr"
      ],
      "irab": {
-      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَبِيتُ».",
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«بَاتَ».",
       "en": "A jarr letter; the phrase hangs on «spent the night».",
-      "tr": "Cer harfi; câr-mecrûr «يَبِيتُ» fiiline müteallik."
+      "tr": "Cer harfi; câr-mecrûr «بَاتَ» fiiline müteallik."
      }
     },
     {
@@ -714,7 +705,7 @@
    ]
   },
   {
-   "id": "s5",
+   "id": "s6",
    "translation": {
     "en": "In the night Muḥammad came down to him, and with him was a cup with water in it.",
     "tr": "Gece Muhammed onun yanına indi; yanında, içinde su olan bir kadeh vardı."
@@ -933,7 +924,7 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s7",
    "translation": {
     "en": "He read to him, and the night grew long.",
     "tr": "Ona okudu; gece de uzadıkça uzadı."
@@ -1050,7 +1041,7 @@
    ]
   },
   {
-   "id": "s7",
+   "id": "s8",
    "translation": {
     "en": "And Asad slept!",
     "tr": "Esed ise uyuyakaldı!"
@@ -1107,7 +1098,7 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s9",
    "translation": {
     "en": "So Muḥammad took some of the water with his hand and sprinkled it on Asad's face.",
     "tr": "Bunun üzerine Muhammed eliyle sudan aldı ve onu Esed'in yüzüne serpti."
@@ -1320,7 +1311,7 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s10",
    "translation": {
     "en": "And Asad woke up!",
     "tr": "Esed de uyandı!"
@@ -1376,7 +1367,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "translation": {
     "en": "This was their way until Asad had heard all that he wanted.",
     "tr": "Esed istediği her şeyi dinleyinceye kadar hâlleri hep böyleydi."

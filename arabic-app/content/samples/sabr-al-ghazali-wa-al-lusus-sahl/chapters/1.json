@@ -4,8 +4,8 @@
   {
    "id": "s1",
    "translation": {
-    "en": "Al-Ghazālī was on the road, and thieves came out to him.",
-    "tr": "Gazzâlî yoldaydı; karşısına hırsızlar çıktı."
+    "en": "Al-Ghazālī was on the road.",
+    "tr": "Gazzâlî yoldaydı."
    },
    "tokens": [
     {
@@ -76,8 +76,17 @@
       "en": "A noun after «فِي», in jarr.",
       "tr": "İsim, mecrûr."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "Thieves came out to him.",
+    "tr": "Karşısına hırsızlar çıktı."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "فَخَرَجَ",
@@ -159,7 +168,7 @@
    ]
   },
   {
-   "id": "s2",
+   "id": "s3",
    "translation": {
     "en": "They took all that was with him and went.",
     "tr": "Yanında ne varsa aldılar ve gittiler."
@@ -280,7 +289,7 @@
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "translation": {
     "en": "Al-Ghazālī walked behind them.",
     "tr": "Gazzâlî arkalarından yürüdü."
@@ -366,7 +375,7 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s5",
    "translation": {
     "en": "Their chief said: Go back, or you will die!",
     "tr": "Reisleri dedi ki: Geri dön, yoksa ölürsün!"
@@ -496,7 +505,7 @@
    ]
   },
   {
-   "id": "s5",
+   "id": "s6",
    "translation": {
     "en": "Al-Ghazālī said: I want my notes only!",
     "tr": "Gazzâlî dedi ki: Ben yalnız notlarımı istiyorum!"
@@ -606,7 +615,7 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s7",
    "translation": {
     "en": "The chief said: What are your notes?",
     "tr": "Reis dedi ki: Notların nedir?"
@@ -698,10 +707,10 @@
    ]
   },
   {
-   "id": "s7",
+   "id": "s8",
    "translation": {
-    "en": "He said: Writings in that bag. I travelled, I heard them and I wrote them.",
-    "tr": "Dedi ki: Şu torbadaki yazılar. Yolculuk ettim, onları dinledim ve yazdım."
+    "en": "He said: Writings in that bag.",
+    "tr": "Dedi ki: Şu torbadaki yazılar."
    },
    "tokens": [
     {
@@ -792,8 +801,17 @@
       "en": "A substitute (badal) for «that», in jarr.",
       "tr": "Bedel («tilke»), mecrûr."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "translation": {
+    "en": "I travelled, I heard them and I wrote them.",
+    "tr": "Yolculuk ettim, onları dinledim ve yazdım."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "سَافَرْتُ",
@@ -885,10 +903,10 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s10",
    "translation": {
-    "en": "The chief laughed and said: We took the writings from you, and you are left with no knowledge!",
-    "tr": "Reis güldü ve dedi ki: Yazıları senden aldık, sen de ilimsiz kaldın!"
+    "en": "The chief laughed.",
+    "tr": "Reis güldü."
    },
    "tokens": [
     {
@@ -935,13 +953,23 @@
       "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
       "en": "The doer (fāʿil), in raf'.",
       "tr": "Fâil, merfû."
-     }
-    },
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "translation": {
+    "en": "He said: We took the writings from you, and you are left with no knowledge!",
+    "tr": "Dedi ki: Yazıları senden aldık, sen de ilimsiz kaldın!"
+   },
+   "tokens": [
     {
      "surface": {
-      "full": "وَقَالَ",
-      "smart": "وَقَالَ",
-      "bare": "وقال"
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
      },
      "lex": "qala",
      "pos": "verb",
@@ -950,22 +978,10 @@
       "hollow-verbs"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَقَالَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى كَبِيرِهِمْ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
-      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the hidden «he» (their chief); what follows is what is said, in the seat of nasb.",
-      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (reisleri); sonrası mekūlü'l-kavl, mahallen mansûb."
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى كَبِيرِهِمْ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (their chief); what follows is what is said, in the seat of nasb.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (reisleri); sonrası mekūlü'l-kavl, mahallen mansûb."
      },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "قَالَ",
-       "lex": "qala",
-       "pos": "verb"
-      }
-     ],
      "punctAfter": ":"
     },
     {
@@ -1116,7 +1132,7 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s12",
    "translation": {
     "en": "Then he gave a man an order, and the man gave al-Ghazālī the bag.",
     "tr": "Sonra bir adama emretti; adam da Gazzâlî'ye torbayı verdi."
@@ -1245,7 +1261,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s13",
    "translation": {
     "en": "Al-Ghazālī said: This is a man God made to speak, to guide me.",
     "tr": "Gazzâlî dedi ki: Bu, Allah'ın bana yol göstermek için konuşturduğu bir adamdır."
@@ -1409,10 +1425,10 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s14",
    "translation": {
-    "en": "In his town, Ṭūs, he studied for three years and learned by heart all that he had written.",
-    "tr": "Memleketi Tûs'ta üç yıl okudu ve yazdıklarının hepsini ezberledi."
+    "en": "In his town, Ṭūs, he studied for three years.",
+    "tr": "Memleketi Tûs'ta üç yıl okudu."
    },
    "tokens": [
     {
@@ -1540,8 +1556,17 @@
       "en": "The second term of the iḍāfa, in jarr by the ya (treated as a sound masculine plural).",
       "tr": "Muzâfun ileyh, mecrûr (yâ ile; cem-i müzekker sâlime mülhak)."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "translation": {
+    "en": "He learned by heart all that he had written.",
+    "tr": "Yazdıklarının hepsini ezberledi."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "وَحَفِظَ",
@@ -1639,7 +1664,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s16",
    "translation": {
     "en": "After that no thief can take his knowledge from him!",
     "tr": "Bundan sonra hiçbir hırsız ilmini ondan alamaz!"

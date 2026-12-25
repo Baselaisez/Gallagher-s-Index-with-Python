@@ -203,45 +203,10 @@
   {
    "id": "s2",
    "translation": {
-    "en": "By day he went to the teachers, and at night he wrote.",
-    "tr": "Gündüzleri hocalara gider, geceleri yazardı."
+    "en": "By day he goes to the teachers, and at night he writes.",
+    "tr": "Gündüzleri hocalara gider, geceleri yazar."
    },
    "tokens": [
-    {
-     "surface": {
-      "full": "كَانَ",
-      "smart": "كَانَ",
-      "bare": "كان"
-     },
-     "lex": "kana",
-     "pos": "verb",
-     "grammar": [
-      "kana-wa-akhawatuha",
-      "hollow-verbs"
-     ],
-     "irab": {
-      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ.",
-      "en": "An incomplete past verb, built on fatḥa; its noun is the hidden «he» (Ibn Abī Ḥātim).",
-      "tr": "Nâkıs mâzî, fetha üzere mebnî; ismi gizli «hüve» (İbn Ebî Hâtim)."
-     }
-    },
-    {
-     "surface": {
-      "full": "يَذْهَبُ",
-      "smart": "يَذْهَبُ",
-      "bare": "يذهب"
-     },
-     "lex": "dhahaba",
-     "pos": "verb",
-     "grammar": [
-      "thulathi-mujarrad-babs"
-     ],
-     "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ خَبَرُ «كَانَ».",
-      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (Ibn Abī Ḥātim); the clause fills the seat of nasb as the predicate of كَانَ.",
-      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (İbn Ebî Hâtim); cümle kâne'nin haberi olarak mahallen mansûb."
-     }
-    },
     {
      "surface": {
       "full": "فِي",
@@ -255,7 +220,7 @@
      ],
      "irab": {
       "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَذْهَبُ».",
-      "en": "A jarr letter; the phrase hangs on «went».",
+      "en": "A jarr letter; the phrase hangs on «goes».",
       "tr": "Cer harfi; câr-mecrûr «يَذْهَبُ» fiiline müteallik."
      }
     },
@@ -278,6 +243,23 @@
     },
     {
      "surface": {
+      "full": "يَذْهَبُ",
+      "smart": "يَذْهَبُ",
+      "bare": "يذهب"
+     },
+     "lex": "dhahaba",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (Ibn Abī Ḥātim).",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (İbn Ebî Hâtim)."
+     }
+    },
+    {
+     "surface": {
       "full": "إِلَى",
       "smart": "إِلَى",
       "bare": "إلى"
@@ -289,7 +271,7 @@
      ],
      "irab": {
       "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَذْهَبُ».",
-      "en": "A jarr letter; the phrase hangs on «went».",
+      "en": "A jarr letter; the phrase hangs on «goes».",
       "tr": "Cer harfi; câr-mecrûr «يَذْهَبُ» fiiline müteallik."
      }
     },
@@ -313,19 +295,19 @@
     },
     {
      "surface": {
-      "full": "وَيَكْتُبُ",
-      "smart": "وَيَكْتُبُ",
-      "bare": "ويكتب"
+      "full": "وَفِي",
+      "smart": "وَفِي",
+      "bare": "وفي"
      },
-     "lex": "kataba",
-     "pos": "verb",
+     "lex": "fi",
+     "pos": "prep",
      "grammar": [
-      "thulathi-mujarrad-babs"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيَكْتُبُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ.",
-      "en": "The waw conjoins; a present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (Ibn Abī Ḥātim).",
-      "tr": "«ve» + Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (İbn Ebî Hâtim)."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَفِي حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَكْتُبُ».",
+      "en": "The waw conjoins; a jarr letter; the phrase hangs on «writes».",
+      "tr": "«ve» + Cer harfi; câr-mecrûr «يَكْتُبُ» fiiline müteallik."
      },
      "segments": [
       {
@@ -334,28 +316,11 @@
        "pos": "conj"
       },
       {
-       "form": "يَكْتُبُ",
-       "lex": "kataba",
-       "pos": "verb"
+       "form": "فِي",
+       "lex": "fi",
+       "pos": "prep"
       }
      ]
-    },
-    {
-     "surface": {
-      "full": "فِي",
-      "smart": "فِي",
-      "bare": "في"
-     },
-     "lex": "fi",
-     "pos": "prep",
-     "grammar": [
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَكْتُبُ».",
-      "en": "A jarr letter; the phrase hangs on «wrote».",
-      "tr": "Cer harfi; câr-mecrûr «يَكْتُبُ» fiiline müteallik."
-     }
     },
     {
      "surface": {
@@ -372,6 +337,23 @@
       "ar": "اسْمٌ مَجْرُورٌ بِـ«فِي» وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ.",
       "en": "A noun after «فِي», in jarr.",
       "tr": "İsim, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَكْتُبُ",
+      "smart": "يَكْتُبُ",
+      "bare": "يكتب"
+     },
+     "lex": "kataba",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (Ibn Abī Ḥātim).",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (İbn Ebî Hâtim)."
      },
      "punctAfter": "."
     }
@@ -707,8 +689,8 @@
   {
    "id": "s5",
    "translation": {
-    "en": "On the way he saw a fish; he liked it and bought it.",
-    "tr": "Yolda bir balık gördü; beğendi ve satın aldı."
+    "en": "On the way he saw a fish.",
+    "tr": "Yolda bir balık gördü."
    },
    "tokens": [
     {
@@ -792,8 +774,17 @@
       "en": "The object, in nasb.",
       "tr": "Mef'ûlün bih, mansûb."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "translation": {
+    "en": "He liked it, so he bought it.",
+    "tr": "Onu beğendi ve satın aldı."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "فَأَعْجَبَتْهُ",
@@ -869,7 +860,7 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s7",
    "translation": {
     "en": "Then he went back to the house, and the time of the lesson came.",
     "tr": "Sonra eve döndü; dersin vakti geldi."
@@ -1013,7 +1004,7 @@
    ]
   },
   {
-   "id": "s7",
+   "id": "s8",
    "translation": {
     "en": "So he left the fish and went to the lesson.",
     "tr": "Bunun üzerine balığı bıraktı ve derse gitti."
@@ -1133,10 +1124,10 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s9",
    "translation": {
-    "en": "Three days passed, and he had no time to cook.",
-    "tr": "Üç gün geçti; pişirmeye vakti olmadı."
+    "en": "Three days passed, and he found no time to cook.",
+    "tr": "Üç gün geçti; pişirmeye vakit bulamadı."
    },
    "tokens": [
     {
@@ -1235,66 +1226,37 @@
     },
     {
      "surface": {
-      "full": "كَانَ",
-      "smart": "كَانَ",
-      "bare": "كان"
+      "full": "وَجَدَ",
+      "smart": "وَجَدَ",
+      "bare": "وجد"
      },
-     "lex": "kana",
+     "lex": "wajada",
      "pos": "verb",
      "grammar": [
-      "kana-wa-akhawatuha",
-      "hollow-verbs"
+      "thulathi-mujarrad-babs",
+      "mithal-verbs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ بَعْدَهُ.",
-      "en": "An incomplete past verb, built on fatḥa; its noun follows.",
-      "tr": "Nâkıs mâzî, fetha üzere mebnî; ismi sonra gelir."
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (Ibn Abī Ḥātim).",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (İbn Ebî Hâtim)."
      }
     },
     {
      "surface": {
-      "full": "عِنْدَهُ",
-      "smart": "عِنْدَهُ",
-      "bare": "عنده"
-     },
-     "lex": "inda",
-     "pos": "noun",
-     "grammar": [
-      "maful-fih"
-     ],
-     "irab": {
-      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى ابْنِ أَبِي حَاتِمٍ — مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرِ كَانَ مُقَدَّمٍ.",
-      "en": "An adverbial (ẓarf), in nasb, annexed; the attached pronoun is in the seat of jarr, the second term (Ibn Abī Ḥātim) — it hangs on an omitted predicate of كَانَ placed first.",
-      "tr": "Zarf, mansûb, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (İbn Ebî Hâtim) — öne alınmış mahzûf kâne haberine müteallik."
-     },
-     "segments": [
-      {
-       "form": "عِنْدَ",
-       "lex": "inda",
-       "pos": "noun"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَقْتٌ",
-      "smart": "وَقْتٌ",
-      "bare": "وقت"
+      "full": "وَقْتًا",
+      "smart": "وَقْتًا",
+      "bare": "وقتا"
      },
      "lex": "waqt",
      "pos": "noun",
      "grammar": [
-      "kana-wa-akhawatuha"
+      "maful-bihi"
      ],
      "irab": {
-      "ar": "اسْمُ كَانَ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The noun of kāna, in raf'.",
-      "tr": "Kâne'nin ismi, merfû."
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The object, in nasb.",
+      "tr": "Mef'ûlün bih, mansûb."
      }
     },
     {
@@ -1309,9 +1271,9 @@
       "huruf-jarr"
      ],
      "irab": {
-      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَالطَّبْخِ مَجْرُورٌ بِالْكَسْرَةِ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ نَعْتٍ لِـ«وَقْتٌ».",
-      "en": "The lam is a jarr letter; a noun, in jarr; the phrase hangs on an omitted adjective of «وَقْتٌ».",
-      "tr": "Lâm cer harfi; İsim, mecrûr; câr-mecrûr «وَقْتٌ» kelimesinin mahzûf na'tına müteallik."
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَالطَّبْخِ مَجْرُورٌ بِالْكَسْرَةِ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ نَعْتٍ لِـ«وَقْتًا».",
+      "en": "The lam is a jarr letter; a noun, in jarr; the phrase hangs on an omitted adjective of «وَقْتًا».",
+      "tr": "Lâm cer harfi; İsim, mecrûr; câr-mecrûr «وَقْتًا» kelimesinin mahzûf na'tına müteallik."
      },
      "segments": [
       {
@@ -1330,7 +1292,7 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s10",
    "translation": {
     "en": "The fish was about to go bad, so he ate it raw!",
     "tr": "Balık neredeyse bozuluyordu; onu çiğ yedi!"
@@ -1459,7 +1421,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "translation": {
     "en": "Then he said: Knowledge cannot be had with the body at rest.",
     "tr": "Sonra dedi ki: İlim, beden rahatlığıyla elde edilmez."

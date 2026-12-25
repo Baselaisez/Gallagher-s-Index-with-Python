@@ -134,8 +134,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "He had one dirham, and he needed ink, paper and bread!",
-    "tr": "Bir tek dirhemi vardı; mürekkebe, kâğıda ve ekmeğe ihtiyacı vardı!"
+    "en": "He had one dirham.",
+    "tr": "Bir tek dirhemi vardı."
    },
    "tokens": [
     {
@@ -230,43 +230,22 @@
       "en": "An adjective (naʿt) «a dirham», in raf'.",
       "tr": "Na't («dirhem»), merfû."
      },
-     "punctAfter": "،"
-    },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "He wanted ink, paper and bread!",
+    "tr": "Mürekkep, kâğıt ve ekmek istiyordu!"
+   },
+   "tokens": [
     {
      "surface": {
-      "full": "وَكَانَ",
-      "smart": "وَكَانَ",
-      "bare": "وكان"
-     },
-     "lex": "kana",
-     "pos": "verb",
-     "grammar": [
-      "kana-wa-akhawatuha",
-      "hollow-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَكَانَ فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ طَاهِرٍ.",
-      "en": "The waw conjoins; an incomplete past verb, built on fatḥa; its noun is the hidden «he» (Ibn Ṭāhir).",
-      "tr": "«ve» + Nâkıs mâzî, fetha üzere mebnî; ismi gizli «hüve» (İbn Tâhir)."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "كَانَ",
-       "lex": "kana",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "يُرِيدُ",
-      "smart": "يُرِيدُ",
-      "bare": "يريد"
+      "full": "وَأَرَادَ",
+      "smart": "وَأَرَادَ",
+      "bare": "وأراد"
      },
      "lex": "arada",
      "pos": "verb",
@@ -275,10 +254,22 @@
       "hollow-verbs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ طَاهِرٍ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ خَبَرُ «كَانَ».",
-      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (Ibn Ṭāhir); the clause fills the seat of nasb as the predicate of كَانَ.",
-      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (İbn Tâhir); cümle kâne'nin haberi olarak mahallen mansûb."
-     }
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَرَادَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ طَاهِرٍ.",
+      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the hidden «he» (Ibn Ṭāhir).",
+      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (İbn Tâhir)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "أَرَادَ",
+       "lex": "arada",
+       "pos": "verb"
+      }
+     ]
     },
     {
      "surface": {
@@ -359,7 +350,7 @@
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "translation": {
     "en": "Three days passed, and he ate nothing.",
     "tr": "Üç gün geçti, hiçbir şey yemedi."
@@ -499,7 +490,7 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s5",
    "translation": {
     "en": "On the fourth day he put the dirham in his mouth and went out to buy bread.",
     "tr": "Dördüncü gün dirhemi ağzına koydu ve ekmek almaya çıktı."
@@ -731,7 +722,7 @@
    ]
   },
   {
-   "id": "s5",
+   "id": "s6",
    "translation": {
     "en": "And he swallowed the dirham!",
     "tr": "Ve dirhemi yutuverdi!"
@@ -787,10 +778,10 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s7",
    "translation": {
-    "en": "He laughed. A friend saw him and said: Why are you laughing?",
-    "tr": "Güldü. Bir arkadaşı onu gördü ve «Niçin gülüyorsun?» dedi."
+    "en": "And he laughed.",
+    "tr": "Ve güldü."
    },
    "tokens": [
     {
@@ -822,7 +813,16 @@
       }
      ],
      "punctAfter": "."
-    },
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "translation": {
+    "en": "A friend saw him and said: Why are you laughing?",
+    "tr": "Bir arkadaşı onu gördü ve «Niçin gülüyorsun?» dedi."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "وَرَآهُ",
@@ -947,7 +947,7 @@
    ]
   },
   {
-   "id": "s7",
+   "id": "s9",
    "translation": {
     "en": "He said: Nothing bad. And he did not tell him, but in the end he told him.",
     "tr": "«Hayırdır» dedi, ona anlatmadı; ama sonunda anlattı."
@@ -1102,7 +1102,7 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s10",
    "translation": {
     "en": "So his friend took him to his house, and he ate.",
     "tr": "Bunun üzerine arkadaşı onu evine götürdü; İbn Tâhir de yedi."
@@ -1277,7 +1277,7 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s11",
    "translation": {
     "en": "Then they went out to the prayer, and the governor's agent met them.",
     "tr": "Sonra namaza çıktılar; valinin vekili onlara rastladı."
@@ -1425,10 +1425,10 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s12",
    "translation": {
-    "en": "The agent said: Where is Ibn Ṭāhir? His friend said: This is he.",
-    "tr": "Vekil «İbn Tâhir nerede?» dedi. Arkadaşı «İşte bu» dedi."
+    "en": "The agent said: Where is Ibn Ṭāhir?",
+    "tr": "Vekil «İbn Tâhir nerede?» dedi."
    },
    "tokens": [
     {
@@ -1519,7 +1519,16 @@
       "tr": "Muzâfun ileyh, mecrûr."
      },
      "punctAfter": "؟"
-    },
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "translation": {
+    "en": "His friend said: This is he.",
+    "tr": "Arkadaşı «İşte bu» dedi."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "قَالَ",
@@ -1607,7 +1616,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s14",
    "translation": {
     "en": "The agent said: The governor gives him ten dirhams every day, and I have forgotten for a month!",
     "tr": "Vekil dedi ki: Vali ona her gün on dirhem veriyor; ben ise bir aydır unuttum!"
@@ -1821,7 +1830,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s15",
    "translation": {
     "en": "So his friend took three hundred dirhams for him.",
     "tr": "Böylece arkadaşı onun için üç yüz dirhem aldı."
