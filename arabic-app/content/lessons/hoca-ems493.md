@@ -120,10 +120,10 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (kalila-01-al-sawt, bölüm 1, s9): Kelîle kardeşine bir şeyi yasaklıyor. O kelimeye dokun.  
 قَالَ كَلِيلَةُ: لَا تَدْخُلْ يَا أَخِي!  
 Kelîle dedi ki: Girme kardeşim!  
-Cevap: لَا ya da تَدْخُلْ. لَا تَدْخُلْ girme: başta تَـ, sonda sükûn.
+Cevap: لَا · تَدْخُلْ. لَا تَدْخُلْ girme: başta تَـ, sonda sükûn.
 
 **Hocana söyle**: اُنْصُرْ، لَا تَنْصُرْ. Sonra: اِفْتَحْ، لَا تَفْتَحْ.  
-**Kitaplardaki adları**: الْأَمْرُ الْحَاضِرُ (emr-i hâzır: karşındakine emir) · النَّهْيُ الْحَاضِرُ (nehy-i hâzır: karşındakine yasak)
+**Kitaplardaki adları**: أَمْرُ الْحَاضِرِ (emr-i hâzır: karşındakine emir) · نَهْيُ الْحَاضِرِ (nehy-i hâzır: karşındakine yasak)
 
 Hocanın notu: ……………………………………………………
 
@@ -177,7 +177,7 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (jumal-al-tadrib, bölüm 5, s6): Karşındakine bir yasak. O kelimeye dokun.  
 لَا تَكْتُبْ عَلَى الْجِدَارِ.  
 Duvara yazma.  
-Cevap: لَا ya da تَكْتُبْ. لَا تَكْتُبْ yazma.
+Cevap: لَا · تَكْتُبْ. لَا تَكْتُبْ yazma.
 
 **Hocana söyle**: On dört sözü نَصَرَ ile baştan sona söyle.  
 **Kitaplardaki adları**: الْأَمْثِلَةُ الْمُخْتَلِفَةُ (Emsile-i Muhtelife: bir fiilin ayrı ayrı şekilleri. Bu on dört söz onun ilk satırlarının sırasıdır.)
@@ -203,7 +203,7 @@ Hocanın notu: ……………………………………………………
 - وَفِي مَكَانِ الْحَجَرِ زَهْرَةٌ صَغِيرَةٌ!  
   Taşın yerinde küçük bir çiçek vardı!
 
-**Kaide**: نَصَرَ tek kişi içindir. İki kişi yapınca sona uzun «â» gelir: نَصَرَا. İkiden çok kişi yapınca uzun «û»: نَصَرُوا. Sondaki elif okunmaz.  
+**Kaide**: نَصَرَ tek kişi içindir. İki kişi yapınca sona uzun «â» gelir: نَصَرَا. İkiden çok kişi yapınca uzun «û»: نَصَرُوا; bunun sonundaki elif okunmaz.  
 Örnek: هُوَ · نَصَرَ · هُمَا · نَصَرَا · هُمْ · نَصَرُوا
 
 **Söyletilen**:
@@ -236,7 +236,7 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (kalila-09-al-qurud-wa-al-nur, bölüm 1, s7): Bunu maymunlar yaptı; ikiden çoklar. Kelimeye dokun.  
 مَا سَمِعُوا النَّصِيحَةَ، وَنَفَخُوا مَرَّةً ثَانِيَةً.  
 Öğüdü dinlemediler ve ikinci bir kez üflediler.  
-Cevap: سَمِعُوا ya da وَنَفَخُوا. سَمِعُوا işittiler, نَفَخُوا üflediler: sonda uzun «û».
+Cevap: سَمِعُوا · وَنَفَخُوا. سَمِعُوا işittiler, نَفَخُوا üflediler: sonda uzun «û».
 
 **Hocana söyle**: هُوَ نَصَرَ، هُمَا نَصَرَا، هُمْ نَصَرُوا.  
 **Kitaplardaki adları**: الْغَائِبُ (gâib: orada olmayan; «o» ve «onlar») · الْمُثَنَّى (tesniye: iki kişi) · الْجَمْعُ (cemi: ikiden çok)
@@ -456,7 +456,7 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (kalila-05-al-samakat-al-thalath, bölüm 1, s9): Aslan kendini anlatıyor: «ben». O kelimeye dokun.  
 قَالَ الْأَسَدُ: فَهِمْتُ. الثَّوْرُ صَدِيقِي!  
 Aslan dedi ki: Anladım. Öküz benim dostumdur!  
-Cevap: فَهِمْتُ.. فَهِمْتُ anladım: sondaki ت ötreli.
+Cevap: فَهِمْتُ. فَهِمْتُ anladım: sondaki ت ötreli.
 
 **Hocana söyle**: On dört şahsı نَصَرَ ile baştan sona söyle. نَصَرْتُمَا iki kere geçer.  
 **Kitaplardaki adları**: الْمُتَكَلِّمُ (mütekellim: konuşan; «ben» ve «biz») · الْأَمْثِلَةُ الْمُطَّرِدَةُ (Emsile-i Muttaride: bir şeklin bütün şahısları sırayla)
@@ -511,7 +511,7 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (salih-wa-al-naqa, bölüm 2, s9): İnsanlar ikiden çok. Başı يَـ, sonu ـُونَ olan bir kelimeye dokun.  
 وَكَانَ النَّاسُ يَنْظُرُونَ إِلَيْهَا وَيَعْجَبُونَ.  
 İnsanlar ona bakıp hayret ederlerdi.  
-Cevap: يَنْظُرُونَ ya da وَيَعْجَبُونَ.. يَنْظُرُونَ bakarlar, يَعْجَبُونَ şaşarlar. İkisi de olur.
+Cevap: يَنْظُرُونَ · وَيَعْجَبُونَ. يَنْظُرُونَ bakarlar, يَعْجَبُونَ şaşarlar. İkisi de olur.
 
 **Hocana söyle**: هُوَ يَنْصُرُ، هُمَا يَنْصُرَانِ، هُمْ يَنْصُرُونَ.  
 **Kitaplardaki adları**: الْمُضَارِعُ (fiil-i muzâri: şimdi ya da sonra)
@@ -727,7 +727,7 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (sahl-al-ijl-wa-al-jarra, bölüm 1, s4): Muallim kendini anlatıyor: «ben». O kelimeye dokun.  
 جَاءَ الْمُعَلِّمُ، وَقَالَ: أَنَا أَعْرِفُ!  
 Muallim geldi ve dedi ki: Ben bilirim!  
-Cevap: أَعْرِفُ!. أَعْرِفُ bilirim: başta أَ.
+Cevap: أَعْرِفُ. أَعْرِفُ bilirim: başta أَ.
 
 **Hocana söyle**: On dört şahsı يَنْصُرُ ile baştan sona söyle.  
 **Kitaplardaki adları**: الْمُتَكَلِّمُ (mütekellim: konuşan; «ben» ve «biz»)

@@ -50,7 +50,7 @@ def main():
         o += [f"- {w['tr']}  \n  {' · '.join(map(form, w['ar']))}" for w in s["worked"]]
         if s.get("table"): o += ["", "**Cetvel**: " + " · ".join(s["table"]["rows"])]
         o += ["", "**Sorular**:"] + [question(i + 1, q) for i, q in enumerate(s["qs"])]
-        f = s["find"]; o += ["", f"**Hikâyede bul** ({f['st']}, bölüm {f['ch']}, {f['id']}): {f['ask']['tr']}  ", f"{' '.join(w[0] for w in f['w'])}  ", f"{f['tr']}  ", f"Cevap: {' ya da '.join(f['w'][i][0] for i in f['ok'])}. {f['tell']['tr']}"]
+        f = s["find"]; o += ["", f"**Hikâyede bul** ({f['st']}, bölüm {f['ch']}, {f['id']}): {f['ask']['tr']}  ", f"{' '.join(w[0] for w in f['w'])}  ", f"{f['tr']}  ", f"Cevap: {' · '.join(f['w'][i][0].rstrip('.!؟،:') for i in f['ok'])}. {f['tell']['tr']}"]
         o += ["", f"**Hocana söyle**: {s['say']['tr']}  ", "**Kitaplardaki adları**: " + " · ".join(f"{t['ar']} ({t['tr']})" for t in s["terms"]), "", "Hocanın notu: ……………………………………………………", ""]
     p = ROOT / "content/lessons/hoca-ems493.md"; p.parent.mkdir(exist_ok=True); p.write_text("\n".join(o), encoding="utf-8"); print(p, len(o), "lines")
 

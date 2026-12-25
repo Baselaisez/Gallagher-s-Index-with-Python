@@ -42,7 +42,7 @@ sit("e7", 3, "Yardım et, yardım etme", "Help, do not help", (Y, 2, "s1", "s5")
      g2f("سمع", "emr", ["liya", "mazi"], True),
      g2f("شرب", "nahy", ["laya", "emr"], True)],
     [f2g("جلس", "liya", ["mazi", "la"]), g2f("فتح", "laya", ["la", "lan"])],
-    [term("الْأَمْرُ الْحَاضِرُ", "emr-i hâzır: karşındakine emir", "a command to the one before you (al-amr al-ḥāḍir)"), term("النَّهْيُ الْحَاضِرُ", "nehy-i hâzır: karşındakine yasak", "a ban to the one before you (al-nahy al-ḥāḍir)")],
+    [term("أَمْرُ الْحَاضِرِ", "emr-i hâzır: karşındakine emir", "a command to the one before you (al-amr al-ḥāḍir)"), term("نَهْيُ الْحَاضِرِ", "nehy-i hâzır: karşındakine yasak", "a ban to the one before you (al-nahy al-ḥāḍir)")],
     ("Yarın üç günün on dört kelimesi bir arada.", "Tomorrow the fourteen words of three days stand together."),
     ("اُنْصُرْ، لَا تَنْصُرْ. Sonra: اِفْتَحْ، لَا تَفْتَحْ.", "اُنْصُرْ، لَا تَنْصُرْ. Then: اِفْتَحْ، لَا تَفْتَحْ.")),
 
@@ -70,8 +70,8 @@ def six(ks, more=()): return tells("Sıra: " + "، ".join(L.PRO[int(k[1:])] for 
 
 PERSONS = [
 sit("m1", 8, "Bir kişi, iki kişi, çok kişi", "One, two, many", (T, 1, "s1", "s7"),
-    ("نَصَرَ tek kişi içindir. İki kişi yapınca sona uzun «â» gelir: نَصَرَا. İkiden çok kişi yapınca uzun «û»: نَصَرُوا. Sondaki elif okunmaz.",
-     "نَصَرَ is for one. When two do it, a long «ā» comes at the end: نَصَرَا. When more than two do it, a long «ū»: نَصَرُوا. The last alif is not read.", rows("نصر", "m0", "m1", "m2")),
+    ("نَصَرَ tek kişi içindir. İki kişi yapınca sona uzun «â» gelir: نَصَرَا. İkiden çok kişi yapınca uzun «û»: نَصَرُوا; bunun sonundaki elif okunmaz.",
+     "نَصَرَ is for one. When two do it, a long «ā» comes at the end: نَصَرَا. When more than two do it, a long «ū»: نَصَرُوا; its last alif is not read.", rows("نصر", "m0", "m1", "m2")),
     [("جَلَسَ oturdu. Üç kere oku. Sonra kapat ve söyle.", "جَلَسَ he sat. Read it three times. Then cover and say it.", row("جلس", "m0", "m1", "m2"), cover),
      ("Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.", "Now with فَتَحَ. Say the last word first, then uncover it.", row("فتح", "m0", "m1", "m2"), {"gap": 2})],
     [fill("جلس", "m2", ["m0", "m1"], (T, 1, "s6"), 4, "Taş yerinden çıktı, bütün arkadaşlar oturdu. Boş yere hangisi gelir?", "The stone left its place, and all the friends sat down. Which one goes in the gap?"),
