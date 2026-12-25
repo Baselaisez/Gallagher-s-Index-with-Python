@@ -162,12 +162,6 @@
         "want": "أَزَيْدٌ",
         "got": "أَزِيدُ",
         "rule": "raf"
-       },
-       {
-        "i": 1,
-        "want": "قَائِمٌ",
-        "got": "قائمًا",
-        "rule": "maful"
        }
       ]
      }
@@ -506,7 +500,14 @@
         "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
        }
       ],
-      "officesVowelled": [],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "عَرَقًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَفْعُولٌ بِهِ لِـ«تَصَبَّبَ»."
+       }
+      ],
       "endings": [
        {
         "i": 0,
@@ -543,7 +544,14 @@
         "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
        }
       ],
-      "officesVowelled": [],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "شَحْمًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَفْعُولٌ بِهِ لِـ«تَفَقَّأَ»."
+       }
+      ],
       "endings": [
        {
         "i": 0,
@@ -618,7 +626,7 @@
         "i": 3,
         "w": "أَبًا",
         "want": "تمييز",
-        "got": "اسْمٌ، مَنْصُوبٌ، مَفْعُولٌ بِهِ."
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْأَلِفُ نِيَابَةً عَنِ الْفَتْحَةِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مَفْعُولٌ بِهِ."
        }
       ],
       "officesVowelled": [],
@@ -758,14 +766,7 @@
        }
       ],
       "officesVowelled": [],
-      "endings": [
-       {
-        "i": 2,
-        "want": "أَجْمَعِينَ",
-        "got": "أجمعَيْنِ",
-        "rule": "maful"
-       }
-      ]
+      "endings": []
      }
     }
    ]
@@ -958,14 +959,7 @@
         "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
        }
       ],
-      "endings": [
-       {
-        "i": 2,
-        "want": "وَزَيْدٌ",
-        "got": "وزيدًا",
-        "rule": "maful"
-       }
-      ]
+      "endings": []
      }
     },
     {
@@ -1135,14 +1129,7 @@
       }
      ],
      "engine": {
-      "offices": [
-       {
-        "i": 2,
-        "w": "أَخُوكَ",
-        "want": "بدل",
-        "got": "اسْمٌ، مُبْتَدَأٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
-       }
-      ],
+      "offices": [],
       "officesVowelled": [],
       "endings": []
      }
@@ -1332,7 +1319,7 @@
         "i": 2,
         "w": "أَبُوهُ",
         "want": "فاعل",
-        "got": "اسْمٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ، وَخَبَرُهُ «قائم» مُقَدَّمٌ."
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ نِيَابَةً عَنِ الضَّمَّةِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ، وَخَبَرُهُ «قائم» مُقَدَّمٌ."
        }
       ],
       "officesVowelled": [],
@@ -1391,14 +1378,7 @@
      "engine": {
       "offices": [],
       "officesVowelled": [],
-      "endings": [
-       {
-        "i": 1,
-        "want": "الزَّيْدَانِ",
-        "got": "الزيدانُ",
-        "rule": "fail"
-       }
-      ]
+      "endings": []
      }
     },
     {
@@ -1415,14 +1395,7 @@
      "engine": {
       "offices": [],
       "officesVowelled": [],
-      "endings": [
-       {
-        "i": 1,
-        "want": "الزَّيْدُونَ",
-        "got": "الزيدونُ",
-        "rule": "fail"
-       }
-      ]
+      "endings": []
      }
     },
     {
@@ -2665,14 +2638,7 @@
      "engine": {
       "offices": [],
       "officesVowelled": [],
-      "endings": [
-       {
-        "i": 0,
-        "want": "الزَّيْدَانِ",
-        "got": "الزيدانُ",
-        "rule": "mubtada"
-       }
-      ]
+      "endings": []
      }
     },
     {
@@ -2694,14 +2660,7 @@
      "engine": {
       "offices": [],
       "officesVowelled": [],
-      "endings": [
-       {
-        "i": 0,
-        "want": "الزَّيْدُونَ",
-        "got": "الزيدونُ",
-        "rule": "mubtada"
-       }
-      ]
+      "endings": []
      }
     },
     {
@@ -2848,14 +2807,7 @@
       }
      ],
      "engine": {
-      "offices": [
-       {
-        "i": 2,
-        "w": "عَاقِلٌ",
-        "want": "خبر",
-        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
-       }
-      ],
+      "offices": [],
       "officesVowelled": [],
       "endings": []
      }
@@ -4103,14 +4055,7 @@
   {
    "note": "afal-al-madh-wal-dhamm-fil-kafiya",
    "s": "حَبَّذَا الزَّيْدَانِ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "الزَّيْدَانِ",
-     "got": "الزيدانُ",
-     "rule": "fail"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "afal-al-muqaraba-fil-kafiya",
@@ -4189,14 +4134,7 @@
   {
    "note": "al-atf-bil-huruf-wa-ahkamuh",
    "s": "ضَرَبْتُ أَنَا وَزَيْدٌ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "وَزَيْدٌ",
-     "got": "وزيدًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-atf-bil-huruf-wa-ahkamuh",
@@ -4206,14 +4144,7 @@
   {
    "note": "al-atf-bil-huruf-wa-ahkamuh",
    "s": "ضَرَبَ زَيْدٌ عَمْرًا وَبَكْرٌ خَالِدًا",
-   "engine": [
-    {
-     "i": 3,
-     "want": "وَبَكْرٌ",
-     "got": "وبكرًا",
-     "rule": "atf"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
@@ -4303,14 +4234,7 @@
   {
    "note": "al-fail-al-muzhar-wa-tanith-amilih",
    "s": "ضَرَبَ الزَّيْدُونَ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "الزَّيْدُونَ",
-     "got": "الزيدونُ",
-     "rule": "fail"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-fail-al-muzhar-wa-tanith-amilih",
@@ -4321,12 +4245,6 @@
      "want": "ضَرَبَتْ",
      "got": "ضَرَبْتُ",
      "rule": "mazi"
-    },
-    {
-     "i": 1,
-     "want": "هِنْدٌ",
-     "got": "هندًا",
-     "rule": "maful"
     }
    ]
   },
@@ -4403,14 +4321,7 @@
   {
    "note": "al-hal-jumla-wa-rabituha",
    "s": "جَاءَنِي زَيْدٌ وَعَمْرٌو رَاكِبٌ",
-   "engine": [
-    {
-     "i": 3,
-     "want": "رَاكِبٌ",
-     "got": "راكبًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-hal-jumla-wa-rabituha",
@@ -4430,14 +4341,7 @@
   {
    "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
    "s": "عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ",
-   "engine": [
-    {
-     "i": 3,
-     "want": "قَائِمٌ",
-     "got": "قائمًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
@@ -4749,14 +4653,7 @@
   {
    "note": "al-madi-wal-jumla-mamulayn",
    "s": "تَسْمَعُ بِالْمُعَيْدِيِّ خَيْرٌ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "خَيْرٌ",
-     "got": "خيرًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-maful-bihi-wa-qismah",
@@ -4798,14 +4695,7 @@
   {
    "note": "al-maful-maah-wal-hal",
    "s": "جَاءَنِي رَاكِبًا رَجُلٌ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "رَجُلٌ",
-     "got": "رجلًا",
-     "rule": "hal"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-majrur-bil-harf-wa-bil-idafa",
@@ -4886,14 +4776,7 @@
   {
    "note": "al-marfuat-al-fail-wa-naibuh",
    "s": "ضَرَبَ الزَّيْدَانِ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "الزَّيْدَانِ",
-     "got": "الزيدانُ",
-     "rule": "fail"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-marfuat-al-fail-wa-naibuh",
@@ -4931,14 +4814,7 @@
   {
    "note": "al-mawsul-wal-muarraf-bil-lam-wal-mudaf",
    "s": "رَأَيْتُ اللَّذَيْنِ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "اللَّذَيْنِ",
-     "got": "اللذينَ",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-mawsul-wal-muarraf-bil-lam-wal-mudaf",
@@ -4976,12 +4852,6 @@
      "want": "عَبْدٌ",
      "got": "عَبَدَ",
      "rule": "mazi"
-    },
-    {
-     "i": 2,
-     "want": "خَيْرٌ",
-     "got": "خيرًا",
-     "rule": "maful"
     }
    ]
   },
@@ -5104,20 +4974,7 @@
   {
    "note": "al-mutaaddi-wa-afal-al-qulub",
    "s": "عَلِمْتُ مَا زَيْدٌ مُنْطَلِقٌ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "زَيْدٌ",
-     "got": "زيدًا",
-     "rule": "maful"
-    },
-    {
-     "i": 3,
-     "want": "مُنْطَلِقٌ",
-     "got": "منطلقًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-mutaaddi-wa-afal-al-qulub",
@@ -5179,14 +5036,7 @@
   {
    "note": "al-qasam-wal-shart-fil-kafiya",
    "s": "إِنَّكُمْ لَمُشْرِكُونَ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "لَمُشْرِكُونَ",
-     "got": "لمشركونٍ",
-     "rule": "jarr"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-sifa-al-mushabbaha-fil-kafiya",
@@ -5301,20 +5151,7 @@
   {
    "note": "al-tawabi-wal-sifa",
    "s": "جَاءَنِي رَجُلٌ عَالِمٌ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "رَجُلٌ",
-     "got": "رجلُ",
-     "rule": "fail"
-    },
-    {
-     "i": 2,
-     "want": "عَالِمٌ",
-     "got": "عالمٍ",
-     "rule": "mudafIlayh"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "al-tawabi-wal-sifa",
@@ -5353,12 +5190,6 @@
      "want": "الْقَوْمُ",
      "got": "القومَ",
      "rule": "maful"
-    },
-    {
-     "i": 2,
-     "want": "أَجْمَعُونَ",
-     "got": "أجمعونٌ",
-     "rule": "fail"
     }
    ]
   },
@@ -5370,7 +5201,14 @@
   {
    "note": "amal-ism-al-tafdil-wal-masdar",
    "s": "زَيْدٌ أَحْسَنُ عِلْمًا",
-   "engine": []
+   "engine": [
+    {
+     "i": 1,
+     "want": "أَحْسَنُ",
+     "got": "أَحْسَنَ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "amal-ism-al-tafdil-wal-masdar",
@@ -5529,14 +5367,7 @@
   {
    "note": "asma-al-ishara-wal-mawsulat",
    "s": "الَّذِي جَاءَ قَائِمٌ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "قَائِمٌ",
-     "got": "قائمًا",
-     "rule": "hal"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "at-tahdhir",
@@ -5618,12 +5449,6 @@
      "rule": "raf"
     },
     {
-     "i": 2,
-     "want": "مُجَرَّدٌ",
-     "got": "مجردًا",
-     "rule": "maful"
-    },
-    {
      "i": 4,
      "want": "فَعْلَلَ",
      "got": "فعللٍ",
@@ -5659,14 +5484,7 @@
   {
    "note": "doubled-verbs",
    "s": "يَمْدُدْنَ صَحِيحٌ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "صَحِيحٌ",
-     "got": "صحيحًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "emsile-00-amthila",
@@ -5742,8 +5560,8 @@
     {
      "i": 0,
      "want": "أَحْسِنْ",
-     "got": "أحسنُ",
-     "rule": "mubtada"
+     "got": "أَحْسَنَ",
+     "rule": "mazi"
     }
    ]
   },
@@ -5830,7 +5648,14 @@
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
    "s": "مَرَرْتُ بِأَحْمَرِنَا",
-   "engine": []
+   "engine": [
+    {
+     "i": 1,
+     "want": "بِأَحْمَرِنَا",
+     "got": "بأحمرنًا",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
@@ -5941,7 +5766,14 @@
   {
    "note": "huruf-jarr-nawadir",
    "s": "لَوْلَا الْعِلْمُ لَهَلَكَ النَّاسُ",
-   "engine": []
+   "engine": [
+    {
+     "i": 3,
+     "want": "النَّاسُ",
+     "got": "الناسَ",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "huruf-jarr-nawadir",
@@ -5985,7 +5817,14 @@
   {
    "note": "husn-al-ibtida-wal-takhallus-wal-intiha",
    "s": "وَأَحْسَنُهُ مَا نَاسَبَ الْمَقْصُودَ وَيُسَمَّى بَرَاعَةَ الِاسْتِهْلَالِ",
-   "engine": []
+   "engine": [
+    {
+     "i": 3,
+     "want": "الْمَقْصُودَ",
+     "got": "المقصودُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "idafa-definiteness",
@@ -6443,14 +6282,7 @@
   {
    "note": "khabar-al-mubtada-wa-ahkamuh",
    "s": "الْكُرُّ مِنْهُ بِسِتِّينَ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "بِسِتِّينَ",
-     "got": "بستينٍ",
-     "rule": "jarr"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "khabar-insha",
@@ -6504,7 +6336,7 @@
     {
      "i": 1,
      "want": "يَذْهَبْ",
-     "got": "يُذْهِبُ",
+     "got": "يَذْهَبُ",
      "rule": "raf"
     }
    ]
@@ -6551,14 +6383,7 @@
   {
    "note": "lamiyya-mudari-ayn-qiyas",
    "s": "وَعَدَ يَعِدُ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "يَعِدُ",
-     "got": "يَعُدْ",
-     "rule": "jazm"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "lamiyya-mudari-ayn-qiyas",
@@ -6751,12 +6576,6 @@
    "s": "الزَّيْدَانِ حَسَنَا وَجْهٍ",
    "engine": [
     {
-     "i": 0,
-     "want": "الزَّيْدَانِ",
-     "got": "الزيدانُ",
-     "rule": "mubtada"
-    },
-    {
      "i": 1,
      "want": "حَسَنَا",
      "got": "حسنًا",
@@ -6824,20 +6643,7 @@
   {
    "note": "mawadi-fath-anna",
    "s": "عَلِمْتُ أَنْ زَيْدٌ قَائِمٌ",
-   "engine": [
-    {
-     "i": 2,
-     "want": "زَيْدٌ",
-     "got": "زيدًا",
-     "rule": "maful"
-    },
-    {
-     "i": 3,
-     "want": "قَائِمٌ",
-     "got": "قائمًا",
-     "rule": "maful"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "mawadi-fath-anna",
@@ -6874,14 +6680,7 @@
   {
    "note": "mithal-verbs",
    "s": "لَمْ يَصِلْ إِلَى مَكَّةَ",
-   "engine": [
-    {
-     "i": 1,
-     "want": "يَصِلْ",
-     "got": "يُصَلَّ",
-     "rule": "jazm"
-    }
-   ]
+   "engine": []
   },
   {
    "note": "mubtada-khabar",
@@ -7123,12 +6922,6 @@
      "want": "غُلَامَهُ",
      "got": "غلامِهِ",
      "rule": "mudafIlayh"
-    },
-    {
-     "i": 3,
-     "want": "شَدِيدٌ",
-     "got": "شديدًا",
-     "rule": "maful"
     }
    ]
   },
@@ -7152,7 +6945,20 @@
   {
    "note": "shurut-amal-ism-al-fail",
    "s": "زَيْدٌ حَسَنٌ وَجْهُهُ",
-   "engine": []
+   "engine": [
+    {
+     "i": 1,
+     "want": "حَسَنٌ",
+     "got": "حسنُ",
+     "rule": "khabar"
+    },
+    {
+     "i": 2,
+     "want": "وَجْهُهُ",
+     "got": "وجهِهِ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "sifa-mushabbaha",
@@ -7269,22 +7075,22 @@
   "rules": 128,
   "examples": 99,
   "officesOnLetters": [
-   90,
+   92,
    130
   ],
   "officesWithVowels": [
-   118,
+   116,
    130
   ],
   "endings": {
-   "right": 203,
-   "wrong": 32,
+   "right": 210,
+   "wrong": 25,
    "bare": 32
   },
   "ours": {
    "forms": 430,
-   "right": 812,
-   "wrong": 152,
+   "right": 834,
+   "wrong": 130,
    "bare": 270
   }
  },

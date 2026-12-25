@@ -4,8 +4,10 @@ import json
 import re
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from qissa_core.core_grammar.nahw.nahw374 import Sentence, Word
+from qissa_core.core_grammar.nahw.rul376.asl import Asl
 from qissa_core.core_grammar.nahw.rul376.dabt import Dabt
 from qissa_core.core_grammar.nahw.rul376.harf import Harf
 from qissa_core.core_grammar.nahw.rul376.isnad import Isnad
@@ -29,7 +31,7 @@ class TestRul376(unittest.TestCase):
 
     def test_the_record_is_whole(self):
         self.assertEqual(self.d["err"], "")
-        for k, floor in {"rasm": 150, "harf": 100, "kalima": 250, "nahw": 150, "word": 120}.items():
+        for k, floor in {"rasm": 150, "harf": 100, "kalima": 250, "nahw": 150, "word": 120, "asl": 25}.items():
             self.assertGreaterEqual(len(self.d["out"][k]), floor, k)
 
     def test_rasm_and_harf(self):
@@ -51,15 +53,35 @@ class TestRul376(unittest.TestCase):
             Shakl.apply(c)
             self.assertEqual(shown(c), w["shakl"], w["text"])
 
+    def test_the_endings_alone(self):
+        moved = 0
+        for w in self.d["out"]["ends"]:
+            a = [dict(x) for x in w["words"]]
+            Dabt.endings(a, w["rows"], self.q)
+            self.assertEqual(shown(a), w["out"], " ".join(x["w"] for x in w["words"]))
+            moved += any([x["out"], x["k"], x["rule"]] != o for x, o in zip(w["words"], w["out"]))
+        self.assertGreaterEqual(moved, 8)
+
     def test_verb_or_noun(self):
         e, said = Kalima376(self.q), set()
         for r in self.d["out"]["kalima"]:
-            out = [[x.get("kind"), x.get("cell"), x.get("enc"), x.get("by")] if x.get("w") else None for x in e.run(r["rows"])]
+            out = [[x.get("kind"), x.get("cell"), x.get("enc"), x.get("by"), ("naat" if x.get("naat") else "own") if x.get("own") else None] if x.get("w") else None for x in e.run(r["rows"])]
             self.assertEqual(out, r["out"], " ".join(x["w"] for x in r["rows"]))
             said |= {x[3] for x in out if x and x[3]}
         self.assertEqual([q.id for q in e.rules], self.d["on"]["kalima"])
         self.assertEqual({q.id: q.src for q in e.rules}, {k: v for k, v in self.d["src"].items() if k in self.d["on"]["kalima"]})
         self.assertGreaterEqual(len(said), 14, sorted(said))
+        self.assertLessEqual({"zarf-jumla", "fail-wazn"}, said)
+
+    def test_the_words_own_last_letters(self):
+        moved = 0
+        for a in self.d["out"]["asl"]:
+            row, k, b, bare, w = a["at"]
+            r, was = dict(row), (row["enc"], row["root"], len(row["notes"]))
+            own = Asl.at(r, SimpleNamespace(k=k, b=b, bare=bare, w=w), self.q)
+            self.assertEqual([own, r.get("enc"), r.get("root"), r.get("lemma"), len(r.get("seg") or []), r["notes"]], a["out"], w)
+            moved += was != (r.get("enc"), r.get("root"), len(r["notes"]))
+        self.assertGreaterEqual(moved, 8)
 
     def test_the_offices(self):
         e, hits = Nahw376(), {}
