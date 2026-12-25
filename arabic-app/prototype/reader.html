@@ -3564,6 +3564,24 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 .lb368r { margin-top: 0; } .lbh368 { flex: 1; min-width: 0; margin: 0; display: block; font: 700 var(--t-md)/1.3 var(--ui-font); color: var(--ink); }
 .lbh368 small { display: block; font: 400 var(--t-xs)/1.4 var(--ui-font); color: var(--ink-soft); } .lb368 svg { transform: none; }
 .tx368 { display: none; }
+/* Today's lesson in one row: ring · «Today's lesson n/4» · the primary button · the opener; the steps open under it */
+#story.rows368 .today-card { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s3); }
+#story.rows368 .today-card .tc-head { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ring h" "ring goal"; }
+#story.rows368 .today-card .tc-head .goal-card { padding: 2px; } #story.rows368 .today-card .tc-head .goal-ring { width: 40px; height: 40px; } #story.rows368 .today-card .tc-head .goal-ring > span { width: 31px; height: 31px; }
+#story.rows368 .today-card .tc-go { grid-column: 2; grid-row: 1; width: auto; min-height: var(--tap); padding: 0 var(--s3); font-size: var(--t-sm); white-space: nowrap; }
+#story.rows368 .today-card .tc-go.tc-two { grid-column: 1 / -1; grid-row: 2; width: 100%; padding: 0; } #story.rows368 .today-card.x368 .tc-go.tc-two { grid-row: auto; } #story.rows368 .today-card:not(.x368):has(> .tc-two) { padding-block-end: var(--s3); }   /* (v379-BEG) two ways need a row of their own: beside the ring they covered the card's words */
+#story.rows368 .today-card .tc-done { grid-column: 2; grid-row: 1; font-size: var(--t-xs); } #story.rows368 .today-card .tc-done .goal-ring { display: none; }
+#story.rows368 .today-card .tx368 { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin-inline-start: calc(-1 * var(--s2)); padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--ink-soft); cursor: pointer; }
+#story.rows368 .today-card .tx368 svg { width: 18px; height: 18px; transform: rotate(90deg); transition: transform var(--dur-fast) var(--ease); }
+#story.rows368 .today-card.x368 .tx368 svg { transform: rotate(-90deg); }
+#story.rows368 .today-card:not(.x368) .tc-steps, #story.rows368 .today-card:not(.x368) .tc-first, #story.rows368 .today-card:not(.x368) #statStrip, #story.rows368 .today-card:not(.x368) .tc-done { display: none; }
+#story.rows368 .today-card .tc-head { grid-row: 1; }
+#story.rows368 .today-card.x368 .tc-steps, #story.rows368 .today-card.x368 .tc-first { grid-column: 1 / -1; }
+#story.rows368 .today-card.x368 { padding-inline-end: var(--s3); }
+#story.rows368 .today-card.x368 .tc-head { grid-column: 1 / -1; grid-row: 1; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ring h chips" "ring goal goal"; }
+#story.rows368 .today-card.x368 .tx368 { grid-column: 1 / -1; grid-row: auto; width: 100%; margin-inline-start: 0; display: flex; align-items: center; justify-content: center; gap: var(--s2); font: var(--t-xs) var(--ui-font); }
+#story.rows368 .today-card.x368 .tx368::after { content: attr(aria-label); }
+#story.rows368 .today-card.x368 .tc-go { grid-column: 1 / -1; grid-row: auto; width: 100%; }
 :root { --filt368: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E"); }
 @media (max-width: 860px) {
   /* the level pills: the numbers alone (the names are the sections' headings), so all of them show at 360 px */
@@ -3574,24 +3592,6 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 #libFilterRow:not(.lb368r) #libFilter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #story.rows368 #libFilterRow:not(.lb368r) #libFilter::before { content: ""; width: 20px; height: 20px; background: currentColor;
     -webkit-mask: var(--filt368) center / contain no-repeat; mask: var(--filt368) center / contain no-repeat; }
-  /* Today's lesson in one row: ring · «Today's lesson n/4» · the primary button · the opener; the steps open under it */
-  #story.rows368 .today-card { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s3); }
-  #story.rows368 .today-card .tc-head { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ring h" "ring goal"; }
-  #story.rows368 .today-card .tc-head .goal-card { padding: 2px; } #story.rows368 .today-card .tc-head .goal-ring { width: 40px; height: 40px; } #story.rows368 .today-card .tc-head .goal-ring > span { width: 31px; height: 31px; }
-  #story.rows368 .today-card .tc-go { grid-column: 2; grid-row: 1; width: auto; min-height: var(--tap); padding: 0 var(--s3); font-size: var(--t-sm); white-space: nowrap; }
-  #story.rows368 .today-card .tc-go.tc-two { grid-column: 1 / -1; grid-row: 2; width: 100%; padding: 0; } #story.rows368 .today-card.x368 .tc-go.tc-two { grid-row: auto; } #story.rows368 .today-card:not(.x368):has(> .tc-two) { padding-block-end: var(--s3); }   /* (v379-BEG) two ways need a row of their own: beside the ring they covered the card's words */
-  #story.rows368 .today-card .tc-done { grid-column: 2; grid-row: 1; font-size: var(--t-xs); } #story.rows368 .today-card .tc-done .goal-ring { display: none; }
-  #story.rows368 .today-card .tx368 { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin-inline-start: calc(-1 * var(--s2)); padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--ink-soft); cursor: pointer; }
-  #story.rows368 .today-card .tx368 svg { width: 18px; height: 18px; transform: rotate(90deg); transition: transform var(--dur-fast) var(--ease); }
-  #story.rows368 .today-card.x368 .tx368 svg { transform: rotate(-90deg); }
-  #story.rows368 .today-card:not(.x368) .tc-steps, #story.rows368 .today-card:not(.x368) .tc-first, #story.rows368 .today-card:not(.x368) #statStrip, #story.rows368 .today-card:not(.x368) .tc-done { display: none; }
-  #story.rows368 .today-card .tc-head { grid-row: 1; }
-  #story.rows368 .today-card.x368 .tc-steps, #story.rows368 .today-card.x368 .tc-first { grid-column: 1 / -1; }
-  #story.rows368 .today-card.x368 { padding-inline-end: var(--s3); }
-  #story.rows368 .today-card.x368 .tc-head { grid-column: 1 / -1; grid-row: 1; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ring h chips" "ring goal goal"; }
-  #story.rows368 .today-card.x368 .tx368 { grid-column: 1 / -1; grid-row: auto; width: 100%; margin-inline-start: 0; display: flex; align-items: center; justify-content: center; gap: var(--s2); font: var(--t-xs) var(--ui-font); }
-  #story.rows368 .today-card.x368 .tx368::after { content: attr(aria-label); }
-  #story.rows368 .today-card.x368 .tc-go { grid-column: 1 / -1; grid-row: auto; width: 100%; }
   #story.rows368 .door-h { margin-top: var(--s2); }
   #story.rows368 .continue-card.cc340 { margin-bottom: var(--s3); }
   #story.rows368 .lib-filter { margin-top: var(--s3); }
@@ -4097,13 +4097,146 @@ table.conj th[lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); letter-spa
   #story.rows368 .cd368:hover .pn491 { transform: scale(1.045); }
 }
 @media (prefers-reduced-motion: no-preference) { .pn491 { transition: opacity .3s var(--ease), transform .5s var(--ease); } }
-@media (min-width: 700px) { #story.rows368 { --cw: 13rem; --gap491: 1.25rem; } }
 /* B · the type scale: tokens in :root, «Text size» = Size491 */
 .ax491, .rd344-t, #taqdirToggle, [data-rct="taqdirToggle"] [lang="ar"], .facts .chip [lang="ar"], .today-card small [lang="ar"], .today-card small bdi span { font: 400 var(--ar-sm)/1.4 var(--ar-font); }
 #sheetInner .rc-group .seg button, #sheetInner .set-group .seg button { font-family: var(--ui-font); font-size: var(--t-md); }
 #sheetInner .rc-group .seg button[lang="ar"] { font: 400 var(--ar-sm)/1.5 var(--ar-font); }
 #sheetInner .rc-group .seg [data-ars="0"] { font-size: var(--t-sm); } #sheetInner .rc-group .seg [data-ars="2"] { font-size: var(--t-lg); } #sheetInner .rc-group .seg [data-ars="3"] { font-size: var(--t-xl); }
 .sz491 [data-sz491="l"] { font-size: 1.125rem !important; } .sz491 [data-sz491="xl"] { font-size: 1.25rem !important; }
+/* C · the wide library: a dark front (head + shop window), rows that run to the window's edge, the navigation at the top of a wide screen */
+html { overflow-x: clip; }
+body.lib-mode.rows369 { --pad491: 1.1rem; --gut491: max(var(--pad491), calc((100vw - 80rem) / 2 + var(--pad491))); }
+@media (min-width: 700px) { body.lib-mode.rows369 { --pad491: 1.75rem; } }
+@media (min-width: 1200px) { body.lib-mode.rows369 { --pad491: 2rem; } }
+body.lib-mode.rows369 .wrap { max-width: 80rem; padding-inline: var(--pad491); }
+body.lib-mode.rows369 header.app { position: relative; margin-inline: calc(50% - 50vw); padding: calc(.8rem + env(safe-area-inset-top, 0px)) var(--gut491) .6rem; border: 0; background: var(--hero); color: var(--hero-ink); }
+body.lib-mode.rows369 header.app > * { position: relative; z-index: 1; }
+body.lib-mode.rows369 header.app > :is(.eyebrow, h1.story-title) { color: var(--hero-ink); }
+body.lib-mode.rows369 header.app .door-b { background: var(--hero-soft); border-color: transparent; color: var(--hero-ink); }
+body.lib-mode.rows369 header.app .door-streak svg { color: var(--hero-ac); }
+body.lib-mode.rows369 header.app .chip { color: var(--hero-ink); border-color: var(--hero-soft); background: none; }
+/* the shop window */
+.vit491 { margin-inline: calc(50% - 50vw); background: var(--hero); color: var(--hero-ink); font-family: var(--ui-font); padding-block: .25rem 1.25rem; }
+.vb491 { display: none; }
+.vr491 { display: flex; gap: 1rem; margin: 0; padding: 0 var(--gut491); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut491); overscroll-behavior-x: contain; scrollbar-width: none; }
+.vr491::-webkit-scrollbar { display: none; }
+.sl491 { flex: none; width: calc(100vw - 2 * var(--gut491) - 1.1rem); max-width: 34rem; scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; }
+.sd491 { margin: 0 0 .4rem; font: 700 var(--t-lg)/1.35 var(--ui-font); }
+.sp491 { display: block; position: relative; flex: none; width: 100%; aspect-ratio: 2 / 1; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--hero-soft); cursor: pointer; }
+.sp491 .cover { position: absolute; inset: 0; background-position: center; background-size: contain; background-repeat: no-repeat; }
+.sx491 { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sn491 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: .5rem 0 0; font: 700 var(--t-xl)/1.3 var(--ui-font); }
+.sn491 [lang="ar"] { margin-left: auto; text-align: right; font: 700 var(--ar-lg)/1.6 var(--ar-font); }
+.ln491 { margin: 0; min-height: 3.1rem; font: 400 var(--ar-md)/3.1rem var(--ar-font); text-align: right; text-wrap: pretty; }
+.w491 { appearance: none; display: inline; margin: 0; padding: .2em .12em; border: 0; border-radius: .3em; background: none; color: inherit; font: inherit; cursor: pointer; }
+.w491.on { background: var(--hero-ac); color: #1B1507; }
+.gl491 { margin: 0; min-height: 1.5em; font: 400 var(--t-md)/1.5 var(--ui-font); color: color-mix(in srgb, var(--hero-ink) 82%, var(--hero)); }
+.gl491.on { color: var(--hero-ink); } .gl491 [lang="ar"] { font: 400 var(--ar-sm)/1.2 var(--ar-font); }
+.sf491 .lad366 { color: var(--hero-ac); }
+.sf491 { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: .6rem; }
+.go491 { min-height: 3rem; padding: 0 1.6rem; border: 0; border-radius: var(--r-full); background: var(--hero-ac); color: #1B1507; font: 700 var(--t-md) var(--ui-font); cursor: pointer; flex: none; white-space: nowrap; }
+.sf491 small { flex: 1 1 9rem; min-width: 0; font: 400 var(--t-sm)/1.35 var(--ui-font); color: color-mix(in srgb, var(--hero-ink) 85%, var(--hero)); }
+.vit491 :focus-visible { outline: 2px solid var(--hero-ac); outline-offset: 3px; }
+@media (hover: hover) { .w491:hover:not(.on) { background: var(--hero-soft); } .go491:hover { filter: brightness(1.08); } }
+/* «Continue»: the story in hand and the others that are begun, in one row */
+#story.rows368 .cont491 { --cc: min(21rem, calc(100vw - 4.5rem)); }
+#story.rows368 .cont491 .it368 { width: var(--cc); }
+#story.rows368 .cont491 .cc340 { display: grid; grid-template-columns: min(7rem, 28vw) minmax(0, 1fr); column-gap: .9rem; row-gap: 0; align-items: center; align-content: center; width: 100%; margin: 0; padding: 0; background: none; color: var(--ink); border: 0; border-radius: var(--r-md); box-shadow: none; overflow: visible; text-align: start; font-family: var(--ui-font); cursor: pointer; }
+#story.rows368 .cont491 .cc-art { position: relative; z-index: 0; inset: auto; grid-column: 1; grid-row: 1 / 3; width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; overflow: hidden; opacity: 1; -webkit-mask-image: none; mask-image: none; background-color: var(--tile369); background-size: cover; background-position: center; background-repeat: no-repeat; }
+#story.rows368 .cont491 :is(.cc-chip, .cc-play) { display: none; }
+#story.rows368 .cont491 .cc-title { grid-column: 2; align-self: end; min-width: 0; font: 700 1.375rem/1.7 var(--ar-font); direction: rtl; color: var(--ink); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#story.rows368 .cont491 .cc-foot { grid-column: 2; align-self: start; min-width: 0; display: block; }
+#story.rows368 .cont491 .cc-main { display: flex; flex-direction: column; gap: 0; } #story.rows368 .cont491 .cc-row { display: contents; }
+#story.rows368 .cont491 .cc-sub { order: 0; font: 600 var(--t-md)/1.35 var(--ui-font); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#story.rows368 .cont491 .cc-bar { order: 1; display: block; height: 5px; margin: .45rem 0 0; border-radius: 3px; background: var(--line); } #story.rows368 .cont491 .cc-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+#story.rows368 .cont491 .cc-count { order: 2; opacity: 1; margin-top: .3rem; color: var(--ink-soft); font-size: var(--t-sm); }
+#story.rows368 #contH { position: static; width: auto; height: auto; margin: 1.1rem 0 .4rem; clip-path: none; overflow: visible; font: 700 var(--t-lg)/1.4 var(--ui-font); letter-spacing: 0; text-transform: none; color: var(--ink); }
+/* a level's row: the head with its name, its count, two arrows and «all»; the cards run to the edge of the window */
+#story.rows368 .lh368 { height: auto; min-height: var(--tap); gap: .6rem; }
+#story.rows368 .lt368 > span { flex: 0 1 auto; min-width: 0; } #story.rows368 .lt368 small { flex-shrink: 100; }
+#story.rows368 .lt368 { font-size: var(--t-lg); min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; } #story.rows368 .lt368 small { font-size: var(--t-md); }
+#story.rows368 .all368 { margin-block: 0; font-size: var(--t-md); }
+#story.rows368 .lc368 { font-size: var(--t-sm); }
+#story.rows368 .row368 { display: flex; gap: var(--gap491); margin: 0 calc(50% - 50vw); padding: 4px var(--gut491); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut491); }
+#story.rows368 .it368 { width: var(--cw); } #story.rows368 .it368.end368 { display: flex; width: var(--cw); }
+#story.rows368 .more368 { height: auto; aspect-ratio: 3 / 2; align-self: flex-start; border-radius: 12px; } #story.rows368 .more368 b { font-size: var(--t-md); } #story.rows368 .more368 small { font-size: var(--t-sm); }
+#story.rows368 .lv368, #story.rows368 .sh368 { content-visibility: visible; margin-bottom: .35rem; }
+.ar491 { display: none; }
+/* «all» opens the same cards as a grid */
+#story.open491 .grid491 { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.4rem var(--gap491); margin-top: 1rem; }
+#story.open491 .grid491 .it368 { width: auto; } #story.open491 .grid491 .cd368 { height: auto; min-height: 0; }
+body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
+.tb491 { display: none; }
+@media (min-width: 700px) {
+  #story.rows368 { --cw: calc((100vw - var(--gut491) - 3 * 1.25rem) / 3.4); --gap491: 1.25rem; }
+  .sl491 { width: 34rem; }
+  #story.open491 .grid491 { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+}
+@media (min-width: 861px) {
+  body { padding-top: 4rem; } html { scroll-padding-top: 4.5rem; }
+  nav.controls { top: 4rem; }
+  body.lib-mode.rows369 nav.controls, body.lib-mode.rows369.lang-unset nav.controls { display: none; }
+  /* the one navigation of a wide screen: the phone's five places, at the top, between the name and the tools */
+  .tabbar { display: flex; inset: 0 0 auto 0; height: 4rem; align-items: center; gap: .25rem; padding: 0 max(1.75rem, calc((100vw - 80rem) / 2 + 2rem)); background: var(--hero); color: var(--hero-ink); border: 0; box-shadow: none; }
+  .tabbar button[data-nav] { flex: none; flex-direction: row; min-height: var(--tap); padding: 0 1.15rem; border-radius: var(--r-full); color: var(--hero-ink); }
+  .tabbar button[data-nav] .tb-i { display: none; } .tabbar button[data-nav] .tb-l { font-size: var(--t-md); font-weight: 500; }
+  .tabbar button[data-nav].on { background: var(--hero-ink); color: var(--hero); } .tabbar button[data-nav].on .tb-l { font-weight: 700; }
+  .tabbar .tb-badge { position: static; margin-inline-start: .45rem; height: 1.25rem; min-width: 1.25rem; line-height: 1.25rem; background: var(--hero-ac); color: #1B1507; }
+  .tabbar button:focus-visible { outline: 2px solid var(--hero-ac); outline-offset: 2px; }
+  .tb491 { display: flex; align-items: center; flex: 1 1 0; gap: .5rem; min-width: 0; } .tb491.end { justify-content: flex-end; order: 9; }
+  .tb491 button { min-width: var(--tap); min-height: var(--tap); display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: .4rem; padding: 0 .6rem; border: 0; border-radius: var(--r-full); background: none; color: var(--hero-ink); font: 700 var(--t-md) var(--ui-font); cursor: pointer; }
+  .tb491.end button { background: var(--hero-soft); } .tb491 .fire491 svg { color: var(--hero-ac); }
+  .tb491 .logo491 { padding: 0; font-size: 1.375rem; gap: .6rem; } .tb491 svg { width: 1.25rem; height: 1.25rem; flex: none; } .tb491 .logo491 svg { width: 2.25rem; height: 2.25rem; }
+  .tb491 .logo491 .m { fill: #45A98C; } .tb491 .logo491 .g { fill: var(--hero-ac); }
+  /* the library */
+  body.lib-mode.rows369 header.app { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 1rem; padding-block: 1.1rem 0; }
+  body.lib-mode.rows369 header.app > h1.story-title { grid-column: 1; grid-row: 1; font-size: var(--t-2xl); margin: 0; }
+  body.lib-mode.rows369 header.app > .eyebrow { grid-column: 2; grid-row: 1; }
+  #story.rows368 { --cw: calc((100vw - var(--gut491) - 4 * 1.25rem) / 4.4); --ch: calc(var(--ph491) + 7.1rem); }
+  .lib-mode #story.rows368 { display: flex; flex-flow: row wrap; gap: 0; max-width: none; }
+  .lib-mode #story.rows368 > * { flex: 0 0 100%; min-width: 0; }
+  .lib-mode #story.rows368 > :is(.vit491, .cont491) { flex-basis: 100vw; margin-inline: calc(50% - 50vw); }
+  .vit491 { padding-block: .5rem 2.25rem; }
+  .vb491 { display: flex; align-items: center; gap: 2.25rem; padding: 0 var(--gut491); margin-bottom: .9rem; }
+  .vt491 { padding: 0; min-height: var(--tap); border: 0; border-bottom: 3px solid transparent; background: none; color: color-mix(in srgb, var(--hero-ink) 82%, var(--hero)); font: 500 var(--t-md) var(--ui-font); cursor: pointer; }
+  .vt491.on { color: var(--hero-ink); font-weight: 700; border-bottom-color: var(--hero-ac); }
+  .vb491 .ar491 { margin-inline-start: auto; }
+  .vr491 { gap: 3rem; }
+  .sl491 { flex-direction: row; align-items: center; gap: 2.75rem; width: calc(100vw - 2 * var(--gut491) - 4rem); max-width: none; }
+  .sl491 .sd491 { display: none; }
+  .sp491 { width: 61%; aspect-ratio: 2 / 1; }
+  .sn491 { margin: 0 0 .5rem; } .sn491 [lang="ar"] { font-size: 2.25rem; }
+  .ln491 { font-size: 1.75rem; line-height: 3.5rem; min-height: 3.5rem; }
+  .gl491 { min-height: 3em; margin-top: .4rem; } .sf491 { margin-top: .8rem; }
+  .ar491 { display: flex; gap: .5rem; flex: none; }
+  .rb491 { width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); cursor: pointer; }
+  .rb491 svg { width: 20px; height: 20px; } .rb491[data-go491="-1"] svg { transform: scaleX(-1); }
+  .rb491[aria-disabled="true"] { opacity: .35; cursor: default; }
+  .vit491 .rb491 { background: transparent; border-color: color-mix(in srgb, var(--hero-ink) 45%, transparent); color: var(--hero-ink); }
+  .rb491:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #story.rows368 .all368 { margin-inline-start: 0; } #story.rows368 .lc368 { margin-inline-end: auto; }
+  .lib-mode #story.rows368 > .today-card { flex: 0 1 46rem; margin: 1.5rem 0 0; }
+  #story.rows368 .today-card:not(.x368):has(> .tc-two) { grid-template-columns: minmax(0, 1fr) minmax(18rem, 1.3fr) auto; padding-block-end: 6px; } #story.rows368 .today-card:not(.x368) .tc-go.tc-two { grid-column: 2; grid-row: 1; margin: 0; }
+  #story.rows368 #libFilterRow:not(.lb368r) #libFilter { display: none; } #story.rows368 .lv-pills { -webkit-mask-image: none; mask-image: none; }
+  .lib-mode #story.rows368 > .lib-filter { flex: 0 0 auto; margin: 1.1rem 1.5rem .25rem 0; }
+  .lib-mode #story.rows368 > .lb368r { flex: 0 0 100%; gap: .9rem; margin-inline-end: 0; }
+  .lib-mode #story.rows368 > .lib-sort { flex: 1 1 auto; justify-content: flex-end; margin: 1.1rem 0 .25rem; }
+  #story.rows368 .lv368, #story.rows368 .sh368 { margin-bottom: .75rem; }
+  .top369.on { display: none; } body.lib-mode.rows369 .top369.on { display: grid; bottom: 1.5rem; inset-inline-end: 1.5rem; }
+}
+@media (min-width: 861px) and (hover: hover) { .tabbar button[data-nav]:not(.on):hover, .tb491.end button:hover { background: color-mix(in srgb, var(--hero-ink) 22%, transparent); } .rb491:not([aria-disabled="true"]):hover { border-color: currentColor; } }
+@media (min-width: 1500px) { #story.rows368 { --cw: calc((100vw - var(--gut491) - 5 * 1.25rem) / 5.4); } }
+@media (forced-colors: active) { .w491.on, .vt491.on, .tabbar button[data-nav].on { outline: 2px solid Highlight; } }
+@media (max-width: 860px) { #story.rows368 #contH { margin-top: .9rem; } #story.rows368 .vit491 + .today-card { margin-top: 1rem; } }
+.sheet:not(.show) { box-shadow: none; }   /* a closed sheet's shadow stood at the foot of the page */
+.lib-sort .seg button { font: 500 var(--t-sm) var(--ui-font); min-height: 2.5rem; } #story.rows368 > .lib-sort .newchip { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 72%, var(--ink)); letter-spacing: 0; }
+@media (max-width: 860px) { #story.rows368 .today-card:not(.x368):has(> .tc-two) :is(.goal-card, .tc-goal) { display: none; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h"; } }   /* a first visit: the two ways in, no empty ring */
+@media print { body { padding-top: 0 !important; } }
+#story.rows368 .lb368r { gap: .75rem; }
+/* very large type on a small phone: the head's words and its three buttons, the lesson card's words and its button do not share a line */
+@media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } :root[data-size="xl"] body.lib-mode.rows369 header.app > h1.story-title { font-size: 1.4rem; }
+  :root[data-size="xl"] #story.rows368 .today-card:not(.x368) .tc-go { grid-column: 1 / -1; grid-row: 2; width: 100%; } }
+@media (max-width: 480px) { :root[data-size="xl"] .elo-map .em-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; } :root[data-size="xl"] .ref-list button { flex-wrap: wrap; } }
 /* v491-GOR END */
 </style>
 
@@ -6570,7 +6703,7 @@ function bodyGate341(fn, id){ if (BODY341.ready(id)) { if (id && BODY341.thin())
      the network returns, or by the pill's button. */
 const Late374 = {
   on: !!window.__lateMiss374, parts: null, got: 0, busy: false, ran: false, bad: false, want: null, after: [], marks: [], lexN: false,
-  OWN: "#wait374,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#onb button,#onb input,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],[data-rest491],a[href]",
+  OWN: "#wait374,#vit491 button,[data-go491],[data-open491],#tbHome491,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#onb button,#onb input,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],[data-rest491],a[href]",
   code(){ return this.on && !this.ran; },
   init(S){ if (!this.on) return; this.parts = S && Array.isArray(S.code) ? S.code : null; try { addEventListener("online", () => { this.bad = false; this.paint(); BODY341.pump(); }); addEventListener("offline", () => this.paint()); } catch (e) {} },
   when(fn){ if (this.code()) this.after.push(fn); else fn(); },   // a boot job that reads late names
@@ -7071,7 +7204,7 @@ function renderLibrary(){
   if (pr) pr.addEventListener("click", () => { setPremium(false); renderLibrary(); });
   doorHeader340(); Rest491.paint();   // (v491-SPD) in the language of now
   storyEl.innerHTML = ""; shelf350();
-  const rows368 = Door368.rows(), open368 = Door368.seeing(); storyEl.classList.toggle("rows368", rows368); document.body.classList.toggle("rows369", rows368);   // (v368-D) rows: levels down, stories across · open368: «see all» — one level or shelf as the list
+  const rows368 = Door368.rows(), open368 = Door368.seeing(); { const o = rows368 || !!open368; storyEl.classList.toggle("rows368", o); storyEl.classList.toggle("open491", !!open368); document.body.classList.toggle("rows369", o); document.body.classList.toggle("all491", !!open368); }   // (v368-D) rows: levels down, stories across · open368: «see all» — one level or shelf as the list
   { const old = sheetInner.querySelector(".lib-sort"); if (old) old.remove(); }   // a sort bar the filter sheet borrowed is rebuilt below
   // design wave 9 / 79 / v338, joined in v340: ONE card — the goal ring at the head with the goal line and today's XP, the
   // three stat chips (same ids, same data, one tap into the deck) folded into that head, the lesson's steps under it and one
@@ -7101,7 +7234,7 @@ function renderLibrary(){
     storyEl.appendChild(hero);
   }
   };
-  if (rows368) hero368();   // (v368-D) the story in hand leads the rows; Today's lesson follows it as one row
+  if (rows368) { Front491.put(STORIES); hero368(); Front491.cont(); }   // (v491-GOR) the shop window, then (v368-D) the story in hand leads the rows; Today's lesson follows it as one row
   if (!open368) {
   const dStats = deckStats();
   const lsSteps = lessonSteps();
@@ -7163,7 +7296,7 @@ function renderLibrary(){
   if (!open368 && !state.premium && premiumIds().length) storyEl.insertAdjacentHTML("beforeend", `<p class="free-line" id="freeLine">${escapeAttr(ui().freeLine340
     .replace("{n}", Math.min(FREE_ROTATION, premiumIds().length)).replace("{d}", daysLeftInRotation()))}</p>`);
   const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex));
-  if (rows368) Door368.build(have); else storiesSorted().filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
+  if (rows368) Door368.build(have); else if (open368) Front491.grid(have); else storiesSorted().filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
     const {total, read} = storyStats(st);
     const nw = storyNewWords(st, have);
     const card = document.createElement("button");
@@ -56026,6 +56159,7 @@ function syncTabbar(){
   });
   const n = dueCards().length, badge = document.getElementById("navDeckCount");
   if (badge) { badge.hidden = !n; badge.textContent = n > 99 ? "99+" : String(n); }
+  try { Front491.bar(); } catch (e) {}   // (v491-GOR)
 }
 ["sarfItems", "caseItems", "roleItems", "hamzaItems", "shartItems", "nidaItems",
  "harakatItems", "clozeItems", "tahlilSentences", "ibaraItems"].forEach(fn => {
@@ -56966,8 +57100,8 @@ function renderLibrarySkeleton(){
   document.getElementById("backLib").hidden = true;
   setHeader("\u0642\u0650\u0635\u0651\u064e\u0629", ui().libSub, `<span class="chip level">${CATALOG.length} ${ui().stories}</span>`);
   storyEl.innerHTML = "";
-  if (Door368.rows()) { storyEl.classList.add("rows368"); document.body.classList.add("rows369"); Door368.build(null, true); shelf350(); return; }   // (v368-D) the skeleton in the door's own shape: the levels' rows
-  storyEl.classList.remove("rows368"); document.body.classList.remove("rows369");
+  if (Door368.rows()) { storyEl.classList.add("rows368"); document.body.classList.add("rows369"); Front491.put(CATALOG); Door368.build(null, true); shelf350(); return; }   // (v368-D) the skeleton in the door's own shape: the levels' rows
+  storyEl.classList.remove("rows368", "open491"); document.body.classList.remove("rows369");
   const my = state.myLevel || 0;
   const rank = st => my ? (st.level === my ? 0 : st.level < my ? 2 * (my - st.level) : 2 * (st.level - my) + 1) : st.level;
   CATALOG.slice().sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id)).forEach(st => {
@@ -61721,7 +61855,8 @@ const Door368 = {
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
     for (const st of list) { const lv = Math.min(6, Math.max(1, st.level || 1)); if (!byLv.has(lv)) byLv.set(lv, []); byLv.get(lv).push(st); }
-    const lvs = [...byLv.keys()].sort((a, b) => a - b); let h = "";
+    const lvs = [...byLv.keys()].sort((a, b) => (b === my) - (a === my) || a - b);   // (v491-GOR) the reader's own level stands first; no landing scrolls past the window
+    let h = "";
     lvs.forEach((lv, k) => { const xs = byLv.get(lv), near = k < 3 || (my && (lv === my || lv === my + 1)), n = sync ? xs.length : near ? (wide ? xs.length : Door369.first()) : 0;
       const nm = levelLabel(levelNameOf(lv)), read = skel ? 0 : xs.filter(st => { const s = storyStats(st); return s.total && s.read === s.total; }).length;
       const sub = skel ? `${xs.length} ${U.stories}` : U.lv368Count.replace("{n}", xs.length).replace("{m}", read);
@@ -61788,7 +61923,7 @@ const Door368 = {
   key(e){ if (!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) return; const t = e.target, row = t && t.closest ? t.closest(".row368") : null; if (!row || !t.closest(".it368")) return;
     const its = [...row.querySelectorAll(".it368 > button")], i = its.indexOf(t.closest(".it368").firstElementChild); if (i < 0) return;
     const j = e.key === "Home" ? 0 : e.key === "End" ? its.length - 1 : Math.min(its.length - 1, Math.max(0, i + (e.key === "ArrowRight" ? 1 : -1))); if (j === i) return;
-    e.preventDefault(); this.fillRow(row); its[j].focus(); },
+    e.preventDefault(); this.fillRow(row); its[j].focus({ preventScroll: true }); its[j].scrollIntoView({ block: "nearest", inline: "nearest" }); },
   init(){ storyEl.addEventListener("click", e => this.click(e)); storyEl.addEventListener("keydown", e => this.key(e));
     storyEl.addEventListener("scroll", e => { const r = e.target; if (r && r.classList && r.classList.contains("row368") && !r.dataset.f368) this.fillRow(r); }, { capture: true, passive: true });
     storyEl.addEventListener("focusin", e => { const c = e.target; if (c && c.classList && c.classList.contains("ph368")) { this.fill(c); if (typeof Cover343 !== "undefined") Cover343.kick(); } }); },
@@ -61824,9 +61959,74 @@ const Pic491 = {
   const I0 = Door368.inner; Door368.inner = function (st, m) { return I0.call(this, st, m).replace('<div class="s">', `<div class="tt491">${this.E(T(st.title) || "")}</div><div class="s">`); };
   const B0 = Door368.build; Door368.build = function () { const r = B0.apply(this, arguments); Pic491.watch(storyEl); return r; };
   const F0 = Door368.fill; Door368.fill = function (card) { const r = F0.call(this, card); if (r) Pic491.watch(card.parentElement); return r; }; }
-// the title is cut for the card's own width and size (v369-D's cut, two lines): the numbers of the CSS above
-Door369.width = function () { let w = 390; try { w = window.innerWidth || 390; } catch (e) {} const r = this.rem491(); return w >= 700 ? 13 * r : Math.min(13 * r, Math.max(8.75 * r, (w - 3.4 * r) / 2.2)); };
 Door369.rem491 = function () { return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; };
+/* C · the wide library. Front491: the shop window (today's story with its painting and one vowelled line, the next days beside it), the row of begun
+   stories, the arrows of every sideways row, the grid behind «all», and the wide screen's navigation (the thumb bar at the top, with the name and the tools). */
+Object.assign(L.en, { v491Today: "In the window today", v491TodayS: "Today's story", v491Tom: "Tomorrow", v491Read: "Read the story", v491Hint: "Tap a word to see its meaning.", v491Prev: "Back", v491Next: "More", v491Win: "Story of the day", v491Begun: "Continue" });
+Object.assign(L.tr, { v491Today: "Bugün vitrinde", v491TodayS: "Bugünün hikâyesi", v491Tom: "Yarın", v491Read: "Hikâyeyi oku", v491Hint: "Bir kelimeye dokun, anlamı burada çıksın.", v491Prev: "Geri", v491Next: "İleri", v491Win: "Günün hikâyesi", v491Begun: "Devam et" });
+const Front491 = {
+  N: 5, days: [],
+  E(s){ return escapeAttr(s == null ? "" : String(s)); },
+  // the days' stories: painted, never a recited or a creed text, the nearest levels to the reader's own, turned by the date; a finished or begun one steps back
+  pick(list){ const S = SCENES377.s || {}, my = state.myLevel || 1, P = state.progress || {}, xs = list.filter(st => S[st.id] && !Scene377.QUIET.test(st.id)).map(st => [[...st.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7), st]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(x => x[1]), by = d => xs.filter(st => Math.abs((st.level || 1) - my) === d);
+    let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
+    const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
+    return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
+  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; try { return new Date(Date.now() + k * 864e5).toLocaleDateString(state.uiLang === "tr" ? "tr-TR" : "en-GB", { weekday: "long" }); } catch (e) { return "+" + k; } },
+  arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
+  slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id]), name = T(st.title) || st.title.ar;
+    return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
+      <button type="button" class="sp491" data-open491="${E(st.id)}" aria-label="${E(U.v491Read + " · " + name)}"><span class="cover${Door369.cls(Door369.pick(st, ""))}"></span>${f ? `<img class="pn491${Pic491.got.has(f) ? " in" : ""}" ${Pic491.got.has(f) ? "src" : "data-pn"}="${f}" width="780" height="390" alt="" decoding="async">` : ""}</button>
+      <div class="sx491"><h3 class="sn491"><span>${E(name)}</span><span lang="ar" dir="rtl">${st.title.ar}</span></h3><p class="ln491" lang="ar" dir="rtl"></p><p class="gl491" role="status">${U.v491Hint}</p>
+      <div class="sf491"><button type="button" class="go491" data-open491="${E(st.id)}">${U.v491Read}</button><small>${ladder366(st.level)}${U.level} ${st.level || 1}${n ? " · " + U.len368.replace("{n}", n) : ""}</small></div></div></article>`; },
+  html(list){ this.days = this.pick(list); if (!this.days.length) return ""; const U = ui();
+    return `<section class="vit491" id="vit491" aria-label="${this.E(U.v491Win)}"><div class="vb491">${this.days.map((st, k) => `<button type="button" class="vt491${k ? "" : " on"}" data-day491="${k}" aria-pressed="${!k}">${this.E(this.dayName(k))}</button>`).join("")}${this.arrows()}</div>
+      <div class="vr491" dir="ltr">${this.days.map((st, k) => this.slide(st, k)).join("")}</div></section>`; },
+  put(list){ storyEl.insertAdjacentHTML("beforeend", this.html(list)); const v = document.getElementById("vit491"); if (!v) return; Pic491.watch(v); this.line(v.querySelector(".sl491")); },
+  // the line: the story's own first short sentence, whole and as written; it comes with the story's body, its place is kept until then
+  line(sl){ if (!sl || sl.dataset.done) return; const id = sl.dataset.id; let st = null; try { st = STORIES.find(s => s.id === id); } catch (e) {} if (!st) return;
+    if (!BODY341.ready(id)) { if (!sl.dataset.asked) { sl.dataset.asked = "1"; BODY341.waiters.set("count:vit491:" + id, { id, fn: () => { const x = storyEl.querySelector(`.sl491[data-id="${CSS.escape(id)}"]`); if (x) { delete x.dataset.asked; this.line(x); } } }); BODY341.pump(); } return; }
+    sl.dataset.done = "1"; const ch = st.chapters && st.chapters[0]; if (!ch) return; const ok = s => { const n = s.tokens.length; return n >= 3 && n <= 9 && !s.tokens.some(t => /[﴿﴾۝]/.test((t.quoteBefore || "") + (t.punctAfter || "") + (t.quoteAfter || ""))); }, six = ch.sentences.slice(0, 6), sen = six.find(s => ok(s) && stripAr(s.tokens.map(t => t.s.full).join(" ")).length <= 28) || six.find(ok); if (!sen) return;   /* one that stands in one line on a phone, if there is one */
+    sl.g491 = sen.tokens.map(t => (st.glossary || {})[t.lex] || null);
+    sl.querySelector(".ln491").innerHTML = sen.tokens.map((t, i) => `${t.quoteBefore || ""}<button type="button" class="w491" data-w491="${i}">${t.s.full}</button>${t.punctAfter || ""}${t.quoteAfter || ""}`).join(" "); },
+  word(b){ const sl = b.closest(".sl491"), g = sl.g491 && sl.g491[+b.dataset.w491], p = sl.querySelector(".gl491"), on = !b.classList.contains("on"); sl.querySelectorAll(".w491.on").forEach(x => { x.classList.remove("on"); x.removeAttribute("aria-pressed"); });
+    p.classList.toggle("on", on); if (!on) { p.textContent = ui().v491Hint; return; } b.classList.add("on"); b.setAttribute("aria-pressed", "true"); p.innerHTML = `<span lang="ar" dir="rtl">${b.textContent}</span> · ${this.E(g ? T(g.gloss) : "—")}`; },
+  // the begun stories after the one in hand, in the same row
+  cont(){ const h = document.getElementById("contH"), c = h && h.nextElementSibling; if (!h || !c || !c.classList.contains("cc340")) return; h.textContent = ui().v491Begun; const U = ui(), E = this.E, row = document.createElement("div"); row.className = "row368 cont491"; row.setAttribute("role", "list"); row.dir = "ltr"; row.dataset.f368 = "1"; row.setAttribute("aria-label", U.v491Begun);
+    const more = STORIES.filter(st => st.id !== c.dataset.storyId && state.progress[st.id]).map(st => [st, storyStats(st)]).filter(([, s]) => s.read > 0 && s.read < s.total).sort((a, b) => b[1].read / b[1].total - a[1].read / a[1].total).slice(0, 8);
+    c.replaceWith(row); const it = el => { const d = document.createElement("div"); d.className = "it368"; d.setAttribute("role", "listitem"); d.appendChild(el); row.appendChild(d); }; it(c); const a0 = c.querySelector(".cc-art"); if (a0) a0.innerHTML = Pic491.tag(c.dataset.storyId);
+    for (const [st, s] of more) { const b = document.createElement("button"); b.type = "button"; b.className = "cc340 cn491"; b.dataset.open491 = st.id; b.setAttribute("aria-label", `${U.continueReading}: ${T(st.title) || st.title.ar} — ${s.read}/${s.total} ${U.heroSent340}`);
+      b.innerHTML = `<span class="cc-art${Door369.cls(Door369.pick(st, ""))}" aria-hidden="true">${Pic491.tag(st.id)}</span><span class="cc-title" lang="ar">${st.title.ar}</span><span class="cc-foot"><span class="cc-main"><span class="cc-row"><span class="cc-sub">${E(T(st.title) || "")}</span><span class="cc-count">${s.read}/${s.total} ${U.heroSent340}</span></span><span class="progress cc-bar"><span style="width:${Math.round(100 * s.read / s.total)}%"></span></span></span></span>`; it(b); }
+    Pic491.watch(row); },
+  // «all»: one level or shelf as a grid of the same cards
+  grid(have){ const src = activeLibSource(), D = Door368, xs = storiesSorted().filter(st => (!src || sourceOf(st) === src) && D.keep(st)); D.skel = false; D.have = have || new Set(); D.byId = new Map(xs.map(st => [st.id, st])); let pm = "";
+    storyEl.insertAdjacentHTML("beforeend", `<div class="grid491" role="list" dir="ltr">${xs.map(st => D.card(st, true, false, pm = Door369.pick(st, pm))).join("")}</div>`); Door369.after(); Pic491.watch(storyEl); },
+  row(b){ const s = b.closest("section"); return s && s.querySelector(".vr491, .row368"); },
+  go(b){ if (b.getAttribute("aria-disabled") === "true") return; const r = this.row(b); if (!r || !r.firstElementChild) return; if (r.classList.contains("row368")) Door368.fillRow(r); const st = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth, n = r.classList.contains("vr491") ? 1 : Math.max(1, Math.floor((r.clientWidth - 2 * parseFloat(getComputedStyle(r).paddingLeft) + 20) / st)); const from = r.to491 != null ? r.to491 : r.scrollLeft; this.slideTo(r, Math.max(0, Math.min(r.scrollWidth - r.clientWidth, from + b.dataset.go491 * n * st))); },
+  slideTo(r, x){ r.to491 = x; let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {} r.scrollTo({ left: x, behavior: calm ? "auto" : "smooth" }); },
+  ends(r){ r.to491 = null; const s = r.closest("section"), bs = s && s.querySelectorAll("[data-go491]"); if (!bs || !bs.length) return; const max = r.scrollWidth - r.clientWidth; bs[0].setAttribute("aria-disabled", String(r.scrollLeft < 4)); bs[1].setAttribute("aria-disabled", String(r.scrollLeft > max - 4));
+    if (r.classList.contains("vr491")) { const st = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : 1, k = r.scrollLeft > max - 4 && max > 4 ? r.children.length - 1 : Math.round(r.scrollLeft / st); s.querySelectorAll("[data-day491]").forEach((b, i) => { b.classList.toggle("on", i === k); b.setAttribute("aria-pressed", String(i === k)); }); this.line(r.children[k]); this.line(r.children[k + 1]); } },
+  click(e){ const t = e.target && e.target.closest ? e.target.closest("[data-open491],[data-w491],[data-go491],[data-day491]") : null; if (!t || !storyEl.contains(t)) return; const d = t.dataset;
+    if (d.w491 !== undefined) return this.word(t); if (d.go491) return this.go(t); if (d.day491 !== undefined) { const r = this.row(t), s = r.children[+d.day491]; this.line(s); this.slideTo(r, s.offsetLeft - r.children[0].offsetLeft); return; }
+    let st = null; try { st = STORIES.find(s => s.id === d.open491); } catch (x) {} if (st) openStory(st, t.classList.contains("cn491")); else { PENDING_OPEN = d.open491; showToast(ui().loadingStory); } },
+  // a wide screen's navigation: the name at the left, search · days · settings at the right (the phone keeps its own three in the head)
+  bar(){ const bar = document.getElementById("tabbar"); if (!bar) return; const U = ui(), days = state.streak.days || 0, key = state.uiLang + days; if (this.k === key) return; this.k = key; let a = bar.querySelector(".tb491"), z = bar.querySelector(".tb491.end");
+    if (!a) { a = document.createElement("span"); a.className = "tb491"; bar.prepend(a); z = document.createElement("span"); z.className = "tb491 end"; bar.append(z); }
+    a.innerHTML = `<button type="button" class="logo491" id="tbHome491" aria-label="Qissa · ${this.E(U.nav_library)}"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="m" fill-rule="evenodd" d="M10.2 71.1C31.7 71.1 52.3 77.2 60.9 90.1L60.9 110.7C60.9 121 67.8 124.5 77.2 120.6C86.7 117.2 95.3 115 103.9 114.1L111.6 100.4C106.5 101.7 102.2 102.1 97.9 102.1C84.1 102.1 74.7 90.9 74.7 76.7C74.7 54.8 107.3 44.5 137.4 46.2C144.3 46.6 149.5 50.5 149.5 58.2L149.5 133.9C119.4 133.9 94.4 139.9 82.4 158L77.2 158C65.2 139.9 40.3 133.9 10.2 133.9ZM96.2 74.2L110.8 59.6L125.4 74.2L110.8 88.7Z"/><path class="g" d="M71.7 17.8L87.6 2L103.4 17.8L87.6 33.6ZM118.2 17.8L134 2L149.8 17.8L134 33.6Z"/></svg>Qissa</button>`;
+    const b = (id, ic, l, x, c) => `<button type="button" id="${id}" class="${c || ""}" title="${this.E(l)}" aria-label="${this.E(l)}">${IconSet.svg(ic, !!c)}${x || ""}</button>`;
+    z.innerHTML = b("tbSearch491", "search", U.searchBtn) + b("tbStreak491", "fire", days + " " + U.dayStreak, `<span>${days}</span>`, "fire491") + b("tbSet491", "sparkle", U.doorSettings340);
+    const on = (id, f) => document.getElementById(id).addEventListener("click", f); on("tbHome491", () => TAB_NAV.library()); on("tbSearch491", () => document.getElementById("searchOpen").click()); on("tbStreak491", () => openStats()); on("tbSet491", () => openDoorSettings340()); },
+  init(){ storyEl.addEventListener("click", e => this.click(e)); let p = null; storyEl.addEventListener("scroll", e => { const r = e.target; if (!r || !r.matches || !r.matches(".vr491, .row368")) return; if (p) clearTimeout(p.t); p = { t: setTimeout(() => { p = null; this.ends(r); }, 60) }; }, { capture: true, passive: true }); this.bar(); },
+};
+// the rows are the rows of every width now (v368-D: a grid from 861 px): the first cards of each, the rest when the row is moved or in idle time
+Door368.phone = () => true;
+Door369.first = function () { let w = 390; try { w = window.innerWidth || 390; } catch (e) {} return Math.max(4, Math.ceil(w / (this.width() + 14)) + 1); };
+Door369.width = function () { let w = 390; try { w = document.documentElement.clientWidth || 390; } catch (e) {} const r = this.rem491(), pad = (w >= 1200 ? 2 : w >= 700 ? 1.75 : 1.1) * r, gut = Math.max(pad, (w - 80 * r) / 2 + pad), n = w >= 1500 ? 5 : w >= 861 ? 4 : 3;
+  return w >= 700 ? (w - gut - n * 1.25 * r) / (n + .4) : Math.min(13 * r, Math.max(8.75 * r, (w - 3.4 * r) / 2.2)); };
+// the sources' own row stands after the levels: the stories come first
+{ const A0 = Door369.after; Door369.after = function () { const r = A0.apply(this, arguments); try { const ls = storyEl.querySelectorAll('.lv368'), s = storyEl.querySelector(':scope > .src-shelf'); if (ls.length && s) ls[ls.length - 1].after(s); } catch (e) {} return r; }; }
+{ const H0 = Door368.headHtml; Door368.headHtml = function (id, title, sub, all, extra) { const h = H0.call(this, id, title, sub, all, extra); return all ? h.replace('<button type="button" class="all368"', Front491.arrows() + '<button type="button" class="all368"') : h; }; }
+Front491.init();
 // ── v491-GOR END
 // ── v371-T · the stored line's ghost and its unsaid seat, remembered by the line. A story's render reads every token's iʿrāb line twice
 // over (TaqdirEngine.fromLine → HadhfEngine.authored, ~30 regular expressions a line and more each round): 28 % of an open of al-Nadwī's
