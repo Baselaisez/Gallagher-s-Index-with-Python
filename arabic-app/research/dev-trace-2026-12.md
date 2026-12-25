@@ -2941,3 +2941,19 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 7. The 47 original paintings (128 MB, scratch only) need a durable place.
 
 **Told to the owner**: v490 may go live (baa97b86, ftps); three drafts of the look; the lessons plan with five questions.
+
+## 2026-12-25 06:23 UTC — the owner says go on: seven branches pushed, all merged into one v491, five new tasks started
+
+**Running**
+- Refit of the merged tree tmp/v491 (81f6edce, worktree q-fst491, scratch `v491`, `refit.sh`), then push to the branch v491 for the whole suite on GitHub.
+- Second wave (scratch `r493` for the sheets): gor491 c594e3b1 (47 paintings cut for the cards, 647 KB, shown on the cards with the translated title; first commit), ust491 316607d2 (part 0: the ladder names a governor only where the line names one), acl491, oyn491 and drs491 have read their sheets, no commit yet.
+- GitHub: spd491 **green** (51736953136). v491 (9921e2fe), mod491, eng491 still running. Red: sta491 and emb491 at the unit tests (page records), dsa491 at «reader.html, catalog.json and page_data.lock.json are up to date».
+
+**Since the last entry**
+- 06:05 the owner: «Yes, push the branches no backup but reel and go on with v491». Read as: push them as real working branches, and go on. 06:07 pushed: v491 9921e2fe, spd491 3d998290, dsa491 cfc813b4, sta491 e4eb284c, mod491 e16d0fa3, eng491 65cf7ad3, emb491 8e7038fb. Checked first: no exam sentence, no key, no mail address in their added lines. GitHub runs the suite on each; sta491, dsa491, emb491 red so far (as single branches their page records were not made again; dsa491's reason not read).
+- 06:08–06:10 all seven merged into tmp/v491 (81f6edce, 276 stories). Conflicts by hand: the pool's constructor (sta) with the named chapters (fst), the verb index's walk (fst) with the frozen counts (sta), one double of the tanwin rule dropped (eng had it in asl.py). Unit tests 321 of 323; the two page records are being made again.
+- 06:14 second wave started from 81f6edce, five agents: gor491 (library, paintings, type, wide screen), acl491 (opening, first minute), oyn491 (Games and Atölye as pages; first the red check), drs491 (Dersler), ust491 (Kissa Ustadi). Sheets in scratch r493. The working choice of the look (Vitrin, Yol for the opening) is mine; the owner has not chosen.
+
+**Waiting on people**
+- The owner: the deploy of v490; the choice of the look; the five questions of the lessons plan; the Colab results.
+- A hoca: the sheets.
