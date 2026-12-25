@@ -4235,9 +4235,11 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 @media print { body { padding-top: 0 !important; } }
 #story.rows368 .lb368r { gap: .75rem; }
 /* very large type on a small phone: the head's words and its three buttons, the lesson card's words and its button do not share a line */
-@media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } :root[data-size="xl"] body.lib-mode.rows369 header.app > h1.story-title { font-size: 1.4rem; }
+@media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } :root[data-size="xl"] body.lib-mode.rows369 header.app > h1.story-title { font-size: min(1.4rem, 7.2vw); }
   :root[data-size="xl"] #story.rows368 .today-card:not(.x368) .tc-go { grid-column: 1 / -1; grid-row: 2; width: 100%; } }
 @media (max-width: 480px) { :root[data-size="xl"] .elo-map .em-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; } :root[data-size="xl"] .ref-list button { flex-wrap: wrap; } }
+body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-size: var(--t-md); }
+@media (max-width: 480px) { #story.rows368 .today-card:not(.x368) .tc-hl { white-space: normal; line-height: 1.25; } }
 /* D · the story page on a wide screen: a wide painting, the text in a column of 44rem, one row of reading controls; everything else is in the Aa sheet, the settings and the navigation above */
 @media (min-width: 861px) {
   body:not(.lib-mode) { --measure: 44rem; --desk491: min(62rem, 100vw - 3.5rem); }

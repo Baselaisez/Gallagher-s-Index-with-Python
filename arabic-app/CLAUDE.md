@@ -24594,3 +24594,34 @@ the cascade and measures 900 pairs in the four themes, the device's own light an
 
 **Checks**: «v491-DSA font / underlines / contrast». «wave 72» reads the three buttons in place of the toggle, «wave 150» knows `fonts/`, «v374-WEB» the button's new name (no longer «Levels»). «v376-GAM — praise» failed once in a run of 67
 checks on the busy machine (`clear`), then passed twice and in a probe of its own (the height of the sheet and the points beside the close button stood still): counted as a hiccup, not explained.
+
+## v491-GOR — paintings on the cards, larger type, a wide library, the story on a desk (2026-12-25)
+
+The owner looked at the live site: he could not see the paintings, the type was too small, the screen too narrow. All three were true: the 47 paintings stood only behind an opened story, 77 of the texts drawn on the main screens of a phone (90 on a
+wide one) were under the floors below, and the page stopped at a phone's width.
+
+**1 · Paintings on the cards.** `tools/scene_cards.py` cuts a 480 px card picture out of each painting (47 files, 647 KB, the largest 19.1 KB, none generated anew; `--check`). `SCENES377.c` names a story's card file. `Pic491` puts one on a card when
+it comes near the screen and never before `__qissaBootedAt`: the first card and the first tap wait for no picture. A painting that does not come leaves the drawing. The one-file reader (`file://`) and the APK keep the drawings: to judge the
+pictures, look at a served copy.
+
+**2 · Type.** New scale in `:root` (DESIGN.md 2): 13 14 16 18 21 28 px, from 1000 px 14 15 17 19 24 34; vowelled Arabic 20 24 30. 318 written sizes became tokens; no interface text is drawn under 13 px, no vowelled Arabic under 20, the meaning
+under a word included (10.9 before). `Size491` («Text size», `qissa-size`, Settings and Aa) sets the root to 100 / 112.5 / 125 %. `arIn491` gives the Arabic inside a Turkish or English line its own size. `contrast_check.py` holds the new
+tokens of the high-contrast mode and refuses a written size under 12.9 px (11.5 before).
+
+**3 · The library** (`Front491`, `Door368`, `Door369`). The shop window: five paintings, today's first. `choose` turns the painted stories near the reader's level by the day, never a recited, ḥadīth or creed text (`Scene377.QUIET`); the whole
+choice is kept for the day and the level (`qissa-win491`), so a story begun at noon is still today's in the evening. The line shown is the story's own first sentence and its words answer a tap. Then the begun stories, then the level rows, the
+reader's own level first; with «By level» the painted stories stand first in their row, order kept among the rest; «Newest» and «For you» are untouched. Arrows on a wide screen, `←` `→` in a row, «All» is a grid (4 columns, 2 on a phone).
+From 861 px the navigation stands at the top and `nav.controls` is hidden on the shelf, except the language switch until a language is chosen.
+
+**4 · The story page** from 861 px: text column 44rem, painting 62rem, ONE row of controls (back, mode, Listen, Aa). The first sentence stands at 508 px at 1440 × 900 (788 before), 355 on a phone or higher (gate «wave 72»): there the chips under
+the title are one line that moves sideways. Roles, layers, speed, underlines are in the Aa sheet.
+
+- **The page's title fell back to a plain serif**: `--body-font` begins with Charter and Georgia. The title and the line under a story's name stand in `--ui-font` now.
+- **A drawing in the window** stands on `#F4E8CC`, its own ground, not on grey.
+- **320 px with «very large»** went wrong five times (a heading that would not wrap made the page 474 px wide; the title ran under the search button). Look there first after any change of the door.
+- **A second quick press of an arrow** read a position still moving: `Front491.to491` keeps the target.
+
+**Checks**: «v491-GOR sizes» reads every drawn text on 17 screens at 390, 1440 and 320 px («very large»); «v491-GOR front» walks the served page at 390 and 1440. **Old-look checks changed openly**: «v350» (the wide shelf is rows, not one grid),
+«v338 / v340 / v379-BEG way in» (the window opens the page; the first shelf card may begin at 730, for a new learner with two buttons at 800, before 640: the first story is now at the top), «v368-D» (own level first), «v369-D» (larger cards, a level
+row ≤ 320 px, before 210), «wave 72» (the window's painting is the first way in), «v377-ART served / opening» (the shelf shows paintings of its own; they may not come before the boot). The harness presses a control that is hidden from 861 px
+in the page itself; the check of what is visible there is «front».
