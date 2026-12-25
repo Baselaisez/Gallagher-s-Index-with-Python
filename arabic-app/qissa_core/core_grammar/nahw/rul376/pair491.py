@@ -164,7 +164,8 @@ def known(s: Sentence, j: int, i: int) -> bool:
 def obj(s: Sentence, i: int) -> bool:
     """A noun that may be an object by its form."""
     r = s[i]
-    return (r.noun and not letter(s[i - 1]) and not (name(r) and ("مرفوع" in r.L or r.guess)) and not r.fused and not r.jarr and not r.joined and not t("^(?:ربنا|ربي|ايها|ايتها)$", r.b)
+    return (r.noun and not letter(s[i - 1]) and not (name(r) and ("مرفوع" in r.L or r.guess)) and not r.fused and not r.jarr and not r.joined and not t("^(?:ربنا|ربي|ايها|ايتها|ايضا|خليلي|زمنا|احيانا|فصاعدا|وي[حل](?:ه|ها|هم|ك|كم|ي))$", r.b)
+            and not (r.al and not r.guess and t("\u064f$", r.w))
             and not t(DAMIR, r.b) and not t(KAYF, r.b) and (not zarf(r) or i > 0 and s[i - 1].b == "الا" and r.al) and not t(YAWMA, r.b) and not t(ZARF, r.b) and not t("استفهام|شرط", r.L))
 
 
@@ -285,7 +286,7 @@ def pair(s: Sentence, h: int, K: Dict[int, int]) -> Optional[Tuple[int, int]]:
     if not b:
         if hasb and near and (q.propn or name(q) or q.al) and q.v != "jarr":
             return h, k
-        shut = (q.b in ("ايها", "ذو") or q.al or q.enc or q.jarr or q.propn or q.v != "raf" or t(_n().ZARF, q.b) or t("^(?:بن|ابن)$", q.b)
+        shut = (q.b in ("ايها", "ذو", "صلوات", "رضوان", "رحمه") or q.al or q.enc or q.jarr or q.propn or q.v != "raf" or t(_n().ZARF, q.b) or t("^(?:بن|ابن)$", q.b)
                 or r.guess and r.joined and p and not p.stop and not qual(q) and not q.elat and not q.stop and k < len(s) - 1)
         return None if shut else (h, k)
     if t("^(?:ما|من|ايها|ايتها)$", q.b):
@@ -339,7 +340,8 @@ class HasrMaful(Qaida):
         k = j - 1
         if k >= 0 and t("^[وف]?(?:قد|سوف)$", s[k].b):
             k -= 1
-        return self.say("maful", j) if k >= 0 and not s[k].stop and t("^[وفا]*(?:ما|لا|لن|لم|ان|هل)$", s[k].b) else None
+        denies = k >= 0 and not s[k].stop and t("^[وفا]*(?:ما|لا|لن|لم|ان|هل)$", s[k].b) and not (s[k].noun and "مستثني" in r.L)      # «مَا حَصَدْتُمْ … إِلَّا قَلِيلًا»: a relative denies nothing
+        return self.say("maful", j) if denies else None
 
 
 class MafulMarifa(Qaida):
@@ -423,7 +425,7 @@ class MafulMabni(Qaida):
             return None
         if t(MUFRAD, r.b) and s[i - 1].noun and (s[i - 1].al or s[i - 1].enc):
             return None
-        if r.b == "من" and n and n.noun and n.v == "raf":
+        if n and not r.stop and n.noun and n.v == "raf" and not n.fused:      # «مَا مَذْهَبُكُمْ»، «ذَلِكَ الْفَوْزُ»: a clause of its own
             return None
         if r.b == "ما" and n and (v.lem == "شاء" and i > j + 1 or n.verb and (j > 0 and t("^[وف]?لقد$", s[j - 1].b) or any(t("^[وف]?لو$", x.b) for x in s.w[:j]))):
             return None
@@ -436,6 +438,9 @@ class MafulThani(Qaida):
     def at(self, s, i):
         r, p = s[i], s[i - 1]
         m = t(MAWSUL, r.b)
+        n = s[i + 1]
+        if m and n and not r.stop and (n.noun and n.v == "raf" and not n.fused or n.verb and n.lem and any(x.verb and x.lem == n.lem for x in s.w[max(0, i - 5):i])):
+            return None      # «فَغَشِيَهُمْ … مَا غَشِيَهُمْ»
         if not obj(s, i) or built(r) or is_open(p) or "مفعول به" in lo(r) or t("مجرور|نائب عن الظرف", r.L) or r.v == "jarr" and not t(AAT, r.w):
             return None
         if (p and p.verb and not p.stop and not p.enc and "للمجهول" in p.L and t("(?:التاء|و«?نا»?|الواو) ضمير", p.L) and doubled(p) and not m
@@ -505,7 +510,7 @@ class AtfJumla(Qaida):
 class ManIstifham(Qaida):
     """«مَنْ», «مَا», «أَيّ» that ask, by the empty seat of their clause."""
 
-    id, cite, src = "man-istifham", "أن يكون المبتدأ مستحقا للتصدير إما بنفسه", "awdah:849"
+    id, cite, src = "istifham-mubtada", "أن يكون المبتدأ مستحقا للتصدير إما بنفسه", "awdah:849"
 
     @staticmethod
     def head(s: Sentence, i: int) -> str:
@@ -595,6 +600,8 @@ class KhabarJarr(Qaida):
                 return None
             q = s[j - 1]
             return self.say("mubLateJ", j, j + 1) if j == 0 or q.stop or s[j].joined and closed(s, j, k) else None
+        if r.al and not p.joined and t("^ل(?:ه|ها|هم|هن|هما|ك|كم|نا|ي)$", p.b) and s[i - 2] and not s[i - 2].stop and qala(s[i - 2]) and not wears(s[i - 2]):
+            return None      # «قَالَ لَهُ الْأَسَدُ»: the lion is who said it
         a = i - 2
         while a >= 0 and not s[a].stop and s[a].pron:
             a -= 1
@@ -649,15 +656,15 @@ class KhabarTaaddud(Qaida):
 
     def at(self, s, i):
         r, p, h = s[i], s[i - 1], s[i - 2]
-        if (not p or p.stop or not h or h.stop or not r.noun or not p.noun or r.fused or r.jarr or r.enc or p.enc or p.al != r.al or r.joined or t("خبر ثان$", r.L)
+        if (not p or p.stop or not h or h.stop or not r.noun or not p.noun or r.fused or r.jarr or r.enc or p.enc or p.al or r.al or r.joined or t("خبر ثان$", r.L)
                 or t(WASF, r.b) or not r.v or r.v != p.v):
             return None
         mine = bool(r.act) or r.fayl or self.quality(r)
         if r.v == "nasb":
-            return self.say("khabarThani", i - 1) if not r.al and name(h) and "خبر" in lo(p) and self.quality(p) and mine else None
+            return self.say("khabarThani", i - 1) if name(h) and "خبر" in lo(p) and self.quality(p) and mine else None
         if r.v != "raf" or not mine or not self.quality(p):
             return None
-        return self.say("khabarThani", i - 1) if t(DAMIR, h.b) or t("^[وف]?[اأإ]?ن(?:ه|ك|ي|ني|هم)$", h.b) or name(h) and not r.al and not letter(s[i - 3]) else None
+        return self.say("khabarThani", i - 1) if t(DAMIR, h.b) or t("^[وف]?[اأإ]?ن(?:ه|ك|ي|ني|هم)$", h.b) or name(h) and not letter(s[i - 3]) else None
 
 
 OWN = (HasrMaful, MafulMarifa, MafulWears, MafulAid, MafulNakira, MafulMabni, MafulThani, MafulMuqaddam, ZawjIthnan, AtfJumla, ManIstifham, ManShart, KayfKana, KhabarJarr,

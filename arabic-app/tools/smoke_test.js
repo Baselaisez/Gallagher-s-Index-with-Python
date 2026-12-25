@@ -17260,7 +17260,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     /* (v488 gate, 2026-12-23) 3065/1134/1 (v487) → 3362/1247/1 on the merged page; with the 88 new stories taken out of its own list it audits 3065/1134/1, unit for unit: they add 297 clauses, 113 reported lines and NO violation */
     /* (v489, 2026-12-24) 3362/1247/1 → 3448/1317/1; with the 28 new stories taken out of the page's own list it audits 3362/1247/1, unit for unit: they add 86 clauses, 70 reported lines and NO violation */
     /* (v491-STA, 2026-12-24) 3448/1317/1 → 3468/1322/1; with the nine new texts (research/stories491.json and kitab-al-salat-al-marid) taken out of the page's own list it audits 3448/1317/1, unit for unit: they add 20 clauses, 5 reported lines and NO violation */
-    if (r.audit !== '3468/1322/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v491 gate, 2026-12-25) 3468/1322/1 → 3481/1325/1; with the two Emsile tales (al-ghurab-wa-jaruh, al-qird-wa-al-sunduq) taken out of the page's own list, its kept audit cleared first, it audits 3468/1322/1, unit for unit: they add 13 clauses, 3 reported lines and NO violation */
+    if (r.audit !== '3481/1325/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {

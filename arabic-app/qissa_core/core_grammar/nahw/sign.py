@@ -381,7 +381,7 @@ class SignClassifier:
             return R("sahih", "ayy declines")
         if _t("^(أيا|ايا)$", bsp) and _t("يًّا$|يًّ$|ًّا$", f):
             return R("sahih", "ayy declines — its tanwīn shows it (the built أَيُّ takes none; Shudhūr 33:s3 «وَأَيًّا»)")
-        if pos == "pron" or ((flat in self.mabni or b in self.mabni)
+        if pos == "pron" or ((flat in self.mabni or b in self.mabni) and not _t("[\u064b-\u064d]|^(?:[وف]\u064e)?ق\u0650ط", f0)
                              and not (_t("^(noun|propn)$", pos) and _t("^(?:[وف]َ)?هَ[ء-ي]", f0) and _t("^(هم|هن)$", b))):
             return R("mabni", "mabni")
         kase = _s(o.kase or "")
