@@ -18,7 +18,8 @@
  * work on the core alone (no late name read, the core's size within its budget), a tap that needs the rest is held, says so and offers
  * a retry, and after the retry the held tap and the word's full sheet open; one complete visit straight to the reader is then enough
  * for a story, a word and a lab offline; (9) with --prev DIR (the bundle that is live now) a reader who has that build cached gets this
- * one whole: its core, its late files, no file of the old build left. Throughout: no CSP violation, no console error, no page error, no failed request.
+ * one whole: its core, its late files, no file of the old build left. (10, v491-FST) what a door asks for, counted: a new reader's first question on a few
+ * small files (--first runs this step alone). Throughout: no CSP violation, no console error, no page error, no failed request.
  */
 const { chromium } = require('playwright-core');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto'), cp = require('child_process');
@@ -142,6 +143,25 @@ async function tableLabs(browser, server, base) {
     const want = [await shown(f.p), count];
     ok('labs: the pages drawn before the stories, and the answer and the count that came after them, are those of a full shelf, byte for byte', !diff.length && got[0] === want[0] && got[1] === want[1], JSON.stringify({ diff, tally: [got[1], want[1]], same: got[0] === want[0] }));
     await f.c.close();
+  } finally { server.setRefuse(null); await c.close(); }
+}
+/* (v491-FST) WHAT A DOOR ASKS FOR, counted and not timed (a machine's load changes milliseconds, never these): with the packs of the stories, their base and
+   the labs' tables refused, a new reader's tap on Games opens the hub and a game asks its first question out of a few small files, at most 5 % of the
+   packs' weight; the deck, the progress page and the search field ask for nothing at all. A door that waits for the last story again turns this red. */
+async function firstChecks(browser, server, base) {
+  const size = f => fs.statSync(path.join(SITE, 'data', f)).size, D = fs.readdirSync(path.join(SITE, 'data')).filter(f => /\.bin$/.test(f)), whole = D.filter(f => /^(s1|p\d+)-/.test(f)).reduce((a, f) => a + size(f), 0);
+  server.setRefuse(rel => /^data\/(s1|v1|p\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
+  try {
+    await p.waitForFunction(() => Late374.ran && !BODY341.g350, null, { timeout: 90000 }); await p.waitForTimeout(500); const asked = () => [...new Set(server.log.filter(x => /^data\/o\d+-/.test(x)))], before = asked().length;
+    const show = () => p.waitForFunction(() => sheet.classList.contains('show') && sheetInner.innerText.length > 40, null, { timeout: 15000 }).then(() => true, () => false), doors = {};
+    for (const [n, f] of [['deck', 'openDeck()'], ['progress', 'openStats()'], ['search', "openSearch('')"]]) { await p.evaluate(f => { closeSheet(); sheetInner.innerHTML = ''; (0, eval)(f); }, f); doors[n] = await show(); } const none = asked().length - before;
+    await p.evaluate(() => closeSheet()); await p.waitForTimeout(400); await p.locator('#navGames:visible, #gamesOpen:visible, #tabbar [data-nav=games]:visible').first().click(); const hub = await p.waitForSelector('#gCase', { timeout: 30000 }).then(() => true, () => false);
+    const q = {}; if (hub) for (const g of ['gCase', 'gHarakat', 'gMatch', 'gSarf']) { await p.evaluate(g => { openGames(); document.getElementById(g).click(); }, g); q[g] = await p.waitForFunction(() => document.getElementById('gBack') && sheetInner.querySelectorAll('.opts button, .match-grid button').length > 1, null, { timeout: 8000 }).then(() => true, () => false); }
+    const few = asked().slice(before), kb = few.reduce((a, f) => a + size(path.basename(f)), 0), miss = await p.evaluate(() => (window.__bodyMiss341 || []).slice(0, 4));
+    ok(`first: with every pack refused the deck, the progress page and the search field open and ask for no story; Games opens and four games ask on ${few.length} small files, ${(100 * kb / whole).toFixed(1)} % of the packs' weight (≤ 5 %)`, Object.values(doors).every(Boolean) && !none && hub && Object.values(q).every(Boolean) && few.length <= 12 && kb <= whole * .05 && !miss.length && !p.errs.length, JSON.stringify({ doors, none, hub, q, few: few.length, kb: Math.round(kb / 1024), miss, errs: p.errs.slice(0, 3) }));
+    await p.evaluate(() => { openGames(); document.getElementById('gTartib').click(); }); const wait = await p.evaluate(() => document.getElementById('gTartib') && document.getElementById('gTartib').getAttribute('aria-busy') === 'true'); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
+    const began = await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.game-pick') && document.getElementById('gBack'), null, { timeout: 180000 }).then(() => true, () => false);
+    ok('first: a game that asks the whole shelf says so on its card and starts by itself when the last story is in', wait && began && !p.errs.length, JSON.stringify({ wait, began, errs: p.errs.slice(0, 3) }));
   } finally { server.setRefuse(null); await c.close(); }
 }
 async function splitChecks(browser, server, base, late) {
@@ -327,6 +347,7 @@ async function prevChecks(browser, server, base, prev) {
   if (!base.endsWith('/')) base += '/';
   console.log('site ' + SITE + '\nbase ' + base + (server ? ' (the test\'s own server, the bundle\'s header rules)' : ' (an external server)'));
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  if (process.argv.includes('--first')) { try { await firstChecks(browser, server, base); } catch (e) { ok('the run completed', false, String(e).slice(0, 400)); } await browser.close(); process.exit(failed ? 1 : 0); }   // (v491-FST) only what the doors ask for
   const ctx = await browser.newContext({ viewport: { width: 412, height: 860 } });
   await ctx.addInitScript(() => {
     window.__csp372 = [];
@@ -427,7 +448,7 @@ async function prevChecks(browser, server, base, prev) {
     await ctx.setOffline(false); off = false;
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
-    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
+    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); if (fs.readdirSync(path.join(SITE, 'data')).some(f => /^o\d+-/.test(f))) await firstChecks(browser, server, base); }
     if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
     if (server) await midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev')));
