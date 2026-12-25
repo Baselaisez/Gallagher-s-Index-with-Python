@@ -53,6 +53,15 @@ class TestRul376(unittest.TestCase):
             Shakl.apply(c)
             self.assertEqual(shown(c), w["shakl"], w["text"])
 
+    def test_the_endings_alone(self):
+        moved = 0
+        for w in self.d["out"]["ends"]:
+            a = [dict(x) for x in w["words"]]
+            Dabt.endings(a, w["rows"], self.q)
+            self.assertEqual(shown(a), w["out"], " ".join(x["w"] for x in w["words"]))
+            moved += any([x["out"], x["k"], x["rule"]] != o for x, o in zip(w["words"], w["out"]))
+        self.assertGreaterEqual(moved, 8)
+
     def test_verb_or_noun(self):
         e, said = Kalima376(self.q), set()
         for r in self.d["out"]["kalima"]:

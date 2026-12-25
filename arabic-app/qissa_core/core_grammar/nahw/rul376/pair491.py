@@ -431,7 +431,7 @@ class MafulMabni(Qaida):
 
 
 class MafulThani(Qaida):
-    id, cite, src = "maful-thani", "تنصب المبتدأ والخبر على أنهما مفعولان لها", "ajurrumiyya:95"
+    id, cite, src = "maful-thani-damir", "تنصب المبتدأ والخبر على أنهما مفعولان لها", "ajurrumiyya:95"
 
     def at(self, s, i):
         r, p = s[i], s[i - 1]
@@ -501,15 +501,6 @@ class AtfJumla(Qaida):
         return self.say("mub") if r.joined and not p.stop and r.al and r.v == "raf" and n.verb and "مضارع" in n.L and "الواو ضمير" in n.L and closed(s, i, k) else None
 
 
-class MubtadaDua(Qaida):
-    id, cite, src = "mubtada-dua", "وأما سلام عليك وويل لك وما أشبههما من الأدعية فمتروكة على حالها", "mufassal:187"
-
-    def at(self, s, i):
-        r, n = s[i], s[i + 1]
-        return self.say("mub") if (r.noun and t("^[وف]?(?:ويل|سلام|طوبي)$", r.b) and r.v == "raf" and not r.enc and n and not r.stop and (n.fused or n.pron or letter(n))
-                                   and not mub_now(r) and (i == 0 or s[i - 1].stop or r.joined)) else None
-
-
 class ManIstifham(Qaida):
     """«مَنْ», «مَا», «أَيّ» that ask, by the empty seat of their clause."""
 
@@ -556,7 +547,7 @@ class ManIstifham(Qaida):
 
 
 class ManShart(Qaida):
-    id, cite, src = "man-shart", "ومن يقم أقم معه", "awdah:849"
+    id, cite, src = "man-shart", "من يقم أقم معه", "awdah:849"
 
     def at(self, s, i):
         r, n, p = s[i], s[i + 1], s[i - 1]
@@ -668,5 +659,5 @@ class KhabarTaaddud(Qaida):
         return self.say("khabarThani", i - 1) if t(DAMIR, h.b) or t("^[وف]?[اأإ]?ن(?:ه|ك|ي|ني|هم)$", h.b) or name(h) and not r.al and not letter(s[i - 3]) else None
 
 
-OWN = (HasrMaful, MafulMarifa, MafulWears, MafulAid, MafulNakira, MafulMabni, MafulThani, MafulMuqaddam, ZawjIthnan, AtfJumla, MubtadaDua, ManIstifham, ManShart, KayfKana, KhabarJarr,
+OWN = (HasrMaful, MafulMarifa, MafulWears, MafulAid, MafulNakira, MafulMabni, MafulThani, MafulMuqaddam, ZawjIthnan, AtfJumla, ManIstifham, ManShart, KayfKana, KhabarJarr,
        KhabarInnaJarr, KhabarTaaddud)

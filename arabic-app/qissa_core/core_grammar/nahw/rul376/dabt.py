@@ -25,7 +25,8 @@ def one(rx: str, to: Any, s: str) -> str:
 
 
 class Dabt:
-    def __init__(self, words: List[Dict[str, Any]], rows: List[Dict[str, Any]], oracle: Oracle, skip: Sequence[str] = (), typed: Optional[List[str]] = None):
+    def __init__(self, words: List[Dict[str, Any]], rows: List[Dict[str, Any]], oracle: Oracle, skip: Sequence[str] = (), typed: Optional[List[str]] = None, ends: bool = False):
+        self.ends = ends
         self.W, self.R, self.q, self.skip = words, rows, oracle, set(skip)
         self.B = [b_of(x.get("w") or "") for x in words]
         self.joined = -1
@@ -265,7 +266,7 @@ class Dabt:
     # ── v491-ENG: the letters settle the ending
     def seat(self, i: int) -> str:
         """The office of a word whose letters say rafʿ where the reading said another case."""
-        if t("^[وف][ء-ي]{3}", self.B[i]) and i > 0 and not self.end(i) and t("^[وف]\u064e", self.o(i)) and not t("^[وف]", str(self.row(i).get("root") or "")):
+        if t("^[وف][ء-ي]{3}", self.B[i]) and i > 0 and not self.end(i) and not t("^[وف]", str(self.row(i).get("root") or "")):
             return "atf"
         if i == 0 or self.end(i):
             return "mubtada"
@@ -284,37 +285,61 @@ class Dabt:
         return x["rule"] if x.get("k") == "raf" and x.get("rule") else self.seat(i)
 
     def nun(self, i: int) -> None:
-        """«الزَّيْدَانِ», «الزَّيْدُونَ», «بِسِتِّينَ»: the nūn has one vowel whatever the case is (Awḍaḥ 248, 259); «عُثْمَان», «زَيْتُون» are singulars."""
+        """«الزَّيْدَانِ», «الزَّيْدُونَ», «بِسِتِّينَ»: the nūn has one vowel whatever the case is (Awḍaḥ 248, 259); «عُثْمَان», «زَيْتُون» are singulars, and the rhyme's sukūn is the poet's."""
         b, r, o = self.B[i], self.row(i), self.o(i)
-        m, e = re.search("(ان|ون|ين)$", b), re.search("([\u064b-\u0652]?)([اوي]\u0652?)ن([\u064b-\u0652]*)$", o)
-        if not m or not e or not (r.get("kind") or "").startswith("noun") or r.get("enc"):
+        m, e = re.search("(ان|ون|ين)$", b), re.search("([\u064b-\u0651]*)([اوي]\u0652?)ن([\u064b-\u0652]*)$", o)
+        if not m or not e or not (r.get("kind") or "").startswith("noun") or r.get("enc") or "\u0652" in e[3]:
             return
         f = re.sub("[أإآ]", "ا", b)
         jam, who = t(IQD, f), t("^[وف]?اللذ(?:ان|ين)$", f)
-        if not jam and not who and (self.q.ask("nameLex", b) or not self.q.ask("two", b)):
+        if not jam and not who and (not t("^[وفبلك]*ال", b) and self.q.ask("nameLex", b) or not self.q.ask("two", b)):
             return
-        dual = who or not jam and (m[1] == "ان" or m[1] == "ين" and e[1] == "\u064e")
-        pre = "\u064e" if dual or m[1] == "ان" else "\u064f" if m[1] == "ون" else "\u0650"
-        stem = (b[0] + "\u064e" if t("^[وف]", b) else "") + "اللَّذ" if who else o[:-len(e[0])]
-        out = stem + pre + {"ان": "ا", "ون": "و", "ين": "ي\u0652" if dual else "ي"}[m[1]] + "ن" + ("\u0650" if dual else "\u064e")
-        if nfc(out) == o:
+        dual = who or not jam and (m[1] == "ان" or m[1] == "ين" and "\u064e" in e[1])
+        pre = ("\u064e" if dual else "\u064f" if m[1] == "ون" else "\u0650") + ("\u0651" if "\u0651" in e[1] else "")
+        if self.ends and m[1] != "ين":
+            head = o[:len(o) - len(e[3])]
+        else:
+            stem = (b[0] + "\u064e" if t("^[وف]", b) else "") + "اللَّذ" if who else o[:-len(e[0])]
+            head = stem + pre + {"ان": "ا", "ون": "و", "ين": "ي\u0652" if dual else "ي"}[m[1]] + "ن"
+        out = head + ("\u0650" if dual else "\u064e")
+        if nfc(out).replace("ي\u0652", "ي") == o.replace("ي\u0652", "ي"):
             return
         x = self.W[i]
         k = "raf" if m[1] != "ين" else "nasb" if x.get("k") == "raf" else x.get("k")
         self.put(i, out, k, self.letters(i) if m[1] != "ين" else x.get("rule"), "nun-ithnan" if dual else "nun-jam")
 
     def fath(self, i: int) -> None:
-        """«ضَرَبَ زَيْدٌ عَمْرًا وَبَكْرٌ خَالِدًا»: naṣb with tanwīn is written with an alif, so a word typed without one is in rafʿ, or in jarr behind its muḍāf (al-Mumtiʿ 2163)."""
-        b, o = self.B[i], self.o(i)
-        if not t("\u064b\u0651?ا$", o) or t("[اىء]$", b) or not (self.row(i).get("kind") or "").startswith("noun"):
-            return
+        """«ضَرَبَ زَيْدٌ عَمْرًا وَبَكْرٌ خَالِدًا»: naṣb with tanwīn is written with an alif (al-Mumtiʿ 2163), so a word typed without one is a muḍāf, or in jarr by what stands before it, or in rafʿ; «بَعْدُ» alone is built on its ḍamma."""
+        b, o, x = self.B[i], self.o(i), self.W[i]
         fold = lambda z: re.sub("[أإآ]", "ا", z)  # noqa: E731
-        if fold(re.sub("[^ء-ي]", "", o)) != fold(b) + "ا":
+        noun = lambda j: (self.row(j).get("kind") or "").startswith("noun")  # noqa: E731
+        if not t("\u064b\u0651?ا$", o) or t("[اىيء]$", b) or not noun(i) or fold(re.sub("[^ء-ي]", "", o)) != fold(b) + "ا":
             return
-        p, q, po = self.B[i - 1] if i > 0 and not self.end(i) else "", self.row(i - 1), self.o(i - 1)
-        mudaf = (bool(p) and not t("^[وف][ء-ي]{3}", b) and (q.get("kind") or "").startswith("noun") and not q.get("enc") and not t("^[وفبلك]*ال", p)
-                 and not t("[\u064b-\u064d]\u0651?ا?$", po) and t("[\u064e\u064f\u0650]\u0651?$", po) and not self.q.ask("closed", p) and not self.q.ask("nameLex", p))
-        self.put(i, cut(o) + ("\u064d" if mudaf else "\u064c"), "jarr" if mudaf else "raf", "mudafIlayh" if mudaf else self.letters(i), "fath-alif")
+
+        def put(e: str, k: Any, rule: Any) -> None:
+            self.put(i, one("(\u0651?)$", lambda z: e + z[1], cut(o)), k, rule, "fath-alif")
+
+        root, al = str(self.row(i).get("root") or ""), "^[وفبلك]*ال"
+        joined = t("^[وف][ء-ي]{3}", b) and not t("^[وف]", root)
+        p, po, n = self.B[i - 1] if i > 0 and not self.end(i) else "", self.o(i - 1), "" if self.end(i + 1) else self.B[i + 1]
+        if t("^[وف]?(?:قبل|بعد)$", b):
+            return put("\u064f", "mabni", "zarf")
+        if t("^[وف]?[بلك][ء-ي]{3}", b) and t("^(?:[وف]\u064e)?[بل]\u0650|^(?:[وف]\u064e)?كَ", o) and not t("^[بلك]", root):
+            return put("\u064d", "jarr", "jarr")
+        if n and noun(i + 1) and not t("^[وف][ء-ي]{3}", n) and not (t("^[بلك][ء-ي]{3}", n) and not t("^[بلك]", str(self.row(i + 1).get("root") or ""))) and not t(al, b) and not self.q.ask("nameLex", b) and (n.startswith("ال") or self.row(i + 1).get("enc") or self.rule(i + 1) == "mudafIlayh"):
+            if joined and p and noun(i - 1) and t("[\u064c\u064f]\u0651?$", po):
+                return put("\u064f", "raf", "atf")
+            if joined and p and noun(i - 1) and t("[\u064d\u0650]\u0651?$", po):
+                return put("\u0650", "jarr", "atf")
+            return put("\u064e", x.get("k"), x.get("rule"))
+        if joined and p and noun(i - 1) and t("[\u064d\u0650]\u0651?$", po):
+            return put("\u064d", "jarr", "atf")
+        if x.get("rule") == "nat" and not joined and p and noun(i - 1) and t("\u064d\u0651?$", po):
+            return put("\u064d", "jarr", "nat")
+        if (p and not joined and noun(i - 1) and not self.row(i - 1).get("enc") and not t(al, p) and t("[\u064e\u064f\u0650]\u0651?$", po)
+                and not self.q.ask("closed", p) and not self.q.ask("nameLex", p)):
+            return put("\u064d", "jarr", "mudafIlayh")
+        put("\u064c", "raf", self.letters(i))
 
     @classmethod
     def apply(cls, words: List[Dict[str, Any]], rows: List[Dict[str, Any]], oracle: Oracle, text: str = "", skip: Sequence[str] = ()) -> None:
@@ -326,3 +351,12 @@ class Dabt:
                 d.nasb(i)
             for f in (d.tajrid, d.ghayr, d.idafa, d.basmala, d.wallah, d.ibn, d.kunya, d.forms, d.zarf_jumla, d.sitta, d.la_jins, d.idh, d.nun, d.fath):
                 f(i)
+
+    @classmethod
+    def endings(cls, words: List[Dict[str, Any]], rows: List[Dict[str, Any]], oracle: Oracle, skip: Sequence[str] = ()) -> None:
+        """The lab that writes the endings only: the two bābs the letters settle, and nothing more."""
+        d = cls(words, rows, oracle, skip, ends=True)
+        for i, b in enumerate(d.B):
+            if b and bare(words[i]):
+                d.nun(i)
+                d.fath(i)

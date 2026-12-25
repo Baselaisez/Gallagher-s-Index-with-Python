@@ -81,10 +81,30 @@ class Shakl:
             s = re.sub("هُمَا$", "هِمَا", s)
         return s
 
+    @staticmethod
+    def fail(x: Dict[str, Any]) -> None:
+        """«وَاهِب», «فَاهِم»: an alif that bears no hamza bears no vowel; a word typed with its vowels keeps them."""
+        o = nfc(x["out"])
+        if not re.search("^[وف]\u064e?ا[\u064e\u064f\u0650]", o):
+            return
+        w = re.sub("[^ء-ي\u064b-\u0652]", "", nfc(str(x.get("w") or "")))
+        s = None
+        if re.search("[\u064b-\u0652]", w):
+            s = None if re.search("ا[\u064e\u064f\u0650]", w) else w
+        else:
+            m = re.search("^([وف])ا([ء-ي])([ء-ي])(ة?)(ا?)$", w)
+            if m:
+                k = "\u064d" if x.get("k") == "jarr" else ("\u064b" if m[4] or m[5] else "\u064e") if x.get("k") == "nasb" else "\u064c"
+                s = m[1] + "\u064eا" + m[2] + "\u0650" + m[3] + ("\u064e" + m[4] if m[4] else "") + ("\u064bا" if m[5] else k)
+        if s and s != o:
+            x["out"] = nfc(s)
+
     @classmethod
     def apply(cls, words: List[Dict[str, Any]]) -> None:
         from .isnad import bare, flat
         for at, x in enumerate(words):
+            if isinstance(x.get("out"), str):
+                cls.fail(x)
             out = x.get("out")
             if not isinstance(out, str) or "\u0651" not in out:
                 continue
