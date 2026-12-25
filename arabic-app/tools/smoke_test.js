@@ -8568,7 +8568,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const gone = await page.evaluate(async () => { const o = { tool: LAB_TOOLS.some(t => t.id === 'model'), fn: ['renderModelOut', 'renderModelBook', 'modelBarsHtml', 'modelSentChipsHtml', 'modelVerdictHtml'].filter(n => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } }) };
       o.strings = Object.keys(L.en).concat(Object.keys(L.tr)).filter(k => /^(?:model(?:Intro|Honest|Off|Ph|Hint|Tally)|mlScore|tagScore|labModel)/.test(k));
       const keep = conjState.lab; conjState.lab = 'model'; openConjugator(); await new Promise(res => setTimeout(res, 300)); o.body = (document.getElementById('labBody') || {}).textContent.trim().length; o.bars = document.querySelectorAll('.mbar, .model-card, #modelOut').length;
-      o.ranks = IrabModel.rank(IrabModel.features('زَيْدًا', 1, 3, 'verb', { prevFull: 'رَأَيْتُ', nextFull: null })).length; conjState.lab = keep; return o; });
+      o.ranks = (IrabModel.predict('زَيْدًا', 1, 3, 'verb', { prevFull: 'رَأَيْتُ', nextFull: null }) || []).length; conjState.lab = keep; return o; });
     if (gone.tool || gone.fn.length || gone.strings.length || gone.bars) throw new Error('the Model lab is still about: ' + JSON.stringify(gone));
     if (gone.body < 40 || gone.ranks < 5) throw new Error('an old road to the lab must open a page, and the duel must keep its model: ' + JSON.stringify(gone));
     // …and the shipped conjunction features fire where their parents meet
@@ -16809,7 +16809,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     }
   });
 
-  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; the index\'s shelves hold every tool once (v491-OYN: «Başlangıç» 6 · Sarf 10 · Nahiv 22 · Belâgat 5 = 43 since v492-THL took the Model lab out; the science of a tool, LAB_TOOLS.group: 13 · 19 · 5 · 6), each with a line that says what it is for in both languages, and the rail is not drawn over its own index (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
+  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; the index\'s shelves hold every tool once (v491-OYN: «Başlangıç» 6 · Sarf 10 · Nahiv 22 · Belâgat 5 = 43 since v492-THL took the Model lab out; the science of a tool, LAB_TOOLS.group: 13 · 20 · 5 · 5), each with a line that says what it is for in both languages, and the rail is not drawn over its own index (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
     const J = JSON.stringify;
     const keep = await page.evaluate(() => { const k = conjState.lab; try { localStorage.removeItem('qissa-lab-recent'); } catch (e) {} conjState.lab = 'home'; conjState.labQ = ''; openConjugator(); return k; });
     await page.waitForSelector('.sheet.show .lab-home', { timeout: 10000 });
@@ -16818,7 +16818,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       mute: LAB_TOOLS.filter(t => !Lab491.D[t.id] || Lab491.D[t.id].length !== 2 || Lab491.D[t.id].some(x => !x || x.length > 52)).map(t => t.id), told: [...document.querySelectorAll('.lab-tile small')].every(x => x.textContent.length > 8), railUp: document.querySelector('.labrail').getBoundingClientRect().height,
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.sci) !== J({ sarf: 13, nahw: 19, fahm: 6, balagha: 5 }) || !r0.once || r0.mute.length || !r0.told || r0.railUp !== 0) throw new Error('the index: ' + J([r0.sci, r0.once, r0.mute, r0.told, r0.railUp]));
+    if (J(r0.sci) !== J({ sarf: 13, nahw: 20, fahm: 5, balagha: 5 }) || !r0.once || r0.mute.length || !r0.told || r0.railUp !== 0) throw new Error('the index: ' + J([r0.sci, r0.once, r0.mute, r0.told, r0.railUp]));
     if (J(r0.groups) !== J([['start', 6], ['sarf', 10], ['nahw', 22], ['balagha', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v371-S) + «huruf», the Ḥurūf al-Maʿānī course, to Naḥw: 19 → 20 (the new tool, nothing else) */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
     if (J(r0.rail) !== J(r0.table) || r0.table.length !== 43 || new Set(r0.table).size !== 43)   /* (v492-THL) without «model» */   /* (v371-S) + «huruf» = 44 */   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
@@ -20665,7 +20665,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         openStory(st); await w(300); meas('story');
         document.querySelector('#story .word').click(); await w(150);
         for (const tb of ['word', 'sarf', 'irab', 'grammar']) { const b = sheetInner.querySelector(`.ws-tabs [data-tab="${tb}"]`); if (b) { b.click(); await w(150); const d = document.getElementById('illa346'); if (d) d.open = true; meas('word-' + tb); } }
-        closeSheet(); openIrabSheet(SENTENCE_FLAT[0].sen); await w(150); meas('tarkib');
+        closeSheet(); openIrabSheet(SENTENCE_FLAT[0].sen); await w(150); meas('tarkib');   // (v492-THL) at levels 1 and 2 the sheet opens short; measured short, and again after the one tap that opens the whole of it
+        { const b = sheetInner.querySelector('.sd-btn'); if (b) { b.click(); await w(200); meas('tarkib-all'); } }
         const js = [...sheetInner.querySelectorAll('table.irab-sheet button.jump[lang="ar"]')];
         out.jump = { n: js.length, minFont: Math.min(...js.map(j => parseFloat(getComputedStyle(j).fontSize))), clipped: js.filter(j => getComputedStyle(j).overflow !== 'visible' || j.scrollHeight > j.clientHeight + 2).length };   /* the vowels inside the word's own line box (2 px for the face's ink); sideways the glyphs' bearings may overhang, nothing clips them */
         const hb = sheetInner.querySelector(':scope > .tabs:first-child > button.on:only-child'); out.title = hb ? { bg: getComputedStyle(hb.parentElement).backgroundColor, fs: parseFloat(getComputedStyle(hb).fontSize), clip: hb.scrollHeight > hb.clientHeight + 1 } : null;

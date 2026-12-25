@@ -21541,7 +21541,7 @@ function* jumlaGen367(){
     h += Sade492.row(r, i, C492[i], lang, escapeAttr(tv368 ? Imla377.text(r.w) : r.w), `${r.seg && r.seg.length > 1
           ? `<span class="vseg" lang="ar" dir="rtl">${escapeAttr(r.seg.join(" + "))}</span>` : ""}${
       mb ? `<div class="murib" lang="ar" dir="rtl">${tv368 ? Imla377.line(mb.ar, rows) : mb.ar}</div>
-        <div class="murib-x">${escapeAttr(mb[lang === "tr" ? "tr" : "en"])}</div>${Nahw374.cardHtml(mb, lang, rows, i)/* v374-QWD */}${Illa346.ladderHtml(null, { line: mb.ar, w: r.w, auto: true, gov: gv346 && gv346.r[i] && !(yq && yq.tier === "open") ? { x: gv346.r[i], words: gv346.words } : null, opt: Illa346.typedOpt(r.w, mb.ar) }).replace('id="illa346"', 'data-i="' + i + '"')}${Jana365.typedHtml(r, mb)/* v365-N */}` : ""}${
+        <div class="murib-x">${escapeAttr(mb[lang === "tr" ? "tr" : "en"])}</div>${Nahw374.cardHtml(mb, lang, rows, i)/* v374-QWD */}${Illa346.ladderHtml(null, { line: mb.ar, w: r.w, auto: true, gov: gv346 && gv346.r[i] && Tutarli492.gov(gv346.r[i], V492[i]) ? { x: gv346.r[i], words: gv346.words } : null, opt: Illa346.typedOpt(r.w, mb.ar) }).replace('id="illa346"', 'data-i="' + i + '"')}${Jana365.typedHtml(r, mb)/* v365-N */}` : ""}${
       r.lemma ? `<div class="vlex"><b lang="ar">${escapeAttr(r.lemma)}</b>${
         r.gloss ? " — " + T(r.gloss) : ""}</div>` : ""}${Istilah372.cardHtml(r, lang, rows)/* v372-QWD */}${
       chips.length ? `<div class="vmeta">${chips.join("")}</div>` : ""}${
@@ -59357,7 +59357,7 @@ button.dabt-w.yq-likely, button.dabt-w.yq-open { text-decoration-line: underline
   /* the Jumla lab's card: attributes on the <li>, the chip beside the word, the panel under the line */
   liAttrs(y){ return ` data-yq="1" data-tier="${y.tier}"${y.alts.length ? ` data-alts="${y.alts.map(a => a.role).join(",")}"` : ""}${typeof window !== "undefined" && window.__QISSA_YQ_KEYS ? ` data-yk="${escapeAttr(y.key)}" data-sk="${escapeAttr(y.sk || "")}"` : ""}`; },
   rolePanel(y, lang){ if (y.tier === "certain") return ""; const X = this.TXT[lang === "tr" ? "tr" : "en"], li = lang === "tr" ? 2 : 1;
-    const items = y.alts.filter(a => this.ROLE_LBL[a.role]).slice(0, 4).map(a => ({ ar: this.ROLE_LBL[a.role][0], note: this.ROLE_LBL[a.role][li] + (a.pct ? " · %" + a.pct : "") }));
+    const items = y.alts.filter(a => this.ROLE_LBL[a.role]).slice(0, 4).map(a => ({ ar: this.ROLE_LBL[a.role][0], note: this.ROLE_LBL[a.role][li] }));
     return this.panel(y.role && y.role !== "noun" ? X.alts : X.none, items, lang, y.bare ? X.bare : ""); },
   tally(list){ const c = { certain: 0, likely: 0, open: 0 }; for (const t of list) if (c[t] != null) c[t]++; return c; },
   /* ── the vowelling lab (renderDabtOut): the words of the line carry the vowelling half's tiers (words[i].tier / .alts; absent = not judged → likely, drawn only when the engine itself wrote the vowels) */
@@ -65002,7 +65002,9 @@ class Tutarli492 {
   /* the case a line names for the word itself; none where it parts the letter from the seat («لَفْظًا … مَحَلًّا») */
   static kase(ar){ if (/لفظا|محلا/.test(this.bare(ar))) return null; const b = this.bare(ar).split(/،/).map(x => x.trim()).filter((x, i) => i === 0 || !/^و(?!علام)/.test(x) || /^والظاهر/.test(x)).join("، "); 
     const m = b.match(/في محل (رفع|نصب|جر)/) || b.match(/(?:^|[ ،])(مرفوع|منصوب|مجرور)(?![ا-ي])/); return m ? { "رفع": "raf", "نصب": "nasb", "جر": "jarr", "مرفوع": "raf", "منصوب": "nasb", "مجرور": "jarr" }[m[1]] : null; }
-  static verdict(ar){ const rd = Yaqin369.read(ar || ""), n = rd.cls === "noun"; return { cls: ar ? rd.cls : null, role: n ? rd.role : null, k: n ? this.kase(ar) : null }; }
+  static verdict(ar){ const rd = Yaqin369.read(ar || ""), n = rd.cls === "noun", k = n ? this.kase(ar) : null; return { cls: ar ? rd.cls : null, role: n ? this.true(rd.role, k, ar) : null, k }; }
+  /* the reader of the lines knows «خَبَرُ» and «اسْمُ كَانَ»; the khabar of لَا، مَا، لَاتَ، إِنْ and of لَا زَالَ is manṣūb like that of kāna, and «اسْمُ كَأَنَّ» is of the sisters of inna */
+  static true(r, k, ar){ const t = String(ar).replace(/[\u064B-\u0652\u0670]/g, "").replace(/[أإآ]/g, "ا"); return k === "nasb" && (r === "khabar" && /خبر/.test(t) && !/خبر (?:ال)?مبتدا/.test(t) || r === "khabarInna" && /خبر «?(?:لا زال|لات|ما)|عمل «?ليس/.test(t)) ? "khabarKana" : r === "ismKana" && /اسم «?كان»?/.test(t) && /كَأَنَّ/.test(String(ar).normalize("NFC")) ? "ismInna" : r; }
   static fits(role, k){ const n = this.NEED[role]; return !role || !k || !n || n === k || role === "zarf" && k === "jarr"; }
   static kin(r){ return /^khabar/.test(r || "") ? "khabar" : r; }
   /* the reading of a whole sentence, for a page that has no cards of its own (the Qawāʿid checker) */
@@ -65028,6 +65030,8 @@ class Tutarli492 {
     if (j < 0) return; const want = /نَائِبُ/.test(m[1]) ? "naib" : /اسْمُ/.test(m[1]) ? "ismKana" : "fail", v = C[j].v; if (v.role === want) return;
     const cut = (s, re) => String(s || "").replace(re, "").replace(/\s+([.;,])/g, "$1"); c.mb = { ...c.mb, ar: c.mb.ar.replace(this.DOER, "").replace(/([^.])$/, "$1"), en: cut(c.mb.en, /(?:\s*—|,|;)?\s*and its (?:nāʾib al-fāʿil|doer|ism)[^«]*«[^»]*»(?: — or a concealed[^;—.]*)?/), tr: cut(c.mb.tr, /(?:\s*—|,|;)?\s*ve (?:nâib-i fâili|fâili|ismi)[^«]*«[^»]*»(?: — ya da[^;—.]*)?/) };
     this.open(C[j], want); }
+  /* the governor under «Neden?» comes from the vowelling engine: kept where its office is the card's, and never for a word shown without an office */
+  static gov(g, v){ const r = this.LED[g && g.rule]; return v.cls !== "noun" || !!v.role && (!r || this.kin(r) === this.kin(v.role)); }
   /* the notes under a word that speak of an office: kept only where the cards say the same */
   static notes(rows, V, i){ const v = V[i], n = V[i + 1]; return (rows[i].notes || []).filter(x => { const e = x.en || "";
       { const m = /^([\u0600-\u06FF]+) — /.exec(e), w = this.flat(rows[i].w).replace(/^[وف]?ال/, ""); if (m && this.flat(m[1]).length - w.length > 1) return false; }   /* «مِفْعَال» is no measure of «مَال» */
@@ -65036,11 +65040,11 @@ class Tutarli492 {
       if (/likely the fa'il/.test(e)) return v.role === "fail" || v.role === "naib"; if (/likely the MAF'UL/.test(e)) return v.role === "maful"; return true; }); }
   /* the arrows of the map */
   static KIND = { fail: "fail", naib: "naib", maful: "maful", zarf: "zarf", hal: "hal", mutlaq: "mutlaq", lah: "lah", maah: "maah", tamyiz: "tamyiz", ismKana: "ism", ismInna: "ism", khabarKana: "khabar", khabarInna: "khabar" };
-  static roleOf(e, V, rows){ const inna = () => /^[وف]?(?:ان|لكن|لعل|ليت|كان$)/.test(this.flat(rows[e.from].w)) && V[e.from].cls !== "verb"; return { jarr: "majrur", idafa: "mudafIlayh", fail: "fail", maful: "maful", nida: "munada", lajins: "ismInna", atf: "atf", khabar: "khabar", ism: inna() ? "ismInna" : "ismKana" }[e.kind] || null; }
+  static roleOf(e, V, rows){ const inna = () => /^[وف]?[لبك]?(?:ان|لكن|لعل|ليت|كان$)/.test(this.flat(rows[e.from].w)) && V[e.from].cls !== "verb"; return { jarr: "majrur", idafa: "mudafIlayh", fail: "fail", maful: "maful", nida: "munada", lajins: "ismInna", atf: "atf", khabar: "khabar", ism: inna() ? "ismInna" : "ismKana" }[e.kind] || null; }
   static edges(rows, E, V){ const out = [], seen = new Set(); for (const e of E) { const r = this.roleOf(e, V, rows), v = V[e.to]; let kind = e.kind;
       if (r) { if (e.kind === "atf" && v.cls !== "noun") { /* a verb joined to a verb */ } else if (v.cls !== "noun" || !v.role) continue;
-        else if (/^(ism|khabar)$/.test(e.kind) && /Inna$|Kana$/.test(v.role) && /Inna$/.test(v.role) === (V[e.from].cls === "verb")) continue;   /* «كَانَ يَعْلَمُ أَنَّ الْأَمَانَةَ قَلِيلَةٌ»: the ism and the khabar are those of «أَنَّ», no arrow from «كَانَ» */
-        else if (this.kin(r) !== this.kin(v.role)) { if (!/^(fail|maful|khabar|ism)$/.test(e.kind) || !this.KIND[v.role] || V[e.from].cls !== "verb" && !/^khabar|^ism/.test(v.role)) continue; kind = this.KIND[v.role]; } }
+        else if (/^(ism|khabar)$/.test(e.kind) && (/Inna$|Kana$/.test(v.role) && /Inna$/.test(v.role) === (V[e.from].cls === "verb") || v.role === "khabar" && V[e.from].cls === "verb")) continue;   /* «كَانَ يَعْلَمُ أَنَّ الْأَمَانَةَ قَلِيلَةٌ»: the ism and the khabar are those of «أَنَّ», no arrow from «كَانَ» */
+        else if (this.kin(r) !== this.kin(v.role)) { if (!/^(fail|maful|khabar|ism)$/.test(e.kind) || !this.KIND[v.role] || V[e.from].cls !== "verb" && !/^khabar|^ism/.test(v.role) || V[e.from].cls === "verb" && /Inna$/.test(v.role)) continue; kind = this.KIND[v.role]; } }
       const key = kind === e.kind && !r ? e.from + ">" + e.to + kind : "r" + e.to + kind; if (seen.has(key)) continue; seen.add(key); out.push(kind === e.kind ? e : { ...e, kind }); } return out; }
   /* the rows of the ledger; a rule is said of a word only in the office its card gives it */
   static LED = { fail: "fail", maful: "maful", mudafIlayh: "mudafIlayh", innaIsm: "ismInna", kanaIsm: "ismKana", kanaKhabar: "khabarKana", munadaMudaf: "munada", munada: "munada", laJins: "ismInna", tamyizAdad: "tamyiz", jarr: "majrur" };
@@ -65120,7 +65124,8 @@ class Vekil492 {
   static MOVE = /^(?:رجع|عاد|جاء|اتي|اتى|اقبل|ذهب|خرج|دخل|وصل|حضر|قام|وقف|جلس|قعد|نام|مشي|مشى|سار|سافر|نزل|صعد|بكي|بكى|ضحك|عاش|مات|هرب|رحل|انصرف|حضر|ركض|جري|جرى|ظهر|بقي|بات)$/;
   static TIME = /^(?:صباحا|مساء|ليلا|نهارا|غدا|يوما|شهرا|عاما|سنه|سنة|اسبوعا|ساعه|ساعة|دقيقه|دقيقة|يومين|شهرين|ظهرا|عصرا|فجرا|ضحى|دائما|ابدا|حينا|زمنا|مده|مدة)$/;
   static post(rows, i, L){ const r = rows[i]; if (!L || !L.ar || i < 1 || !/^noun/.test(r.kind || "") || r.fusedJarr || r.afterJarr || r.enc) return L; const e = this.end(r.w), f = this.f(r.w); if (e ? e !== "\u064B" : !/ا$/.test(f) && !this.TIME.test(f) || /^ال/.test(f)) return L;
-    const rd = Yaqin369.read(L.ar), time = this.TIME.test(f); if (rd.role && !/^(?:maful|tamyiz|mudafIlayh|nat|mutlaq)$/.test(rd.role)) return L; let j = i - 1, seen = 0, obj = false; for (; j >= 0 && !/^verb/.test(rows[j].kind || ""); j--) { const x = rows[j]; if (/^noun/.test(x.kind || "") && !x.fusedJarr && !x.afterJarr && !/^verb/.test((rows[j - 1] || {}).kind || "") && !(rows[j - 1] || {}).pk) { obj = true; } if (/[.؟!:؛]$/.test(x.w)) return L; if (x.pk && !/^jarr/.test(x.pk)) return L; seen++; }
+    const rd = Yaqin369.read(L.ar), time = this.TIME.test(f); if (rd.role && !/^(?:maful|tamyiz|mudafIlayh|nat|mutlaq)$/.test(rd.role)) return L; if (rd.role === "tamyiz" && /(?:ون|ين|عشر|عشره|كم|مايه|مئه|الف)$/.test(this.f((rows[i - 1] || {}).w).replace(/ة$/, "ه"))) return L;   /* «ثَلَاثِينَ سَنَةً»: the counted thing, no adverb */
+    let j = i - 1, seen = 0, obj = false; for (; j >= 0 && !/^verb/.test(rows[j].kind || ""); j--) { const x = rows[j]; if (/^noun/.test(x.kind || "") && !x.fusedJarr && !x.afterJarr && !/^verb/.test((rows[j - 1] || {}).kind || "") && !(rows[j - 1] || {}).pk) { obj = true; } if (/[.؟!:؛]$/.test(x.w)) return L; if (x.pk && !/^jarr/.test(x.pk)) return L; seen++; }
     if (j < 0 || seen > 4 || rows[j].pk || /آ|أَ?ا/.test(this.n(rows[j].lemma))) return L; const vb = this.f(rows[j].lemma).replace(/ي$/, "ى"), mv = this.MOVE.test(vb) || this.MOVE.test(this.f(rows[j].lemma)); const S = { ar: L.ar.split("، ").slice(0, 2).filter(x => !/مفعول|تمييز|نعت|مضاف/.test(this.n(x).replace(/[\u064B-\u0652]/g, ""))).join("، ").replace(/\.$/, ""), cut: (s, t) => String(s || "").split(" — ").slice(0, 3).filter(x => !/MAF|MEF|TAMY|TEMY|MUD|MUZ|NAʿT|NA'T|object|mef/.test(x)).join(" — ") + " — " + t };
     if (this.kaseOf(S.ar) !== "nasb") S.ar = "اسْمٌ مَنْصُوبٌ";
     if (time && (mv || obj || !/^(?:احب|انتظر|قضي|قضى|امضي|امضى)$/.test(vb) && /^(?:صباحا|مساء|ليلا|نهارا|غدا|ظهرا|عصرا|فجرا)$/.test(f))) return { ...L, ar: S.ar + "، مَفْعُولٌ فِيهِ (ظَرْفُ زَمَانٍ).", en: S.cut(L.en, "a ẒARF (mafʿūl fīhi): when it was done"), tr: S.cut(L.tr, "ZARF (mef'ûlün fîh): işin vakti"), ml: null, thl492: "zarf" };
@@ -65161,10 +65166,13 @@ const Zabt492 = {
   toks(s){ return String(s || "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim().split(/\s+/).filter(Boolean); },
   /* one word at a time: each question is a task of its own, so the page stays free */
   *ask(v, text){ const W = this.toks(text); v.left492 = []; if (W.length !== v.words.length || W.length > 24) return; let R = null; try { R = SentenceAnalyzer.analyze(W.join(" ")); } catch (e) {} if (!R || R.length !== W.length) return; yield;
-    for (let i = 0; i < W.length; i++) { const x = v.words[i]; if (x.ok === false || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc) continue; const m = W[i].match(/^(.*[ء-ي])([\u064B-\u0650])(\u0651?)(ا?)$/); if (!m) continue; let y = null;
-      try { const Z = W.slice(); Z[i] = m[1] + m[3] + m[4]; const q = DabtEngine.vowel(Z.join(" "), "endings"); y = q && q.words[i]; } catch (e) { y = null; }
+    const S0 = w => w.replace(/[\u064B-\u0652]/g, ""), takes = i => { const g = R.slice(0, i).filter(r => r.kind === "verb").pop(); if (!g || !g.lemma || g.enc || R.some((r, j) => j !== i && /^noun/.test(r.kind || "") && /[\u064B\u064E]\u0651?ا?$/.test(W[j]))) return false; try { return !LazimEngine.lazim(g.lemma); } catch (e) { return false; } };   // a verb that may take an object and has none yet: «الْ…» after its doer is that object or a naʿt, only the ending tells
+    for (let i = 0; i < W.length; i++) { const x = v.words[i]; if (x.ok === false || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc) continue; const m = W[i].match(/^(.*[ء-ي])([\u064B-\u0650])(\u0651?)(ا?)$/); if (!m) continue; let y = null, z = null;
+      try { const Z = W.slice(); Z[i] = m[1] + m[3] + m[4]; const q = DabtEngine.vowel(Z.join(" "), "endings"); y = q && q.words[i]; if (m[4]) { Z[i] = m[1] + m[3]; const q2 = DabtEngine.vowel(Z.join(" "), "endings"); z = q2 && q2.words[i]; } } catch (e) { y = null; }
       const e = y && y.src !== "none" && y.src !== "kept" ? y.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) : null, K = c => "\u064C\u064F".includes(c) ? 1 : "\u064B\u064E".includes(c) ? 2 : 3;
-      if (!e) { if (x.ok !== true) v.left492.push(x); } else if (K(e[1]) === K(m[2])) x.ok = true; else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
+      if (!e) { if (x.ok !== true) v.left492.push(x); } else if ((y.rule === "nat" || y.rule === "badal") && /^ال/.test(S0(W[i])) && takes(i)) { x.ok = null; v.left492.push(x); } else if (K(e[1]) === K(m[2])) { /* «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right */
+        const alt = z && z.src !== "none" && z.src !== "kept" ? (z.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) || [])[1] : null;
+        if (alt && K(alt) !== 2) { x.ok = null; v.left492.push(x); } else x.ok = true; } else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
       else { x.ok = false; x.out = y.out; x.src = y.src; x.rule = y.rule; x.k = y.k; }
       yield; } },
   n: 0,
@@ -65204,12 +65212,12 @@ const Sade492 = {
 .sd-h { font: 600 var(--t-xl)/1.3 var(--ui-font); margin: 0 0 var(--s3); outline: none; }
 .sd-say { font: 600 var(--t-md)/1.5 var(--ui-font); color: var(--ink); border-inline-start: 3px solid var(--danger); padding-inline-start: var(--s3); margin: var(--s2) 0; } .sd-say bdi { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; }
 .sd-bar { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
-.sd-keep { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); cursor: pointer; } .sd-keep input { inline-size: 22px; block-size: 22px; accent-color: var(--accent); }
+.sd-keep { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); cursor: pointer; background: none; border: 0; padding: 0; text-align: start; } .sd-keep i { flex: none; inline-size: 22px; block-size: 22px; border: 2px solid var(--ink-soft); border-radius: 6px; display: grid; place-items: center; } .sd-keep[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); } .sd-keep[aria-pressed="true"] i::after { content: ""; inline-size: 6px; block-size: 11px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 .sd-fold { margin: var(--s3) 0; border-top: 1px solid var(--line); } .sd-fold > summary { display: flex; align-items: center; min-block-size: 44px; cursor: pointer; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--accent); }
 #jumlaOut .typed368 { margin: var(--s2) 0; } #jumlaOut .typed368 .ar { font-size: var(--t-xl); }`; document.head.appendChild(s);
 document.addEventListener("click", e => { const b = e.target && e.target.closest ? e.target.closest("#jumlaOut .md492-all") : null; if (!b) return; const o = b.closest("#jumlaOut"), on = b.getAttribute("aria-expanded") !== "true";
   b.setAttribute("aria-expanded", String(on)); b.textContent = Sade492.t()[on ? "hide" : "all"]; o.querySelectorAll(".sd492 > details, .sd-fold").forEach(d => { d.open = on; }); });
-document.addEventListener("change", e => { if (e.target && e.target.classList && e.target.classList.contains("sd-kp")) Sade492.set(e.target.checked); }); },
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".sd-kp"); if (b) { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); Sade492.set(on); } }); },
   /* the word's office in a few words, from its line */
   office(v, mb, lang){ const t = this.t(), b = Tutarli492.bare(mb && mb.ar); if (v.cls === "verb") { const p = /للمجهول/.test(b) ? " · " + t.pass : ""; return (/ماض/.test(b) ? t.past : /مضارع/.test(b) ? t.pres : /فعل امر|فعل أمر/.test(b) ? t.amr : t.verb) + p; }
     if (v.cls === "particle") return /حرف جر/.test(b) ? t.jarrL : t.harf; if (!v.role) return t.open + (v.k ? " · " + t[v.k] : ""); const l = Yaqin369.ROLE_LBL[v.role]; return l ? l[lang === "tr" ? 2 : 1] + (v.k && v.role !== "majrur" ? " · " + t[v.k] : "") : t.open; },
@@ -65217,7 +65225,7 @@ document.addEventListener("change", e => { if (e.target && e.target.classList &&
     return `<li class="vrow sd492${r.sure ? "" : " guess"}"${y ? Yaqin369.liAttrs(y) : ""}><details${on ? " open" : ""}><summary><span class="vhead"><span class="vn">${i + 1}</span> <span class="vw${y ? Yaqin369.cls(y.tier) : ""}" lang="ar" dir="rtl">${word}</span></span> <span class="sd-o">${escapeAttr(this.office(c.v, c.mb, lang))}</span>${g ? ` <span class="sd-g">${escapeAttr(g)}</span>` : ""}</summary><div class="sd-in">${inner}</div></details>${
       y && y.tier !== "certain" && (y.tier === "open" || y.alts.length) ? Yaqin369.chip(lang) : ""}${y ? Yaqin369.rolePanel(y, lang) : ""}</li>`; },
   bar(on){ const t = this.t(); return `<div class="sd-bar"><button type="button" class="sd-btn md492-all" aria-expanded="${!!on}">${on ? t.hide : t.all}</button></div>`; },
-  keep(){ return `<label class="sd-keep"><input type="checkbox" class="sd-kp"${this.on() ? " checked" : ""}><span>${this.t().keep}</span></label>`; },
+  keep(){ return `<button type="button" class="sd-keep sd-kp" aria-pressed="${this.on()}"><i aria-hidden="true"></i><span>${this.t().keep}</span></button>`; },
   fold(h, on){ return h ? `<details class="sd-fold"${on ? " open" : ""}><summary>${this.t().src}</summary>${h}</details>` : ""; },
   /* a story's sentence at levels 1 and 2: the sentence, its picture of roles (Vis366), its meaning, one line; the rest on a tap */
   sheet(sen, all){ if (all || !this.low()) { this.css(); return false; } this.css(); const t = this.t();
