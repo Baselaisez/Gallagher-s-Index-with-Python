@@ -3051,3 +3051,24 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **Housekeeping:** four old speed copies removed from the scratch folder; 3.9 GB of disk free.
 
 **The owner:** no message since 12:26 UTC. Waiting on him: the look, the lessons' decisions, the Colab result `edu2_sonuc.zip`, a speaker for the voice.
+## 2026-12-25 20:22 UTC — v492: seven branches on one tree, the suite at its speed pass, three reds; second wave written as v493
+
+**Workflow `wf_9f5c9cf3-6c4` ended** (nine agents, 6 h 35 min; both verdicts «can be merged»; full text in scratch `v492/RESULT_w1.json`). Last commits of the branches: ned492 `7017b5ef`, fil492 `bbd221a7`, thl492 `d82ec6d1`, ilk492 `7158a14b`, diz492 `10999d78`, kay492 `31b51037`, hiz492 `4fb3ec26`. Named by the checkers and still true:
+- the full word card of the first tap comes 2 to 3.5 s later than in v491 at 4x CPU (the short card stands meanwhile);
+- bookish Turkish in the large line of some verbs («ilkâ etti», «vaz' etti»), because glossaries may not be changed;
+- in the sentence lab only words the engine marks certain get the whole «Neden» chain;
+- no hoca has read any of the new sentences.
+
+**Merged, local only** (`tmp/v492`, worktree q-fst491, from d4f7883e; order hiz, diz, ilk, kay, ned, fil, thl). Page data made again; 332 + 90 Python tests OK; inventory OK (0 iʿrab and 0 glossary hashes changed; the four «about» strings and the Model lab are recorded as removed on purpose).
+
+**Found at the merge:** two expressions that Safari before 16.4 cannot read, refused by hiz492's new guard; written another way, same answers over 2,055,088 strings of the shelf. **The live v491 holds seven such lines** (count in its source): by the guard's own words a file with one does not run at all there, so on an iPhone before iOS 16.4 the live app must be taken as broken. Read from the code, not tried on a device. v492 mends it.
+
+**Whole suite:**
+- First start 19:14, lost at 19:35 when the container was restarted. It had one red, «v491-GOR front»: on a wide screen the first sentence stood at 553 px, limit 540, under kay492's new line. Mended in the layout, limit untouched, green twice.
+- Second start 19:43: all 13 blocks ended (915 checks, the timed ones apart); the speed pass runs. **Three reds so far**, causes not yet looked at: «v332, the mafʿul mutlaq», «v371-R, the sign is heard before an office is stated», «v358 speed, the Alfiyya course» (a command of the test's own failed). Nothing is pushed until they are explained and mended.
+
+**Written, not started:** the second wave, as **v493**: krt493 (the word card no longer covers the sentence), ems493 (the Emsile road goes on), kit493 («İlk Kitabım»), ses493 (the place for one human voice; the door's 15 % extra CPU). Briefs in scratch `v493/`.
+
+**Housekeeping:** three stray files of agents taken out of the main checkout into scratch `stray/`. 3.1 GB of disk free.
+
+**The owner:** no message since 12:26 UTC. Waiting on him: the look, the lessons' decisions, `edu2_sonuc.zip`, a speaker for the voice, a hoca.
