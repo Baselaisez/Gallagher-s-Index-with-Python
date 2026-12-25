@@ -24193,6 +24193,8 @@ Our own text, all of it marked `pending-scholarly-review`: the ORDER and the nam
 
 ## v379-BEG — practice for the learner who only knows the letters
 
+(v491-DRS) The nine ends now tell one story, a kind `wr` (type the word) came in, and the steps stand on the lessons' road: see «v491-DRS».
+
 - **The measure**: `tools/beginner_gauge.js capture OUT.jsonl [--reader page] [--only games|steps] [--who A,B,C]`, then `score OUT.jsonl [--games] [--sample N]`. It draws what the page would ask a new learner (A: level 1, nothing read · B: five
   tales read · C: level 2, the level-1 shelf read) in every open game and every chapter check, and counts per question: words not met, terms not explained, more than one new thing, a second defensible option, answerable without the Arabic.
   It cannot see that a role is arguable: read a sample by hand. The steps are scored as a ladder (what step 1 taught is known in step 2). `Ilk379.gauge(k)` hands it the steps' questions.
@@ -24611,3 +24613,28 @@ the cascade and measures 900 pairs in the four themes, the device's own light an
 
 **Checks**: «v491-DSA font / underlines / contrast». «wave 72» reads the three buttons in place of the toggle, «wave 150» knows `fonts/`, «v374-WEB» the button's new name (no longer «Levels»). «v376-GAM — praise» failed once in a run of 67
 checks on the busy machine (`clear`), then passed twice and in a probe of its own (the height of the sheet and the points beside the close button stood still): counted as a hiccup, not explained.
+
+## v491-DRS — lessons beside the games: the road, the sitting, the second proof (2026-12-25)
+
+**1 · The third button.** It reads «Dersler / Lessons» and opens one sheet with two tabs. `const DERS_NAV491` (core block «v491-DRS») is the ONE switch: false gives the button its old name and the games as the first tab; the ids (`navGames`, `gamesOpen`, `data-nav="games"`)
+did not change. `openGames(tab)`: from the bar «auto», the tab used last; on a first visit the lessons for a learner of level 1 or 2 who has played no game, with one line «Oyunlar burada» under the other tab, once; everybody else the games. `openGames()` from code is always the games
+and keeps nothing. The rule stands in `Yol491.tab`, nowhere else.
+- **The road** (`Ders491.road`): what is next with one main button, then the nine first steps, «Emsile sırasına göre» (five sittings), «Medresenin 35 bâb cetveline göre» (one), «Kitap dersleri» (the two book courses; the door's shelf has the same name now). Nothing is locked. Of a part stand the last lesson done and the next; the others are in a fold.
+  Never write that these are the text of the Emsile or the Binâ: the order is theirs, the words are ours, and the page says so and that they wait for a hoca.
+- **What is next** (`Yol491.now`): a second proof that is due, then the first steps (levels 1 and 2, or whoever began them), then the next sitting. Today's card reads the same function: its one main button has the sitting's name; one new lesson a day, a first step or a sitting.
+
+**2 · A sitting** (`Ders491`, late; the first steps' frame and options): Dünden (two questions, only if the sitting before was done on an earlier day) → Oku (a page of a tale, sentence by sentence; a word tapped says its meaning) → Gör (one rule of at most 45 words) → Birlikte (one line covered, one with its last part missing) → Şimdi sen (six) → the end.
+Data: `content/lessons491.json` (references into the two Emsile tales, words, questions); `tools/lessons491.py` checks it and writes it out whole (`resolved`) for the late table `LESSONS491` (60 KB, 12 packed) and as an index (`LESSIDX491`, core). A form is never typed twice: change the JSON, not the page.
+- **The proof** (thresholds in `Yol491`, a judgement of ours, no measured limit): 5 of 6 at the first try without help = «çalışıldı»; two days or more later four questions with OTHER words, 3 right = «öğrenildi». An answer after the hint or after a miss does not count. Twice through and still under five: the road goes on, the sitting stays open.
+  `lessons491.py --check` refuses a second proof that uses a word of its own sitting's questions, rule or worked lines. Key `qissa-ders491` = {tab, <sitting>: {n, first, helped, d, second, d2}}. No XP, no Elo, no chain of days.
+- **A miss** goes through `Ders491.turn(item, given, state)`: the teacher's `Ustad491.turn` where the page has him, else the same steps from the lesson's own lines (hint → answer → one like it). Both give {text, ask?, options?, state, ok?, told?, like?}; the check runs both, with a stand-in for the teacher. `Yaqin` and the iʿrāb engines have no part in it.
+- **The deck**: one card a sitting, `k: "ds:<id>"`, type `step`, handed over by `Ilk379.card / cardHtml / cardBind`; 1, 3, 7 days, then FSRS. Kinds `who` and `order` are not asked there.
+
+**3 · The first steps are one serial.** The nine ends tell «الأسد والفأر» (`tell`, `hook`, a span each), the last button opens it while it is unread, afterwards `lessonStory` as before. New kind `wr`: three words typed (hamza, tāʾ marbūṭa and marks forgiven; the third miss shows the word). `tools/first_steps.py --check` refuses ends that name two stories.
+
+**4 · Faults met.** (a) The ring of a right answer (`ring378`, 6 % wider) left 2 px of sideways scroll on an option as wide as the sheet: `ring491` in lessons and first steps; other screens with wide options still have it. (b) A teaser that says «Tomorrow …» was read on that very day: `Ders491.hook` takes the word away when the day has come.
+(c) The size budget was already broken before this work: seven names of earlier waves were missing in `tools/code_split.json` (core 249 KB, 489 KB before the first card); `split_measure.js` was run again: 225 and 469 KB (limits 260 and 480), `web_launch_test.js --only split` 8 of 8.
+(d) Speed checks v341, v343, v350, v354 were red on this branch with tasks of 8–12 s: the two Emsile tales had come in without a refit, so the page trained the iʿrāb model itself. With the refitted `content/models` of v491 laid in, all four are green with this code.
+
+**5 · Checked.** Seven checks «v491-DRS» (tab rule; road at 320/390/1440, TR and EN, four states; all six sittings from start to end there; one by the keyboard alone at the same six; the proof with days moved back; every question missed, with and without a teacher; deck and door). Outside the suite: a sitting with real touches (28 taps) in the same six settings; contrast ≥ 4.5 in all seven themes;
+the hosted copy with every file 250 ms late: the road 1.5 s after a tap made before the late code was there. Tests changed because the button has another name: «TR UI switch …» and the guide's last step (both read `DERS_NAV491`; with the switch off the old names and the games come back, tried once on a copy). The guide's words are set at their first use (`Guide.words`): text put over them at load is lost. Not done: a sample of Arabic at the right of the road's rows. For the hoca: all 70 questions, among them the 24 of the second proof, and the sixth serial line.

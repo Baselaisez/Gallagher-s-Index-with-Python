@@ -140,7 +140,7 @@ for k,chunk in enumerate([] if PACK else bodies):
 G_HEAVY=("explanation","question","mistakes","plain","statement","emsile359")+(("sources","related","amil","amilTr","mamul") if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice
 C_KEEP=("n","id","story","chapter","verified","src","kind")
 # (v374-WEB) tables only the engines read (late code): they ride before the grammar slice's arrival call. A read before that is written down (__lateMiss374).
-DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","MUJAM490","FIGURE_MODEL","ISHTIQAQ_LAW")
+DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","MUJAM490","FIGURE_MODEL","ISHTIQAQ_LAW","LESSONS491")
 # (v374-WEB) the door asks one thing of the notes' examples: does the note carry a line of one of the four books, and how many (RuleDay344.lines —
 # BOOKS and bookLine, repeated here; tools/web_launch_test.js compares the day's rule before and after the slice). Such an example keeps its cite.
 import re

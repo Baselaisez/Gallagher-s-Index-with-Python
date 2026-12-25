@@ -133,9 +133,10 @@
     { "k": "w2p", "w": "$f1", "x": ["$f0", "$a0"] },
     { "k": "p2w", "w": "$a1", "x": ["$a0", "$a2", "$f0"] },
     { "k": "p2w", "w": "$f1", "x": ["$f0", "$a1", "$a2"] },
-    { "k": "w2p", "w": "$f0", "x": ["$f1", "$a0", "$a2"] }
+    { "k": "w2p", "w": "$f0", "x": ["$f1", "$a0", "$a2"] },
+    { "k": "wr", "w": "$a1" }
    ],
-   "end": { "st": "al-asad-wa-al-far", "ch": 1, "sen": "s1", "from": 1, "to": 2, "ar": "أَسَدٌ كَبِيرٌ", "en": "a big lion", "tr": "büyük bir aslan", "w": [{ "ar": "كَبِيرٌ", "en": "big", "tr": "büyük" }], "say": { "en": "The first story, «The lion and the mouse», begins with him.", "tr": "İlk hikâye, «Aslan ile Fare», onunla başlar." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 1, "sen": "s1", "from": 1, "to": 2, "ar": "أَسَدٌ كَبِيرٌ", "en": "a big lion", "tr": "büyük bir aslan", "w": [{"ar": "كَبِيرٌ", "en": "big", "tr": "büyük"}], "tell": {"en": "In the forest, under a tree, أَسَدٌ was asleep.", "tr": "Ormanda, bir ağacın altında أَسَدٌ uyuyordu."}, "hook": {"en": "Tomorrow: someone is walking on top of his head.", "tr": "Yarın: başının üstünde biri yürüyor."}}
   },
   {
    "id": "bu-o", "ar": "هَذَا وَذَلِكَ", "en": "This is, that is", "tr": "Bu ve o", "min": 4,
@@ -155,7 +156,7 @@
     { "k": "s2p", "w": "$a0", "far": 0, "x": [["$a0", 1], ["$a2", 0], ["himar", 0]] },
     { "k": "p2s", "w": "$a2", "far": 0, "x": [["$a2", 1], ["$a1", 0], ["$a1", 1]] }
    ],
-   "end": { "st": "sahl-al-hadid-wa-al-far", "ch": 1, "sen": "s8", "from": 2, "to": 3, "ar": "هَذَا كَذِبٌ!", "en": "This is a lie!", "tr": "Bu yalan!", "w": [{ "ar": "كَذِبٌ", "en": "a lie", "tr": "yalan" }], "say": { "en": "A friend says it in the story of the mice that ate iron.", "tr": "Demir yiyen fareler hikâyesinde bir dost böyle der." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 1, "sen": "s2", "from": 1, "to": 2, "ar": "فَأْرٌ صَغِيرٌ", "en": "a little mouse", "tr": "küçük bir fare", "w": [{"ar": "فَأْرٌ", "en": "a mouse", "tr": "fare"}, {"ar": "صَغِيرٌ", "en": "small", "tr": "küçük"}], "tell": {"en": "A little mouse came and walked on the lion’s head. أَسَدٌ woke up and caught the mouse.", "tr": "Küçük bir fare geldi, aslanın başının üstünde yürüdü. أَسَدٌ uyandı ve fareyi yakaladı."}, "hook": {"en": "Tomorrow: what will the mouse say?", "tr": "Yarın: fare ne diyecek?"}}
   },
   {
    "id": "eril-disil", "ar": "هَذِهِ وَتِلْكَ", "en": "Masculine and feminine", "tr": "Eril ve dişil", "min": 4,
@@ -177,7 +178,7 @@
     { "k": "dem", "w": "$f1", "far": 1, "x": ["hadha", "hadhihi", "dhalika"] }
    ],
    "name": { "en": "In your books: a word like شَجَرَةٌ is called muʾannath (feminine), a word like كِتَابٌ mudhakkar (masculine).", "tr": "Kitaplarındaki adları: شَجَرَةٌ gibi kelime müennes (dişil), كِتَابٌ gibi kelime müzekkerdir (eril)." },
-   "end": { "st": "kalila-06-al-batta-wa-al-najm", "ch": 1, "sen": "s4", "from": 2, "to": 3, "ar": "هَذِهِ سَمَكَةٌ!", "en": "This is a fish!", "tr": "Bu bir balık!", "w": [{ "ar": "سَمَكَةٌ", "en": "a fish", "tr": "balık" }], "say": { "en": "The duck says it when she sees a star in the water. It is not a fish: it is the light of a star.", "tr": "Ördek suda yıldızı görünce böyle der. Ama o balık değil, bir yıldızın ışığıdır." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 2, "sen": "s1", "from": 3, "to": 5, "ar": "يَا مَلِكَ الْغَابَةِ", "en": "O king of the forest", "tr": "ey ormanın kralı", "w": [{"ar": "يَا", "en": "O", "tr": "ey"}, {"ar": "مَلِكَ", "en": "king", "tr": "kral"}, {"ar": "الْغَابَةِ", "en": "the forest", "tr": "orman"}], "tell": {"en": "The mouse was afraid and begged: «Have mercy on me, I am small.»", "tr": "Fare korktu ve yalvardı: «Bana merhamet et, ben küçüğüm.»"}, "hook": {"en": "Tomorrow: the lion answers.", "tr": "Yarın: aslan cevap veriyor."}}
   },
   {
    "id": "al", "ar": "الْكِتَابُ", "en": "A book and the book", "tr": "Belirsiz ve belirli", "min": 4,
@@ -196,7 +197,8 @@
     { "k": "f2g", "f": "$a0.d", "x": ["$a0.q"], "ph": "half" },
     { "k": "f2g", "f": "$a1.q", "x": ["$a1.d", "$a1.l"] },
     { "k": "g2f", "f": "$a3.l", "x": ["$a3.t", "$a3.q", "$a0.l"] },
-    { "k": "g2f", "f": "$a2.d", "x": ["$a2.q", "$a2.l", "$a2.t"] }
+    { "k": "g2f", "f": "$a2.d", "x": ["$a2.q", "$a2.l", "$a2.t"] },
+    { "k": "wr", "f": "$a1.l" }
    ],
    "why": {
     "t": { "en": "Two marks at the end, no ال: {g}.", "tr": "Sonda çift işaret var, ال yok: {g}." },
@@ -205,7 +207,7 @@
     "d": { "en": "ال after «this», so not a sentence yet: {g}.", "tr": "«Bu»dan sonra ال var, cümle değil: {g}." }
    },
    "name": { "en": "In your books: a word like كِتَابٌ is nakira (indefinite), الْكِتَابُ is maʿrifa (definite); the two marks are called tanwīn.", "tr": "Kitaplarındaki adları: كِتَابٌ nekre (belirsiz), الْكِتَابُ marifedir (belirli); sondaki çift işaretin adı tenvindir." },
-   "end": { "st": "kalila-02-al-tabl", "ch": 1, "sen": "s3", "from": 0, "to": 5, "ar": "سَمِعَ صَوْتًا كَبِيرًا، فَمَشَى إِلَى الصَّوْتِ", "en": "He heard a great voice and walked to the voice.", "tr": "Büyük bir ses duydu ve sese doğru yürüdü.", "w": [{ "ar": "سَمِعَ", "en": "he heard", "tr": "duydu" }, { "ar": "مَشَى", "en": "he walked", "tr": "yürüdü" }], "say": { "en": "First صَوْتًا, some voice; then الصَّوْتِ, that same voice. Why the last marks change comes in a later step.", "tr": "Önce صَوْتًا, bir ses; sonra الصَّوْتِ, işte o ses. Sondaki işaretin neden değiştiği sonraki adımların işi." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 2, "sen": "s3", "from": 0, "to": 1, "ar": "ضَحِكَ الْأَسَدُ", "en": "The lion laughed.", "tr": "Aslan güldü.", "w": [{"ar": "ضَحِكَ", "en": "laughed", "tr": "güldü"}], "tell": {"en": "The mouse said: «If you let me go, one day I will serve you.»", "tr": "Fare dedi: «Beni bırakırsan bir gün sana hizmet ederim.»"}, "hook": {"en": "The lion let the mouse go. Tomorrow: a sound in the forest.", "tr": "Aslan fareyi bıraktı. Yarın: ormanda bir ses."}}
   },
   {
    "id": "kimin", "ar": "كِتَابِي", "en": "Whose book?", "tr": "Kimin kitabı?", "min": 4,
@@ -236,7 +238,7 @@
     "t": { "en": "Two marks at the end: {g}.", "tr": "Sonda çift işaret var: {g}." }
    },
    "name": { "en": "In your books: these endings are ḍamīr muttaṣil, the attached pronouns; the word before them is muḍāf.", "tr": "Kitaplarındaki adları: bu ekler muttasıl (bitişik) zamirdir; önlerindeki kelimeye muzâf denir." },
-   "end": { "st": "jumal-al-tadrib", "ch": 5, "sen": "s8", "from": 0, "to": 3, "ar": "أَيْنَ كِتَابُكَ يَا وَلَدُ؟", "en": "Where is your book, O boy?", "tr": "Kitabın nerede, ey çocuk?", "w": [{ "ar": "أَيْنَ", "en": "where", "tr": "nerede" }, { "ar": "يَا وَلَدُ", "en": "O boy", "tr": "ey çocuk" }], "say": { "en": "ـكَ, because he is speaking to the boy.", "tr": "ـكَ, çünkü çocuğa sesleniyor." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s3", "from": 0, "to": 2, "ar": "سَمِعَ الْفَأْرُ صَوْتَهُ", "en": "The mouse heard his voice.", "tr": "Fare onun sesini duydu.", "w": [{"ar": "الْفَأْرُ", "en": "the mouse", "tr": "fare"}, {"ar": "صَوْتَهُ", "en": "his voice", "tr": "onun sesi"}], "tell": {"en": "Some days later الْأَسَدُ fell into a hunter’s net and roared.", "tr": "Birkaç gün sonra الْأَسَدُ bir avcının ağına düştü ve kükredi."}, "hook": {"en": "Tomorrow: the mouse is coming. Will it keep its word?", "tr": "Yarın: fare geliyor. Sözünü tutacak mı?"}}
   },
   {
    "id": "kim-yapti", "ar": "كَتَبْتُ", "en": "Who did it?", "tr": "Kim yaptı?", "min": 5,
@@ -272,7 +274,7 @@
     "h": { "en": "{w} ends in ـهُ: his.", "tr": "{w}: sonunda ـهُ var, onun (erkek)." }
    },
    "name": { "en": "In your books: this is the past, māḍī. The Emsile goes in this order: ghāʾib (he), ghāʾiba (she), mukhāṭab (you, m.), mukhāṭaba (you, f.), mutakallim (I); the dual and the plural stand between them.", "tr": "Kitaplarındaki adı mâzî fiildir. Emsile’nin sırası da budur: gâib, gâibe, muhâtab, muhâtaba, mütekellim; aralarında ikil ve çoğullar durur." },
-   "end": { "st": "sahl-al-arnab-wa-al-dabb", "ch": 1, "sen": "s6", "from": 0, "to": 2, "ar": "قَالَتْ: وَجَدْتُ تَمْرَةً", "en": "She said: I found a date.", "tr": "Tavşan dedi ki: Bir hurma buldum.", "w": [{ "ar": "قَالَتْ", "en": "she said", "tr": "dedi (o, dişi)" }, { "ar": "وَجَدْتُ", "en": "I found", "tr": "buldum" }, { "ar": "تَمْرَةً", "en": "a date", "tr": "bir hurma" }], "say": { "en": "Two endings in one line: ـتْ, she; ـتُ, I.", "tr": "Bir satırda iki son: ـتْ, o; ـتُ, ben." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 2, "sen": "s2", "from": 0, "to": 2, "ar": "وَإِنْ تَرَكْتَنِي، خَدَمْتُكَ", "en": "If you let me go, I will serve you.", "tr": "Beni bırakırsan sana hizmet ederim.", "w": [{"ar": "إِنْ", "en": "if", "tr": "eğer"}, {"ar": "تَرَكْتَنِي", "en": "you let me go", "tr": "beni bıraktın"}, {"ar": "خَدَمْتُكَ", "en": "I served you", "tr": "sana hizmet ettim"}], "tell": {"en": "The mouse came running. Remember what it had said that day:", "tr": "Fare hızla geldi. O gün ne demişti, hatırla:"}, "hook": {"en": "Tomorrow: a little mouse, a huge net.", "tr": "Yarın: küçük fare, kocaman ağ."}}
   },
   {
    "id": "kim-kimi", "ar": "رَأَى الْأَسَدُ", "en": "Who, and whom?", "tr": "Kim, kimi?", "min": 4,
@@ -300,7 +302,7 @@
     "ha": { "en": "{w} ends in ـهَا: hers.", "tr": "{w}: sonunda ـهَا var, onun (kadın)." }
    },
    "name": { "en": "In your books: the one who did it is the fāʿil, marfūʿ, here with ḍamma; the one it was done to is the mafʿūl bihi, manṣūb, here with fatḥa. The change at the end of a word is iʿrāb.", "tr": "Kitaplarındaki adları: işi yapan fâildir, merfûdur, burada işareti ötre; işin yapıldığı mef‘ûlün bihtir, mansûbdur, burada işareti üstün. Kelimenin sonundaki bu değişmenin adı i‘râbdır." },
-   "end": { "st": "al-ghurab-wa-al-thalab", "ch": 2, "sen": "s1", "from": 0, "to": 2, "ar": "رَأَى الثَّعْلَبُ الْجُبْنَ", "en": "The fox saw the cheese.", "tr": "Tilki peyniri gördü.", "w": [{ "ar": "الثَّعْلَبُ", "en": "the fox", "tr": "tilki" }, { "ar": "الْجُبْنَ", "en": "the cheese", "tr": "peyniri" }], "say": { "en": "ـُ on the fox, ـَ on the cheese: who saw, and what was seen.", "tr": "Tilkide ـُ, peynirde ـَ: gören ve görülen." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 0, "to": 2, "ar": "قَطَعَ الْفَأْرُ الْحَبْلَ", "en": "The mouse cut the rope.", "tr": "Fare ipi kesti.", "w": [{"ar": "قَطَعَ", "en": "cut", "tr": "kesti"}, {"ar": "الْحَبْلَ", "en": "the rope", "tr": "ipi"}], "tell": {"en": "الْأَسَدُ is in the net. The mouse is beside it.", "tr": "الْأَسَدُ ağın içinde. Fare ağın yanında."}, "hook": {"en": "Tomorrow: where is the lion?", "tr": "Yarın: aslan nerede?"}}
   },
   {
    "id": "nerede", "ar": "فِي السَّفِينَةِ", "en": "Where, and where to?", "tr": "Nerede, nereye?", "min": 4,
@@ -328,7 +330,7 @@
     "end-i": { "en": "After {p} the last vowel is ـِ: {w}.", "tr": "Önünde {p} var, son hareke ـِ olur: {w}." }
    },
    "name": { "en": "In your books: فِي, إِلَى and عَلَى are ḥurūf jarr; the noun after them is majrūr, here with kasra.", "tr": "Kitaplarındaki adları: فِي, إِلَى, عَلَى harf-i cerdir; ardından gelen isim mecrûrdur, burada işareti esre." },
-   "end": { "st": "yunus-wa-al-hut", "ch": 1, "sen": "s5", "from": 0, "to": 3, "ar": "خَافَ النَّاسُ فِي السَّفِينَةِ", "en": "The people on the ship were afraid.", "tr": "Gemideki insanlar korktu.", "w": [{ "ar": "خَافَ", "en": "was afraid", "tr": "korktu" }, { "ar": "النَّاسُ", "en": "the people", "tr": "insanlar" }], "say": { "en": "ـُ on the people: they were afraid. ـِ on the ship: it comes after فِي.", "tr": "النَّاسُ: ـُ ile, korkan onlar. السَّفِينَةِ: ـِ ile, çünkü فِي’den sonra geliyor." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 4, "to": 7, "ar": "فَخَرَجَ الْأَسَدُ مِنَ الشَّبَكَةِ", "en": "The lion came out of the net.", "tr": "Aslan ağdan çıktı.", "w": [{"ar": "فَخَرَجَ", "en": "and came out", "tr": "ve çıktı"}, {"ar": "مِنَ", "en": "out of", "tr": "-den, -dan"}, {"ar": "الشَّبَكَةِ", "en": "the net", "tr": "ağ"}], "tell": {"en": "The rope broke.", "tr": "İp koptu."}, "hook": {"en": "Tomorrow: read the whole line yourself.", "tr": "Yarın: bütün satırı kendin oku."}}
   },
   {
    "id": "son-hareke", "ar": "الْأَسَدُ", "en": "What the last vowel says", "tr": "Son hareke ne söyler?", "min": 5,
@@ -348,7 +350,8 @@
     { "k": "end", "f": "$l0.vi", "at": 3, "x": ["u", "a"] },
     { "k": "f2g", "f": "$l0.vo", "x": ["$l1.vs", "$l1.vi"] },
     { "k": "end", "f": "$l1.vs", "at": 1, "x": ["a", "i"] },
-    { "k": "end", "f": "an.vs", "at": 2, "x": ["u", "i"] }
+    { "k": "end", "f": "an.vs", "at": 2, "x": ["u", "i"] },
+    { "k": "wr", "f": "an.vs", "at": 1 }
    ],
    "why": {
     "vi": { "en": "The one who went ends in ـُ: {d}.", "tr": "Giden, sonu ـُ olandır: {d}." },
@@ -360,7 +363,7 @@
     "end-i": { "en": "After {p} the last vowel is ـِ: {w}.", "tr": "Önünde {p} var, son hareke ـِ olur: {w}." }
    },
    "name": { "en": "In your books: ḍamma is a mark of rafʿ, fatḥa of naṣb, kasra of jarr; all of it is iʿrāb. Other marks come later.", "tr": "Kitaplarındaki adları: ötre ref‘in, üstün nasbın, esre cerrin işaretidir; hepsinin adı i‘râbdır. Başka işaretler sonra gelir." },
-   "end": { "st": "kalila-03-al-thawr-al-sadiq", "ch": 1, "sen": "s1", "from": 0, "to": 5, "ar": "ذَهَبَ دِمْنَةُ إِلَى الصَّوْتِ، فَرَأَى الثَّوْرَ", "en": "Dimna went to the voice and saw the bull.", "tr": "Dimne sese gitti ve öküzü gördü.", "w": [{ "ar": "دِمْنَةُ", "en": "Dimna, a name", "tr": "Dimne, bir ad" }, { "ar": "الصَّوْتِ", "en": "the voice", "tr": "ses" }, { "ar": "الثَّوْرَ", "en": "the bull", "tr": "öküz" }], "say": { "en": "Three endings in one line: ـُ, he went; ـِ, after إِلَى; ـَ, he was seen.", "tr": "Bir satırda üç son: ـُ giden, ـِ ise إِلَى’dan sonra gelen, ـَ görülen." } }
+   "end": {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 0, "to": 7, "ar": "قَطَعَ الْفَأْرُ الْحَبْلَ بِفَمِهِ، فَخَرَجَ الْأَسَدُ مِنَ الشَّبَكَةِ", "en": "The mouse cut the rope with its mouth, and the lion came out of the net.", "tr": "Fare ipi ağzıyla kesti ve aslan ağdan çıktı.", "w": [{"ar": "بِفَمِهِ", "en": "with its mouth", "tr": "ağzıyla"}], "tell": {"en": "The line you read piece by piece over two days, now whole.", "tr": "İki gündür parça parça okuduğun satır, şimdi bütün."}, "hook": {"en": "The whole story is yours now: open it and read.", "tr": "Hikâyenin tamamı artık senin: aç ve oku."}}
   }
  ]
 }

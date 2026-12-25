@@ -621,6 +621,18 @@ def load_like379():
     return json.dumps({k: d[k] for k in ("v", "sentences", "verses", "steps")}, ensure_ascii=False, separators=(",", ":"))
 
 
+def load_lessons491(index=False):
+    """(v491-DRS) content/lessons491.json: the sittings in the order of the Emsile and the Binâ. The road's index rides with the core; the sittings, written out by
+    tools/lessons491.py (a sitting needs no story's body), are ONE JSON string, parsed on the first sitting opened."""
+    p = ROOT / "content/lessons491.json"
+    if not p.exists():
+        return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lessons491", ROOT / "tools/lessons491.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    D = json.loads(p.read_text(encoding="utf-8"))
+    return m.index(D) if index else json.dumps(m.resolved(D), ensure_ascii=False, separators=(",", ":"))
+
+
 def load_alfiyya():
     """(v352-A) content/rules/alfiyya.json — the Alfiyya's verses cut by script from Ibn ʿAqīl's Sharḥ (tools/ledger/aqil_alfiyya.py).
     Shipped compact: the verses joined to a grammar note (the «Elfiye» cards, the «beyti bul» round's items) and, for the round's
@@ -794,6 +806,7 @@ def main():
         js("FIRST379", load_first379()),
         js("VERSE379", (ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8")),   # (v379-BEG) sentences that hold a verse: ids
         js("LIKE379", load_like379()),   # (v379-BAL)
+        js("LESSIDX491", load_lessons491(True)), js("LESSONS491", load_lessons491()),   # (v491-DRS) the road's index · the sittings
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
         # (v371-S) the Ḥurūf al-Maʿānī course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
