@@ -251,8 +251,9 @@ def check(D=None):
             for i, q in enumerate(s["qs"]): question(q, f"{at} question {i + 1}"); asked += 1
             bad.extend(f"{at} {k}.{e}" for k in ("hook", "say") for e in texts(s[k]))
             if s.get("find"):
-                r = s["find"]["at"]; hit = found(s["find"])
-                if r["st"][:1] == "@": bad.append(f"{at}: the line to find is no line of the shelf")
+                r = s["find"]["at"]
+                if r["st"][:1] == "@": bad.append(f"{at}: the line to find is no line of the shelf"); continue
+                hit = found(s["find"])
                 if not hit: bad.append(f"{at}: today's form does not stand in the line")
                 own = {w for t in chapter(r["st"], r["ch"])[r["sen"]] for w in bare(t)}
                 for l in ("tr", "en"):
@@ -470,7 +471,7 @@ def resolved(D):
     def marked(q, sid):
         """(v492-ILK) `row` and `v`, the form that is asked and its root; `w`, for every option the line about that very form: [line, root], or [line] alone"""
         k = q["k"]; o = {}; key = lambda x: next((ROWKEY[a] for a, _ in reversed(line(x)) if a), None); root = lambda x: next((y["root"] for _, y in walk(x) if isform(y)), None)
-        if k == "order": return {"row": None}
+        if k == "order": ks = [key(x) for x in q["items"]]; return {"row": None, **({"keys": ks} if any(map(new, ks)) else {})}
         mark = {"0": "e0", "u": "eu2" if sid in late else "eu", "a": "ea2" if sid in late else "ea"}; r = q["right"]; w = []
         if k in ("g2f", "f2g", "fill"):
             x = q["ar"] if k == "f2g" else q["opts"][r]; prev = line(q["ar"])[q["gap"] - 1][1] if k == "fill" and q["gap"] else None
@@ -502,7 +503,7 @@ def resolved(D):
             o = {k: s[k] for k in ("id", "tr", "en", "min")}
             o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], t["ch"], i, k) for k in range(len(c[i]))]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
-            if s.get("table"): o["table"] = dict(text(s["table"]), rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
+            if s.get("table"): o["table"] = dict(text(s["table"]), base=cells(s["table"]["root"], s["table"]["bab"])["mazi"], rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
             f = s["find"]; r = f["at"]; o["find"] = dict(ask=text(f["ask"]), tell=text(f["tell"]), st=r["st"], ch=r["ch"], id=r["sen"], w=span(r), ok=taps(f), tr=full_line(r)["tr"], en=full_line(r)["en"])
             if s.get("day"): o["day"] = s["day"]
             if t["st"][:1] == "@": o["tale"]["t"] = {k: own_tales()[t["st"][1:]][k] for k in ("tr", "en")}
@@ -510,7 +511,7 @@ def resolved(D):
             o["roots"] = sorted(roots(s))
             o["terms"] = s["terms"]; o["hook"] = text(s["hook"]); o["say"] = text(s["say"]); ss.append(o)
         units.append(dict(text(u), id=u["id"], sittings=ss))
-    M = D["more"]; return {"v": D["v"], "review": D["review"], "units": units, "more": {"verbs": [verb(v) for v in M["verbs"]], **{k: M[k] for k in ("rows", "focus", "why", "hint")}}, "next": rich(D)}
+    M = D["more"]; return {"v": D["v"], "review": D["review"], "units": units, "more": {"verbs": [verb(v) for v in M["verbs"]], **{k: M[k] for k in ("rows", "focus", "why", "hint")}, "who": {str(i): [PRO[i], WHO["tr"][i], WHO["en"][i]] for i in PERS}}, "next": rich(D)}
 
 
 def rich(D):
@@ -521,10 +522,10 @@ def rich(D):
         if m.get("level") not in (1, 2) or m.get("access") != "free": continue
         n = 0
         for c in m["chapters"]:
-            skip = v.get(st, {}).get(str(c["n"]), "").split()
+            skip = (v.get(m["id"]) or v.get(st, {})).get(str(c["n"]), "").split()
             for sid, toks in (chapter(st, c["n"]) or {}).items():
                 if sid not in skip: n += sum(1 for i, t in enumerate(toks) if (t["pos"] == "verb" or any(x.get("pos") == "verb" for x in t.get("segments", []))) and keys_of(st, toks, i) & learnt)
-        if n: out.append([st, m["level"], n])
+        if n: out.append([m["id"], m["level"], n])
     return sorted(out, key=lambda x: (x[1], -x[2], x[0]))
 
 

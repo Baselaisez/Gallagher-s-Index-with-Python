@@ -42,10 +42,10 @@ WHY = {
     "z1": ("başında يَـ, sonda ـَانِ var; iki erkek", "يَـ in front, ـَانِ at the end; two men"),
     "z2": ("başında يَـ, sonda ـُونَ var; ikiden çok erkek", "يَـ in front, ـُونَ at the end; more than two men"),
     "z3": ("başında تَـ var, sona ek gelmemiş; هِيَ ile «o (kadın)»", "تَـ in front, nothing at the end; with هِيَ it is «she»"),
-    "z4": ("başında تَـ, sonda ـَانِ var; هُمَا ile iki kadın", "تَـ in front, ـَانِ at the end; with هُمَا it is two women"),
+    "z4": ("başında تَـ, sonda ـَانِ var; هُمَا ile iki kadın", "تَـ, then ـَانِ at the end; two women, with هُمَا"),
     "z5": ("başında يَـ, sonda ـْنَ var; ikiden çok kadın", "يَـ in front, ـْنَ at the end; more than two women"),
     "z6": ("başında تَـ var, sona ek gelmemiş; أَنْتَ ile «sen»", "تَـ in front, nothing at the end; with أَنْتَ it is «you»"),
-    "z7": ("başında تَـ, sonda ـَانِ var; أَنْتُمَا ile «ikiniz»", "تَـ in front, ـَانِ at the end; with أَنْتُمَا it is «the two of you»"),
+    "z7": ("başında تَـ, sonda ـَانِ var; أَنْتُمَا ile «ikiniz»", "تَـ in front, ـَانِ at the end; with أَنْتُمَا, you two"),
     "z8": ("başında تَـ, sonda ـُونَ var; karşındaki erkekler", "تَـ in front, ـُونَ at the end; the men before you"),
     "z9": ("başında تَـ, sonda ـِينَ var; karşındaki kadın", "تَـ in front, ـِينَ at the end; a woman before you"),
     "z11": ("başında تَـ, sonda ـْنَ var; karşındaki kadınlar", "تَـ in front, ـْنَ at the end; the women before you"),
@@ -92,6 +92,12 @@ M["why"].update({
     "pu": two("Ötre olursa «ben» demiş olursun.", "With a damma you would say «I»."), "p0": two("Sükûn olursa «o (kadın)» demiş olursun.", "With a sukun you would say «she»."),
     "bu": two("«U» sesi, orta harf ötreliyse gelir.", "The sound «u» comes when the middle letter has a damma."), "bi": two("«İ» sesi, orta harf ötreli değilse gelir.", "The sound «i» comes when the middle letter has no damma."),
     "ba": two("Bu kelimelerde emrin ilk sesi «a» olmaz.", "In these words a command does not begin with «a».")})
+M["why"].update({"c0": two("Sükûn emirde ve yasakta gelir.", "A sukun comes in a command and in a ban."), "ca": two("Üstün burada gelmez: emirde ve yasakta son harf susar.", "There is no fatha here: in a command and in a ban the last letter is silent."),
+    "ct": two("Baştaki harfe bak: يَـ orada olmayana, تَـ karşındakine söylenir.", "Look at the first letter: يَـ is for someone absent, تَـ for the one before you."),
+    "cl": two("لَمْ geçmişi anlatır; onunla emir ya da yasak olmaz.", "لَمْ speaks of the past; it makes no command and no ban."),
+    "cn": two("Böyle bir kelime yok: ya ت susar ya önündeki harf, ikisi birden değil.", "There is no such word: either the ت is silent or the letter before it, never both and never neither.")})
+M["hint"]["endp"] = two("Karşındaki erkeğe üstün, kadına esre, «ben» için ötre.", "A fatha to a man before you, a kasra to a woman, a damma for «I».")
+M["hint"]["endc"] = two("Haberde ötre kalır; emirde ve yasakta son harf susar.", "In news the damma stays; in a command and in a ban the last letter is silent.")
 M["hint"]["kim"] = two("Kelimenin başına ve sonuna bak: eki kimin eki?", "Look at the beginning and the end of the word: whose ending is it?")
 M["hint"]["bas"] = two("Orta harfin harekesine bak: ötreyse «u», değilse «i».", "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i».")
 
@@ -147,7 +153,7 @@ def f2g(r, k, others, new=False, who=False):
 
 def kim(r, k, others, new=False):
     o, n = place(k, others); a = start(r, new); x = f(r, k)
-    return dict(k="kim", ask=two(a[0] + f"{x['s']} kimin sözü?", a[1] + f"Whose form is {x['s']}?"), **(base(r) if new else {}), ar=[x], opts=[dict(two(L.WHO["tr"][int(y[1:])], L.WHO["en"][int(y[1:])]), cell=y) for y in o], right=n, hint=M["hint"]["kim"], tell=tell(r, k))
+    return dict(k="kim", ask=two(a[0] + f"{x['s']} derken işi yapan kim?", a[1] + f"In {x['s']}, who does the action?"), **(base(r) if new else {}), ar=[x], opts=[dict(two(L.WHO["tr"][int(y[1:])], L.WHO["en"][int(y[1:])]), cell=y) for y in o], right=n, hint=M["hint"]["kim"], tell=tell(r, k))
 
 
 def fill(r, k, others, at, gap, tr, en):
