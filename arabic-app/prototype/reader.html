@@ -6698,15 +6698,15 @@ const Pack375 = {
       const pos = {}; let e = 0, c = 0, s = 0, k = 0, t = 0, m = 0, g = 0; for (const [id, keys, co] of H) { const p = pos[id] = { e, c, s, k, t, m, g, co, keys, ex: {} }; for (const x of keys) if (!((x === "chapters" && co[0] >= 0) || (x === "morph" && co[1] >= 0) || (x === "glossary" && co[2] >= 0))) p.ex[x] = e++;
         for (let i = 0; i < Math.max(0, co[0]); i++) for (let q = cn[c++]; q > 0; q--) { k += sn[s]; if (!sl[s] || sl[s].includes("\u0004")) t++; s++; } m += Math.max(0, co[1]); g += Math.max(0, co[2]); }
       const pairs = (T, k, from, n) => { const o = []; for (let i = from; i < from + n; i++) o.push(at(k, T[i])); return "{" + o.join(",") + "}"; };
-      const chapters = p => { let s = p.s, w = p.k, t = p.t; const out = []; for (let c = p.c; c < p.c + p.co[0]; c++) { const S = []; for (let q = 1; q <= cn[c]; q++, s++) { let o = "";
+      const chs492 = function*(p){ let s = p.s, w = p.k, t = p.t; for (let c = p.c; c < p.c + p.co[0]; c++) { const S = []; for (let q = 1; q <= cn[c]; q++, s++) { let o = "";
             for (const z = w + sn[s]; w < z; w++) { const f = frame(R[w]); let pq = null, pi = 0; if (o) o += ","; for (let j = 0; j < f.length; j++) { const y = f[j]; if (!(j & 1)) { o += y; continue; } switch (y.charCodeAt(0)) { case 16: o += form(F[w]); break; case 17: o += irab(I[w]); break; case 18: o += at("G", G[w]); break; case 19: o += at("X", X[w]); break; default: if (!pq) pq = pu[w].split("\u0005"); o += pq[pi++]; } } }
             const l = sl[s]; if (!l) { S.push('{"id":"s' + q + '","translation":{"en":' + en[t] + ',"tr":' + tr[t] + '},"tokens":[' + o + "]}"); t++; }
             else S.push(l.replace(/[\u0001\u0003\u0004]/g, x => x === "\u0001" ? o : x === "\u0003" ? '"s' + q + '"' : '{"en":' + en[t] + ',"tr":' + tr[t++] + "}")); }
-          const h = cl[c].split("\u0001"); out.push(h[0] + S.join(",") + h[1]); } return "[" + out.join(",") + "]"; };
-      return { part(id, key){ const p = pos[id]; return key in p.ex ? ex[p.ex[key]] : key === "chapters" ? chapters(p) : key === "morph" ? pairs(M, "M", p.m, p.co[1]) : pairs(O, "O", p.g, p.co[2]); } }; };
+          const h = cl[c].split("\u0001"); yield h[0] + S.join(",") + h[1]; } }, chapters = p => "[" + [...chs492(p)].join(",") + "]";   /* (v492-HIZ) a chapter at a time for whoever has a budget (BODY341.parse492) */
+      return { part(id, key){ const p = pos[id]; return key in p.ex ? ex[p.ex[key]] : key === "chapters" ? chapters(p) : key === "morph" ? pairs(M, "M", p.m, p.co[1]) : pairs(O, "O", p.g, p.co[2]); }, each(id){ const p = pos[id]; return "chapters" in p.ex ? null : chs492(p); } }; };
     let left = 0; H.forEach(h => { left += h[1].length; });
     return { stories: H.map(h => [h[0], h[1]]),
-      text(id, key){ if (!D) D = build(); return D.part(id, key); }, done(){ if (--left <= 0) { D = null; a.length = 0; return true; } return false; } }; },
+      text(id, key){ if (!D) D = build(); return D.part(id, key); }, each(id){ if (!D) D = build(); return D.each(id); }, done(){ if (--left <= 0) { D = null; a.length = 0; return true; } return false; } }; },
   // the bytes → text. RFC 1951 / 1952, for a browser without DecompressionStream (Safari before 16.4, Firefox before 113)
   inflate(u){ if (u[0] !== 31 || u[1] !== 139 || u[2] !== 8) throw new Error("not gzip"); let p = 10; const fl = u[3]; if (fl & 4) p += 2 + u[p] + 256 * u[p + 1]; if (fl & 8) while (u[p++]); if (fl & 16) while (u[p++]); if (fl & 2) p += 2;
     const e = u.length, size = (u[e - 4] | u[e - 3] << 8 | u[e - 2] << 16 | u[e - 1] << 24) >>> 0; if (size > 1e8) throw new Error("size"); const out = new Uint8Array(size); let o = 0, b = 0, n = 0;
@@ -6732,7 +6732,7 @@ const Pack375 = {
     return D ? await new Response(new Blob([u]).stream().pipeThrough(D)).text() : new TextDecoder().decode(this.inflate(u)); },
   // a file that is not whole leaves the offline cache and is asked for once more, past every cache; a network failure is the caller's to repeat
   async get(u){ if (u.includes(".b.")) { if (!this.noB) { try { const r = await fetch(u); if (r.ok) { const t = await r.text(); if (this.whole(t)) return t; } } catch (e) {} } const t = await this.get(this.plain(u)); this.noB = true; return t; }
-    for (const again of [false, true]) { const r = await fetch(u, again ? { cache: "reload" } : {}); if (!r.ok) throw new Error(u + " " + r.status); const b = new Uint8Array(await (typeof Late374 === "undefined" ? r.arrayBuffer() : Late374.read492(u, r))); let t = null; try { t = await this.unzip(b); } catch (e) {}
+    for (const again of [false, true]) { const r = await fetch(u, again ? { cache: "reload" } : {}); if (!r.ok) throw new Error(u + " " + r.status); const b = new Uint8Array(await (typeof Late374 !== "undefined" && Late374.read492 ? Late374.read492(u, r) : r.arrayBuffer())); let t = null; try { t = await this.unzip(b); } catch (e) {}
       if (this.whole(t)) return t; (window.__broken375 = window.__broken375 || []).push(u); try { if (window.caches) await (await caches.open("qissa-data")).delete(u); } catch (e) {} }
     throw new Error("not whole " + u); },
   // a file of tables: NAME JSON, one a section, each parsed in a task of its own. NAME «=» is the grammar slice's call, any other a global
@@ -6784,8 +6784,13 @@ const BODY341 = {
         const coded = k === "chapters" || k === "morph", end = v => { put(v); if (open) { open = false; if (P.done()) this.packGone(); } return v; };
         Object.defineProperty(st, k, { configurable: true, enumerable: true, set(v){ end(v); },
           get(){ let v; try { v = JSON.parse(P.text(id, k)); if (coded && typeof v === "string") v = JSON.parse(v); } catch (e) { v = k === "chapters" ? [] : {}; } end(v); if (coded) (window.__parsed148 = window.__parsed148 || []).push(id + ":" + k); return v; } }); }
-      this.missing.delete(id); }
+      this.src492.set(id, P); this.missing.delete(id); }
     this.settle350(); },
+  /* (v492-HIZ) a story's chapters built one by one within a budget: the longest story was one task of 0.4 s at 4x CPU. true: they stand (the same objects, in the same order, as one reading of the field makes) */
+  src492: new Map(), j492: null,
+  parse492(st, b){ if (storyParsed148(st, "chapters")) return true; let J = this.j492; try { if (!J || J.st !== st) { const P = this.src492.get(st.id), g = P && P.each(st.id); if (!g) { void st.chapters; return true; } J = this.j492 = { st, g, out: [] }; }
+      for (const t0 = performance.now();;) { const n = J.g.next(); if (n.done) break; J.out.push(JSON.parse(n.value)); if (performance.now() - t0 > b) return false; }
+      this.j492 = null; st.chapters = J.out; (window.__parsed148 = window.__parsed148 || []).push(st.id + ":chapters"); } catch (e) { this.j492 = null; void st.chapters; } return true; },
   packGone(){ this.packs--; if (!this.packs && this.missing && !this.missing.size && this.slices.every((x, i) => this.state[i] === 2)) this.base375 = null; },   // every story is built: the base goes too
   async pack(u, base){ const t = await Pack375.get(u), b = base ? await (this.base375 || (this.base375 = Pack375.get(base).then(x => Pack375.base(x)).catch(e => { this.base375 = null; throw e; }))) : null; this.packs++; this.arrivePack(Pack375.open(t, b)); },
   got(p, end){ this.inflight++; p.then(() => { this.inflight--; end(true); Late374.net(true); this.pump(); }, () => { this.inflight--; end(false); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); }); },
@@ -6878,9 +6883,9 @@ const Late374 = {
   pct(){ const k = this.scope492(), [d, n] = this.sum492(k); let W = this.w492; if (!W || W.k !== k) W = this.w492 = { k, d, p0: W ? W.p : 0, p: W ? W.p : 0 }; if (n > W.d) W.p = Math.max(W.p, Math.min(99, Math.round(W.p0 + (99 - W.p0) * (d - W.d) / (n - W.d)))); return W.p; },
   /* A WORD'S FULL CARD reads the verb and noun indexes of the whole library; the first card after the last story built them in one task (1.7 to 2.2 s at 4x CPU). They are built in
      slices now, while the short card stands, by the same steps the quiet warm-up takes; then the card fills. */
-  NEED492: ["parse", "bare", "nouns", "lexf"], hot492: false, c492: false,
+  NEED492: ["parse", "bare", "nouns", "lexf", "lex", "inv"], hot492: false, c492: false,
   warm492(b){ if (this.hot492) return true; try { this.hot492 = Warm341.done || Warm341.stepFor343(b, this.NEED492); } catch (e) { this.hot492 = true; } return this.hot492; },
-  slices492(){ if (this.c492) return; this.c492 = true; const f = () => { if (!this.warm492(14)) return next367(f); this.c492 = false; this.settle(); }; next367(f); },
+  slices492(){ if (this.c492) return; this.c492 = true; const f = () => { if (!this.warm492(14)) return next367(f); next367(() => { this.c492 = false; this.settle(); }); }; next367(f); },
   /* ==== v492-HIZ END ==== */
   init(S){ if (!this.on) return; this.parts = S && Array.isArray(S.code) ? S.code : null; try { addEventListener("online", () => { this.bad = false; this.paint(); BODY341.pump(); }); addEventListener("offline", () => this.paint()); } catch (e) {} },
   when(fn){ if (this.code()) this.after.push(fn); else fn(); },   // a boot job that reads late names
@@ -14344,8 +14349,8 @@ class ShelfAge {
   static order(S){ return this.off || !S.some(st => this.day(st)) ? S : S.map((st, i) => [this.day(st), i, st]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]); }
 }
 /* ==== v492-HIZ BEGIN (late) ==== */
-/* The next match of a global expression that does not stand right after `bad` (an expression that ends in $). It says what (?<!…) says, for the browsers that cannot read
-   that: Safari before 16.4 refuses the WHOLE file one such line is in, so a check forbids the syntax (tools/floor492.js). The first match from `from` on, one place further after a refusal. */
+/* The next match of a global expression that does not stand right after `bad` (an expression that ends in $). It says what a lookbehind says, for the browsers that cannot read
+   one: Safari before 16.4 refuses the WHOLE file one such line is in, so tools/split_code.js refuses to build it (floor492) and a check forbids it. The first match from `from` on, one place further after a refusal. */
 function notAfter492(re, s, bad, from){ re.lastIndex = from || 0; for (let m; (m = re.exec(s));) { if (!m.index || !bad.test(s.slice(Math.max(0, m.index - 8), m.index))) return m; re.lastIndex = m.index + 1; } return null; }
 /* ==== v492-HIZ END ==== */
 class RootFinder {
@@ -14503,9 +14508,11 @@ class RootFinder {
     /* (v379-WEB) one walk of the shelf for both counts, by lexeme and by lemma: a story's tokens are counted by lexeme, then added to the two maps (the same
        sums in the same order as before). lemFreq335 walked every token a second time, in one task, inside the first sentence that asked. */
     const P = this._lfP341 && this._lfP341.idx === idx ? this._lfP341 : (this._lfP341 = { idx, k: 0, f: new Map(), l: new Map() }), S = typeof STORIES !== "undefined" ? STORIES : [];
-    while (P.k < S.length) { const st = S[P.k++], g = st.glossary || {}, q491 = ShelfAge.vote(st), cnt = new Map(); for (const ch of st.chapters || []) for (const sen of ch.sentences || []) for (const t of sen.tokens || []) if (t.lex) cnt.set(t.lex, (cnt.get(t.lex) || 0) + 1);
-      for (const [lex, n0] of cnt) { const n = n0 * q491; P.f.set(lex, (P.f.get(lex) || 0) + n); const e = g[lex]; if (e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); P.l.set(k, (P.l.get(k) || 0) + n); } }
-      if (P.k < S.length && performance.now() - t0 > (b || 20)) return false; }
+    const over = () => performance.now() - t0 > (b || 20);
+    while (P.k < S.length) { const st = S[P.k], g = st.glossary || {}, q491 = ShelfAge.vote(st), cnt = P.c || (P.c = new Map()), C = st.chapters || []; if (!P.w) { while ((P.j || 0) < C.length) { for (const sen of C[P.j = P.j || 0].sentences || []) for (const t of sen.tokens || []) if (t.lex) cnt.set(t.lex, (cnt.get(t.lex) || 0) + 1); if (++P.j < C.length && over()) return false; } P.w = [...cnt]; P.e = 0; }   /* (v492-HIZ) the longest story was one step of 0.2 s at 4x CPU: a chapter at a time, then two hundred words at a time */
+      while (P.e < P.w.length) { if (P.e % 200 === 199 && P.at !== P.e && over()) { P.at = P.e; return false; } const [lex, n0] = P.w[P.e++]; const n = n0 * q491; P.f.set(lex, (P.f.get(lex) || 0) + n); const e = g[lex]; if (e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); P.l.set(k, (P.l.get(k) || 0) + n); } }
+      P.k++; P.c = P.w = null; P.j = 0; P.at = -1;
+      if (P.k < S.length && over()) return false; }
     if (S.some(st => ShelfAge.vote(st) < 1)) for (const M of [P.f, P.l]) for (const [k, n] of M) if (n % 1) M.set(k, ShelfAge.told(n));
     this._lf333 = P.f; this._lf333For = idx; this._lm335 = P.l; this._lm335For = idx; this._lfP341 = null; return true; }
   static lexFreq333(){ this.lexFreqStep341(1e9); return this._lf333; }
@@ -54433,7 +54440,7 @@ let GAMES_GEN = 0;
    The hadhf / wujuh walks are the library's, so they are stepped only in the library's scope (a story's own walk is short). */
 /* (v343-S) the shelf's bodies parsed a slice at a time (Warm341.step's first loop): a count or pool that reads every chapter never
    parses 83 bodies in its own task (the games hub's first count was a 1.1-s task at 4×) */
-function parseStep343(b){ const t0 = performance.now(); for (const st of STORIES) for (const k of ["morph", "chapters"]) if (!storyParsed148(st, k)) { void st[k]; if (performance.now() - t0 > (b || 8)) return false; } return true; }
+function parseStep343(b){ const t0 = performance.now(); for (const st of STORIES) for (const k of ["morph", "chapters"]) if (!storyParsed148(st, k)) { if (k === "morph") void st[k]; else if (!BODY341.parse492(st, b || 8)) return false; if (performance.now() - t0 > (b || 8)) return false; } return true; }
 const SUPPLY_STEP334 = {
   gSign: b => SignEngine.auditStep334(b), gAdab: b => AdabEngine.lintStep334(b), gTartib: b => TartibEngine.auditStep334(b),
   gHadhf: b => hadhfItemsStep334(b), gWujuh: b => wujuhItemsStep334(b),   /* (v343-S) in a story's scope too: a story that cannot feed four items reads the library's walk, which was then drained in one task */
@@ -54459,7 +54466,7 @@ const next367 = (() => { let ch = null; const q = [];
 const Warm341 = {
   done: false, q: new Map(), _t: null,
   step(b, wN){ if (this.done) return true; const B = b || 24, NW = wN === undefined ? 1e9 : wN, t0 = performance.now(), left = () => Math.max(1, B - (performance.now() - t0));
-    for (const st of STORIES) for (const k of ["morph", "chapters"]) if (!storyParsed148(st, k)) { void st[k]; if (performance.now() - t0 > B) return false; }
+    if (!parseStep343(B)) return false;
     if (!RootFinder.bareIndexStep(left())) return false; if (!SarfTagger.trainStep(left())) return false; if (!IsmTagger.trainStep(left())) return false;
     if (!LazimEngine.ledgerStep(left())) return false; if (!RootFinder.nounIndexStep341(left())) return false; if (!RootFinder.lexFreqStep341(left())) return false;
     if (!GovView.indexStep350(left())) return false;   /* (v350-S) */
@@ -54494,7 +54501,7 @@ const Warm341 = {
      nothing else of the warm-up (measured: the taggers, the ledger and the noun index stay unbuilt after a cold answer), so its
      first answer waits for those three; the taggers, the ledger and the rest follow (Early343, Quiet). The same answer. */
   PIECES343: { parse: b => parseStep343(b), bare: b => RootFinder.bareIndexStep(b), lexf: b => RootFinder.lexFreqStep341(b), nouns: b => RootFinder.nounIndexStep341(b) /* (v368-S) */,
-    sarf: b => SarfTagger.trainStep(b), ism: b => IsmTagger.trainStep(b), ledger: b => LazimEngine.ledgerStep(b) /* (v379-WEB) */ },
+    sarf: b => SarfTagger.trainStep(b), ism: b => IsmTagger.trainStep(b), ledger: b => LazimEngine.ledgerStep(b) /* (v379-WEB) */, lex: b => IshtiqaqEngine.lexStep(b), inv: b => IshtiqaqEngine.inverseStep(b) /* (v492-HIZ) */ },
   stepFor343(b, need){ const t0 = performance.now(); for (const k of need) { if (!this.PIECES343[k](Math.max(1, b - (performance.now() - t0)))) return false; if (performance.now() - t0 > b) return false; } return true; },
   then(outId, render, wN, need){ if (Lab375.waits()) { if (!Lab375.out(outId, () => this.then(outId, render, wN, need))) render(); return; }   /* (v375-WEB) no index is begun on half a shelf */
     if (this.done || window.__QISSA_RENDER_SYNC === true) { render(); return; }
@@ -57248,7 +57255,7 @@ function bootWithData(){
        (a chapter a step), the three seeds over pools already full, the audit (a model a step), the index (a chapter a
        step), the fold (a note a step). */
     Quiet.add("ishtiqaq", b => { try { return parseStep343(b) /* (v491-FST) one body a step: the index then reads what is parsed */ && IshtiqaqEngine.lexStep(b) && IshtiqaqEngine.inverseStep(b); } catch (e) { return true; } });   /* (wave 158) the derivation engine's inverse templates, a few wazns a slice; (v341-S) first: a reader's first derived noun tapped read them in the tap */
-    Quiet.add("stories-parse", b => { const t0 = performance.now(); for (const k of ["morph", "chapters", ...(BODY341.one ? BODY341.KEYS : [])]) for (const st of STORIES) { if (!storyParsed148(st, k)) { void st[k]; if (performance.now() - t0 > (b || 20)) return false; } } return true; });   /* the paradigms first: the Atölye opens on them */
+    Quiet.add("stories-parse", b => { const t0 = performance.now(); for (const k of ["morph", "chapters", ...(BODY341.one ? BODY341.KEYS : [])]) for (const st of STORIES) { if (!storyParsed148(st, k)) { if (k !== "chapters") void st[k]; else if (!BODY341.parse492(st, b || 20)) return false; if (performance.now() - t0 > (b || 20)) return false; } } return true; });   /* the paradigms first: the Atölye opens on them */
     Quiet.add("deck-prune", () => { if (pruneDeck()) persistDeck(); return true; });   /* (v491) on the hosted copy only now */
     Quiet.add("irab-model", b => IrabModel.prewarmStep(b));
     Quiet.add("conj-known", b => { try { return conjKnownStep(b); } catch (e) { return true; } });   /* (wave 152) the sarf lab's attested-verb map, a story a slice — thirty milliseconds in all, before the engines' long warm */

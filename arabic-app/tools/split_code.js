@@ -83,9 +83,19 @@ function spelled(n, tops){
   return byName ? [...lits] : [];
 }
 
+/* (v492-HIZ) THE FLOOR: Safari 15.4 (March 2022: .at()). A lookbehind, in a pattern or in a string that becomes one, and a class's static block came with 16.4; one of them
+   anywhere, and an older iPhone gets nothing of the file it stands in. Read from the syntax tree, so a comment may speak of them. The places found. */
+function floor492(src){
+  const bad = [], say = n => bad.push(src.slice(n.start, n.start + 60).replace(/\s+/g, ' '));
+  (function go(n){ if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(go);
+    if (n.type === 'StaticBlock' || (n.type === 'Literal' && (n.regex ? /\(\?<[=!]/.test(n.regex.pattern) : typeof n.value === 'string' && /\(\?<[=!]/.test(n.value))) || (n.type === 'TemplateElement' && /\(\?<[=!]/.test(n.value.raw))) say(n);
+    for (const k in n) if (k !== 'type') go(n[k]); })(loadAcorn().parse(src, { ecmaVersion: 'latest', sourceType: 'script' }).body);
+  return bad;
+}
 /* split(src, manifest, parts): { core, late: [text…], names, promoted }. Statement order is kept inside each side; the late side's function declarations
    go first (a file's own functions are hoisted, and one late file may call another's), then the rest in order, cut into «parts» files of about equal size. */
 function split(src, manifest, parts){
+  const old = floor492(src); if (old.length) throw new Error('syntax that Safari before 16.4 cannot read (the whole file would not run there): ' + old.join(' | '));
   const S = loadAcorn().parse(src, { ecmaVersion: 'latest', sourceType: 'script' }).body, tops = new Map(); S.forEach((n, i) => declared(n).forEach(d => tops.set(d, i)));
   const eager = S.map(n => { const s = new Set(); walkRefs(n, tops, (name, pos, fn) => { if (fn === null) s.add(name); }); if (!declared(n).length) spelled(n, tops).forEach(x => s.add(x)); return s; }), listed = new Set(manifest.late), late = new Set(), promoted = [];
   S.forEach((n, i) => { const d = declared(n); if (d.length && d.every(x => listed.has(x))) late.add(i); });
@@ -125,7 +135,7 @@ function words492(src){
     if (n.type === 'Identifier') out.add(n.name); else if (n.type === 'Literal' && typeof n.value === 'string' && /^[\w$]+$/.test(n.value)) out.add(n.value); for (const k in n) if (k !== 'type') go(n[k]); })(tree);
   return [...out].sort();
 }
-module.exports = { walkRefs, declared, loadAcorn, stringTables, spelled, split };
+module.exports = { walkRefs, declared, loadAcorn, stringTables, spelled, split, floor492 };
 
 if (require.main === module) {
   const [inp, out, list, parts] = process.argv.slice(2);

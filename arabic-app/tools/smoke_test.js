@@ -29160,6 +29160,22 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     } finally { await cx.close(); }
   });
   // <<< v491-FST
+  // >>> v492-HIZ
+  await check('v492-HIZ — older iPhones read the whole code: no lookbehind and no static block anywhere in the reader\'s code (tools/split_code.js refuses to build one), and the function that stands in for a lookbehind finds the same matches as a real one, at every place, in every sentence of the shelf', async () => {
+    const code = [...fs.readFileSync(path.resolve(__dirname, '..', 'prototype', 'reader.html'), 'utf8').matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]), C = require('./split_code.js'), bad = []; let ac = null; try { ac = C.loadAcorn(); } catch (e) {}
+    const cut = s => { const a = s.indexOf('// __DATA_START__'), z = s.indexOf('// __DATA_END__'); return a < 0 ? s : s.slice(0, a) + s.slice(z); };
+    if (ac) { for (const s of code) bad.push(...C.floor492(cut(s))); if (C.floor492('class A { static { } } const r = /(?<!x)y/, s = "(?<=a)";').length !== 3) bad.push('the check itself sees less than three'); let threw = false; try { C.split('const r = /(?<!x)y/;', { late: [] }, 1); } catch (e) { threw = /16\.4/.test(e.message); } if (!threw) bad.push('split() builds one'); }
+    else { const s = code.map(cut).join('\n').replace(/^\s*\/\*[\s\S]*?\*\//gm, ''); if (/\(\?<[=!]/.test(s) || /\bstatic\s*\{/.test(s)) bad.push('found by text'); }
+    const r = await page.evaluate(() => { let texts = 0, hits = 0; const bad = [], ALL = [["[وف]?(ال)?[ء-ي]", "[\\u064B-\\u0652]", "gu"], ["[ء-ي]{2}[ةه]", "ا", "g"], ["ل", "[ء-ي]ا", "g"]];
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) { const s = sen.tokens.map(t => t.s.full).join(' '); texts++; for (const [re, no, f] of ALL) { const a = [...s.matchAll(new RegExp('(?<!' + no + ')(?:' + re + ')', f))].map(m => m.index + ':' + m[0]).join(), b = [], g = new RegExp(re, f), tail = new RegExp('(?:' + no + ')$', f.replace('g', '')); let m, at = 0; while ((m = notAfter492(g, s, tail, at))) { b.push(m.index + ':' + m[0]); at = g.lastIndex; } hits += b.length; if (a !== b.join() && bad.length < 3) bad.push(sen.id + ' ' + re + ': ' + a.slice(0, 60) + ' / ' + b.join().slice(0, 60)); } } return { texts, hits, bad }; });
+    if (r.texts < 5000 || r.hits < 20000) bad.push('too few read: ' + JSON.stringify(r)); bad.push(...r.bad); if (bad.length) throw new Error(bad.slice(0, 5).join(' | '));
+  });
+  await check('v492-HIZ — the word card\'s indexes in slices are the ones a single walk makes: the shelf\'s word counts by lexeme and by lemma built with no budget at all equal those of one step, in the same order, with a pause inside the longest story', async () => {
+    const r = await page.evaluate(() => { const R = RootFinder, keep = [R._lf333, R._lf333For, R._lm335, R._lm335For], J = m => JSON.stringify([...m]); try { R.lexFreqStep341(1e9); const a = [J(R.lexFreq333()), J(R._lm335)]; R._lf333 = null; R._lfP341 = null; let n = 0, inside = 0; while (!R.lexFreqStep341(0)) { n++; if (R._lfP341 && R._lfP341.c) inside++; if (n > 1e5) break; }
+        return { n, inside, same: J(R._lf333) === a[0] && J(R._lm335) === a[1], size: R._lf333.size, need: Late374.NEED492.every(k => typeof Warm341.PIECES343[k] === 'function') }; } finally { if (keep[0]) [R._lf333, R._lf333For, R._lm335, R._lm335For] = keep; } });
+    if (!r.same || r.size < 1000 || r.inside < 200 || !r.need) throw new Error(JSON.stringify(r));
+  });
+  // <<< v492-HIZ
   // >>> v491-SPD
   await check('v491-SPD — Settings says beside the backup whether the browser promised to keep the data (EN, TR, no wider than the page, buttons a thumb can hit), the promise is asked for once, and a metered line holds nothing back on a page that has its stories', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
