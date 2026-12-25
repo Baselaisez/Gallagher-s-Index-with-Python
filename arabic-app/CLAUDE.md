@@ -11157,6 +11157,7 @@ may print the book. Web search at v215 could not confirm a waiver (uploads tagge
 rights, Muʾassasat al-Risāla editions). The finding is recorded in `research/APP_STORE_STRATEGY.md` §5 and `COVERAGE.md`
 row 40: before any store upload, read a current edition's copyright page and quote it in the three manifests; the manifests'
 RIGHTS lines stay until then.
+(Superseded in v492, 25 Dec: the owner said the al-Nadwī texts may stand. The notes now say work, author, edition, and that the text is here on the project owner's statement of permission. They claim no document; none has been seen.)
 
 ## al-Uṣūl al-Munīfa as the fifty-third text; the generator's written-ending doctrine; the engines' face and sign rules (waves 156–157, v256)
 
@@ -24968,3 +24969,20 @@ cards; only the order is held. The door is shorter by 18 cards, not redesigned.
 - **And**: the first progress card read the chapters of stories that had not arrived (v491-FST turned red); it now reads `readyStories491()` only. A page that looks through the shelf asks that function, never `STORIES`.
 - **The card's cost** for a heavy reader (120 stories, level 6) at 4× CPU: 234 → 93 ms, the whole İlerleme page 185 ms. A lemma is stripped of its vowels once, and the search ends at four unread sentences of six or more words. The 93 was taken with some lemmas already stripped; the very first opening is slower.
 - **Open**: a hoca should read the meanings, lines and hints. English «sow» and «gather» are plain choices. The round «Pekiştir» (week-f7) is v492-DIZ's.
+
+## v492-KAY — what a text is, its address, a sheet of paper, the hoca's seal (ideas 11 and 12)
+
+- **One line under every title**: kind (ASIL METİN / YENİDEN ANLATIM / BİZİM), book and page, «hoca onayı bekliyor». `content/kunye492.json` holds it, set by hand for all 276 texts (174 original, 95 retold, 7 ours); `tools/kunye492.py` checks it and a
+  faulty line stops the build. A tap gives six short lines; the long note stands behind them. Seen without a tap: 0 → 276. Notes that named files: 152 (tr) / 156 (en) → 0; sentences named like «s11»: 29 / 32 → 0; «proje sahibi»: 16 → 0.
+- **The seal**: `content/hoca492.json` (EMPTY: no hoca has read yet) and `tools/hoca492.py` — `sheet ID… --out DIR` prints a text line by line, `enter ID --hash --name --date` writes his answer, `check`. The hash is over the text, the glossary and the Turkish iʿrāb lines: one letter
+  changed and the seal falls. The shelf «Hoca okudu» exists only with an entry. Never enter one that a person has not given.
+- **Addresses**: `#hikaye=<id>`, `#ders=<id>`, button «Sınıfa gönder», a QR code of our own encoder (`Qr492`; zxing-cpp read back 425 of 425). On the hosted build, a fresh profile for each: 256 free stories open, the 20 locked ones show a card and no text, 0 faults.
+  A native or file copy has no web address unless `QISSA_VOICE_BASE` is stamped; it says so and draws no code.
+- **Paper** (`Paper492`): vowelled text with room for notes, up to 12 new words, five questions, answers on their own page, the code. Short level 1 stories: two pages. «deeds-are-by-intentions» is one sentence and has two questions; the other 255 have five.
+- Small faults: focus on the title after opening, names for the screen reader in the interface's language, «1 chapter», the library's foot, the guide.
+- **What went wrong on the way.** (1) The phone's CSS hid the vowel switch by its ENGLISH screen-reader name, `[aria-label="Tashkeel"]`; translating the name brought the switch back into the bar and pushed the text down 42 px. It is `#layerSeg` now: never hang a style on a text a person reads.
+  (2) The line cost 35 px and three old checks (wave 72, v377-ART, v491-GOR front) said so: its 44 px finger area now reaches up over the subtitle, the subtitle is one line on a phone (whole in the sheet), the painting gives 4svh on phones under 720 px high. No limit was moved. (3) The door went to
+  480.24 KB: the print rules and the sheet's styles went to the late code. Door 480.08 → 479.88 KB, core 230 KB.
+- `python3 tools/inventory.py --check` stays red here by two lines (aboutChip, aboutPending, aboutReviewed, aboutSource, both languages): recorded in `content/inventory-accepted.jsonl`, and `--write` belongs to the merge, which has everybody's changes.
+- `tools/web_launch_test.js --only worn` runs the used-device step alone.
+- Open: a hoca's first answer; the kind on the library's cards (no room before the first card); the three suwar-* texts, word for word from al-Bāshā (d. 1986), are still a rights question for the owner.

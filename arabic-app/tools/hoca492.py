@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""v492-KAY — a hoca reads a story: the sheet he reads from, and the place his answer is kept.
+
+    python3 tools/hoca492.py sheet ID [ID …] --out DIR     a printable sheet for each story: every sentence, every word with its iʿrāb, a box to tick, room to write
+    python3 tools/hoca492.py enter ID --hash H --name NAME --date YYYY-MM-DD [--hide-name]     his answer, from the signed sheet (H stands on it)
+    python3 tools/hoca492.py check          every entry: does it still hold?
+
+An entry says «read», never an ijāza. It holds the fingerprint of the chapters, the glossary, the verb tables and the title; `sealed()` gives an entry only while the
+fingerprint is still the same, so one letter changed takes the seal away until the hoca has read again. The build asks `sealed()`.
+"""
+import argparse, datetime, hashlib, html, json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FILE = ROOT / "content" / "hoca492.json"
+
+
+def folder(sid):
+    for base in ("content/samples", "content/user-uploads"):
+        for m in (ROOT / base).glob("*/manifest.json"):
+            if m.parent.name == sid or json.loads(m.read_text(encoding="utf-8")).get("id") == sid:
+                return m.parent
+    raise SystemExit(f"hoca492: no story «{sid}»")
+
+
+_TR = None
+
+
+def irab_tr(t):
+    """The Turkish iʿrāb line the page shows: the token's own, else the shared translation of its English (content/i18n/irab-tr.json)."""
+    global _TR
+    if _TR is None:
+        f = ROOT / "content/i18n/irab-tr.json"; _TR = json.loads(f.read_text(encoding="utf-8")).get("entries", {}) if f.is_file() else {}
+    ir = t.get("irab") or {}
+    return ir.get("tr") or _TR.get(ir.get("en") or "", "")
+
+
+def chapters(pkg):
+    fs = sorted(pkg.glob("chapters/*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0))
+    return [json.loads(f.read_text(encoding="utf-8")) for f in fs]
+
+
+def fingerprint(pkg):
+    h = hashlib.sha256()
+    h.update("\n".join(irab_tr(t) for c in chapters(pkg) for s in c["sentences"] for t in s["tokens"]).encode())
+    man = json.loads((pkg / "manifest.json").read_text(encoding="utf-8"))
+    h.update(json.dumps(man.get("title"), ensure_ascii=False, sort_keys=True).encode())
+    for f in sorted([*pkg.glob("chapters/*.json"), *(p for p in pkg.glob("*.json") if p.name != "manifest.json")]):
+        h.update(f.relative_to(pkg).as_posix().encode() + b"\0")
+        h.update(json.dumps(json.loads(f.read_text(encoding="utf-8")), ensure_ascii=False, sort_keys=True).encode())
+    return h.hexdigest()[:16]
+
+
+def entries():
+    return json.loads(FILE.read_text(encoding="utf-8"))["entries"]
+
+
+def good(e):
+    try: day = datetime.date.fromisoformat(e.get("date", ""))
+    except ValueError: return "the date is not a date"
+    if day > datetime.date.today(): return "the date has not come yet"
+    if len(str(e.get("name", "")).strip()) < 3: return "no name"
+    return "" if re.fullmatch(r"[0-9a-f]{16}", e.get("hash", "")) else "no fingerprint"
+
+
+_SEALS = None
+
+
+def sealed(sid, pkg):
+    """The entry of a story whose text and analysis are still the ones the hoca read; else None."""
+    global _SEALS
+    if _SEALS is None:
+        _SEALS = {}
+        for e in entries():
+            why = good(e)
+            if why: raise ValueError(f"content/hoca492.json, {e.get('id')}: {why}")
+            _SEALS.setdefault(e["id"], []).append(e)
+    mine = _SEALS.get(sid)
+    if not mine: return None
+    fp = fingerprint(pkg)
+    return next((e for e in reversed(mine) if e["hash"] == fp), None)
+
+
+CSS = """@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:13px/1.45 system-ui,sans-serif;color:#111;margin:0 auto;max-width:182mm}
+h1{font-size:19px;margin:0}h1 b{font:700 26px/1.7 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;display:block;text-align:right}p{margin:.3em 0}.how{border:1px solid #888;padding:6px 10px;margin:8px 0}
+.s>p{break-after:avoid}.s{border-top:1.5px solid #333;margin-top:12px;padding-top:4px}.s>.ar{font:23px/1.9 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;text-align:right;margin:0}.s>.t{margin:0 0 4px;color:#333}
+table{border-collapse:collapse;width:100%}tr{break-inside:avoid}td{border:1px solid #bbb;padding:3px 6px;vertical-align:top}td.w{font:20px/1.6 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;text-align:right;white-space:nowrap;width:1%}td.k{width:20mm;white-space:nowrap}
+td.n{width:36mm}td.g{width:24mm}td p{margin:0}td .a{font:16px/1.5 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;text-align:right}.sign{margin-top:18px;break-inside:avoid}.sign span{display:inline-block;border-bottom:1px solid #333;min-width:60mm;height:9mm}code{font-size:15px;letter-spacing:.05em}"""
+
+
+def sheet(sid, out):
+    from kunye492 import about, data
+    pkg = folder(sid); man = json.loads((pkg / "manifest.json").read_text(encoding="utf-8")); E = lambda s: html.escape(str(s or "")); fp = fingerprint(pkg)
+    line = about(man["id"], man["attribution"], data())["k"]
+    rows, n, words = [], 0, 0; G = json.loads((pkg / "glossary.json").read_text(encoding="utf-8")); G = G.get("entries", G)
+    for ch in chapters(pkg):
+        for s in ch["sentences"]:
+            n += 1; cells = []; text = []
+            for t in s["tokens"]:
+                ir, w = t.get("irab") or {}, t["surface"]["full"]; words += 1; text.append((t.get("quoteBefore") or "") + w + (t.get("punctAfter") or "") + (t.get("quoteAfter") or ""))
+                cells.append(f'<tr><td class="k">□ doğru<br>□ yanlış</td><td class="n"></td><td><p>{E(irab_tr(t))}</p><p class="a" lang="ar" dir="rtl">{E(ir.get("ar"))}</p></td><td class="w" lang="ar" dir="rtl">{E(w)}</td><td class="g">{E(((G.get(t.get("lex")) or {}).get("gloss") or {}).get("tr"))}</td></tr>')
+            rows.append(f'<section class="s"><p class="ar" lang="ar" dir="rtl">{E(" ".join(text))}</p><p class="t">{n}. {E((s.get("translation") or {}).get("tr"))}</p><p class="t">Hareke: □ doğru □ yanlış &nbsp;&nbsp; Çeviri: □ doğru □ yanlış</p><table>{"".join(cells)}</table></section>')
+    page = f"""<!doctype html><html lang="tr"><meta charset="utf-8"><title>Hoca için: {E(man['title'].get('tr'))}</title><style>{CSS}</style>
+<h1>Hoca için okuma kâğıdı<b lang="ar" dir="rtl">{E(man['title']['ar'])}</b></h1><p>{E(man['title'].get('tr'))} · {man.get('level')}. seviye · {n} cümle, {words} kelime</p>
+<p>{E(line['l']['tr'])}</p>
+<div class="how"><p>Her cümlenin harekesine ve çevirisine, her kelimenin i'râbına ve en sağdaki anlamına bakınız. Doğruysa «doğru»yu, değilse «yanlış»ı işaretleyip doğrusunu yanındaki boşluğa yazınız. Emin olmadığınız yeri boş bırakınız.</p>
+<p>Bu kâğıt bir icâzet değildir. İmzanız yalnızca «bu metni ve i'râbını okudum» demektir. Yanlış çıkan yerler düzeltilir ve kâğıt yeniden basılır; uygulamada «Hoca okudu» ancak yanlışsız kâğıttan sonra yazar.</p></div>
+{''.join(rows)}
+<div class="sign"><p>Tamamını okudum, yanlış kalmadı: □ evet &nbsp; □ hayır</p><p>Uygulamada adım yazılsın: □ evet &nbsp; □ hayır</p><p>Ad soyad <span></span> &nbsp; Tarih <span style="min-width:36mm"></span></p><p>İmza <span></span></p><p>Metnin parmak izi: <code>{fp}</code></p></div></html>"""
+    out.mkdir(parents=True, exist_ok=True); f = out / f"{man['id']}.html"; f.write_text(page, encoding="utf-8")
+    print(f"{f}  {n} sentences, {words} words, {fp}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest="do", required=True)
+    a = sub.add_parser("sheet"); a.add_argument("id", nargs="+"); a.add_argument("--out", required=True)
+    b = sub.add_parser("enter"); b.add_argument("id"); [b.add_argument(x, required=True) for x in ("--hash", "--name", "--date")]
+    b.add_argument("--hide-name", action="store_true", help="he ticked «hayır» at «Uygulamada adım yazılsın»: the app says only that a hoca has read it")
+    sub.add_parser("check"); o = ap.parse_args()
+    if o.do == "sheet":
+        for i in o.id: sheet(i, Path(o.out))
+    elif o.do == "enter":
+        pkg = folder(o.id); fp = fingerprint(pkg); e = {"id": json.loads((pkg / "manifest.json").read_text(encoding="utf-8"))["id"], "hash": o.hash.strip().lower(), "name": o.name.strip(), "date": o.date, **({"show": False} if o.hide_name else {})}
+        why = good(e) or ("" if e["hash"] == fp else f"the sheet was printed from another text (it says {e['hash']}, the text is {fp} now): print a new sheet")
+        if why: sys.exit(f"hoca492: not entered: {why}")
+        d = json.loads(FILE.read_text(encoding="utf-8")); d["entries"] = [x for x in d["entries"] if not (x["id"] == e["id"] and x["hash"] == fp)] + [e]
+        FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(f"entered: {e['id']}, {e['name']}, {e['date']}. Build the page again.")
+    else:
+        bad = 0
+        for e in entries():
+            why = good(e); held = not why and fingerprint(folder(e["id"])) == e["hash"]; bad += bool(why)
+            print(f"{e.get('id')}: {why or ('holds' if held else 'FALLEN: the text or its analysis has changed since')}")
+        print(f"{len(entries())} entries, {bad} faults"); sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

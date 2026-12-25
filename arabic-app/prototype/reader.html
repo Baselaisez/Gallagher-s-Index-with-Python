@@ -1592,13 +1592,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     letter-spacing: .35em; color: var(--accent); opacity: .45; font-size: var(--t-md);
   }
 
-  @media print {
-    nav.controls, .legend, footer.note, .readbar, .sent-tools .play,
-    .jml-chip, .peek, .bare380, .ch-nav, .ch-end, .story-end-cta, #toast, .scrim, .sheet { display: none !important; }
-    body { background: #fff; color: #000; }
-    section.sentence { break-inside: avoid; margin: .7rem 0; }
-    .wrap { max-width: none; padding: 0; }
-  }
   .jumla-row { transition: border-color .12s; }
   .jumla-row:hover { border-color: var(--accent); }
   .ref-list button { border-radius: 8px; transition: background .12s; }
@@ -1816,15 +1809,8 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   }
   #readCtrlBtn { display: none; }   /* phone only — above 860px the bar carries every control itself */
   .rc-group.rc-toggles { display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .about-head .ar { font-family: var(--ar-font); font-size: 1.5rem; display: block; text-align: right; }
   .rc-voice { font: inherit; font-family: var(--ui-font); font-size: var(--t-sm); padding: .35rem .5rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); max-width: 100%; }
   .rc-voice-none { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); line-height: var(--lh-body); }
-  .about-review { margin: var(--s3) 0; padding: var(--s2) var(--s3); border-inline-start: 3px solid var(--warn, #b8860b); background: var(--accent-soft); font-size: var(--t-sm); line-height: var(--lh-body); font-family: var(--ui-font); }
-  .about-review.ok { border-inline-start-color: var(--ok); }
-  .about-h { font-size: var(--t-xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-soft); margin: var(--s3) 0 var(--s1); }
-  .about-body p, .about-ar p { font-size: var(--t-sm); line-height: var(--lh-body); margin: 0 0 var(--s2); }
-  .about-ar { font-family: var(--ar-font); border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s2); }
-  .about-ar p { font-size: var(--ar-sm); line-height: 1.9; }
   .rc-group.rc-toggles .tbtn[lang="ar"] { font-family: var(--ar-font); }
   @media (max-width: 860px) {
     .tabbar { display: grid; }
@@ -1834,7 +1820,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
        one «Aa»; every other reading control lives in the reading sheet, whose buttons click the bar's hidden
        controls (one implementation each). The front door hides the two story-only toggles. Measured on 390×844:
        the first sentence came down from 514px to the first screen's upper half, the first card from 411px. */
-    body:not(.lib-mode) .controls [aria-label="Tashkeel"], body:not(.lib-mode) #ulToggle, body:not(.lib-mode) #uiLangSeg,
+    body:not(.lib-mode) #layerSeg, body:not(.lib-mode) #ulToggle, body:not(.lib-mode) #uiLangSeg,
     body:not(.lib-mode) #themeToggle, body:not(.lib-mode) #speedSeg, body:not(.lib-mode) #fontMinus,
     body:not(.lib-mode) #fontPlus, body:not(.lib-mode) #roleToggle, body:not(.lib-mode) #taqdirToggle,
     body:not(.lib-mode) #streakChip { display: none !important; }
@@ -2080,6 +2066,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .deck-list button { border: 0; background: none; color: var(--danger); cursor: pointer; font-size: var(--t-sm); }
   .empty { color: var(--ink-soft); font-size: var(--t-md); }
   .backrow { margin-bottom: .4rem; }
+  .ky492 { position: relative; z-index: 1; display: block; margin: -26px auto 0; min-height: var(--tap); padding: 26px .5rem 0; border: 0; background: none; color: inherit; font: 500 var(--t-xs)/1.35 var(--ui-font); text-wrap: balance; cursor: pointer; text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .3em; } .lib-mode .ky492, .ky492:empty { display: none; } #storyTitle:focus { outline: 0; } @media (max-width: 860px) { #storySub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
   .backrow button { border: 0; background: none; color: var(--accent); cursor: pointer; font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600; padding: 0; }
   /* ============ design wave 10: the arabesque dresses the chrome ==========
      One eight-fold star-and-cross tile, drawn once as an inline SVG and laid
@@ -3809,7 +3796,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 #story.rows368 .cd368 .chip.sr492, .lib-card .chip.sr492 { white-space: normal; overflow: visible; text-align: start; } #story.rows368 .cd368 .meta-row:has(.sr492) { height: auto; overflow: visible; }
 /* v492-DIZ END */
 .same377 b { font-family: var(--ar-font); font-size: 1.35rem; font-weight: 400; line-height: 1.7; } .same377 span { font-size: var(--t-sm); font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
-@media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 24svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 20svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pic377 header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377 header.app > .meta-row > * { flex: none; } }
 .scn377:is([data-f*="yunus"], [data-f*="kalila-06"], [data-f*="kalila-09"], [data-f*="kalila-10"], [data-f*="rihla-10"]) { --dim377: 1; }   /* a night already: the dark page would drown the whale, the duck … */
 :root[data-theme="dark"] .scn377 > img, :root[data-theme="gece"] .scn377 > img, :root[data-theme="dark"] .rh-st > img, :root[data-theme="gece"] .rh-st > img { filter: brightness(var(--dim377, .8)); }
@@ -4162,7 +4149,6 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 .sheet:not(.show) { box-shadow: none; }   /* a closed sheet's shadow stood at the foot of the page */
 .lib-sort .seg button { font: 500 var(--t-sm) var(--ui-font); min-height: 2.5rem; } #story.rows368 > .lib-sort .newchip { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 72%, var(--ink)); letter-spacing: 0; }
 @media (max-width: 860px) { #story.rows368 .today-card:not(.x368):has(> .tc-two) :is(.goal-card, .tc-goal) { display: none; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h"; } #story.rows368 .today-card:not(.x368):has(> .tc-two) { padding-block: .65rem; row-gap: .5rem; } #story.rows368 .today-card:not(.x368) > .tc-two { margin-top: 0; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tx368 { margin-block: -8px; } }   /* a first visit: the two ways in, no empty ring */
-@media print { body { padding-top: 0 !important; } }
 #story.rows368 .lb368r { gap: .75rem; }
 /* very large type on a small phone: the head's words and its three buttons, the lesson card's words and its button do not share a line */
 @media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } body.lib-mode.rows369 header.app > h1.story-title { font-size: min(var(--t-2xl), 7.2vw); } :root[data-size] body.lib-mode.rows369 header.app > h1.story-title { font-size: min(1.4rem, 6.2vw); }
@@ -4181,7 +4167,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   .pic377:not(.lib-mode) .scn377.ch492 { height: clamp(7rem, 17svh, 11rem); } .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
   .pic377:not(.lib-mode) header.app > .story-sub { margin-block: 0 .25rem; }
   body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
-  body:not(.lib-mode) :is(.controls [aria-label="Tashkeel"], #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
+  body:not(.lib-mode) :is(#layerSeg, #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
   body:not(.lib-mode) nav.controls { justify-content: center; flex-wrap: nowrap; gap: .75rem; padding-block: .5rem; }
   body:not(.lib-mode) nav.controls:has(#back380) { flex-wrap: wrap; }   /* «back to …» takes a line of its own: in one line it pushed the way back to the library off the screen */
   body:not(.lib-mode) nav.controls :is(.tbtn, .seg button) { min-height: var(--tap); white-space: nowrap; } body:not(.lib-mode) nav.controls .seg button { padding-inline: 1rem; } body:not(.lib-mode) #modeSeg .m-en { font-size: var(--t-sm); }
@@ -4303,14 +4289,15 @@ if (get("qissa-welcomed") !== "1" && !get("qissa-mylevel") && !L.hash) window.__
 <div class="wrap">
   <header class="app">
     <div class="eyebrow" id="eyebrow"></div>
-    <h1 class="story-title" id="storyTitle"></h1>
+    <h1 class="story-title" id="storyTitle" tabindex="-1"></h1>
     <p class="story-sub" id="storySub"></p>
+    <button class="ky492" id="aboutChip"></button>
     <div class="meta-row" id="metaRow"></div>
   </header>
 
   <nav class="controls" aria-label="Reading controls">
     <button class="tbtn" id="backLib" hidden>← Library</button>
-    <div class="seg reader-only" role="group" aria-label="Tashkeel">
+    <div class="seg reader-only" role="group" aria-label="Tashkeel" id="layerSeg">
       <button data-layer="full" class="on">كَامِل</button>
       <button data-layer="smart">ذكي</button>
       <button data-layer="bare">بدون</button>
@@ -4558,7 +4545,7 @@ const L = {
         waslFrame:"Fasl–wasl frame (joining jumlas)",
         readCtrlTitle:"Reading", readCtrlSize:"Arabic size",
         voiceLbl:"Arabic voice", voiceAuto:"Automatic", voiceNone:"No Arabic voice is installed on this device, so read-aloud would use the default voice. Android: Settings → Accessibility → Text-to-speech → add an Arabic voice (Google Speech Services or your device's engine).",
-        aboutChip:"About this text", aboutTitle:"About this text", aboutSource:"Where the Arabic comes from", aboutPending:"Machine-parsed and checked against the text's own parsing; scholarly review pending — the app says so until a reviewer signs it off.", aboutReviewed:"Scholarly review completed.", aboutNone:"This package carries no provenance note yet.",
+        aboutTitle:"About this text", aboutNone:"This package carries no provenance note yet.",
         readCtrlTheme:"Page tint", rtAuto:"Auto", rtSepia:"Sepia", rtNight:"Night",
         readCtrlHint:"These apply to the reading column only — the app theme stays yours.",
         readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Underlines", sz491:"Text size", sz491_n:"Normal", sz491_l:"Large", sz491_xl:"Very large", ct491:"High contrast", ct491_auto:"Auto", ct491_more:"On", ct491_off:"Off", ul491_new:"New words", ul491_all:"All words", ul491_off:"Off", ul491Bar:"Lines: {k}", ul491Up:"one level above yours", ul491Far:"two or more levels above",
@@ -5009,7 +4996,7 @@ const L = {
         waslFrame:"Fasl–vasl çatısı (cümle atfı)",
         readCtrlTitle:"Okuma", readCtrlSize:"Arapça boyutu",
         voiceLbl:"Arapça ses", voiceAuto:"Otomatik", voiceNone:"Bu cihazda Arapça ses yüklü değil; sesli okuma varsayılan sesi kullanır. Android: Ayarlar → Erişilebilirlik → Metin okuma → Arapça ses ekleyin (Google Konuşma Hizmetleri ya da cihazın motoru).",
-        aboutChip:"Bu metin hakkında", aboutTitle:"Bu metin hakkında", aboutSource:"Arapça nereden geliyor", aboutPending:"Makine tahlili, metnin kendi irabıyla karşılaştırıldı; ilmî inceleme bekliyor — bir hoca onaylayana kadar uygulama bunu söyler.", aboutReviewed:"İlmî incelemesi tamamlandı.", aboutNone:"Bu paketin henüz bir kaynak notu yok.",
+        aboutTitle:"Bu metin hakkında", aboutNone:"Bu paketin henüz bir kaynak notu yok.",
         readCtrlTheme:"Sayfa rengi", rtAuto:"Otomatik", rtSepia:"Sepya", rtNight:"Gece",
         readCtrlHint:"Yalnız okuma sütununa uygulanır — uygulama teması sizde kalır.",
         readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Alt çizgiler", sz491:"Yazı boyu", sz491_n:"Normal", sz491_l:"Büyük", sz491_xl:"Çok büyük", ct491:"Yüksek kontrast", ct491_auto:"Otomatik", ct491_more:"Açık", ct491_off:"Kapalı", ul491_new:"Yeni kelimeler", ul491_all:"Bütün kelimeler", ul491_off:"Kapalı", ul491Bar:"Çizgi: {k}", ul491Up:"seviyenin bir üstü", ul491Far:"iki ya da daha çok üstü",
@@ -5406,7 +5393,7 @@ Object.assign(L.en, {
   questionTest:"Answers the question",
   fullExplanation:"The full explanation",
   tagline:"Read classical Arabic, one story at a time",
-  footerNote:"Grammar follows the madrasah syllabus — Emsile, Bina, Birgivi's Awamil and Izhar, Ibn al-Hajib's Kafiya, Ibn Hisham's Qatr al-Nada. Story audio currently uses your device's Arabic voice; recorded narration is coming.",
+  footerNote:"Grammar follows the madrasah syllabus — Emsile, Bina, Birgivi's Awamil and Izhar, Ibn al-Hajib's Kafiya, Ibn Hisham's Qatr al-Nada.",
   sortBy:"Sort", sortLevel:"By level", sortNewest:"Newest",
   newBadge:"NEW", newCount:"{n} new in the last {d} days",
   clozeGame:"Fill the gap", clozeDesc:"A word is missing from a sentence you have read. Put it back.",
@@ -5427,7 +5414,7 @@ Object.assign(L.tr, {
   questionTest:"Hangi soruya cevap verir",
   fullExplanation:"Tafsilatlı izah",
   tagline:"Klasik Arapçayı hikâye hikâye okuyun",
-  footerNote:"Gramer medrese müfredatını takip eder — Emsile, Binâ, Birgivî'nin Avâmil ve İzhâr'ı, İbnü'l-Hâcib'in Kâfiye'si, İbn Hişâm'ın Katru'n-Nedâ'sı. Hikâye sesi şimdilik cihazınızın Arapça sesini kullanır; kayıtlı okuma hazırlanıyor.",
+  footerNote:"Gramer medrese müfredatını takip eder — Emsile, Binâ, Birgivî'nin Avâmil ve İzhâr'ı, İbnü'l-Hâcib'in Kâfiye'si, İbn Hişâm'ın Katru'n-Nedâ'sı.",
   sortBy:"Sırala", sortLevel:"Seviyeye göre", sortNewest:"En yeni",
   newBadge:"YENİ", newCount:"Son {d} günde {n} yeni",
   clozeGame:"Boşluğu doldur", clozeDesc:"Okuduğun bir cümleden bir kelime eksik. Yerine koy.",
@@ -6256,8 +6243,7 @@ function renderStory(open362){
     const tools = document.createElement("div");
     tools.className = "sent-tools";
     const play = document.createElement("button");
-    play.className = "play"; play.textContent = "▶"; play.title = "Listen";
-    play.setAttribute("aria-label", "Listen to sentence " + (si + 1));
+    play.className = "play"; play.textContent = "▶"; { const U = ui(); play.title = U.wsListen340; play.setAttribute("aria-label", U.wsListen340 + ": " + U.playerSent.replace("{i}", si + 1).replace(/ \/.*/, "")); }
     play.addEventListener("click", () => {
       if (playAllActive && Listen347.from(sec)) return;   // (v347) with the bar up, the player moves to this sentence
       if (playAllActive) stopPlayAll(); // a manual tap always wins over continuous play
@@ -6950,6 +6936,7 @@ function codeGate491(fn, gram, hub){ const w = gram ? "gram" : hub ? "hub" : "co
 function deckGate491(fn){ const d = state.deck; return d.some(c => !/^(word|verb|note|qa|step)$/.test(c.type || "word")) ? bodyGate341(fn) : codeGate491(fn, d.some(c => c.type === "note" || c.type === "qa" || (c.type === "step" && /^ds:/.test(c.k)) /* (v491-DRS) a sitting's card reads its text there */), !d.some(c => c.type === "step")); }
 if (Late374.on) { document.addEventListener("click", Late374.gate, true); document.addEventListener("keydown", Late374.gate, true); }
 function storyParsed148(st, k){ const d = Object.getOwnPropertyDescriptor(st, k || "chapters"); return !(d && d.get); }
+function chs492(n){ const w = ui().chaptersWord; return n + " " + (n === 1 ? w.replace(/s$/, "") : w); }   // (v492-KAY) «1 chapter»
 function chapterCount148(st){ return st.stats && typeof st.stats.chapters === "number" ? st.stats.chapters : (st.chapters || []).length; }
 /* design wave D-1 · 02 — story end: read → finish → review */
 function storyEndWords(st, limit = 14){
@@ -7641,7 +7628,7 @@ function renderLibrary(){
         ${isNewStory(st) ? `<span class="chip newchip">${ui().newBadge}</span>` : ""}
         ${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}
         <span class="chip level">${ladder366(st.level)}${ui().level} ${st.level} \u00b7 ${levelName(st)}</span>
-        <span class="chip">${chapterCount148(st)} ${ui().chaptersWord}</span>
+        <span class="chip">${chs492(chapterCount148(st))}</span>
         <span class="chip">${accessLabel(st)}</span>
         ${isFreeThisWeek(st) ? `<span class="chip freeweek">${ui().freeWeek}</span>` : ""}
         ${total && read === total ? `<span class="chip done">✓ ${ui().finishedLbl}</span>`
@@ -7783,14 +7770,12 @@ function aboutParas(text){ return String(text || "").split(/\n\s*\n/).map(x => x
 function openAbout(st){
   if (bodyGate341(() => openAbout(st), st.id)) return;   /* (v341-S) */
   const U = ui(), a = st.about || {};
-  const body = T(a) || a.en || a.tr || "";
-  const review = st.review === "reviewed" ? U.aboutReviewed : (st.review ? U.aboutPending : U.aboutPending);
+  const body = T(a) || a.en || a.tr || "", k = a.k, E = escapeAttr, rows = k ? T(k.r) : [], names = U.ky492Rows.split("|");   // (v492-KAY) six short lines first; the long note behind them
   sheetInner.innerHTML = `<h3 class="welcome-h">${U.aboutTitle}</h3>
-    <div class="about-head"><span class="ar" lang="ar" dir="rtl">${st.title.ar}</span><div class="h-src">${escapeAttr(T(st.subtitle) || T(st.title) || "")} · ${U.level} ${st.level} · ${st.chapters.length} ${U.chaptersWord}</div></div>
-    <div class="about-review ${st.review === "reviewed" ? "ok" : ""}">${escapeAttr(review)}</div>
-    <h4 class="about-h">${U.aboutSource}</h4>
-    <div class="about-body">${aboutParas(body) || `<p class="ref-intro">${U.aboutNone}</p>`}</div>
-    ${a.ar ? `<div class="about-ar" lang="ar" dir="rtl">${aboutParas(a.ar)}</div>` : ""}`;
+    <div class="about-head"><span class="ar" lang="ar" dir="rtl">${st.title.ar}</span><div class="h-src">${E(T(st.subtitle) || T(st.title) || "")} · ${U.level} ${st.level} · ${chs492(st.chapters.length)}</div></div>
+    ${k ? `<p class="ky492-k">${E(T(k.l).split(" · ")[0])}</p><dl class="ky492-r">${rows.map((x, i) => x ? `<div><dt>${names[i]}</dt><dd>${E(x)}</dd></div>` : "").join("")}</dl>` : ""}
+    <details class="ky492-m"${k ? "" : " open"}><summary>${U.ky492Long}</summary><div class="about-body">${aboutParas(body) || `<p class="ref-intro">${U.aboutNone}</p>`}</div>
+    ${a.ar ? `<div class="about-ar" lang="ar" dir="rtl">${aboutParas(a.ar)}</div>` : ""}</details><div class="sheet-actions">${Bag492.btn("hikaye", st.id, "btn")}</div>`;
   showSheet();
 }
 function openReadCtrls(){
@@ -7965,11 +7950,10 @@ function openStory(st, resume){
   const low377 = Same377.low(st, siblings) ? " wk377" : "";   // (v377-ART) what a phone says under the first sentence, where a painting stands over the head
   setHeader(st.title.ar, T(st.subtitle) || T(st.title) || "",
     `<span class="chip level">${ui().level} ${st.level} \u00b7 ${levelName(st)}</span>
-     <span class="chip${st.chapters.length > 1 && !storyLocked(st) ? " chs377" : low377}">${st.chapters.length} ${ui().chaptersWord}</span>
+     <span class="chip${st.chapters.length > 1 && !storyLocked(st) ? " chs377" : low377}">${chs492(st.chapters.length)}</span>
      ${vocabCount ? `<button class="chip vocab" id="vocabChip">${ui().vocabChip.replace("{n}", vocabCount)}</button>` : ""}
      ${MASALA_IDS378.has(st.id) ? `<button class="chip" id="msChip378">${ui().ms378Chip}</button>` : "" /* (v376-GAM) */}
      <button class="chip aa" id="readCtrlChip" title="${escapeAttr(ui().readCtrlTitle)}">Aa</button>
-     <button class="chip about" id="aboutChip">${ui().aboutChip}</button>
      <span class="chip${low377}">${accessLabel(st)}</span>` +
     (storyLocked(st) ? `<span class="chip preview${low377}">${ui().previewLbl}</span>` : "") +
     (isFreeThisWeek(st) ? `<span class="chip freeweek${low377}">${ui().freeWeek} · ${
@@ -7981,12 +7965,12 @@ function openStory(st, resume){
   { const m = document.getElementById("msChip378"); if (m) m.addEventListener("click", () => Late374.need(() => openMasala378(st))); }   /* (v376-GAM) */
   const rc = document.getElementById("readCtrlChip");
   if (rc) rc.addEventListener("click", openReadCtrls);
-  const ab = document.getElementById("aboutChip");
-  if (ab) ab.addEventListener("click", () => openAbout(st));
+  { const k = (st.about || {}).k, b = document.getElementById("aboutChip"); b.textContent = k ? T(k.l) : ui().vmPending; b.onclick = () => openAbout(st); }   // (v492-KAY) what the text is, under its title
   closeSheet();
   const at362 = WIN362.at != null ? WIN362.at : resume ? resumeCh362(st) : null, alone371 = WIN362.alone && WIN362.at != null; WIN362.at = null; WIN362.alone = false;
   renderStory({ at: at362, alone: alone371 });   // (v362-S) the window opens at the chapter read next (or the deep link's); (v371-W) a deep link's chapter alone, the window after it a frame later
   window.scrollTo(0, 0);
+  { const a = document.activeElement; if (!a || a === document.body) document.getElementById("storyTitle").focus({ preventScroll: true }); }   // (v492-KAY) the tapped card is gone: the reader stands at the text, not at the page's top
   if (resume) resumeScroll();
 }
 
@@ -9152,9 +9136,9 @@ class Guide351 {
     Object.assign(L.en, {
       g351Title: "Get to know Qissa", g351Next: "Next", g351Skip: "Skip", g351Done: "Done", g351Of: "{a} of {b}", g351Wait: "Tap a word in the line…",
       g351Open: "Open it",
-      g351s1T: "The shelf and the levels", g351s1B: "Stories sit on the shelf. Each card's colour and its «Level» chip say how hard it is; the pills above filter the shelf by level. Open this story to begin.",
+      g351s1T: "The shelf and the levels", g351s1B: "Stories sit on the shelf. Each card says its level; the buttons above show one level at a time. Open this story to begin.",
       g351s2T: "Tap a word", g351s2B: "Every word in the text opens: its meaning, its root and pattern, its job in the sentence. Tap any word in this line now.",
-      g351s3T: "The word sheet's tabs", g351s3B: "Meaning — the dictionary and the form here · Sarf — the root and how it is built · Iʿrab — its job in the sentence · Grammar — the rule's own note.",
+      g351s3T: "The word sheet's tabs", g351s3B: "Meaning — the dictionary and the form here · Sarf — the root and how it is built, on the words that have a table · Iʿrab — its job in the sentence · Grammar — the rule's own note.",
       g351s4T: "«Why?» — every line explains itself", g351s4B: "Under the iʿrāb line is its reason, step by step from the job to the vowel: doer (fāʿil) → the rafʿ family → marfūʿ → ḍamma. Open or close it; your choice is kept.",
       g351s5T: "Sentence tools and «Listen»", g351s5B: "▶ reads this sentence aloud; تركيب lists every word of the sentence with its iʿrāb. «▶ Listen» at the top reads the chapter through, with speed and repeat.",
       g351s6T: "Today's lesson", g351s6B: "At the top of the library: up to four small steps a day — recall, read, test yourself, strengthen. One button opens the next one.",
@@ -9187,9 +9171,9 @@ class Guide351 {
     Object.assign(L.tr, {
       g351Title: "Qissa'yı tanı", g351Next: "İleri", g351Skip: "Geç", g351Done: "Bitir", g351Of: "{a} / {b}", g351Wait: "Satırdaki bir kelimeye dokun…",
       g351Open: "Aç",
-      g351s1T: "Raf ve seviyeler", g351s1B: "Hikâyeler rafta durur. Her kartın rengi ve «Seviye» çipi ne kadar zor olduğunu söyler; üstteki haplar rafı seviyeye göre süzer. Başlamak için bu hikâyeyi aç.",
+      g351s1T: "Raf ve seviyeler", g351s1B: "Hikâyeler rafta durur. Her kartta seviyesi yazar; üstteki düğmeler tek bir seviyeyi gösterir. Başlamak için bu hikâyeyi aç.",
       g351s2T: "Bir kelimeye dokun", g351s2B: "Metindeki her kelime açılır: anlamı, kökü ve kalıbı, cümledeki görevi. Şimdi bu satırdan herhangi bir kelimeye dokun.",
-      g351s3T: "Kelime kartının sekmeleri", g351s3B: "Anlam — sözlük ve buradaki hâli · Sarf — kökü ve nasıl kurulduğu · İ'rab — cümledeki görevi · Gramer — kaidenin kendi notu.",
+      g351s3T: "Kelime kartının sekmeleri", g351s3B: "Anlam — sözlük ve buradaki hâli · Sarf — kökü ve nasıl kurulduğu, çekimi olan kelimelerde · İ'rab — cümledeki görevi · Gramer — kaidenin kendi notu.",
       g351s4T: "«Neden?» — her satır kendini açıklar", g351s4B: "İ'rab satırının altında gerekçesi var, görevden harekeye adım adım: yapan (fâil) → merfûlar → merfû → damme. Açıp kapatabilirsin; tercihin hatırlanır.",
       g351s5T: "Cümle araçları ve «Dinle»", g351s5B: "▶ bu cümleyi sesli okur; تركيب cümlenin bütün kelimelerini i'rabıyla sıralar. Üstteki «▶ Dinle» bölümü baştan okur; hız ve tekrar oradadır.",
       g351s6T: "Bugünün dersi", g351s6B: "Kütüphanenin başında: günde en çok dört küçük adım — hatırla, oku, kendini dene, pekiştir. Tek düğme sıradakini açar.",
@@ -56189,7 +56173,7 @@ function startCloze(){
 // ---------- legend ----------
 function renderLegend(){
   document.querySelectorAll(".legend .lvl-label").forEach(el => {
-    el.textContent = ui().level + " " + el.dataset.lvl;
+    el.textContent = ui().level + " " + (el.dataset.lvl < 4 ? el.dataset.lvl : "4–6");
   });
   const help = document.getElementById("legendHelp");
   if (help) help.textContent = ui().legendHelp;
@@ -56929,6 +56913,7 @@ function chapterCheckResult(st, ch, got, asked){
 function verifyMark(st){
   const U = ui();
   if (!st || st.review === "auto-generated-unreviewed") return { k: "auto", t: U.vmAuto };
+  if (st.seal) return { k: "ok", t: T(st.seal) };   // (v492-KAY)
   if (st.review === "reviewed") return { k: "ok", t: U.vmReviewed };
   return { k: "pending", t: U.vmPending };
 }
@@ -57342,7 +57327,7 @@ function renderLibrarySkeleton(){
     card.innerHTML = `<div class="cover" style="background-image:url('${coverArt(st)}')"></div>
       <div class="t" lang="ar">${st.title.ar}</div>
       <div class="s">${T(st.subtitle) || T(st.title) || ""}</div>
-      <div class="meta-row"><span class="chip level">${ladder366(st.level)}${ui().level} ${st.level} \u00b7 ${levelName(st)}</span><span class="chip">${st.chapters} ${ui().chaptersWord}</span></div>`;
+      <div class="meta-row"><span class="chip level">${ladder366(st.level)}${ui().level} ${st.level} \u00b7 ${levelName(st)}</span><span class="chip">${chs492(st.chapters)}</span></div>`;
     card.addEventListener("click", () => { PENDING_OPEN = st.id; showToast(ui().loadingStory); });
     storyEl.appendChild(card);
   });
@@ -57354,6 +57339,7 @@ function bootWithData(){
   window.__qissaBootedAt = performance.now();   // the moment the stories are in — the speed gate reads it
   document.body.classList.remove("data-pending", "pre492");
   if (STORIES.length === 1) openStory(STORIES[0]); else renderLibrary();
+  const at492 = /^#(ders|hikaye)=(.+)/.exec(location.hash), s492 = at492 && STORIES.find(x => x.id === at492[2]); if (s492 && !storyLocked(s492)) PENDING_OPEN = s492.id;   // (v492-KAY) a link: its story at once; a locked one and a lesson need the late code
   if (PENDING_OPEN) { const st = STORIES.find(x => x.id === PENDING_OPEN); PENDING_OPEN = null; if (st) openStory(st); }
   // A newcomer lands on a flat shelf where an L6 fiqh text sits beside an L1
   // story with nothing steering them. Ask once — the answer feeds "For you" —
@@ -57367,7 +57353,7 @@ function bootWithData(){
   Guide351.boot();   // (v351) one key read: arms the one-time hints after the door
   if (pruneDeck()) persistDeck(); else updateDeckCount();
   try { Relax.sweep(); } catch (e) {}   /* (wave 32p) */
-  Late374.when(openFromHash);
+  Late374[at492 && !CUR ? "need" : "when"](() => openFromHash());
   // (wave 130) the pre-warm, in idle slices: the perceptron first (every analysis asks for it), then the three game
   // pools whose first open used to pay for a sweep. Nothing here blocks a tap; a tap that comes first simply computes.
   try { Early343.start(); } catch (e) {}   /* (v343-S) */
@@ -62005,7 +61991,7 @@ window.Vis366 = Vis366;
 // the story's header: its ring beside the chips (the level ladder rides in the level chip itself)
 { const H0 = setHeader; setHeader = function (a, b, c) { H0.call(this, a, b, c); try { if (CUR) { const row = document.getElementById("metaRow"), lv = row && row.querySelector(".chip.level");
       if (lv && !lv.querySelector(".lad366")) lv.insertAdjacentHTML("afterbegin", ladder366(CUR.level));
-      const ch = Vis366.progChip(CUR); if (row && ch) { const ab = row.querySelector("#aboutChip"); if (ab) ab.insertAdjacentHTML("beforebegin", ch); else row.insertAdjacentHTML("beforeend", ch); } } } catch (e) {} }; }
+      const ch = Vis366.progChip(CUR); if (row && ch) { const ab = row.querySelector("#readCtrlChip"); if (ab) ab.insertAdjacentHTML("beforebegin", ch); else row.insertAdjacentHTML("beforeend", ch); } } } catch (e) {} }; }
 { const M0 = markRead; markRead = function (sen, ch) { const r = M0.apply(this, arguments); try { Vis366.refreshRing(); } catch (e) {} return r; }; }
 // the day's lesson: a done step's rail turns green (a class on its <li>, no :has())
 { const T0 = todayCardHtml; todayCardHtml = function (steps, fresh) { return T0.call(this, steps, fresh).replace(/<li><button class="tc-step done/g, '<li class="d366"><button class="tc-step done'); }; }
@@ -62071,11 +62057,11 @@ const Door368 = {
   lvChip(st){ const U = ui(); return `<span class="chip level">${ladder366(st.level)}<span class="lw368"><span class="lx368">${U.level} </span>${st.level}</span><span class="ln368"> · ${levelName(st)}</span></span>`; },
   // the card's parts: the list card's own (cover, title, summary, the same chips, the bar) + the read mark on the cover and the length
   inner(st, m){ const U = ui(), E = this.E, head = `<div class="t" lang="ar" dir="rtl">${Door369.cut(st)}</div><div class="s">${T(st.subtitle) || T(st.title) || ""}</div>`;
-    if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
+    if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${chs492(st.chapters)}</span></div>`;
     const { total, read } = storyStats(st), nw = storyNewWords(st, this.have), done = !!total && read === total, part = read > 0 && !done, fw = isFreeThisWeek(st);
     const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>` : "";   // (v377-ART) a story in hand: one mark, the bar (Card377.mark)
     return `${Door369.cover(st, m, Card377.mark(st, read, total) /* (v377-ART) */ + mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
-      `<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", total)}</span>${done || st.ser ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
+      `<span class="chip len368${st.ser ? " sr492" : ""}">${st.ser ? escapeAttr(T(st.subtitle)) : U.len368.replace("{n}", total)}</span>${done || st.ser ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chs492(chapterCount148(st))}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
       `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
       `<div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`; },
   // one card: a level row's is THE story's .lib-card (data-story-id); a shelf row's is a second door to it (.bk368, data-sid368)
@@ -64760,7 +64746,7 @@ const Same377 = {
     return L.length === 1 ? `<button class="chip sib" data-sid="${L[0].id}">${U.alsoAt.replace("{l}", `${U.level} ${L[0].level}`)}</button>` : `<button class="chip sib" id="same377Go" aria-haspopup="dialog">${U.same377.replace("{n}", L.length)}</button>`; },
   // the access line of a text whose head would grow a third row (a locked one, one that is free this week, one with other texts); "" otherwise
   low(st, L){ L = L || Seri492.kin(st); const U = ui(), lock = storyLocked(st), free = isFreeThisWeek(st); if (!lock && !free && !this.chip(st, L)) return "";
-    return [accessLabel(st), lock ? U.previewLbl : "", lock && st.chapters.length > 1 ? `${st.chapters.length} ${U.chaptersWord}` : "", free ? `${U.freeWeek} \u00b7 ${U.freeWeekLeft.replace("{n}", daysLeftInRotation())}` : ""].filter(Boolean).join(" \u00b7 "); },
+    return [accessLabel(st), lock ? U.previewLbl : "", lock && st.chapters.length > 1 ? chs492(st.chapters.length) : "", free ? `${U.freeWeek} \u00b7 ${U.freeWeekLeft.replace("{n}", daysLeftInRotation())}` : ""].filter(Boolean).join(" \u00b7 "); },
   bind(row, L){ row.querySelectorAll(".sib").forEach(b => b.addEventListener("click", () => { if (b.id === "same377Go") return this.open(L); if (b.id === "ser492") return Seri492.open(b.dataset.ser492, CUR && CUR.id); const t = STORIES.find(s => s.id === b.dataset.sid); if (t) openStory(t); })); },
   open(L){ const U = ui(), E = escapeAttr, by = L.slice().sort((a, b) => a.level - b.level);
     sheetInner.innerHTML = `<h3 class="welcome-h">${E(U.same377H)}</h3><ul class="same377">${by.map(s => { const n = storyStats(s), sub = T(s.subtitle) || T(s.title) || "";
@@ -65644,12 +65630,133 @@ const Dil491 = {
 };
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".gl491-b"); if (!b) return; const p = b.parentElement.querySelector(".w-g2"), on = p.hidden; p.hidden = !on; b.setAttribute("aria-expanded", String(on)); try { localStorage.setItem(Dil491.KEY, on ? "1" : "0"); } catch (x) {} });
 /* ==== v491-ANL END ==== */
+/* ==== v492-KAY BEGIN · what a text is, its link, its sheet of paper, the hoca's seal (CLAUDE.md «v492-KAY»; content/kunye492.json, content/hoca492.json) */
+Object.assign(L.en, { ky492Rows: "Work|Author|Edition and page|What we changed|Vowels and iʿrāb|Who has read it", ky492Long: "Detailed source note", ky492Send: "Send to the class", ky492SendT: "Send «{s}»", ky492How: "Whoever opens the link lands here, with nothing to install and no account.", ky492Go: "Send the link", ky492Copy: "Copy the link", ky492Copied: "The link is copied.", ky492Qr: "QR code of the link", ky492QrTip: "Show the code on the board, or print it: a phone's camera opens the page.",
+  ky492None: "This copy of the app has no address on the web, so there is no link to send. Open Qissa on the web to send one.", ky492Print: "Print", ky492PrintH: "One sheet: the text with its vowels and room for notes, the new words, five questions. The answers stand on a page of their own.", ky492Which: "Chapter", ky492NoPrint: "This phone's app cannot print. Open the link in a browser and print there.",
+  ky492Gone: "The link names a story that is not here.", ky492GoneL: "The link names a lesson that is not here.", ky492Lock: "This story belongs to Premium. Its first sentences can be read freely.", ky492Peek: "Read the first sentences", ky492Sen: "{n} sentences",
+  ky492PNew: "New words", ky492PNote: "Notes", ky492PAsk: "Questions", ky492PAns: "Answers", ky492PMean: "What does this word mean here?", ky492PCloze: "Which word belongs in the gap?", ky492PRole: "What is the job of this word in the sentence?", ky492PTr: "Put this sentence into your own words.", ky492PText: "The text in English", ky492PName: "Name", ky492PDay: "Date", ky492POpen: "Open it on a phone", ky492ShelfT: "Read by a hoca", ky492ShelfS: "A hoca has read the text and its iʿrāb",
+  ky492Aria: "Reading controls|Main|Reading options|Reading mode|Vowels|App language|Playback speed|Smaller text|Larger text|Close|Theme|Close" });
+Object.assign(L.tr, { ky492Rows: "Eser|Yazan|Baskı ve sayfa|Neyi değiştirdik|Hareke ve i'râb|Kim okudu", ky492Long: "Ayrıntılı kaynak notu", ky492Send: "Sınıfa gönder", ky492SendT: "«{s}» için bağlantı", ky492How: "Bağlantıyı açan doğrudan buraya gelir; bir şey kurmaz, hesap açmaz.", ky492Go: "Bağlantıyı gönder", ky492Copy: "Bağlantıyı kopyala", ky492Copied: "Bağlantı kopyalandı.", ky492Qr: "Bağlantının karekodu", ky492QrTip: "Karekodu tahtada gösterin ya da yazdırın: telefonun kamerası sayfayı açar.",
+  ky492None: "Uygulamanın bu kopyasının internette bir adresi yok; bu yüzden gönderilecek bağlantı da yok. Göndermek için Qissa'yı internette açın.", ky492Print: "Yazdır", ky492PrintH: "Tek kâğıt: harekeli metin ve not yeri, yeni kelimeler, beş soru. Cevaplar ayrı bir sayfada durur.", ky492Which: "Bölüm", ky492NoPrint: "Telefondaki uygulama yazdıramıyor. Bağlantıyı tarayıcıda açıp oradan yazdırın.",
+  ky492Gone: "Bağlantıdaki hikâye burada yok.", ky492GoneL: "Bağlantıdaki ders burada yok.", ky492Lock: "Bu hikâye Premium'dadır. İlk cümleleri serbestçe okunur.", ky492Peek: "İlk cümleleri oku", ky492Sen: "{n} cümle",
+  ky492PNew: "Yeni kelimeler", ky492PNote: "Notlar", ky492PAsk: "Sorular", ky492PAns: "Cevaplar", ky492PMean: "Bu kelime burada ne demek?", ky492PCloze: "Boşluğa hangi kelime gelir?", ky492PRole: "Bu kelimenin cümledeki görevi ne?", ky492PTr: "Bu cümleyi Türkçe söyleyin.", ky492PText: "Metnin Türkçesi", ky492PName: "Ad", ky492PDay: "Tarih", ky492POpen: "Telefonda aç", ky492ShelfT: "Hoca okudu", ky492ShelfS: "Metnini ve i'râbını bir hocanın okuduğu hikâyeler",
+  ky492Aria: "Okuma düğmeleri|Ana bölümler|Okuma ayarları|Okuma biçimi|Hareke|Uygulama dili|Okuma hızı|Yazıyı küçült|Yazıyı büyüt|Kapat|Renkler|Kapat" });
+const CssKay492 = (() => { const s = document.createElement("style"); s.id = "css492kay"; s.textContent = `
+.about-head .ar { font-family: var(--ar-font); font-size: 1.5rem; display: block; text-align: right; } .about-body p, .about-ar p { font-size: var(--t-sm); line-height: var(--lh-body); margin: 0 0 var(--s2); } .about-ar { font-family: var(--ar-font); border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s2); } .about-ar p { font-size: var(--ar-sm); line-height: 1.9; }
+.ky492-r { display: grid; gap: var(--s2); margin: 0 0 var(--s3); font-family: var(--ui-font); } .ky492-r div { display: grid; gap: .1rem; } .ky492-r dt { font-size: var(--t-xs); color: var(--ink-soft); } .ky492-r dd { margin: 0; font-size: var(--t-md); line-height: 1.45; }
+.ky492-k { font: 700 var(--t-md) var(--ui-font); margin: 0 0 var(--s3); } .ky492-m > summary { min-height: var(--tap); display: flex; align-items: center; gap: .5em; cursor: pointer; font: 600 var(--t-md) var(--ui-font); color: var(--accent); }
+.ky492-m > summary::before { content: "+"; } .ky492-m[open] > summary::before { content: "\\2212"; }
+.sheet-inner > .bag492 { max-width: none; } .bag492 > h3 { max-width: calc(100% - var(--tap) - var(--s2)); } .bag492 { font-family: var(--ui-font); } .bag492 p { font-size: var(--t-md); line-height: 1.5; margin: 0 0 var(--s3); } .bag492 .url { display: block; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); overflow-wrap: anywhere; font-size: var(--t-sm); user-select: all; margin: 0 0 var(--s3); }
+.bag492 .qr { width: min(15rem, 70vw); background: #fff; padding: .25rem; border-radius: var(--r-md); margin: var(--s4) auto var(--s2); } .bag492 .qr svg { display: block; width: 100%; height: auto; } .bag492 small { display: block; text-align: center; font-size: var(--t-sm); color: var(--ink-soft); margin: 0 0 var(--s4); }
+.bag492 hr { border: 0; border-top: 1px solid var(--line); margin: var(--s4) 0; } .bag492 .btn { min-height: var(--tap); } .bag492 select { font: inherit; min-height: var(--tap); max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); padding: 0 .6rem; margin: 0 0 var(--s3); display: block; }
+.il-top .btn.go492 { margin-inline-start: auto; padding: 0 .8rem; width: auto; color: var(--accent); font-size: var(--t-sm); } .end492 { display: block; margin: var(--s4) auto 0; min-height: var(--tap); } .chip.seal492 { color: var(--ok); border-color: var(--ok); }
+#paper492 { display: none; }
+/* the rules for paper stood in the page's own sheet; nobody prints before the late code is in, so they came here */
+@media print { nav.controls, .legend, footer.note, .readbar, .sent-tools, .jml-chip, .peek, .bare380, .ch-nav, .ch-end, .story-end-cta, #toast, .scrim, .sheet, .scn377, header.app > .meta-row, .ky492, .tabbar, .player-pill { display: none !important; } .word { text-decoration: none !important; }
+body { background: #fff; color: #000; padding-top: 0 !important; } section.sentence { break-inside: avoid; margin: .7rem 0; } .wrap { max-width: none; padding: 0; } }
+@media print { body.pr492 > :not(#paper492) { display: none !important; } body.pr492 { background: #fff !important; } body.pr492 #paper492 { display: block; } @page { size: A4; margin: 14mm 15mm; }
+#paper492 { color: #000; background: #fff; font: 10.5pt/1.4 var(--ui-font); } #paper492 * { color: inherit; text-shadow: none; } #paper492 .p-h { display: grid; grid-template-columns: 1fr 25mm; column-gap: 6mm; align-items: start; border-bottom: .4mm solid #000; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+#paper492 h1 { font: 700 22pt/1.6 var(--ar-font); margin: 0; text-align: right; } #paper492 .p-h p { margin: 0; } #paper492 .p-h .who { margin-top: 2.5mm; } #paper492 .p-h svg { width: 25mm; height: 25mm; display: block; } #paper492 .p-h div:last-child { font-size: 7.5pt; text-align: center; } #paper492 .k { font-size: 8.5pt; }
+#paper492 h2 { font: 700 11pt var(--ui-font); margin: 4mm 0 1.5mm; break-after: avoid; } #paper492 .tx { display: grid; grid-template-columns: 38mm 1fr; column-gap: 5mm; } #paper492 .tx .nt { border-inline-end: .2mm solid #777; font-size: 8.5pt; } #paper492 .tx p { font: 16.5pt/1.95 var(--ar-font); margin: 0; text-align: right; break-inside: avoid; } #paper492 .tx p b { font: 8pt var(--ui-font); margin-inline-start: 1.5mm; }
+#paper492 .nw { columns: 3; column-gap: 6mm; margin: 0; padding: 0; list-style: none; } #paper492 .nw li { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; break-inside: avoid; border-bottom: .1mm solid #999; font-size: 9.5pt; } #paper492 .nw span { font: 13pt/1.65 var(--ar-font); white-space: nowrap; }
+#paper492 ol.q { margin: 0; padding-inline-start: 5mm; columns: 2; column-gap: 11mm; } #paper492 ol.q > li { break-inside: avoid; margin: 0 0 2.5mm; } #paper492 ol.an { columns: 1; } #paper492 ol.an > li { margin: 0 0 .5mm; } #paper492 .qs { font: 13.5pt/1.7 var(--ar-font); text-align: right; } #paper492 .qs u { text-underline-offset: 1.2mm; } #paper492 .op { display: flex; flex-wrap: wrap; gap: .5mm 5mm; } #paper492 .op [lang=ar], #paper492 .an [lang=ar] { font: 13pt/1.5 var(--ar-font); }
+#paper492 .ln { border-bottom: .2mm solid #555; height: 7mm; } #paper492 .p2 { break-before: page; } #paper492 .tt { margin: 0; padding-inline-start: 6mm; } #paper492 .ft { margin-top: 5mm; font-size: 8pt; } }`; document.head.append(s); return true; })();
+/* Qr492: a QR code of a short text, written out here because nothing may be loaded for it. Bytes, error correction M (a creased sheet still reads), versions 1–10 (213 bytes); the mask is the one the standard's own penalties choose. */
+const Qr492 = {
+  // error-correction bytes a block, then the blocks' data lengths
+  V: [0, [10, 16], [16, 28], [26, 44], [18, 32, 32], [24, 43, 43], [16, 27, 27, 27, 27], [18, 31, 31, 31, 31], [22, 38, 38, 39, 39], [22, 36, 36, 36, 37, 37], [26, 43, 43, 43, 43, 44]],
+  A: [0, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]],
+  mul(a, b){ let r = 0; for (let i = 7; i >= 0; i--) { r = (r << 1) ^ ((r >> 7) * 0x11d); r ^= ((b >> i) & 1) * a; } return r; },
+  rs(d, n){ const g = new Array(n).fill(0); g[n - 1] = 1; let x = 1; for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) g[j] = this.mul(g[j], x) ^ (j + 1 < n ? g[j + 1] : 0); x = this.mul(x, 2); } const r = new Array(n).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); g.forEach((c, i) => { r[i] ^= this.mul(c, f); }); } return r; },
+  make(text){ const by = [...new TextEncoder().encode(text)], cap = v => this.V[v].slice(1).reduce((a, b) => a + b, 0); let v = 1; while (v <= 10 && cap(v) * 8 < 4 + (v < 10 ? 8 : 16) + by.length * 8) v++; if (v > 10) return null;
+    const bits = [], put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push((x >> i) & 1); }; put(4, 4); put(by.length, v < 10 ? 8 : 16); by.forEach(b => put(b, 8)); const C = cap(v) * 8; put(0, Math.min(4, C - bits.length)); while (bits.length % 8) bits.push(0); for (let p = 0xec; bits.length < C; p ^= 0xfd) put(p, 8);
+    const D = []; for (let i = 0; i < C; i += 8) D.push(bits.slice(i, i + 8).reduce((a, b) => a * 2 + b, 0)); const [ec, ...ls] = this.V[v]; let k = 0; const bl = ls.map(n => D.slice(k, k += n)), er = bl.map(b => this.rs(b, ec)), out = [];
+    for (let i = 0; i < Math.max(...ls); i++) bl.forEach(b => { if (i < b.length) out.push(b[i]); }); for (let i = 0; i < ec; i++) er.forEach(b => out.push(b[i]));
+    const N = 17 + 4 * v, M = Array.from({ length: N }, () => new Array(N).fill(0)), F = Array.from({ length: N }, () => new Array(N).fill(false)), set = (r, c, x) => { if (r >= 0 && c >= 0 && r < N && c < N) { M[r][c] = +x; F[r][c] = true; } };
+    for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    for (const [r, c] of [[3, 3], [3, N - 4], [N - 4, 3]]) for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const d = Math.max(Math.abs(a), Math.abs(b)); set(r + a, c + b, d !== 2 && d !== 4); }
+    const al = this.A[v], z = al.length - 1; al.forEach((r, i) => al.forEach((c, j) => { if (!i && !j || !i && j === z || i === z && !j) return; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) set(r + a, c + b, Math.max(Math.abs(a), Math.abs(b)) !== 1); }));
+    const fmt = m => { let r = m; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >> 9) * 0x537); const f = ((m << 10) | r) ^ 0x5412, g = i => (f >> i) & 1; for (let i = 0; i <= 5; i++) set(i, 8, g(i)); set(7, 8, g(6)); set(8, 8, g(7)); set(8, 7, g(8)); for (let i = 9; i < 15; i++) set(8, 14 - i, g(i)); for (let i = 0; i < 8; i++) set(8, N - 1 - i, g(i)); for (let i = 8; i < 15; i++) set(N - 15 + i, 8, g(i)); set(N - 8, 8, 1); }; fmt(0);
+    if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >> 11) * 0x1f25); const f = (v << 12) | r; for (let i = 0; i < 18; i++) { const a = N - 11 + i % 3, b = Math.floor(i / 3); set(b, a, (f >> i) & 1); set(a, b, (f >> i) & 1); } }
+    let i = 0; for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c = 5; for (let s = 0; s < N; s++) for (let j = 0; j < 2; j++) { const x = c - j, y = (c + 1) & 2 ? s : N - 1 - s; if (!F[y][x] && i < out.length * 8) { M[y][x] = (out[i >> 3] >> (7 - (i & 7))) & 1; i++; } } }
+    const K = [(r, c) => (r + c) % 2, r => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2, (r, c) => r * c % 2 + r * c % 3, (r, c) => (r * c % 2 + r * c % 3) % 2, (r, c) => ((r + c) % 2 + r * c % 3) % 2], flip = m => { for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!F[r][c] && !K[m](r, c)) M[r][c] ^= 1; };
+    let best = 0, low = Infinity; for (let m = 0; m < 8; m++) { flip(m); fmt(m); const p = this.cost(M, N); if (p < low) { low = p; best = m; } flip(m); } flip(best); fmt(best); return M; },
+  cost(M, N){ let p = 0, on = 0; for (const T of [M, M[0].map((x, c) => M.map(r => r[c]))]) for (const r of T) { const s = r.join(""); for (const g of s.match(/0{5,}|1{5,}/g) || []) p += g.length - 2; for (let i = 0; i + 11 <= N; i++) if (/^(10111010000|00001011101)$/.test(s.slice(i, i + 11))) p += 40; }
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { on += M[r][c]; if (r && c && M[r][c] === M[r - 1][c] && M[r][c] === M[r][c - 1] && M[r][c] === M[r - 1][c - 1]) p += 3; } return p + 10 * Math.floor(Math.abs(on * 20 - N * N * 10) / (N * N)); },
+  svg(text, label){ const M = this.make(text); if (!M) return ""; const N = M.length + 8; let d = ""; M.forEach((r, y) => r.forEach((x, c) => { if (x) d += `M${c + 4} ${y + 4}h1v1h-1z`; })); return `<svg viewBox="0 0 ${N} ${N}" role="img" aria-label="${escapeAttr(label)}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${N}v${N}H0z"/><path fill="#000" d="${d}"/></svg>`; },
+};
+/* Bag492: every story and every lesson has an address, #hikaye=<id> and #ders=<id>. The core opens a free story straight at boot (bootWithData); the rest is here. */
+const Bag492 = {
+  // the address others can open: this page's own on the web; in the phone's app the site its voice comes from; a file on a disk has none
+  base(){ if (/^https?:$/.test(location.protocol) && !NATIVE_SHELL) return location.origin + location.pathname; const b = window.QISSA_VOICE_BASE; return b && /^https:/.test(b) ? b + "reader.html" : ""; },
+  url(k, id){ const b = this.base(); return b && `${b}#${k}=${id}`; },
+  clean(){ try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} },
+  step(id){ const D = Ilk379.data(); return D && D.steps.find(s => s.id === id); },
+  // true: the hash was one of ours. boot: the core has opened a free story already
+  open(boot){ const m = /^#(hikaye|ders)=([\w-]+)$/.exec(location.hash); if (!m) return false; const id = m[2]; this.clean();
+    if (m[1] === "ders") { if (codeGate491(() => this.lesson(id), true)) return true; this.lesson(id); return true; }
+    const st = STORIES.find(x => x.id === id); if (!st) showToast(ui().ky492Gone); else if (storyLocked(st)) this.card(st); else if (!boot) { closeSheet(); openStory(st, true); } return true; },
+  lesson(id){ const s = this.step(id); if (!s && !Ders491.sit(id)) return showToast(ui().ky492GoneL); openGames("lessons"); if (s) Ilk379.play(id); else Ders491.play(id, "first"); },
+  // a locked story says what it is; its text stays where it is
+  card(st){ if (bodyGate341(() => this.card(st), st.id)) return; const U = ui(), k = (st.about || {}).k, E = escapeAttr;
+    sheetInner.innerHTML = `<div class="bag492" id="lock492"><h3 class="welcome-h">${E(T(st.title))}</h3><div class="about-head"><span class="ar" lang="ar" dir="rtl">${st.title.ar}</span></div><p>${E(T(st.subtitle) || "")}</p><p><b>${U.level} ${st.level} · ${levelName(st)}</b><br>${U.ky492Sen.replace("{n}", storyStats(st).total)}${k ? "<br>" + E(T(k.l)) : ""}</p><p>${U.ky492Lock}</p><div class="sheet-actions"><button type="button" class="btn primary" id="peek492">${U.ky492Peek}</button></div></div>`;
+    document.getElementById("peek492").addEventListener("click", () => openStory(st)); showSheet(); },
+  // the small sheet: the link, its code, the paper
+  sheet(k, id){ const st = k === "hikaye" ? STORIES.find(x => x.id === id) : null, s = st ? null : this.step(id) || Ders491.sit(id); if (!st && !s) return; if (st && bodyGate341(() => this.sheet(k, id), id)) return; const U = ui(), E = escapeAttr, u = this.url(k, id), name = st ? T(st.title) : s[Ilk379.lang()], can = st && !storyLocked(st), chs = can ? st.chapters.filter(c => c.sentences.length) : [], at = chs.length > 1 && CUR === st ? Math.max(0, chs.indexOf(Paper492.here(st))) : 0;
+    sheetInner.innerHTML = `<div class="bag492" id="send492s"><h3 class="welcome-h">${E(U.ky492SendT.replace("{s}", name))}</h3>${u ? `<p>${U.ky492How}</p><span class="url" dir="ltr">${E(u)}</span><div class="sheet-actions"><button type="button" class="btn primary" id="go492">${navigator.share ? U.ky492Go : U.ky492Copy}</button></div><div class="qr">${Qr492.svg(u, U.ky492Qr)}</div><small>${U.ky492QrTip}</small>` : `<p>${U.ky492None}</p>`}
+      ${can ? `<hr><p>${U.ky492PrintH}</p>${chs.length > 1 ? `<label>${U.ky492Which} <select id="ch492">${chs.map((c, i) => `<option value="${i}"${i === at ? " selected" : ""}>${chN(c)}. ${E(T(c.title))}</option>`).join("")}</select></label>` : ""}<div class="sheet-actions"><button type="button" class="btn" id="pr492">${U.ky492Print}</button></div>` : ""}</div>`;
+    const g = document.getElementById("go492"), p = document.getElementById("pr492"); if (g) g.addEventListener("click", () => this.send(u, name)); if (p) p.addEventListener("click", () => { const c = document.getElementById("ch492"); Paper492.print(st, chs[c ? +c.value : 0]); }); showSheet(); },
+  send(u, name){ const text = `${name} · Qissa`, done = () => showToast(ui().ky492Copied), hand = () => window.prompt(ui().ky492Copy, u), copy = () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, hand); else hand(); };
+    if (navigator.share) navigator.share({ title: text, text, url: u }).catch(e => { if (!e || e.name !== "AbortError") copy(); }); else copy(); },
+  btn(k, id, cls){ return `<button type="button" class="${cls}" data-send492="${k}:${escapeAttr(id)}">${ui().ky492Send}</button>`; },
+  chip(){ const row = document.getElementById("metaRow"); if (CUR && row && !row.querySelector("[data-send492]")) row.insertAdjacentHTML("beforeend", this.btn("hikaye", CUR.id, "chip")); },
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-send492]"); if (b) { const [k, id] = b.dataset.send492.split(":"); Bag492.sheet(k, id); } });
+/* Paper492: one sheet for the class. It is built only when somebody prints; the page itself is hidden while it does. */
+const Paper492 = {
+  here(st){ let best = st.chapters[0]; storyEl.querySelectorAll(".chapter-head").forEach(h => { if (h.getBoundingClientRect().top <= innerHeight / 2) best = st.chapters.find(c => String(chN(c)) === h.dataset.ch) || best; }); return best; },
+  // the words a class meets here: its nouns and verbs, the harder ones first, at most twelve, in the order of the text
+  words(st, ch){ const m = new Map(); ch.sentences.forEach((s, i) => s.tokens.forEach((t, k) => { const e = st.glossary[t.lex]; if (e && e.level > 0 && e.lemma && e.pos !== "propn" && T(e.gloss) && !m.has(t.lex) && !phraseAt(s, k)) m.set(t.lex, { e, n: i * 1e3 + k }); }));
+    return [...m.values()].filter(x => CLOZE_POS.includes(x.e.pos)).sort((a, b) => b.e.level - a.e.level || a.n - b.n).slice(0, 12).sort((a, b) => a.n - b.n).map(x => x.e); },
+  // five questions out of the chapter's own words, as at a chapter's end; what is missing is made up with sentences to put into one's own language (their answer is the translation that stands there)
+  asks(st, ch){ const got = [], more = [], seen = new Set(), n = { mean: 0, cloze: 0, role: 0 }, MAX = { mean: 2, cloze: 2, role: st.level > 1 ? 1 : 0 };
+    for (let i = 0; i < 9 && got.length < 5; i++) for (const q of chapterCheckItems(st, ch)) { const id = q.kind === "role" ? "role" : q.tok.lex; if (seen.has(id) || !MAX[q.kind]) continue; seen.add(id); if (n[q.kind]++ < MAX[q.kind]) got.push(q); else more.push(q); }
+    const used = new Set(got.map(q => q.sen)), ss = [...ch.sentences.filter(s => !used.has(s)), ...ch.sentences.filter(s => used.has(s))].filter(s => T(s.translation) && s.tokens.length > 1), short = ss.filter(s => s.tokens.length < 16); while (got.length < 5 && short.length) got.push({ kind: "tr", sen: short.shift() }); got.push(...more.slice(0, 5 - got.length)); const long = ss.filter(s => s.tokens.length > 15); while (got.length < 5 && long.length) got.push({ kind: "tr", sen: long.shift() });
+    const o = ["mean", "cloze", "role", "tr"]; return got.sort((a, b) => o.indexOf(a.kind) - o.indexOf(b.kind)); },
+  ask(q){ const U = ui(), E = escapeAttr, tr = state.uiLang === "tr", ar = s => `<span lang="ar" dir="rtl">${s}</span>`, say = s => `<div class="qs" lang="ar" dir="rtl">${s}</div>`;
+    if (q.kind === "tr") return { h: `${U.ky492PTr}${say(Easy379.text(q.sen))}<div class="ln"></div>`, a: E(T(q.sen.translation)) };
+    const role = r => `${ar(r.ar)} ${tr ? r.tr : r.en}`, opts = shuffle(q.kind === "mean" ? [q.entry, ...q.pool].map((g, i) => [E(T(g.gloss)), !i]) : q.kind === "cloze" ? [[ar(q.entry.lemma), true], ...q.pool.slice(0, 3).map(g => [ar(g.lemma), false])] : [[role(ROLE_BY_KEY[q.key]), true], ...shuffle((q.roles || ROLE_KEYS).filter(r => r.k !== q.key)).slice(0, 3).map(r => [role(r), false])]), i = opts.findIndex(o => o[1]);
+    return { h: `${q.kind === "mean" ? U.ky492PMean : q.kind === "cloze" ? U.ky492PCloze : U.ky492PRole}${say(senWithSlot(q.sen, q.ti, t => q.kind === "cloze" ? "……………" : `<u>${t.s.full}</u>`))}<div class="op">${opts.map((o, k) => `<span>${"abcd"[k]}) ${o[0]}</span>`).join("")}</div>`, a: `${"abcd"[i]}) ${opts[i][0]}` }; },
+  html(st, ch){ const U = ui(), E = escapeAttr, u = Bag492.url("hikaye", st.id), k = (st.about || {}).k, many = st.chapters.length > 1, Q = this.asks(st, ch).map(q => this.ask(q)), W = this.words(st, ch), sen = s => s.tokens.map(t => (t.quoteBefore || "") + t.s.full + (t.punctAfter || "") + (t.quoteAfter || "")).join(" ");
+    return `<header class="p-h"><div><h1 lang="ar" dir="rtl">${st.title.ar}</h1><p><b>${E(T(st.title))}</b>${many ? ` · ${chN(ch)}. ${E(T(ch.title))}` : ""} · ${U.level} ${st.level}</p>${k ? `<p class="k">${E(T(k.l))}</p>` : ""}<p class="who">${U.ky492PName} ………………………………………… &nbsp; ${U.ky492PDay} ………………………</p></div><div>${u ? Qr492.svg(u, U.ky492Qr) + U.ky492POpen : ""}</div></header>
+      <section class="tx"><div class="nt">${U.ky492PNote}</div><div lang="ar" dir="rtl">${ch.sentences.map((s, i) => `<p>${sen(s)}<b>${i + 1}</b></p>`).join("")}</div></section>
+      ${W.length ? `<h2>${U.ky492PNew}</h2><ul class="nw">${W.map(e => `<li>${E(T(e.gloss))}<span lang="ar" dir="rtl">${e.lemma}</span></li>`).join("")}</ul>` : ""}
+      <h2>${U.ky492PAsk}</h2><ol class="q">${Q.map(q => `<li>${q.h}</li>`).join("")}</ol>
+      <section class="p2"><h2>${U.ky492PAns} · ${E(T(st.title))}</h2><ol class="q an">${Q.map(q => `<li>${q.a}</li>`).join("")}</ol><h2>${U.ky492PText}</h2><ol class="tt">${ch.sentences.map(s => `<li>${E(T(s.translation))}</li>`).join("")}</ol>${u ? `<p class="ft">Qissa · <span dir="ltr">${E(u)}</span></p>` : ""}</section>`; },
+  put(st, ch){ this.off(); const d = document.createElement("div"); d.id = "paper492"; d.innerHTML = this.html(st, ch); document.body.append(d); document.body.classList.add("pr492"); return d; },
+  off(){ const d = document.getElementById("paper492"); if (d) d.remove(); document.body.classList.remove("pr492"); this.set = false; },
+  print(st, ch){ if (NATIVE_SHELL || !window.print) return showToast(ui().ky492NoPrint); this.put(st, ch); this.set = true; const go = () => { try { window.print(); } catch (e) { this.off(); } }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go(); },
+  // the browser's own «print» on an open story gives the same sheet
+  before(){ if (Paper492.set || !CUR || storyLocked(CUR) || sheet.classList.contains("show")) return; try { Paper492.put(CUR, Paper492.here(CUR)); } catch (e) { Paper492.off(); } },
+};
+addEventListener("beforeprint", Paper492.before); addEventListener("afterprint", () => Paper492.off());
+/* the hoca's seal: nothing at all until the first entry of content/hoca492.json holds; then a shelf of its own and a mark on the card */
+{ const B0 = Door368.build; Door368.build = function (have, skel) { const r = B0.apply(this, arguments); if (skel) return r; const xs = STORIES.filter(s => s.seal), at = xs.length && storyEl.querySelector(".sh368h, .sh368"); if (at) { at.insertAdjacentHTML(at.matches(".sh368h") ? "afterend" : "beforebegin", `<section class="sh368" id="seal492" aria-labelledby="sh368h-seal">${this.headHtml("sh368h-seal", `<span>${ui().ky492ShelfT}</span>`, ui().ky492ShelfS, "")}${this.rowHtml(xs, xs.length, true, "", ui().ky492ShelfT)}</section>`); } return r; };
+  const I0 = Door368.inner; Door368.inner = function (st) { const h = I0.apply(this, arguments); return st.seal ? h.replace(/(<div class="meta-row[^>]*>)/, `$1<span class="chip seal492">✓ ${escapeAttr(T(st.seal))}</span>`) : h; };
+  const H1 = setHeader; setHeader = function () { H1.apply(this, arguments); Bag492.chip(); };
+  const F0 = Ilk379.frame; Ilk379.frame = function () { const h = F0.apply(this, arguments), own = this === Ilk379, id = own ? this.G.st.id : Ders491.G && Ders491.G.s.id; return this.G.at || !id ? h : h.replace("</div>", Bag492.btn("ders", id, "btn go492") + "</div>"); };
+  for (const [o, id] of [[Ilk379, g => g.st.id], [Ders491, g => g.s.id]]) { const E0 = o.end; o.end = function () { const g = this.G, r = E0.apply(this, arguments); try { const s = sheetInner.querySelector(".dock-pad376") || sheetInner.querySelector("section.il379 > :last-child"); s.insertAdjacentHTML("beforebegin", Bag492.btn("ders", id(g), "btn end492")); } catch (e) {} return r; }; }
+  // the names a screen reader says, in the interface's language: they stood in English for everybody
+  const A = ["nav.controls", "#tabbar", "#readCtrlBtn", "#modeSeg", "#layerSeg", "#uiLangSeg", "#speedSeg", "#fontMinus", "#fontPlus", "#scrim", "#themeToggle", "#sheetClose"], say = () => { ui().ky492Aria.split("|").forEach((t, i) => { const e = document.querySelector(A[i]); if (e) { e.setAttribute("aria-label", t); if (e.title) e.title = t; } }); sheet.setAttribute("aria-label", ui().sheet491); }, R0 = renderLegend;
+  renderLegend = function () { R0(); say(); }; say(); Bag492.chip(); }
+/* ==== v492-KAY END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
-function openFromHash(){
+function openFromHash(e){
+  if (Bag492.open(!e)) return;   // (v492-KAY)
   if (location.hash === "#deck") openDeck();
   else if (location.hash === "#search") openSearch("");
 }
-window.addEventListener("hashchange", () => Late374.need(openFromHash));
+window.addEventListener("hashchange", e => Late374.need(() => openFromHash(e)));
 // (wave 127) the data is either already here (an old single-script layout) or arrives in the next script
 if (typeof STORIES !== "undefined") bootWithData(); else renderLibrarySkeleton();
 /* (v375-WEB) the lab answers that read the shelf wait for it in their own place (Lab375); in every other copy, and once the stories are in, the plain call */
