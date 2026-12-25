@@ -20,7 +20,7 @@ from nukat491_common import LINK          # noqa: F401
 
 LIST = json.loads((ROOT / "research/stories494saf.json").read_text(encoding="utf-8"))
 SLUGS494 = tuple(LIST["slugs"])
-_k.SLUGS376 = tuple(sorted(set(_k.SLUGS376) | set(SLUGS494))); _ns["SLUGS376"] = _k.SLUGS376
+_k.SLUGS376 = tuple(sorted(set(_k.SLUGS376) | set(SLUGS494) | set(LIST["easy"]))); _ns["SLUGS376"] = _k.SLUGS376
 _k.PUBLISHED = "2026-12-25"
 
 _span1 = _k.span_text
@@ -58,7 +58,6 @@ def SERIES(janib, no, more=("", "", "")):
             "THE SERIES «The patience of the scholars» follows the subject of ʿAbd al-Fattāḥ Abū Ghudda's «Ṣafaḥāt min ṣabr al-ʿulamāʾ» (2nd ed., Aleppo 1394/1974), where this event stands in " + e + "; the words come from the first source, not from him. " + more[1],
             "«ÂLİMLERİN SABRI» dizisi, Abdülfettâh Ebû Gudde'nin «Safahât min sabri'l-ulemâ» (2. bs., Halep 1394/1974) kitabının konusunu izler; olay onda şuradadır: " + t + ". Metinler ondan değil, ilk kaynaklarındandır. " + more[2])
 
-def MADA_NAQIS(*a, **k): return VERB(*a, **k)
 _fin = _u.finish
 def finish(SLUG, TITLES, CHAPS, *a, **k):
     for S in CHAPS:
