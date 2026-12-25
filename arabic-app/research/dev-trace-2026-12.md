@@ -2989,3 +2989,21 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **The owner** (07:12): «Brainstorm when this tasks ended. Do not apply just ideas, look what to do for levelling up. I will make v491 live». Decided: the brainstorm comes after v491 is green, ideas only, nothing built from it. He has not yet been given the word to deploy.
 
 **Waiting on people.** The look, the lesson decisions, the Colab result `edu2_sonuc.zip`, the hoca's sheets.
+
+## 2026-12-25 12:22 UTC — v491: the empty page of used devices mended; second red run answered; the brainstorm is in
+
+**Running.** GitHub's suite on `v491` 3066c767 (pushed 12:17), not finished at this writing. Worktree `/home/user/q-fst491`, notes in `scratchpad/v491`. No agent is running.
+
+**Landed on the branch `v491` (not on the dev branch):** 302c8b76, 3066c767. Site package rebuilt from 3066c767: all launch checks passed, core 230 KB, 480 KB before the first card (exactly at the limit of 480).
+
+**What happened, failures as plainly as the rest:**
+- 1462711d of v491 was red on GitHub (7 checks). Causes: the first `ArFit491` touched the labs' drawn text (4 checks: belief bars, search rows, root lab, and with new sizes the summary's 3.47 px); a random question of the diminutive; two of time.
+- **Fault on the live site, found by the brainstorm's «week» agent, repeated by the main conversation, told to the owner:** a reader with two or more due cards gets an empty page in v489 (live), v490 and v491 up to 1462711d, since the code split of v374 (22 Dec). `dueCards` in the core read `struggleScore` from the late code. No data lost. Mended in 302c8b76 with three more of the kind; `tools/used_device.json` and the check «worn» in the launch test hold it.
+- 302c8b76: red 3 (a Turkish prompt with a quoted Arabic word; one vowel mark; a dropped address in the test). 3066c767 mends them, and the random question's comparison (about one run in three could draw it).
+- Brainstorm (started 11:01) ended 12:06: 7 lookers, 1 refuter, 1 ranker; IDEAS ONLY, none built. Twelve ranked ideas reported to the owner in Turkish; advice: v492 = 1 the first lesson opens at once and its last question can be tapped, 2 serials in order, 3 a verb's meaning in its form. Asked him: which numbers; whether he has written leave for Qaṣaṣ al-nabiyyīn (the text's own note says it may not be distributed without it).
+- The old launch test had passed on the faulty package: it only ever opened new or nearly new devices.
+- Known and left: Arabic inside a Latin line of a lab stays at the line's size; three deck checks fail when run alone in a small local selection (a click waits 30 s), they were not among the failures of GitHub's run of 302c8b76; the cause of the local failure was not looked for.
+
+**The owner since the last entry:** no message. He was told not to run the deploy form yet.
+
+**Waiting on people.** Owner: which ideas for v492; written leave for Qaṣaṣ al-nabiyyīn; the look; the lessons' decisions; `edu2_sonuc.zip`. After green: the same commit to the dev branch, green there, then the deploy table to him.
