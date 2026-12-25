@@ -4062,6 +4062,7 @@ body.lib-mode.rows369 header.app .chip { color: var(--hero-ink); border-color: v
 .sx491 { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .sn491 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: .5rem 0 0; font: 700 var(--t-xl)/1.3 var(--ui-font); }
 .sn491 [lang="ar"] { margin-left: auto; text-align: right; font: 700 var(--ar-lg)/1.6 var(--ar-font); }
+@media (max-width: 860px) { .ln492 > :first-child { font-size: 1rem; line-height: 1.7; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 .ln491 { margin: 0; min-height: 3.1rem; font: 400 var(--ar-md)/3.1rem var(--ar-font); text-align: right; text-wrap: pretty; }
 .w491 { appearance: none; display: inline; margin: 0; padding: .2em .12em; border: 0; border-radius: .3em; background: none; color: inherit; font: inherit; cursor: pointer; }
 .w491.on { background: var(--hero-ac); color: #1B1507; }
@@ -4182,7 +4183,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   body:not(.lib-mode) :is(header.app, nav.controls) { margin-inline: calc(50% - var(--desk491) / 2); }
   body:not(.lib-mode) header.app { padding: 1.25rem 1.1rem .75rem; border-bottom: 0; } body:not(.lib-mode) header.app > .eyebrow { display: none; }
   body:not(.lib-mode) header.app.has377 { padding-top: 1.2rem; }
-  .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
+  .pic377:not(.lib-mode) .scn377.ch492 { height: clamp(7rem, 17svh, 11rem); } .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
   .pic377:not(.lib-mode) header.app > .story-sub { margin-block: 0 .25rem; }
   body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
   body:not(.lib-mode) :is(.controls [aria-label="Tashkeel"], #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
@@ -4252,7 +4253,7 @@ body:not(.lib-mode) #see491, body.sheet-open347 #see491, body.op491on #see491 { 
 /* ==== v491-OYN BEGIN · a tab is a place (Page491), the games hub, the Atölye index and its labs (DESIGN.md «Places»; CLAUDE.md «v491-OYN») */
 :root { --bar491: 24px; --s13: max(13px, var(--t-xs, 13px)); }
 .pg-t491 { display: none; }
-html.page491 { overflow: hidden; } html.page491 .top369 { display: none; }   /* the library's own «to the top» */
+html.page491 { overflow: hidden; } html.page491 #top369, .sheet.show ~ #top369 { display: none; }   /* the library's own «to the top» */
 .sheet.page491 { inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; transform: none; transition: none; border: 0; border-radius: 0; box-shadow: none; background: var(--ground); }
 .sheet.page491:not(.show) { visibility: hidden; }
 .page491 > .sheet-top { background: var(--ground); border-radius: 0; padding: 0; height: var(--bar491); } .page491 > .sheet-top .grab { display: none; }
@@ -6904,7 +6905,7 @@ const Part491 = {
     const f = this.FEW[id]; if (!f) return true; try { return f().length >= this.ROUND; } catch (e) { return false; } },
   // a card tapped in the hub (the listener stands on the shelf of cards and is asked before the card)
   tap(e){ const b = e.target.closest && e.target.closest('button[id^="g"]'), P = Part491; if (!b || b.disabled || !P.on()) return; if (P.met(b.id)) { P.drop(); return; }
-    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = b.querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } BODY341.pump(); Hub491.wait(b); /* (v491-OYN) */ },
+    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = (b.closest(".kart492") || b).querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } BODY341.pump(); Hub491.wait(b); /* (v491-OYN) */ },
   drop(){ const p = this.pend; this.pend = null; if (!p) return; Hub491.done(); p.b.removeAttribute("aria-busy"); if (p.d) { p.d.removeAttribute("role"); p.d.innerHTML = p.was; } },
   later(it, ok){ this.chain = [it, ok]; return `<p class="ref-intro illa-w491" role="status">${ui().g491Chain}</p>`; },
   settle(){ const w = this.chain && !this.on() ? document.querySelector(".illa-w491") : null; if (!this.on()) { if (w) w.outerHTML = Illa346.quizHtml(...this.chain); this.chain = null; const s = document.querySelector(".game-scope.all .gs-t"); if (s) s.textContent = ui().scopeAll; } const p = this.pend; if (!p) return; if (!p.b.isConnected || !sheet.classList.contains("show")) { this.pend = null; return; } if (!this.met(p.b.id)) return; this.drop(); setTimeout(() => { if (p.b.isConnected && sheet.classList.contains("show")) p.b.click(); }, 0); },
@@ -7142,7 +7143,6 @@ const Css492 = (() => { if (document.getElementById("css492")) return true; cons
 .bd-cause { border-color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
 .bd-quality { border-style: dashed; } .bd-ghost { color: var(--muted); font-size: var(--t-sm); }
 .bd-because { font-size: 1.35em; color: var(--accent); }
-.bd-rcpt { border-style: dotted; }
 .bd-tafri { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: var(--s2) 0; }
 .bd-tafri .bd-pred { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent-soft, rgba(0,0,0,.08)); }
 .bd-hinge { display: flex; align-items: center; gap: 4px; color: var(--accent); }
@@ -7155,7 +7155,6 @@ const Css492 = (() => { if (document.getElementById("css492")) return true; cons
 .bd-hinge-adat { display: inline-flex; align-items: center; padding: 0 2px; border-bottom: 2px solid var(--accent); }
 .bd-praise { border-color: var(--ok, #2f7d4f); } .bd-blame { border-color: var(--danger); }
 .bd-compounds { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s2) 0 0; }
-.bd-comp-chip { border-style: double; }
 .bd-side, .bd-row { display: flex; gap: var(--s2); flex-wrap: wrap; justify-content: center; direction: rtl; }
 .bd-ties { display: flex; gap: var(--s2); justify-content: center; direction: rtl; color: var(--accent); font-size: var(--t-md); }
 .bd-tie { display: inline-block; min-width: 2.4em; text-align: center; } .bd-tie-x { color: var(--danger); }
@@ -7183,7 +7182,7 @@ const Css492 = (() => { if (document.getElementById("css492")) return true; cons
 .hub491 .game-pick .tur492 button:hover { border-color: var(--accent); }
 .ileri492 { grid-column: 1 / -1; margin: 0 0 var(--s5); border-top: 1px solid var(--line); } .ileri492 > summary { min-height: 52px; display: flex; align-items: center; gap: var(--s2); cursor: pointer; font: 400 var(--t-md)/1.4 var(--ui-font); color: var(--ink); list-style: none; } .ileri492 > summary::-webkit-details-marker { display: none; }
 .ileri492 > summary b { font-weight: 700; font-size: var(--t-lg); } .ileri492 > summary span { color: var(--ink-soft); font-size: var(--t-sm); } .ileri492 > summary::after { content: ""; margin-inline-start: auto; width: 9px; height: 9px; border-inline-end: 2px solid var(--ink-soft); border-block-end: 2px solid var(--ink-soft); transform: rotate(45deg); } .ileri492[open] > summary::after { transform: rotate(-135deg); }
-.ileri492 p { margin: 0 0 var(--s3); font: 400 var(--t-md)/1.55 var(--ui-font); color: var(--ink-soft); }
+.ileri492 .row491.open .g-row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); } .ileri492 p { margin: 0 0 var(--s3); font: 400 var(--t-md)/1.55 var(--ui-font); color: var(--ink-soft); }
 .oyn492 { min-height: 48px; display: inline-flex; align-items: center; gap: var(--s2); } .oyn492 svg { width: 20px; height: 20px; }
 .game-q mark { background: var(--accent-soft); color: inherit; border-radius: var(--r-sm); padding: 0 .2em; }
 .seed-row { display: flex; flex-wrap: wrap; gap: var(--s2); } .seed-row .seed { min-height: var(--tap); padding: var(--s2) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 1.25rem/1.8 var(--ar-font); cursor: pointer; } .seed-row .seed:hover { border-color: var(--accent); }
@@ -55479,13 +55478,15 @@ class GameFactory {
     const g = this.get(id);
     if (!g || !g.supply) return null;
     const persist = !/^(gMatch|gCloze)$/.test(id);   // the two vocabulary drills follow the learner's deck and reading; the rest follow the build
-    const k = "supply:" + this.scopeKey() + ":" + id;
+    const k = this.supplyKey(id);
     const have = Relax.get(k, persist); if (have !== undefined) return have;   /* (wave 32p) */
     if (Part491.on()) return null;   /* (v491-FST) no count before the shelf is whole, and none is written down */
     let n; try { n = g.supply(); } catch (e) { n = 0; }
     return Relax.set(k, n, persist);
   }
-  static supplyKnown(id){ const g = this.get(id); if (!g || !g.supply) return null; return Relax.get("supply:" + this.scopeKey() + ":" + id, !/^(gMatch|gCloze)$/.test(id)); }
+  static supplyKnown(id){ const g = this.get(id); if (!g || !g.supply) return null; return Relax.get(this.supplyKey(id), !/^(gMatch|gCloze)$/.test(id)); }
+  // (v492-DIZ) what those two can ask grows with every sentence read and every word kept, so their count is kept only while neither has changed: the empty card of the first minute stayed empty until the page was loaded again
+  static supplyKey(id){ return "supply:" + this.scopeKey() + ":" + id + (/^(gMatch|gCloze)$/.test(id) ? ":" + Object.values(state.progress || {}).reduce((n, p) => n + Object.keys(p || {}).length, 0) + "/" + state.deck.length : ""); }
   static playable(id){
     const n = this.supplyOf(id);
     return n === null || n >= (this.get(id) || {}).min;
@@ -62176,7 +62177,7 @@ const Front491 = {
   slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id] || SCENES377.s[Seri492.twin(st.id)]), name = T(st.title) || st.title.ar;
     return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
       <button type="button" class="sp491" data-open491="${E(st.id)}" aria-label="${E(U.v491Read + " · " + name)}"><span class="cover${Door369.cls(Door369.pick(st, ""))}"></span>${f ? `<img class="pn491${Pic491.got.has(f) ? " in" : ""}" ${Pic491.got.has(f) ? "src" : "data-pn"}="${f}" width="780" height="390" alt="" decoding="async">` : ""}</button>
-      <div class="sx491"><h3 class="sn491"><span>${E(name)}</span><span lang="ar" dir="rtl">${st.title.ar}</span></h3><p class="ln491" lang="ar" dir="rtl"></p><p class="gl491" role="status">${U.v491Hint}</p>
+      <div class="sx491"><h3 class="sn491${name.length > 27 ? " ln492" : ""}"><span>${E(name)}</span><span lang="ar" dir="rtl">${st.title.ar}</span></h3><p class="ln491" lang="ar" dir="rtl"></p><p class="gl491" role="status">${U.v491Hint}</p>
       <div class="sf491"><button type="button" class="go491" data-open491="${E(st.id)}">${U.v491Read}</button><small>${ladder366(st.level)}${U.level} ${st.level || 1}${n ? " · " + U.len368.replace("{n}", n) : ""}</small></div></div></article>`; },
   html(list){ this.days = this.pick(list); if (!this.days.length) return ""; const U = ui();
     return `<section class="vit491" id="vit491" aria-label="${this.E(U.v491Win)}"><div class="vb491">${this.days.map((st, k) => `<button type="button" class="vt491${k ? "" : " on"}" data-day491="${k}" aria-pressed="${!k}">${this.E(this.dayName(k))}</button>`).join("")}${this.arrows()}</div>
@@ -64437,7 +64438,7 @@ const Hub491 = {
   /* a tapped card that must wait for the shelf (Part491.tap): the large card says so on itself; on a metered line nothing more would ever come, so the wait
      is an offer: what is needed, how much it is, one button (Rest491's own, and its yes) */
   wait(b){ const U = ui(), thin = BODY341.thin(), hero = this.from, box = sheetInner.querySelector(".hub491"); if (!box) return; this.done(); if (hero && hero.matches(".play491")) { const go = hero.querySelector(".pl-go b"); go.dataset.was = go.textContent; if (!thin) go.textContent = U.oyn491Wait; hero.setAttribute("aria-busy", "true"); }
-    if (!thin) return; const say = b.querySelector(".gd[role]"); if (say) say.textContent = U.oyn491Need; const p = document.createElement("p"); p.className = "need491"; p.setAttribute("role", "status"); p.innerHTML = Rest491.html(U.oyn491Need); (hero || b.closest(".row491")).after(p); p.scrollIntoView({ block: "nearest" });
+    if (!thin) return; const say = (b.closest(".kart492") || b).querySelector(".gd[role]"); if (say) say.textContent = U.oyn491Need; const p = document.createElement("p"); p.className = "need491"; p.setAttribute("role", "status"); p.innerHTML = Rest491.html(U.oyn491Need); (hero || b.closest(".row491")).after(p); p.scrollIntoView({ block: "nearest" });
     p.querySelector("button").addEventListener("click", () => { BODY341.all491(); p.textContent = U.g491Wait; if (say) say.textContent = U.oyn491Wait; if (hero && hero.matches(".play491")) hero.querySelector(".pl-go b").textContent = U.oyn491Wait; }); },
   done(){ sheetInner.querySelectorAll(".need491").forEach(x => x.remove()); const h = sheetInner.querySelector(".play491[aria-busy]"); if (h) { h.removeAttribute("aria-busy"); const go = h.querySelector(".pl-go b"); go.textContent = go.dataset.was; } },
 };
@@ -64695,7 +64696,7 @@ const Scene377 = {
   // the scene of the open story, at the head of its page: the place is made with the title (nothing moves later), the file is asked for after the first sentence is on the screen
   head(){ const app = document.querySelector("header.app"), old = document.getElementById("scn377"), st = CUR, f = st && SCENES377.s ? this.file(SCENES377.s[st.id]) : "";
     app.classList.toggle("has377", !!f); document.body.classList.toggle("pic377", !!f); if (!f) { if (old) old.remove(); return; } if (old && old.dataset.f === f) return; if (old) old.remove();
-    const d = document.createElement("div"); d.id = "scn377"; d.dataset.f = f; d.setAttribute("aria-hidden", "true"); d.className = "scn377" + (Fx376.get().fx ? " fx" : "") + Door369.cls(Door369.pick(st, "")); app.prepend(d);
+    const d = document.createElement("div"); d.id = "scn377"; d.dataset.f = f; d.setAttribute("aria-hidden", "true"); d.className = "scn377" + (chapterCount148(st) > 1 ? " ch492" : "") + (Fx376.get().fx ? " fx" : "") + Door369.cls(Door369.pick(st, "")); app.prepend(d);
     const go = () => { if (!d.isConnected) return; const i = new Image(780, 390); i.alt = ""; i.decoding = "async"; i.onerror = () => i.remove(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(() => d.classList.add("on"))); i.src = f; d.appendChild(i); };
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 0))); },
   // «watch again», in the settings: only where the opening can play
