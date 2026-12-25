@@ -6275,7 +6275,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       await page.locator('#' + id).click();
       await page.waitForSelector('.opts', { timeout: 10000 });
       const q = await page.locator('.game-q').innerHTML();
-      const arabic = /lang="ar"/.test(q);
+      const arabic = /lang="ar"/.test(q.replace(/<span class="ax491"[^>]*>[^<]*<\/span>/g, ''));   /* (v491) an Arabic word quoted in a Turkish sentence is set larger, it does not turn the side */
       if (arabic !== !arSide)
         throw new Error(id + ': the prompt side is wrong (arabic prompt=' + arabic + ')');
       const n = await page.locator('.opts [data-o]').count();
@@ -27600,7 +27600,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const pg = await browser.newPage({ viewport: { width: 390, height: 844 } }); const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     try {
       for (const lang of ['tr', 'en']) {
-        await pg.addInitScript(l => { try { localStorage.clear(); localStorage.setItem('qissa-entrance-lang', l); } catch (e) {} }, lang); await pg.goto(url); await pg.waitForFunction(() => document.querySelectorAll('.lib-card:not(.skel)').length > 5, null, { timeout: 60000 }); await pg.waitForSelector('#op491.asking [data-w]', { timeout: 20000 });
+        await pg.addInitScript(l => { try { localStorage.clear(); localStorage.setItem('qissa-entrance-lang', l); } catch (e) {} }, lang); await pg.goto(url).catch(e => { if (!/ERR_ABORTED/.test(e.message)) throw e; return pg.goto(url); });   /* (v491) the page may be taking a history entry back at that moment: the browser then drops the new address once */
+        await pg.waitForFunction(() => document.querySelectorAll('.lib-card:not(.skel)').length > 5, null, { timeout: 60000 }); await pg.waitForSelector('#op491.asking [data-w]', { timeout: 20000 });
         const r = await pg.evaluate(async () => { const o = {}, W = t => new Promise(r => setTimeout(r, t)), box = e => e.getBoundingClientRect(), H = e => { const b = box(e), x = b.left + b.width / 2, y = b.top + b.height / 2, hit = Y => { const h = document.elementFromPoint(x, Y); return h === e || e.contains(h); }; let n = 1; for (let i = 1; i < 30 && hit(y - i); i++) n++; for (let i = 1; i < 30 && hit(y + i); i++) n++; return n; };
           await W(500); o.on = Late374.on; o.pill = !!document.getElementById('wait374'); o.ui = state.uiLang; o.lang = document.documentElement.lang; o.seg = [...document.querySelectorAll('#uiLangSeg button')].map(b => b.textContent.trim()).join('/'); o.ul = document.getElementById('ulToggle').textContent;
           const ask = document.querySelector('#op491 .o-ask'), lv = [...ask.querySelectorAll('button')].pop(); o.levels = ask.querySelectorAll('[data-w]').length === 4 && box(lv).bottom <= innerHeight + 1; o.wide = box(ask.querySelector('h2')).width > .85 * (box(ask).width - 48);   /* (v491-ACL) the welcome's four answers and the way for a teacher, where the six levels stood */
@@ -29093,9 +29094,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         for (const id of all) { const a = parsed(); openGames(); document.getElementById(id).click(); o.at[id] = parsed() - a; if (!sheetInner.querySelector('#gBack') || sheetInner.querySelectorAll('.opts button, .match-grid button, .duel-banner').length < 2) o.none.push(id); }
         o.total = parsed();
         const key = { tawkid: x => [x.lemma, x.tense, x.i, x.kind, x.base].join('|'), idgham: x => [x.lemma, x.r.tense, x.r.idx].join('|'), tasgir: x => x.kind + '|' + x.lemma }, right = { tawkid: x => x.right, idgham: x => x.r.ruling, tasgir: x => x.right };
+        const bareOf = x => stripAr(x.normalize('NFC')).replace(/[^ء-ي]/g, '').replace(/^ال/, '');
         const some = { tawkid: [], idgham: [], tasgir: [] }; for (let k = 0; k < 6; k++) { some.tawkid.push(...tawkidItems(8)); some.idgham.push(...idghamItems(8)); some.tasgir.push(...tasgirItems(8)); }
         o.short = STORIES.filter(st => (st.stats || {}).chapters !== st.chapters.length).map(st => st.id);
-        const full = { tawkid: tawkidItems(), idgham: idghamItems(), tasgir: tasgirItems() }; for (const k of Object.keys(full)) { const m = new Map(); for (const x of full[k]) { const q = key[k](x); if (!m.has(q)) m.set(q, new Set()); m.get(q).add(right[k](x)); } o.n[k] = [some[k].length, full[k].length]; for (const x of some[k]) { const w = m.get(key[k](x)); if (!w && k === 'tasgir' && full.tasgir.some(y => y.kind === x.kind && y.lemma !== x.lemma && stripAr(y.lemma) === stripAr(x.lemma))) { o.twins = (o.twins || 0) + 1; continue; }   /* two nouns of one spelling (رِجْل, رَجُل): the full list keeps the first it meets, a round may meet the other */
+        const full = { tawkid: tawkidItems(), idgham: idghamItems(), tasgir: tasgirItems() }; for (const k of Object.keys(full)) { const m = new Map(); for (const x of full[k]) { const q = key[k](x); if (!m.has(q)) m.set(q, new Set()); m.get(q).add(right[k](x)); } o.n[k] = [some[k].length, full[k].length]; for (const x of some[k]) { const w = m.get(key[k](x)); if (!w && k === 'tasgir' && full.tasgir.some(y => y.kind === x.kind && y.lemma !== x.lemma && bareOf(y.lemma) === bareOf(x.lemma))) { o.twins = (o.twins || 0) + 1; continue; }   /* two nouns of one spelling (رِجْل, رَجُل), by the list's own key, which drops the article (النَّاس, نَاس; v491: about one run in three drew such a noun and failed): the full list keeps the first it meets, a round may meet the other */
+          if (!w && k === 'tawkid' && full.tawkid.some(y => y.base === x.base && y.tense === x.tense && y.i === x.i && y.kind === x.kind && y.right === x.right)) { o.twins = (o.twins || 0) + 1; continue; }   /* the same form with the same answer under another heading: «زَالَ (مَا زَالَ)» */
           if (!w || !w.has(right[k](x))) o.bad.push(k + ' ' + key[k](x) + ' → ' + right[k](x)); } if (some[k].some(x => x.ds && x.ds.includes(x.right))) o.bad.push(k + ': a wrong choice is the right one'); }
         return o; });
       console.log('      v491-FST: stories unpacked at the tap (of ' + r.N + '): ' + JSON.stringify(r.at) + ', the fifteen without the duel ' + (r.total - r.at.gDuel) + '; ' + r.units + ' chapters listed; drawn / full ' + JSON.stringify(r.n));

@@ -64134,7 +64134,7 @@ const ArFit491 = {
   fit(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hit = []; let n = root.nodeType === 3 ? root : w.nextNode();
     for (; n; n = root.nodeType === 3 ? null : w.nextNode()) { const e = n.parentElement; if (!e || (n.nodeValue.match(this.VOW) || []).length < 2 || e.closest("svg, option, textarea, script, style, .ax491, [contenteditable]")) continue; hit.push([n, e]); }
     const small = hit.filter(x => { const c = getComputedStyle(x[1]); x.push(/flex|grid/.test(c.display) && x[1].childNodes.length > 0); return parseFloat(c.fontSize) < this.MIN; });
-    for (const [n, , box] of small) { const s = n.nodeValue, out = document.createDocumentFragment(); let at = 0; s.replace(this.RUN, (m, i) => { if ((m.match(this.VOW) || []).length < 2) return m;
+    for (const [n, , box] of small) { const s = n.nodeValue, out = document.createDocumentFragment(); let at = 0; s.replace(this.RUN, (m, i) => { if (!m.match(this.VOW)) return m;
         if (i > at) out.append(s.slice(at, i)); const b = document.createElement("span"); b.className = "ax491"; b.lang = "ar"; b.dir = "rtl"; b.textContent = m; out.append(b); at = i + m.length; return m; });
       if (!at) continue; if (at < s.length) out.append(s.slice(at)); if (box) { const o = document.createElement("span"); o.append(out); n.replaceWith(o); } else n.replaceWith(out); } },
 };
