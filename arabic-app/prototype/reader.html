@@ -7231,7 +7231,10 @@ const Oyun492 = {
   BASIC: new Set(["Fiil-i mâzî", "Fiil-i muzâri", "Masdar (gayr-i mîmî)", "İsm-i fâil", "İsm-i mef'ûl", "Emr-i hâzır"]),
   easyRows(){ const my = state.myLevel || 0; return my === 1 || my === 2; },
   // (the past itself is never asked: the verb is shown by its past)
-  sarf(items){ const e = this.easyRows(), xs = items.filter(it => it.ri > 0 && (!e || this.BASIC.has(it.rows[it.ri].tr))); return this.near(xs, 12, this.sarfLv); },
+  sarf(items){ const e = this.easyRows(), fit = it => it.ri > 0 && (!e || this.BASIC.has(it.rows[it.ri].tr)), c = SARF_POOL._c, my = state.myLevel, t0 = performance.now();
+    // the pool still being read may hold hardly one plain verb: it is read on until there are twelve, else the round went up to the weak ones
+    if (e && (!CUR || GAME_SCOPE_FALLBACK)) while (!SARF_POOL.complete(c) && performance.now() - t0 < 120 && items.filter(it => fit(it) && this.sarfLv(it) <= my + 1).length < 12) SARF_POOL._step(c);
+    const xs = items.filter(fit); return this.near(xs, 12, this.sarfLv); },
   // the shop's round: questions not asked in this visit, near his level; the drip goes on reading while there are fewer than a round
   first(q){ return q.sort((a, b) => Pick376.far(a.st.level) - Pick376.far(b.st.level)); },
   shop(n){ shopItems(n); const C = SHOP_CACHE, u = C.used || (C.used = new Set()); if (C.last) C.last.forEach(it => u.add(it)); const t0 = performance.now(), my = state.myLevel || 0, free = !my || (CUR && !GAME_SCOPE_FALLBACK), fresh = far => C.items.filter(it => !u.has(it) && (far || free || Pick376.lvl(it) <= my + 1)); let xs = fresh();
