@@ -235,7 +235,7 @@ def whole(rev, out, force=False):
         how = "this tree's data in its code"
     else:
         with tempfile.TemporaryDirectory(prefix="qissa-page-") as td:
-            p1 = subprocess.Popen(["git", "archive", "--format=tar", rev, "prototype/reader.html", "prototype/pictures", "tools/build_prototype.py", "tools/page_data.py",
+            p1 = subprocess.Popen(["git", "archive", "--format=tar", rev, "prototype", "tools/*.py", "qissa_core",   # the page folder, every tool and the package: the build of a revision may import any of them (v491 gloss_here, v492 hoca492, kunye492)
                                    "content", ":(exclude)content/eval", ":(exclude)content/drills"], cwd=ROOT, stdout=subprocess.PIPE)
             p2 = subprocess.run(["tar", "-x", "-C", td], stdin=p1.stdout)
             p1.stdout.close()

@@ -26121,6 +26121,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
        the softer signal; the adjective of the omitted maṣdar reads the clause complete on it too (MansubEngine soft372, Mughnī l. 6733 «وَلْيَبْكُوا كَثِيرًا: أَيْ بُكَاءً كَثِيرًا»), and the line
        says «… لَازِمٌ فِي غَالِبِ الْمُتُونِ». The regex is unchanged; شَرِبَ (10 objects in 55) keeps the mafʿūl bihi below */
     if (!/نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ \(صِفَةُ مَصْدَرٍ مَحْذُوفٍ\)، أَوْ حَالٌ — الْفِعْلُ «بَكَى» لَازِمٌ/.test(c.baka[1])) throw new Error('كَثِيرًا: ' + J(c.baka));
+    for (const t of ['نَامَ قَلِيلًا', 'ضَحِكَ كَثِيرًا']) { const l = await page.evaluate(x => { const R = SentenceAnalyzer.analyze(x); return (Murib.line(R, 1) || {}).ar || ''; }, t); if (!/نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ \(صِفَةُ مَصْدَرٍ مَحْذُوفٍ\)، أَوْ حَالٌ/.test(l)) throw new Error(t + ' (v492: a verb of moving or resting must not close the list): ' + l); }
     if (!/أَوْ حَالٌ، أَوْ مَفْعُولٌ بِهِ/.test(c.sharib[2]) || /تَمْيِيزٌ/.test(c.sharib[2])) throw new Error('شَرِبَ أَكْثَرُهُمْ كَثِيرًا: ' + J(c.sharib));
     if (!/ظَرْفٌ أَوْ نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ/.test(c.bakaTawil[1]) || /مَفْعُولٌ بِهِ/.test(c.bakaTawil[1]) || !/أَوْ مَفْعُولٌ بِهِ/.test(c.bakaOff[1])) throw new Error('بَكَى طَوِيلًا / the switch MansubEngine.offSoft372: ' + J([c.bakaTawil, c.bakaOff]));
     if (!/مَفْعُولٌ بِهِ/.test(c.kull[1]) || /نَائِبٌ/.test(c.kull[1])) throw new Error('the control كُلَّ شَيْءٍ: ' + J(c.kull));
@@ -27281,7 +27282,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const strip = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـۖ-ۭ]/g, ''); const keep = conjState.jumla;
       const lab = t => { conjState.jumla = t; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); return [...d.querySelectorAll('li')].filter(li => li.querySelector('.vw')).map(li => ({ w: li.querySelector('.vw').textContent, tier: li.getAttribute('data-tier') || '', ar: (li.querySelector('.murib') || {}).textContent || '', alts: li.getAttribute('data-alts') || '' })); };
       const at = (t, i) => { const c = lab(t)[i] || {}; return [c.w || '', c.tier || '', c.ar || '', c.alts || '']; };
-      const off = (k, f) => { Alama371.no[k] = true; let v; try { v = f(); } finally { delete Alama371.no[k]; } return v; };
+      /* (v492-THL) the typed lab has a second guard since (Tutarli492.settle opens an office whose case the line denies): the switches ask what the page said BEFORE both, so it only reads there */
+      const alone = f => { const S = Tutarli492.settle; Tutarli492.settle = (rows, C) => C.map(c => (c.v = Tutarli492.verdict(c.mb && c.mb.ar))); try { return f(); } finally { Tutarli492.settle = S; } };
+      const off = (k, f) => { Alama371.no[k] = true; let v; try { v = k === 'sign' ? alone(f) : f(); } finally { delete Alama371.no[k]; } return v; };
       const o = {};
       // (lima)
       o.lima1 = at('لم تقولون ما لا تفعلون', 0); o.lima1v = at('لم تقولون ما لا تفعلون', 1); o.lima2 = at('يا قوم لم تؤذونني', 2); o.lima3 = at('رب لم حشرتني أعمى', 1); o.lima4 = at('يا أهل الكتاب لم تكفرون بآيات الله', 4);
@@ -27303,7 +27306,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // (atf)
       o.atf1 = at('قالوا ليوسف وأخوه أحب إلى أبينا منا', 1); o.atf2 = at('قلت لزيد وأبوه حاضر', 1); o.atfC1 = at('قال لأبيه وقومه ماذا تعبدون', 1); o.atfC2 = at('قُلْتُ لِزَيْدٍ وَأَبُوهُ حَاضِرٌ', 1); o.atfOff = off('atf', () => at('قالوا ليوسف وأخوه أحب إلى أبينا منا', 1));
       // all off = the page as it was
-      Alama371.off = true; try { o.allOff = [at('لم تقولون ما لا تفعلون', 0), at('لا يخاف لدي المرسلون', 3), at('أآلهتنا خير أم هو', 3)]; } finally { Alama371.off = false; }
+      Alama371.off = true; try { o.allOff = alone(() => [at('لم تقولون ما لا تفعلون', 0), at('لا يخاف لدي المرسلون', 3), at('أآلهتنا خير أم هو', 3)]); } finally { Alama371.off = false; }
       o.sw = ['lima', 'sign', 'ghaya', 'am', 'ba', 'nun', 'amr', 'lam', 'atf'].every(k => !(k in Alama371.no)) && Alama371.off === false; o.err = Alama371.err; o.wrap = (f => { for (let k = 0; f && k < 24; k++, f = f.inner369) if (/Qatr368\.post/.test(String(f))) return true; return false; })(Murib.line);
       conjState.jumla = keep; return o;
     });
