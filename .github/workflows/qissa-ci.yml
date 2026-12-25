@@ -1,24 +1,66 @@
 name: Qissa CI
 
+# (v491-SPD) THE WHOLE SUITE IN ABOUT A QUARTER OF AN HOUR (it was 44–72 minutes, often twice for one commit).
+#   plan     reads how many machines the smoke test gets: `ci_jobs` in arabic-app/tools/smoke_shards.json, the only place that number stands
+#   prepare  everything before the smoke test: packages, unit tests, the build, «is what git stores up to date», sizes
+#   smoke    one machine a part of the suite, and one for the speed checks alone; each builds the page itself (9 s; handing it on as an artifact would
+#            make every machine wait for `prepare` first)
+#   merge    one PASS / FAIL line per check; red when a check failed, ran on no machine or on two
+#   serial, compare   only with «[serial]» in the message of the pushed commit (or by hand, «serial»): the old form, one process from the first
+#            check to the last, and the two runs side by side
+# A COMMIT IS TESTED ONCE, on its push: the result stands on the pull request too, for it hangs on the commit. There is no `pull_request` trigger on
+# purpose. GitHub holds the path filter of a pull request against the WHOLE request, so with it every commit that only adds to the trace
+# (arabic-app/research/, every two hours) ran the suite, and would now also stop the run of the code commit before it. A push is held against what it
+# pushes: a trace commit starts nothing and therefore stops nothing.
 on:
   push:
+    branches: ['**']   # no tags: the commit was tested when its branch was pushed
     paths:
       - 'arabic-app/**'
-      # (v372) the trace and the notes do not run the suite: the scheduled trace pushes every two hours, and a private
-      # repository pays for every Actions minute (GitHub Free: 2,000 a month; one whole-suite run is 40–60)
+      # (v372) the trace and the notes do not run the suite
       - '!arabic-app/research/**'
       - '!arabic-app/**/*.md'
-  pull_request:
-    paths:
-      - 'arabic-app/**'
-      # (v372) the trace and the notes do not run the suite: the scheduled trace pushes every two hours, and a private
-      # repository pays for every Actions minute (GitHub Free: 2,000 a month; one whole-suite run is 40–60)
-      - '!arabic-app/research/**'
-      - '!arabic-app/**/*.md'
+      - '.github/workflows/qissa-ci.yml'
+  workflow_dispatch:
+    inputs:
+      serial:
+        description: 'also run the suite in one process and compare the two, check by check'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# one run a branch: a newer push stops the older one's run
+concurrency:
+  group: qissa-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  quality-gates:
+  plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            arabic-app/tools/smoke_shards.py
+            arabic-app/tools/smoke_shards.json
+          sparse-checkout-cone-mode: false
+      - name: Which machine runs which blocks of the smoke test
+        id: plan
+        run: |
+          cd arabic-app
+          python3 tools/smoke_shards.py --selftest
+          matrix=$(python3 tools/smoke_shards.py --plan)
+          echo "$matrix"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -61,6 +103,13 @@ jobs:
         run: |
           python -m unittest discover -s tools/ml/tests
 
+      # (v491-SPD) no browser, some seconds: the offline cache while a new build arrives, whole and by deltas. Nobody ran it before: v490's new icon had stopped it unseen
+      - name: The deltas and the offline cache (tools/delta.js, tools/sw_test.js)
+        run: |
+          cd arabic-app
+          node tools/delta.js --selftest
+          node tools/sw_test.js
+
       - name: Rebuild prototype with build_prototype.py
         env:
           PYTHONUTF8: '1'
@@ -86,6 +135,130 @@ jobs:
           python tools/page_data.py sizes
         if: always()
 
+  smoke:
+    name: smoke — ${{ matrix.part.name }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false   # one red block must not hide what the others would say
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.x
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Node 20+
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build the page
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          cd arabic-app
+          python tools/build_prototype.py
+
+      - name: Install npm dependencies
+        run: |
+          cd arabic-app
+          npm install
+
+      # Set up Chromium for Playwright smoke test via browser-actions/setup-chrome.
+      # The smoke_test.js uses playwright-core (no bundled browser), so we must
+      # provide a Chrome binary. This action installs Chrome and exports its path
+      # via CHROME_BIN; we pass this to the smoke test via CHROMIUM_PATH.
+      - name: Set up Chrome for Playwright
+        uses: browser-actions/setup-chrome@latest
+
+      - name: Run ${{ matrix.part.name }}
+        env:
+          # browser-actions/setup-chrome exports CHROME_BIN pointing to the installed Chrome binary.
+          # The smoke_test.js checks CHROMIUM_PATH first, then falls back to system Chrome locations.
+          CHROMIUM_PATH: ${{ env.CHROME_BIN }}
+        run: |
+          cd arabic-app
+          python tools/smoke_shards.py --job ${{ matrix.part.job }} --logs "$RUNNER_TEMP/logs"
+
+      - name: Keep the logs for the merge
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ matrix.part.job }}
+          path: ${{ runner.temp }}/logs
+          retention-days: 7
+          overwrite: true   # «re-run failed jobs» puts its log in the place of the first one
+
+  # the verdict of the run: every check once, by name. It also turns red when `prepare` or a machine did
+  merge:
+    name: every check, once
+    needs: [plan, prepare, smoke]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            arabic-app/tools/smoke_shards.py
+            arabic-app/tools/smoke_shards.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: smoke-*
+          path: ${{ runner.temp }}/logs
+      - name: One verdict per check
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          cd arabic-app
+          python3 tools/smoke_shards.py --merge "$RUNNER_TEMP/logs"
+      - name: The merged log, and the seconds and memory of each block (tools/smoke_shards.py --learn)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: merged
+          path: |
+            ${{ runner.temp }}/logs/merged.log
+            ${{ runner.temp }}/logs/blocks.json
+          overwrite: true
+      - name: The other jobs
+        if: always()
+        run: |
+          echo "plan ${{ needs.plan.result }}, prepare ${{ needs.prepare.result }}, smoke ${{ needs.smoke.result }}"
+          [ "${{ needs.plan.result }}" = success ] && [ "${{ needs.prepare.result }}" = success ] && [ "${{ needs.smoke.result }}" = success ]
+
+  serial:
+    name: the suite in one process (for the comparison)
+    if: ${{ inputs.serial || contains(github.event.head_commit.message, '[serial]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.x
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Node 20+
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build the page
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          cd arabic-app
+          python tools/build_prototype.py
+
       - name: Install npm dependencies
         run: |
           cd arabic-app
@@ -100,9 +273,34 @@ jobs:
 
       - name: Run smoke test
         env:
-          # browser-actions/setup-chrome exports CHROME_BIN pointing to the installed Chrome binary.
-          # The smoke_test.js checks CHROMIUM_PATH first, then falls back to system Chrome locations.
           CHROMIUM_PATH: ${{ env.CHROME_BIN }}
         run: |
           cd arabic-app
-          node tools/smoke_test.js
+          set -o pipefail
+          node tools/smoke_test.js | tee "$RUNNER_TEMP/serial.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial
+          path: ${{ runner.temp }}/serial.log
+          overwrite: true
+
+  compare:
+    name: one process against many, check by check
+    needs: [merge, serial]
+    if: ${{ !cancelled() && needs.serial.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            arabic-app/tools/smoke_shards.py
+            arabic-app/tools/smoke_shards.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/runs
+      - run: |
+          cd arabic-app
+          python3 tools/smoke_shards.py --compare "$RUNNER_TEMP/runs/serial/serial.log" "$RUNNER_TEMP/runs/merged/merged.log"

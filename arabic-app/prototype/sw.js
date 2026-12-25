@@ -26,13 +26,47 @@ const DATA = 'qissa-data';
 const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)$/, plain = u => u.replace('.b.', '.');
 // the hashed files a page names (its <script src="app-…">, the loader's data/… list)
 const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-np-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin))["']/g)].map(m => m[1]))];
-// one file of an install. A stored one must read as what it is (its first bytes: /*b375*/ or Q375), else its plain copy is kept beside it
 // an answer that is a web page is no file of ours, whatever its name: a host's «please wait» page with status 200 must not stay in the cache under a hashed name
 const isPage = r => /text\/html/.test(r.headers.get('content-type') || '');
 const addFile = (d, n) => fetch(n).then(r => { if (!r.ok || isPage(r)) throw new TypeError('not a file ' + n); return d.put(n, r); });
-const store = (d, n) => d.match(n).then(hit => hit || (n === plain(n) ? addFile(d, n) : fetch(n).then(r => r.ok ? r.clone().arrayBuffer().then(b => { const h = String.fromCharCode(...new Uint8Array(b, 0, 8)); if (!/^(\/\*b375\*|Q375)/.test(h)) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || addFile(d, plain(n))))));
+// one file of an install, whole. A stored one must read as what it is (its first bytes: /*b375*/ or Q375), else its plain copy is kept beside it
+const reads = r => r.clone().arrayBuffer().then(b => b.byteLength > 8 && /^(\/\*b375\*|Q375)/.test(String.fromCharCode(...new Uint8Array(b, 0, 8))));
+const whole = (d, n) => (n === plain(n) ? addFile(d, n) : fetch(n).then(r => r.ok ? reads(r).then(ok => { if (!ok) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || addFile(d, plain(n)))));
+/* (v491-SPD) AN UPDATE SENDS ONLY WHAT CHANGED. tools/delta.js, at release time, writes here which file of the build before each new one comes from
+   ({} : it has not run, every file is fetched whole), and puts delta/<old hash>-<new hash>.bin on the host: the runs both share, and the text that is new. A
+   delta is gzip INSIDE the file, so no header of the host's is needed. The old file is taken from the offline cache, the new one is put together from the two,
+   and only when its sha256 is the one the build wrote down is it stored — under the new name, in the form the page reads: code as text, a pack as gzip. The
+   old file not there, no delta on the host, a cut one, another file's, a browser that cannot unpack: the whole file is fetched, as before. */
+const DELTA = {};
+/* <delta491> (tools/delta.js proves every delta with this very function) */
+const patch491 = (old, d) => { let p = d.indexOf(10) + 1, h = null; const line = p && p < 300 ? new TextDecoder().decode(d.subarray(0, p)) : ''; if (!line.startsWith('QD491 ')) throw new Error('no delta'); h = JSON.parse(line.slice(6));
+  const num = () => { let x = 0, f = 1; for (;;) { const b = d[p++]; if (b === undefined) throw new Error('cut short'); x += (b & 127) * f; if (b < 128) return x; f *= 128; } };
+  const ops = new Float64Array(h.runs * 3); for (let i = 0; i < ops.length; i++) ops[i] = num();
+  const out = new Uint8Array(h.size); let q = 0, at = 0; for (let i = 0; i < ops.length; i += 3) { const lit = ops[i], run = ops[i + 1], z = ops[i + 2];   // new text, then a run of the old one, its place counted from the end of the last run
+    if (p + lit > d.length || q + lit + run > h.size) throw new Error('cut short'); out.set(d.subarray(p, p + lit), q); p += lit; q += lit; if (!run) continue;
+    at += z % 2 ? -(z + 1) / 2 : z / 2; if (at < 0 || at + run > old.length) throw new Error('not of this file'); out.set(old.subarray(at, at + run), q); q += run; at += run; }
+  if (q !== h.size || p !== d.length) throw new Error('not whole'); return { out, sha: h.sha }; };
+/* </delta491> */
+const through = async (b, T) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new T('gzip'))).arrayBuffer());
+const opened = async r => { const b = new Uint8Array(await r.arrayBuffer()); return b[0] === 31 && b[1] === 139 ? through(b, DecompressionStream) : b; };
+const hash10 = n => plain(n).match(/-([0-9a-f]{10})\./)[1], stored = n => n.replace(/\.(js|bin)$/, '.b.$1');
+let line491 = Promise.resolve();   // one file at a time is put together: a phone holds one pack open, not forty
+const rebuilt = async (d, n) => { const to = plain(n), twin = n === to ? stored(n) : to, mate = await d.match(twin), from = mate ? to : DELTA[to]; if (!from || typeof DecompressionStream !== 'function' || typeof CompressionStream !== 'function') throw new Error('no delta');
+  const had = mate || await d.match(from) || await d.match(stored(from)); if (!had) throw new Error('the old file is not here');
+  let z = null; if (!mate) { const res = await fetch('delta/' + hash10(from) + '-' + hash10(to) + '.bin'); if (!res.ok || isPage(res)) throw new Error('no delta on the host'); z = new Uint8Array(await res.arrayBuffer()); }   // (mate: the very same file, kept in the host's other form: nothing to fetch)
+  const mine = line491.catch(() => {}).then(async () => { let old = await opened(had); const say = new TextDecoder().decode(old.subarray(0, 8)) === '/*b375*/'; if (say) { let e = old.length - 2; while (e > 0 && old[e] !== 10) e--; old = old.subarray(8, e); }   // (the stored form of a script: its first mark and its last line are not the file's)
+    const { out, sha } = mate ? { out: old } : patch491(old, z[0] === 31 ? await through(z, DecompressionStream) : z), got = [...new Uint8Array(await crypto.subtle.digest('SHA-256', out))].map(x => x.toString(16).padStart(2, '0')).join('');
+    if ((sha && got !== sha) || !got.startsWith(hash10(to))) throw new Error('not the file');
+    const js = /\.js$/.test(to), body = js ? n === to ? [out] : ['/*b375*/', out, '\n;(window.__b375=window.__b375||{})[' + JSON.stringify(n) + ']=1;\n'] : [n === to ? await through(out, CompressionStream) : out];
+    await d.put(n, new Response(new Blob(body), { headers: { 'Content-Type': js ? 'text/javascript; charset=utf-8' : 'application/octet-stream', 'X-Qissa-Delta': '1' } })); });
+  line491 = mine; return mine; };
+const store = (d, n) => d.match(n).then(hit => hit || rebuilt(d, n).catch(() => whole(d, n)));
 // which of the files a page names are not in the cache (neither as named nor as the plain copy)
-const lacks = async (d, html) => { const out = []; for (const n of named(html)) if (!(await d.match(n)) && (n === plain(n) || !(await d.match(plain(n))))) out.push(n); return out; };
+const lacks = async (d, html, list) => { const out = []; for (const n of list || named(html)) if (!(await d.match(n)) && (n === plain(n) || !(await d.match(plain(n))))) out.push(n); return out; };
+// (v491-SPD) what an update brings. On a metered line the page may have loaded only a few stories (BODY341.thin): the update then brings the code, the core
+// slice, and the new form of the files the device has; the page offers the rest, as before. On a normal line, or where the browser says nothing: every file.
+const metered491 = () => { const c = self.navigator && self.navigator.connection; return !!(c && (c.saveData || /cellular/.test(c.type || '') || /(^|-)[23]g$/.test(c.effectiveType || ''))); };
+const due491 = async (d, html) => { const all = named(html); if (!metered491()) return all; const part = u => (/data\/[a-z]\d+(?=-)/.exec(u) || [''])[0], had = new Set((await d.keys()).map(r => part(r.url))); return all.filter(n => /^(?:app-|data\/d)/.test(n) || had.has(part(n))); };
 // (v380-WEB) THE REFRESHED PAGE WAITS FOR ITS FILES. The background refresh used to put a new build's reader.html into this build's cache at once; on a
 // slow line, or when the app was closed then, the next start without a network opened a page whose code was not there. Now a page is stored only when
 // every file it names is stored. If some are missing, a new build is out: its own worker brings them, page and files together. Only when the stamp on
@@ -81,12 +115,12 @@ self.addEventListener('install', event => {
         .then(c => c.addAll(ASSETS).then(() => update ? c.match('./reader.html') : null))
         .then(r => r ? r.text() : '')
         .then(html => caches.open(DATA).then(async d => {
-          await Promise.all(named(html).map(n => store(d, n)));
+          const due = await due491(d, html); await Promise.all(due.map(n => store(d, n)));
           // (v380-WEB) a page of v487 or before that is still open clears every name it does not know: its own prune, once, when its last story is in.
           // So the list is gone through again, and what has vanished is fetched; while such a page is open the looks lie 8 s apart, 24 s at most, and end
           // as soon as the clearing has been seen. (From v488 on a page keeps the new build's files: one look.) Never in activate: a start would wait there.
           const blind = keys.some(k => /^qissa-v\d+$/.test(k) && k !== CACHE && +k.slice(7) < 488), pause = ms => new Promise(r => setTimeout(r, ms));
-          for (let i = 0, seen = false; i < 4; i++) { const gone = await lacks(d, html);
+          for (let i = 0, seen = false; i < 4; i++) { const gone = await lacks(d, html, due);
             if (gone.length) { seen = true; await Promise.all(gone.map(n => store(d, n))); await pause(1000); continue; }
             if (seen || !blind || i === 3 || !(await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).length) break;
             await pause(8000); }
@@ -122,10 +156,13 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (HASHED.test(new URL(req.url).pathname)) {
-    event.respondWith(caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res && res.ok && !isPage(res)) c.put(req, res.clone());
-      return res;
-    }))));
+    // (v491-SPD) a stored form whose plain copy lies here is made from it, not fetched; and one that arrives as noise (a host that lost its label) is
+    // handed to the page, which then asks for the plain name — but it is never kept: every start after it would have met the noise again
+    const n = req.url.slice(new URL('./', self.location.href).href.length), b = n !== plain(n);
+    event.respondWith(caches.open(DATA).then(c => c.match(req).then(async hit => { if (hit) return hit;
+      if (b && await c.match(plain(n))) { try { await rebuilt(c, n); const made = await c.match(req); if (made) return made; } catch (e) {} }
+      const res = await fetch(req); if (res && res.ok && !isPage(res)) { const copy = res.clone(); if (!b) c.put(req, copy); else event.waitUntil(reads(copy).then(ok => ok && c.put(req, copy)).catch(() => {})); }
+      return res; })));
     return;
   }
   event.respondWith(

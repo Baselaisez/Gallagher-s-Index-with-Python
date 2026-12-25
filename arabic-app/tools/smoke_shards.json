@@ -1,15 +1,18 @@
 {
- "_doc": "(v371-T, v377-SUI) tools/smoke_shards.py: cuts = the first check of blocks 2..n (a name prefix; the suite's own order); secs and mb = each block's seconds and peak memory in the last measured run (the longest starts first; --learn DIR writes them); speed = the checks that time the page (run alone after the blocks, never inside them); every = the checks every process runs (merged: they pass only where they pass in every process). Two groups stay in ONE block, because their checks share the reading of the shelf (tools/shelf377.js): v325 … v330 and v342 … v355-N1. Re-balance with --cuts-from <the --logs folder of a SMOKE_TIMES=1 run>, then prove the cuts (CLAUDE.md «v377-SUI»).",
+ "_doc": "(v371-T, v377-SUI, v491-SPD) tools/smoke_shards.py: cuts = the first check of blocks 2..n (a name prefix; the suite's own order); secs, mb and curve = each block's seconds, peak memory and memory over the ten parts of its run, from the last measured run (the longest starts first; --learn DIR writes them); speed = the checks that time the page (run alone after the blocks, never inside them); every = the checks every process runs (merged: they pass only where they pass in every process). ci_jobs = THE number of GitHub machines for the blocks, the speed pass has one more; ci_secs = each block's seconds on a GitHub machine (run 16b0c9cf), for packing the blocks onto them. Three cuts of v491 stand inside the groups that would share the shelf's reading (v325 … v330, v342 … v355-N1): that sharing is off (tools/shelf377.js); on, it would only read the shelf once more. Re-balance with --cuts-from <the --logs folder of a SMOKE_TIMES=1 run>, then prove the cuts (CLAUDE.md «v377-SUI»).",
  "cuts": [
   "the Ta'alluq engine names what every jarr-majrur hangs on",
   "wave 121 — TaqdirEngine names the ADDRESSEE: تَفْعَلُ is «أَنْتَ» after a vocative, inside",
   "wave 26 Tawkīd lab on a phone (the ʿIzzī table with its five refusals, the seats, the idgh",
   "v342 — the stories' audit is triaged: research/story-audit-triage-2026-11-27.json judges e",
+  "v345-D — the vowelling engine's case endings repaired by the page's own marks",
   "v355-aqil-n2 — Ibn ʿAqīl's complements and followers (Nahw342Engine v355-N2 rows, IdafaEng",
   "v325 — the bināʾ vowel is a cell of the paradigm (Shudhūr R2–R3, triage T1): the māḍī is n",
+  "v328 — a ẓarf with an attached pronoun is a ẓarf (Shudhūr R104; triage I-11",
   "v332 — the naʿt must agree with its head in case (Shudhūr R69, R112, R179, R184; triage I-",
   "v372-ENG — the decision's twins agree: (1) the contract «one sentence, one decision» — the",
-  "v371-Q — the Qawāʿid checker's twins agree: QawaidEngine.audit as it stands after every wr"
+  "v371-Q — the Qawāʿid checker's twins agree: QawaidEngine.audit as it stands after every wr",
+  "v373-TWIN — the noun lexicon's twin agrees: RootFinder.nounIndex / nounFromCorpus"
  ],
  "speed": [
   "the model is graded held-out, and the honest number is the one shown",
@@ -55,15 +58,49 @@
   "no JS errors on page"
  ],
  "secs": [
-  374,
-  196,
-  439,
-  282,
-  1134,
-  604,
-  591,
-  384,
-  350,
-  698
- ]
+  388,
+  403,
+  739,
+  513,
+  776,
+  985,
+  700,
+  1044,
+  995,
+  498,
+  583,
+  686,
+  843
+ ],
+ "mb": [
+  2571,
+  1948,
+  1778,
+  2189,
+  2482,
+  2022,
+  2418,
+  2006,
+  2105,
+  2260,
+  1642,
+  2666,
+  2453
+  ],
+ "ci_secs": [
+  175,
+  136,
+  147,
+  148,
+  186,
+  236,
+  243,
+  209,
+  199,
+  138,
+  198,
+  224,
+  275
+ ],
+ "ci_jobs": 10
 }

@@ -7,7 +7,7 @@
 //   · a nested object changed since the reading → that sentence is read again (`healed`), as every check did before;
 //   · every 40th reuse is read again from nothing, rows and lines; a difference fails the check in done(). So does a switch a check left on;
 //   · only for a check that sets no switch, table or counter first. v345's «roles against the authored lines» always reads fresh.
-// SMOKE_FRESH=1: nothing is shared, the calls go straight to the engine in the check's own order. SMOKE_SHELF_SUM=1: `SUM377` per check — a
+// (v491-SPD) Nothing is shared unless SMOKE_SHARE=1: the calls go straight to the engine in the check's own order (SMOKE_FRESH=1 says the same and wins). SMOKE_SHELF_SUM=1: `SUM377` per check — a
 // checksum over every row and every line it was given; the two runs must print the same sums (tools/shelf377.js --test: the helper's own test).
 // SMOKE_SHELF_SAMPLE=k, with the sums: every k-th sentence only, for a proof in minutes — the checks' floors then fail and only the sums count.
 const install = ({ fresh, sample }) => {

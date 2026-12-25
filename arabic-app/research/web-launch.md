@@ -67,6 +67,21 @@ SSH anahtarı üretmek (bilgisayarınızda): `ssh-keygen -t ed25519 -f qissa_dep
   istenir. İkisi de bayt bayt aynı ve doğru başlıkla gelirse Brotli biçimi yüklenir, en küçük şüphede bugünkü düz biçim. Günlükte tek
   satır bunu söyler: `== FORM: stored …` ya da `== FORM: plain … — <neden>`. Yapmanız gereken bir şey yok.
 - Bir önceki sürümün özet adlı dosyaları bir yükleme boyunca durur: o sırada açık duran bir sayfa, hâlâ kendi dosyalarını bulur.
+- **Güncelleme yalnız değişen yerleri indirir (v491).** Yükleme, sitedeki sürümle yenisini kendisi karşılaştırır ve farkları `delta/`
+  klasörüne koyar; okuyucunun cihazı yeni dosyayı eskisinden kurar ve doğruluğunu denetler. Bir şey uymazsa dosyanın tamamı iner.
+  Yapmanız gereken bir şey yok. Günlükteki satır: `== deltas: …`.
+
+### 5a. İsteğe bağlı deneme: ilk indirme biraz daha küçük olsun (`stored_form`)
+Dosyalar en iyi sıkıştırılmış hâlleriyle yüklenirse yeni bir okuyucu yaklaşık dörtte bir daha az indirir (~11 yerine ~8 MB). Bunun için sunucunun küçük bir
+başlığı doğru göndermesi gerekir; bunu ancak sizin sunucunuzda deneyerek öğrenebiliriz. Deneme şöyle:
+1. GitHub → depo → **Actions → «Qissa Deploy (own host)» → Run workflow**.
+2. «Use workflow from» satırında `claude/arabic-app-research-ozd58s` dalını seçin (kutu yalnız orada görünür).
+3. Her zamanki değerleri bırakın, **`stored_form`** kutusunu işaretleyin, **Run workflow**'a basın.
+4. Bitince günlükte `== FORM:` ile başlayan satıra bakın. `FORM: stored`: sunucu sınavı geçti, küçük dosyalar yayında.
+   `FORM: plain — …`: sunucu geçemedi, site her zamanki gibi yayında; hiçbir okuyucu bir şey fark etmez. Bu satırı bize gönderin.
+5. `stored` ise siteyi bir telefonda gizli sekmede açın, bir hikâye açın, uçak modunda bir kez daha açın.
+
+Geri dönmek için aynı işi kutuyu işaretlemeden bir kez daha çalıştırın. İki yönde de okuyucuların ilerlemesi ve desteleri yerinde kalır.
 
 ### 6. Yayına açmadan önce kontrol listesi
 - [ ] `python3 tools/release.py` yeşil, damga artırıldı, commit edildi.
@@ -144,6 +159,21 @@ again it opens by itself. Nothing is lost: progress is kept apart from the app's
 does. If both come back byte for byte under the right header, the Brotli form goes up; on any doubt, today's plain form. One line of
 the log says which: `== FORM: stored …` or `== FORM: plain … — <why>`. There is nothing to set. The previous build's hashed files stay for
 one upload, so a page that was open during the switch still finds its own files.
+
+### 5a. A try of your own: a smaller first download (`stored_form`)
+**An update sends only what changed (v491).** The upload compares the live build with the new one by itself and puts the differences into `delta/`;
+the reader's device builds the new file from the old one and checks it, and fetches the whole file if anything does not fit. Nothing to do; the log line is `== deltas: …`.
+
+If the files go up in their best-compressed form, a new reader downloads about a quarter less (~8 instead of ~11 MB). The host must then send one small header right, and only a
+try on your host can tell:
+1. GitHub → the repository → **Actions → «Qissa Deploy (own host)» → Run workflow**.
+2. In «Use workflow from» choose the branch `claude/arabic-app-research-ozd58s` (the box is only there).
+3. Leave the usual values, tick **`stored_form`**, press **Run workflow**.
+4. When it is done, find the line that begins with `== FORM:` in the log. `FORM: stored`: the host passed, the small files are live.
+   `FORM: plain — …`: the host did not pass; the site is up as always and no reader notices anything. Send us that line.
+5. If it says `stored`: open the site on a phone in a private tab, open a story, then open it once more in flight mode.
+
+To go back, run the same job once more without the tick. Progress and decks stay where they are both ways.
 
 ### 6. The checklist before going public
 - [ ] `tools/release.py` green, stamp bumped, committed; `tools/web_release.py` + `node tools/web_launch_test.js` green.

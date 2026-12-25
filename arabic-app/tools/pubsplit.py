@@ -242,7 +242,7 @@ if CODESPLIT:
         while os.path.exists(os.path.join(td,f"late{k}.js")): late_names.append(appfile(minify(open(os.path.join(td,f"late{k}.js"),encoding="utf-8").read()))); k+=1
 appname=appfile(minify(app))
 data_names=list(names)
-loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+",mb:"+str(max(1,round(sum(os.path.getsize(os.path.join(out,n)) for n in names[1:])/1e6)))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
         ("function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>" if not PACK else

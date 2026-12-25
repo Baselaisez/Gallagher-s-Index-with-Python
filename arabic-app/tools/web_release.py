@@ -8,6 +8,8 @@
                                                     # Content-Encoding, and visitors saw raw Brotli bytes; only for a host where that was tried and works)
     python3 tools/web_release.py --app-voice     # keep the app's generated voice (rendered at deploy time; see qissa-pages.yml)
     python3 tools/web_release.py --out DIR       # another dist folder
+    python3 tools/web_release.py --prev OLD      # (v491-SPD) the build that is live now, a bundle's folder or the site's address: delta/ is made from it, so an
+                                                    # update sends what changed (tools/delta.js). tools/deploy_upload.sh does this by itself with what lies on the host
 
 The SITE is exactly what the GitHub Pages workflow publishes: both call tools/build_site.sh (the split page + app-<hash>.js +
 data/*.js, the PWA shell, the privacy page, narration, the entrance page as index.html); nothing of that logic lives here. <N> is the
@@ -26,6 +28,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 HASHED = r"(?:app|[a-z]\d+|second|net|rt|ort|worker|books)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin); (v377-ML) model/second- net- rt- ort- worker- (tools/ml/web/pack_web.py)
+DELTA = r"[0-9a-f]{10}-[0-9a-f]{10}\.bin"    # (v491-SPD) delta/<old hash>-<new hash>.bin (tools/delta.js): gzip inside, like every .bin never labelled so
 STORED = r"-[0-9a-f]{10}\.b\.(?:js|bin)$"   # (v375-WEB) the stored form: Brotli 11 bytes under their own name (tools/stored_br.js), in the bundle's sibling folder <name>.b
 TEXT_EXT = ("html", "js", "json", "webmanifest", "css", "svg", "txt", "xml", "map")
 MIME = {  # extension → Content-Type (the host's own list may lack the newer ones: .webmanifest, .wasm, .onnx, woff2)
@@ -48,6 +51,7 @@ CACHE = [
     (r"^(?:.*/)?[^/]*\.html$|^$", NOCACHE),                    # the entrance page, the reader, the privacy page (revalidated)
     (r"^manifest\.webmanifest$", NOCACHE),
     (rf"^(?:data/|model/)?{HASHED}$", LONG),                          # one name, one content, forever
+    (rf"^delta/{DELTA}$", LONG),                               # (v491-SPD) old hash and new hash: what changed between them
     (r"^pictures/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$", LONG),   # (v375-WEB) named by content (tools/picture.py)
     (r"^narration/.*-[0-9a-f]{10}\.(?:m4a|aac|mp3|ogg|opus)$", LONG),
     (r"^narration/.*\.json$", NOCACHE),                        # the lists of recordings: they name the files, so a corrected clip is heard at the next listen
@@ -162,7 +166,7 @@ def write_htaccess(site, policy, version):
           "  # ---- cache classes (FilesMatch sees the file's name; .br/.gz copies are the same class as their file)",
           '  <FilesMatch "\\.(html)(\\.br|\\.gz)?$|^manifest\\.webmanifest(\\.br|\\.gz)?$|^sw\\.js(\\.br|\\.gz)?$|\\.json$">',   # .json: only narration/ has any (the lists of recordings)
           f'    Header set Cache-Control "{NOCACHE}"', "  </FilesMatch>",
-          f'  <FilesMatch "^{HASHED}(\\.br|\\.gz)?$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
+          f'  <FilesMatch "^(?:{HASHED}|{DELTA})(\\.br|\\.gz)?$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           '  <FilesMatch "\\.(png|ico|m4a|aac|mp3|ogg|opus|wav|woff2?|ttf|otf|webp|jpe?g)$">', '    Header set Cache-Control "public, max-age=604800"', "  </FilesMatch>",
           '  <FilesMatch "-[0-9a-f]{10}\\.(webp|avif|jpg|png|m4a|aac|mp3|ogg|opus)$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           "  # the service worker's scope is the folder sw.js is in (the app's folder): no Service-Worker-Allowed header, so it can",
@@ -211,7 +215,7 @@ location ~ /\\. {{ deny all; }}
 location = /sw.js {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
-location ~ "^/(?:data/|model/)?{HASHED}$" {{   # quoted: nginx reads a bare {{10}} as a block
+location ~ "^/(?:(?:data/|model/)?{HASHED}|delta/{DELTA})$" {{   # quoted: nginx reads a bare {{10}} as a block
     add_header Cache-Control "{LONG}" always;
 {add('    ')}}}
 location ~ \\.(?:html|webmanifest)$ {{
@@ -290,6 +294,11 @@ def main():
     write_htaccess(site, policy, v)
     write_nginx(out / f"{name}.nginx.conf", policy, v)
     write_headers_json(out / f"{name}.headers.json", policy, v)
+    # (v491-SPD) before the count and the zip, after the policy: a delta changes no page, only a line of sw.js. A failure costs bytes, never the bundle
+    delta = "none (--prev OLD makes them; the deploy makes its own from the live build)"
+    if "--prev" in a:
+        r = subprocess.run(["node", str(APP / "tools/delta.js"), a[a.index("--prev") + 1], str(site)], capture_output=True, text=True)
+        delta = r.stdout.strip() if r.returncode == 0 else "NONE MADE, updates fetch whole files: " + (r.stderr or "")[-300:].strip()
     npc, nbr = precompress(site) if PRE else (0, 0)
     files = [f for f in site.rglob("*") if f.is_file()]
     total = sum(f.stat().st_size for f in files)
@@ -311,6 +320,7 @@ def main():
     print(f"transfer {sz or f'a first visit downloads about {mb(br)} with Brotli, {mb(gz)} with gzip'} (every file once; the service worker keeps them)")
     if z: print(f"zip      {z} {mb(z.stat().st_size)}")
     print(f"stored   {note}")
+    print(f"delta    {delta}")
     print(f"nginx    {out / (name + '.nginx.conf')}")
     print(f"csp      {len(hashes)} inline script hash(es); {len(policy)} chars")
     print(f"time     {time.time() - t0:.1f} s")

@@ -69,7 +69,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   await page.addInitScript(() => (localStorage.setItem('qissa-welcomed', '1'), localStorage.setItem('qissa-atolye-seen', '1')));
   // (wave 127) a long text renders in frames; these checks read a whole text the moment it opens, so every page renders synchronously
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
-  await page.addInitScript(require('./shelf377.js').install, { fresh: !!process.env.SMOKE_FRESH, sample: +process.env.SMOKE_SHELF_SAMPLE || 0 });   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only
+  await page.addInitScript(require('./shelf377.js').install, { fresh: process.env.SMOKE_SHARE !== '1' || !!process.env.SMOKE_FRESH, sample: +process.env.SMOKE_SHELF_SAMPLE || 0 });   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only. (v491-SPD) Only with SMOKE_SHARE=1: its proof is still owed
   { const t0 = Date.now(); await page.goto(url, { timeout: 180000 }); const ms = Date.now() - t0;   // (v377-SUI) no check's budget: the suite's own first page. At load 25 five of ten blocks died on Playwright's 30 s before their first check
     if (ms > 30000) console.log('      the suite\'s page took ' + Math.round(ms / 1000) + ' s to open: the machine is overloaded, its timings say nothing'); }
   let checkN = 0;
@@ -28947,6 +28947,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     } finally { await cx.close(); }
   });
   // <<< v491-FST
+  // >>> v491-SPD
+  await check('v491-SPD — Settings says beside the backup whether the browser promised to keep the data (EN, TR, no wider than the page, buttons a thumb can hit), the promise is asked for once, and a metered line holds nothing back on a page that has its stories', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    try { const r = await page.evaluate(async () => { const o = {}, lang = state.uiLang, can = Keep491.can, S = navigator.storage, line = Object.getOwnPropertyDescriptor(navigator, 'connection'), had = localStorage.getItem('keep491-asked'), out = async () => { openDoorSettings340(); await new Promise(r => setTimeout(r, 60)); const e = document.getElementById('keep491'), b = [...e.querySelectorAll('button')].filter(x => x.offsetHeight); return [(document.getElementById('keep491Line') || {}).textContent || '', b.length, Math.min(...b.map(x => x.offsetHeight)) >= 44, document.documentElement.scrollWidth <= innerWidth]; };
+        let yes = false, n = 0; Object.defineProperty(navigator, 'storage', { configurable: true, get: () => ({ persist: async () => { n++; return yes = true; }, persisted: async () => yes }) }); localStorage.removeItem('keep491-asked');
+        try { Keep491.can = () => false; o.none = await out(); Keep491.can = () => true; for (const l of ['en', 'tr']) { state.uiLang = l; yes = false; const a = await out(); o[l] = [a[0] === ui().k491No, ...a.slice(1)]; } Keep491.first(); Keep491.first(); o.asked = n; const a = await out(); o.yes = [a[0] === ui().k491Yes, ...a.slice(1)]; o.key = Backup.mine('keep491-asked');
+          document.querySelector('#keep491 [data-k491="backup"]').click(); o.backup = !!document.getElementById('backupBox'); closeSheet();
+          Object.defineProperty(navigator, 'connection', { configurable: true, get: () => ({ saveData: true }) }); o.line = [BODY341.metered(), BODY341.thin(), BODY341.ready(), !!document.getElementById('rest491')]; }
+        finally { state.uiLang = lang; Keep491.can = can; delete navigator.storage; delete navigator.connection; if (had === null) localStorage.removeItem('keep491-asked'); else localStorage.setItem('keep491-asked', had); closeSheet(); } o.back = navigator.storage === S; return o; });
+      const want = { none: ['', 1, true, true], en: [true, 2, true, true], tr: [true, 2, true, true], asked: 1, yes: [true, 1, true, true], key: false, backup: true, line: [true, false, true, false], back: true };
+      for (const k in want) if (JSON.stringify(r[k]) !== JSON.stringify(want[k])) throw new Error(k + ': ' + JSON.stringify(r[k]) + ' for ' + JSON.stringify(want[k]));
+    } finally { await page.setViewportSize({ width: 1280, height: 720 }); }
+  });
+  // <<< v491-SPD
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
