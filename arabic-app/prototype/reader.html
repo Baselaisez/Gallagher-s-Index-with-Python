@@ -7399,7 +7399,8 @@ let QUIZ_RESUME = null;
 // not. gameStories() is the ONLY place the decision is made — a builder that
 // reaches for STORIES or CHAPTERS directly has escaped the scope.
 let GAME_SCOPE_FALLBACK = false;
-function gameStories(){ return (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : STORIES; }
+function readyStories491(){ return STORIES; }
+function gameStories(){ return (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : readyStories491(); }
 // A story that cannot feed a drill hands the round back to the whole library
 // rather than offering a dead button. Scope is a PREFERENCE, not a cage: you
 // play from what you are reading whenever that text can carry the question.
@@ -7758,7 +7759,9 @@ function modelPredictFor(sen, ti){
 class GamePool {
   constructor(id, cfg){ this.id = id; this.units = cfg.units; this.scan = cfg.scan; this.minSample = cfg.minSample || 48; this.budget = cfg.budget || 40; this._c = { scope: null }; }
   static scope(){ return (typeof CUR !== "undefined" && CUR && !GAME_SCOPE_FALLBACK) ? CUR.id : "__lib"; }
-  static chapters(){ return gameStories().flatMap(st => (st.chapters || []).map(ch => ({ st, ch }))); }
+  /* (v491-FST) the units are named, not read: a chapter's text is parsed when scan() asks for it. The order of a round looks at the level alone, and listing the
+     units used to parse every story of the shelf inside the tap (1.2 s of a 1.4-s task at 4×) */
+  static chapters(){ return gameStories().flatMap(st => Array.from({ length: storyParsed148(st, "chapters") ? (st.chapters || []).length : chapterCount148(st) }, (_, i) => ({ st, i, get ch(){ return st.chapters[i]; } }))); }
   _state(){ const sc = GamePool.scope(); if (this._c.scope !== sc) this._c = { scope: sc, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() }; return this._c; }
   _step(c){ if (c.done >= c.order.length) return false; const u = c.order[c.done++]; try { this.scan(u, c.items, c); } catch (e) {} return true; }
   complete(c){ return c.done >= c.order.length; }
@@ -53543,8 +53546,8 @@ function startBahr(){
 // by the ʿIzzī's rule. Every distractor is a mistake a learner writes (the kept wāw, the wrong vowel, the light nūn on a dual).
 let __tawkidItemsCache = null;
 function tawkidItems(need){
-  let idx = []; try { idx = RootFinder.corpusIndex(); } catch (e) { idx = []; }
-  if (__tawkidItemsCache && __tawkidItemsCache.n === idx.length) return __tawkidItemsCache.items;
+  let idx = RootFinder._index || []; if (typeof need !== "number") try { idx = RootFinder.corpusIndex(); } catch (e) { idx = []; }   /* (v491-FST) a round does not build the index */
+  if (__tawkidItemsCache && idx.length && __tawkidItemsCache.n === idx.length) return __tawkidItemsCache.items;
   const one = (v, out) => { const m = v.m || {}; if (!Array.isArray(m.amr) || !Array.isArray(m.mudari)) return;
     let t = null; try { t = TawkidNunEngine.table(m); } catch (e) { t = null; } if (!t) return;
     for (const r of t.rows) for (const kind of ["heavy", "light"]) { const a = r[kind]; if (!a.ok) continue;
@@ -53552,7 +53555,7 @@ function tawkidItems(need){
       out.push({ lemma: v.lemma, gloss: v.gloss, base: r.base, cls: r.cls, kind, right: a.out, ds, steps: a.steps, bina: a.bina, tense: r.tense, i: r.i }); } };
   /* (wave 161) the tap needs eight items, not the shelf's every verb: verbs are drawn at random and give two cells each until the round is seated twice over — the whole sweep (440 ms at 4× CPU on a cold start) stays with the callers that count */
   if (typeof need === "number") { const out = [], t0 = performance.now();
-    for (const v of shuffle(idx.slice())) { const mine = []; one(v, mine); shuffle(mine).slice(0, 2).forEach(x => out.push(x)); if (out.length >= need * 2 || (out.length >= need && performance.now() - t0 > 40)) break; }
+    for (const v of Pick376.verbs491()) { const mine = []; one(v, mine); shuffle(mine).slice(0, 2).forEach(x => out.push(x)); if (out.length >= need * 2 || (out.length >= need && performance.now() - t0 > 40)) break; }
     return out; }
   const out = [];
   for (const v of idx) one(v, out);
@@ -53622,14 +53625,16 @@ function startKinds(){
 }
 // gTasgir — the diminutive or the nisba of the corpus's own nouns, derived by the Şerḥu'l-Muġnī's rules; the distractors are the wrong rule's forms (wave 36)
 let __tasgirItemsCache = { scope: null, items: null };
-function tasgirItems(){
+function tasgirItems(need){
   const scope = (typeof CUR !== "undefined" && CUR) ? CUR.id : "__lib";
   if (__tasgirItemsCache.scope === scope && __tasgirItemsCache.items) return __tasgirItemsCache.items;
-  const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : STORIES;
+  const some = typeof need === "number" && !(CUR && !GAME_SCOPE_FALLBACK), t491 = performance.now();   /* (v491-FST) a round over the library: nouns of the stories nearest the level, until three rounds stand; the shelf's every noun stays with the count */
+  const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : some ? Pick376.near491(readyStories491()) : STORIES;
   const nfc = x => String(x || "").normalize("NFC");
   const bareOf = x => stripAr(nfc(x)).replace(/[^ء-ي]/g, "");
   const seen = new Set(); const out = []; const pool = [];
-  for (const st of stories) for (const e of Object.values(st.glossary || {})) {
+  for (const st of stories) for (const e of some ? shuffle(Object.values(st.glossary || {})) : Object.values(st.glossary || {})) {
+    if (some && (pool.length >= need * 4 || (pool.length >= need * 2 && performance.now() - t491 > 40))) break;
     if (!e || !/^noun/.test(e.pos || "") || /propn|pron|adj/.test(e.pos || "")) continue;
     const lemma = nfc(String(e.lemma || "").split(/[()\s]/)[0]); const b = bareOf(lemma).replace(/^ال/, "");
     if (b.length < 3 || b.length > 6 || seen.has(b) || /[ًٌٍ]/.test(lemma)) continue; seen.add(b);
@@ -53643,11 +53648,12 @@ function tasgirItems(){
     ds.delete(r); const d3 = [...ds].filter(x => x && stripAr(x) !== stripAr(r) || x !== r).slice(0, 3);
     if (d3.length < 3) { const nb = pool.find(x => x !== it && x.kind === it.kind && !d3.includes(x.right) && x.right !== r); if (nb) d3.push(nb.right); }
     if (d3.length >= 3) out.push({ ...it, ds: d3 }); }
-  if (out.length < 4 && CUR && !GAME_SCOPE_FALLBACK) { GAME_SCOPE_FALLBACK = true; try { return tasgirItems(); } finally { GAME_SCOPE_FALLBACK = false; } }
+  if (out.length < 4 && CUR && !GAME_SCOPE_FALLBACK) { GAME_SCOPE_FALLBACK = true; try { return tasgirItems(need); } finally { GAME_SCOPE_FALLBACK = false; } }
+  if (some) return out;
   __tasgirItemsCache = { scope, items: out }; return out;
 }
 function startTasgir(){
-  const items = Pick376.round(tasgirItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(tasgirItems(8), 8);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const E = escapeAttr;
   runQuiz({
@@ -53662,7 +53668,16 @@ function startTasgir(){
 }
 // gIdgham — WHICH ruling? a cell of a doubled Form-I verb from the texts; the learner names the idghām's ruling (wave 26)
 let __idghamItemsCache = null;
-function idghamItems(){
+function idghamItems(need){
+  if (typeof need === "number") {   /* (v491-FST) a round: three cells each of the verbs drawn; the bab is the verb's own (the full list takes its root's) */
+    const I = RootFinder._index; if (__idghamItemsCache && I && __idghamItemsCache.n === I.length) return __idghamItemsCache.items;
+    const out = [], t0 = performance.now();
+    for (const v of Pick376.verbs491()) { const rs = (v.root || "").split(/\s+/).filter(Boolean); if (rs.length !== 3 || rs[1] !== rs[2]) continue; const m = v.m || {}; if (m.jamid) continue;
+      if ((((m.mazi || [])[0] || "").normalize("NFC").replace(/[^ء-ي]/g, "")).length !== 2) continue;
+      let at = null; try { at = sjAttested(m); } catch (e) {} if (!at || at.form !== "I" || !at.bab) continue;
+      let tb = []; try { tb = IdghamRuleEngine.table(v.root, at.bab); } catch (e) { tb = []; }
+      shuffle(tb.slice()).slice(0, 3).forEach(r => out.push({ lemma: v.lemma, gloss: v.gloss, r })); if (out.length >= need * 3 || (out.length >= need && performance.now() - t0 > 40)) break; }
+    if (out.length >= need || !BODY341.ready()) return out; }
   let idx = []; try { idx = RootFinder.corpusIndex(); } catch (e) { idx = []; }
   if (__idghamItemsCache && __idghamItemsCache.n === idx.length) return __idghamItemsCache.items;
   let km = null; try { km = conjKnownMap(); } catch (e) {}
@@ -53675,7 +53690,7 @@ function idghamItems(){
   __idghamItemsCache = { n: idx.length, items: out }; return out;
 }
 function startIdgham(){
-  const items = Pick376.round(idghamItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(idghamItems(8), 8);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const lg = state.uiLang === "tr" ? "tr" : "en"; const E = escapeAttr; const RUL = ["wajib", "jaiz", "mumtani"];
   const lbl = k => `<span lang="ar">${IdghamRuleEngine.RULING[k].ar}</span> <span class="fr-doc">${E(IdghamRuleEngine.RULING[k][lg])}</span>`;
@@ -55200,10 +55215,13 @@ function gameGlossary(){
   STORIES.forEach(st => Object.assign(all, st.glossary || {}));
   return all;
 }
+/* (v491-FST) six words do not need the glossaries of the whole shelf: a round takes those of twelve stories near the learner's level, other twelve each time.
+   gameGlossary() stays the count's */
+function roundGlossary491(){ if (CUR) return gameGlossary(); const all = {}; Pick376.near491(readyStories491()).slice(0, 12).forEach(st => Object.assign(all, st.glossary || {})); return all; }
 function startMatch(){
   // Fading deck words take the seats first; random corpus words fill the rest.
-  const LEX = gameGlossary();
-  const seeded = fadingWords(3).map(f => [f.lex, LEX[f.lex]]).filter(matchable);
+  const LEX = roundGlossary491();
+  const seeded = fadingWords(3).map(f => [f.lex, LEX[f.lex] || GLOSSARY[f.lex]]).filter(matchable);
   const rest = shuffle(Object.entries(LEX).filter(p =>
     matchable(p) && !seeded.some(([sk]) => sk === p[0]))).slice(0, 6 - seeded.length);
   const pool = shuffle([...seeded, ...rest]);
@@ -63078,7 +63096,13 @@ const Pick376 = {
   far(l){ const my = state.myLevel || 0; return !my || !l ? 0 : l > my ? l - my : (my - l) * .3; },
   _t: new WeakMap(),
   hard(sen){ if (!sen || !sen.tokens) return 0; let v = this._t.get(sen); if (v === undefined) { const ws = sen.tokens.map(t => (t.s && t.s.full) || ""); v = (Joy376.CHAIN.test(Joy376.bare(ws.join(" "))) ? 20 : 0) + (ws.some(w => { const x = w.replace(/[^\u0621-\u0652\u0670\u0671]/g, ""); return x.length > 1 && !/[\u064B-\u0652\u0670]/.test(x); }) ? 20 : 0); this._t.set(sen, v); } return v; },
-  order(units){ return shuffle(units.slice()).map(u => [u, this.far((u.st || u).level) + Math.random() * .9]).sort((a, b) => a[1] - b[1]).map(x => x[0]); },   // which chapters a sampled pool reads first
+  order(units){ return shuffle(units.slice()).map(u => { const st = u.st || u; return [u, this.far(st.level) + Math.random() * .5 + (st.id && !storyParsed148(st, "chapters") ? Math.min(.4, ((st.stats && st.stats.sentences) || 0) / 500) : 0)]; }).sort((a, b) => a[1] - b[1]).map(x => x[0]); },   /* (v491-FST) of two stories of one level the shorter unread one first: its text is unpacked in the tap */
+  // (v491-FST) the stories a round may read, the learner's level first (a new reader's is the first), another order each time
+  near491(list){ const my = state.myLevel || 1; return list.map(st => [st, Math.abs(st.level - my) * (st.level > my ? 1 : .3) + Math.random() * .9]).sort((a, b) => a[1] - b[1]).map(x => x[0]); },
+  /* (v491-FST) the shelf's verbs for a ROUND, one at a time in a drawn order: from RootFinder's index when it stands, else out of the stories nearest the
+     level, as the index reads them (an entry with a root, a lexeme once). The index itself reads every story, half a second at 4× */
+  *verbs491(){ const I = RootFinder._index; if (I) { yield* shuffle(I.slice()); return; }
+    const seen = new Set(); for (const st of this.near491(readyStories491())) { const M = st.morph || {}, G = st.glossary || {}; for (const lex of shuffle(Object.keys(M))) { const e = G[lex]; if (seen.has(lex) || !e || !e.root) continue; seen.add(lex); yield { lex, m: M[lex], root: e.root, lemma: e.lemma, gloss: e.gloss, own491: e }; } } },   // which chapters a sampled pool reads first
   // a round: the pool shuffled and put in heaps by distance from the learner's level; the nearest heaps are joined until three rounds' worth of
   // sentences is there (or a small level would ask the same eight every time), then drawn in shuffled order. `hard` is asked only of what is drawn.
   round(items, n){ const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];

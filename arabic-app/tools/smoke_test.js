@@ -28873,6 +28873,28 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.one[0] !== 0 || !r.one[1] || r.one[2] !== 2 || !r.one[3] || r.off !== 2) throw new Error('the four sentences and the switch: ' + JSON.stringify([r.one, r.off]));
   });
   // <<< v490-BAL
+  // >>> v491-FST
+  await check('v491-FST — the first question asks for a few stories, never for the shelf: on a page where nothing is unpacked yet each game that draws from the library shows its question after unpacking a small part of the stories; the words matched, the nūn, the idghām, the diminutive and nisba drawn for a round are the full list\'s own questions with the same answers', async () => {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 } }); try { await cx.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; localStorage.setItem('qissa-welcomed', '1'); });
+      const p = await cx.newPage(); await p.goto(url); await p.waitForSelector('.lib-card:not(.skel)');
+      const r = await p.evaluate(() => { const o = { N: STORIES.length, at: {}, none: [], bad: [], n: {} }; state.uiLang = 'tr'; state.myLevel = 2; const parsed = () => new Set((window.__parsed148 || []).map(x => x.split(':')[0])).size;
+        o.before = parsed(); const units = GamePool.chapters(); o.listed = parsed() - o.before; o.units = units.length;
+        const all = ['gCase', 'gMatch', 'gSarf', 'gHarakat', 'gRole', 'gNida', 'gWaqf', 'gGhost', 'gKinds', 'gIbaraTr', 'gIbaraAr', 'gTawkid', 'gIdgham', 'gTasgir', 'gDuel', 'gShart'];
+        for (const id of all) { const a = parsed(); openGames(); document.getElementById(id).click(); o.at[id] = parsed() - a; if (!sheetInner.querySelector('#gBack') || sheetInner.querySelectorAll('.opts button, .match-grid button, .duel-banner').length < 2) o.none.push(id); }
+        o.total = parsed();
+        const key = { tawkid: x => [x.lemma, x.tense, x.i, x.kind, x.base].join('|'), idgham: x => [x.lemma, x.r.tense, x.r.idx].join('|'), tasgir: x => x.kind + '|' + x.lemma }, right = { tawkid: x => x.right, idgham: x => x.r.ruling + x.r.allowed.join('/'), tasgir: x => x.right };
+        const some = { tawkid: [], idgham: [], tasgir: [] }; for (let k = 0; k < 6; k++) { some.tawkid.push(...tawkidItems(8)); some.idgham.push(...idghamItems(8)); some.tasgir.push(...tasgirItems(8)); }
+        o.short = STORIES.filter(st => (st.stats || {}).chapters !== st.chapters.length).map(st => st.id);
+        const full = { tawkid: tawkidItems(), idgham: idghamItems(), tasgir: tasgirItems() }; for (const k of Object.keys(full)) { const m = new Map(); for (const x of full[k]) { const q = key[k](x); if (!m.has(q)) m.set(q, new Set()); m.get(q).add(right[k](x)); } o.n[k] = [some[k].length, full[k].length]; for (const x of some[k]) { const w = m.get(key[k](x)); if (!w || !w.has(right[k](x))) o.bad.push(k + ' ' + key[k](x) + ' → ' + right[k](x)); } if (some[k].some(x => x.ds && x.ds.includes(x.right))) o.bad.push(k + ': a wrong choice is the right one'); }
+        return o; });
+      console.log('      v491-FST: stories unpacked at the tap (of ' + r.N + '): ' + JSON.stringify(r.at) + ', all sixteen games together ' + r.total + '; ' + r.units + ' chapters listed; drawn / full ' + JSON.stringify(r.n));
+      if (r.listed) throw new Error('listing the chapters unpacked ' + r.listed + ' stories'); if (r.short.length) throw new Error('the catalogue counts other chapters than the text: ' + r.short.slice(0, 5));
+      const much = Object.entries(r.at).filter(([, n]) => n > r.N * .15); if (much.length || r.total > r.N * .6) throw new Error('a tap unpacks the shelf: ' + JSON.stringify(much) + ', together ' + r.total);
+      if (r.none.length) throw new Error('no question: ' + r.none); if (r.bad.length) throw new Error('not the full list\'s question: ' + r.bad.slice(0, 5).join(' · '));
+      if (Object.values(r.n).some(x => x[0] < 48)) throw new Error('a short draw: ' + JSON.stringify(r.n));
+    } finally { await cx.close(); }
+  });
+  // <<< v491-FST
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
