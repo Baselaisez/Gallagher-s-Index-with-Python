@@ -13449,6 +13449,7 @@ class IshtiqaqEngine {
   // name, and what each verb's entry RECITES of itself — its masdar, its participles
   static lexStep(budget){
     if (this._lex) return true;
+    if (!RootFinder.indexStep491(budget || 12)) return false;   /* (v491-FST) */
     let P = this._lexPart;
     if (!P) { let idx = []; try { idx = RootFinder.corpusIndex(); } catch (e) {} P = this._lexPart = { i: 0, s: 0, idx, verbs: new Map(), roots: new Set(), said: new Map() }; }
     const t0 = performance.now(), over = () => performance.now() - t0 > (budget || 12);
@@ -13851,9 +13852,14 @@ class ShelfAge {
 }
 class RootFinder {
   static _index = null;
-  static corpusIndex(){
-    if (this._index) return this._index;
-    this._index = [];
+  /* (v491-FST) the same walk, a story a step: corpusIndex() takes it to its end (a reader who cannot wait finishes what the idle time began), and
+     indexStep491 does a slice of it. In one task it read and parsed every story: about a second at 4x, in the first idle slice after the shelf.
+     _index is set when the walk is whole, never before: nothing can meet a part of it. */
+  static _ixG491 = { g: null };
+  static corpusIndex(){ return this._index || Gen334.drain(this._ixG491, "g", () => this.indexGen491()); }
+  static indexStep491(b){ return !!this._index || Gen334.step(this._ixG491, "g", () => this.indexGen491(), b); }
+  static *indexGen491(){
+    const index = [];
     const seen = new Map();   // the lexeme → how many stories recite it, its first entry, that entry's place in the gloss count (v378-FIX)
     const gl378 = this.gloss378 ? new Map() : null;
     for (const st of ShelfAge.order(STORIES)) { const M378 = st.morph || {}, G378 = st.glossary; for (const lex of Object.keys(M378)) {
@@ -13865,13 +13871,13 @@ class RootFinder {
       // (wave 129) a glossary entry without «form» no longer leaves the index blind: the morphology recites the form
       let form129 = e.form || null;
       if (!form129) { try { const at = sjAttested(m); if (at && at.form) form129 = at.form; } catch (e2) {} }
-      this._index.push({ lex, m, root: e.root, lemma: e.lemma, form: form129,
-                         bab: m.bab || null, gloss: e.gloss });
-    } }
-    if (gl378) for (const x of this._index) x.gloss = this.topGloss378(gl378, x.lex, x.lemma) || x.gloss;
-    const n378 = new Map(); for (const [lex, s] of seen) n378.set(lex, s.n); this._st378 = { idx: this._index, n: n378 };
-    if (this.sense378) this.order378(this._index, n378);
-    return this._index;
+      index.push({ lex, m, root: e.root, lemma: e.lemma, form: form129,
+                   bab: m.bab || null, gloss: e.gloss });
+    } yield; }
+    if (gl378) for (const x of index) x.gloss = this.topGloss378(gl378, x.lex, x.lemma) || x.gloss;
+    const n378 = new Map(); for (const [lex, s] of seen) n378.set(lex, s.n);
+    if (this.sense378) this.order378(index, n378);
+    this._st378 = { idx: index, n: n378 }; return (this._index = index);
   }
   /* (v378-FIX) TWO SENSES OF ONE VERB. «عَادَ» is «to return» in sixteen stories and «to visit the sick» in six; the shelf's order is the alphabet's, so one new
      tale at its head gave every «عاد» the rarer sense (and with it an object: «عَادَ الْمُدَّعِيَ»). The entries of one lemma, root and form stand in the order of how
@@ -13910,7 +13916,7 @@ class RootFinder {
   }
   /* (wave 148) the same index built an entry at a time under a budget — the idle job's slice; bareIndex() runs it to the end */
   static bareIndexStep(b){
-    const idx = this.corpusIndex();
+    if (!this.indexStep491(b)) return false; const idx = this.corpusIndex();
     if (this._bareIdx && this._bareIdxFor === idx) return true;
     const P = (this._bareIdxPart148 && this._bareIdxPart148.idx === idx) ? this._bareIdxPart148 : (this._bareIdxPart148 = { idx, i: 0, M: new Map() });
     const t0 = performance.now();
@@ -13995,7 +14001,7 @@ class RootFinder {
      Level-6 poem (عَطَا «to reach», whose jussive is أَعْطُ) took أَعْطِنَا from أَعْطَى, met ninety times. Within the same pass, a lemma the
      shelf uses at most twice yields to another paradigm's cell whose lemma the shelf uses at least twenty times and ten times as often.
      Counts are tokens of the lemma's lex across the shelf, built once per corpus index. */
-  static lexFreqStep341(b){ const idx = this.corpusIndex(); if (this._lf333 && this._lf333For === idx) return true; const t0 = performance.now();   /* (v341-S) lexFreq333 a story a step */
+  static lexFreqStep341(b){ if (!this.indexStep491(b)) return false; const idx = this.corpusIndex(); if (this._lf333 && this._lf333For === idx) return true; const t0 = performance.now();   /* (v341-S) lexFreq333 a story a step */
     /* (v379-WEB) one walk of the shelf for both counts, by lexeme and by lemma: a story's tokens are counted by lexeme, then added to the two maps (the same
        sums in the same order as before). lemFreq335 walked every token a second time, in one task, inside the first sentence that asked. */
     const P = this._lfP341 && this._lfP341.idx === idx ? this._lfP341 : (this._lfP341 = { idx, k: 0, f: new Map(), l: new Map() }), S = typeof STORIES !== "undefined" ? STORIES : [];
@@ -56779,7 +56785,7 @@ function bootWithData(){
        index — a tap during any of them waited. Order: the stories' bodies first (one a slice), the perceptron, the pools
        (a chapter a step), the three seeds over pools already full, the audit (a model a step), the index (a chapter a
        step), the fold (a note a step). */
-    Quiet.add("ishtiqaq", b => { try { return IshtiqaqEngine.lexStep(b) && IshtiqaqEngine.inverseStep(b); } catch (e) { return true; } });   /* (wave 158) the derivation engine's inverse templates, a few wazns a slice; (v341-S) first: a reader's first derived noun tapped read them in the tap */
+    Quiet.add("ishtiqaq", b => { try { return parseStep343(b) /* (v491-FST) one body a step: the index then reads what is parsed */ && IshtiqaqEngine.lexStep(b) && IshtiqaqEngine.inverseStep(b); } catch (e) { return true; } });   /* (wave 158) the derivation engine's inverse templates, a few wazns a slice; (v341-S) first: a reader's first derived noun tapped read them in the tap */
     Quiet.add("stories-parse", b => { const t0 = performance.now(); for (const k of ["morph", "chapters", ...(BODY341.one ? BODY341.KEYS : [])]) for (const st of STORIES) { if (!storyParsed148(st, k)) { void st[k]; if (performance.now() - t0 > (b || 20)) return false; } } return true; });   /* the paradigms first: the Atölye opens on them */
     Quiet.add("irab-model", b => IrabModel.prewarmStep(b));
     Quiet.add("conj-known", b => { try { return conjKnownStep(b); } catch (e) { return true; } });   /* (wave 152) the sarf lab's attested-verb map, a story a slice — thirty milliseconds in all, before the engines' long warm */
@@ -56832,10 +56838,11 @@ const Early343 = {
   steps: [
     { body: true, fn: b => IshtiqaqEngine.inverseStep(b) },        /* the law's inverse templates (no body read; after the bodies all the same — before them it delayed the last body by ~0.6 s at 4×) */
     { body: true, fn: b => parseStep343(b) },                       /* every body parsed, a slice at a time */
-    { body: true, fn: b => dedupStep334(b) },                       /* (v350-S) then the repeated strings pointed at one copy — Quiet's LAST job, minutes after the door (the pools, the audits first): the heap held 178 MB at 1× 30 s after the door, 140 MB once deduplicated */
     { body: true, fn: b => IshtiqaqEngine.lexStep(b) },
     { body: true, fn: b => Warm341.step(b, 0) },                    /* the labs' data warm-up: bare index, taggers, ledger, nouns, lemma counts */
     { body: true, idle: 1200, fn: b => Warm341.step(b) },           /* then one reading of each engine, a task each (compiles) */
+    { body: true, fn: b => dedupStep334(b) },                       /* (v350-S) then the repeated strings pointed at one copy — Quiet's LAST job, minutes after the door (the pools, the audits first): the heap held 178 MB at 1× 30 s after the door, 140 MB once deduplicated.
+                                                                       (v491-FST) after the warm-up, not before it: its ≈15 s of slices at 4× (the fingerprints) stood between the reader and what makes the first word card and the first lab fast */
   ],
   start(){ if (this._on || window.__QISSA_QUIET_OFF === true) return; this._on = true; this.kick(); },
   kick(delay){ if (this.i >= this.steps.length) return; setTimeout(() => { if (window.requestIdleCallback) requestIdleCallback(d => this.run(d), { timeout: 1000 }); else this.run(null); }, delay || 0); },

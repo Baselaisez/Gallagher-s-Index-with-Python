@@ -28934,6 +28934,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (r.slip || r.word) throw new Error('a door that reads the shelf opened before it: ' + JSON.stringify([r.slip, r.word])); if (!r.said || r.early) throw new Error('the search does not say that it waits'); if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('other hits: ' + JSON.stringify({ got, want }).slice(0, 400));
     } finally { hold = false; await ctx.close(); } });
   });
+  await check('v491-FST — the shelf\'s verb index is built a story a slice: no slice unpacks more than one story, nothing sees the index before it is whole, it is entry by entry the one that is built in one go, and a reader who asks in the middle gets it whole; the strings are deduplicated after the warm-up', async () => {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 } }); try { await cx.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; localStorage.setItem('qissa-welcomed', '1'); });
+      const p = await cx.newPage(); await p.goto(url); await p.waitForSelector('.lib-card:not(.skel)');
+      const sig = 'x => [x.lex, x.lemma, x.root, x.form, x.bab, JSON.stringify(x.gloss)].join("~")';
+      const r = await p.evaluate(`(() => { const S = ${sig}, parsed = () => new Set((window.__parsed148 || []).map(x => x.split(':')[0])).size, o = { most: 0, early: 0, steps: 0, N: STORIES.length }; for (;;) { const a = parsed(), d = RootFinder.indexStep491(-1); o.steps++; o.most = Math.max(o.most, parsed() - a); if (d) break; if (RootFinder._index) o.early++; if (o.steps > 5000) break; }
+        o.idx = RootFinder._index.map(S).join('\\n'); const n1 = [...RootFinder._st378.n].join(); const was = RootFinder._index; RootFinder._index = null; for (let i = 0; i < 40; i++) RootFinder.indexStep491(-1); const mid = RootFinder._index; o.mid = !mid && RootFinder.corpusIndex().map(S).join('\\n') === o.idx && [...RootFinder._st378.n].join() === n1 && RootFinder._st378.idx === RootFinder._index; RootFinder._index = was;
+        const E = Early343.steps.map(s => String(s.fn)), at = k => E.findIndex(s => s.includes(k)); o.order = at('parseStep343') < at('lexStep') && at('lexStep') < at('Warm341.step(b, 0)') && at('dedupStep334') === E.length - 1; return o; })()`);
+      const want = await page.evaluate(`RootFinder.corpusIndex().map(${sig}).join('\\n')`);
+      console.log('      v491-FST: ' + r.steps + ' slices for ' + r.N + ' stories, at most ' + r.most + ' unpacked in one; ' + r.idx.split('\n').length + ' verbs');
+      if (r.most > 1 || r.steps < r.N) throw new Error('a slice unpacks ' + r.most + ' stories'); if (r.early) throw new Error('a part of the index was to be seen'); if (r.idx !== want) throw new Error('another index than in one go'); if (!r.mid) throw new Error('asked in the middle: not the whole index'); if (!r.order) throw new Error('the order of the early steps');
+    } finally { await cx.close(); }
+  });
   // <<< v491-FST
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
