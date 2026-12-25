@@ -3027,3 +3027,27 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - chk-dil (ned, fil, thl): no scratch folder of its own yet, state not known.
 - Open: the start costs about 15 % more CPU than v490's.
 - Waiting on people: the look; a hoca for the lessons; a speaker; Colab `edu2_sonuc.zip`.
+## 2026-12-25 18:22 UTC — v492 wave 1: both checkers at work and mending; nothing merged
+
+**Running:** workflow `wf_9f5c9cf3-6c4`, its last step: two checkers. All seven engineers have reported. Nothing of v492 is merged or pushed; it lives on local branches `tmp/<tag>`.
+
+- **chk-urun** (first lesson, practice and games, links and print, speed; scratch `chk-urun/`): commits since 16:23, each on the branch it mends:
+  - ilk492 `f50cadf3`: «Tap the letters first» goes as soon as he has begun; `7158a14b`: on a short phone the picture is small beside the field, so that field and letters are in sight.
+  - diz492 `3636380a`: Sarf at levels 1 and 2 reads its pool on until it holds a round of plain verbs, so a slow phone's first round is not the weak ones.
+  - kay492 `31b51037`: the sheet of an address uses its whole width.
+  - hiz492 `4fb3ec26`: the full word card waits only for the indexes a card reads; by its message 2 to 3 s sooner at 4x CPU. Not measured again by the main conversation.
+- **chk-dil** (Neden, verb meanings, analysis guard; scratch `chk-dil/`, no progress file, read from its commits):
+  - ned492 `6680fe8c`: a khabar of a dropped mubtada was called a mubtada (about 1,190 words); `68e98680`: letters, built words and a poet's long alif called maqsur, a munada called majrur, and the like (170 words); `7017b5ef`: the sentence after «qala» was tied to the verb and not to the saying (744 words), and the jazm of lam was given to the condition. So the «Neden» sentences, reported ready at 15:48, were wrong or misleading on about 2,100 words of the shelf until these three commits. Each came with a check over the shelf.
+  - fil492 `2e71a5ba`: wrong form of the meaning on 49 verbs of the shelf (a passive read as active, «thou» as «he», «lan» as «yes»), with a check over the shelf. Uncommitted work still in its tree.
+- thl492's last four commits (`3f44fa22` to `a596c4b0`, 17:49) are in too; by its own count 0 contradictions over the shelf, bare and vowelled.
+
+**Failed or red, open:**
+- «v491-DSA underlines» fails often on the branches: 6 of the 7 runs shown at the end of the checker's last log. Its own probe points at the cause: opened as a file, a page sometimes loses its storage at a reload (3 reloads and 2 new pages lost in one series); the hosted copies of ilk492 and hiz492 lost none in the same probe. This speaks for the test's way of opening and not the app; not yet settled.
+- «v492-DIZ, a round of his level» was red in one of two rounds on the checker's machine; `3636380a` is its mending. «v376-GAM» was red in both rounds; the checker is looking at it. One red of «v341, the door before the bodies» under load.
+- The door's extra CPU cost of v491 (about 15 % over v490) is still open.
+
+**Landed since the last entry:** no code on any pushed branch. No new CI run. v491 stays live (deploy run 51808247384).
+
+**Housekeeping:** four old speed copies removed from the scratch folder; 3.9 GB of disk free.
+
+**The owner:** no message since 12:26 UTC. Waiting on him: the look, the lessons' decisions, the Colab result `edu2_sonuc.zip`, a speaker for the voice.
