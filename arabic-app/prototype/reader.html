@@ -8037,8 +8037,10 @@ const NIDA_POOL = new GamePool("nida", { units: GamePool.chapters, scan: (u, out
     if (!v || !v.ok || !v.signLabel) return;
     out.push({ sen, ti, mi: ti + 1, call, v, irab: m.irab });
   })) });
-const WAQF_POOL = new GamePool("waqf", { units: GamePool.chapters, scan: (u, out) => Verse379.free(u).forEach(sen => {   /* (v379-BEG) no verse gets another ending */
+const WAQF_POOL = new GamePool("waqf", { units: GamePool.chapters, scan: (u, out, c) => (u.late491 ? [u.late491] : Verse379.free(u)).forEach(sen => {   /* (v379-BEG) no verse gets another ending */
     const t = sen.tokens[sen.tokens.length - 1]; if (!t) return;
+    /* (v491-FST) «شَيْئًا»: whether the alif is the word's own is asked of the whole lexicon, and one such word in a round's sample read every story at the tap; its sentence goes to the end of the walk */
+    if (!u.late491 && c && !RootFinder._index && WaqfEngine.asks491(t.s.full)) { c.order.push({ st: u.st, late491: sen }); return; }
     const r = WaqfEngine.pause(t.s.full); if (!r.ok || !r.changed) return;
     const wrong = WaqfEngine.distractors(t.s.full, r.out); if (wrong.length < 3) return;
     out.push({ sen, ti: sen.tokens.length - 1, word: r.word, r, wrong });
@@ -44140,6 +44142,7 @@ class WaqfEngine {
     if ((r.kind || "").startsWith("verb") && r.cell && /^(mazi|amr|majhulMazi)$/.test(String(r.cell.tense || ""))) return false;
     return true;
   }
+  static asks491(word){ const w = this.clean(word); return /ًا$/.test(w) && stripAr(w).replace(/[^ء-ي]/g, "").length === 3; }   /* the words maqsur334 takes to the analyzer */
   static maqsur334(w){ if (/ًى$/.test(w)) return true; if (!/ًا$/.test(w)) return false;   /* عَصًا: the alif is the word's own — the root's lām is weak */
     const b = stripAr(w).replace(/[^ء-ي]/g, ""); if (b.length !== 3) return false;   /* (v379-WEB) the length first: a longer word was analysed only to be refused */
     let r = null; try { r = SentenceAnalyzer.analyze(w)[0] || null; } catch (e) {} const rs = String((r && r.root) || "").split(/\s+/).filter(Boolean);
@@ -53869,13 +53872,14 @@ function tasgirItems(need){
   const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : some ? Pick376.near491(readyStories491()) : STORIES;
   const nfc = x => String(x || "").normalize("NFC");
   const bareOf = x => stripAr(nfc(x)).replace(/[^ء-ي]/g, "");
-  const seen = new Set(); const out = []; const pool = [];
+  const seen = new Set(), tried = new Set(); const out = []; const pool = [];
   for (const st of stories) for (const e of some ? shuffle(Object.values(st.glossary || {})) : Object.values(st.glossary || {})) {
     if (some && (pool.length >= need * 4 || (pool.length >= need * 2 && performance.now() - t491 > 40))) break;
     if (!e || !/^noun/.test(e.pos || "") || /propn|pron|adj/.test(e.pos || "")) continue;
     const lemma = nfc(String(e.lemma || "").split(/[()\s]/)[0]); const b = bareOf(lemma).replace(/^ال/, "");
-    if (b.length < 3 || b.length > 6 || seen.has(b) || /[ًٌٍ]/.test(lemma)) continue; seen.add(b);
+    if (b.length < 3 || b.length > 6 || seen.has(b) || tried.has(lemma) || /[ًٌٍ]/.test(lemma)) continue; tried.add(lemma);   /* (v491-FST) a noun is done when it gave a question: «الدُّنْيَا», which the rule cannot read, used to shut out «دُنْيَا» */
     let t = null, n = null; try { t = IsmEngine.tasgir(lemma); n = IsmEngine.nisba(lemma); } catch (err) { continue; }
+    if (t && t.out || n && n.out && !n.semai) seen.add(b);
     if (t && t.out) pool.push({ lemma, gloss: e.gloss, kind: "tasgir", right: nfc(t.out), rule: t.rule, src: t.src, other: n ? nfc(n.out) : null });
     if (n && n.out && !n.semai) pool.push({ lemma, gloss: e.gloss, kind: "nisba", right: nfc(n.out), rule: n.rule, src: n.src, other: t ? nfc(t.out) : null }); }
   for (const it of pool) {
