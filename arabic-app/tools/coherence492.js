@@ -23,7 +23,7 @@ function pageProbe(texts) {
     o.ms = Math.round(performance.now() - t0); if (!h) { o.err = "empty"; return o; }
     const d = new DOMParser().parseFromString("<div>" + h + "</div>", "text/html"), cards = [...d.querySelectorAll("li.vrow")];
     // «خبر لا / ما / لات / إن» in naṣb is a khabar like that of kāna; «اسم كأنّ» belongs to the sisters of inna (the reader of the lines has one name for each pair)
-    const truth = (r, line) => { const t = S(line); return kase(line) === "nasb" && (r === "khabar" && /خبر/.test(t) && !/خبر (?:ال)?مبتدا/.test(t) || r === "khabarInna" && /خبر «?(?:لا زال|لات|ما)|عمل «?ليس/.test(t)) ? "khabarKana" : r === "ismKana" && /اسم «?كأن/.test(t) ? "ismInna" : r; };
+    const truth = (r, line) => { const t = S(line); return kase(line) === "nasb" && (r === "khabar" && /خبر/.test(t) && !/خبر (?:ال)?مبتدا/.test(t) || r === "khabarInna" && /خبر «?(?:لا زال|لات|ما)|عمل «?ليس/.test(t)) ? "khabarKana" : /^(?:ism|khabar)Kana$/.test(r) && /(?:اسم|خبر) «?كأن/.test(t) ? r.replace("Kana", "Inna") : r; };
     const W = o.w = cards.map(li => { const line = tx(li.querySelector(".murib")), rd = Yaqin369.read(line), c = tx(li.querySelector(".vchip.case")); const w = { w: tx(li.querySelector(".vw")), line, tier: li.dataset.tier || "", cls: rd.cls, role: rd.cls === "noun" ? truth(rd.role, line) : null, k: rd.cls === "noun" ? kase(line) : null, c: [] };
       const ck = c ? { "مرفوع": "raf", "منصوب": "nasb", "مجرور": "jarr" }[S(c)] : null; if (ck) w.c.push(["chip", null, ck]);
       const ml = li.querySelector(".vtags .vchip.ml"); if (ml) { const m = tx(ml).replace(/^[^:]*:\s*/, "").match(/^(\S+) %/); if (m && OLD[m[1]]) w.c.push(["old", OLD[m[1]], null]); }
