@@ -20,8 +20,8 @@ async function drive(dir){
     const go = () => { if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': /\.js$/.test(p) ? 'text/javascript; charset=utf-8' : /\.html$/.test(p) ? 'text/html; charset=utf-8' : 'application/octet-stream' }); s.end(fs.readFileSync(f)); };
     if (/\/data\/d1-/.test(p)) { const t = setInterval(() => { if (!core) { clearInterval(t); go(); } }, 20); } else go(); });
   await new Promise(r => srv.listen(0, r)); const base = `http://localhost:${srv.address().port}/reader.html`;
-  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined }), phases = [], strings = new Set();
-  const run = async (name, { w = 390, lang = 'tr', store = {}, dark = false }, steps) => {
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined }), phases = [], strings = new Set(), hubStrings = new Set();
+  const run = async (name, { w = 390, lang = 'tr', store = {}, dark = false, hub = false }, steps) => {
     if (ONLY && !name.match(ONLY)) return;
     const ctx = await b.newContext({ viewport: { width: w, height: w < 860 ? 844 : 860 }, isMobile: w < 860, hasTouch: w < 860, locale: lang === 'tr' ? 'tr-TR' : 'en-US', colorScheme: dark ? 'dark' : 'light', serviceWorkers: 'block' });
     await ctx.addInitScript(() => { window.__lateMiss374 = []; });   /* Late374 on, its late code never coming: the core world, with the code still there to be measured */
@@ -32,10 +32,10 @@ async function drive(dir){
       phases.push({ ctx: name, step: n, fns: a.functions.filter(f => f.ranges[0].count > 0 && f.ranges[0].startOffset > 0).map(f => [f.functionName, f.ranges[0].startOffset, f.ranges[0].endOffset, f.ranges.slice(1).filter(x => !x.count).map(x => [x.startOffset, x.endOffset])]) }); };
     core = true; await p.goto(base, { waitUntil: 'commit' }); await p.waitForFunction(() => typeof window.__qissaDataReady === 'function' && document.body.classList.contains('data-pending')); await p.waitForTimeout(700); await snap('load');
     await p.evaluate(() => { const S = window.__strRead374 = new Set(); for (const k of ['en', 'tr']) L[k] = new Proxy(L[k], { get(o, p) { if (typeof p === 'string') S.add(p); return o[p]; } }); });
-    core = false; await p.waitForFunction(() => { if (!window.__qissaBootedAt || !BODY341.missing) return false; for (let i = 0; i < BODY341.slices.length && BODY341.inflight < 4; i++) if (!BODY341.state[i]) BODY341.load(i); return BODY341.missing.size === 0; }, null, { timeout: 120000 }); await p.waitForTimeout(400);
-    await p.waitForTimeout(900); await snap('door');
+    core = false; if (hub) await p.waitForFunction(() => window.__qissaBootedAt); else await p.waitForFunction(() => { if (!window.__qissaBootedAt || !BODY341.missing) return false; for (let i = 0; i < BODY341.slices.length && BODY341.inflight < 4; i++) if (!BODY341.state[i]) BODY341.load(i); return BODY341.missing.size === 0; }, null, { timeout: 120000 }); await p.waitForTimeout(400);
+    await p.waitForTimeout(900); await snap('door'); if (hub) await p.evaluate(() => { Late374.ran = true; Late374.fetch = () => {}; window.__hub492 = 1; });
     for (const [n, fn, a] of steps) { try { await p.evaluate(fn, a); } catch (e) { errs.push(n + ': ' + e.message.split('\n')[0]); } await p.waitForTimeout(250); await snap(n); }
-    for (const k of await p.evaluate(() => [...window.__strRead374]).catch(() => [])) strings.add(k);
+    for (const k of await p.evaluate(() => [...window.__strRead374]).catch(() => [])) (hub ? hubStrings : strings).add(k);
     console.error(`  ${name}: ${steps.length} steps` + (errs.length ? '  errors: ' + [...new Set(errs)].slice(0, 5).join(' | ') : '')); await ctx.close(); };
   const Z = ms => `new Promise(r => setTimeout(r, ${ms}))`;
   const click = sel => ['click ' + sel, async s => { const e = document.querySelector(s); if (!e) throw new Error('no ' + s); e.click(); await new Promise(r => setTimeout(r, 200)); }, sel];
@@ -63,7 +63,16 @@ async function drive(dir){
   await run('wide-stories', { w: 1280, store: { ...W, 'qissa-mode': 'medium' } }, [stories]);
   await run('controls', { store: { ...W, 'qissa-mylevel': '1' } }, [click('[data-lvf="2"]'), click('[data-lvf=""]'), ['see all', async () => { document.querySelector('[data-all368]').click(); await new Promise(r => setTimeout(r, 300)); document.getElementById('lb368').click(); await new Promise(r => setTimeout(r, 300)); }], ['lang en', async () => { document.querySelector('#uiLangSeg [data-ui="en"]').click(); await new Promise(r => setTimeout(r, 300)); }], ['lang tr', async () => { document.querySelector('#uiLangSeg [data-ui="tr"]').click(); await new Promise(r => setTimeout(r, 300)); }], one,
     ['mode', async () => { for (const m of ['medium', 'hard', 'easy']) { document.querySelector(`#modeSeg [data-mode="${m}"]`).click(); await new Promise(r => setTimeout(r, 200)); } }], ['aa', async () => { document.getElementById('readCtrlBtn').click(); await new Promise(r => setTimeout(r, 200)); sheetInner.querySelectorAll('button').forEach(b => b.click()); closeSheet(); }], ['vocab', async () => { document.getElementById('vocabChip').click(); await new Promise(r => setTimeout(r, 200)); closeSheet(); }], back]);
-  await b.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections(); phases.push({ ctx: 'strings', step: 'load', fns: [], strings: [...strings] }); return phases;
+  /* (v492-HIZ) THE FIVE PLACES, on the code alone (no story, no grammar table; Games on its few): what they run beyond the above is the first late file */
+  const doors = [['lessons', async () => { document.getElementById('navGames').click(); await new Promise(r => setTimeout(r, 700)); if (!document.querySelector('.dr-tabs')) throw new Error('no lessons'); }],
+    ['games', async () => { document.querySelector('.dr-tabs [data-dt="games"]').click(); for (let i = 0; i < 100 && !document.querySelector('.play491'); i++) await new Promise(r => setTimeout(r, 100)); if (!document.querySelector('.play491')) throw new Error('no games'); await new Promise(r => setTimeout(r, 500)); }],
+    ['lessons again', async () => { document.querySelector('.dr-tabs [data-dt="lessons"]').click(); await new Promise(r => setTimeout(r, 400)); }],
+    ['atolye', async () => { document.getElementById('navAtolye').click(); await new Promise(r => setTimeout(r, 700)); if (!document.querySelector('[data-tool]')) throw new Error('no atolye'); }],
+    ['deck', async () => { document.getElementById('navDeck').click(); await new Promise(r => setTimeout(r, 500)); }], ['progress', async () => { document.getElementById('navProgress').click(); await new Promise(r => setTimeout(r, 500)); }],
+    ['shelf', async () => { document.getElementById('navLibrary').click(); await new Promise(r => setTimeout(r, 400)); }]];
+  await run('hub-new-tr', { hub: true, store: { ...W, 'qissa-mylevel': '1' } }, doors); await run('hub-new-en-wide', { hub: true, w: 1280, lang: 'en', store: W }, doors);
+  await run('hub-back-tr', { hub: true, store: back1 }, doors); await run('hub-used-tr', { hub: true, store: used }, doors); await run('hub-used-en-wide', { hub: true, w: 1280, lang: 'en', store: used }, doors);
+  await b.close(); srv.close(); srv.closeAllConnections && srv.closeAllConnections(); phases.push({ ctx: 'strings', step: 'load', fns: [], strings: [...strings] }, { ctx: 'hub-strings', step: 'load', fns: [], hub: [...hubStrings] }); return phases;
 }
 
 function closure(src, phases, skip){
@@ -86,12 +95,12 @@ if (require.main === module) (async () => {
   try { execFileSync('python3', [path.join(__dirname, 'pubsplit.py'), path.join(APP, 'prototype', 'reader.html'), tmp], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, QISSA_MINIFY: '0', QISSA_CODESPLIT: '0' } });
     let src = fs.readFileSync(path.join(tmp, fs.readdirSync(tmp).find(f => /^app-/.test(f))), 'utf8'); if (COV) { if (fs.existsSync(COV)) src = fs.readFileSync(COV + '.js', 'utf8'); else fs.writeFileSync(COV + '.js', src); }   /* the coverage's offsets are this text's */
     const phases = COV && fs.existsSync(COV) ? JSON.parse(fs.readFileSync(COV, 'utf8')) : await drive(tmp); if (COV && !fs.existsSync(COV)) fs.writeFileSync(COV, JSON.stringify(phases));
-    const { S, core, nm } = closure(src, phases), late = []; S.forEach((n, i) => { if (!core.has(i)) late.push(...declared(n)); });
+    const isHub = ph => /^hub-/.test(ph.ctx), { S, core, nm } = closure(src, phases, isHub), all492 = closure(src, phases), late = [], first = []; S.forEach((n, i) => { if (!core.has(i) && all492.core.has(i)) first.push(...declared(n)); }); S.forEach((n, i) => { if (!core.has(i)) late.push(...declared(n)); });
     /* the interface's strings: a key that no scenario read and whose name stands nowhere in the core code goes with the late code */
     const read = new Set((phases.find(p => p.strings) || { strings: [] }).strings), tables = stringTables(S), all = new Set(tables.flatMap(t => t.props.map(p => p.key))), inTable = new Set(tables.map(t => t.i));
     const text = new Set(); for (const i of core.keys()) if (!inTable.has(i)) for (const m of src.slice(S[i].start, S[i].end).matchAll(/[A-Za-z_$][\w$]*/g)) text.add(m[0]);
     const strings = [...all].filter(k => !read.has(k) && !text.has(k)).sort();
-    fs.writeFileSync(OUT, JSON.stringify({ note: 'GENERATED by tools/split_measure.js — the top-level names of the reader\'s code that neither the door nor a story\'s first reading runs; tools/split_code.js puts them in the hosted copy\'s late code. A name not here is core.', late: late.sort(), strings }, null, 0).replace('"late":[', '"late":[\n').replace('"strings":[', '\n"strings":[\n').replace(/","/g, '",\n"') + '\n');
-    console.log(`core ${core.size} statements, late ${late.length} names, ${strings.length} of ${all.size} strings → ${path.relative(process.cwd(), OUT)}`);
+    fs.writeFileSync(OUT, JSON.stringify({ note: 'GENERATED by tools/split_measure.js — the top-level names of the reader\'s code that neither the door nor a story\'s first reading runs; tools/split_code.js puts them in the hosted copy\'s late code. A name not here is core.', late: late.sort(), strings, first: first.sort(), firstStrings: (phases.find(p => p.hub) || { hub: [] }).hub.filter(k => strings.includes(k)).sort() }, null, 0).replace('"late":[', '"late":[\n').replace(/"(strings|first|firstStrings)":\[/g, '\n"$1":[\n').replace(/","/g, '",\n"') + '\n');
+    console.log(`core ${core.size} statements, late ${late.length} names (${first.length} of them in the first file), ${strings.length} of ${all.size} strings → ${path.relative(process.cwd(), OUT)}`);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); } process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

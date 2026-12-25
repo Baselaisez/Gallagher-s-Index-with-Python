@@ -97,7 +97,7 @@ function startServer() {
 }
 
 // ---- (v374-WEB) the code in two parts
-const CORE_KB = 260, DOOR_KB = 480;   // gzip: the core code; everything before the first card (page + core + core slice). v374: 199 and 366
+const CORE_KB = 260, DOOR_KB = 400;   // gzip: the core code; everything before the first card (page + core + core slice). v374: 199 and 366; v491: 233 and 475; v492: 371, nothing sent twice
 async function visitor(browser, base, sw, line, more) {   // line: what the browser says of the connection ({ effectiveType: '3g' }); more: localStorage
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'tr-TR', serviceWorkers: sw ? 'allow' : 'block' });
   await c.addInitScript(() => { window.__csp372 = []; document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI)); try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
@@ -185,6 +185,43 @@ async function wornChecks(browser, server, base, late) {
     } finally { await c.close(); } }
     ok(`worn: a device used for weeks (${n} cards due, ${ids.length} stories begun or read) opens on the core alone in three settings; its stories, their last chapters and a word in each open; no card is lost`, !bad.length, bad.slice(0, 6).join(' || '));
   } finally { server.setRefuse(null); }
+}
+/* (v492-HIZ) THE FIRST LATE FILE IS ENOUGH FOR THE FIVE PLACES, with the other two refused: Lessons, Games, Atölye, the deck and the progress page open, on a new device and on a
+   used one, and no late name is read. Then: a late file that arrives but does not run says so, with a button; a story and a word's short card go on. */
+async function hubChecks(browser, server, base, late) {
+  for (const w of [390, 1440]) { const c = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 900 }, serviceWorkers: 'block', locale: 'tr-TR' }), p = await c.newPage(); try {   // what stands does not jump (v491: 0.27 and 0.99)
+      await c.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} window.__cls = []; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) __cls.push([+e.value.toFixed(3), ...e.sources.slice(0, 3).map(s => s.node && (s.node.id || s.node.className || s.node.nodeName))]); })).observe({ type: 'layout-shift', buffered: true }); });
+      const s = await c.newCDPSession(p); await s.send('Network.enable'); await s.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 1000000, uploadThroughput: 1000000 });
+      await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await p.waitForTimeout(3000); const r = await p.evaluate(() => __cls), sum = r.reduce((a, x) => a + x[0], 0); ok(`hub: from the first paint to three seconds after the shelf the page at ${w} px moves by ${sum.toFixed(3)} (< 0.1)`, sum < .1, JSON.stringify(r.slice(0, 5)));
+    } finally { await c.close(); } }
+  const off = f => f.replace('.b.', '.'), rest = late.slice(1).map(off), used = JSON.parse(fs.readFileSync(path.join(__dirname, 'used_device.json'), 'utf8')), bad = [];
+  server.setRefuse(rel => rest.includes(off(rel)));
+  /* how a page stands: every element's place, face, size and colour, and its words — the same with one late file as with all three (the first photographs showed Atölye without its style sheet) */
+  const look = p => p.evaluate(async () => { document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); await new Promise(r => setTimeout(r, 300)); return [...document.querySelectorAll('#sheetInner *')].filter(e => e.offsetWidth && !e.closest('svg')).map(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return [e.tagName, String(e.className).slice(0, 30), r.width | 0, r.height | 0, c.display, c.fontFamily.slice(0, 12), c.fontSize, c.fontWeight, c.color, e.children.length ? '' : e.textContent.slice(0, 40)].join('·'); }); }), seen = {};
+  try { for (const [name, more] of [['new', null], ['used', used]]) { const { c, p } = await visitor(browser, base, false, null, more);
+      try { await p.waitForFunction(() => Late374.at === 1, null, { timeout: 60000 }).catch(() => bad.push(name + ': the first file did not run by itself'));
+        for (const d of ['games', 'atolye', 'deck', 'progress']) { await p.click(`#tabbar [data-nav="${d}"]`); await p.waitForFunction(() => /show/.test(document.getElementById('sheet').className) && document.getElementById('sheetInner').innerText.length > 100, null, { timeout: 15000 }).catch(() => bad.push(name + ', ' + d + ': no page')); await p.waitForTimeout(400); seen[name + ' ' + d] = await look(p);
+          if (d === 'games') { const g = p.locator('.dr-tabs [data-dt=games]'); if (await g.count()) await g.click({ timeout: 5000 }).catch(() => bad.push(name + ': no Games tab')); await p.waitForSelector('#gCase', { timeout: 30000 }).catch(() => bad.push(name + ': no games')); } }
+        const m = await p.evaluate(() => [Late374.ran, [...new Set(window.__lateMiss374)].join(' '), (window.__bodyMiss341 || []).length]); if (m[0] || m[1] || m[2] || p.errs.length) bad.push(name + ': ' + JSON.stringify(m) + p.errs.slice(0, 2).join(' | '));
+      } finally { await c.close(); } }
+    ok('hub: with the second and third late files refused Lessons, Games, Atölye, the deck and the progress page open, new device and used, and no late name is read', !bad.length, bad.slice(0, 5).join(' || '));
+  } finally { server.setRefuse(null); }
+  { const diff = []; for (const [name, more] of [['new', null], ['used', used]]) { server.setRefuse(rel => /^data\/(g1|v1|s1|[bp]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false, null, more); try { await p.waitForFunction(() => Late374.ran, null, { timeout: 60000 });
+        for (const d of ['games', 'atolye', 'deck', 'progress']) { await p.click(`#tabbar [data-nav="${d}"]`); await p.waitForFunction(() => /show/.test(document.getElementById('sheet').className) && document.getElementById('sheetInner').innerText.length > 100, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(400); const a = await look(p), b = seen[name + ' ' + d] || [], i = a.findIndex((x, j) => x !== b[j]); if (!a.length || i >= 0 || a.length !== b.length) diff.push(name + ', ' + d + ' (' + b.length + ' / ' + a.length + '): ' + b[i] + ' for ' + a[i]); if (d === 'games') { const g = p.locator('.dr-tabs [data-dt=games]'); if (await g.count()) await g.click(); await p.waitForTimeout(500); } }
+      } finally { server.setRefuse(null); await c.close(); } }
+    ok('hub: … and each of these pages stands on the first late file as it stands on all three, element for element (place, face, size, colour, words)', !diff.length, diff.slice(0, 4).join(' || ')); }
+  server.setMangle(rel => off(rel) === rest[0] ? 'page' : null); const { c, p } = await visitor(browser, base, false);
+  try { await p.evaluate(() => { const b = document.createElement('button'); b.id = 'probe492'; document.body.appendChild(b); }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word', { timeout: 60000 });
+    await p.locator('#searchOpen, #doorSearch, #refOpen').first().evaluate(b => b.click()); await p.waitForFunction(() => { const w = document.getElementById('wait374'), b = w && w.querySelector('button'); return w && w.classList.contains('show') && w.classList.contains('bad') && b && !b.hidden && Late374.dead; }, null, { timeout: 60000 });
+    const says = await p.evaluate(() => document.getElementById('wait374').innerText), asked = server.log.filter(x => off(x) === rest[0]).length; await p.waitForTimeout(1500); const again = server.log.filter(x => off(x) === rest[0]).length;
+    await p.locator('#story .word').nth(1).click(); await p.waitForSelector('#sheetInner .qw374 .w-g1', { timeout: 15000 }); const other = p.errs.filter(e => !/SyntaxError/.test(e));
+    ok('hub: a late file that arrives and does not run is asked for a second time and no more; the pill says so with a button; the story and a word\'s short card go on', /açılamadı|could not start/.test(says) && again === asked && !other.length, JSON.stringify({ says, asked, again }) + other.slice(0, 2).join(' | '));
+  } finally { server.setMangle(null); await c.close(); }
+  { const { c, p, } = await visitor(browser, base, false, null, null); try {   // the pill, on a slow line: bytes, forwards only
+      const s = await c.newCDPSession(p); await s.send('Network.enable'); await s.send('Network.emulateNetworkConditions', { offline: false, latency: 100, downloadThroughput: 250000, uploadThroughput: 250000 }); await p.reload({ waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 });
+      await p.evaluate(() => { window.__pc = []; const f = () => { const t = document.getElementById('wait374'), m = t && t.classList.contains('show') && /(\d+)/.exec(t.innerText); if (m && +m[1] !== __pc[__pc.length - 1]) __pc.push(+m[1]); requestAnimationFrame(f); }; f(); document.getElementById('refOpen').click(); });
+      await p.waitForFunction(() => /show/.test(document.getElementById('sheet').className), null, { timeout: 90000 }); const pc = await p.evaluate(() => __pc);
+      ok('hub: the pill counts bytes and only forwards', pc.length > 5 && pc.every((x, i) => !i || x >= pc[i - 1]), pc.join()); } finally { await c.close(); } }
 }
 async function splitChecks(browser, server, base, late) {
   const gz = f => zl.gzipSync(Buffer.from(rdf(path.join(SITE, f))), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
@@ -448,7 +485,7 @@ async function prevChecks(browser, server, base, prev) {
   const readCsp = async () => { try { return await page.evaluate(() => window.__csp372.slice()); } catch (e) { return []; } };
   let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
   const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,covers,packs,stored,thin,keep,ways,mid,prev: those steps alone, while one of them is being worked on; never the proof of a release
-  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base), thin: () => thinChecks(browser, server, base), keep: () => keepChecks(browser, server, base), ways: () => waysChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))), mid: () => midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))),
+  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), hub: () => hubChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base), thin: () => thinChecks(browser, server, base), keep: () => keepChecks(browser, server, base), ways: () => waysChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))), mid: () => midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))),
       prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1])); } };
     try { for (const k of only) await D[k](); } catch (e) { ok('the steps «' + only + '»', false, String(e).slice(0, 500)); } await browser.close(); if (server) server.srv.close(); console.log('\nONLY ' + only.join() + ': ' + failed + ' failure(s)'); process.exit(failed ? 1 : 0); }
   try {
@@ -527,7 +564,7 @@ async function prevChecks(browser, server, base, prev) {
     await ctx.setOffline(false); off = false;
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
-    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await wornChecks(browser, server, base, LATE); await indexCheck(browser, server, base); if (fs.readdirSync(path.join(SITE, 'data')).some(f => /^o\d+-/.test(f))) await firstChecks(browser, server, base); }
+    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await wornChecks(browser, server, base, LATE); await hubChecks(browser, server, base, LATE); await indexCheck(browser, server, base); if (fs.readdirSync(path.join(SITE, 'data')).some(f => /^o\d+-/.test(f))) await firstChecks(browser, server, base); }
     if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
     if (server && !STORED) { await thinChecks(browser, server, base); await keepChecks(browser, server, base); }
