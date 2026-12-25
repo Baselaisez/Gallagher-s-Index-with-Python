@@ -65569,7 +65569,10 @@ const Neden492 = {
     if (!k && f.role === "majrur" && !r.mahall) { k = "jarr"; by = "line"; }
     if (!k) { const s = step("follow"); if (s && s.st && f.role) { k = s.st; by = "head"; } }
     const pl = nw && nw.grp === "mabniN" ? Naw357.place(r) : null; if (!k && pl && pl.k) { k = pl.k; by = "rule"; }
-    const bare0 = this.S(f.h).replace(/[^ء-ي]/g, ""), jp = f.p.pre.some(p => p.k === "jarr"), jw = /الجار والمجرور|^(?:و\s?)?جار ومجرور|(?:^|[،—]\s*)(?:و\s?)?(?:\S+ )?جار ومجرور/.test(whole);
+    const jw = /الجار والمجرور|^(?:و\s?)?جار ومجرور|(?:^|[،—]\s*)(?:و\s?)?(?:\S+ )?جار ومجرور/.test(whole);
+    // «لِمَعْنَى: الْجَارُّ وَالْمَجْرُورُ خَبَرٌ»: the line calls the whole word a jarr phrase and does not part its letter: it is parted here
+    if (jw && !f.verb && !k && !f.p.pre.some(p => p.k === "jarr") && /^(?:[لب]\u0650|ك\u064E)(?!ل\u0652|ل\u0651)/.test(f.h) && this.S(f.h).length > 3 && (this.seen("kasra", f.stem) || /مجرور[^،]*مقدر/.test(whole))) { f.p.pre.push({ ar: f.h.slice(0, 2), k: "jarr" }); f.h = f.p.host = f.h.slice(2); f.stem = f.stem.slice(2); k = "jarr"; by = "line"; }
+    const bare0 = this.S(f.h).replace(/[^ء-ي]/g, ""), jp = f.p.pre.some(p => p.k === "jarr");
     // «مِنْهُ، عَلَيْهِ»: a jarr letter and its pronoun written as one word
     const pp = !f.verb && bare0.match(/^(من|عن|في|علي|إلي|الي|ل|ب)(ه|ها|هما|هم|هن|ك|كما|كم|كن|نا|ي)$/); if (pp && (jw || jp || /حرف جر|جار/.test(whole) || (!k && !r.sign && f.role)) && !(pp[1] === "من" && pp[2] === "ي" && !/ّ/.test(f.h))) { let i = 0, n = 0; const h = f.h; while (i < h.length && n < pp[1].length) { if (/[ء-ي]/.test(h[i])) n++; i++; } while (/[\u064B-\u0652]/.test(h[i] || "")) i++;
       f.p.pre.push({ ar: this.PREP[pp[1]], k: "jarr" }); f.p.host = f.h = f.stem = h.slice(i); f.p.enc = ""; f.cls = "jpron"; f.kase = "jarr"; f.by = "line"; if (f.role && f.role !== "majrur") f.seat = f.role; f.role = ""; return f; }
