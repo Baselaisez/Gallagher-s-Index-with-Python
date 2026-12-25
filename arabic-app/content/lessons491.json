@@ -1,0 +1,918 @@
+{
+ "v": 1,
+ "review": "pending-scholarly-review",
+ "note": "Our own sittings and our own words (v491-EMB): the ORDER of the rows and their names follow our notes content/grammar/emsile-00 to -07 and -18. Nothing here is the text of the Emsile or of the Binâ. Every sentence is a reference {st, ch, sen, from, to} (token places, both ends in); every verb form is {root, bab, cell} with `s`, the form as it is written, and `end` for the tanwin the engine leaves open («un» ٌ, «an» ًا); {p} is one of the small words before or between. tools/lessons491.py --check reads all of it; tests in qissa_core/tests/test_lessons491.py.",
+ "before": ["al-asad-wa-al-far"],
+ "units": [
+  {
+   "id": "emsile",
+   "tr": "Emsile sırasına göre",
+   "en": "In the order of the Emsile",
+   "sittings": [
+    {
+     "id": "e1",
+     "tr": "Üç harf, üç kelime",
+     "en": "Three letters, three words",
+     "min": 4,
+     "tale": {"st": "al-ghurab-wa-jaruh", "ch": 1, "from": "s1", "to": "s8"},
+     "rule": {
+      "tr": "Üç kelimede aynı üç harf var: ن ص ر. Kalıp değişince mânâ değişir: نَصَرَ yardım etti, نَاصِرٌ yardım eden, مَنْصُورٌ yardım edilen.",
+      "en": "Three words share three letters: ن ص ر. The pattern changes the meaning: نَصَرَ he helped, نَاصِرٌ one who helps, مَنْصُورٌ one who is helped.",
+      "ar": [
+       {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "cover": true,
+       "tr": "Aynı kalıp, başka harfler: فَتَحَ açtı, فَاتِحٌ açan, مَفْتُوحٌ açılan. Kapat ve söyle.",
+       "en": "Same patterns, other letters: فَتَحَ he opened, فَاتِحٌ one who opens, مَفْتُوحٌ opened. Cover and say."
+      },
+      {
+       "ar": [
+        {"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"},
+        {"root": "س م ع", "bab": 4, "cell": "fail", "end": "un", "s": "سَامِعٌ"},
+        {"root": "س م ع", "bab": 4, "cell": "maful", "end": "un", "s": "مَسْمُوعٌ"}
+       ],
+       "gap": 2,
+       "tr": "سَمِعَ işitti, سَامِعٌ işiten. İşitilen nasıl denir? Önce söyle, sonra aç.",
+       "en": "سَمِعَ he heard, سَامِعٌ one who hears. How do you say «heard», the thing that is heard? Say it first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım eden»?", "en": "Which one is «one who helps»?"},
+       "want": {"cell": "fail"},
+       "opts": [
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}
+       ],
+       "right": 1,
+       "hint": {"tr": "İlk harften sonra uzun «â» sesini ara.", "en": "Look for the long «ā» after the first letter."},
+       "tell": {"tr": "نَاصِرٌ. İlk harften sonra elif var: işi yapan.", "en": "نَاصِرٌ. An alif follows the first letter: the one who does it."}
+      },
+      {
+       "k": "who",
+       "ask": {"tr": "Bu cümlede مَنْصُورٌ kim?", "en": "Who is مَنْصُورٌ in this sentence?"},
+       "ar": [{"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s5", "from": 0, "to": 2}],
+       "by": "done",
+       "opts": [
+        {"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s5", "from": 1, "to": 1, "tr": "karga", "en": "the crow"},
+        {"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s5", "from": 2, "to": 2, "tr": "komşusu", "en": "his neighbour"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Önce yapanı bul. Kalan, yapılan olabilir.", "en": "Find the doer first. The other one may be the one it is done to."},
+       "tell": {"tr": "Komşusu. Karga yardım etti, yardım komşusuna ulaştı.", "en": "His neighbour. The crow helped, and the help reached his neighbour."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "مَفْتُوحٌ ne demek?", "en": "What does مَفْتُوحٌ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}],
+       "opts": [{"tr": "açan", "en": "one who opens", "cell": "fail"}, {"tr": "açılan", "en": "opened", "cell": "maful"}],
+       "right": 1,
+       "hint": {"tr": "Başındaki مَـ sesine ve ortadaki uzun «û» sesine bak.", "en": "Look at the مَـ in front and the long «ū» in the middle."},
+       "tell": {"tr": "Açılan. مَنْصُورٌ ile aynı kalıp: iş ona yapılır.", "en": "Opened. It has the pattern of مَنْصُورٌ: the thing is done to it."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "قَطَعَ kesti demek. Hangisi «kesen»?", "en": "قَطَعَ means he cut. Which one is «one who cuts»?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "want": {"cell": "fail"},
+       "opts": [{"root": "ق ط ع", "bab": 3, "cell": "fail", "end": "un", "s": "قَاطِعٌ"}, {"root": "ق ط ع", "bab": 3, "cell": "maful", "end": "un", "s": "مَقْطُوعٌ"}],
+       "right": 0,
+       "hint": {"tr": "نَاصِرٌ gibi olanı seç.", "en": "Choose the one that sounds like نَاصِرٌ."},
+       "tell": {"tr": "قَاطِعٌ kesen, مَقْطُوعٌ kesilen.", "en": "قَاطِعٌ is one who cuts, مَقْطُوعٌ is what is cut."}
+      },
+      {
+       "k": "who",
+       "ask": {"tr": "Aslan ile Fare’den: ipi kim kesti? İşte o, aslana نَاصِرٌ oldu.", "en": "From The Lion and the Mouse: who cut the rope? That one was نَاصِرٌ to the lion."},
+       "ar": [{"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 0, "to": 2}],
+       "by": "doer",
+       "opts": [
+        {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 1, "to": 1, "tr": "fare", "en": "the mouse"},
+        {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 5, "to": 5, "tr": "aslan", "en": "the lion"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Fiilden hemen sonra gelen kelimeye bak.", "en": "Look at the word right after the verb."},
+       "tell": {"tr": "Fare. İpi o kesti, aslana o yardım etti.", "en": "The mouse. It cut the rope, so it helped the lion."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur: «O yardım eden, şu da yardım edilen.»", "en": "Fill the gap: «He is a helper, and that one is helped.»"},
+       "ar": [{"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s6", "from": 0, "to": 3}],
+       "gap": 1,
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}, {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"}],
+       "right": 1,
+       "hint": {"tr": "Boş yer «yardım eden» demeli.", "en": "The gap must say «one who helps»."},
+       "tell": {"tr": "هُوَ نَاصِرٌ: o, yardım eden.", "en": "هُوَ نَاصِرٌ: he is the one who helps."}
+      }
+     ],
+     "recall": [],
+     "terms": [
+      {"ar": "اسْمُ الْفَاعِلِ", "tr": "ism-i fâil: yapan", "en": "the doer noun (ism al-fāʿil)"},
+      {"ar": "اسْمُ الْمَفْعُولِ", "tr": "ism-i mef’ûl: yapılan", "en": "the done-to noun (ism al-mafʿūl)"}
+     ],
+     "hook": {"tr": "Yarın karga bir ağa düşer. Bu defa kim yardım edecek?", "en": "Tomorrow the crow falls into a net. Who will help this time?"},
+     "say": {"tr": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Sonra her birinin mânâsını söyle.", "en": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Then say what each one means."}
+    },
+    {
+     "id": "e2",
+     "tr": "Beş kelime bir nefeste",
+     "en": "Five words in one breath",
+     "min": 4,
+     "tale": {"st": "al-ghurab-wa-jaruh", "ch": 2, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "İki kelime daha: يَنْصُرُ yardım eder; başına يَـ geldi. نَصْرًا yardım etmek; zamanı da yapanı da söylemez. Beşi hep aynı sırayla okunur.",
+      "en": "Two more words: يَنْصُرُ he helps, with يَـ in front. نَصْرًا helping: no time, no doer. The five always keep one order.",
+      "ar": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"}]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}
+       ],
+       "cover": true,
+       "tr": "Üç kere oku. Sonra kapat ve söyle. فَهُوَ «işte o», وَذَاكَ «şu da» demek; okuyuşun parçasıdır.",
+       "en": "Read it three times. Then cover and say it. فَهُوَ is «so he is», وَذَاكَ «and that one is»."
+      },
+      {
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "gap": 6,
+       "tr": "Aynı sıra, başka harfler. Son kelimeyi önce söyle, sonra aç.",
+       "en": "The same order, other letters. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "who",
+       "ask": {"tr": "Karga serçeyle konuşuyor. Bugün نَاصِرٌ kim?", "en": "The crow speaks to the sparrow. Who is نَاصِرٌ today?"},
+       "ar": [{"st": "al-ghurab-wa-jaruh", "ch": 2, "sen": "s4", "from": 0, "to": 7}],
+       "by": "told",
+       "opts": [
+        {"st": "al-ghurab-wa-jaruh", "ch": 2, "sen": "s4", "from": 1, "to": 1, "tr": "karga", "en": "the crow"},
+        {"st": "al-ghurab-wa-jaruh", "ch": 2, "sen": "s4", "from": 2, "to": 2, "tr": "serçe", "en": "the sparrow"},
+        {"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s7", "from": 1, "to": 1, "tr": "kedi", "en": "the cat"}
+       ],
+       "right": 1,
+       "hint": {"tr": "أَنْتَ «sen» demek. Karga kime söylüyor?", "en": "أَنْتَ means «you». To whom does the crow say it?"},
+       "tell": {"tr": "Serçe. Dün yardım edilen oydu; bugün yardım eden o.", "en": "The sparrow. Yesterday it was helped; today it is the helper."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım eder»?", "en": "Which one is «he helps»?"},
+       "want": {"cell": "mudari"},
+       "opts": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}
+       ],
+       "right": 2,
+       "hint": {"tr": "Başında يَـ olanı ara.", "en": "Look for the one with يَـ in front."},
+       "tell": {"tr": "يَنْصُرُ yardım eder. نَصَرَ yardım etti: iş bitmiş.", "en": "يَنْصُرُ he helps. نَصَرَ he helped: it is over."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصْرًا ne demek?", "en": "What does نَصْرًا mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"}],
+       "opts": [
+        {"tr": "yardım etmek", "en": "helping", "cell": "masdar"},
+        {"tr": "yardım etti", "en": "he helped", "cell": "mazi"},
+        {"tr": "yardım eden", "en": "one who helps", "cell": "fail"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Bu kelime kimin yaptığını söylemez.", "en": "This word does not say who does it."},
+       "tell": {
+        "tr": "Yardım etmek. Bu kelime kuralla kurulmaz; her fiilde işitilir ve öğrenilir.",
+        "en": "Helping. This word is not built by rule; you hear it and learn it with each verb."
+       }
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}
+       ],
+       "hint": {"tr": "Önce biten iş, sonra يَـ ile başlayan.", "en": "First the finished act, then the one that starts with يَـ."},
+       "tell": {"tr": "Sıra: geçmiş, şimdi, iş, yapan, yapılan.", "en": "The order: past, present, the act, the doer, the done-to."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur: «açtı, açar, açmak; işte o … , şu da açılan.»", "en": "Fill the gap: «he opened, he opens, opening; so he is … , and that one is opened.»"},
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "gap": 4,
+       "want": {"cell": "fail"},
+       "opts": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "right": 1,
+       "hint": {"tr": "فَهُوَ sözünden sonra yapan gelir.", "en": "After فَهُوَ comes the doer."},
+       "tell": {"tr": "فَاتِحٌ: açan. نَاصِرٌ ile aynı kalıp.", "en": "فَاتِحٌ: one who opens. It has the pattern of نَاصِرٌ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "قَطَعَ kesti demek. Hangisi «kesilen»?", "en": "قَطَعَ means he cut. Which one is «cut», the thing that is cut?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "want": {"cell": "maful"},
+       "opts": [{"root": "ق ط ع", "bab": 3, "cell": "fail", "end": "un", "s": "قَاطِعٌ"}, {"root": "ق ط ع", "bab": 3, "cell": "maful", "end": "un", "s": "مَقْطُوعٌ"}],
+       "right": 1,
+       "hint": {"tr": "مَنْصُورٌ gibi olanı seç.", "en": "Choose the one that sounds like مَنْصُورٌ."},
+       "tell": {"tr": "مَقْطُوعٌ kesilen. قَاطِعٌ kesen.", "en": "مَقْطُوعٌ is what is cut. قَاطِعٌ is one who cuts."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım edilen»?", "en": "Which one is «one who is helped»?"},
+       "want": {"cell": "maful"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}, {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"}],
+       "right": 0,
+       "hint": {"tr": "Başında مَـ olanı ara.", "en": "Look for the one with مَـ in front."},
+       "tell": {"tr": "مَنْصُورٌ: iş ona yapılır.", "en": "مَنْصُورٌ: the thing is done to him."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "فَاتِحٌ ne demek?", "en": "What does فَاتِحٌ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"}],
+       "opts": [{"tr": "açılan", "en": "opened", "cell": "maful"}, {"tr": "açan", "en": "one who opens", "cell": "fail"}, {"tr": "açtı", "en": "he opened", "cell": "mazi"}],
+       "right": 1,
+       "hint": {"tr": "نَاصِرٌ ile aynı kalıp.", "en": "It has the pattern of نَاصِرٌ."},
+       "tell": {"tr": "Açan.", "en": "One who opens."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْمَاضِي", "tr": "fiil-i mâzî: geçmiş", "en": "the past (al-māḍī)"},
+      {"ar": "الْمُضَارِعُ", "tr": "fiil-i muzâri: şimdi ya da sonra", "en": "the present or future (al-muḍāriʿ)"},
+      {"ar": "الْمَصْدَرُ", "tr": "masdar: işin adı", "en": "the verbal noun (al-maṣdar)"}
+     ],
+     "hook": {"tr": "Yarın bir maymun kilitli bir sandık bulur. Açabilecek mi?", "en": "Tomorrow a monkey finds a locked chest. Can he open it?"},
+     "say": {"tr": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. Bir nefeste.", "en": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. In one breath."}
+    },
+    {
+     "id": "e3",
+     "tr": "Yapmadı, henüz yapmadı",
+     "en": "Did not, not yet",
+     "min": 4,
+     "tale": {"st": "al-qird-wa-al-sunduq", "ch": 1, "from": "s1", "to": "s6"},
+     "rule": {
+      "tr": "يَفْتَحُ açar. Önüne لَمْ gelince: لَمْ يَفْتَحْ açmadı. Önüne لَمَّا gelince: لَمَّا يَفْتَحْ henüz açmadı. İkisi de son harfi susturur: يَفْتَحْ.",
+      "en": "يَفْتَحُ he opens. With لَمْ: لَمْ يَفْتَحْ he did not open. With لَمَّا: لَمَّا يَفْتَحْ he has not opened yet. Both silence the last letter.",
+      "ar": [
+       {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+       {"p": "لَمْ"},
+       {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"},
+       {"p": "لَمَّا"},
+       {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"p": "لَمْ"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}, {"p": "لَمَّا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+       "cover": true,
+       "tr": "Aynı iki harf: لَمْ يَنْصُرْ yardım etmedi, لَمَّا يَنْصُرْ henüz yardım etmedi. Kapat ve söyle.",
+       "en": "The same two words: لَمْ يَنْصُرْ he did not help, لَمَّا يَنْصُرْ he has not helped yet. Cover and say."
+      },
+      {
+       "ar": [{"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}, {"p": "لَمْ"}, {"root": "ق ط ع", "bab": 3, "cell": "majzum", "s": "يَقْطَعْ"}],
+       "gap": 2,
+       "tr": "يَقْطَعُ keser. «Kesmedi» nasıl denir? Önce söyle, sonra aç.",
+       "en": "يَقْطَعُ he cuts. How do you say «he did not cut»? Say it first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «henüz açmadı»?", "en": "Which one is «he has not opened yet»?"},
+       "want": {"cell": "majzum", "p": "لَمَّا"},
+       "opts": [
+        [{"p": "لَمْ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+        [{"p": "لَمَّا"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+        [{"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}]
+       ],
+       "right": 1,
+       "hint": {"tr": "Fil bunu söyledi. Hâlâ bekleniyor.", "en": "The elephant said it. It is still expected."},
+       "tell": {"tr": "لَمَّا يَفْتَحْ: şimdiye kadar açmadı.", "en": "لَمَّا يَفْتَحْ: up to now he has not opened."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
+       "ar": [{"p": "لَمْ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 0,
+       "hint": {"tr": "Kelimenin sonuna bak: ses var mı?", "en": "Look at the end of the word: is there a vowel?"},
+       "tell": {"tr": "Sükûn. لَمْ son harfi susturur.", "en": "A sukun. لَمْ silences the last letter."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "لَمْ يَنْصُرْ ne demek?", "en": "What does لَمْ يَنْصُرْ mean?"},
+       "ar": [{"p": "لَمْ"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+       "opts": [
+        {"tr": "henüz yardım etmedi", "en": "he has not helped yet", "cell": "majzum", "p": "لَمَّا"},
+        {"tr": "yardım etmedi", "en": "he did not help", "cell": "majzum", "p": "لَمْ"},
+        {"tr": "yardım eder", "en": "he helps", "cell": "mudari"}
+       ],
+       "right": 1,
+       "hint": {"tr": "لَمْ geçmişi anlatır.", "en": "لَمْ speaks of the past."},
+       "tell": {"tr": "Yardım etmedi.", "en": "He did not help."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Fil ne dedi? Boş yeri doldur.", "en": "What did the elephant say? Fill the gap."},
+       "ar": [{"st": "al-qird-wa-al-sunduq", "ch": 1, "sen": "s5", "from": 0, "to": 3}],
+       "gap": 3,
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+       "right": 1,
+       "hint": {"tr": "لَمَّا son harfi susturur.", "en": "لَمَّا silences the last letter."},
+       "tell": {"tr": "لَمَّا يَفْتَحْ: son harf susar.", "en": "لَمَّا يَفْتَحْ: the last letter is silent."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "يَضْرِبُ vurur demek. Hangisi «vurmadı»?", "en": "يَضْرِبُ means he hits. Which one is «he did not hit»?"},
+       "base": [{"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+       "want": {"cell": "majzum", "p": "لَمْ"},
+       "opts": [[{"p": "لَمْ"}, {"root": "ض ر ب", "bab": 2, "cell": "majzum", "s": "يَضْرِبْ"}], [{"p": "لَمَّا"}, {"root": "ض ر ب", "bab": 2, "cell": "majzum", "s": "يَضْرِبْ"}]],
+       "right": 0,
+       "hint": {"tr": "Geçmişte olmadı, bitti: hangi kelime bunu söyler?", "en": "It did not happen, and that is all: which word says so?"},
+       "tell": {"tr": "لَمْ يَضْرِبْ vurmadı. لَمَّا يَضْرِبْ henüz vurmadı.", "en": "لَمْ يَضْرِبْ he did not hit. لَمَّا يَضْرِبْ he has not hit yet."}
+      },
+      {
+       "k": "who",
+       "ask": {"tr": "Sandığa kim vurdu?", "en": "Who hit the chest?"},
+       "ar": [{"st": "al-qird-wa-al-sunduq", "ch": 1, "sen": "s2", "from": 0, "to": 3}],
+       "by": "doer",
+       "opts": [
+        {"st": "al-qird-wa-al-sunduq", "ch": 1, "sen": "s5", "from": 1, "to": 1, "tr": "fil", "en": "the elephant"},
+        {"st": "al-qird-wa-al-sunduq", "ch": 1, "sen": "s2", "from": 1, "to": 1, "tr": "maymun", "en": "the monkey"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Fiilden hemen sonra gelen kelimeye bak.", "en": "Look at the word right after the verb."},
+       "tell": {"tr": "Maymun. Vurdu, ama hiçbir şey açmadı.", "en": "The monkey. He hit it, but he opened nothing."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım etmek»?", "en": "Which one is «helping»?"},
+       "want": {"cell": "masdar"},
+       "opts": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Bu kelime kimin yaptığını söylemez.", "en": "This word does not say who does it."},
+       "tell": {"tr": "نَصْرًا: işin adı.", "en": "نَصْرًا: the name of the act."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "يَنْصُرُ ne demek?", "en": "What does يَنْصُرُ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+       "opts": [{"tr": "yardım eder", "en": "he helps", "cell": "mudari"}, {"tr": "yardım etti", "en": "he helped", "cell": "mazi"}],
+       "right": 0,
+       "hint": {"tr": "Başında يَـ var.", "en": "It has يَـ in front."},
+       "tell": {"tr": "Yardım eder.", "en": "He helps."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْجَحْدُ الْمُطْلَقُ", "tr": "cahd-ı mutlak: لَمْ ile olan", "en": "the plain denial, with لَمْ"},
+      {"ar": "الْجَحْدُ الْمُسْتَغْرَقُ", "tr": "cahd-ı müstağrak: لَمَّا ile olan", "en": "the denial up to now, with لَمَّا"},
+      {"ar": "الْجَزْمُ", "tr": "cezm: son harfin susması", "en": "jazm: the silent last letter"}
+     ],
+     "hook": {"tr": "Maymun sandığın üstünde oturuyor. Yarın bir fare gelir; elinde ne var?", "en": "The monkey sits on the chest. Tomorrow a mouse comes; what is in its hand?"},
+     "say": {"tr": "لَمْ يَفْتَحْ، لَمَّا يَفْتَحْ. Sonra ikisinin mânâsını söyle.", "en": "لَمْ يَفْتَحْ، لَمَّا يَفْتَحْ. Then say what each one means."}
+    },
+    {
+     "id": "e4",
+     "tr": "Son harfe bak",
+     "en": "Watch the last letter",
+     "min": 4,
+     "tale": {"st": "al-qird-wa-al-sunduq", "ch": 2, "from": "s1", "to": "s9"},
+     "rule": {
+      "tr": "مَا يَفْتَحُ açmıyor. لَا يَفْتَحُ açmaz, açmayacak. İkisi son harfe dokunmaz: ötre kalır. لَنْ يَفْتَحَ asla açmayacak: لَنْ son harfe üstün verir.",
+      "en": "مَا يَفْتَحُ he is not opening. لَا يَفْتَحُ he will not open. Both leave the last letter alone: its damma stays. لَنْ يَفْتَحَ he will never open: لَنْ gives it a fatha.",
+      "ar": [
+       {"p": "مَا"},
+       {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+       {"p": "لَا"},
+       {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+       {"p": "لَنْ"},
+       {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"p": "مَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"p": "لَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"p": "لَنْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}
+       ],
+       "cover": true,
+       "tr": "Şimdi yardımla: مَا يَنْصُرُ، لَا يَنْصُرُ، لَنْ يَنْصُرَ. Kapat, üçünü söyle.",
+       "en": "Now with helping: مَا يَنْصُرُ، لَا يَنْصُرُ، لَنْ يَنْصُرَ. Cover, say all three."
+      },
+      {
+       "ar": [{"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}, {"p": "لَنْ"}, {"root": "ق ط ع", "bab": 3, "cell": "mansub", "s": "يَقْطَعَ"}],
+       "gap": 2,
+       "tr": "يَقْطَعُ keser. «Asla kesmeyecek» nasıl denir? Önce söyle, sonra aç.",
+       "en": "يَقْطَعُ he cuts. How do you say «he will never cut»? Say it first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "end",
+       "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
+       "ar": [{"p": "لَنْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 2,
+       "hint": {"tr": "Önündeki küçük kelimeye bak.", "en": "Look at the small word in front."},
+       "tell": {"tr": "Üstün. Onu لَنْ verdi.", "en": "A fatha. لَنْ gave it."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Tavşan ne dedi? Boş yeri doldur.", "en": "What did the rabbit say? Fill the gap."},
+       "ar": [{"st": "al-qird-wa-al-sunduq", "ch": 2, "sen": "s3", "from": 0, "to": 4}],
+       "gap": 3,
+       "opts": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}
+       ],
+       "right": 2,
+       "hint": {"tr": "لَنْ son harfe üstün verir.", "en": "لَنْ gives the last letter a fatha."},
+       "tell": {"tr": "لَنْ يَفْتَحَ: asla açmayacak.", "en": "لَنْ يَفْتَحَ: he will never open."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «açmıyor»? Şu anda.", "en": "Which one is «he is not opening», right now?"},
+       "want": {"cell": "mudari", "p": "مَا"},
+       "opts": [
+        [{"p": "مَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+        [{"p": "لَنْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}],
+        [{"p": "لَمْ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}]
+       ],
+       "right": 0,
+       "hint": {"tr": "Tavşan bunu maymun otururken söyledi.", "en": "The rabbit said it while the monkey was sitting."},
+       "tell": {"tr": "مَا يَفْتَحُ: şu anda açmıyor.", "en": "مَا يَفْتَحُ: he is not opening now."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "لَنْ يَنْصُرَ ne demek?", "en": "What does لَنْ يَنْصُرَ mean?"},
+       "ar": [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
+       "opts": [
+        {"tr": "yardım etmedi", "en": "he did not help", "cell": "majzum", "p": "لَمْ"},
+        {"tr": "henüz yardım etmedi", "en": "he has not helped yet", "cell": "majzum", "p": "لَمَّا"},
+        {"tr": "asla yardım etmeyecek", "en": "he will never help", "cell": "mansub", "p": "لَنْ"}
+       ],
+       "right": 2,
+       "hint": {"tr": "لَنْ gelecek için kesin konuşur.", "en": "لَنْ speaks firmly about the future."},
+       "tell": {"tr": "Asla yardım etmeyecek.", "en": "He will never help."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
+       "ar": [{"p": "مَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 1,
+       "hint": {"tr": "مَا son harfe dokunur mu?", "en": "Does مَا touch the last letter?"},
+       "tell": {"tr": "Ötre. مَا son harfe dokunmaz.", "en": "A damma. مَا leaves the last letter alone."}
+      },
+      {
+       "k": "who",
+       "ask": {"tr": "Sandığı kim açtı? İşte o فَاتِحٌ.", "en": "Who opened the chest? That one is فَاتِحٌ."},
+       "ar": [{"st": "al-qird-wa-al-sunduq", "ch": 2, "sen": "s5", "from": 0, "to": 3}],
+       "by": "doer",
+       "opts": [
+        {"st": "al-qird-wa-al-sunduq", "ch": 2, "sen": "s8", "from": 1, "to": 1, "tr": "maymun", "en": "the monkey"},
+        {"st": "al-qird-wa-al-sunduq", "ch": 2, "sen": "s5", "from": 1, "to": 1, "tr": "fare", "en": "the mouse"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Fiilden hemen sonra gelen kelimeye bak.", "en": "Look at the word right after the verb."},
+       "tell": {"tr": "Fare. Taşla değil, anahtarla açtı.", "en": "The mouse. Not with a stone but with the key."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «açmadı»?", "en": "Which one is «he did not open»?"},
+       "want": {"cell": "majzum", "p": "لَمْ"},
+       "opts": [[{"p": "لَمْ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}], [{"p": "لَمَّا"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}]],
+       "right": 0,
+       "hint": {"tr": "Son harfi susar, ama «henüz» demez.", "en": "Its last letter is silent, but it does not say «yet»."},
+       "tell": {"tr": "لَمْ يَفْتَحْ: açmadı.", "en": "لَمْ يَفْتَحْ: he did not open."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
+       "ar": [{"p": "لَمَّا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 0,
+       "hint": {"tr": "لَمَّا ne yapıyordu?", "en": "What did لَمَّا do?"},
+       "tell": {"tr": "Sükûn. لَمَّا da son harfi susturur.", "en": "A sukun. لَمَّا silences the last letter too."}
+      }
+     ],
+     "terms": [
+      {"ar": "نَفْيُ الْحَالِ", "tr": "nefy-i hâl: مَا ile, şimdi", "en": "denying the present, with مَا"},
+      {"ar": "نَفْيُ الِاسْتِقْبَالِ", "tr": "nefy-i istikbâl: لَا ile, sonra", "en": "denying the future, with لَا"},
+      {"ar": "تَأْكِيدُ نَفْيِ الِاسْتِقْبَالِ", "tr": "te’kîd-i nefy-i istikbâl: لَنْ ile, kesin", "en": "denying the future firmly, with لَنْ"}
+     ],
+     "hook": {"tr": "Yarın on kelimenin hepsi bir arada.", "en": "Tomorrow all ten words stand together."},
+     "say": {"tr": "مَا يَفْتَحُ، لَا يَفْتَحُ، لَنْ يَفْتَحَ. Her birinde son harfi göster.", "en": "مَا يَفْتَحُ، لَا يَفْتَحُ، لَنْ يَفْتَحَ. Point to the last letter in each."}
+    },
+    {
+     "id": "e5",
+     "tr": "On kelime bir arada",
+     "en": "The ten words together",
+     "min": 4,
+     "tale": {"st": "al-qird-wa-al-sunduq", "ch": 2, "from": "s1", "to": "s3"},
+     "rule": {
+      "tr": "Bugün yeni kelime yok. On kelime hep bu sırayla okunur: önce beş kelime, sonra beş olumsuz söz.",
+      "en": "Nothing new today. The ten words are always read in this order: first the five words, then the five denials.",
+      "ar": [
+       {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+       {"p": "فَهُوَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+       {"p": "وَذَاكَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"},
+       {"p": "لَمْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+       {"p": "لَمَّا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+       {"p": "مَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"p": "لَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"p": "لَنْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"},
+        {"p": "لَمْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+        {"p": "لَمَّا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+        {"p": "مَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"p": "لَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"p": "لَنْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}
+       ],
+       "cover": true,
+       "tr": "Üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times. Then cover it and say it."
+      },
+      {
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"},
+        {"p": "لَمْ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"},
+        {"p": "لَمَّا"},
+        {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"},
+        {"p": "مَا"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"p": "لَا"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"p": "لَنْ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}
+       ],
+       "gap": 16,
+       "tr": "Şimdi ف ت ح ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with ف ت ح. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        [{"p": "لَمْ"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        [{"p": "لَمَّا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        [{"p": "مَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}]
+       ],
+       "hint": {"tr": "Önce لَمْ, en sonda لَنْ.", "en": "First لَمْ, last of all لَنْ."},
+       "tell": {"tr": "Sıra: لَمْ، لَمَّا، مَا، لَا، لَنْ.", "en": "The order: لَمْ، لَمَّا، مَا، لَا، لَنْ."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "وَذَاكَ sözünden sonra ne gelir?", "en": "What comes after وَذَاكَ?"},
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "gap": 6,
+       "want": {"cell": "maful"},
+       "opts": [
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Şu da: yapan mı, yapılan mı?", "en": "And that one: the doer or the done-to?"},
+       "tell": {"tr": "مَفْتُوحٌ: açılan.", "en": "مَفْتُوحٌ: what is opened."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "قَطَعَ kesti demek. Hangisi «kesmedi»?", "en": "قَطَعَ means he cut. Which one is «he did not cut»?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "want": {"cell": "majzum", "p": "لَمْ"},
+       "opts": [
+        [{"p": "لَنْ"}, {"root": "ق ط ع", "bab": 3, "cell": "mansub", "s": "يَقْطَعَ"}],
+        [{"p": "مَا"}, {"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}],
+        [{"p": "لَمْ"}, {"root": "ق ط ع", "bab": 3, "cell": "majzum", "s": "يَقْطَعْ"}]
+       ],
+       "right": 2,
+       "hint": {"tr": "Geçmişte olmadı: son harf susar.", "en": "It did not happen: the last letter is silent."},
+       "tell": {"tr": "لَمْ يَقْطَعْ: kesmedi.", "en": "لَمْ يَقْطَعْ: he did not cut."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
+       "ar": [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 1,
+       "hint": {"tr": "Önündeki küçük kelimeye bak.", "en": "Look at the small word in front."},
+       "tell": {"tr": "Ötre. لَا son harfe dokunmaz.", "en": "A damma. لَا leaves the last letter alone."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "مَقْطُوعٌ ne demek?", "en": "What does مَقْطُوعٌ mean?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "ar": [{"root": "ق ط ع", "bab": 3, "cell": "maful", "end": "un", "s": "مَقْطُوعٌ"}],
+       "opts": [{"tr": "kesen", "en": "one who cuts", "cell": "fail"}, {"tr": "kesilen", "en": "cut", "cell": "maful"}, {"tr": "keser", "en": "he cuts", "cell": "mudari"}],
+       "right": 1,
+       "hint": {"tr": "مَنْصُورٌ ile aynı kalıp.", "en": "It has the pattern of مَنْصُورٌ."},
+       "tell": {"tr": "Kesilen.", "en": "What is cut."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "ضَرَبَ vurdu demek. Hangisi «vuran»?", "en": "ضَرَبَ means he hit. Which one is «one who hits»?"},
+       "base": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}],
+       "want": {"cell": "fail"},
+       "opts": [
+        {"root": "ض ر ب", "bab": 2, "cell": "fail", "end": "un", "s": "ضَارِبٌ"},
+        {"root": "ض ر ب", "bab": 2, "cell": "maful", "end": "un", "s": "مَضْرُوبٌ"},
+        {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}
+       ],
+       "right": 0,
+       "hint": {"tr": "İlk harften sonra uzun «â» sesini ara.", "en": "Look for the long «ā» after the first letter."},
+       "tell": {"tr": "ضَارِبٌ: vuran.", "en": "ضَارِبٌ: one who hits."}
+      }
+     ],
+     "table": {
+      "root": "ف ت ح",
+      "bab": 3,
+      "rows": [
+       {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+       {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+       {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"},
+       [{"p": "لَمْ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+       [{"p": "لَمَّا"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+       [{"p": "مَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+       [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+       [{"p": "لَنْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}]
+      ],
+      "stage": 1,
+      "tr": "Sekiz yeri doldur.",
+      "en": "Fill the eight places."
+     },
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "لَا يَفْتَحُ ne demek?", "en": "What does لَا يَفْتَحُ mean?"},
+       "ar": [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+       "opts": [{"tr": "açmaz, açmayacak", "en": "he will not open", "cell": "mudari", "p": "لَا"}, {"tr": "açmadı", "en": "he did not open", "cell": "majzum", "p": "لَمْ"}],
+       "right": 0,
+       "hint": {"tr": "Fil bunu yarın için söyledi.", "en": "The elephant said it about tomorrow."},
+       "tell": {"tr": "Açmaz, açmayacak.", "en": "He will not open."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
+       "ar": [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 2,
+       "hint": {"tr": "لَنْ ne veriyordu?", "en": "What did لَنْ give?"},
+       "tell": {"tr": "Üstün.", "en": "A fatha."}
+      }
+     ],
+     "terms": [
+      {
+       "ar": "الْأَمْثِلَةُ الْمُخْتَلِفَةُ",
+       "tr": "Emsile-i Muhtelife: bir fiilin ayrı ayrı şekilleri. Bu on kelime onun ilk on satırının sırasıdır.",
+       "en": "the varied examples: one verb in its different forms. These ten follow the order of its first ten rows."
+      }
+     ],
+     "hook": {"tr": "Sırada başka bir soru var: neden يَنْصُرُ, ama يَفْتَحُ?", "en": "Next comes another question: why يَنْصُرُ, but يَفْتَحُ?"},
+     "say": {"tr": "On kelimeyi نَصَرَ ile baştan sona söyle.", "en": "Say the ten words with نَصَرَ from start to end."}
+    }
+   ]
+  },
+  {
+   "id": "bina",
+   "tr": "Medresenin 35 bâb cetveline göre",
+   "en": "By the madrasa’s table of 35 babs",
+   "sittings": [
+    {
+     "id": "b1",
+     "tr": "Üç fiil, üç orta hareke",
+     "en": "Three verbs, three middle vowels",
+     "min": 4,
+     "tale": {"st": "al-qird-wa-al-sunduq", "ch": 1, "from": "s1", "to": "s4"},
+     "rule": {
+      "tr": "Ortadaki harfe bak. Geçmişte üçünde de üstün var. Sonra ayrılırlar: يَنْصُرُ ötre, يَضْرِبُ esre, يَفْتَحُ üstün. Her çift bir kapıdır; kitaplar ona bâb der.",
+      "en": "Look at the middle letter. In the past all three have a fatha. Then they part: يَنْصُرُ damma, يَضْرِبُ kasra, يَفْتَحُ fatha. Each pair is a door; the books call it a bab.",
+      "ar": [
+       {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"},
+       {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"},
+       {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+       {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}, {"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}],
+       "cover": true,
+       "tr": "قَطَعَ يَقْطَعُ: ortada üstün, yine üstün. فَتَحَ يَفْتَحُ kapısı.",
+       "en": "قَطَعَ يَقْطَعُ: fatha, then fatha. The door of فَتَحَ يَفْتَحُ."
+      },
+      {
+       "ar": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+       "gap": 1,
+       "tr": "ضَرَبَ vurdu. «Vurur» nasıl denir? Orta harfe dikkat et.",
+       "en": "ضَرَبَ he hit. How do you say «he hits»? Mind the middle letter."
+      }
+     ],
+     "qs": [
+      {
+       "k": "door",
+       "ask": {"tr": "Bu fiil hangisinin kapısında?", "en": "Whose door does this verb share?"},
+       "ar": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}, {"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}],
+       "opts": [
+        [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+        [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}]
+       ],
+       "right": 2,
+       "hint": {"tr": "يَقْطَعُ: orta harfin harekesini söyle.", "en": "يَقْطَعُ: say the vowel of the middle letter."},
+       "tell": {"tr": "فَتَحَ يَفْتَحُ kapısı: üstün, üstün.", "en": "The door of فَتَحَ يَفْتَحُ: fatha, fatha."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «vurur»?", "en": "Which one is «he hits»?"},
+       "want": {"cell": "mudari"},
+       "opts": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+       "right": 1,
+       "hint": {"tr": "Harfleri ض ر ب olanı ara, başında يَـ olsun.", "en": "Look for the letters ض ر ب, with يَـ in front."},
+       "tell": {"tr": "يَضْرِبُ: ortada esre.", "en": "يَضْرِبُ: a kasra in the middle."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur.", "en": "Fill the gap."},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+       "gap": 1,
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+       "right": 0,
+       "hint": {"tr": "Bu fiilin geniş zamanında orta harf ötrelidir.", "en": "In the present of this verb the middle letter has a damma."},
+       "tell": {"tr": "نَصَرَ يَنْصُرُ: üstün, sonra ötre.", "en": "نَصَرَ يَنْصُرُ: fatha, then damma."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur.", "en": "Fill the gap."},
+       "ar": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+       "gap": 1,
+       "opts": [{"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+       "right": 1,
+       "hint": {"tr": "Maymun sandığa ne yaptı? Orta harfte esre var.", "en": "What did the monkey do to the chest? The middle letter has a kasra."},
+       "tell": {"tr": "ضَرَبَ يَضْرِبُ: üstün, sonra esre.", "en": "ضَرَبَ يَضْرِبُ: fatha, then kasra."}
+      },
+      {
+       "k": "door",
+       "ask": {"tr": "Bu fiil hangisinin kapısında?", "en": "Whose door does this verb share?"},
+       "ar": [{"root": "ن ظ ر", "bab": 1, "cell": "mazi", "s": "نَظَرَ"}, {"root": "ن ظ ر", "bab": 1, "cell": "mudari", "s": "يَنْظُرُ"}],
+       "opts": [
+        [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+        [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}]
+       ],
+       "right": 0,
+       "hint": {"tr": "يَنْظُرُ: orta harfi yüksek sesle söyle.", "en": "يَنْظُرُ: say the middle letter aloud."},
+       "tell": {"tr": "نَصَرَ يَنْصُرُ kapısı: üstün, ötre.", "en": "The door of نَصَرَ يَنْصُرُ: fatha, damma."}
+      },
+      {
+       "k": "door",
+       "ask": {"tr": "Serçe ağaca kondu: جَلَسَ. Bu fiil hangisinin kapısında?", "en": "The sparrow sat on the tree: جَلَسَ. Whose door does this verb share?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "mazi", "s": "جَلَسَ"}, {"root": "ج ل س", "bab": 2, "cell": "mudari", "s": "يَجْلِسُ"}],
+       "opts": [
+        [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
+        [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}]
+       ],
+       "right": 1,
+       "hint": {"tr": "يَجْلِسُ: orta harfin harekesini söyle.", "en": "يَجْلِسُ: say the vowel of the middle letter."},
+       "tell": {"tr": "ضَرَبَ يَضْرِبُ kapısı: üstün, esre.", "en": "The door of ضَرَبَ يَضْرِبُ: fatha, kasra."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur: «asla yardım etmeyecek».", "en": "Fill the gap: «he will never help»."},
+       "ar": [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
+       "gap": 1,
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
+       "right": 1,
+       "hint": {"tr": "Son harfe üstün gelir.", "en": "The last letter takes a fatha."},
+       "tell": {"tr": "لَنْ يَنْصُرَ.", "en": "لَنْ يَنْصُرَ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «açılan»?", "en": "Which one is «opened», what is opened?"},
+       "want": {"cell": "maful"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}, {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"}],
+       "right": 0,
+       "hint": {"tr": "Başında مَـ olanı ara.", "en": "Look for the one with مَـ in front."},
+       "tell": {"tr": "مَفْتُوحٌ.", "en": "مَفْتُوحٌ."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْبَابُ الْأَوَّلُ", "tr": "birinci bâb: نَصَرَ يَنْصُرُ", "en": "the first bab: نَصَرَ يَنْصُرُ"},
+      {"ar": "الْبَابُ الثَّانِي", "tr": "ikinci bâb: ضَرَبَ يَضْرِبُ", "en": "the second bab: ضَرَبَ يَضْرِبُ"},
+      {"ar": "الْبَابُ الثَّالِثُ", "tr": "üçüncü bâb: فَتَحَ يَفْتَحُ", "en": "the third bab: فَتَحَ يَفْتَحُ"}
+     ],
+     "hook": {
+      "tr": "Bir fiilin kapısı kuralla bilinmez, işitilir. Yarın bir masalda yeni bir fiil duyarsan kapısını sor.",
+      "en": "A verb’s door is not known by rule; it is heard. If you meet a new verb in a tale tomorrow, ask for its door."
+     },
+     "say": {
+      "tr": "نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ. Sonra orta harfleri söyle.",
+      "en": "نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ. Then say the middle letters."
+     }
+    }
+   ]
+  }
+ ]
+}

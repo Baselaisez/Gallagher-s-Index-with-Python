@@ -24087,6 +24087,18 @@ Open nouns whose right office is first or offered, and how often a new offer is 
 - After a change in `ft_web.js` or `harekele_worker.js`: `python3 tools/ml/web/pack_web.py worker`. A new net: `pack_web.py net --trial DIR --was` (`--was` only after a release: it must name the files the last release shipped). Then `--check`.
 - The worker against Python, 418 rows, 6,732 words: vowelled forms 0 differ; offices 8 differ, all below .5; 27 words fall on the other side of .9 (rounding of the int8 kernels). So the office figures are read in the browser (`worker_run.js --raw`).
 
+## v491-EMB — two small tales and the first Emsile and Binâ sittings (2026-12-25)
+
+Our own text, all of it marked `pending-scholarly-review`: the ORDER and the names follow our notes emsile-00 to -07 and -18; nothing is the text of the Emsile or of the Binâ, and no screen may say so.
+- **Tales** `al-ghurab-wa-jaruh` (13 sentences, 71 words) and `al-qird-wa-al-sunduq` (15, 72), level 1, written by `tools/authoring/author_emsile_tales.py` (edit the script, never the JSON). Every verb form is a cell of the Conjugator.
+  لَنْ is glossed «asla», as emsile-06 has it. On the shelf the new ids need their prefix in `LIB_SOURCES` (`al-qird-` was added). New words in the lexicon: عُصْفُور, قِطّ, مُغْلَق.
+- **`content/lessons491.json`**: E1–E5 (unit `emsile`) and B1 (unit `bina`). A sentence is `{st, ch, sen, from, to}` (both ends in), a verb form `{root, bab, cell}` with `s` (the form as written) and `end` for the tanwin the engine
+  leaves open; `{p}` is a small word (لَمْ, فَهُوَ …). Question kinds: `g2f` meaning → form, `f2g` form → meaning, `who` (`by`: doer, done, told), `fill` (`gap` = place in the line), `end` (last vowel), `door` (which bab), `order`. A worked line with `cover` or
+  `gap` is an act of the learner. E5 has `table` for the fill-in table (`{root, bab, rows, stage}`). The page does not read this file yet: the lesson machine does (v491-DRS).
+- **`tools/lessons491.py --check`** (in local_gate.sh and qissa-ci.yml) works out every right option itself from the cells and the tokens. It refuses: a wrong form, no or two right options, a form not shown before, a verse, more than 45 words before the learner acts, a missing language, a missing review mark.
+  The masdar is heard, not built: it must be the shelf dictionaries' only masdar for that verb. Tests: `qissa_core/tests/test_lessons491.py` (13). It cannot see whether a meaning or a rule is right: the hoca's.
+- `content/inventory.json` was already behind the shelf (137 stories, one changed text of al-sira-al-nabawiyya-nadwi) before this branch and was left as it was.
+
 ## v490 — the dictionaries before the guess (2026-12-24)
 
 - **The store** (`content/rules/mujam380.json`, built by `tools/mujam380.py`). A reading of the twelve books on their own pages found six serious faults of the EXTRACTION, none of the books. They are mended in the builder

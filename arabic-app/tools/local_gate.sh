@@ -19,6 +19,8 @@ echo "validated $vn packages, $vfail failed"
 [ "$vfail" -eq 0 ]
 echo "== Python unit tests (qissa_core)"
 python3 -m unittest discover -s qissa_core/tests -t .
+echo "== the first Emsile and Binâ sittings against the engine and the tales (v491-EMB: content/lessons491.json)"
+python3 tools/lessons491.py --check
 echo "== the model tools' unit tests (tools/ml/tests: no torch; the web tokenizer against Python's)"
 python3 -m unittest discover -s tools/ml/tests
 echo "== the deltas and the offline cache (v491-SPD: no browser, some seconds)"
