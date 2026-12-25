@@ -353,10 +353,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   @media (prefers-reduced-motion: no-preference) {
     .continue-card:hover { transform: translateY(-1px); }
   }
-  .continue-card .cc-lbl {
-    display: block; font-size: var(--t-xs); text-transform: uppercase;
-    letter-spacing: .06em; color: var(--accent); font-weight: 700;
-  }
+
   .continue-card .cc-title { display: block; font-family: var(--ar-font); font-size: 1.3rem; margin: .15rem 0; }
   .continue-card .cc-sub { display: block; font-size: var(--t-sm); color: var(--ink-soft); margin-bottom: .4rem; }
   .sentence.resume-target { animation: resumeflash 1.6s ease 1; }
@@ -588,7 +585,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .hoca-line { padding: .12rem 0; }
   .hoca-line b { font-family: var(--ar-font); font-size: var(--ar-sm); }
   .hoca-q { color: var(--accent); font-weight: 600; }
-  .ml-vote { color: var(--ink-soft); font-size: var(--t-xs); }
+
   /* The verdict stack. One card per word, so a phone never scrolls sideways
      to read an i'rab. The rail on the inline-start carries the certainty:
      accent when the engines settled it, lvl3 when the surface only guessed. */
@@ -2177,16 +2174,14 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .chip.aa { font-weight: 700; letter-spacing: .02em; cursor: pointer; }
   /* the continue card wears a progress RING beside its text — the same
      number as the linear bar, seen at a glance */
-  .cc-flex { display: flex; align-items: center; gap: .9rem; }
+
   .cc-main { flex: 1; min-width: 0; }
-  .cc-ring { position: relative; width: 52px; height: 52px; flex: none; }
-  .cc-ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
-  .cc-ring circle { fill: none; stroke-width: 4; }
-  .cc-ring .rbg { stroke: var(--line); }
-  .cc-ring .rfg { stroke: var(--accent); stroke-linecap: round;
-    transition: stroke-dashoffset .4s var(--ease); }
-  .cc-pct { position: absolute; inset: 0; display: grid; place-items: center;
-    font-family: var(--ui-font); font-size: var(--t-xs); font-weight: 700; color: var(--accent); }
+
+
+
+
+
+
   /* the unwan: the chapter rule doubles, like a matn's frame line */
   .chapter-head::after { height: 5px; background: transparent;
     border-block: 1px solid var(--line); }
@@ -2297,7 +2292,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .kh-mask { color: var(--accent); } .kh-q-ask { font-weight: 600; margin: .2rem 0; } .kh-q-title { margin: .3rem 0; }
   .kh-kunye { margin-top: .8rem; } .kh-meta, .kh-notes { margin: .3rem 0; }
   .cat-item { border-top: 1px solid var(--line); padding: .45rem 0; } .cat-item summary { cursor: pointer; font-weight: 600; } .cat-n { display: inline-block; min-width: 1.8em; color: var(--muted); font-weight: 400; }
-  .opts button.catlong { text-align: start; white-space: normal; line-height: 1.4; }
+
   .tabs [data-lab="sledger"]::before { content: "📒"; }
   .tabs [data-lab="dabt"]::before    { content: "✍️"; }
   .tabs [data-lab="fahm"]::before    { content: "🧭"; }
@@ -2830,13 +2825,13 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border: 1px solid var(--hero-soft); pointer-events: none; }
   .continue-card::before { width: 150px; height: 150px; right: -30px; top: -30px; }
   .continue-card::after { width: 102px; height: 102px; right: -6px; top: -6px; }
-  .continue-card .cc-lbl { color: var(--hero-ac); }
+
   .continue-card .cc-sub { color: var(--hero-ink); opacity: .78; }
   .continue-card .progress { background: var(--hero-soft); box-shadow: none; }
   .continue-card .progress > div { background: var(--hero-ac); }
-  .continue-card .cc-ring .rbg { stroke: var(--hero-soft); }
-  .continue-card .cc-ring .rfg { stroke: var(--hero-ac); }
-  .continue-card .cc-pct { color: var(--hero-ac); }
+
+
+
   .continue-card .cc-play { width: 44px; height: 44px; border-radius: 50%; background: var(--hero-ac); color: var(--hero);
     display: grid; place-items: center; flex: none; }
   .continue-card .cc-play svg { width: 24px; height: 24px; }
@@ -62049,7 +62044,7 @@ const Front491 = {
     let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
     const at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
     return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
-  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; try { return new Date(Date.now() + k * 864e5).toLocaleDateString(state.uiLang === "tr" ? "tr-TR" : "en-GB", { weekday: "long" }); } catch (e) { return "+" + k; } },
+  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; /* by hand: the browser's date words cost 52 ms at 4x CPU on the first call */ return (state.uiLang === "tr" ? "Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi" : "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday").split(",")[new Date(Date.now() + k * 864e5).getDay()]; },
   arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
   slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id]), name = T(st.title) || st.title.ar;
     return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
@@ -62097,8 +62092,12 @@ const Front491 = {
 };
 // the rows are the rows of every width now (v368-D: a grid from 861 px): the first cards of each, the rest when the row is moved or in idle time
 Door368.phone = () => true;
-Door369.first = function () { let w = 390; try { w = window.innerWidth || 390; } catch (e) {} return Math.max(4, Math.ceil(w / (this.width() + 14)) + 1); };
-Door369.width = function () { let w = 390; try { w = document.documentElement.clientWidth || 390; } catch (e) {} const r = this.rem491(), pad = (w >= 1200 ? 2 : w >= 700 ? 1.75 : 1.1) * r, gut = Math.max(pad, (w - 80 * r) / 2 + pad), n = w >= 1500 ? 5 : w >= 861 ? 4 : 3;
+Door369.first = function () { return Math.max(4, Math.ceil(this.page491()[0] / (this.width() + 14)) + 1); };
+// the page's width and its rem are read once, here, before the shelf is built, and again only when the page's size or the reader's type size changes: read while the rows
+// were being drawn they made the browser lay out the half-built door each time (159 ms at 4x CPU)
+Door369.page491 = function () { const H = document.documentElement, k = H.dataset.size || ""; if (!this.pg491 || this.pg491[2] !== k) this.pg491 = [H.clientWidth || 390, this.rem491(), k]; return this.pg491; };
+Door369.page491(); new ResizeObserver(() => { Door369.pg491 = null; }).observe(document.documentElement);
+Door369.width = function () { const [w, r] = this.page491(), pad = (w >= 1200 ? 2 : w >= 700 ? 1.75 : 1.1) * r, gut = Math.max(pad, (w - 80 * r) / 2 + pad), n = w >= 1500 ? 5 : w >= 861 ? 4 : 3;
   return w >= 700 ? (w - gut - n * 1.25 * r) / (n + .4) : Math.min(13 * r, Math.max(8.75 * r, (w - 3.4 * r) / 2.2)); };
 // the sources' own row stands after the levels: the stories come first
 { const A0 = Door369.after; Door369.after = function () { const r = A0.apply(this, arguments); try { const ls = storyEl.querySelectorAll('.lv368'), s = storyEl.querySelector(':scope > .src-shelf'); if (ls.length && s) ls[ls.length - 1].after(s); } catch (e) {} return r; }; }
@@ -64700,12 +64699,16 @@ const City491 = {
 // the browser's back key goes back one layer, as the phone app's does: the welcome's second page, the open sheet, the story, and only then the app is left. There
 // are as many entries as open layers (a story, a sheet, and in a place the step inside it: a lab, a round, a sitting), each made by the reader's own tap, and a layer closed by its own button takes its entry with it
 const Back491 = {
-  on: false, skip: 0,
+  on: false, skip: 0, asked: 0, base: 0, hash: "",
   depth(){ return (Open491.view && Open491.view !== "main" ? 1 : 0) + (document.body.classList.contains("lib-mode") ? 0 : 1) + (sheet.classList.contains("show") ? Math.max(1, Page491.depth()) : 0); },
-  have(){ return (history.state && history.state.q491) || 0; },
-  sync(){ if (this.skip) return; const h = this.have(), w = this.depth(); if (w > h) for (let i = h + 1; i <= w; i++) history.pushState({ q491: i }, ""); else if (w < h) { this.skip = setTimeout(() => { this.skip = 0; this.sync(); }, 700); /* an entry that does not come back must not stop the next one */ history.go(w - h); } },
-  pop(){ if (this.skip) { clearTimeout(this.skip); this.skip = 0; this.sync(); return; } for (let n = 0; n < 3 && this.depth() > this.have(); n++) if (onNativeBack() === "exit") break; this.sync(); },
-  start(){ if (this.on || NATIVE_SHELL || typeof MutationObserver === "undefined") return; try { history.scrollRestoration = "manual"; /* taking an entry back must not move the page: the browser put the shelf back to its old place under the reader's finger */ history.replaceState(history.state, ""); } catch (e) { return; } this.on = true; let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => this.sync(), 0); }, mo = new MutationObserver(later), o = { attributes: true, attributeFilter: ["class"] }; mo.observe(document.body, o); mo.observe(sheet, o); mo.observe(document.body, { childList: true });
+  raw(){ return (history.state && history.state.q491) || 0; },
+  have(){ return this.raw() - this.base; },
+  sync(){ if (this.skip) return; const h = this.have(), w = this.depth(); if (w > h) { this.asked = 0; for (let i = h + 1; i <= w; i++) history.pushState({ q491: this.base + i }, ""); } else if (w < h && this.asked !== h) { this.asked = h; this.skip = setTimeout(() => { this.skip = 0; this.sync(); }, 700); /* an entry that does not come back must not stop the next one; but it is asked for ONCE: a slow phone answers after the 700 ms, and a second «back» left the app after a reload */ history.go(w - h); } },
+  pop(){ if (this.skip || this.asked) { clearTimeout(this.skip); this.skip = this.asked = 0; this.sync(); return; }
+    /* after a reload the entries of the last visit lie under this one. They are not taken back at the start (that step raced with the reload and could leave the app): they are
+       the floor, and the reader's one «back» from the shelf goes past them all. A # link also comes here without a state of its own: the address tells the two apart */
+    const n = this.raw(), link = location.hash !== this.hash; this.hash = location.hash; if (n < this.base) { this.base = n; if (!link && !this.depth()) { history.go(-n - 1); return; } } for (let n = 0; n < 3 && this.depth() > this.have(); n++) if (onNativeBack() === "exit") break; this.sync(); },
+  start(){ if (this.on || NATIVE_SHELL || typeof MutationObserver === "undefined") return; try { history.scrollRestoration = "manual"; /* taking an entry back must not move the page: the browser put the shelf back to its old place under the reader's finger */ history.replaceState(history.state, ""); } catch (e) { return; } this.on = true; this.base = this.raw(); this.hash = location.hash; let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => this.sync(), 0); }, mo = new MutationObserver(later), o = { attributes: true, attributeFilter: ["class"] }; mo.observe(document.body, o); mo.observe(sheet, o); mo.observe(document.body, { childList: true });
     window.addEventListener("popstate", () => this.pop()); this.later = Page491.later = later; later(); },
 };
 // the first story ever opened says one thing, once: a word can be tapped. It goes with the first tap
