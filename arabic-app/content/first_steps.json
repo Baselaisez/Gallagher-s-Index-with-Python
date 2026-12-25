@@ -5,7 +5,7 @@
  "words": {
   "asad":    { "lex": "asad",    "g": "m", "pic": "lionalone",  "ar": "أَسَدٌ",    "en": "a lion",      "tr": "aslan",      "near": "هَذَا أَسَدٌ",    "far": "ذَلِكَ أَسَدٌ" },
   "bab":     { "lex": "bab",     "g": "m", "pic": "door",       "ar": "بَابٌ",     "en": "a door",      "tr": "kapı",       "near": "هَذَا بَابٌ",     "far": "ذَلِكَ بَابٌ" },
-  "far":     { "lex": "far-mouse", "g": "m", "pic": "ironmouse", "ar": "فَأْرٌ",   "en": "a mouse",     "tr": "fare",       "near": "هَذَا فَأْرٌ",   "far": "ذَلِكَ فَأْرٌ" },
+  "faar":    { "lex": "far-mouse", "g": "m", "pic": "ironmouse", "ar": "فَأْرٌ",   "en": "a mouse",     "tr": "fare",       "near": "هَذَا فَأْرٌ",   "far": "ذَلِكَ فَأْرٌ" },
   "bayt":    { "lex": "bayt",    "g": "m", "pic": "alley",      "ar": "بَيْتٌ",    "en": "a house",     "tr": "ev",         "near": "هَذَا بَيْتٌ",    "far": "ذَلِكَ بَيْتٌ" },
   "fam":     { "lex": "fam",     "g": "m", "pic": "",           "ar": "فَمٌ",      "en": "a mouth",     "tr": "ağız",       "near": "هَذَا فَمٌ",      "far": "ذَلِكَ فَمٌ" },
   "kitab":   { "old": 1, "lex": "kitab",   "g": "m", "pic": "kitab",      "ar": "كِتَابٌ",   "en": "a book",      "tr": "kitap",      "near": "هَذَا كِتَابٌ",   "far": "ذَلِكَ كِتَابٌ" },
@@ -30,21 +30,21 @@
   "dhahaba": { "lex": "dhahaba", "ar": "ذَهَبَ" }
  },
  "lines": {
-  "af": { "v": "raa", "s": "asad", "o": "far" },
-  "fa": { "v": "raa", "s": "far", "o": "asad" },
-  "fn": { "v": "raa", "s": "far", "o": "naqa" },
+  "af": { "v": "raa", "s": "asad", "o": "faar" },
+  "fa": { "v": "raa", "s": "faar", "o": "asad" },
+  "fn": { "v": "raa", "s": "faar", "o": "naqa" },
   "ah": { "old": 1, "v": "raa", "s": "asad", "o": "himar" },
   "ha": { "old": 1, "v": "raa", "s": "himar", "o": "asad" },
   "an": { "v": "raa", "s": "asad", "o": "naqa" },
   "hn": { "old": 1, "v": "raa", "s": "himar", "o": "naqa" }
  },
- "fresh": ["far", "bayt", "fam", "kharaja"],
+ "fresh": ["faar", "bayt", "fam", "kharaja"],
  "was": { "bayt": "himar", "fam": "$a2", "af": "ah", "fa": "ha", "fn": "hn" },
  "forms": {
-  "far.t": { "ar": "فَأْرٌ", "en": "a mouse", "tr": "bir fare", "t": "t", "b": "far" },
-  "far.l": { "ar": "الْفَأْرُ", "en": "the mouse", "tr": "fare (bildiğimiz)", "t": "l", "b": "far" },
-  "far.q": { "ar": "هَذَا فَأْرٌ", "en": "This is a mouse.", "tr": "Bu bir fare.", "t": "q", "b": "far" },
-  "far.d": { "ar": "هَذَا الْفَأْرُ", "en": "this mouse", "tr": "bu fare", "t": "d", "b": "far" },
+  "faar.t": { "ar": "فَأْرٌ", "en": "a mouse", "tr": "bir fare", "t": "t", "b": "faar" },
+  "faar.l": { "ar": "الْفَأْرُ", "en": "the mouse", "tr": "fare (bildiğimiz)", "t": "l", "b": "faar" },
+  "faar.q": { "ar": "هَذَا فَأْرٌ", "en": "This is a mouse.", "tr": "Bu bir fare.", "t": "q", "b": "faar" },
+  "faar.d": { "ar": "هَذَا الْفَأْرُ", "en": "this mouse", "tr": "bu fare", "t": "d", "b": "faar" },
   "bayt.t": { "ar": "بَيْتٌ", "en": "a house", "tr": "bir ev", "t": "t", "b": "bayt" },
   "bayt.l": { "ar": "الْبَيْتُ", "en": "the house", "tr": "ev (bildiğimiz)", "t": "l", "b": "bayt" },
   "bayt.q": { "ar": "هَذَا بَيْتٌ", "en": "This is a house.", "tr": "Bu bir ev.", "t": "q", "b": "bayt" },
@@ -162,7 +162,7 @@
   {
    "id": "kelime", "ar": "كَلِمَةٌ", "en": "The first words", "tr": "İlk kelimeler", "min": 3,
    "aim": { "en": "Five words from the first stories, read and understood", "tr": "İlk hikâyelerden beş kelime: oku ve anla" },
-   "pool": { "a": ["asad", "bab", "far"], "f": ["shajara", "safina"] }, "pool0": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
+   "pool": { "a": ["asad", "bab", "faar"], "f": ["shajara", "safina"] }, "pool0": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
    "items": [
     { "k": "see", "w": "$a0" },
     { "k": "w2p", "w": "$a0", "x": ["$a1"], "ph": "half" },
@@ -185,7 +185,7 @@
   {
    "id": "bu-o", "ar": "هَذَا وَذَلِكَ", "en": "This is, that is", "tr": "Bu ve o", "min": 4,
    "aim": { "en": "Say «this is a door» and «that is a door»", "tr": "«Bu bir kapı» ve «O bir kapı» demek" },
-   "pool": { "a": ["asad", "bab", "far"], "f": ["shajara", "safina"] }, "pool0": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
+   "pool": { "a": ["asad", "bab", "faar"], "f": ["shajara", "safina"] }, "pool0": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
    "items": [
     { "k": "say", "w": "$a0", "far": 0, "new": "hadha", "note": { "en": "The dot is where you are. هَذَا is «this»: for something near. Arabic writes no word here for «is».", "tr": "Nokta senin yerin. هَذَا «bu» demek: yakındaki için. «-dır» diye ayrı bir kelime yazılmaz." } },
     { "k": "fill", "w": "$a1", "far": 0, "x": ["$a2"], "ph": "half" },
@@ -206,7 +206,7 @@
   {
    "id": "eril-disil", "ar": "هَذِهِ وَتِلْكَ", "en": "Masculine and feminine", "tr": "Eril ve dişil", "min": 4,
    "aim": { "en": "See ة at the end and choose هَذِهِ", "tr": "Sondaki ة harfini gör, هَذِهِ de" },
-   "pool": { "a": ["asad", "bab", "far"], "f": ["shajara", "safina"] }, "pool0": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
+   "pool": { "a": ["asad", "bab", "faar"], "f": ["shajara", "safina"] }, "pool0": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
    "items": [
     { "k": "see", "w": "$f0", "mark": "ة", "known": 1, "now": "muennes", "note": { "en": "Look at the last letter: ة. Words with ة are feminine.", "tr": "Son harfe bak: ة. Sonunda ة olan kelimeler dişildir." } },
     { "k": "ta", "w": "$f1", "x": ["$a0"], "ph": "half" },
@@ -228,7 +228,7 @@
   {
    "id": "al", "ar": "الْبَيْتُ", "en": "A house and the house", "tr": "Belirsiz ve belirli", "min": 4,
    "aim": { "en": "Hear the difference between بَيْتٌ and الْبَيْتُ", "tr": "بَيْتٌ ile الْبَيْتُ arasındaki farkı gör" },
-   "pool": { "a": ["bayt", "bab", "asad", "far"], "f": ["shajara", "safina"] }, "pool0": { "a": ["kitab", "bab", "asad", "himar"], "f": ["shajara", "safina"] },
+   "pool": { "a": ["bayt", "bab", "asad", "faar"], "f": ["shajara", "safina"] }, "pool0": { "a": ["kitab", "bab", "asad", "himar"], "f": ["shajara", "safina"] },
    "items": [
     { "k": "card", "f": "$a0.t", "known": 1, "note": { "en": "The two marks at the end say «a»: any one.", "tr": "Sondaki çift işaret «bir» der: herhangi bir tane." } },
     { "k": "f2g", "f": "$a1.t", "x": ["$a0.t"], "ph": "half" },

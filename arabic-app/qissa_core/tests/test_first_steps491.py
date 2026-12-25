@@ -20,7 +20,7 @@ def test_the_file_passes():
 def test_two_stories_are_refused():
     # a span that is letter for letter right in its own story, so only the one-story rule can catch it
     e = dict(DATA["steps"][3]["end"], st="al-ghurab-wa-jaruh", ch=1, sen="s4", ar="فَطَارَ الْعُصْفُورُ", **{"from": 0, "to": 1})
-    out = bad(lambda d: d["steps"][3].update(end=e))
+    out = bad(lambda d: (d["steps"][3].update(end=e), d["steps"][3].pop("end0", None)))   # (v493-KIT) the older closing line rides in end0
     assert len(out) == 1 and "2 stories" in out[0]
 
 

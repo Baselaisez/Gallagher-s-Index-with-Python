@@ -142,7 +142,7 @@ for k,chunk in enumerate([] if PACK else bodies):
 G_HEAVY=("explanation","question","mistakes","plain","statement","emsile359")+(("sources","related","amil","amilTr","mamul") if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice
 C_KEEP=("n","id","story","chapter","verified","src","kind")
 # (v374-WEB) tables only the engines read (late code): they ride before the grammar slice's arrival call. A read before that is written down (__lateMiss374).
-DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","MUJAM490","FIGURE_MODEL","ISHTIQAQ_LAW","LESSONS491","KITAB493")
+DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","MUJAM490","FIGURE_MODEL","ISHTIQAQ_LAW","LESSONS491")
 # (v374-WEB) the door asks one thing of the notes' examples: does the note carry a line of one of the four books, and how many (RuleDay344.lines —
 # BOOKS and bookLine, repeated here; tools/web_launch_test.js compares the day's rule before and after the slice). Such an example keeps its cite.
 import re
@@ -203,7 +203,7 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
 # 2. The code is split first, so that this file can look (core_words.json): a table (NAME = JSON;) whose name stands nowhere in the core code rides at the head of the first late file.
 #    Nobody has to list it. BODY341.arriveG350 fills CATECHISM from the grammar slice, which is asked for after the late code only: that one use does not count.
 # 3. The titles of the notes: the core reads those of the rule of the day (rd_line). A course's page names others, but it waits for the tables (Lab375.course); they ride with the late code.
-LATE492=[]; split492=None
+LATE492=[]; LAST493=[]; split492=None   # (v493-KIT) LAST493: the small book rides at the head of the LAST late file, so that the first lesson does not wait for it
 if CODESPLIT:
     pg=t[:i]+"\n</script>"; cs=pg.find("<script>"); code=pg[cs+len("<script>"):pg.find("</script>",cs)]
     a,z=code.find("// __CATALOG_START__"),code.find("// __CATALOG_END__"); assert 0<=a<z,"catalog markers"
@@ -219,7 +219,7 @@ if CODESPLIT:
     keep=[]
     for line in rest.split("\n"):
         m=re.match(r"const (\w+) = (?=[\[{\"]).*;$",line)
-        if m and m[1] not in seen: LATE492.append(line)
+        if m and m[1] not in seen: (LAST493 if m[1]=="KITAB493" else LATE492).append(line)
         else: keep.append(line)
     rest="\n".join(keep)
     gt=_cut(rest,"GRAMMAR")
@@ -271,7 +271,7 @@ def appfile(text):
 late_names=[]
 if CODESPLIT:
     app=split492[0]   # (v492-HIZ) split above, before the core slice was written
-    for k,x in enumerate(split492[1:]): y=minify(x); c=y.find("*/")+2 if y.startswith("/*!") else 0; late_names.append(appfile(y[:c]+("\n"+"\n".join(LATE492)+"\n" if not k and LATE492 else "")+y[c:]))   # (the rights line stays the first)
+    for k,x in enumerate(split492[1:]): y=minify(x); c=y.find("*/")+2 if y.startswith("/*!") else 0; late_names.append(appfile(y[:c]+("\n"+"\n".join(LATE492)+"\n" if not k and LATE492 else "")+("\n"+"\n".join(LAST493)+"\n" if k==len(split492)-2 and LAST493 else "")+y[c:]))   # (the rights line stays the first)
 appname=appfile(minify(app))
 data_names=list(names)
 # (v492-HIZ) what each file weighs on the line, in KB: the waiting pill counts these (Late374.sum492); raw: the code files' bytes as the browser reads them
