@@ -34,14 +34,14 @@ def neat(s):
     return re.sub("([\u064b-\u0650\u0652])\u0651", "\u0651\\1", s)
 
 
-OBJ = re.compile("(?:هَ?ا|ه[ُِ]مَ?ا|ه[ُِ]م[ُْ]?|ه[ُِ]نَّ|ه[ُِ]?|كُمَ?ا|كُم[ُْ]?|كُنَّ|ك[َِ]?|نِيَ?|نَا)$")
+OBJ = re.compile("(?:هَ?ا|ه[ُِ]مَ?ا|ه[ُِ]م[ُْ]?|ه[ُِ]نَّ|ه[ُِ]?|كُمَ?ا|كُم[ُْ]?|كُنَّ|ك[َِ]?|نِيَ?|نَا)$")
 _A, _U, _I, _N, _S = "\u064e", "\u064f", "\u0650", "\u0652", "\u0651"
 
 
 def host(tok):
     """the verb with what hangs on its end, what stands in front of it cut off -> (string, [segments in front])"""
     seg = tok.get("segments") or []
-    k = next((n for n, x in enumerate(seg) if x.get("pos") == "verb"), -1)
+    k = next((n for n, x in enumerate(seg) if x.get("lex") == tok.get("lex")), -1)
     full = neat((tok.get("surface") or {}).get("full") or "")
     front = seg[:k] if k > 0 else []
     if front:
@@ -194,7 +194,7 @@ COND = re.compile("^(?:و|ف|ل)?(?:إن|إذا|لو|لولا|من|ما|مهما
 
 
 def _root(h, entry):
-    """do the strong letters of the entry's root stand in the word, in their order? قُلْ under قَلَّ is another verb"""
+    """do the strong letters of the entry's root stand in the word, in their order? قُلْ under قَلَّ is another verb"""
     R = bare(entry.get("root") or "").split()
     if len(R) != 3 or bare(entry.get("lemma")) in ("كان", "ادخر", "ائتم"):
         return True
@@ -642,7 +642,7 @@ def words(t):
     return [x for x in re.split("[^a-zçğıöşüâîûāīūḥṣḍṭẓʿʾ'’-]+", low(t).replace("’", "'")) if x]
 
 
-LIGHT = set("et ol kıl yap ver al gel getir tut bul göster çek git kal koy düş bırak".split())
+LIGHT = {"et", "ol", "kıl"}   # too light to be a witness without the word before them
 
 
 def flat(s):
@@ -681,7 +681,7 @@ def seen_tr(s, pas, tr):
             back = ws[max(0, j - 4):j]
             if not all(any(b.startswith(x[:max(3, len(x) - 1)]) for b in back) for x in pre[-1:]):
                 continue
-        elif st in LIGHT and st not in ("gel", "git", "ver", "al", "getir", "düş", "kal", "bul", "tut", "koy", "göster", "bırak", "çek", "yap"):
+        elif st in LIGHT:
             continue
         out |= hit
     if ws.count("ne") > 1:   # «ne yaratır ne işitir»: the verb is bare, the sense is «not»
@@ -914,12 +914,14 @@ def _nasikh(f, sen, entry):
 
 
 def of(tok, sen, i=None, entry=None, why=False):
+    """tok: a token of a chapter; sen: its sentence {tokens, translation}; i: its place there; entry: the dictionary's entry of tok.lex;
+    why: say the reason of a silence ({"silent": …}) instead of None"""
     toks = sen.get("tokens") or []
     if i is None:
         i = toks.index(tok)
     if not entry or tok.get("lahn"):
         return None
-    if tok.get("pos") != "verb" and not any(x.get("pos") == "verb" for x in tok.get("segments") or []):
+    if tok.get("pos") != "verb":
         return None
     f = form(tok, toks, i, entry)
     if isinstance(f, str):
