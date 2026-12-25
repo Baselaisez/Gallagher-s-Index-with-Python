@@ -2694,8 +2694,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tb-tanazu .tb-order { border-color: #b5651d; color: #b5651d; }
   .tb-q-line { font-size: var(--t-lg); margin: .3rem 0; }
   .tb-q-line small { display: block; color: var(--ink-soft); }   /* (v491) the question's own words on their own line: at one size they ran into the sentence */
-  html.page491 #jumlaOut :is(.vchip.ar, .vchip.case, .vlex b, .qw-w, .qw-rule .ar, .sj-head .ar, .qw-head .ar, .vnote .ar, details summary b) { font-size: var(--ar-sm); }   /* (v491) the sentence lab's answer: the vowels could not be told apart at 13–18 px */
+  html.page491 #jumlaOut :is(.vchip.ar, .vchip.case, .vlex b, .qw-w, .qw-rule .ar, .sj-head .ar, .qw-head .ar, details summary b) { font-size: var(--ar-sm); }   /* (v491) the sentence lab's answer: the vowels could not be told apart at 13–18 px */
   .jana365 summary > :is(span, b)[lang="ar"], .j365h summary > b[lang="ar"], .j365p h4[lang="ar"] { font-size: var(--ar-sm); }
+  /* (v491) the labs' Arabic that stands in an element of its own: 13–18 px before, where a fatḥa and a ḍamma look alike. Arabic inside a Turkish or English line keeps the line's size */
+  html.page491 :is(.b35g, .it-cell, .model-rule, .mbar-lbl, .adab-blame, .sarf-note, .tr-src, .conj-known, .tw-wajib, .tw-jaiz, .tw-mumtani, .sf-head, .model-skip, .seed-row, .ilal-book, .sign-seeds, .mq-roots) > [lang="ar"],
+  html.page491 :is(.vhead > .vn, .vhead > .vseg, .sc-sign, .sc-why, .mq-cls, .mq-text, .mq-got, .mq-block > summary, .mq-block th[lang="ar"], .idf-rule, .sign-ex, .tb-ex, .ig-book, .kn-t, .sj-head > .ar, .qw-head > .ar, .qw-rule > .ar, .qw-w, .mj-six-k, .mj-six-w, .mj-six-ar, .qw-seed[lang="ar"], .iz-u-ar, .s365-ar, .j365-l, .sc-sign > small, .model-rule > .learn-meta, .bab35-card small > [lang="ar"], .b35g + * [lang="ar"], .kn-card li > b[lang="ar"], .sheet-inner button > .ar, .sheet-inner summary > span[lang="ar"], .sheet-inner h4 > bdi[lang="ar"]) { font-size: var(--ar-sm); }
   html.page491 .sheet-inner small { font-size: max(1em * .9, var(--t-xs)); }   /* (v491) four labels of the Atölye stood at 10.8–11.7 px */
   .mq-sum { margin-bottom: .4rem; }
   .mq-roots { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; } .mq-roots button { font: inherit; font-size: var(--t-lg); border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: .05rem .6rem; cursor: pointer; } .mq-roots button.on { background: var(--accent, #2a7f62); color: var(--accent-ink); border-color: transparent; }
@@ -7156,7 +7159,7 @@ const Bare380 = {
   id: null,   // the story being read so; gone with the next openStory, or when the learner turns a reading dial
   on(st){ return !!st && this.id === st.id; },
   scanned(st){ const h = fnv344(st.id + "|" + storyStats(st).total).slice(-6); for (let i = 0; i < AYAT380.h.length; i += 6) if (AYAT380.h.startsWith(h, i)) return true; return false; },
-  ok(st){ return !!st && !storyLocked(st) && Next378.done(st) && this.scanned(st); },
+  ok(st){ return !!st && !Late374.code() /* (v491) the fingerprints ride with the late code */ && !storyLocked(st) && Next378.done(st) && this.scanned(st); },
   keeps(st, ch, sen){ if (this._for !== st.id) { this._for = st.id; this._set = new Set((AYAT380.q[st.id] || "").split(" ").filter(Boolean).flatMap(p => { const [c, s] = p.split(":"); return s.split(",").map(x => c + "|s" + x); })); }
     return this._set.has(ch.n + "|" + sen.id); },
   btn(st){ return this.ok(st) ? `<button class="btn" type="button" data-bare380>${ui().bare380}</button>` : ""; },
@@ -7183,7 +7186,8 @@ function storyEndCta(st){
     <p>${ui().seEndOf} · ${total} ${ui().seSentences}<span class="se-n"></span></p>
     <button class="btn primary" type="button" aria-describedby="rd380">${ui().seFinish}</button><p class="rd380" id="rd380"></p>`; rest380(st, box);
   box.querySelector("button").addEventListener("click", () => Read380.story(st));
-  if (Bare380.ok(st) && !Bare380.on(st)) { box.insertAdjacentHTML("beforeend", Bare380.btn(st)); Bare380.bind(box, st); }
+  const bare = () => { if (Bare380.ok(st) && !Bare380.on(st)) { box.insertAdjacentHTML("beforeend", Bare380.btn(st)); Bare380.bind(box, st); } };
+  if (Late374.code()) Late374.when(() => { if (box.isConnected) bare(); }); else bare();   /* (v491) a finished story opened again before the late code is in */
   // speed: the word walk is not on the render path — it fills in when the browser is idle
   (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => {
     const n = box.querySelector(".se-n"); if (n && box.isConnected) n.textContent = ` · ${storyEndWords(st).length} ${ui().seWords}`;
@@ -22004,7 +22008,7 @@ function renderNidaOut(){
     ${r.particle ? row(ui().nidaParticle, r.particle.ar, T(r.particle.gloss)) : ""}
     ${row(ui().nidaKind, r.kindLabel.ar, T(r.kindLabel))}
     ${row(ui().nidaSign, r.signLabel.ar, T(r.signLabel))}
-    <div class="nida-why"><span class="ar" lang="ar" style="font-family:var(--ar-font);font-size:1.1rem">${
+    <div class="nida-why"><span class="ar" lang="ar" style="font-family:var(--ar-font);font-size:var(--ar-sm)">${
       NidaEngine.WHY[r.ruling === "mabni" ? "mabni" : "mansub"].ar}</span><br>${
       T(NidaEngine.WHY[r.ruling === "mabni" ? "mabni" : "mansub"])}</div>
     ${r.ambiguous ? `<div class="nida-why">${ui().nidaAmbiguous}</div>` : ""}
@@ -57209,6 +57213,7 @@ function bootWithData(){
        step), the fold (a note a step). */
     Quiet.add("ishtiqaq", b => { try { return parseStep343(b) /* (v491-FST) one body a step: the index then reads what is parsed */ && IshtiqaqEngine.lexStep(b) && IshtiqaqEngine.inverseStep(b); } catch (e) { return true; } });   /* (wave 158) the derivation engine's inverse templates, a few wazns a slice; (v341-S) first: a reader's first derived noun tapped read them in the tap */
     Quiet.add("stories-parse", b => { const t0 = performance.now(); for (const k of ["morph", "chapters", ...(BODY341.one ? BODY341.KEYS : [])]) for (const st of STORIES) { if (!storyParsed148(st, k)) { void st[k]; if (performance.now() - t0 > (b || 20)) return false; } } return true; });   /* the paradigms first: the Atölye opens on them */
+    Quiet.add("deck-prune", () => { if (pruneDeck()) persistDeck(); return true; });   /* (v491) on the hosted copy only now */
     Quiet.add("irab-model", b => IrabModel.prewarmStep(b));
     Quiet.add("conj-known", b => { try { return conjKnownStep(b); } catch (e) { return true; } });   /* (wave 152) the sarf lab's attested-verb map, a story a slice — thirty milliseconds in all, before the engines' long warm */
     Quiet.add("engine-warm", b => { try {   /* (wave 148) the engines' corpus indexes, in slices; then one reading of each engine so its code is compiled */
@@ -57287,6 +57292,7 @@ window.Early343 = Early343;
 function pruneDeck(){
   const before = state.deck.length;
   state.deck.forEach(c => { if (!c.type) c.type = "word"; });
+  if (Late374.code() || BODY341.g350) return false;   /* (v491) the hosted copy: the notes and the questions are not in yet. Asked now, a saved question stopped the boot, and a card nobody can judge yet must not be dropped */
   state.deck = state.deck.filter(c => c.type !== "note" || GRAMMAR[c.noteId]);
   state.deck = state.deck.filter(c => c.type !== "qa" || CatechismEngine.item(c.qaId));
   return state.deck.length !== before;
@@ -59621,8 +59627,8 @@ const Yaqin369 = {
 .yq-alts ul { margin: var(--s1) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 .yq-alts [lang="ar"] { font-family: var(--ar-font); font-size: var(--t-lg); }
 .yq-alts small { color: var(--ink-soft); }
-.yq-sum { margin: var(--s2) 0; min-block-size: 2.8em; font-family: var(--ui-font); font-size: var(--t-sm); line-height: 1.4; color: var(--ink-soft); }
-@media (max-width: 560px) { .yq-sum { min-block-size: 3.75em; } }   /* on a phone the legend needs two lines: its place is held from the start, so the cards below do not move */
+.yq-sum { margin: var(--s2) 0; min-block-size: 4.05em; font-family: var(--ui-font); font-size: var(--t-sm); line-height: 1.4; color: var(--ink-soft); }
+/* the legend at 13 px takes a line more than at 11.7 (v491): its place is held from the start, so the cards below do not move */
 .yq-sum b { color: var(--ink); font-weight: 600; }
 .yq-sum .yq-k { white-space: nowrap; }
 .yq-sum .yq-chip { inline-size: 1.2em; block-size: 1.2em; margin-inline-start: var(--s1); font-size: .8em; vertical-align: -.15em; }
@@ -64114,19 +64120,19 @@ const Sure491 = {
    THE HUB: one large card that starts a round, then the day's task, then the five sciences as rows that move sideways. ONE table draws the cards: the
    sign (a letter or a word of the science itself; no emoji), the name's key, and what the game asks, in two short lines of plain Turkish and English. */
 /* the look of the two places: it comes with their code (v343's rule for the guide), after the page's own styles so that it stands where the block would */
-/* (v491) VOWELLED ARABIC IS NEVER SMALL IN A GAME OR A LAB. Nineteen of the 51 games and 33 of the 44 labs drew it at 14–18 px, inside a Turkish line, an option or a little label: the
-   marks could not be told apart. Whatever a round or a lab draws is looked through once, before it is painted, and an Arabic run that stands under 20 px is set at
+/* (v491) VOWELLED ARABIC IS NEVER SMALL IN A GAME. Nineteen of the 51 games drew it at 14–18 px, inside a Turkish line, an option or a little label: the
+   marks could not be told apart. Whatever a round draws is looked through once, before it is painted, and an Arabic run that stands under 20 px is set at
    the Arabic size (.ax491). The words, the buttons and what they answer stay as they were: only a span is put around the run. A run keeps the marks between two
    Arabic words inside it, so that the line is read in the same order as before; in a flex or grid box the whole text goes into one span, for a text cut in three would be three boxes.
-   The sentence lab's answer and the particles' page are left out: they are drawn in slices against a budget (v367), and their sizes stand in the style sheet. */
+   The labs are left out: they hold on to what they have drawn (the search, the belief bars, the timed slices); their sizes stand in the style sheet. */
 const ArFit491 = {
   MIN: 20, RUN: /[\u0621-\u064A][\u0621-\u0652\u0670\u0671 ،؛:.!؟«»()…·\-–—]*[\u0621-\u0652\u0670\u0671]/g, VOW: /[\u064B-\u0652\u0670]/g, on: null,
-  start(){ if (this.on || typeof MutationObserver === "undefined") return; this.on = new MutationObserver(rs => { if (!/^(?:games|atolye)$/.test(sheet.dataset.at491 || "") || (sheet.dataset.at491 === "atolye" && conjState.lab === "jana")) return;
+  start(){ if (this.on || typeof MutationObserver === "undefined") return; this.on = new MutationObserver(rs => { if (NAV_AT !== "games" || !sheet.classList.contains("show")) return;
       const add = new Set(); for (const r of rs) { if (r.type === "characterData") add.add(r.target); else for (const n of r.addedNodes) add.add(n); }
       for (const n of add) if (n.isConnected) this.fit(n); this.on.takeRecords(); });
     this.on.observe(sheetInner, { childList: true, subtree: true, characterData: true }); },
   fit(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hit = []; let n = root.nodeType === 3 ? root : w.nextNode();
-    for (; n; n = root.nodeType === 3 ? null : w.nextNode()) { const e = n.parentElement; if (!e || (n.nodeValue.match(this.VOW) || []).length < 2 || e.closest("svg, option, textarea, script, style, .ax491, #jumlaOut, [contenteditable]")) continue; hit.push([n, e]); }
+    for (; n; n = root.nodeType === 3 ? null : w.nextNode()) { const e = n.parentElement; if (!e || (n.nodeValue.match(this.VOW) || []).length < 2 || e.closest("svg, option, textarea, script, style, .ax491, [contenteditable]")) continue; hit.push([n, e]); }
     const small = hit.filter(x => { const c = getComputedStyle(x[1]); x.push(/flex|grid/.test(c.display) && x[1].childNodes.length > 0); return parseFloat(c.fontSize) < this.MIN; });
     for (const [n, , box] of small) { const s = n.nodeValue, out = document.createDocumentFragment(); let at = 0; s.replace(this.RUN, (m, i) => { if ((m.match(this.VOW) || []).length < 2) return m;
         if (i > at) out.append(s.slice(at, i)); const b = document.createElement("span"); b.className = "ax491"; b.lang = "ar"; b.dir = "rtl"; b.textContent = m; out.append(b); at = i + m.length; return m; });

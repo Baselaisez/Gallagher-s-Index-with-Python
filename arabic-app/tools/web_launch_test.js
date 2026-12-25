@@ -168,6 +168,24 @@ async function firstChecks(browser, server, base) {
     ok('first: a game that asks the whole shelf says so on its card and starts by itself when the last story is in', wait && began && !p.errs.length, JSON.stringify({ wait, began, errs: p.errs.slice(0, 3) }));
   } finally { server.setRefuse(null); await c.close(); }
 }
+/* (v491) A DEVICE THAT HAS BEEN USED FOR WEEKS (tools/used_device.json: words, notes, questions and verbs in the deck, all due; stories read, half read; the day's
+   books), the late code and the grammar tables held back: the reader opens on the core alone, keeps every card, reads no late name and throws nothing. From v374
+   to v490 two due cards were enough for an empty page: the deck's order asked a name of the late code, and every check here had a new or nearly new device. */
+async function wornChecks(browser, server, base, late) {
+  const store = JSON.parse(fs.readFileSync(path.join(__dirname, 'used_device.json'), 'utf8')), n = JSON.parse(store['qissa-deck']).length, ids = Object.keys(JSON.parse(store['qissa-progress'])), bad = [];
+  server.setRefuse(rel => late.includes(rel) || late.some(f => f.replace(".b.", ".") === rel) || /^data\/g1-/.test(rel));
+  try { for (const [name, more] of [['as it is', {}], ['list, English', { 'qissa-libview': 'list', 'qissa-lang': 'en' }], ['every aid on, medium', { 'qissa-mode': 'medium', 'qissa-roles': '1', 'qissa-taqdir': '1', 'qissa-deep': '1', 'qissa-libsort': 'level' }]]) {
+    const { c, p } = await visitor(browser, base, false, null, { ...store, ...more });
+    try {
+      await p.waitForSelector('.lib-card:not(.skel)', { timeout: 30000 }).catch(() => bad.push(name + ': no card on the shelf')); await p.waitForTimeout(800);
+      const seen = async at => { const m = await p.evaluate(() => [...new Set((window.__lateMiss374 || []).splice(0))]), e = p.errs.splice(0); if (m.length || e.length) bad.push(name + ', ' + at + ': ' + m.join(' ') + ' ' + e.slice(0, 2).join(' | ')); }; await seen('the door');
+      const kept = await p.evaluate(() => [state.deck.length, JSON.parse(localStorage.getItem('qissa-deck')).length, Late374.ran]); if (kept[0] !== n || kept[1] !== n || kept[2]) bad.push(name + ': cards ' + JSON.stringify(kept) + ' of ' + n);
+      for (const id of ids) { const e = await p.evaluate(async id => { const Z = ms => new Promise(r => setTimeout(r, ms)), s = STORIES.find(x => x.id === id); if (!s) return ''; try { openStory(s); for (let j = 0; j < 100 && !document.querySelector('#story .word'); j++) await Z(50); const c = document.querySelectorAll('.ch-nav .ch-pill'); if (c.length) { c[c.length - 1].click(); await Z(80); } window.scrollTo(0, document.body.scrollHeight); await Z(80); const w = document.querySelectorAll('#story .word')[1]; if (!w) return 'no word'; w.click(); await Z(120); closeSheet(); } catch (x) { return x.message; } return ''; }, id); if (e) bad.push(name + ', ' + id + ': ' + e); await seen(id); if (bad.length > 5) break; }
+      await p.evaluate(() => document.getElementById('backLib').click()); await p.waitForTimeout(300); await seen('back');
+    } finally { await c.close(); } }
+    ok(`worn: a device used for weeks (${n} cards due, ${ids.length} stories begun or read) opens on the core alone in three settings; its stories, their last chapters and a word in each open; no card is lost`, !bad.length, bad.slice(0, 6).join(' || '));
+  } finally { server.setRefuse(null); }
+}
 async function splitChecks(browser, server, base, late) {
   const gz = f => zl.gzipSync(Buffer.from(rdf(path.join(SITE, f))), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
   const core = html.match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f) && isB(f) === STORED), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
@@ -509,7 +527,7 @@ async function prevChecks(browser, server, base, prev) {
     await ctx.setOffline(false); off = false;
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
-    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); if (fs.readdirSync(path.join(SITE, 'data')).some(f => /^o\d+-/.test(f))) await firstChecks(browser, server, base); }
+    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await wornChecks(browser, server, base, LATE); await indexCheck(browser, server, base); if (fs.readdirSync(path.join(SITE, 'data')).some(f => /^o\d+-/.test(f))) await firstChecks(browser, server, base); }
     if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
     if (server && !STORED) { await thinChecks(browser, server, base); await keepChecks(browser, server, base); }
