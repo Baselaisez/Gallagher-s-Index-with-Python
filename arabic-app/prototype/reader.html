@@ -1225,7 +1225,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tabs [data-lab="ilal"]::before  { content: "🧪"; }
   .kinds15 { margin-top: 14px; } .kinds15 h4 { margin: 0 0 6px; font-size: var(--t-md); } .kinds15-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .kinds15-list li { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; padding: 4px 8px; border-radius: 8px; background: var(--card-2, rgba(127,127,127,.06)); } .kinds15-list li.off { opacity: .45; } .kinds15-list li.on { border-inline-start: 3px solid var(--accent, #4a7); } .kinds15-list .k-ar { font-family: var(--ar-font); font-size: var(--ar-sm); } .kinds15-list .k-name { font-size: var(--t-md); } .kinds15-list .k-def { grid-column: 1 / -1; font-size: var(--t-sm); opacity: .85; }
   .tabs [data-lab="kernel"]::before { content: "🜂"; }
-  .tabs [data-lab="model"]::before { content: "🤖"; }
   /* ==== design wave 7: the model shows its hand ==========================
      The duel reveal and the Model lab share one visual language: the
      model's belief is a BAR (the muted role palette, width = probability),
@@ -4489,11 +4488,7 @@ if (get("qissa-welcomed") !== "1" && !get("qissa-mylevel") && !L.hash) window.__
 // ---------- i18n ----------
 const L = {
   en: {
-        /* wave 81 */ modelPick:"Or take a sentence of the open text — there the book's iʿrāb is the judge:",
-        modelBook:"In the book", modelAgree:"The model agrees with the book", modelDisagree:"The model is unsure — the rules and the book win",
-        modelBookNote:"Bars are belief; the line under them is the book's own analysis. Where they part, the book is right and the model has something to learn.",
-        modelSentN:"Sentence {n}", modelTally:"{a} of {b} words: the model's first guess is the book's",
-        /* wave 80 */ 
+        /* wave 81 */                                 /* wave 80 */ 
         goalRelaxed:"Relaxed", goalRegular:"Regular", goalSerious:"Serious", goalIntense:"Intense", goalPreset:"{r} reviews · {n} new words",
         playerSent:"Sentence {i} / {n}", playerListening:"Listening", playerPrev:"Previous sentence", playerNext:"Next sentence", playerStop:"Stop",
         /* wave 79 */ goalH:"Daily goal · {p}%", goalSub:"{r} reviews and {n} new words still to go today.", goalDone:"Today's goal is done.",
@@ -4636,7 +4631,7 @@ const L = {
         zamakBoth:"The bab decides between them, and this root's bab is not attested in the corpus — both stand.",
         alatLbl:"اسْمُ الْآلَةِ · Instrument:", alatSemai:"The instrument noun is SEMA'I — heard, not derived; only stored roots answer.",
         jumlaTab:"Analyzer",
-        jumlaIntro:"Paste ANY Arabic sentence — even one no story carries. The closed classes (jarr letters, inna's sisters, the jawazim…) are identified with certainty; word kinds are read off the morphology (article, tanwin, verb prefixes); the Root Finder and the Mizan dig what they can. Everything inferred wears a guess mark — the analyzer reads signals, it does not claim i'rab.",
+        jumlaIntro:"Type or paste an Arabic sentence, with or without vowels.",
         jumlaPh:"e.g. لم يكتب الطالب في الدفتر",
         jumlaGuess:"guess",
         shartFrame:"Conditional frame",
@@ -4659,13 +4654,12 @@ const L = {
         laJinsFrame:"La of the genus", laJinsIsm:"its ism (mabni on fath)",
         laJinsKh:"its khabar",
         roughLbl:"Rough gloss:",
-        mlLbl:"\u{1F9E0} model:",
-        mizanFromBab:"Derived from the bab ·",
+                mizanFromBab:"Derived from the bab ·",
         mizanComputed:"Computed",
         mizanComputedWhy:"the root letters stood in ف ع ل and everything else left where it was — no model, no lookup",
         mizanLearned:"Learned",
         mizanAmbiguous:"The scale is settled; the OFFICE is not. This one carries {n} at once, and only the sentence around the word decides which is meant.",
-        labRailLabel:"Workshop tools", engRule:"Rule engine · exact", engStat:"Statistical · odds", toolRef:"Rule reference", toolRefMarah:"Marāḥ al-Arwāḥ, {b}", toolRefNote:"Open the note", toolNext:"Continue", toolGame:"Game", zabtTapHint:"Tap a word to see what governs it.", wordGovTitle:"Its governor in the sentence", amilLafzi:"Governing word", amilManevi:"Abstract governor", amilTabi:"Follower", amilSelf:"Attached governor", amilHidden:"Deleted governor", amilMebni:"Built (mabnī)", amilNone:"No work", govWhyAmil:"«{g}» governs «{w}».", govWhyManevi:"No word governs it: its governor is abstract — the ibtidāʾ for a mubtadaʾ and its khabar, the bareness (tajarrud) for a raised muḍāriʿ.", govWhyTabi:"It follows «{g}» and takes its case from it.", govWhySelf:"The letter fused to its front governs it.", govWhyHidden:"Its governor is deleted: it hangs on an unsaid word (mutaʿalliq bi-maḥdhūf).", govWhyMebni:"It is built (mabnī): its ending does not change, so no governor's work shows on it.", govWhyAn:"A hidden «أن» (an muḍmara) puts it in naṣb.", govWhyNone:"It does no grammatical work and receives none.", govUnknown:"The engines do not decide this word's governor.", labHomeTab:"Index", labSearchPh:"Find a tool — Turkish, English or Arabic", labRecent:"Recently used", labNoHit:"No tool matches «{q}».", labGroup_sarf:"Ṣarf", labGroup_nahw:"Naḥw", labGroup_balagha:"Balāgha", labGroup_fahm:"Reading and learning",
+        labRailLabel:"Workshop tools", engRule:"Rule engine", engStat:"Statistical · odds", toolRef:"Rule reference", toolRefMarah:"Marāḥ al-Arwāḥ, {b}", toolRefNote:"Open the note", toolNext:"Continue", toolGame:"Game", zabtTapHint:"Tap a word to see what governs it.", wordGovTitle:"Its governor in the sentence", amilLafzi:"Governing word", amilManevi:"Abstract governor", amilTabi:"Follower", amilSelf:"Attached governor", amilHidden:"Deleted governor", amilMebni:"Built (mabnī)", amilNone:"No work", govWhyAmil:"«{g}» governs «{w}».", govWhyManevi:"No word governs it: its governor is abstract — the ibtidāʾ for a mubtadaʾ and its khabar, the bareness (tajarrud) for a raised muḍāriʿ.", govWhyTabi:"It follows «{g}» and takes its case from it.", govWhySelf:"The letter fused to its front governs it.", govWhyHidden:"Its governor is deleted: it hangs on an unsaid word (mutaʿalliq bi-maḥdhūf).", govWhyMebni:"It is built (mabnī): its ending does not change, so no governor's work shows on it.", govWhyAn:"A hidden «أن» (an muḍmara) puts it in naṣb.", govWhyNone:"It does no grammatical work and receives none.", govUnknown:"The engines do not decide this word's governor.", labHomeTab:"Index", labSearchPh:"Find a tool — Turkish, English or Arabic", labRecent:"Recently used", labNoHit:"No tool matches «{q}».", labGroup_sarf:"Ṣarf", labGroup_nahw:"Naḥw", labGroup_balagha:"Balāgha", labGroup_fahm:"Reading and learning",
         gameThin:"only {n} here — a full round wants {m}; it will draw from the library instead",
         idafaTab:"Idafa",
         idafaIntro:"Two nouns and a case. The lab builds the idafa and names every rule that fired — or refuses, and names the rule that forbids it.",
@@ -4676,7 +4670,7 @@ const L = {
         idafaNone:"Type two nouns to build an idafa.",
         idafaNote:"Whether the second noun is barred from tanwin is asked of the learned tagger, so a مَمْنُوع مِنَ الصَّرْف takes its fatha in jarr without anyone having to list them.",
         readLbl:"What it comes out meaning",
-        jumlaHonest:"Certainty lives only in the closed classes. For a word-by-word i'rab written by hand, read the stories — every token there is analyzed and reviewed.",
+        jumlaHonest:"Certainty lives only in the closed classes. For a word-by-word i'rab written by hand, read the stories: every word there carries one. They are waiting for a hoca's approval.",
         ilalHead:"الإِعْلَال · the i'lal chain",
         conjIntro:"The conjugator: give it a three- or FOUR-letter root and it recites the full paradigm — the quadriliteral babs for four letters, Form I through its six babs, and the augmented babs — with the i'lal rules applied for hollow, defective, assimilated and doubled roots.",
         conjPh:"root — e.g. نصر or قول",
@@ -4735,7 +4729,7 @@ const L = {
         tahqiqSure:"sure",
         tahqiqGuess:"guess",
         tahqiqNone:"—",
-        tahqiqFoot:"A disagreement does not mean one side is wrong: in some places the engine is reporting that the surface cannot decide. Every one of these rows is kept in content/drills/generated.json, which is the training and measurement set for the algorithms.",
+        tahqiqFoot:"A disagreement does not mean one side is wrong: in some places the engine is reporting that the surface cannot decide.",
         colWord:"Word", colIrab:"Analysis", sheetTopics:"Topics in this sentence",
         roleGame:"What is it doing?", roleGameDesc:"Four words can all be marfu' — name the role, not the case.",
         duelGame:"Beat the Model", duelGameDesc:"The app's statistical reader answers the same question you do — its wrong guesses are your distractors. Outscore it.",
@@ -4770,22 +4764,13 @@ const L = {
         wajhGame:"Name the wajh", wajhGameDesc:"A real sentence, one frame the engines read off its surface — name which wajh it carries.",
         wajhAsk:"Which wajh does this sentence carry? The frame engines read it off the surface; name it before the reveal.",
         wajhNote:"the catalogue note",
-        modelTab:"Model",
-        modelIntro:"The statistical layer, hand open. Type a sentence: for every open noun the model ranks the roles it believes in, as bars — and shows its evidence, every feature the word fired, named in plain language. Verbs and closed-class words get a stand-down line instead: the rules decide those. In the reader the model only votes where the rules cannot; HERE it scores every open noun, and where the rules settle the noun's seat their verdict stands on the card beside the bars and overrules them.",
-        modelScore:"🤖 An averaged perceptron trained at runtime on {n} hand-labelled words. Held out story by story it names the role first try {a}% of the time, within two guesses {b}% — statistics, never i'rab.",
-        modelSkipVerb:"a verb — its cell and person come from the paradigms, and the model stands down.",
-        modelSkipClosed:"closed class or undecided — the tables answer here, not statistics.",
-        modelHonest:"The percentages are the model's raw scores — a softmax over a perceptron's margins, NOT calibrated probabilities: a %100 can be wrong, and is wrong wherever the card says the rules overrule it. The stored hand analyses stay the truth, and the reader always says which one is talking.", modelRules:"the rules settle", modelAgrees:"the model agrees", modelOverruled:"the model is WRONG here — the rules overrule it", modelNoRule:"the rules leave this seat open — only here does the model vote",
-        modelTapHint:"🔬 Tap any evidence chip to WITHHOLD it and watch the belief move — the ablation experiment the engineers run, in your hand. Tap again to restore.",
-        alaqaGame:"Which relation?", alaqaAsk:"What licenses this transfer of meaning?",
+                                                                alaqaGame:"Which relation?", alaqaAsk:"What licenses this transfer of meaning?",
         alaqaGameDesc:"A word says one thing and means another — name the relation between them.",
         alaqaHaqiqi:"Literally:", alaqaMajazi:"Meant:", alaqaQarina:"What forbids the literal reading:",
         alaqaIstiara:"This relation alone makes the majaz an ISTI'ARA rather than a mursal.",
         alaqaPanel:"The relations of majaz mursal", alaqaNamed:"Named by the books without a worked example here:",
         gAll:"All ({n})", gLess:"Fewer", gGroupVocab:"Words", gGroupSarf:"Sarf and number", gGroupNahw:"Nahw", gGroupBalagha:"Balagha", gGroupIbara:"Rendering",
-        tagScore:"🔤 And the two engines trained on the RULES rather than on the corpus, both graded five-fold on roots they have never met. The VERB tagger reads a conjugated form back to its cell — {v}% first try, {v2}% within two, over {vn} examples the conjugator wrote itself from {vr} roots. The NOUN tagger reads a derived noun back to its scale — {i}% first try, {i2}% within two, over {in} examples from {ir} roots and {is} patterns. The scale is all it claims: what the scale is FOR is a second question, and the sentence answers that one.",
-        mlScore:"🧠 Held out and re-tested: the model is trained on every story but one and asked about the one it has never seen, {k} times over, across {n} labelled words. It names the role right first try {a}% of the time, and within two guesses {b}%. Graded instead on the corpus it memorised it would claim {r}% — that gap is why the honest number is the one shown.",
-        stStreak:"day streak", stDue:"due now", stKnown:"words held",
+                        stStreak:"day streak", stDue:"due now", stKnown:"words held",
         ibaraToTr:"The phrase — into Turkish", ibaraToAr:"The phrase — into Arabic",
         ibaraToTrDesc:"Read the ibare and pick what it says. The reveal shows which word governs which.",
         ibaraToArDesc:"You are given the meaning; find the Arabic that carries it, then see why.",
@@ -4940,11 +4925,7 @@ const L = {
         tashbihAgree:"the engine's arkan agree with the authored ones", tashbihDisagree:"the engine's arkan DIFFER from the authored ones — a question for the author or the engine",
         streakTitle:"{d}-day streak \u2014 {r}/{R} reviews, {n}/{N} new words today" },
   tr: {
-        /* wave 81 */ modelPick:"Ya da açık metinden bir cümle al — orada hakem kitabın i'rabıdır:",
-        modelBook:"Kitapta", modelAgree:"Model kitapla aynı fikirde", modelDisagree:"Model kararsız — kural ve kitap kazanır",
-        modelBookNote:"Çubuklar inançtır; altlarındaki satır kitabın kendi tahlilidir. Ayrıldıkları yerde kitap haklıdır, modelin öğreneceği bir şey vardır.",
-        modelSentN:"Cümle {n}", modelTally:"{b} kelimeden {a}: modelin ilk tahmini kitabınki",
-        /* wave 80 */
+        /* wave 81 */                                 /* wave 80 */
         goalRelaxed:"Rahat", goalRegular:"Düzenli", goalSerious:"Ciddi", goalIntense:"Yoğun", goalPreset:"{r} tekrar · {n} yeni kelime",
         playerSent:"Cümle {i} / {n}", playerListening:"Dinleniyor", playerPrev:"Önceki cümle", playerNext:"Sonraki cümle", playerStop:"Durdur",
         /* wave 79 */ goalH:"Günlük hedef · %{p}", goalSub:"Bugün {r} tekrar ve {n} yeni kelime kaldı.", goalDone:"Bugünün hedefi tamam.",
@@ -5087,7 +5068,7 @@ const L = {
         zamakBoth:"İkisi arasında muzârinin aynı karar verir; bu kökün bâbı külliyatta mahfuz değil — ikisi de yazılır.",
         alatLbl:"اسْمُ الْآلَةِ · İsm-i âlet:", alatSemai:"İsm-i âlet SEMÂÎDİR — türetilmez, işitilir; yalnız ezber tablodaki kökler cevap verir.",
         jumlaTab:"Çözücü",
-        jumlaIntro:"HERHANGİ bir Arapça cümle yapıştırın — hiçbir hikâyede olmasa bile. Kapalı sınıflar (cer harfleri, inne'nin kardeşleri, cevâzım…) kesin olarak tanınır; kelime türleri morfolojiden okunur (harf-i tarif, tenvin, muzâri önekleri); Kök Bulucu ile Mîzan kazabildiğini kazar. Çıkarım olan her şey tahmin işareti taşır — çözücü işaretleri okur, i'râb iddia etmez.",
+        jumlaIntro:"Bir Arapça cümle yazın ya da yapıştırın; harekeli de olur, harekesiz de.",
         jumlaPh:"örn. لم يكتب الطالب في الدفتر",
         jumlaGuess:"tahmin",
         shartFrame:"Şart çatısı",
@@ -5110,13 +5091,12 @@ const L = {
         laJinsFrame:"Cins lâ'sı", laJinsIsm:"ismi (fetha üzere mebnî)",
         laJinsKh:"haberi",
         roughLbl:"Kaba çeviri:",
-        mlLbl:"\u{1F9E0} model:",
-        mizanFromBab:"Türediği bâb ·",
+                mizanFromBab:"Türediği bâb ·",
         mizanComputed:"Hesaplanan",
         mizanComputedWhy:"kök harfleri ف ع ل'e oturtuldu, geri kalan her şey yerinde bırakıldı — ne model ne tablo",
         mizanLearned:"Öğrenilen",
         mizanAmbiguous:"Vezin bellidir; VAZÎFE değil. Bu vezin aynı anda {n} vazîfe taşır; hangisinin kastedildiğini ancak kelimenin etrafındaki cümle tayin eder.",
-        labRailLabel:"Atölye âletleri", engRule:"Kural motoru · kesin", engStat:"İstatistik · olasılık", toolRef:"Kural kaynağı", toolRefMarah:"Merâhu'l-Ervâh, {b}", toolRefNote:"Notu aç", toolNext:"Devam", toolGame:"Oyun", zabtTapHint:"Bir kelimeye dokun: âmilini cümlede göstereyim.", wordGovTitle:"Cümlede âmili", amilLafzi:"Lafzî âmil", amilManevi:"Mânevî âmil", amilTabi:"Tâbiʿ", amilSelf:"Bitişik âmil", amilHidden:"Mahzûf âmil", amilMebni:"Mebnî", amilNone:"Ameli yok", govWhyAmil:"«{g}», «{w}» kelimesinin âmilidir.", govWhyManevi:"Onu bir kelime amel etmiyor; âmili mânevîdir: mübtedâ ve haber için ibtidâ, merfû muzâri için tecerrüd.", govWhyTabi:"«{g}» kelimesine tâbidir; i'râbını ondan alır.", govWhySelf:"Önüne bitişik harf onu amel eder.", govWhyHidden:"Âmili mahzûftur: söylenmemiş bir kelimeye müteallıktır.", govWhyMebni:"Mebnîdir: sonu değişmez, üzerinde âmil eseri görünmez.", govWhyAn:"Onu gizli «أن» (en-i muzmere) nasbeder.", govWhyNone:"Ameli yoktur, amel de görmez.", govUnknown:"Bu kelimenin âmilini motorlar belirlemiyor.", labHomeTab:"Dizin", labSearchPh:"Araç ara: Türkçe, İngilizce ya da Arapça", labRecent:"Son kullanılanlar", labNoHit:"«{q}» ile eşleşen âlet yok.", labGroup_sarf:"Sarf", labGroup_nahw:"Nahiv", labGroup_balagha:"Belâgat", labGroup_fahm:"Anlama ve öğrenme",
+        labRailLabel:"Atölye âletleri", engRule:"Kural motoru", engStat:"İstatistik · olasılık", toolRef:"Kural kaynağı", toolRefMarah:"Merâhu'l-Ervâh, {b}", toolRefNote:"Notu aç", toolNext:"Devam", toolGame:"Oyun", zabtTapHint:"Bir kelimeye dokun: âmilini cümlede göstereyim.", wordGovTitle:"Cümlede âmili", amilLafzi:"Lafzî âmil", amilManevi:"Mânevî âmil", amilTabi:"Tâbiʿ", amilSelf:"Bitişik âmil", amilHidden:"Mahzûf âmil", amilMebni:"Mebnî", amilNone:"Ameli yok", govWhyAmil:"«{g}», «{w}» kelimesinin âmilidir.", govWhyManevi:"Onu bir kelime amel etmiyor; âmili mânevîdir: mübtedâ ve haber için ibtidâ, merfû muzâri için tecerrüd.", govWhyTabi:"«{g}» kelimesine tâbidir; i'râbını ondan alır.", govWhySelf:"Önüne bitişik harf onu amel eder.", govWhyHidden:"Âmili mahzûftur: söylenmemiş bir kelimeye müteallıktır.", govWhyMebni:"Mebnîdir: sonu değişmez, üzerinde âmil eseri görünmez.", govWhyAn:"Onu gizli «أن» (en-i muzmere) nasbeder.", govWhyNone:"Ameli yoktur, amel de görmez.", govUnknown:"Bu kelimenin âmilini motorlar belirlemiyor.", labHomeTab:"Dizin", labSearchPh:"Araç ara: Türkçe, İngilizce ya da Arapça", labRecent:"Son kullanılanlar", labNoHit:"«{q}» ile eşleşen âlet yok.", labGroup_sarf:"Sarf", labGroup_nahw:"Nahiv", labGroup_balagha:"Belâgat", labGroup_fahm:"Anlama ve öğrenme",
         gameThin:"burada yalnız {n} tane var — tam bir tur {m} ister; eksiği kütüphaneden tamamlar",
         idafaTab:"İzâfet",
         idafaIntro:"İki isim, bir i'râb. Atölye izâfeti kurar ve işleyen her kaideyi adıyla gösterir — yahut reddeder ve buna mâni olan kaideyi söyler.",
@@ -5127,7 +5107,7 @@ const L = {
         idafaNone:"İzâfet kurmak için iki isim yazın.",
         idafaNote:"İkinci ismin gayr-i munsarif olup olmadığı öğrenmiş etiketleyiciye sorulur; böylece MEMNÛ' MİNE'S-SARF olan bir isim, kimsenin listesine bakmasına gerek kalmadan cerde fethasını alır.",
         readLbl:"Mânâsı nasıl çıkıyor",
-        jumlaHonest:"Kesinlik yalnız kapalı sınıflardadır. Elle yazılmış kelime kelime i'râb için hikâyeleri okuyun — oradaki her kelime tahlilli ve gözden geçirilmiştir.",
+        jumlaHonest:"Kesinlik yalnız kapalı sınıflardadır. Elle yazılmış kelime kelime i'râb için hikâyeleri okuyun: oradaki her kelimenin tahlili yazılıdır, hoca onayı beklenmektedir.",
         ilalHead:"الإِعْلَال · i'lâl zinciri",
         conjIntro:"Çekim motoru: üç yahut DÖRT harfli bir kök verin, tam çekimi okusun — sülâsî mücerredin altı bâbı, mezîd bâblar ve dört harfli köklerde rubâî bâblar; ecvef, nâkıs, misâl ve muzâaf köklerde i'lâl kaideleri uygulanır.",
         conjPh:"kök — örn. نصر veya قول",
@@ -5186,7 +5166,7 @@ const L = {
         tahqiqSure:"kesin",
         tahqiqGuess:"tahmin",
         tahqiqNone:"—",
-        tahqiqFoot:"Uyuşmama, birinin hatalı olduğu anlamına gelmez: motor bâzı yerlerde yüzeyin tayin edemediğini bildirir. Bu satırların tamamı content/drills/generated.json dosyasında saklanır ve algoritmaların eğitim/ölçüm kümesini oluşturur.",
+        tahqiqFoot:"Uyuşmama, birinin hatalı olduğu anlamına gelmez: motor bâzı yerlerde yüzeyin tayin edemediğini bildirir.",
         colWord:"Kelime", colIrab:"İ'rab", sheetTopics:"Bu cümledeki konular",
         roleGame:"Cümledeki görevi ne?", roleGameDesc:"Dört kelime birden merfû olabilir; i'rabı değil, görevi söyle.",
         duelGame:"Modele Karşı", duelGameDesc:"Uygulamanın istatistik okuyucusu aynı soruya cevap verir — yanlış tahminleri sizin çeldiricilerinizdir. Onu geçin.",
@@ -5221,22 +5201,13 @@ const L = {
         wajhGame:"Hangi vecih?", wajhGameDesc:"Gerçek bir cümle, motorların yüzeyden okuduğu tek bir kalıp — hangi vechi taşıdığını söyleyin.",
         wajhAsk:"Bu cümle hangi vechi taşıyor? Kalıp motorları bunu yüzeyden okur; açılıştan önce siz adlandırın.",
         wajhNote:"katalog notu",
-        modelTab:"Model",
-        modelIntro:"İstatistik katmanı, eli açık. Bir cümle yazın: model her açık isim için inandığı görevleri çubuklar hâlinde sıralar — ve delilini gösterir: kelimenin ateşlediği her özellik, açık dille adlandırılmış. Fiiller ve kapalı sınıf kelimeler ise dürüst bir çekilme satırı alır: onları kaideler karara bağlar. Okuyucuda model yalnız kaidelerin karar veremediği yerde oy kullanır; BURADA her açık ismi puanlar ve kaideler ismin makamını belirlediğinde onların hükmü kartta çubukların yanında durur ve onları geçersiz kılar.",
-        modelScore:"🤖 Çalışma anında {n} el ile etiketlenmiş kelime üzerinde eğitilen ortalamalı perceptron. Hikâye hikâye dışarıda bırakılarak sınandığında görevi ilk tahminde %{a}, ilk iki tahminde %{b} bilir — istatistiktir, i'râb değildir.",
-        modelSkipVerb:"fiil — kalıbı ve şahsı çekim cetvellerinden gelir; model geri çekilir.",
-        modelSkipClosed:"kapalı sınıf yahut belirsiz — burada cetveller cevap verir, istatistik değil.",
-        modelHonest:"Yüzdeler modelin ham puanlarıdır — bir perseptron marjları üzerinde softmax, kalibre edilmiş olasılık DEĞİL: %100 de yanlış olabilir ve kartın kaidelerin onu geçersiz kıldığını söylediği her yerde yanlıştır. Saklanan el tahlilleri hakikat olarak kalır ve okuyucu hangisinin konuştuğunu dâimâ söyler.", modelRules:"kaideler belirliyor", modelAgrees:"model uyuyor", modelOverruled:"model burada YANLIŞ — kaideler onu geçersiz kılar", modelNoRule:"kaideler bu makamı açık bırakıyor — model yalnız burada oy kullanır",
-        modelTapHint:"🔬 Delil fişlerinden birine dokunun, o delili SAKLAYIN ve kanaatin nasıl oynadığını izleyin — mühendislerin yaptığı ablasyon deneyi, elinizin altında. Tekrar dokunmak geri getirir.",
-        alaqaGame:"Hangi alâka?", alaqaAsk:"Bu mana nakline ne izin veriyor?",
+                                                                alaqaGame:"Hangi alâka?", alaqaAsk:"Bu mana nakline ne izin veriyor?",
         alaqaGameDesc:"Kelime bir şey söyler, başka bir şey kasteder — aradaki alâkayı adlandırın.",
         alaqaHaqiqi:"Hakiki manası:", alaqaMajazi:"Kastedilen:", alaqaQarina:"Hakiki manayı engelleyen karîne:",
         alaqaIstiara:"Yalnız bu alâka mecazı MÜRSEL değil İSTİÂRE yapar.",
         alaqaPanel:"Mecâz-ı mürselin alâkaları", alaqaNamed:"Kitapların adını sayıp burada örneklendirilmeyenler:",
         gAll:"Hepsi ({n})", gLess:"Daha az", gGroupVocab:"Kelimeler", gGroupSarf:"Sarf ve aded", gGroupNahw:"Nahiv", gGroupBalagha:"Belâgat", gGroupIbara:"Tercüme",
-        tagScore:"🔤 Külliyattan değil KAİDELERDEN eğitilen iki motor; ikisi de hiç görmedikleri kökler üzerinde beş katlı ölçüldü. FİİL etiketleyicisi, çekimli bir sîgayı kendi hânesine geri okur — ilk tahminde %{v}, ilk iki tahminde %{v2}; {vr} kökten çekim motorunun kendi ürettiği {vn} örnek üzerinde. İSİM etiketleyicisi, türemiş bir ismi kendi veznine geri okur — ilk tahminde %{i}, ilk iki tahminde %{i2}; {ir} kök ve {is} kalıptan {in} örnek üzerinde. İddiası yalnız vezindir: o veznin hangi vazîfede olduğu ayrı bir sorudur, onu da cümle söyler.",
-        mlScore:"🧠 Dışarıda bırakıp yeniden sınama: model, bir hikâye hariç bütün hikâyelerle eğitilip hiç görmediği o hikâyeden sorulur — {k} kez, toplam {n} etiketli kelime üzerinde. İlk tahminde %{a}, ilk iki tahmin içinde %{b} isabet eder. Ezberlediği külliyat üzerinde ölçülseydi %{r} iddia ederdi; gösterilen sayının dürüst olanı seçilmesinin sebebi bu farktır.",
-        stStreak:"günlük seri", stDue:"tekrar zamanı", stKnown:"tutulan kelime",
+                        stStreak:"günlük seri", stDue:"tekrar zamanı", stKnown:"tutulan kelime",
         ibaraToTr:"İbâre — Türkçeye", ibaraToAr:"İbâre — Arapçaya",
         ibaraToTrDesc:"İbâreyi okuyun ve ne dediğini seçin. Cevapta hangi kelimenin hangisine amel ettiği gösterilir.",
         ibaraToArDesc:"Mana verilir; onu taşıyan Arapçayı bulun, sonra sebebini görün.",
@@ -6383,7 +6354,7 @@ function renderStory(open362){
       const bdLbl = bdKind && BadiEngine.LBL[bdKind] ? BadiEngine.LBL[bdKind].ar.split(/[\s(]/)[0] : "بَدِيع";
       jml.innerHTML = `✦ <span lang="ar">${ts ? "تَشْبِيه" : mj ? "مَجَاز" : kn ? "كِنَايَة" : bd ? bdLbl : "بَلَاغَة"}</span>`;
       jml.title = ui().jmlChip; jml.setAttribute("aria-label", ui().jmlChip);
-      jml.addEventListener("click", () => { markRead(sen, ch); openIrabSheet(sen); });
+      jml.addEventListener("click", () => { markRead(sen, ch); openIrabSheet(sen, 1); });
       tools.appendChild(jml);
     }
     if (bare380) { if (!kept380) tools.appendChild(Bare380.button(sen, sec)); }
@@ -6948,7 +6919,7 @@ const Keep491 = {
    · what counts over the whole shelf (Relax: the audits' lines) is counted then, and its line says so until then;
    · a tap on anything else in a tool is held, as a tap before the code is. */
 const Lab375 = {
-  WHOLE: new Set(["sarf", "model"]), FREE: new Set(["adad", "maqsud", "nida", "ilal", "arud", "khilaf", "alfiyya", "huruf", "sila365", "jana", "qatr", "izhar"]),
+  WHOLE: new Set(["sarf"]), FREE: new Set(["adad", "maqsud", "nida", "ilal", "arud", "khilaf", "alfiyya", "huruf", "sila365", "jana", "qatr", "izhar"]),
   EMPTY: { shopOut: "shop", waqfOut: "waqf", ishtOut: "isht", qawaidOut: "qawaid", tawkidOut: "tawkid", sledgerOut: "sledger", fahmOut: "fahm", majazOut: "majaz", dabtOut: "dabt", tashbihOut: "tashbih", innaOut: "inna", wujuhOut: "wujuh", hadhfOut: "hadhf", signWordOut: "sign", tartibSenOut: "tartib" },
   PASS: ".lab-home *,[data-tool],[data-lab],[data-seed],[data-note],[data-ref],[data-story-id],[data-next-lab],input,select,textarea,label,summary",
   OWN: new Set(["bab35Tally", "maqsudSum"]),   // two sums over a table, not over the stories
@@ -21440,17 +21411,14 @@ function hocaChain(rows, lang){
     } else if (r.wajh) gloss = `${r.wajh.ar} — ${lang === "tr" ? r.wajh.tr : r.wajh.en}`;
     else if (r.kind === "particle") gloss = r.notes.length ? r.notes[r.notes.length - 1][lang] : "";
     // which question does the NEXT word answer?
-    let q = null, qMl = false;
+    let q = null;
     const nxt = rows[i + 1];
     if (nxt) {
       if (r.kind && r.kind.startsWith("verb")) q = ROLE_Q.fail;
       else if (r.kind === "particle" && r.seg && JARR_Q[r.seg[r.seg.length - 1]]) q = JARR_Q[r.seg[r.seg.length - 1]];
-      // the model's guess wears the model's badge — a statistical question
-      // must never dress as a rule-derived one.
-      else if (nxt.ml && nxt.ml.length && ROLE_Q[nxt.ml[0].r] && nxt.ml[0].pct >= 40) { q = ROLE_Q[nxt.ml[0].r]; qMl = true; }
     }
     lines.push(`<div class="hoca-line"><b lang="ar">${escapeAttr(r.w)}</b> — ${gloss || "·"}${
-      q ? ` <span class="hoca-q">${qMl ? "🧠 " : ""}${q[lang]}${qMl ? (lang === "tr" ? " (tahmin)" : " (model guess)") : ""}</span>` : ""}</div>`);
+      q ? ` <span class="hoca-q">${q[lang]}</span>` : ""}</div>`);
   });
   return lines.join("");
 }
@@ -21459,12 +21427,13 @@ function hocaChain(rows, lang){
 // everything else stays Arabic. Explicitly ROUGH; a bridge, not a claim.
 function roughGloss(rows, lang){
   const bits = rows.map(r => {
+    { const n = Sade492.rough(r, lang); if (n && !(r.kind || "").startsWith("noun")) return n; }
     if (r.gloss) return T(r.gloss).split(/[,;·]/)[0].trim();
     if (r.kind && r.kind.startsWith("verb") && r.root && r.wazn) {
       const mas = realizeMasdar(r.root, r.wazn);
       if (mas) return mas + (lang === "tr" ? " etmek·" : " (to do)·");
     }
-    if (r.kind === "particle") return null;
+    if (r.kind === "particle") return Sade492.rough(r, lang);   /* (v492-THL) a negation, a question and a future are said */
     return r.seg ? r.seg[0] : r.w;
   }).filter(Boolean);
   return bits.length > 1 ? bits.join(" — ") : null;
@@ -21486,12 +21455,13 @@ function* jumlaGen367(){
   if (!rows.length) return null;
   if (tv368) try { Nahw369.eng.add(rows); } catch (e) {}   // (v369 fix) these endings are the vowelling engine's own guesses, not written ones (Nahw369.natOff reads only written cases)
   const lang = state.uiLang === "tr" ? "tr" : "en";
-  let h = verifyMarkHtml(null);   // (v338) a typed sentence is the engine's reading, and says so
+  Sade492.css(); const all492 = Sade492.on();
+  let h = verifyMarkHtml(null), hs = "";   // (v492-THL) hs: what waits under the fold; (v338) a typed sentence is the engine's reading, and says so
   if (tv368) h += Typed368.note(tv368, lang);
   const yqT = [], yq491 = []; let yqOn = false; try { Yaqin369.css(); yqOn = true; h += Yaqin369.SUM_HOLD; } catch (e) { yqOn = false; }   // (v369) the certainty of each reading: one summary line here, filled when the last card is read
   const tv369 = tv368 && tv368.w && tv368.w.length === rows.length ? tv368 : tv368 ? { text: tv368.text } : null;
   const st = sentenceType(rows);
-  if (st) h += `<p class="conj-known"><span lang="ar">${SENT_TYPE_LBL[st].ar}</span> — ${SENT_TYPE_LBL[st][lang]}</p>`;
+  if (st) hs += `<p class="conj-known"><span lang="ar">${SENT_TYPE_LBL[st].ar}</span> — ${SENT_TYPE_LBL[st][lang]}</p>`;
   yield { h, rows, i: -1 };
   // the SHART frame, when one stands: the adat with its doctrine, the shart
   // and jawab pointed at by NUMBER (the cards below are numbered), and the
@@ -21500,7 +21470,7 @@ function* jumlaGen367(){
     const U = ui();
     const piece = (lbl, idx) => idx >= 0
       ? `<span class="sf-piece"><small>${lbl}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[idx].w)}</b> <span class="sf-n">#${idx + 1}</span></span>` : "";
-    h += `<div class="shart-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+    hs += `<div class="shart-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
       <span class="sf-title">${U.shartFrame}</span></div>
       <div class="sf-row">${piece(U.shartSh, f.shart)}<span class="sf-arrow">←</span>${
         piece(U.shartJw + (f.mark === "lam" ? " (" + U.shartLam + ")" : f.mark === "fa" ? " (" + U.shartFa + ")" : ""), f.jawab)}</div>
@@ -21515,19 +21485,19 @@ function* jumlaGen367(){
     const piece = (lbl, idx) => idx >= 0 && rows[idx]
       ? `<span class="sf-piece"><small>${lbl}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[idx].w)}</b> <span class="sf-n">#${idx + 1}</span></span>` : "";
     if (f.kind === "lajins") {
-      h += `<div class="shart-frame tq-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.doctrine.ar}</span>
+      hs += `<div class="shart-frame tq-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.doctrine.ar}</span>
         <span class="sf-title">${U.laJinsFrame}</span></div>
         <div class="sf-row">${piece(U.laJinsIsm, f.ism)}${f.kh >= 0 ? `<span class="sf-arrow">←</span>${piece(U.laJinsKh, f.kh)}` : ""}</div>
         <p class="vnote">${f.doctrine[lang]}</p>
         <p class="vnote sf-nukta">✦ ${f.order[lang]}</p></div>`;
     } else if (f.kind === "maful-muqaddam") {
-      h += `<div class="shart-frame tq-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.doctrine.ar}</span>
+      hs += `<div class="shart-frame tq-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.doctrine.ar}</span>
         <span class="sf-title">${U.taqdimFrame}</span></div>
         <div class="sf-row">${piece(U.taqdimMf, f.mf)}<span class="sf-arrow">←</span>${piece(U.taqdimV, f.v)}</div>
         <p class="vnote">${f.doctrine[lang]}</p>
         <p class="vnote sf-nukta">✦ ${f.order[lang]}</p></div>`;
     } else {
-      h += `<div class="shart-frame tq-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.doctrine.ar}</span>
+      hs += `<div class="shart-frame tq-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.doctrine.ar}</span>
         <span class="sf-title">${U.taqdimFrame}</span></div>
         <div class="sf-row">${piece(U.taqdimKh, f.kh)}<span class="sf-arrow">←</span>${piece(U.taqdimMb, f.mb)}</div>
         <p class="vnote">${f.doctrine[lang]}</p>${
@@ -21540,7 +21510,7 @@ function* jumlaGen367(){
   QasrEngine.read(rows).forEach(f => {
     const U = ui();
     const span = idxs => idxs.map(ix => escapeAttr(rows[ix].w)).join(" ");
-    h += `<div class="shart-frame qs-frame"><div class="sf-head"><span class="sf-adat" lang="ar">الْقَصْرُ</span>
+    hs += `<div class="shart-frame qs-frame"><div class="sf-head"><span class="sf-adat" lang="ar">الْقَصْرُ</span>
       <span class="sf-title">${U.qasrFrame}</span></div>
       <div class="sf-row">${f.maqsur.length ? `<span class="sf-piece"><small>${U.qasrMaqsur}</small> <b lang="ar" dir="rtl">${span(f.maqsur)}</b></span>
       <span class="sf-arrow">←</span>` : ""}
@@ -21557,7 +21527,7 @@ function* jumlaGen367(){
     const U = ui();
     const piece = p => p.idx >= 0 && rows[p.idx]
       ? `<span class="sf-piece"><small>${p.lbl[lang]}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[p.idx].w)}</b> <span class="sf-n">#${p.idx + 1}</span></span>` : "";
-    h += `<div class="shart-frame tm-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+    hs += `<div class="shart-frame tm-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
       <span class="sf-title">${U.inshaFrame}</span></div>${
       f.pieces.length ? `<div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">←</span>`)}</div>` : ""}
       <p class="vnote">${f.doctrine[lang]}</p></div>`;
@@ -21568,7 +21538,7 @@ function* jumlaGen367(){
     const U = ui();
     const piece = p => p.idx >= 0 && rows[p.idx]
       ? `<span class="sf-piece"><small>${p.lbl[lang]}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[p.idx].w)}</b> <span class="sf-n">#${p.idx + 1}</span></span>` : "";
-    h += `<div class="shart-frame tm-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+    hs += `<div class="shart-frame tm-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
       <span class="sf-title">${U.istifhamFrame}</span></div>${
       f.pieces.length ? `<div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">←</span>`)}</div>` : ""}
       <p class="vnote">${f.doctrine[lang]}</p></div>`;
@@ -21580,7 +21550,7 @@ function* jumlaGen367(){
     const U = ui();
     const piece = p => p.idx >= 0 && rows[p.idx]
       ? `<span class="sf-piece"><small>${p.lbl[lang]}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[p.idx].w)}</b> <span class="sf-n">#${p.idx + 1}</span></span>` : "";
-    h += `<div class="shart-frame wasl-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+    hs += `<div class="shart-frame wasl-frame"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
       <span class="sf-title">${U.waslFrame}</span></div>${
       f.pieces.length ? `<div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">←</span>`)}</div>` : ""}
       <p class="vnote">${f.doctrine[lang]}</p></div>`;
@@ -21588,23 +21558,17 @@ function* jumlaGen367(){
   /* (v379-BAL) how firmly the statement is said: the emphases, counted */
   KhabarEngine379.read(rows).forEach(f => {
     const piece = p => `<span class="sf-piece"><small>${p.lbl[lang]}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[p.idx].w)}</b> <span class="sf-n">#${p.idx + 1}</span></span>`;
-    h += `<div class="shart-frame wasl-frame kh379"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+    hs += `<div class="shart-frame wasl-frame kh379"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
       <span class="sf-title">${ui().kh379Frame}</span></div><div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">+</span>`)}</div>
       <p class="vnote">${f.doctrine[lang]}</p></div>`;
   });
   const rough = roughGloss(rows, lang);
-  if (rough) h += `<p class="bab-line">${ui().roughLbl} ${rough}</p>`;
-  h += `<div class="hoca">${hocaChain(rows, lang)}</div>`;
-  h += shajaraHtml(rows, lang) + qawaidLedgerHtml(rows, lang);
+  if (rough) hs += `<p class="bab-line">${ui().roughLbl} ${rough}</p>`;
+  hs += `<div class="hoca">${hocaChain(rows, lang)}</div>`;
   yield { h, rows, i: -1 };
   // One CARD per word, not one table row. A table of i'rab needs a sideways
   // scroll on a phone, and an i'rab you have to scroll sideways to read is one
   // you do not read. The rail on the inline-start carries the certainty.
-  const RL = state.uiLang === "tr"
-    ? { fail:"fâil", maful:"mef'ûl", mubtada:"mübteda", khabar:"haber",
-        mudaf:"muzâf", hal:"hâl", tabi:"tâbi", jarr:"mecrur" }
-    : { fail:"fa'il", maful:"maf'ul", mubtada:"mubtada", khabar:"khabar",
-        mudaf:"mudaf", hal:"hal", tabi:"tabi", jarr:"majrur" };
   const MAN = state.uiLang === "tr"
     ? { lafzi: "lafzî", taqdiri: "takdîrî", mahalli: "mahallî" }
     : { lafzi: "lafzi", taqdiri: "taqdiri", mahalli: "mahalli" };
@@ -21612,54 +21576,44 @@ function* jumlaGen367(){
   /* (v346) the reason chain under each engine line, marked «Otomatik»: the governors from the Zabt reading of the same words (GovView) */
   let gv346 = null; try { const v = DabtEngine.vowel(rows.map(r => r.w).join(" "), "endings"); if (v && v.words.length === rows.length) gv346 = { r: GovView.forDabt(v).r, words: v.words.map(x => x.out || x.w) }; } catch (e) { gv346 = null; }
   yield { h, rows, i: 0 };
+  /* (v492-THL) every word's line first, then one check across all panels (Tutarli492.settle), then the cards */
+  const C492 = []; for (let i = 0; i < rows.length; i++) { let mb = null, chip = null; try { mb = Murib.line(rows, i); } catch (e) {} yield { h, rows, i: 0 };
+    let yq = null; if (yqOn && mb) { try { yq = Yaqin369.card(rows, i, mb, tv369); } catch (e) { yq = null; } } try { chip = (CaseEngine.claim(rows, i) || {}).k || null; } catch (e) {} C492.push({ mb, yq, chip }); }
+  const V492 = Tutarli492.settle(rows, C492);
+  yield { h, rows, i: 0 };
   for (let i = 0; i < rows.length; i++) { const r = rows[i];
     const chips = [];
     if (r.root) chips.push(`<span class="vchip ar" lang="ar">${ui().jadhrRoot} ${escapeAttr(r.root)}</span>`);
     if (r.wazn) chips.push(`<span class="vchip ar" lang="ar">${escapeAttr(r.wazn)}</span>`);
-    // the engine's own CASE claim, where the surface settles one — the same
-    // CaseEngine the tahqiq panel and the drill bank grade.
-    try {
-      const cc = CaseEngine.claim(rows, i);
-      if (cc && cc.k !== "harf")
-        chips.push(`<span class="vchip case" lang="ar">${(CaseEngine.LBL[cc.k] || {}).ar || cc.k}</span>`);
-    } catch (e) {}
+    /* the case the surface settles (CaseEngine), unless it is not the case of the word's line */
+    { const k = C492[i].chip; if (k && k !== "harf") chips.push(`<span class="vchip case" lang="ar">${(CaseEngine.LBL[k] || {}).ar || k}</span>`); }
     if (!r.sure) chips.push(`<span class="vchip">${ui().jumlaGuess}</span>`);
     const tags = [];
     if (r.realize) tags.push(`<span class="rz-badge">${
       ({ haraka: "◌َ", huruf: "ا و ي", hadhf: "✂", mahalli: "▣" })[r.realize.by]} ${
       MAN[r.realize.manner]}</span>`);
-    if (r.ml) tags.push(`<span class="vchip ml">${ui().mlLbl} ${
-      r.ml.map(m => `${RL[m.r]} %${m.pct}`).join(" · ")}</span>`);
-    // the automatic mu'rib: ONE composed line per word — class, bina/case
-    // with its sign, office — in the muhaqqiq's red ink, with its EN/TR
-    // reading under it and the model's vote (if that is all there is for
-    // the office) badged OUTSIDE the line.
-    let mb = null; try { mb = Murib.line(rows, i); } catch (e) {}
-    yield { h, rows, i };   /* (v368-S) the word's line (up to 0.2 s at 4× CPU where a concealed doer is read: TaqdirEngine.ghosts) and its card's reasons in two tasks; same calls, same order */
-    let yq = null; if (yqOn && mb) { try { yq = Yaqin369.card(rows, i, mb, tv369); yqT.push(yq.tier); } catch (e) { yq = null; } } yq491.push(yq);   // (v369) certain / likely / open, with the other readings
-    h += `<li class="vrow${r.sure ? "" : " guess"}"${yq ? Yaqin369.liAttrs(yq) : ""}>
-      <div class="vhead"><span class="vn">${i + 1}</span>
-        <span class="vw${yq ? Yaqin369.cls(yq.tier) : ""}" lang="ar" dir="rtl">${escapeAttr(tv368 ? Imla377.text(r.w) : r.w)}</span>${yq && yq.tier !== "certain" && (yq.tier === "open" || yq.alts.length) ? Yaqin369.chip(lang) : ""}${
-        r.seg && r.seg.length > 1
-          ? `<span class="vseg" lang="ar" dir="rtl">${escapeAttr(r.seg.join(" + "))}</span>` : ""}</div>${
+    const mb = C492[i].mb, yq = C492[i].yq; if (yq) yqT.push(yq.tier); yq491.push(yq);   // (v369) certain / likely / open, with the other readings
+    const notes = Tutarli492.notes(rows, V492, i);
+    h += Sade492.row(r, i, C492[i], lang, escapeAttr(tv368 ? Imla377.text(r.w) : r.w), `${r.seg && r.seg.length > 1
+          ? `<span class="vseg" lang="ar" dir="rtl">${escapeAttr(r.seg.join(" + "))}</span>` : ""}${
       mb ? `<div class="murib" lang="ar" dir="rtl">${tv368 ? Imla377.line(mb.ar, rows) : mb.ar}</div>
-        <div class="murib-x">${escapeAttr(mb[lang === "tr" ? "tr" : "en"])}${
-        mb.ml ? ` · <span class="vchip ml">🧠 ${RL[mb.ml.r]} %${mb.ml.pct}</span>` : ""}</div>${Nahw374.cardHtml(mb, lang, rows, i)/* v374-QWD */}${yq ? Yaqin369.rolePanel(yq, lang) : ""}${Illa346.ladderHtml(null, { line: mb.ar, w: r.w, auto: true, gov: gv346 && gv346.r[i] ? { x: gv346.r[i], words: gv346.words } : null, opt: Illa346.typedOpt(r.w, mb.ar) }).replace('id="illa346"', 'data-i="' + i + '"')}${Jana365.typedHtml(r, mb)/* v365-N */}` : ""}${
+        <div class="murib-x">${escapeAttr(mb[lang === "tr" ? "tr" : "en"])}</div>${Nahw374.cardHtml(mb, lang, rows, i)/* v374-QWD */}${Illa346.ladderHtml(null, { line: mb.ar, w: r.w, auto: true, gov: gv346 && gv346.r[i] && !(yq && yq.tier === "open") ? { x: gv346.r[i], words: gv346.words } : null, opt: Illa346.typedOpt(r.w, mb.ar) }).replace('id="illa346"', 'data-i="' + i + '"')}${Jana365.typedHtml(r, mb)/* v365-N */}` : ""}${
       r.lemma ? `<div class="vlex"><b lang="ar">${escapeAttr(r.lemma)}</b>${
         r.gloss ? " — " + T(r.gloss) : ""}</div>` : ""}${Istilah372.cardHtml(r, lang, rows)/* v372-QWD */}${
       chips.length ? `<div class="vmeta">${chips.join("")}</div>` : ""}${
-      r.notes.length ? `<p class="vnote">${r.notes.map(n => n[lang]).join(" · ")}</p>` : ""}${
-      tags.length ? `<div class="vtags">${tags.join("")}</div>` : ""}</li>`;
+      notes.length ? `<p class="vnote">${notes.map(n => n[lang]).join(" · ")}</p>` : ""}${
+      tags.length ? `<div class="vtags">${tags.join("")}</div>` : ""}`, all492);
     yield { h, rows, i: i + 1 };
   }
   h += `</ul>`;
   if (yqOn) h = h.replace(Yaqin369.SUM_HOLD, yqT.length ? Yaqin369.summaryHtml(Yaqin369.tally(yqT), lang, "words") : "");   // (v369) the summary line, in the place kept for it
-  try { h += adabLedgerHtml(rows, lang); } catch (e) {}
-  try { h += tartibLedgerHtml(rows, lang); } catch (e) {}
+  hs = shajaraHtml(rows, lang, V492) + qawaidLedgerHtml(rows, lang, V492) + hs;
+  try { hs += adabLedgerHtml(rows, lang); } catch (e) {}
+  try { hs += tartibLedgerHtml(rows, lang); } catch (e) {}
   const rd = ReadingEngine.read(rows, lang);
-  if (rd) h += `<div class="vread"><span class="vr-lbl">${ui().readLbl}</span>
+  if (rd) hs += `<div class="vread"><span class="vr-lbl">${ui().readLbl}</span>
     <p>${rd.text}</p>${rd.why ? `<p class="vnote">${rd.why}</p>` : ""}</div>`;
-  h += `<p class="sarf-note">${ui().jumlaHonest}</p>`;
+  h += Sade492.bar(all492) + Sade492.fold(hs + `<p class="sarf-note">${ui().jumlaHonest}</p>` + Sade492.keep(), all492);
   try { Office491.at = { s: conjState.jumla, w: rows.map(r => String(r.w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "")), y: yq491, r: tv368 ? null : rows }; } catch (e) {}   // (v491) what the model may add to: the words and their cards; r: the rows, where the learner wrote the vowels
   return h;
 }
@@ -21676,7 +21630,7 @@ const Jumla367 = {
   gen: 0, after: null,
   /* the skeleton of what is still coming: each word's number and letters, «…» where its line will stand */
   skel(y){ const rest = y.rows.slice(Math.max(0, y.i)).map((r, k) => `<li class="w367" aria-busy="true"><div class="vhead"><span class="vn">${Math.max(0, y.i) + k + 1}</span>
-      <span class="vw" lang="ar" dir="rtl">${escapeAttr(r.w)}</span></div><div class="murib w367l" lang="ar">…</div></li>`).join("");
+      <span class="vw" lang="ar" dir="rtl">${escapeAttr(r.w)}</span> <span class="w367l">…</span></div></li>`).join("");
     return y.h + (y.i < 0 ? `<ul class="vlist">` : "") + rest + `</ul><p class="ref-intro warm341" aria-busy="true">…</p>`; },
   done(){ const f = this.after; this.after = null; if (f) try { f(); } catch (e) {} },
   run(){ const out = document.getElementById("jumlaOut"); if (!out) return;
@@ -22188,220 +22142,12 @@ function mizanOne(w){
   return h;
 }
 function renderMizanOut(){ labFrame("mizanOut", conjState.mizan, mizanOne); }
-// ---------- the Model lab: the statistical layer shows its hand ----------
-// Type any sentence and watch the runtime IrabModel read it: for every open
-// noun, its ranked roles as bars, and the EVIDENCE — the features the word
-// fired, each named in plain language. Verbs and closed-class words get an
-// honest stand-down line instead: the rules already decide those, and the
-// model only votes where the rules cannot. The panel leads with the held-out
-// score, because a learner reading probability bars should know how often
-// this reader is right on a sentence it has never seen.
-function modelFeatLbl(f){
-  const tr = state.uiLang === "tr";
-  const L2 = (en, t) => (tr ? t : en);
-  // a conjunction chip names both parents — the pair IS the evidence
-  if (f.includes("*")) {
-    const half = x => x === "av" ? L2("after a verb", "fiilden sonra")
-                    : x === "tw" ? "tanwin" : modelFeatLbl(x);
-    return f.split("*").map(half).join(" × ");
-  }
-  if (f === "al") return L2("wears ال", "harf-i tarifli");
-  if (f === "tanwin") return "tanwin";
-  if (f === "ta") return L2("ta marbuta", "tâ-i merbûta");
-  if (f === "pron") return L2("attached pronoun", "bitişik zamir");
-  if (f === "first") return L2("sentence-initial", "cümle başı");
-  if (f === "last") return L2("sentence-final", "cümle sonu");
-  if (f === "early") return L2("early in the sentence", "cümlenin başlarında");
-  if (f === "mid") return L2("mid-sentence", "cümle ortası");
-  if (f === "late") return L2("late in the sentence", "cümlenin sonlarında");
-  if (f === "after-verb") return L2("after a verb", "fiilden sonra");
-  if (f === "after-jarr") return L2("after a jarr letter", "cer harfinden sonra");
-  if (f === "after-noun") return L2("after a noun", "isimden sonra");
-  if (f === "waw-start") return L2("opens with و/ف", "و/ف ile başlar");
-  if (f === "gov-jarr") return L2("a jarr governor before it", "önünde cer âmili");
-  if (f === "gov-verbal") return L2("a verbal-force governor before it", "önünde fiil kuvvetli âmil");
-  if (f === "prev-bare") return L2("a bare noun before it (idafa head shape)", "önünde yalın isim (izâfet başı)");
-  if (f === "next-al") return L2("the next word wears ال", "sonraki kelime harf-i tarifli");
-  if (f === "agree-sign") return L2("its sign agrees with the word before", "alâmeti öncekiyle uyuşuyor");
-  if (f.startsWith("sign-")) return L2("ending sign: ", "son alâmet: ") + f.slice(5);
-  if (f.startsWith("by-")) return L2("i'rab shown by ", "i'râb yolu: ") + f.slice(3);
-  if (f.startsWith("irc-")) return L2("settled case: ", "belirlenen hâl: ") + f.slice(4);
-  if (f.startsWith("ppk-")) return L2("governor's class: ", "âmilin sınıfı: ") + f.slice(4);
-  if (f.startsWith("pp-")) return L2("the word before is a ", "önceki kelime: ") + ({ verb: L2("verb", "fiil"), noun: L2("noun", "isim"), propn: L2("name", "özel isim"), part: L2("particle", "harf"), prep: L2("jarr letter", "cer harfi"), pron: L2("pronoun", "zamir"), adv: L2("adverb", "zarf"), conj: L2("conjunction", "atıf harfi"), adj: L2("adjective", "sıfat") }[f.slice(3)] || f.slice(3));   /* (wave 83) */
-  if (f.startsWith("ns-")) return L2("the next word's sign: ", "sonraki kelimenin alâmeti: ") + f.slice(3);
-  if (f === "fn") return L2("first noun after the verb", "fiilden sonraki ilk isim");
-  if (f === "nfn") return L2("a later noun after the verb", "fiilden sonraki ilk isim değil");
-  if (f.startsWith("pk-")) return L2("closed class: ", "kapalı sınıf: ") + f.slice(3);
-  if (f.startsWith("len-")) return L2("length ", "uzunluk ") + f.slice(4);
-  return f;
-}
-function modelBarsHtml(fs){
-  // the belief bars for one feature vector — shared by the first paint and
-  // every live-ablation repaint, so the two can never disagree about a bar.
-  // The leader always shows; a runner-up earns its bar at 3% belief — a %0
-  // bar is not honesty, it is furniture.
-  const pred = IrabModel.rank(IrabModel.train(), fs).slice(0, 3)
-    .filter((p, k) => k === 0 || p.p >= 0.03);
-  return pred.map(p => {
-    const R = DUEL_ROLES[p.r];
-    return `<div class="mbar">
-      <span class="mbar-lbl"><span lang="ar">${R.ar}</span> · ${state.uiLang === "tr" ? R.tr : R.en}</span>
-      <span class="mbar-track"><span class="mbar-fill" style="width:${
-        Math.max(2, Math.round(p.p * 100))}%;background:var(--role-${p.r})"></span></span>
-      <span class="mbar-p">%${Math.round(p.p * 100)}</span></div>`;
-  }).join("");
-}
-// the cards of the CURRENT render — each holds its features and which of
-// them the reader has withheld. Rebuilt on every input; a chip toggle only
-// repaints its own card's bars.
-let MODEL_CARDS = [];
-
-// ================= wave 81: the Model lab judged by the book =================
-// The lab used to take typed text only, so the model's belief could never be checked against anything. A sentence of
-// the open text (or the first on the shelf) carries the book's own i'rab for every role-bearing word: the card shows
-// the belief bars and the evidence chips exactly as before, and under them the book's line and a verdict — the model
-// agrees, or the model is unsure and the rules and the book win. Nothing is retrained; the book is only read.
-function modelSentSource(){
-  const chs = (typeof CUR !== "undefined" && CUR && CHAPTERS && CHAPTERS.length) ? CHAPTERS : (STORIES[0] ? STORIES[0].chapters : []);
-  const out = [];
-  for (const ch of chs) { for (const sen of ch.sentences) { if (sen.tokens.some(t => RoleEngine.of(t))) out.push(sen); if (out.length >= 12) return out; } }
-  return out;
-}
-function modelSentChipsHtml(){
-  const cur = conjState.modelSen;
-  return modelSentSource().map((sen, i) => `<button data-model-sen="${i}" class="${cur && cur.id === sen.id ? "on" : ""}">${ui().modelSentN.replace("{n}", i + 1)}</button>`).join("");
-}
-function renderModelSentChips(){ const el = document.getElementById("modelSents"); if (el) { el.innerHTML = modelSentChipsHtml(); bindModelSentChips(); } }
-function bindModelSentChips(){
-  const src = modelSentSource();
-  document.querySelectorAll("#modelSents [data-model-sen]").forEach(b => b.addEventListener("click", () => {
-    const sen = src[+b.dataset.modelSen]; if (!sen) return;
-    conjState.modelSen = sen;
-    conjState.model = sen.tokens.map(t => t.s.full).join(" ");
-    const inp = document.getElementById("modelIn"); if (inp) inp.value = conjState.model;
-    renderModelSentChips(); renderModelOut();
-  }));
-}
-function modelVerdictHtml(tok, fs){
-  const book = RoleEngine.of(tok);
-  if (!book) return "";
-  const top = IrabModel.rank(IrabModel.train(), fs)[0];
-  const ok = !!top && top.r === book;
-  const line = tok.irab ? (tok.irab[state.uiLang] || tok.irab.en || "") : "";
-  return `<div class="model-verdict ${ok ? "ok" : "no"}" data-book="${book}" data-ok="${ok ? 1 : 0}">
-    <b>${IconSet.svg(ok ? "checkc" : "shield", true)}${ok ? ui().modelAgree : ui().modelDisagree}</b>
-    <span class="mv-book">${ui().modelBook}: <span lang="ar" dir="rtl">${escapeAttr(tok.irab && tok.irab.ar || "")}</span>${line ? " — " + escapeAttr(line) : ""}</span></div>`;
-}
-// the cards of a stored sentence: prev and ctx exactly as IrabModel.rows() computes them (modelPredictFor's chain)
-function renderModelBook(out, sen){
-  MODEL_CARDS = [];
-  let prev = null, h = "", agree = 0, total = 0;
-  const n = sen.tokens.length;
-  sen.tokens.forEach((t, i) => {
-    const role = RoleEngine.of(t);
-    if (role) {
-      const fs = IrabModel.features(t.s.full, i, n, prev, { prevFull: i > 0 ? sen.tokens[i - 1].s.full : null, nextFull: i + 1 < n ? sen.tokens[i + 1].s.full : null, ...IrabModel.hood(sen, i) /* (v365-F fix365) rows() carries the hood too */ });
-      const ci = MODEL_CARDS.length;
-      MODEL_CARDS.push({ fs, dropped: new Set(), tok: t });
-      const top = IrabModel.rank(IrabModel.train(), fs)[0];
-      total++; if (top && top.r === role) agree++;
-      h += `<div class="model-card" data-book-card="1">
-        <div class="model-word" lang="ar" dir="rtl">${escapeAttr(t.s.full)}</div>
-        <div class="mbars" id="mbars${ci}">${modelBarsHtml(fs)}</div>
-        <div class="feat-chips">${fs.map((f, fi) => `<button class="feat-chip" data-mc="${ci}" data-fi="${fi}">${escapeAttr(modelFeatLbl(f))}</button>`).join("")}</div>
-        <div id="mverdict${ci}">${modelVerdictHtml(t, fs)}</div>
-      </div>`;
-    }
-    prev = t.pos === "verb" ? "verb" : (t.irab && /حَرْفُ جَرٍّ|جَارَّة/.test(t.irab.ar || "")) ? "jarr" : t.pos === "noun" ? "noun" : null;
-  });
-  out.innerHTML = `<p class="model-tally" id="modelTally">${ui().modelTally.replace("{a}", agree).replace("{b}", total)}</p>
-    <p class="model-hint">${ui().modelTapHint}</p>` + h + `<p class="sarf-note">${ui().modelBookNote}</p>`;
-  out.querySelectorAll(".feat-chip[data-mc]").forEach(btn => btn.addEventListener("click", () => {
-    const c = MODEL_CARDS[+btn.dataset.mc]; if (!c) return;
-    const fi = +btn.dataset.fi;
-    if (c.dropped.has(fi)) c.dropped.delete(fi); else c.dropped.add(fi);
-    btn.classList.toggle("off", c.dropped.has(fi));
-    const kept = c.fs.filter((_, k) => !c.dropped.has(k));
-    const bars = document.getElementById("mbars" + btn.dataset.mc); if (bars) bars.innerHTML = modelBarsHtml(kept);
-    const v = document.getElementById("mverdict" + btn.dataset.mc); if (v) v.innerHTML = modelVerdictHtml(c.tok, kept);
-  }));
-}
-function renderModelOut(){
-  const out = document.getElementById("modelOut");
-  if (!out) return;
-  const text = (conjState.model || "").trim();
-  if (!text) { out.innerHTML = ""; return; }
-  // wave 81: a picked sentence of the text is judged by the book; typed text keeps the free analysis
-  const ms = conjState.modelSen;
-  if (ms && ms.tokens.map(t => t.s.full).join(" ") === text) { renderModelBook(out, ms); return; }
-  let rows = [];
-  try { rows = SentenceAnalyzer.analyze(text) || []; } catch (e) { out.innerHTML = ""; return; }
-  if (!rows.length) { out.innerHTML = ""; return; }
-  const words = rows.map(r => r.w);
-  /* (v334-C · audit C01) the RULES' verdict on every card: the model alone gave زَيْدٌ «khabar %100» after قَامَ — the rules say fāʿil.
-     A score the learner sees is labelled a score, and where the rules settle the seat their answer stands beside it and says
-     whether the model agrees; the model is never hidden. */
-  let dec334 = null; try { dec334 = DabtEngine.decide(rows); } catch (e) { dec334 = null; }
-  const RULE_ROLE334 = { fail: "fail", naib: "fail", maful: "maful", mafulMutlaq: "maful", mafulLah: "maful", munada: "maful", munadaMudaf: "maful", mubtada: "mubtada", kanaIsm: "mubtada", innaIsm: "mubtada", laJins: "mubtada", khabar: "khabar", kanaKhabar: "khabar", innaKhabar: "khabar", khabarMa: "khabar", mudafIlayh: "mudaf", hal: "hal", tamyiz: "hal", zarf: "hal", nat: "tabi", atf: "tabi", badal: "tabi", tawkid: "tabi", jarr: "jarr" };
-  MODEL_CARDS = [];
-  let prev = null, h = "";
-  rows.forEach((r, i) => {
-    const kind = r.kind || "";
-    const isNoun = kind.startsWith("noun");
-    if (isNoun) {
-      // features and prev computed EXACTLY as the analyzer's predict site
-      // computes them — the lab must show the model that ships, not a twin.
-      const fs = IrabModel.features(r.w, i, rows.length, prev, {
-        prevFull: i > 0 ? words[i - 1] : null,
-        nextFull: i + 1 < rows.length ? words[i + 1] : null, ...IrabModel.hoodRows(rows, i) /* (v365-F fix365) as the analyzer's site */ });
-      const ci = MODEL_CARDS.length;
-      MODEL_CARDS.push({ fs, dropped: new Set() });
-      const ruled = dec334 && dec334.out && dec334.out[i] ? RULE_ROLE334[dec334.out[i].rule] || null : null;
-      let top334 = null; try { top334 = (IrabModel.rank(IrabModel.train(), fs)[0] || {}).r || null; } catch (e) { top334 = null; }
-      const u334 = ui(), R334 = ruled ? DUEL_ROLES[ruled] : null;
-      const RL334 = R334 ? ((DabtEngine.RULE || {})[dec334.out[i].rule] || null) : null;   // the rule's own name (اسْمُ إِنَّ), the model's class beside it
-      const ruleLine = R334 ? `<div class="model-rule ${top334 === ruled ? "ok" : "bad"}">⚖ ${escapeAttr(u334.modelRules)}: <b lang="ar">${escapeAttr(RL334 ? RL334.ar : R334.ar)}</b>${RL334 ? " · " + escapeAttr(state.uiLang === "tr" ? RL334.tr : RL334.en) : ""} <span class="learn-meta">(${R334.ar})</span> — ${escapeAttr(top334 === ruled ? u334.modelAgrees : u334.modelOverruled)}</div>`
-        : `<div class="model-rule open">${escapeAttr(u334.modelNoRule)}</div>`;
-      h += `<div class="model-card${R334 && top334 !== ruled ? " model-overruled" : ""}">
-        <div class="model-word" lang="ar" dir="rtl">${escapeAttr(r.w)}</div>
-        ${ruleLine}
-        <div class="mbars" id="mbars${ci}">${modelBarsHtml(fs)}</div>
-        <div class="feat-chips">${fs.map((f, fi) =>
-          `<button class="feat-chip" data-mc="${ci}" data-fi="${fi}">${escapeAttr(modelFeatLbl(f))}</button>`).join("")}</div>
-      </div>`;
-    } else {
-      h += `<div class="model-skip"><b lang="ar" dir="rtl">${escapeAttr(r.w)}</b> — ${
-        kind.startsWith("verb") ? ui().modelSkipVerb : ui().modelSkipClosed}</div>`;
-    }
-    prev = kind.startsWith("verb") ? "verb"
-         : (kind === "particle" && (r.notes || []).some(x =>
-             /jarr letter|cer harfi/.test((x.en || "") + (x.tr || "")))) ? "jarr"
-         : isNoun ? "noun" : null;
-  });
-  out.innerHTML = (MODEL_CARDS.length ? `<p class="model-hint">${ui().modelTapHint}</p>` : "") +
-    h + `<p class="sarf-note">${ui().modelHonest}</p>`;
-  // LIVE ABLATION — the ablate_features.js discipline handed to the reader:
-  // tap a chip to withhold that one piece of evidence and the card's belief
-  // recomputes from what remains. Nothing is retrained; the same shipped
-  // weights simply answer a smaller question, which is what makes the move
-  // honest — and watching a bar collapse when the governor's key is
-  // withheld IS the Awamil doctrine, animated.
-  out.querySelectorAll(".feat-chip[data-mc]").forEach(btn => btn.addEventListener("click", () => {
-    const c = MODEL_CARDS[+btn.dataset.mc];
-    if (!c) return;
-    const fi = +btn.dataset.fi;
-    if (c.dropped.has(fi)) c.dropped.delete(fi); else c.dropped.add(fi);
-    btn.classList.toggle("off", c.dropped.has(fi));
-    const bars = document.getElementById("mbars" + btn.dataset.mc);
-    if (bars) bars.innerHTML = modelBarsHtml(c.fs.filter((_, k) => !c.dropped.has(k)));
-  }));
-}
 // ---------- one frame for every Atölye tool (v321 · design handoff 9 and 11) ----------
 // The tools keep their own input and output; the frame gives every one of them the same head — the Arabic tile, the
 // name, the science and the ENGINE KIND (rule-derived and exact, or statistical odds) — and, where a tool declares
 // them, a rule reference and up to three «continue» chips at the foot. Only the two learned tools are statistical.
 const LabFrame = {
-  STAT: new Set(["model", "learn"]),
+  STAT: new Set(["learn"]),
   SRC: new Set(["khilaf"]),   // (v339-I) a table read from a book, not an engine: «from the book · verbatim»
   NEXT: { dabt: [{ game: "gSpot" }, { game: "gCase" }, { lab: "jumla" }], ilal: [{ lab: "sarf" }, { lab: "jadhr" }, { game: "gSarf" }],
           jadhr: [{ lab: "sarf" }, { lab: "mizan" }], sarf: [{ lab: "ilal" }, { game: "gSarf" }], mizan: [{ lab: "jadhr" }, { lab: "sarf" }] },
@@ -22603,30 +22349,8 @@ function renderLabBody0(){
     renderSarfLedgerOut();
     return;
   }
-  if (conjState.lab === "model") {
-    body.innerHTML = `<p class="ref-intro">${ui().modelIntro}</p>
-      <p class="ml-score" id="modelScore">…</p>
-      <div class="conj-lab">
-        <input id="modelIn" lang="ar" dir="rtl" autocomplete="off" spellcheck="false"
-               placeholder="${escapeAttr(ui().jumlaPh)}" value="${escapeAttr(conjState.model)}">
-      </div>
-      <p class="ref-intro">${ui().modelPick}</p>
-      <div class="model-sents" id="modelSents">${modelSentChipsHtml()}</div>
-      <div id="modelOut"></div>`;
-    const inp = document.getElementById("modelIn");
-    inp.addEventListener("input", debounced(() => { conjState.model = inp.value; conjState.modelSen = null; renderModelOut(); renderModelSentChips(); }));
-    bindModelSentChips();
-    { const o = document.getElementById("modelOut"); if (o && !IrabModel._model) o.innerHTML = `<p class="ref-intro">…</p>`; }
-    if (window.__QISSA_RENDER_SYNC === true) setTimeout(renderModelOut, 30); else Warm341.then("modelOut", renderModelOut, 5);   /* (wave 32p) the first analysis trains the perceptron (~3 s): after the panel paints; (v371-T) the analyzer's first-use work (the indexes, the taggers, DabtEngine's first reading) in slices first, as the Jumla lab: the tab's first open was a 615-ms and a 448-ms task at 4× */
-    Relax.laterUntil334("irab-cv", b => { if (!Warm341.step(b, 0)) return false; if (!IrabModel._cv) { const p = IrabModel._cvP341 || (IrabModel._cvP341 = IrabModel.cvPlan()); if (!IrabModel.cvStep341(p, b)) return false; IrabModel.cvFinish(p); IrabModel._cvP341 = null; } return true; },   /* (v343-S) the Jumla lab's sliced plan: the same folds, the same counts */
-      () => { const cv = IrabModel._cv; return { top1: cv.top1, top2: cv.top2, n: cv.n, folds: cv.folds, size: IrabModel.trainingSize() }; },   /* (wave 113) one fold per task; (v343-S) a fold in ~24-ms slices */
-      v => { const el = document.getElementById("modelScore"); if (!el) return; el.textContent = v ? ui().modelScore.replace("{n}", v.size).replace("{a}", Math.round(v.top1 * 100)).replace("{b}", Math.round(v.top2 * 100)) : "…"; }, { persist: true, budget: 24 });   /* (wave 32p) */
-    return;
-  }
   if (conjState.lab === "jumla") {
     body.innerHTML = `<p class="ref-intro">${ui().jumlaIntro}</p>
-      <p class="ml-score" id="jumlaScore">…</p>
-      <p class="ml-tag" id="mlTagLine"></p>
       <div class="conj-lab">
         <input id="jumlaIn" lang="ar" dir="rtl" autocomplete="off" spellcheck="false"
                placeholder="${ui().jumlaPh}" value="${escapeAttr(conjState.jumla)}">
@@ -22634,20 +22358,6 @@ function renderLabBody0(){
       <div id="jumlaOut"></div>`;
     const inp = document.getElementById("jumlaIn");
     inp.addEventListener("input", debounced(() => { conjState.jumla = inp.value; Warm341.then("jumlaOut", () => Jumla367.run(), 5); }));   /* (v341-S) the engines' first-use work in slices first; (v367-S) then the reading itself in slices, its skeleton first */
-    /* (v367-S) the two score lines (the models' folds, ≈4.6 s of slices at 4×) wait for the first reading: they shared the thread
-       with it, and the user's answer came after 6 s; now it comes first and the lines fill after (their «…» shows meanwhile) */
-    Jumla367.after = () => {
-    // Grading the two distilled taggers costs about two seconds of arithmetic,
-    // which is two seconds too many to spend before the panel paints. Paint
-    // first, measure after, fill the line in when the number exists.
-    Relax.laterUntil334("irab-cv2", b => { if (!Jumla367.idle()) return false; if (!Warm341.step(b, 0)) return false; if (!IrabModel._cv) { const p = IrabModel._cvP341 || (IrabModel._cvP341 = IrabModel.cvPlan()); if (!IrabModel.cvStep341(p, b)) return false; IrabModel.cvFinish(p); IrabModel._cvP341 = null; } return IrabModel.accuracyStep341(b); },
-      () => { const cv = IrabModel._cv, acc = IrabModel.accuracy(); return { top1: cv.top1, top2: cv.top2, n: cv.n, folds: cv.folds, r: acc.top1 }; },   /* (wave 113) one fold per task; (v341-S) a fold in ~24-ms slices, accuracy() a sentence a step */
-      v => { const el = document.getElementById("jumlaScore"); if (!el) return; el.textContent = v ? ui().mlScore.replace("{n}", v.n).replace("{k}", v.folds).replace("{a}", Math.round(v.top1 * 100)).replace("{b}", Math.round(v.top2 * 100)).replace("{r}", Math.round(v.r * 100)) : "…"; }, { persist: true, budget: 24 });   /* (wave 32p; v334-S 40 ms slices; v341-S 24) */
-    Relax.laterUntil334("tagger-eval", b => Jumla367.idle() && Warm341.step(b, 0) && Arb368.lemStep368(b) /* (v368-S) */ && SarfTagger.evalStep334(b) && IsmTagger.evalStep334(b), () => { const v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen(); return { v: { top1: v.top1, top2: v.top2, examples: v.examples, roots: v.roots }, i: { top1: i.top1, top2: i.top2, examples: i.examples, roots: i.roots, shapes: i.shapes } }; },
-      r => { const line = document.getElementById("mlTagLine"); if (!line || !r) return; const pc = x => Math.round(x * 100); const v = r.v, i = r.i;
-        line.textContent = ui().tagScore.replace("{v}", pc(v.top1)).replace("{v2}", pc(v.top2)).replace("{vn}", v.examples).replace("{vr}", v.roots)
-          .replace("{i}", pc(i.top1)).replace("{i2}", pc(i.top2)).replace("{in}", i.examples).replace("{ir}", i.roots).replace("{is}", i.shapes); }, { persist: true, delay: 120 });
-    };
     if (window.__QISSA_RENDER_SYNC === true) { renderJumlaOut(); Jumla367.done(); } else Warm341.then("jumlaOut", () => Jumla367.run(), 5);   /* (v343-S) W0–4: the analyzer and DabtEngine's first reading, now five tasks */   /* (wave 130) the sheet paints first; the analysis fills in a frame later */
     return;
   }
@@ -23436,8 +23146,8 @@ function renderDabtOut(){
     }, 30);
   });
 }
-function qawaidLedgerHtml(rows, lang){
-  let a = null; try { a = QawaidEngine.audit(rows); } catch (e) { return ""; }
+function qawaidLedgerHtml(rows, lang, V){
+  let a = null; try { a = QawaidEngine.audit(rows); if (V) { const c = Tutarli492.checks(a.checks, V); a = { checks: c, violations: c.filter(x => !x.ok) }; } } catch (e) { return ""; }
   if (!a || !a.checks.length) return `<p class="qw-none">${ui().qawaidNone}</p>`;
   const E = escapeAttr;
   const CK = k => k ? ((CaseEngine.LBL[k] || {}).ar || k) : "—";
@@ -23464,9 +23174,9 @@ function qawaidLedgerHtml(rows, lang){
     : `<p class="qw-score ok">${ui().qawaidPass.replace("{t}", a.checks.length)}</p>`;
   return `<div class="qw-ledger"><div class="qw-head"><span lang="ar" class="ar">دَفْتَرُ الْقَوَاعِدِ</span> ${ui().qawaidLbl}</div>${head}<ul>${rows2}</ul></div>`;
 }
-function shajaraHtml(rows, lang){
+function shajaraHtml(rows, lang, V){
   if (!rows || rows.length < 2) return "";
-  let s = null; try { s = Shajara.svg(rows, lang); } catch (e) { return ""; }
+  let s = null; try { s = Shajara.svg(rows, lang, V); } catch (e) { return ""; }
   if (!s || !s.edges) return "";
   return `<div class="shajara"><div class="sj-head"><span lang="ar" class="ar">خَرِيطَةُ الْإِعْرَابِ</span> ${ui().shajaraLbl}
     <small>${ui().shajaraEdges.replace("{n}", s.edges)}</small></div>
@@ -23480,7 +23190,8 @@ function renderQawaidOut(){
   if (!txt) { out.innerHTML = ""; return; }
   let rows = []; try { rows = SentenceAnalyzer.analyze(txt); } catch (e) {}
   if (!rows.length) { out.innerHTML = `<p class="empty">${ui().jadhrBad}</p>`; return; }
-  out.innerHTML = shajaraHtml(rows, lang) + qawaidLedgerHtml(rows, lang) +
+  const V492 = Tutarli492.of(rows);
+  out.innerHTML = shajaraHtml(rows, lang, V492) + qawaidLedgerHtml(rows, lang) +
     `<div class="qw-seeds"><div class="qw-head">${ui().qawaidSeedsLbl}</div>
      <ul>${QawaidEngine.SEEDS.map(s => `<li><button class="qw-seed" data-seed="${escapeAttr(s.ar)}" lang="ar" dir="rtl">${escapeAttr(s.ar)}</button>
        <small>${escapeAttr((QawaidEngine.RULES[s.rule] || {})[lang] || s.rule)}</small></li>`).join("")}</ul></div>`;
@@ -23628,7 +23339,6 @@ const LAB_TOOLS = [
   { id: "mizan", ar: "مِيزَان", key: "mizanTab", group: "sarf" },
   { id: "ism", ar: "نِسْبَة", key: "ismTab", group: "sarf" },
   { id: "jumla", ar: "جُمْلَة", key: "jumlaTab", group: "nahw" },
-  { id: "model", ar: "نَمُوذَج", key: "modelTab", group: "fahm" },
   { id: "alama", ar: "عَلَامَة", key: "alamaTab", group: "nahw" },
   { id: "irabshop", ar: "مَغَازَة", key: "shopTab", group: "nahw" },
   { id: "inna", ar: "إِنَّ", key: "innaTab", group: "nahw" },
@@ -32643,8 +32353,8 @@ class Shajara {
     return { nodes, edges };
   }
   // an RTL arc diagram: words on a baseline right-to-left, arcs above.
-  static svg(rows, lang){
-    const g = this.build(rows);
+  static svg(rows, lang, V){
+    const g = this.build(rows); if (V) { g.edges = Tutarli492.edges(rows, g.edges, V); g.nodes.forEach((n, i) => { if (V[i].cls === "noun") n.ck = V[i].k; }); }
     const E = escapeAttr;
     const widths = g.nodes.map(n => Math.max(46, 13 * stripAr(n.w).length + 26));
     const gap = 14, pad = 12;
@@ -32672,14 +32382,14 @@ class Shajara {
       const mid = (x1 + x2) / 2;
       const L = this.LBL[e.kind] || { ar: e.kind, en: e.kind, tr: e.kind };
       const dir = x2 < x1 ? -1 : 1;
-      h += `<path class="sj-arc sj-${e.kind}" d="M${x1},${y} C${x1},${y - ah} ${x2},${y - ah} ${x2},${y}" />
+      h += `<path class="sj-arc sj-${e.kind}" data-sj="${e.from},${e.to},${e.kind}" d="M${x1},${y} C${x1},${y - ah} ${x2},${y - ah} ${x2},${y}" />
         <polygon class="sj-tip sj-${e.kind}" points="${x2},${y} ${x2 - 4 * dir},${y - 7} ${x2 + 4 * dir},${y - 7}" />
         <text class="sj-lbl" x="${mid}" y="${y - ah * 0.75 - 3}" text-anchor="middle"><title>${E(L[lang] || L.en)}</title>${E(L.ar)}</text>`;
     });
     g.nodes.forEach((n, i) => {
       const w = widths[i];
       const c = n.ck ? (CaseEngine.LBL[n.ck] || {}).ar || "" : "";
-      h += `<g class="sj-node sj-k-${n.kind.replace("?", "")}">
+      h += `<g class="sj-node sj-k-${n.kind.replace("?", "")}" data-ck="${n.ck || ""}">
         <rect x="${cx[i] - w / 2}" y="${base - boxH / 2}" width="${w}" height="${boxH}" rx="10" />
         <text class="sj-w" x="${cx[i]}" y="${base + 2}" text-anchor="middle">${E(n.w)}</text>
         <text class="sj-n" x="${cx[i] + w / 2 - 6}" y="${base - boxH / 2 + 11}" text-anchor="end">${i + 1}</text>
@@ -41422,7 +41132,8 @@ function tahqiqHtml(sen){
       const dabt = g && g.aligned && g.n ? `<div class="tq-dabt"><div class="qw-head"><span lang="ar" class="ar">ضَبْطُ الْآلَة</span> ${u.tahqiqDabtTitle}</div>
         <p class="tq-dscore"><b>${u.tahqiqDabtScore.replace("{a}", g.hit).replace("{n}", g.n)}</b></p>
         ${dabtLineHtml({ words: g.words }, { compare: true })}${dabtLegendHtml()}<p class="ref-intro">${u.tahqiqDabtHint}</p></div>` : "";
-      return dabt + shajaraHtml(rows, lang) + qawaidLedgerHtml(rows, lang);
+      const V492 = Tutarli492.ofSen(sen, rows) || Tutarli492.of(rows);   /* (v492-THL) the authored line is the authority */
+      return dabt + shajaraHtml(rows, lang, V492) + qawaidLedgerHtml(rows, lang, V492);
     })();
 }
 /* (v350-S) LATE BLOCKS. A sheet paints what the reader sees first and fills the blocks below it in later tasks, in order, each exactly
@@ -41449,8 +41160,9 @@ const Late350 = {
   flush(){ while (this.q.length) { const e = this.q.shift(), m = this.el(e); if (!m) continue; if (e.step) while (!e.step(1e9)) {} this.put(e, m); } },
 };
 window.Late350 = Late350;
-function openIrabSheet(sen){
+function openIrabSheet(sen, all){
   if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
+  if (Sade492.sheet(sen, all)) return;   /* (v492-THL) levels 1 and 2: who did what; the analysis on a tap */
   const topics = [];
   sen.tokens.forEach(t => (t.grammar || []).forEach(g => {
     if (GRAMMAR[g] && !topics.includes(g)) topics.push(g);
@@ -41506,7 +41218,7 @@ function openIrabSheet(sen){
       return L(() => bayanDoorsHtml(R(), sen, has), b => { if (!Warm341.sheet379(b)) return false; if (!rows) { R(); return false; }
           if (!hg) { has = {}; hg = bayanHas350(rows, sen, has); } return !!hg.next().done; })   /* a cold sheet: the shelf's warm-up in slices (the bare index alone was a 1.4-s task at 4×), the reading, then the doors */ + L(() => tashbihHtml(R(), { sen })) + L(() => majazHtml(R(), { sen })) + L(() => kinayaHtml(R(), { sen })) + L(() => badiHtml(R(), { sen, late: L }))
         + L(() => jinasHtml(R(), { seats: sen }) + sajHtml(R(), { sen }) + arudHtml({ sen }) + tripletHtml(sen)); })()}
-    ${Late350.mark(() => tahqiqHtml(sen), () => Warm341.dabt379(), bindL)}
+    ${Late350.mark(() => Sade492.eng(tahqiqHtml(sen)), () => Warm341.dabt379(), bindL)}
     ${topics.length ? `<div class="ref-group">${ui().sheetTopics}</div>
       <div class="sheet-topics">${topics.map(g =>
         `<button class="btn" data-note="${escapeAttr(g)}">${arSpan(GRAMMAR[g].title.ar)}</button>`).join("")}</div>` : ""}`;
@@ -58404,8 +58116,7 @@ class Jumla368 {
    (tools/eval_typed.js). A sentence that carries vowels on more than one letter in five is read as typed. One memo: the same string is
    vowelled once (the stepped render and the final render ask twice). */
 const Typed368 = {
-  TXT: { en: "No vowels were typed: the vowelling engine (its rules, and a prior trained on a vowelled corpus where that is loaded) vowelled the sentence first, and the iʿrāb below reads those vowels — check them: a dotted word is likely, a dashed one open (the Vowelling lab shows why each was written).",
-         tr: "Hareke yazılmamış: harekeleme motoru (kuralları ve, yüklüyse, harekeli bir derlemle eğitilmiş ön bilgi) önce cümleyi harekeledi; aşağıdaki i'râb bu harekelere göre okundu — kontrol edin: noktalı altı çizili kelime muhtemel, kesik çizgili olan açık (her harekenin gerekçesi Zabt atölyesinde)." },
+  TXT: { en: "You typed no vowels; Qissa added them. Please check them.", tr: "Hareke yazmadınız; harekeleri Qissa koydu. Kontrol edin." },
   _k: null, _v: null,
   bare(s){ let letters = 0, marks = 0; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c >= 0x621 && c <= 0x64A) letters++; else if (c >= 0x64B && c <= 0x652) marks++; } return letters >= 4 && marks * 5 <= letters; },
   pre(raw){ const s = String(raw || ""); if (s.length < 4 || !this.bare(s)) return null; if (this._k === s) return this._v;
@@ -64669,7 +64380,7 @@ const Open491 = {
   late(f){ Late374.need(() => { this.leave(); f(); }); },
   med(){ const U = ui(), w = this.ways(U.ac491Med, [() => { this.level(3); this.late(() => openRef("emsile-00-amthila")); }, () => this.late(() => Place378.open("onb")), () => this.story(3)]);
     this.draw("med", `<h2 id="ac491H" tabindex="-1">${U.ac491MedH}</h2>${w.html}<p class="ac491-p" style="margin-top:var(--s4)">${U.ac491Own}</p><div class="ac491-lv">${levelChoices().map(([n, en]) => `<button type="button" data-lv="${n}">${n}<small>${levelLabel(en)}</small></button>`).join("")}</div>`, 1); w.bind(); this.panel.querySelectorAll("[data-lv]").forEach(b => { b.onclick = () => { const n = +b.dataset.lv; this.leave(); setMyLevel(n); }; }); },
-  tea(){ const U = ui(), w = this.ways(U.ac491Tea, [() => this.leave(), () => this.late(() => openGames("ders")), () => { this.leave(); Guide351.openPage(); }]); this.draw("tea", `<h2 id="ac491H" tabindex="-1">${U.ac491TeaH}</h2>${w.html}`, 1); w.bind(); },
+  tea(){ try { localStorage.setItem("qissa-tahlil492", "1"); } catch (e) {} const U = ui(), w = this.ways(U.ac491Tea, [() => this.leave(), () => this.late(() => openGames("ders")), () => { this.leave(); Guide351.openPage(); }]); this.draw("tea", `<h2 id="ac491H" tabindex="-1">${U.ac491TeaH}</h2>${w.html}`, 1); w.bind(); },
   // ---- the first question: the first step's own first word (content/first_steps.json, a check compares them) between a lion and a book
   Q: { asad: ["lionalone", "أَسَدٌ", "a lion", "aslan"], kitab: ["kitab", "كِتَابٌ", "a book", "kitap"] }, turn: null,
   first(){ this.turn = this.turn || (Math.random() < .5 ? ["asad", "kitab"] : ["kitab", "asad"]); const U = ui(), i = state.uiLang === "tr" ? 3 : 2, Q = this.Q; if (this.view !== "first") { this.toCity(1); this.level(1); this.ok = false; }
@@ -65335,6 +65046,117 @@ const Dil491 = {
 };
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".gl491-b"); if (!b) return; const p = b.parentElement.querySelector(".w-g2"), on = p.hidden; p.hidden = !on; b.setAttribute("aria-expanded", String(on)); try { localStorage.setItem(Dil491.KEY, on ? "1" : "0"); } catch (x) {} });
 /* ==== v491-ANL END ==== */
+/* ==== v492-THL BEGIN ==== the analysis says less, and never contradicts itself (CLAUDE.md «v492-THL»)
+   Tutarli492: one word has one office and one case. The word's own line is the authority; every other panel (the case chip, the note about the
+   next word, the doer a verb names, the arrows of the map, the rows of the ledger, the reason under the word) is held against it before anything
+   is printed: what names another office or case is not printed, and the word is shown as open. In a story the authored line is the authority.
+   Sade492: what is seen first, and what waits for a tap. */
+class Tutarli492 {
+  static NEED = { mubtada: "raf", khabar: "raf", fail: "raf", naib: "raf", ismKana: "raf", khabarInna: "raf", maful: "nasb", mutlaq: "nasb", lah: "nasb", maah: "nasb", zarf: "nasb", khabarKana: "nasb", ismInna: "nasb", hal: "nasb", mudafIlayh: "jarr", majrur: "jarr" };
+  static bare(x){ return String(x || "").normalize("NFC").replace(/[ً-ْٰـۖ-ۭ]/g, ""); }
+  static flat(x){ return this.bare(x).replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[^ء-ي]/g, ""); }
+  /* the case a line names for the word itself; none where it parts the letter from the seat («لَفْظًا … مَحَلًّا») */
+  static kase(ar){ const b = this.bare(ar).split(/،/).map(x => x.trim()).filter((x, i) => i === 0 || !/^و(?!علام)/.test(x) || /^والظاهر/.test(x)).join("، "); if (/لفظا|محلا/.test(b)) return null;
+    const m = b.match(/في محل (رفع|نصب|جر)/) || b.match(/(?:^|[ ،])(مرفوع|منصوب|مجرور)(?![ا-ي])/); return m ? { "رفع": "raf", "نصب": "nasb", "جر": "jarr", "مرفوع": "raf", "منصوب": "nasb", "مجرور": "jarr" }[m[1]] : null; }
+  static verdict(ar){ const rd = Yaqin369.read(ar || ""), n = rd.cls === "noun"; return { cls: ar ? rd.cls : null, role: n ? rd.role : null, k: n ? this.kase(ar) : null }; }
+  static fits(role, k){ const n = this.NEED[role]; return !role || !k || !n || n === k || role === "zarf" && k === "jarr"; }
+  static kin(r){ return /^khabar/.test(r || "") ? "khabar" : r; }
+  /* the reading of a whole sentence, for a page that has no cards of its own (the Qawāʿid checker) */
+  static of(rows){ return rows.map((r, i) => { let l = null; try { l = Murib.line(rows, i); } catch (e) {} return this.verdict(l && l.ar); }); }
+  /* a story's sentence: the lines written with the text */
+  static ofSen(sen, rows){ return rows.length === sen.tokens.length ? sen.tokens.map(t => this.verdict((t.irab || {}).ar)) : null; }
+  /* a line whose office cannot stand in the case it names: the case is on the letters, the office is a guess — the office goes */
+  static OPEN = { raf: ["اسْمٌ مَرْفُوعٌ، وَفِي مَوْقِعِهِ أَكْثَرُ مِنْ وَجْهٍ.", "a marfūʿ noun — its office is open: more than one reading fits", "merfû isim — görevi açık: birden fazla okuma mümkün"], nasb: ["اسْمٌ مَنْصُوبٌ، وَفِي مَوْقِعِهِ أَكْثَرُ مِنْ وَجْهٍ.", "a manṣūb noun — its office is open: more than one reading fits", "mansûb isim — görevi açık: birden fazla okuma mümkün"], jarr: ["اسْمٌ مَجْرُورٌ، وَفِي مَوْقِعِهِ أَكْثَرُ مِنْ وَجْهٍ.", "a majrūr noun — its office is open: more than one reading fits", "mecrûr isim — görevi açık: birden fazla okuma mümkün"] };
+  static open(c, role){ if (!c.yq) return; c.yq.tier = "open"; if (role && Yaqin369.ROLE_LBL[role] && !c.yq.alts.some(a => a.role === role) && role !== c.v.role) c.yq.alts = [{ role, pct: 0 }].concat(c.yq.alts); }
+  /* C: one { mb, yq, chip } a word. The lines, the chips and the notes are brought to one answer; the verdicts come back */
+  static settle(rows, C){
+    C.forEach(c => { c.v = this.verdict(c.mb && c.mb.ar); });
+    C.forEach(c => { const v = c.v; if (v.cls !== "noun") return;
+      if (!this.fits(v.role, v.k)) { const L = this.OPEN[v.k], was = v.role; c.mb = { ...c.mb, ar: L[0], en: L[1], tr: L[2], ml: null, qaida374: null }; c.v = { cls: "noun", role: null, k: v.k }; this.open(c, was); }
+      if (/^(raf|nasb|jarr)$/.test(c.chip || "") && (c.v.k ? c.v.k !== c.chip && !/لَفْظًا|مَحَلًّا/.test(c.mb.ar) : !this.fits(c.v.role, c.chip))) { c.chip = null; this.open(c); } });
+    C.forEach((c, i) => { if (c.v.cls === "verb") this.doer(C, i, rows); });
+    return C.map(c => c.v); }
+  /* «وَفَاعِلُهُ «X»»: the word it names must be a doer on its own card too */
+  static DOER = /،?\s*وَ(نَائِبُ فَاعِلِهِ|فَاعِلُهُ|اسْمُهَا|اسْمُهُ) «([^»]+)»(?:، أَوْ ضَمِيرٌ مُسْتَتِرٌ[^،.]*)?/;
+  static doer(C, i, rows){ const c = C[i], m = this.DOER.exec(c.mb.ar || ""); if (!m) return; const f = this.flat(m[2]); let j = -1; for (let k = i + 1; k < C.length && j < 0; k++) if (this.flat(rows[k].w) === f) j = k; for (let k = i - 1; k >= 0 && j < 0; k--) if (this.flat(rows[k].w) === f) j = k;
+    if (j < 0) return; const want = /نَائِبُ/.test(m[1]) ? "naib" : /اسْمُ/.test(m[1]) ? "ismKana" : "fail", v = C[j].v; if (v.role === want) return;
+    const cut = (s, re) => String(s || "").replace(re, "").replace(/\s+([.;,])/g, "$1"); c.mb = { ...c.mb, ar: c.mb.ar.replace(this.DOER, "").replace(/([^.])$/, "$1"), en: cut(c.mb.en, /(?:\s*—|,|;)?\s*and its (?:nāʾib al-fāʿil|doer|ism)[^«]*«[^»]*»(?: — or a concealed[^;—.]*)?/), tr: cut(c.mb.tr, /(?:\s*—|,|;)?\s*ve (?:nâib-i fâili|fâili|ismi)[^«]*«[^»]*»(?: — ya da[^;—.]*)?/) };
+    this.open(C[j], want); }
+  /* the notes under a word that speak of an office: kept only where the cards say the same */
+  static notes(rows, V, i){ const v = V[i], n = V[i + 1]; return (rows[i].notes || []).filter(x => { const e = x.en || "";
+      if (/^MUDAF — and its consequences/.test(e)) return !!n && n.role === "mudafIlayh" && this.fits("mudafIlayh", n.k);
+      if (/^MUDAF ILAYH — in jarr/.test(e)) return v.role === "mudafIlayh"; if (v.cls !== "noun") return !/likely the (fa'il|MAF'UL)/.test(e);
+      if (/likely the fa'il/.test(e)) return v.role === "fail" || v.role === "naib"; if (/likely the MAF'UL/.test(e)) return v.role === "maful"; return true; }); }
+  /* the arrows of the map */
+  static KIND = { fail: "fail", naib: "naib", maful: "maful", zarf: "zarf", hal: "hal", mutlaq: "mutlaq", lah: "lah", maah: "maah", tamyiz: "tamyiz", ismKana: "ism", ismInna: "ism", khabarKana: "khabar", khabarInna: "khabar" };
+  static roleOf(e, V, rows){ const inna = () => /^[وف]?(?:ان|لكن|لعل|ليت|كان$)/.test(this.flat(rows[e.from].w)) && V[e.from].cls !== "verb"; return { jarr: "majrur", idafa: "mudafIlayh", fail: "fail", maful: "maful", nida: "munada", lajins: "ismInna", atf: "atf", khabar: "khabar", ism: inna() ? "ismInna" : "ismKana" }[e.kind] || null; }
+  static edges(rows, E, V){ const out = [], seen = new Set(); for (const e of E) { const r = this.roleOf(e, V, rows), v = V[e.to]; let kind = e.kind;
+      if (r) { if (e.kind === "atf" && v.cls !== "noun") { /* a verb joined to a verb */ } else if (v.cls !== "noun" || !v.role) continue;
+        else if (this.kin(r) !== this.kin(v.role)) { if (!/^(fail|maful|khabar|ism)$/.test(e.kind) || !this.KIND[v.role] || V[e.from].cls !== "verb" && !/^khabar|^ism/.test(v.role)) continue; kind = this.KIND[v.role]; } }
+      const key = kind === e.kind && !r ? e.from + ">" + e.to + kind : "r" + e.to + kind; if (seen.has(key)) continue; seen.add(key); out.push(kind === e.kind ? e : { ...e, kind }); } return out; }
+  /* the rows of the ledger; a rule is said of a word only in the office its card gives it */
+  static LED = { fail: "fail", maful: "maful", mudafIlayh: "mudafIlayh", innaIsm: "ismInna", kanaIsm: "ismKana", kanaKhabar: "khabarKana", munadaMudaf: "munada", munada: "munada", laJins: "ismInna", tamyizAdad: "tamyiz", jarr: "majrur" };
+  static checks(L, V){ const out = [], seen = new Set(); for (const c of L) { const r = this.LED[c.rule], v = V[c.i] || {}; let rule = c.rule;
+      if (r) { if (v.cls !== "noun" || !v.role) continue; if (v.role !== r) { if (!/^(fail|maful)$/.test(c.rule) || !/^(fail|maful|naib|zarf|hal)$/.test(v.role)) continue; rule = v.role; } }
+      if (!c.ok && c.want && v.k === c.want) continue; if (c.rule === "jarrAmil" && !c.ok && /^(majrur|mudafIlayh|nat|atf|badal|tawkid)$/.test(v.role || "")) continue;
+      const key = rule + c.i; if (seen.has(key)) continue; seen.add(key); out.push(rule === c.rule ? c : { ...c, rule }); } return out; }
+}
+Object.assign(Shajara.LBL, { naib: { ar: "نَائِبُ فَاعِلِهِ", en: "the doer's deputy", tr: "nâib-i fâili" }, zarf: { ar: "ظَرْفُهُ", en: "its time or place", tr: "zarfı" }, hal: { ar: "حَالٌ", en: "the state", tr: "hâl" }, mutlaq: { ar: "مَفْعُولُهُ الْمُطْلَقُ", en: "its own maṣdar", tr: "mef'ûl-i mutlak" }, lah: { ar: "مَفْعُولٌ لِأَجْلِهِ", en: "its reason", tr: "mef'ûlün lieclih" }, maah: { ar: "مَفْعُولٌ مَعَهُ", en: "in company with", tr: "mef'ûlün maah" }, tamyiz: { ar: "تَمْيِيزُهُ", en: "its specification", tr: "temyizi" } });
+Object.assign(QawaidEngine.RULES, { naib: { note: "naib-al-fail", ar: "نَائِبُ الْفَاعِلِ مَرْفُوعٌ", en: "the deputy of the doer is marfūʿ", tr: "nâib-i fâil merfûdur" }, zarf: { ar: "الظَّرْفُ مَنْصُوبٌ", en: "the ẓarf (time or place) is manṣūb", tr: "zarf (zaman, mekân) mansubdur" }, hal: { note: "hal", ar: "الْحَالُ مَنْصُوبٌ", en: "the ḥāl is manṣūb", tr: "hâl mansubdur" } });
+const Sade492 = {
+  KEY: "qissa-tahlil492",
+  T: { tr: { who: "Kim ne yaptı?", all: "Medrese tahlili", hide: "Tahlili kapat", keep: "Tahlil hep açık gelsin", src: "Bu bilgi nereden?", doer: "İşi yapan", act: "Yapılan iş", obj: "İşten etkilenen", hid: "gizli zamir", of: "Söz konusu", said: "Onun için denen", tap: "Bir kelimeye dokunun: i'râbı ve nedeni açılır.",
+      bare: "Harekeleri Qissa koydu; kontrol edin.", past: "fiil · geçmiş zaman", pres: "fiil · şimdiki / geniş zaman", amr: "fiil · emir", verb: "fiil", harf: "harf", jarrL: "harf-i cer", open: "isim · görevi açık", raf: "merfû", nasb: "mansûb", jarr: "mecrûr", pass: "edilgen", neg: "değil", ask: "mi?", will: "gelecek" },
+    en: { who: "Who did what?", all: "Madrasa analysis", hide: "Close the analysis", keep: "Always open with the analysis", src: "Where does this come from?", doer: "The doer", act: "The action", obj: "What it falls on", hid: "a hidden pronoun", of: "Spoken of", said: "Said of it", tap: "Tap a word: its iʿrāb and the reason open.",
+      bare: "Qissa added the vowels; please check them.", past: "verb · past", pres: "verb · present", amr: "verb · command", verb: "verb", harf: "particle", jarrL: "preposition", open: "noun · office open", raf: "marfūʿ", nasb: "manṣūb", jarr: "majrūr", pass: "passive", neg: "not", ask: "?", will: "will" } },
+  t(){ return this.T[state.uiLang === "tr" ? "tr" : "en"]; },
+  /* the whole analysis from the start: a level from 3 up, the reader who said «Hocayım», the reviewer, or who asked for it */
+  on(){ try { return localStorage.getItem(this.KEY) === "1" || ReviewNotes.on(); } catch (e) { return false; } },
+  set(v){ try { localStorage.setItem(this.KEY, v ? "1" : "0"); } catch (e) {} },
+  low(){ return !this.on() && typeof CUR !== "undefined" && !!CUR && CUR.level <= 2; },
+  css(){ if (document.getElementById("sd492css")) return; const s = document.createElement("style"); s.id = "sd492css"; s.textContent = `
+#jumlaOut .vlist > li.sd492 { padding: 0; padding-inline-start: 4px; contain-intrinsic-size: auto 58px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; }
+.sd492 > details { grid-column: 1; min-width: 0; } .sd492 > .yq-chip { margin: 16px var(--s3) 0 var(--s2); } .sd492 > .yq-alts { grid-column: 1 / -1; margin: 0 var(--s3) var(--s3); }
+.sd492 > details > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); min-block-size: 56px; box-sizing: border-box; padding: var(--s2) var(--s3); cursor: pointer; list-style: none; align-content: center; }
+.sd492 > details > summary::-webkit-details-marker { display: none; }
+.sd492 summary .vw { font-family: var(--ar-font); font-size: var(--t-xl); line-height: var(--lh-tight); }
+.sd492 .sd-o { font-size: var(--t-md); font-weight: 600; color: var(--ink); } .sd492 .sd-g { font-size: var(--t-sm); color: var(--ink-soft); }
+.sd492 > details > .sd-in { padding: 0 var(--s3) var(--s3); }
+.sd492 summary:focus-visible, .sd-btn:focus-visible, .sd-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sd-line { font-family: var(--ui-font); font-size: var(--t-md); line-height: var(--lh-body); margin: var(--s3) 0; } .sd-line [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); }
+.sd-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: var(--s2) var(--s4); border: 1px solid var(--accent); border-radius: var(--r-full); background: transparent; color: var(--accent); font: 600 var(--t-md)/1.3 var(--ui-font); cursor: pointer; }
+.sd-h { font: 600 var(--t-xl)/1.3 var(--ui-font); margin: 0 0 var(--s3); outline: none; }
+.sd-bar { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+.sd-keep { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); cursor: pointer; } .sd-keep input { inline-size: 22px; block-size: 22px; accent-color: var(--accent); }
+.sd-fold { margin: var(--s3) 0; border-top: 1px solid var(--line); } .sd-fold > summary { display: flex; align-items: center; min-block-size: 44px; cursor: pointer; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--accent); }
+#jumlaOut .typed368 { margin: var(--s2) 0; } #jumlaOut .typed368 .ar { font-size: var(--t-xl); }`; document.head.appendChild(s);
+document.addEventListener("click", e => { const b = e.target && e.target.closest ? e.target.closest("#jumlaOut .md492-all") : null; if (!b) return; const o = b.closest("#jumlaOut"), on = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(on)); b.textContent = Sade492.t()[on ? "hide" : "all"]; o.querySelectorAll(".sd492 > details, .sd-fold").forEach(d => { d.open = on; }); });
+document.addEventListener("change", e => { if (e.target && e.target.classList && e.target.classList.contains("sd-kp")) Sade492.set(e.target.checked); }); },
+  /* the word's office in a few words, from its line */
+  office(v, mb, lang){ const t = this.t(), b = Tutarli492.bare(mb && mb.ar); if (v.cls === "verb") { const p = /للمجهول/.test(b) ? " · " + t.pass : ""; return (/ماض/.test(b) ? t.past : /مضارع/.test(b) ? t.pres : /فعل امر|فعل أمر/.test(b) ? t.amr : t.verb) + p; }
+    if (v.cls === "particle") return /حرف جر/.test(b) ? t.jarrL : t.harf; if (!v.role) return t.open + (v.k ? " · " + t[v.k] : ""); const l = Yaqin369.ROLE_LBL[v.role]; return l ? l[lang === "tr" ? 2 : 1] + (v.k && v.role !== "majrur" ? " · " + t[v.k] : "") : t.open; },
+  row(r, i, c, lang, word, inner, on){ const g = r.gloss ? T(r.gloss).split(/[,;·]/)[0].trim() : ""; const y = c.yq;
+    return `<li class="vrow sd492${r.sure ? "" : " guess"}"${y ? Yaqin369.liAttrs(y) : ""}><details${on ? " open" : ""}><summary><span class="vhead"><span class="vn">${i + 1}</span> <span class="vw${y ? Yaqin369.cls(y.tier) : ""}" lang="ar" dir="rtl">${word}</span></span> <span class="sd-o">${escapeAttr(this.office(c.v, c.mb, lang))}</span>${g ? ` <span class="sd-g">${escapeAttr(g)}</span>` : ""}</summary><div class="sd-in">${inner}</div></details>${
+      y && y.tier !== "certain" && (y.tier === "open" || y.alts.length) ? Yaqin369.chip(lang) : ""}${y ? Yaqin369.rolePanel(y, lang) : ""}</li>`; },
+  bar(on){ const t = this.t(); return `<div class="sd-bar"><button type="button" class="sd-btn md492-all" aria-expanded="${!!on}">${on ? t.hide : t.all}</button></div>`; },
+  keep(){ return `<label class="sd-keep"><input type="checkbox" class="sd-kp"${this.on() ? " checked" : ""}><span>${this.t().keep}</span></label>`; },
+  fold(h, on){ return h ? `<details class="sd-fold"${on ? " open" : ""}><summary>${this.t().src}</summary>${h}</details>` : ""; },
+  /* a story's sentence at levels 1 and 2: the sentence, its picture of roles (Vis366), its meaning, one line; the rest on a tap */
+  sheet(sen, all){ if (all || !this.low()) { this.css(); return false; } this.css(); const t = this.t();
+    sheetInner.innerHTML = quizReturnHtml() + `<h2 class="sd-h" tabindex="-1">${t.who}</h2><p class="sheet-line" lang="ar" dir="rtl">${sen.tokens.map(x => x.s.full).join(" ")}</p><p class="sheet-tr">${T(sen.translation)}</p>${this.line(sen)}${this.bar(false)}`;
+    sheetInner.querySelector(".md492-all").addEventListener("click", () => { openIrabSheet(sen, 1); const h = sheetInner.querySelector(".tabs button"); if (h) h.focus({ preventScroll: true }); sheetInner.parentElement.scrollTop = 0; });
+    bindQuizReturn(); showSheet(); return true; },
+  /* the program's own reading of a story's sentence: at levels 1 and 2 under a shut fold */
+  eng(h){ return typeof CUR !== "undefined" && CUR && CUR.level <= 2 ? this.fold(h) + this.keep() : h; },
+  /* the story sheet's one plain line, from the sentence's own analysis */
+  line(sen){ let k = null; try { k = Vis366.skeleton(sen); } catch (e) {} if (!k) return ""; const t = this.t(), n = r => k.nodes.find(x => x.r === r), ar = x => x.ghost ? t.hid + " " + `<span lang="ar" dir="rtl">${escapeAttr(x.ghost)}</span>` : `<span lang="ar" dir="rtl">${escapeAttr(sen.tokens[x.ti].s.full)}</span>`;
+    const P = k.kind === "verbal" ? [[t.doer, n("fail")], [t.act, n("fil")], [t.obj, n("maful")]] : [[t.of, n("mubtada")], [t.said, n("khabar")]]; return `<p class="sd-line">${P.filter(x => x[1]).map(x => `${x[0]}: ${ar(x[1])}`).join(" · ")}</p>`; },
+  /* negation, question and future are no small words: the rough translation says them */
+  rough(r, lang){ const b = Tutarli492.flat(r.w).replace(/^[وف](?=..)/, ""), t = this.T[lang]; return /^(لم|لن|ليس|ليست|ما|لا)$/.test(b) && (r.pk !== "mawsul") && !/istif/.test(r.pk || "") ? (lang === "tr" ? "(olumsuz)" : "(not)") : /^(هل|ا)$/.test(b) ? (lang === "tr" ? "(soru)" : "(question)") : /^سوف$/.test(b) ? "(" + t.will + ")" : null; },
+};
+window.Tutarli492 = Tutarli492; window.Sade492 = Sade492;
+/* ==== v492-THL END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
