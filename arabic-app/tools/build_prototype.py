@@ -815,6 +815,7 @@ def main():
         # (v491-UST) the small teacher: its frames, and the engine's own word on the endings of levels 1 to 3 (tools/ustad_votes.js) — two lazy strings (the last body slice on the hosted copy)
         js("USTAD491", json.dumps({k: v for k, v in json.loads((ROOT / "content/ustad.json").read_text(encoding="utf-8")).items() if k not in ("note", "review")}, ensure_ascii=False, separators=(",", ":"))),
         js("HERE491", json.dumps({k: {x: v[x] for x in ("tr", "en", "at")} for k, v in gloss_here.table().items()}, ensure_ascii=False, separators=(",", ":"))),   # (v491-ANL)
+        js("MANA492", (ROOT / "content/rules/mana492.json").read_text(encoding="utf-8").strip()),   # (v492-FIL)
         js("PLAIN491", json.dumps([{"id": t["id"], "tr": t["tr"], "en": t["en"], "f_tr": t["forms_tr"], "f_en": t["forms_en"], "p_tr": t["plain_tr"], "p_en": t["plain_en"], "n": t["note"], **({"only": t["only"]} if "only" in t else {})}
                                    for t in json.loads((ROOT / "content/i18n/plain_terms.json").read_text(encoding="utf-8"))["terms"]], ensure_ascii=False, separators=(",", ":"))),   # (v491-ANL)
         js("VOTES491", (ROOT / "content/rules/ustad_votes.json").read_text(encoding="utf-8").strip()),
