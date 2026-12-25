@@ -1595,14 +1595,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     letter-spacing: .35em; color: var(--accent); opacity: .45; font-size: var(--t-md);
   }
 
-  @media print {
-    nav.controls, .legend, footer.note, .readbar, .sent-tools .play,
-    .jml-chip, .peek, .bare380, .ch-nav, .ch-end, .story-end-cta, #toast, .scrim, .sheet { display: none !important; }
-    .scn377, header.app > .meta-row, .ky492, .tabbar, .player-pill, .sent-tools { display: none !important; } .word, .legend * { text-decoration: none !important; }   /* (v492-KAY) the open story prints Paper492's sheet; this is what is left when its code has not come yet */
-    body { background: #fff; color: #000; }
-    section.sentence { break-inside: avoid; margin: .7rem 0; }
-    .wrap { max-width: none; padding: 0; }
-  }
   .jumla-row { transition: border-color .12s; }
   .jumla-row:hover { border-color: var(--accent); }
   .ref-list button { border-radius: 8px; transition: background .12s; }
@@ -1820,15 +1812,8 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   }
   #readCtrlBtn { display: none; }   /* phone only — above 860px the bar carries every control itself */
   .rc-group.rc-toggles { display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .about-head .ar { font-family: var(--ar-font); font-size: 1.5rem; display: block; text-align: right; }
   .rc-voice { font: inherit; font-family: var(--ui-font); font-size: var(--t-sm); padding: .35rem .5rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); max-width: 100%; }
   .rc-voice-none { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); line-height: var(--lh-body); }
-  .about-review { margin: var(--s3) 0; padding: var(--s2) var(--s3); border-inline-start: 3px solid var(--warn, #b8860b); background: var(--accent-soft); font-size: var(--t-sm); line-height: var(--lh-body); font-family: var(--ui-font); }
-  .about-review.ok { border-inline-start-color: var(--ok); }
-  .about-h { font-size: var(--t-xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-soft); margin: var(--s3) 0 var(--s1); }
-  .about-body p, .about-ar p { font-size: var(--t-sm); line-height: var(--lh-body); margin: 0 0 var(--s2); }
-  .about-ar { font-family: var(--ar-font); border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s2); }
-  .about-ar p { font-size: var(--ar-sm); line-height: 1.9; }
   .rc-group.rc-toggles .tbtn[lang="ar"] { font-family: var(--ar-font); }
   @media (max-width: 860px) {
     .tabbar { display: grid; }
@@ -4261,7 +4246,6 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 .sheet:not(.show) { box-shadow: none; }   /* a closed sheet's shadow stood at the foot of the page */
 .lib-sort .seg button { font: 500 var(--t-sm) var(--ui-font); min-height: 2.5rem; } #story.rows368 > .lib-sort .newchip { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 72%, var(--ink)); letter-spacing: 0; }
 @media (max-width: 860px) { #story.rows368 .today-card:not(.x368):has(> .tc-two) :is(.goal-card, .tc-goal) { display: none; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h"; } #story.rows368 .today-card:not(.x368):has(> .tc-two) { padding-block: .65rem; row-gap: .5rem; } #story.rows368 .today-card:not(.x368) > .tc-two { margin-top: 0; } #story.rows368 .today-card:not(.x368):has(> .tc-two) .tx368 { margin-block: -8px; } }   /* a first visit: the two ways in, no empty ring */
-@media print { body { padding-top: 0 !important; } }
 #story.rows368 .lb368r { gap: .75rem; }
 /* very large type on a small phone: the head's words and its three buttons, the lesson card's words and its button do not share a line */
 @media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } body.lib-mode.rows369 header.app > h1.story-title { font-size: min(var(--t-2xl), 7.2vw); } :root[data-size] body.lib-mode.rows369 header.app > h1.story-title { font-size: min(1.4rem, 6.2vw); }
@@ -65342,13 +65326,14 @@ Object.assign(L.en, { ky492Rows: "Work|Author|Edition and page|What we changed|V
   ky492None: "This copy of the app has no address on the web, so there is no link to send. Open Qissa on the web to send one.", ky492Print: "Print", ky492PrintH: "One sheet: the text with its vowels and room for notes, the new words, five questions. The answers stand on a page of their own.", ky492Which: "Chapter", ky492NoPrint: "This phone's app cannot print. Open the link in a browser and print there.",
   ky492Gone: "The link names a story that is not here.", ky492GoneL: "The link names a lesson that is not here.", ky492Lock: "This story belongs to Premium. Its first sentences can be read freely.", ky492Peek: "Read the first sentences", ky492Sen: "{n} sentences",
   ky492PNew: "New words", ky492PNote: "Notes", ky492PAsk: "Questions", ky492PAns: "Answers", ky492PMean: "What does this word mean here?", ky492PCloze: "Which word belongs in the gap?", ky492PRole: "What is the job of this word in the sentence?", ky492PTr: "Put this sentence into your own words.", ky492PText: "The text in English", ky492PName: "Name", ky492PDay: "Date", ky492POpen: "Open it on a phone", ky492ShelfT: "Read by a hoca", ky492ShelfS: "A hoca has read the text and its iʿrāb",
-  ky492Aria: "Reading controls|Main|Reading options|Reading mode|Vowels|App language|Playback speed|Smaller text|Larger text|Close|Theme" });
+  ky492Aria: "Reading controls|Main|Reading options|Reading mode|Vowels|App language|Playback speed|Smaller text|Larger text|Close|Theme|Close" });
 Object.assign(L.tr, { ky492Rows: "Eser|Yazan|Baskı ve sayfa|Neyi değiştirdik|Hareke ve i'râb|Kim okudu", ky492Long: "Ayrıntılı kaynak notu", ky492Send: "Sınıfa gönder", ky492SendT: "«{s}» için bağlantı", ky492How: "Bağlantıyı açan doğrudan buraya gelir; bir şey kurmaz, hesap açmaz.", ky492Go: "Bağlantıyı gönder", ky492Copy: "Bağlantıyı kopyala", ky492Copied: "Bağlantı kopyalandı.", ky492Qr: "Bağlantının karekodu", ky492QrTip: "Karekodu tahtada gösterin ya da yazdırın: telefonun kamerası sayfayı açar.",
   ky492None: "Uygulamanın bu kopyasının internette bir adresi yok; bu yüzden gönderilecek bağlantı da yok. Göndermek için Qissa'yı internette açın.", ky492Print: "Yazdır", ky492PrintH: "Tek kâğıt: harekeli metin ve not yeri, yeni kelimeler, beş soru. Cevaplar ayrı bir sayfada durur.", ky492Which: "Bölüm", ky492NoPrint: "Telefondaki uygulama yazdıramıyor. Bağlantıyı tarayıcıda açıp oradan yazdırın.",
   ky492Gone: "Bağlantıdaki hikâye burada yok.", ky492GoneL: "Bağlantıdaki ders burada yok.", ky492Lock: "Bu hikâye Premium'dadır. İlk cümleleri serbestçe okunur.", ky492Peek: "İlk cümleleri oku", ky492Sen: "{n} cümle",
   ky492PNew: "Yeni kelimeler", ky492PNote: "Notlar", ky492PAsk: "Sorular", ky492PAns: "Cevaplar", ky492PMean: "Bu kelime burada ne demek?", ky492PCloze: "Boşluğa hangi kelime gelir?", ky492PRole: "Bu kelimenin cümledeki görevi ne?", ky492PTr: "Bu cümleyi Türkçe söyleyin.", ky492PText: "Metnin Türkçesi", ky492PName: "Ad", ky492PDay: "Tarih", ky492POpen: "Telefonda aç", ky492ShelfT: "Hoca okudu", ky492ShelfS: "Metnini ve i'râbını bir hocanın okuduğu hikâyeler",
-  ky492Aria: "Okuma düğmeleri|Ana bölümler|Okuma ayarları|Okuma biçimi|Hareke|Uygulama dili|Okuma hızı|Yazıyı küçült|Yazıyı büyüt|Kapat|Renkler" });
+  ky492Aria: "Okuma düğmeleri|Ana bölümler|Okuma ayarları|Okuma biçimi|Hareke|Uygulama dili|Okuma hızı|Yazıyı küçült|Yazıyı büyüt|Kapat|Renkler|Kapat" });
 const Css492 = (() => { const s = document.createElement("style"); s.id = "css492"; s.textContent = `
+.about-head .ar { font-family: var(--ar-font); font-size: 1.5rem; display: block; text-align: right; } .about-body p, .about-ar p { font-size: var(--t-sm); line-height: var(--lh-body); margin: 0 0 var(--s2); } .about-ar { font-family: var(--ar-font); border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s2); } .about-ar p { font-size: var(--ar-sm); line-height: 1.9; }
 .ky492-r { display: grid; gap: var(--s2); margin: 0 0 var(--s3); font-family: var(--ui-font); } .ky492-r div { display: grid; gap: .1rem; } .ky492-r dt { font-size: var(--t-xs); color: var(--ink-soft); } .ky492-r dd { margin: 0; font-size: var(--t-md); line-height: 1.45; }
 .ky492-k { font: 700 var(--t-md) var(--ui-font); margin: 0 0 var(--s3); } .ky492-m > summary { min-height: var(--tap); display: flex; align-items: center; gap: .5em; cursor: pointer; font: 600 var(--t-md) var(--ui-font); color: var(--accent); }
 .ky492-m > summary::before { content: "+"; } .ky492-m[open] > summary::before { content: "\\2212"; }
@@ -65357,6 +65342,9 @@ const Css492 = (() => { const s = document.createElement("style"); s.id = "css49
 .sd492 hr { border: 0; border-top: 1px solid var(--line); margin: var(--s4) 0; } .sd492 .btn { min-height: var(--tap); } .sd492 select { font: inherit; min-height: var(--tap); max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); padding: 0 .6rem; margin: 0 0 var(--s3); display: block; }
 .il-top .btn.go492 { margin-inline-start: auto; padding: 0 .8rem; width: auto; color: var(--accent); font-size: var(--t-sm); } .end492 { display: block; margin: var(--s4) auto 0; min-height: var(--tap); } .chip.seal492 { color: var(--ok); border-color: var(--ok); }
 #paper492 { display: none; }
+/* the rules for paper stood in the page's own sheet; nobody prints before the late code is in, so they came here */
+@media print { nav.controls, .legend, footer.note, .readbar, .sent-tools, .jml-chip, .peek, .bare380, .ch-nav, .ch-end, .story-end-cta, #toast, .scrim, .sheet, .scn377, header.app > .meta-row, .ky492, .tabbar, .player-pill { display: none !important; } .word { text-decoration: none !important; }
+body { background: #fff; color: #000; padding-top: 0 !important; } section.sentence { break-inside: avoid; margin: .7rem 0; } .wrap { max-width: none; padding: 0; } }
 @media print { body.pr492 > :not(#paper492) { display: none !important; } body.pr492 { background: #fff !important; } body.pr492 #paper492 { display: block; } @page { size: A4; margin: 14mm 15mm; }
 #paper492 { color: #000; background: #fff; font: 10.5pt/1.4 var(--ui-font); } #paper492 * { color: inherit; text-shadow: none; } #paper492 .p-h { display: grid; grid-template-columns: 1fr 25mm; column-gap: 6mm; align-items: start; border-bottom: .4mm solid #000; padding-bottom: 2.5mm; margin-bottom: 3mm; }
 #paper492 h1 { font: 700 22pt/1.6 var(--ar-font); margin: 0; text-align: right; } #paper492 .p-h p { margin: 0; } #paper492 .p-h .who { margin-top: 2.5mm; } #paper492 .p-h svg { width: 25mm; height: 25mm; display: block; } #paper492 .p-h div:last-child { font-size: 7.5pt; text-align: center; } #paper492 .k { font-size: 8.5pt; }
@@ -65422,9 +65410,9 @@ const Paper492 = {
   words(st, ch){ const m = new Map(); ch.sentences.forEach((s, i) => s.tokens.forEach((t, k) => { const e = st.glossary[t.lex]; if (e && e.level > 0 && e.lemma && e.pos !== "propn" && T(e.gloss) && !m.has(t.lex) && !phraseAt(s, k)) m.set(t.lex, { e, n: i * 1e3 + k }); }));
     return [...m.values()].filter(x => CLOZE_POS.includes(x.e.pos)).sort((a, b) => b.e.level - a.e.level || a.n - b.n).slice(0, 12).sort((a, b) => a.n - b.n).map(x => x.e); },
   // five questions out of the chapter's own words, as at a chapter's end; what is missing is made up with sentences to put into one's own language (their answer is the translation that stands there)
-  asks(st, ch){ const got = [], seen = new Set(), n = { mean: 0, cloze: 0, role: 0 }, MAX = { mean: 2, cloze: 2, role: st.level > 1 ? 1 : 0 };
-    for (let i = 0; i < 8 && got.length < 5; i++) for (const q of chapterCheckItems(st, ch)) { const id = q.kind === "role" ? "role" : q.tok.lex; if (seen.has(id) || n[q.kind] >= MAX[q.kind]) continue; seen.add(id); n[q.kind]++; got.push(q); }
-    const used = new Set(got.map(q => q.sen)), ss = [...ch.sentences.filter(s => !used.has(s)), ...ch.sentences.filter(s => used.has(s))].filter(s => T(s.translation) && s.tokens.length > 1 && s.tokens.length < 16); while (got.length < 5 && ss.length) got.push({ kind: "tr", sen: ss.shift() });
+  asks(st, ch){ const got = [], more = [], seen = new Set(), n = { mean: 0, cloze: 0, role: 0 }, MAX = { mean: 2, cloze: 2, role: st.level > 1 ? 1 : 0 };
+    for (let i = 0; i < 9 && got.length < 5; i++) for (const q of chapterCheckItems(st, ch)) { const id = q.kind === "role" ? "role" : q.tok.lex; if (seen.has(id) || !MAX[q.kind]) continue; seen.add(id); if (n[q.kind]++ < MAX[q.kind]) got.push(q); else more.push(q); }
+    const used = new Set(got.map(q => q.sen)), ss = [...ch.sentences.filter(s => !used.has(s)), ...ch.sentences.filter(s => used.has(s))].filter(s => T(s.translation) && s.tokens.length > 1), short = ss.filter(s => s.tokens.length < 16); while (got.length < 5 && short.length) got.push({ kind: "tr", sen: short.shift() }); got.push(...more.slice(0, 5 - got.length)); const long = ss.filter(s => s.tokens.length > 15); while (got.length < 5 && long.length) got.push({ kind: "tr", sen: long.shift() });
     const o = ["mean", "cloze", "role", "tr"]; return got.sort((a, b) => o.indexOf(a.kind) - o.indexOf(b.kind)); },
   ask(q){ const U = ui(), E = escapeAttr, tr = state.uiLang === "tr", ar = s => `<span lang="ar" dir="rtl">${s}</span>`, say = s => `<div class="qs" lang="ar" dir="rtl">${s}</div>`;
     if (q.kind === "tr") return { h: `${U.ky492PTr}${say(Easy379.text(q.sen))}<div class="ln"></div>`, a: E(T(q.sen.translation)) };
@@ -65450,7 +65438,7 @@ addEventListener("beforeprint", Paper492.before); addEventListener("afterprint",
   const F0 = Ilk379.frame; Ilk379.frame = function () { const h = F0.apply(this, arguments), own = this === Ilk379, id = own ? this.G.st.id : Ders491.G && Ders491.G.s.id; return this.G.at || !id ? h : h.replace("</div>", Bag492.btn("ders", id, "btn go492") + "</div>"); };
   for (const [o, id] of [[Ilk379, g => g.st.id], [Ders491, g => g.s.id]]) { const E0 = o.end; o.end = function () { const g = this.G, r = E0.apply(this, arguments); try { const s = sheetInner.querySelector(".dock-pad376") || sheetInner.querySelector("section.il379 > :last-child"); s.insertAdjacentHTML("beforebegin", Bag492.btn("ders", id(g), "btn end492")); } catch (e) {} return r; }; }
   // the names a screen reader says, in the interface's language: they stood in English for everybody
-  const A = ["nav.controls", "#tabbar", "#readCtrlBtn", "#modeSeg", "nav.controls > .seg.reader-only:not([id])", "#uiLangSeg", "#speedSeg", "#fontMinus", "#fontPlus", "#scrim", "#themeToggle"], say = () => { ui().ky492Aria.split("|").forEach((t, i) => { const e = document.querySelector(A[i]); if (e) { e.setAttribute("aria-label", t); if (e.title) e.title = t; } }); sheet.setAttribute("aria-label", ui().sheet491); }, R0 = renderLegend;
+  const A = ["nav.controls", "#tabbar", "#readCtrlBtn", "#modeSeg", "nav.controls > .seg.reader-only:not([id])", "#uiLangSeg", "#speedSeg", "#fontMinus", "#fontPlus", "#scrim", "#themeToggle", "#sheetClose"], say = () => { ui().ky492Aria.split("|").forEach((t, i) => { const e = document.querySelector(A[i]); if (e) { e.setAttribute("aria-label", t); if (e.title) e.title = t; } }); sheet.setAttribute("aria-label", ui().sheet491); }, R0 = renderLegend;
   renderLegend = function () { R0(); say(); }; say(); Bag492.chip(); }
 /* ==== v492-KAY END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
