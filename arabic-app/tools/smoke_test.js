@@ -141,6 +141,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
        comes still fails. Not a speed claim — no budget is involved. */
     await page.waitForFunction(() => document.body.classList.contains('lib-mode') && !!document.querySelector('.lib-card'), null, { timeout: 120000, polling: 100 });
   };
+  // (v492-THL) at levels 1 and 2 the sentence sheet opens short; its whole analysis stands behind one tap («Medrese tahlili»)
+  const wholeSheet = async () => { await page.waitForSelector('.sheet.show .sd-btn, .sheet.show .irab-sheet', { timeout: 10000 }); if (!(await page.locator('.sheet.show .irab-sheet').count())) await page.locator('.sheet.show .sd-btn').first().click(); await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 }); };
   const openStoryCard = async id => {
     if (!(await storyCard(id).count())) await toLibrary();
     const card = storyCard(id);
@@ -866,7 +868,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (!(await page.locator('.game-why').count())) throw new Error("no i'rab shown after answering");
     // the explanation offers the full sentence sheet
     await page.locator('#qX0').click();
-    await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 });
+    await wholeSheet();
     await page.evaluate(() => document.getElementById('scrim').click());
     await page.locator('#backLib').click();
     await page.waitForSelector('.lib-card', { timeout: 10000 });
@@ -1614,7 +1616,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   await check("sentence i'rab sheet lists every word and its topics", async () => {
     await openStoryCard('aqaid-ahl-al-sunna');
     await page.locator('.sentence').first().locator('.irab-btn').click();
-    await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 });
+    await wholeSheet();
     // The sheet carries TWO tables of this class by design — the TARKIB table
     // and the TAHQIQ comparison below it, which share their styling on purpose.
     // This check is about the tarkib table, so it has to say so.
@@ -1674,7 +1676,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     await openStoryCard('kitab-al-buyu');
     await page.waitForSelector('.sentence', { timeout: 10000 });
     await page.locator('.sentence').first().locator('.irab-btn').click();
-    await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 });
+    await wholeSheet();
     await page.evaluate(() => document.getElementById('scrim').click());
     await page.locator('#backLib').click();
     await page.waitForSelector('.lib-card', { timeout: 10000 });
@@ -2738,9 +2740,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const btn = await page.locator('.sentence .irab-btn').first().textContent();
     if (!btn.includes('تركيب')) throw new Error('sentence button reads: ' + btn);
     await page.locator('.sentence .irab-btn').first().click();
-    // (v492-THL) at levels 1 and 2 the sheet opens short; the whole analysis is one tap away
-    await page.waitForSelector('.sheet.show .sd-btn, .sheet.show .irab-sheet', { timeout: 10000 }); if (await page.locator('.sheet.show .sd-btn').count() && !(await page.locator('.sheet.show .irab-sheet').count())) await page.locator('.sheet.show .sd-btn').first().click();
-    await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 });
+    await wholeSheet();
     // Every Samti sentence carries authored clause rows; count must match data.
     const exp = await page.evaluate(() => (CUR.chapters[0].sentences[0].jumal || []).length);
     if (!exp) throw new Error('s1 has no authored jumal');
@@ -2766,7 +2766,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     await toLibrary();
     await openStoryCard('wasiyyat-abi-hanifa-L2');
     await page.locator('.sentence .irab-btn').first().click();
-    await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 });
+    await wholeSheet();
     if (await page.locator('.jumla-row').count())
       throw new Error('an unanalysed sentence grew a clause section');
     await page.evaluate(() => document.getElementById('scrim').click());
