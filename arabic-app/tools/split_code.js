@@ -92,6 +92,10 @@ function floor492(src){
     for (const k in n) if (k !== 'type') go(n[k]); })(loadAcorn().parse(src, { ecmaVersion: 'latest', sourceType: 'script' }).body);
   return bad;
 }
+/* does this statement put a style sheet on the page while it loads? Nobody reads its name, so no measurement finds it: such a sheet dresses pages of the first late file, and goes with them */
+function styles492(n){ let r = false; (function go(n){ if (r || !n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(go); if (/Function/.test(n.type)) return;
+  if (n.type === 'CallExpression') { const c = n.callee; if (/Function/.test(c.type)) { go(c.body); return n.arguments.forEach(go); } if (c.property && c.property.name === 'createElement' && n.arguments[0] && n.arguments[0].value === 'style') { r = true; return; } }
+  for (const k in n) if (k !== 'type') go(n[k]); })(n); return r; }
 /* split(src, manifest, parts): { core, late: [text…], names, promoted }. Statement order is kept inside each side; the late side's function declarations
    go first (a file's own functions are hoisted, and one late file may call another's), then the rest in order, cut into «parts» files of about equal size. */
 function split(src, manifest, parts){
@@ -113,7 +117,7 @@ function split(src, manifest, parts){
      before the other two files are in (Late374.hub). A statement that names nothing (a patch) goes with them when all it reads at load is there; one that must wait holds back
      every later one that touches a name it touches: two patches of one thing keep their order. */
   const one = new Set(), want = new Set(manifest.first || []), lateRefs = i => [...eager[i]].filter(x => late.has(tops.get(x)));
-  if (want.size) { lateIds.forEach(i => { if (declared(S[i]).some(x => want.has(x))) one.add(i); });
+  if (want.size) { lateIds.forEach(i => { if (declared(S[i]).some(x => want.has(x)) || styles492(S[i])) one.add(i); });
     for (let again = true; again;) { again = false; for (const i of [...one]) for (const x of lateRefs(i)) if (!one.has(tops.get(x))) { one.add(tops.get(x)); again = true; } }
     const held = new Set(); for (const i of lateIds) if (!declared(S[i]).length) { const r = lateRefs(i); if (r.length && r.every(x => one.has(tops.get(x)) && !held.has(x))) one.add(i); else r.forEach(x => held.add(x)); } }
   const fns = lateIds.filter(i => !one.has(i) && S[i].type === 'FunctionDeclaration'), rest = lateIds.filter(i => !one.has(i) && S[i].type !== 'FunctionDeclaration');
