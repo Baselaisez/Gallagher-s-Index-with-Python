@@ -24619,6 +24619,11 @@ the title are one line that moves sideways. Roles, layers, speed, underlines are
 - **The page's title fell back to a plain serif**: `--body-font` begins with Charter and Georgia. The title and the line under a story's name stand in `--ui-font` now.
 - **A drawing in the window** stands on `#F4E8CC`, its own ground, not on grey.
 - **320 px with «very large»** went wrong five times (a heading that would not wrap made the page 474 px wide; the title ran under the search button). Look there first after any change of the door.
+- **The window must not hold the code back.** Its line needs a story's body, and a waiter with an `id` makes `Late374.turn` ask for that body before the late code, again and again if it does not come: with the story files refused, the Atölye's index
+  never opened (`web_launch_test.js --only index`, timeout). A waiter with `once: true` asks one time and then only waits. Whatever the door draws by itself, without a tap, must use it.
+- **Size.** Measured the test's way: the build before this work already had 493 KB before the first card (limit 480; core 250 of 260). `tools/split_measure.js` was run again (8 more names late): core 230, all 475. The card table is 0.8 KB of it, the
+  new style rules about 3.5 KB. Run it again after a merge.
+- With the browser's data saver on, `Scene377.can()` is false and the cards keep their drawings.
 - **A second quick press of an arrow** read a position still moving: `Front491.to491` keeps the target.
 
 **Checks**: «v491-GOR sizes» reads every drawn text on 17 screens at 390, 1440 and 320 px («very large»); «v491-GOR front» walks the served page at 390 and 1440. **Old-look checks changed openly**: «v350» (the wide shelf is rows, not one grid),

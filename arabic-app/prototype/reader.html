@@ -4235,7 +4235,7 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 @media print { body { padding-top: 0 !important; } }
 #story.rows368 .lb368r { gap: .75rem; }
 /* very large type on a small phone: the head's words and its three buttons, the lesson card's words and its button do not share a line */
-@media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } :root[data-size="xl"] body.lib-mode.rows369 header.app > h1.story-title { font-size: min(1.4rem, 7.2vw); }
+@media (max-width: 480px) { :root[data-size="xl"] body.lib-mode.rows369 header.app > .eyebrow { display: none; } body.lib-mode.rows369 header.app > h1.story-title { font-size: min(var(--t-2xl), 7.2vw); } :root[data-size] body.lib-mode.rows369 header.app > h1.story-title { font-size: min(1.4rem, 6.2vw); }
   :root[data-size="xl"] #story.rows368 .today-card:not(.x368) .tc-go { grid-column: 1 / -1; grid-row: 2; width: 100%; } }
 @media (max-width: 480px) { :root[data-size="xl"] .elo-map .em-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; } :root[data-size="xl"] .ref-list button { flex-wrap: wrap; } }
 body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-size: var(--t-md); }
@@ -6733,7 +6733,7 @@ const Late374 = {
   need(fn){ if (!this.code()) return fn(); this.want = { fn }; this.show(); BODY341.pump(); },   // the reader's own request
   // what to fetch next; true = BODY341's own order waits
   turn(){ const B = BODY341; let hot = false;
-    if (B.slices) { for (const w of B.waiters.values()) { if (w.id && B.hurry(w.id)) hot = true; }
+    if (B.slices) { for (const w of B.waiters.values()) { if (w.id && !w.asked && B.hurry(w.id)) { hot = true; w.asked = !!w.once; } }   /* (v491-GOR) once: a line nobody tapped for (the shop window) asks one time and never holds the code back */
       if (!this.first && !this.want) { this.first = true; let id = ""; try { const l = lessonStory(); id = l && l.st.id; } catch (e) {} if (!id) { const c = storyEl.querySelector(".lib-card:not(.skel)"); id = c && c.dataset.storyId; }
         if (id && B.hurry(id)) this.fi = id; }
       if (this.fi && !this.want && B.coming(this.fi)) hot = true; }
@@ -62014,7 +62014,7 @@ const Front491 = {
   put(list){ storyEl.insertAdjacentHTML("beforeend", this.html(list)); const v = document.getElementById("vit491"); if (!v) return; Pic491.watch(v); this.line(v.querySelector(".sl491")); },
   // the line: the story's own first short sentence, whole and as written; it comes with the story's body, its place is kept until then
   line(sl){ if (!sl || sl.dataset.done) return; const id = sl.dataset.id; let st = null; try { st = STORIES.find(s => s.id === id); } catch (e) {} if (!st) return;
-    if (!BODY341.ready(id)) { if (!sl.dataset.asked) { sl.dataset.asked = "1"; BODY341.waiters.set("count:vit491:" + id, { id, fn: () => { const x = storyEl.querySelector(`.sl491[data-id="${CSS.escape(id)}"]`); if (x) { delete x.dataset.asked; this.line(x); } } }); BODY341.pump(); } return; }
+    if (!BODY341.ready(id)) { if (!sl.dataset.asked) { sl.dataset.asked = "1"; BODY341.waiters.set("count:vit491:" + id, { id, once: true, fn: () => { const x = storyEl.querySelector(`.sl491[data-id="${CSS.escape(id)}"]`); if (x) { delete x.dataset.asked; this.line(x); } } }); BODY341.pump(); } return; }
     sl.dataset.done = "1"; const ch = st.chapters && st.chapters[0]; if (!ch) return; const ok = s => { const n = s.tokens.length; return n >= 3 && n <= 9 && !s.tokens.some(t => /[﴿﴾۝]/.test((t.quoteBefore || "") + (t.punctAfter || "") + (t.quoteAfter || ""))); }, six = ch.sentences.slice(0, 6), sen = six.find(s => ok(s) && stripAr(s.tokens.map(t => t.s.full).join(" ")).length <= 28) || six.find(ok); if (!sen) return;   /* one that stands in one line on a phone, if there is one */
     sl.g491 = sen.tokens.map(t => (st.glossary || {})[t.lex] || null);
     sl.querySelector(".ln491").innerHTML = sen.tokens.map((t, i) => `${t.quoteBefore || ""}<button type="button" class="w491" data-w491="${i}">${t.s.full}</button>${t.punctAfter || ""}${t.quoteAfter || ""}`).join(" "); },
