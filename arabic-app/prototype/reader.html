@@ -2693,6 +2693,10 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tb-ledger { margin-top: .5rem; border-top: 1px dashed var(--line); padding-top: .3rem; } .tb-ledger .tb-lbl { font-size: var(--t-sm); color: var(--muted, #777); } .tb-ledger ul { list-style: none; margin: .2rem 0 0; padding: 0; }
   .tb-tanazu .tb-order { border-color: #b5651d; color: #b5651d; }
   .tb-q-line { font-size: var(--t-lg); margin: .3rem 0; }
+  .tb-q-line small { display: block; color: var(--ink-soft); }   /* (v491) the question's own words on their own line: at one size they ran into the sentence */
+  html.page491 #jumlaOut :is(.vchip.ar, .vchip.case, .vlex b, .qw-w, .qw-rule .ar, .sj-head .ar, .qw-head .ar, .vnote .ar, details summary b) { font-size: var(--ar-sm); }   /* (v491) the sentence lab's answer: the vowels could not be told apart at 13–18 px */
+  .jana365 summary > :is(span, b)[lang="ar"], .j365h summary > b[lang="ar"], .j365p h4[lang="ar"] { font-size: var(--ar-sm); }
+  html.page491 .sheet-inner small { font-size: max(1em * .9, var(--t-xs)); }   /* (v491) four labels of the Atölye stood at 10.8–11.7 px */
   .mq-sum { margin-bottom: .4rem; }
   .mq-roots { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; } .mq-roots button { font: inherit; font-size: var(--t-lg); border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: .05rem .6rem; cursor: pointer; } .mq-roots button.on { background: var(--accent, #2a7f62); color: var(--accent-ink); border-color: transparent; }
   .mq-legend { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .6rem; font-size: var(--t-sm); }
@@ -3960,7 +3964,7 @@ table.conj th[lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); letter-spa
 .sheet-inner .facts { align-items: center; }
 #conjMulhaqSeg > button:not([lang]) { direction: ltr; }
 @media (hover: hover) and (pointer: fine) { #conjMulhaqSeg { flex-wrap: wrap; } }
-.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: clamp(13px, 3.5vw, var(--t-xs)); }   /* a large text setting: five names, one bar */
+.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: clamp(13px, 3.5vw, var(--t-xs)); } @media (max-width: 340px) { .tabbar button .tb-l { letter-spacing: -.02em; } }   /* a large text setting: five names, one bar */
 :is(#conjFormSeg, #conjBabSeg) > button.attested::after { margin-inline-start: .3em; }
 .sheet .set376 .rv344-sw[role] { padding-block: var(--s2); border-radius: 0; }
 .sheet-inner .chip.level { white-space: nowrap; }
@@ -4363,6 +4367,8 @@ html.page491 { overflow: hidden; } html.page491 .top369 { display: none; }   /* 
   .page491, html.page491 { --bar491: 68px !important; }
   html.page491 .tabbar { display: flex; justify-content: center; gap: var(--s1); inset: 0 0 auto; height: 68px; box-sizing: border-box; padding: 0 72px; align-items: center; border: 0; background: none; box-shadow: none; pointer-events: none; }
   html.page491 .tabbar button { pointer-events: auto; flex-direction: row; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-full); font: 600 var(--t-md)/1 var(--ui-font); }
+  html.page491 .tabbar, html.page491 .tabbar .tb491, html.page491 .tabbar button:not(.on) { color: var(--ink); }   /* a place lies on paper: the hero's light ink would be white on white here */
+  html.page491 .tabbar .tb491.end button:not(:hover) { background: var(--sf2); }
   html.page491 .tabbar button:hover { background: var(--sf2); color: var(--ink); } html.page491 .tabbar button.on { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
   html.page491 .tabbar button .tb-i { width: 22px; height: 22px; background: none; } html.page491 .tabbar button .tb-l { font: inherit; } html.page491 .tabbar .tb-badge { position: static; }
   .page491 > .sheet-top { background: var(--tab-bg) !important; border-bottom: 1px solid var(--line); box-sizing: border-box; } .page491 > .sheet-top::after { display: none; } .page491 > .sheet-top .sheet-x { top: 11px !important; inset-inline-end: var(--s5); }
@@ -54458,7 +54464,8 @@ const Warm341 = {
       if (!this.q.size) { this._t = null; return; }
       let ok = true; try { ok = this.step(24, this.wN); } catch (e) { ok = true; } if (!ok) { this._t = 1; next367(tick); return; } this._t = null;
       const q = [...this.q.values()]; this.q.clear(); q.forEach(e => { try { e.render(); } catch (x) {} }); };
-    this._t = 1; next367(tick); },
+    /* (v491) the first slice waits for the frame the tap asked for: one long story parsed in it (25 ms, 100 at 4× CPU) stood before the lab's first picture */
+    this._t = 1; let on = false; const go = () => { if (!on) { on = true; tick(); } }; requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 150); /* a hidden page draws no frame */ },
 };
 window.Warm341 = Warm341;
 const Gen334 = {
@@ -59094,7 +59101,7 @@ class Mughni368 {
   static pageFill(el){ const m = this.mOf(el.dataset.j), b = el.querySelector(".j365b"); if (!m || !b || !this.data()) return; this.css();
     b.insertAdjacentHTML("beforeend", `<section class="m368j"><h5 lang="ar" dir="rtl">مُغْنِي اللَّبِيبِ <small>${ui().jana365Pages.replace("{a}", this.printed(this.data().E[m].p[0])).replace("{b}", this.printed(this.data().E[m].p[1]))}</small></h5>${this.entryHtml(m, true)}<h5>${ui().mughni368Side}</h5>${this.joinHtml(m, true)}${this.data().J[m] && this.data().J[m].r.length ? `<details class="m368x m368s" data-x="join" data-m="${m}"><summary>${ui().mughni368Table}</summary><div class="m368b"></div></details>` : ""}<p class="j365-note">${ui().mughni368Ours}</p></section>`); }
   static extraHtml(){ const u = ui(); return `<div id="m368x"><h4 lang="ar" dir="rtl">مُغْنِي اللَّبِيبِ</h4>
-      <details class="m368x" data-x="only"><summary>${u.mughni368Only}</summary><div class="m368b"></div></details>
+      <details class="m368x" data-x="only"><summary>${arIn491(u.mughni368Only)}</summary><div class="m368b"></div></details>
       <details class="m368x" data-x="babs"><summary>${u.mughni368Babs}</summary><div class="m368b"></div></details>
       <details class="m368x" data-x="jumal"><summary>${u.mughni368Jumal}</summary><div class="m368b"></div></details></div>`; }
   static fillExtra(el){ const b = el.querySelector(":scope > .m368b"); if (!b || b.dataset.done) return; const d = this.data(); if (!d) { b.innerHTML = `<p class="ref-intro">${ui().jana365None}</p>`; return; } b.dataset.done = "1"; this.css(); const u = ui(), x = el.dataset.x;
@@ -64107,6 +64114,25 @@ const Sure491 = {
    THE HUB: one large card that starts a round, then the day's task, then the five sciences as rows that move sideways. ONE table draws the cards: the
    sign (a letter or a word of the science itself; no emoji), the name's key, and what the game asks, in two short lines of plain Turkish and English. */
 /* the look of the two places: it comes with their code (v343's rule for the guide), after the page's own styles so that it stands where the block would */
+/* (v491) VOWELLED ARABIC IS NEVER SMALL IN A GAME OR A LAB. Nineteen of the 51 games and 33 of the 44 labs drew it at 14–18 px, inside a Turkish line, an option or a little label: the
+   marks could not be told apart. Whatever a round or a lab draws is looked through once, before it is painted, and an Arabic run that stands under 20 px is set at
+   the Arabic size (.ax491). The words, the buttons and what they answer stay as they were: only a span is put around the run. A run keeps the marks between two
+   Arabic words inside it, so that the line is read in the same order as before; in a flex or grid box the whole text goes into one span, for a text cut in three would be three boxes.
+   The sentence lab's answer and the particles' page are left out: they are drawn in slices against a budget (v367), and their sizes stand in the style sheet. */
+const ArFit491 = {
+  MIN: 20, RUN: /[\u0621-\u064A][\u0621-\u0652\u0670\u0671 ،؛:.!؟«»()…·\-–—]*[\u0621-\u0652\u0670\u0671]/g, VOW: /[\u064B-\u0652\u0670]/g, on: null,
+  start(){ if (this.on || typeof MutationObserver === "undefined") return; this.on = new MutationObserver(rs => { if (!/^(?:games|atolye)$/.test(sheet.dataset.at491 || "") || (sheet.dataset.at491 === "atolye" && conjState.lab === "jana")) return;
+      const add = new Set(); for (const r of rs) { if (r.type === "characterData") add.add(r.target); else for (const n of r.addedNodes) add.add(n); }
+      for (const n of add) if (n.isConnected) this.fit(n); this.on.takeRecords(); });
+    this.on.observe(sheetInner, { childList: true, subtree: true, characterData: true }); },
+  fit(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hit = []; let n = root.nodeType === 3 ? root : w.nextNode();
+    for (; n; n = root.nodeType === 3 ? null : w.nextNode()) { const e = n.parentElement; if (!e || (n.nodeValue.match(this.VOW) || []).length < 2 || e.closest("svg, option, textarea, script, style, .ax491, #jumlaOut, [contenteditable]")) continue; hit.push([n, e]); }
+    const small = hit.filter(x => { const c = getComputedStyle(x[1]); x.push(/flex|grid/.test(c.display) && x[1].childNodes.length > 0); return parseFloat(c.fontSize) < this.MIN; });
+    for (const [n, , box] of small) { const s = n.nodeValue, out = document.createDocumentFragment(); let at = 0; s.replace(this.RUN, (m, i) => { if ((m.match(this.VOW) || []).length < 2) return m;
+        if (i > at) out.append(s.slice(at, i)); const b = document.createElement("span"); b.className = "ax491"; b.lang = "ar"; b.dir = "rtl"; b.textContent = m; out.append(b); at = i + m.length; return m; });
+      if (!at) continue; if (at < s.length) out.append(s.slice(at)); if (box) { const o = document.createElement("span"); o.append(out); n.replaceWith(o); } else n.replaceWith(out); } },
+};
+ArFit491.start();
 const Css491 = (() => { if (document.getElementById("css491")) return true; const s = document.createElement("style"); s.id = "css491"; s.textContent = `
 /* ---- the hub */
 .hub491 { font-family: var(--ui-font); }

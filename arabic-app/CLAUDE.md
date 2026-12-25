@@ -24817,3 +24817,10 @@ Merged in this order: spd, dsa, sta, mod, eng, emb, fst (first wave); drs, ust w
   indentation of the style sheets). Old measures renewed openly: the way to Games is the bar; the chosen level is the FIRST row; the first shelf card may stand at 760 px (v344, v355-T: 640 before the shop window); the four sizes are 1.6 · 1.875 · 2.125 · 2.4 rem;
   the arabesque is the story's header only. The old welcome's twelve strings are on record in `content/inventory-accepted.jsonl`.
 - **A check that fails with a story open makes the next ones red** (the shared page): read the FIRST red of a shard, mend it, run again, before believing the others.
+- **Look at the photographs too.** On a wide screen the names in the bar of the five places were drawn in the bar's own colour (1.00:1) whenever a place was open, and no check saw it. Mended; «v491 — the bar of the five places is
+  readable» now measures five places, three themes, three widths.
+- **Vowelled Arabic under 20 px stood in 19 of the 51 games and 33 of the 44 labs** (inside a Turkish line, an option, a chip), seen only when the random question had some. `ArFit491` looks through what a round or a lab draws, before the
+  paint, and sets the Arabic run at `--ar-sm`; the words, buttons and answers stay. Two pages are left out because they are drawn in timed slices (v367): the sentence lab's answer and the particles' page, which have rules in the style sheet.
+  Known and left: Arabic inside the Latin lines of the sentence lab's answer (`.hoca-line`, `.murib-x`, `.vnote`) and its drawn map. «v491-GOR sizes» opens every game and every lab.
+- **`Warm341` waits for the frame the tap asked for.** Its first slice parsed one long story (25 ms, 100 at 4× CPU) before the sentence lab's first picture: 125 → 40 ms at 4×.
+- **A reloaded `file://` page now and then has an empty storage in the test browser** (5 of 19 traced runs; 0 of 8 served). A check of what is kept over a reload uses a served page.
