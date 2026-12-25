@@ -24617,7 +24617,7 @@ checks on the busy machine (`clear`), then passed twice and in a probe of its ow
 ## v491-DRS — lessons beside the games: the road, the sitting, the second proof (2026-12-25)
 
 **1 · The third button.** It reads «Dersler / Lessons» and opens one sheet with two tabs. `const DERS_NAV491` (core block «v491-DRS») is the ONE switch: false gives the button its old name and the games as the first tab; the ids (`navGames`, `gamesOpen`, `data-nav="games"`)
-did not change. `openGames(tab)`: from the bar «auto», the tab used last; on a first visit the lessons for a learner of level 1 or 2 who has played no game, with one line «Oyunlar burada» under the other tab, once; everybody else the games. `openGames()` from code is always the games
+did not change. `openGames(tab)`: from the bar «auto», the tab used last; on a first visit the lessons, for everybody, with one line «Oyunlar burada» under the other tab, once (at the merge of 25 Dec: it was for levels 1 and 2 only, and whoever had no level or had played pressed «Dersler» and got the games). `openGames()` from code is always the games
 and keeps nothing. The rule stands in `Yol491.tab`, nowhere else.
 - **The road** (`Ders491.road`): what is next with one main button, then the nine first steps, «Emsile sırasına göre» (five sittings), «Medresenin 35 bâb cetveline göre» (one), «Kitap dersleri» (the two book courses; the door's shelf has the same name now). Nothing is locked. Of a part stand the last lesson done and the next; the others are in a fold.
   Never write that these are the text of the Emsile or the Binâ: the order is theirs, the words are ours, and the page says so and that they wait for a hoca.
