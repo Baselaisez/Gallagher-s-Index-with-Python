@@ -61,11 +61,25 @@ class Lessons491(unittest.TestCase):
         def p(s, d): d["review"] = "reviewed"
         self.refused(p, "pending-scholarly-review")
 
-    def test_the_second_proof_needs_other_words(self):   # (v491-DRS)
-        def p(s, d): s[0]["second"][0] = copy.deepcopy(s[0]["qs"][3])
-        self.refused(p, "not another word: ق ط ع")
-        def n(s, d): s[1]["second"].pop()
-        self.refused(n, "not four")
+    def test_the_later_proofs_need_other_words(self):   # (v492-ILK) made from `more`: every sitting has at least ten verbs that stand nowhere in it
+        def p(s, d): d["more"]["verbs"] = d["more"]["verbs"][:12]
+        self.refused(p, "other verbs for «fail»")
+        def f(s, d): d["more"]["focus"]["e1"] = ["lan"]
+        self.refused(f, "a proof on a form that was not shown")
+
+    def test_a_verb_without_all_its_meanings(self):
+        def p(s, d): d["more"]["verbs"][0]["tr"][3] = ""
+        self.refused(p, "a meaning is missing")
+        def q(s, d): d["more"]["verbs"][0]["tr"][3] = d["more"]["verbs"][0]["tr"][1]
+        self.refused(q, "two meanings read the same")
+        def n(s, d): d["more"]["verbs"] = [v for v in d["more"]["verbs"] if v["root"] != "ق ط ع"]
+        self.refused(n, "without meanings")
+
+    def test_a_line_about_a_form(self):
+        def p(s, d): del d["more"]["why"]["lan"]
+        self.refused(p, "a form without its line")
+        def a(s, d): d["more"]["hint"]["fail"]["tr"] = "Cevap قَاطِعٌ."
+        self.refused(a, "it writes an answer")
 
     def test_a_hint_that_answers(self):
         def p(s, d): s[0]["qs"][0]["hint"]["tr"] = "Cevap نَاصِرٌ."
