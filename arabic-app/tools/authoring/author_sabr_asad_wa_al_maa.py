@@ -9,9 +9,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sabr494_common import *
 
 SLUG = "sabr-asad-wa-al-maa"
-TITLES = [{"ar": "قَدَحٌ فِيهِ مَاءٌ", "en": "A Cup of Water", "tr": "Bir Kadeh Su"}, {"ar": "مَاءُ السَّبِيلِ", "en": "Water for the Wayfarer", "tr": "Sebil Suyu"}]
+TITLES = [{"ar": "قَدَحٌ فِيهِ مَاءٌ", "en": "A Cup of Water", "tr": "Bir Tas Su"}, {"ar": "مَاءُ السَّبِيلِ", "en": "Water for the Wayfarer", "tr": "Sebil Suyu"}]
 AS = ("أَسَدٍ", "Asad", "Esed"); SU = ("سُلَيْمَانَ", "Sulaymān", "Süleyman"); MU = ("مُحَمَّدِ بْنِ الْحَسَنِ", "Muḥammad ibn al-Ḥasan", "Muhammed b. el-Hasan"); WA = ("الْمَاءِ", "the water", "su")
-CUP = ("الْقَدَحِ", "the cup", "kadeh"); WHAT = ("«مَا»", "«what»", "«mâ»"); SER = ("الْخَادِمِ", "the servant", "hizmetçi"); MAN = ("«إِنْسَانٍ»", "the man", "«insân»"); PUR = ("الصُّرَّةِ", "the purse", "kese"); NAF = ("النَّفَقَةِ", "the money", "para"); MAW = ("«مَوْلَايَ»", "«my master»", "«mevlâye»"); ML = ("الدَّرَاهِمِ", "the money", "para")
+CUP = ("الْقَدَحِ", "the cup", "tas"); WHAT = ("«مَا»", "«what»", "«mâ»"); SER = ("الْخَادِمِ", "the servant", "hizmetçi"); MAN = ("«إِنْسَانٍ»", "the man", "«insân»"); PUR = ("الصُّرَّةِ", "the purse", "kese"); NAF = ("النَّفَقَةِ", "the money", "para"); MAW = ("«مَوْلَايَ»", "«my master»", "«mevlâye»"); ML = ("الدَّرَاهِمِ", "the money", "para")
 def MUHAMMAD(role, case=None, lex="muhammad", form=None, by=None, p=None):
     c = case or {"majr": "jarr", "mi": "jarr", "fail": "raf"}[role]
     f = {"raf": "مُحَمَّدُ", "jarr": "مُحَمَّدِ"}[c]
@@ -48,9 +48,9 @@ S1 = [
   KANA("وَكُنْتُ", "mtu", pre=("wa",)), PREPT("فِي", "fi", KHM("خَبَرِ كَانَ", "predicate of kāna", "kâne'nin haberine")), NOUN("بَيْتٍ", "bayt", "majr", by="فِي"), PREPT("فِي", "fi", KHM("نَعْتٍ لِـ«بَيْتٍ»", "adjective of «a room»", "«beyt»in na'tına")), NOUN("سَقِيفَتِهِ", "saqifa", "majr", by="فِي", enc="هِ", ref=MU, p="،"),
   KANA("وَكَانَ", "m", ("هُوَ", MU), pre=("wa",)), VERB("يَسْكُنُ", "sakana", "u", hid="هُوَ", ref=MU, cl=KH_KANA), NOUN("الْعُلْوَ", "ulw", "maful", p="،"),
   KANA("فَكَانَ", "m", ("هُوَ", MU), pre=("fa",)), VERB("يَنْزِلُ", "nazala", "u", hid="هُوَ", ref=MU, cl=KH_KANA), PRON_J("إِلَيَّ", "ila", "يَّ", hg("يَنْزِلُ", "come down", "«yenzilü»ye"), AS, p=".")]),
- SEN(7, "He would set before him a cup with water in it, then begin to read.", "Önüne, içinde su bulunan bir kadeh koyar, sonra okumaya başlardı.",
+ SEN(7, "He would set before him a cup with water in it, then begin to read.", "Önüne, içinde su bulunan bir tas koyar, sonra okumaya başlardı.",
  [VERB("وَيَجْعَلُ", "jaala", "u", hid="هُوَ", ref=MU, pre=("wa",)), NOUN("بَيْنَ", "bayna", "zarf", "nasb", mudaf=True, note=(" — مُتَعَلِّقٌ بِـ«يَجْعَلُ»", " — it hangs on «set»", " — «yec'alü»ye müteallik")), NOUN("يَدَيْهِ", "yad", "mi", sign="du", enc="هِ", ref=MU, g=["al-muthanna"]),
-  NOUN("قَدَحًا", "qadah", "maful"), PRON_J("فِيهِ", "fi", "هِ", KHM("خَبَرٍ مُقَدَّمٍ", "predicate, placed first", "öne alınmış habere"), CUP), NOUN("الْمَاءُ", "ma-water", "mubtm", note=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ نَعْتٌ لِـ«قَدَحًا»", "; the clause is an adjective of «a cup», in the seat of nasb", "; cümle «kadeh»in na'tı, mahallen mansûb"), g=["jumla-sifa"], p="،"),
+  NOUN("قَدَحًا", "qadah", "maful"), PRON_J("فِيهِ", "fi", "هِ", KHM("خَبَرٍ مُقَدَّمٍ", "predicate, placed first", "öne alınmış habere"), CUP), NOUN("الْمَاءُ", "ma-water", "mubtm", note=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ نَعْتٌ لِـ«قَدَحًا»", "; the clause is an adjective of «a cup», in the seat of nasb", "; cümle «tas»in na'tı, mahallen mansûb"), g=["jumla-sifa"], p="،"),
   THUMMA(), VERB("يَأْخُذُ", "akhadha", "u", g=["mahmuz-verbs"], hid="هُوَ", ref=MU), PREPT("فِي", "fi", hg("يَأْخُذُ", "begin", "«ye'huzü»ye")), NOUN("الْقِرَاءَةِ", "qiraa", "majr", by="فِي", g=["masdar"], p=".")]),
  SEN(8, "When the night grew long for him and he saw me doze, he would fill his hand and sprinkle my face with it, and I would wake.", "Gece uzayıp da uyukladığımı görünce avucunu suyla doldurup yüzüme serper, ben de uyanırdım.",
  [IDHA_SH(pre=("fa",)), VERB("طَالَ", "tala-long", "m", g=["hollow-verbs"], doer_after=True, cl=IDHA_SHART), PRON_J("عَلَيْهِ", "ala", "هِ", hg("طَالَ", "grew long", "«tâle»ye"), MU), NOUN("اللَّيْلُ", "layl", "fail"),
