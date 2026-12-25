@@ -363,17 +363,17 @@
       },
       {
        "k": "g2f",
-       "ask": {"tr": "يَضْرِبُ vurur demek. Hangisi «vurmadı»?", "en": "يَضْرِبُ means he hits. Which one is «he did not hit»?"},
+       "ask": {"tr": "يَضْرِبُ vurur demek. Hangisi «vurmadı»?", "en": "يَضْرِبُ means he strikes. Which one is «he did not strike»?"},
        "base": [{"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
        "want": {"cell": "majzum", "p": "لَمْ"},
        "opts": [[{"p": "لَمْ"}, {"root": "ض ر ب", "bab": 2, "cell": "majzum", "s": "يَضْرِبْ"}], [{"p": "لَمَّا"}, {"root": "ض ر ب", "bab": 2, "cell": "majzum", "s": "يَضْرِبْ"}]],
        "right": 0,
        "hint": {"tr": "Geçmişte olmadı, bitti: hangi kelime bunu söyler?", "en": "It did not happen, and that is all: which word says so?"},
-       "tell": {"tr": "لَمْ يَضْرِبْ vurmadı. لَمَّا يَضْرِبْ henüz vurmadı.", "en": "لَمْ يَضْرِبْ he did not hit. لَمَّا يَضْرِبْ he has not hit yet."}
+       "tell": {"tr": "لَمْ يَضْرِبْ vurmadı. لَمَّا يَضْرِبْ henüz vurmadı.", "en": "لَمْ يَضْرِبْ he did not strike. لَمَّا يَضْرِبْ he has not struck yet."}
       },
       {
        "k": "who",
-       "ask": {"tr": "Sandığa kim vurdu?", "en": "Who hit the chest?"},
+       "ask": {"tr": "Sandığa kim vurdu?", "en": "Who struck the chest?"},
        "ar": [{"st": "al-qird-wa-al-sunduq", "ch": 1, "sen": "s2", "from": 0, "to": 3}],
        "by": "doer",
        "opts": [
@@ -382,7 +382,7 @@
        ],
        "right": 1,
        "hint": {"tr": "Fiilden hemen sonra gelen kelimeye bak.", "en": "Look at the word right after the verb."},
-       "tell": {"tr": "Maymun. Vurdu, ama hiçbir şey açmadı.", "en": "The monkey. He hit it, but he opened nothing."}
+       "tell": {"tr": "Maymun. Vurdu, ama hiçbir şey açmadı.", "en": "The monkey. He struck it, but he opened nothing."}
       }
      ],
      "recall": [
@@ -708,7 +708,7 @@
       },
       {
        "k": "g2f",
-       "ask": {"tr": "ضَرَبَ vurdu demek. Hangisi «vuran»?", "en": "ضَرَبَ means he hit. Which one is «one who hits»?"},
+       "ask": {"tr": "ضَرَبَ vurdu demek. Hangisi «vuran»?", "en": "ضَرَبَ means he struck. Which one is «one who strikes»?"},
        "base": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}],
        "want": {"cell": "fail"},
        "opts": [
@@ -718,7 +718,7 @@
        ],
        "right": 0,
        "hint": {"tr": "İlk harften sonra uzun «â» sesini ara.", "en": "Look for the long «ā» after the first letter."},
-       "tell": {"tr": "ضَارِبٌ: vuran.", "en": "ضَارِبٌ: one who hits."}
+       "tell": {"tr": "ضَارِبٌ: vuran.", "en": "ضَارِبٌ: one who strikes."}
       }
      ],
      "table": {
@@ -804,7 +804,7 @@
        "ar": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
        "gap": 1,
        "tr": "ضَرَبَ vurdu. «Vurur» nasıl denir? Orta harfe dikkat et.",
-       "en": "ضَرَبَ he hit. How do you say «he hits»? Mind the middle letter."
+       "en": "ضَرَبَ he struck. How do you say «he strikes»? Mind the middle letter."
       }
      ],
      "qs": [
@@ -823,7 +823,7 @@
       },
       {
        "k": "g2f",
-       "ask": {"tr": "Hangisi «vurur»?", "en": "Which one is «he hits»?"},
+       "ask": {"tr": "Hangisi «vurur»?", "en": "Which one is «he strikes»?"},
        "want": {"cell": "mudari"},
        "opts": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
        "right": 1,
@@ -922,7 +922,7 @@
    {"root": "ف ت ح", "bab": 3, "tr": ["açtı", "açar", "açmak", "açan", "açılan", "açmadı", "açmıyor", "açmaz", "açmayacak"], "en": ["open", "opens", "opened", "opened", "opening"], "thing": 1},
    {"root": "ق ط ع", "bab": 3, "tr": ["kesti", "keser", "kesmek", "kesen", "kesilen", "kesmedi", "kesmiyor", "kesmez", "kesmeyecek"], "en": ["cut", "cuts", "cut", "cut", "cutting"], "thing": 1},
    {"root": "س م ع", "bab": 4, "tr": ["işitti", "işitir", "işitmek", "işiten", "işitilen", "işitmedi", "işitmiyor", "işitmez", "işitmeyecek"], "en": ["hear", "hears", "heard", "heard", "hearing"], "thing": 1, "state": 1},
-   {"root": "ض ر ب", "bab": 2, "tr": ["vurdu", "vurur", "vurmak", "vuran", "vurulan", "vurmadı", "vurmuyor", "vurmaz", "vurmayacak"], "en": ["hit", "hits", "hit", "hit", "hitting"]},
+   {"root": "ض ر ب", "bab": 2, "tr": ["vurdu", "vurur", "vurmak", "vuran", "vurulan", "vurmadı", "vurmuyor", "vurmaz", "vurmayacak"], "en": ["strike", "strikes", "struck", "struck", "striking"]},
    {"root": "ك ت ب", "bab": 1, "tr": ["yazdı", "yazar", "yazmak", "yazan", "yazılan", "yazmadı", "yazmıyor", "yazmaz", "yazmayacak"], "en": ["write", "writes", "wrote", "written", "writing"], "thing": 1},
    {"root": "ش ر ب", "bab": 4, "tr": ["içti", "içer", "içmek", "içen", "içilen", "içmedi", "içmiyor", "içmez", "içmeyecek"], "en": ["drink", "drinks", "drank", "drunk", "drinking"], "thing": 1},
    {"root": "ح م ل", "bab": 2, "tr": ["taşıdı", "taşır", "taşımak", "taşıyan", "taşınan", "taşımadı", "taşımıyor", "taşımaz", "taşımayacak"], "en": ["carry", "carries", "carried", "carried", "carrying"], "thing": 1},

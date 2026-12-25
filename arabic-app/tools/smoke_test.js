@@ -29849,6 +29849,35 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
     if (r.bad.length || r.o.cert < 5 || r.o.open < 4 || r.o.game < 10) throw new Error(JSON.stringify(r.o) + ' ' + r.bad.slice(0, 5).join(' || '));
   });
   // <<< v492-NED
+  // >>> v492-FIL — a verb says what it means where it stands
+  await check("v492-FIL — the page's engine and qissa_core answer the fixture alike, and the shelf keeps its share: at least 91.5 % of the verbs at levels 1 and 2, 73.5 % above them", async () => {
+    const FX = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../qissa_core/tests/fixtures/mana492.json'), 'utf8')).cases, J = JSON.stringify; if (FX.length < 180) throw new Error('only ' + FX.length + ' cases');
+    const r = await page.evaluate(FX => { const bad = [], n = { low: [0, 0], up: [0, 0] }, odd = [];
+      for (const c of FX) { const x = Mana492.of(c.tokens[c.i], { tokens: c.tokens, translation: c.translation }, c.i, c.entry, true) || {}; if (c.silent ? x.silent !== c.silent : x.tr !== c.tr || x.en !== c.en || x.kind !== c.kind) bad.push(c.at + ': ' + JSON.stringify([x.tr, x.en, x.silent]) + ' for ' + JSON.stringify([c.tr, c.en, c.silent])); }
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) sen.tokens.forEach((t, i) => { if (t.pos !== 'verb') return; const b = n[st.level <= 2 ? 'low' : 'up'], x = Mana492.of(t, sen, i, st.glossary[t.lex]); b[0]++; if (!x) return; b[1]++;
+        // a finite verb is never an infinitive, and no empty or broken word comes out
+        if ((x.kind !== 'inf' && x.tr && x.tr.split(', ').some(y => /m[ae]k$/.test(y) && !/ekmek$/.test(y))) || /\b(?:undefined|null|NaN)\b|  /.test(x.tr + x.en) && x.tr && x.en) odd.push(st.id + ' ' + t.s.full + ' ' + x.tr + ' ' + x.en); });
+      return { bad, n, odd }; }, FX);
+    if (r.bad.length || r.odd.length) throw new Error(r.bad.length + ' of the fixture, ' + r.odd.length + ' odd: ' + J(r.bad.slice(0, 4)) + J(r.odd.slice(0, 4)));
+    const [a, b] = [r.n.low[1] / r.n.low[0], r.n.up[1] / r.n.up[0]]; if (r.n.low[0] < 4700 || r.n.up[0] < 20000 || a < .915 || b < .735) throw new Error('the share: ' + J(r.n));
+  });
+  await check("v492-FIL — the word card says «yardım eder» for يَنْصُرُ and «geldi» for جَاءَ, the dictionary's form stands small below; a noun and an unsure verb keep the dictionary's line; the lesson's small words agree", async () => {
+    const r = await page.evaluate(() => { const bad = [], keep = state.uiLang, T = q => { const e = sheetInner.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }, st = STORIES.find(s => s.id === 'al-ghurab-wa-jaruh'); openStory(st);
+      const at = (f, c) => { for (const ch of c || st.chapters) for (const sen of ch.sentences) { const ti = sen.tokens.findIndex(f); if (ti >= 0) return { sen, ti, tok: sen.tokens[ti] }; } }, open = (x, l) => { state.uiLang = l; openWord(x.tok, null, 'word', { sen: x.sen, ti: x.ti }); };
+      for (const [w, tr, en, d] of [['يَنْصُرُ', 'yardım eder', 'helps', 'yardım etmek'], ['جَاءَ', 'geldi', 'came', 'gelmek'], ['وَجَاءَ', 'getirdi', 'brought', 'gelmek'], ['نَصَرَ', 'yardım etti', 'helped', 'yardım etmek']]) { const x = at(t => t.s.full === w); if (!x) { bad.push('no ' + w); continue; }
+        for (const [l, m] of [['tr', tr], ['en', en]]) { open(x, l); const o = l === 'tr' ? 'en' : 'tr'; if (T('.w-g1') !== m) bad.push(w + ' ' + l + ': ' + T('.w-g1')); if (!T('.w-d492').includes(GLOSSARY[x.tok.lex].gloss[l]) || !T('.w-d492').includes(GLOSSARY[x.tok.lex].lemma)) bad.push(w + ' the small line: ' + T('.w-d492')); if (l === 'tr' && !T('.w-d492').includes(d)) bad.push(w + ' ' + d);
+          if (!T('.w-g2').endsWith(o === 'tr' ? tr : en)) bad.push(w + ' the other language: ' + T('.w-g2')); if (sheetInner.querySelector('.intext') && T('.it-gloss') !== '«' + m + '»') bad.push(w + ' in the text: ' + T('.it-gloss')); } }
+      const g = sheetInner.querySelector('.w-g1'), sz = parseFloat(getComputedStyle(sheetInner.querySelector('.w-d492 span:last-child')).fontSize), F = getComputedStyle(g).fontFamily; if (F.replace(/\s+/g, ' ') !== getComputedStyle(document.documentElement).getPropertyValue('--ui-font').trim().replace(/\s+/g, ' ')) bad.push('the meaning is not in the interface face: ' + F); if (!(sz >= 13 && sz < parseFloat(getComputedStyle(g).fontSize))) bad.push('the small line is ' + sz + ' px');
+      const N = at(t => t.pos === 'noun' && GLOSSARY[t.lex]); open(N, 'tr'); if (T('.w-d492') || !GLOSSARY[N.tok.lex].gloss.tr.startsWith(T('.w-g1'))) bad.push('a noun: ' + T('.w-g1'));
+      let mute = null; for (const s of STORIES) { if (mute) break; if (s.level > 2) continue; for (const ch of s.chapters) for (const sen of ch.sentences) sen.tokens.forEach((t, ti) => { if (!mute && t.pos === 'verb' && !Mana492.of(t, sen, ti, s.glossary[t.lex])) mute = { s, sen, ti, tok: t }; }); }
+      openStory(mute.s); open(mute, 'tr'); if (T('.w-d492') || !GLOSSARY[mute.tok.lex].gloss.tr.startsWith(T('.w-g1')) || T('.it-gloss')) bad.push('an unsure verb: ' + mute.tok.s.full + ' ' + T('.w-g1') + T('.it-gloss'));
+      // a game's explanation carries both; the lessons' small words under a verb are never the infinitive
+      openStory(st); state.uiLang = 'tr'; const y = at(t => t.s.full === 'يَنْصُرُ'); if (Mana492.why({ tok: y.tok, sen: y.sen, ti: y.ti, entry: GLOSSARY[y.tok.lex] }, 'X') !== 'yardım eder · X') bad.push('say'); if (Mana492.why({ tok: N.tok, sen: N.sen, ti: N.ti, entry: GLOSSARY[N.tok.lex] }, 'X') !== 'X') bad.push('say: a noun');
+      let who = 0; (function go(q) { if (Array.isArray(q)) { if (typeof q[0] === 'string' && /[\u0621-\u064A]/.test(q[0]) && typeof q[1] === 'string' && /[a-zçğıöşü]m[ae]k$/.test(q[1])) bad.push('a lesson: ' + q[0] + ' ' + q[1]); q.forEach(go); } else if (q && typeof q === 'object') { if (q.k === 'who') who++; Object.values(q).forEach(go); } })(Ders491.data()); if (!who) bad.push('no «who» question in the lessons');
+      closeSheet(); state.uiLang = keep; renderLibrary(); return bad; });
+    if (r.length) throw new Error(r.length + ': ' + JSON.stringify(r.slice(0, 6)));
+  });
+  // <<< v492-FIL
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

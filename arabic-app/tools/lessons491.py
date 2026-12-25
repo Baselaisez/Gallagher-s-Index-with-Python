@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from qissa_core.core_grammar.sarf.tasrif import Conjugator
+from qissa_core import mana492
 ROWS = [(None, "mazi"), (None, "mudari"), (None, "masdar"), (None, "fail"), (None, "maful"), ("لَمْ", "majzum"), ("لَمَّا", "majzum"), ("مَا", "mudari"), ("لَا", "mudari"), ("لَنْ", "mansub")]
 KEYS = ("mazi", "mudari", "masdar", "fail", "maful", "lam", "lamma", "ma", "la", "lan"); ROWKEY = dict(zip(ROWS, KEYS))
 GOV = {p: c for p, c in ROWS if p}; SMALL = {"فَهُوَ", "وَذَاكَ"} | set(GOV)
@@ -63,6 +64,10 @@ def chapter(st, ch):
 
 
 @lru_cache(None)
+@lru_cache(None)
+def whole(st, ch): return {s["id"]: s for s in json.loads((ROOT / f"content/samples/{st}/chapters/{ch}.json").read_text(encoding="utf-8"))["sentences"]}
+
+
 def verses(): return json.loads((ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8"))["st"]
 
 
@@ -277,13 +282,18 @@ def resolved(D):
         if st not in gl: gl[st] = json.loads((ROOT / f"content/samples/{st}/glossary.json").read_text(encoding="utf-8"))["entries"]
         return gl[st].get(lex) or {}
 
-    def token(st, t):
+    def token(st, ch, sen, i):
+        """(v492-FIL) a verb says what it means where it stands: «yardım etti» under نَصَرَ, never «yardım etmek»; where the engine is silent, the dictionary's form"""
+        x = whole(st, ch)[sen]; t = x["tokens"][i]
+        verb = next((k for k in t.get("segments", []) if k.get("pos") == "verb"), t)["lex"]
+        m = mana492.of(t, x, i, meaning(st, verb)) or {}
         parts = [meaning(st, x["lex"]) for x in t.get("segments", []) if x.get("lex")] or [meaning(st, t["lex"])]
+        now = meaning(st, verb)
         # one meaning of a noun or a verb, all of a small word's («hayır; değil»), without the grammar in brackets: the full entry is the word card's
         short = lambda p, l: re.sub(r"\s*\([^)]*\)", "", (lambda s: s.split(";")[0] if p.get("pos") in ("noun", "verb", "adj") else s)((p.get("gloss") or {}).get(l, ""))).strip(" ,;")
-        return [t["surface"]["full"] + t.get("punctAfter", "")] + [" + ".join(x for x in (short(p, l) for p in parts) if x) for l in ("tr", "en")]
+        return [t["surface"]["full"] + t.get("punctAfter", "")] + [" + ".join(x for x in ((p is now and m.get(l)) or short(p, l) for p in parts) if x) for l in ("tr", "en")]
 
-    def span(r): return [token(r["st"], t) for t in chapter(r["st"], r["ch"])[r["sen"]][r["from"]:r["to"] + 1]]
+    def span(r): return [token(r["st"], r["ch"], r["sen"], i) for i in range(r["from"], r["to"] + 1)]
 
     def shown(f, how):
         s = f["s"]
@@ -345,7 +355,7 @@ def resolved(D):
             t = s["tale"]; c = chapter(t["st"], t["ch"]); ids = list(c); full = {x["id"]: x for x in json.loads((ROOT / f"content/samples/{t['st']}/chapters/{t['ch']}.json").read_text(encoding="utf-8"))["sentences"]}
             how = "mid" if u["id"] == "bina" else "last" if s["id"] in ("e3", "e4") else "added"
             o = {k: s[k] for k in ("id", "tr", "en", "min")}
-            o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], k) for k in c[i]]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
+            o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], t["ch"], i, k) for k in range(len(c[i]))]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
             if s.get("table"): o["table"] = dict(text(s["table"]), rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
             for k in ("recall", "qs"): o[k] = [dict(question(q), **marked(q, s["id"])) for q in s.get(k, [])]
@@ -355,7 +365,37 @@ def resolved(D):
     M = D["more"]; return {"v": D["v"], "review": D["review"], "units": units, "more": {"verbs": [verb(v) for v in M["verbs"]], **{k: M[k] for k in ("rows", "focus", "why", "hint")}}}
 
 
+PAIR = re.compile("((?:[\u0621-\u0652\u0670]+ )*)([\u0621-\u0652\u0670]+) ([^\u0621-\u0652\u0670.;:!?()«»]+)"); FINITE = {"tr": re.compile("(?:[dt][ıiuü](?:lar|ler)?|[ıiuüae]r(?:lar|ler)?|m[ae]z(?:lar|ler)?|yor|c[ae]k)$"), "en": re.compile("^(?:he|she|it|they) ")}
+
+
+def agree(D):
+    """(v492-FIL, ders-f1) the lesson's own words against its small glosses -> (words compared, faults): a verb the rule or a line explains («نَصَرَ yardım etti»)
+    may not stand in the same sitting, in the tale or under a question, with another meaning; and no finished verb of a tale or a «who» question shows an infinitive"""
+    n, bad = 0, []
+    for u in resolved(D)["units"]:
+        for s in u["sittings"]:
+            pairs = {}
+            for path, o in walk(s):
+                if isinstance(o, dict) and isinstance(o.get("tr"), str):
+                    for l in ("tr", "en"):
+                        for run, a, w in PAIR.findall(o.get(l) or ""):
+                            a = (run.split() or [""])[-1] + " " + a
+                            for x in w.split(","):          # «açmaz, açmayacak»: either will do
+                                x = x.strip()
+                                if FINITE[l].search(x) and len(x.split()) <= 4: pairs.setdefault((a, l), set()).add(re.sub("asla ", "", re.sub("^(?:he|she|it) ", "", x.replace(" never ", " not "))))
+            rows = [y["w"] for y in s["tale"]["sens"]] + [q["ar"] for k in ("recall", "qs") for q in s[k] if q["k"] == "who" and q.get("ar")]
+            for x, y in ((x, row[i - 1][0] if i else "") for row in rows for i, x in enumerate(row)):
+                a = re.sub("[^\u0621-\u0652\u0670]+$", "", x[0]); y = re.sub("^[وف]\u064E", "", y); y = y if y in GOV else ""
+                if re.search("[\u064B-\u064D]$", a) or a in GOV or a[2:] in GOV: continue          # nouns and the small words themselves
+                for i, l in ((1, "tr"), (2, "en")):
+                    want = pairs.get((y + " " + a, l)) or pairs.get((y + " " + re.sub("^[وف]\u064E", "", a), l))
+                    if not want: continue
+                    n += 1; have = {z.strip() for p in x[i].split(" + ") for z in p.split(",")}
+                    if not want & have: bad.append(f"{s['id']}: {a} is «{'/'.join(sorted(want))}» in the lesson and «{x[i]}» under the word")
+    return n, bad
+
+
 if __name__ == "__main__":
     if "--check" not in sys.argv: print(__doc__); sys.exit(0)
-    D, bad, asked = check(); n = sum(len(u["sittings"]) for u in D["units"])
-    print(f"lessons491: {n} sittings, {asked} questions · {'; '.join(bad) if bad else 'ok'}"); sys.exit(1 if bad else 0)
+    D, bad, asked = check(); told, odd = agree(D); bad += odd; n = sum(len(u["sittings"]) for u in D["units"])
+    print(f"lessons491: {n} sittings, {asked} questions, {told} glosses held to the lesson's own words · {'; '.join(bad) if bad else 'ok'}"); sys.exit(1 if bad else 0)

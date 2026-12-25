@@ -1,0 +1,920 @@
+{
+ "v": 1,
+ "note": "(v492-FIL) what the engine of a verb's meaning cannot get by rule: qissa_core/mana492.py and Mana492 in the page read the same file. ir: Turkish roots of one syllable whose present is -ir (gelir), all others take -er; et: the joined «etmek» verbs, whose t becomes d before a vowel (affeder); en: English past and participle; dbl: English verbs of two syllables that double the last letter. nov: English words that open a gloss and are no verb. hush: «story|chapter|sentence|token» where the rule and the sentence's own translation do not agree and nobody has read it yet: the dictionary form stays alone there.",
+ "ir": [
+  "al",
+  "bil",
+  "bul",
+  "dur",
+  "gel",
+  "gör",
+  "kal",
+  "ol",
+  "öl",
+  "san",
+  "var",
+  "ver",
+  "vur"
+ ],
+ "et": [
+  "emret",
+  "hazfet",
+  "hamlet",
+  "zannet",
+  "hükmet",
+  "kastet",
+  "reddet",
+  "küfret",
+  "sabret",
+  "zulmet",
+  "ba'set",
+  "şükret",
+  "vasfet",
+  "naklet",
+  "kaybet",
+  "azmet",
+  "affet",
+  "hisset",
+  "meylet",
+  "hapset",
+  "lütfet",
+  "buğzet",
+  "gasbet",
+  "meshet",
+  "vahyet",
+  "defnet",
+  "vakfet",
+  "zikret",
+  "aklet",
+  "nefyet",
+  "haşret",
+  "celbet",
+  "methet",
+  "zemmet",
+  "hıfzet",
+  "vehmet",
+  "bezlet",
+  "kabzet",
+  "atfet",
+  "nakşet",
+  "cebret",
+  "nehyet",
+  "nezret",
+  "neşret",
+  "defet",
+  "guslet",
+  "hallet",
+  "bahşet",
+  "keşfet",
+  "neshet",
+  "kaydet",
+  "kahret",
+  "dercet",
+  "seyret",
+  "farzet",
+  "cezmet",
+  "nasbet",
+  "cerret",
+  "refet",
+  "mahvet",
+  "katlet",
+  "sarfet",
+  "cemet",
+  "bahset",
+  "kasret",
+  "tayyet",
+  "terket"
+ ],
+ "en": {
+  "arise": [
+   "arose",
+   "arisen"
+  ],
+  "awake": [
+   "awoke",
+   "awoken"
+  ],
+  "be": [
+   "was",
+   "been"
+  ],
+  "bear": [
+   "bore",
+   "borne"
+  ],
+  "beat": [
+   "beat",
+   "beaten"
+  ],
+  "become": [
+   "became",
+   "become"
+  ],
+  "befall": [
+   "befell",
+   "befallen"
+  ],
+  "beget": [
+   "begot",
+   "begotten"
+  ],
+  "begin": [
+   "began",
+   "begun"
+  ],
+  "bend": [
+   "bent",
+   "bent"
+  ],
+  "bereave": [
+   "bereft",
+   "bereft"
+  ],
+  "beseech": [
+   "besought",
+   "besought"
+  ],
+  "beset": [
+   "beset",
+   "beset"
+  ],
+  "betake": [
+   "betook",
+   "betaken"
+  ],
+  "bid": [
+   "bade",
+   "bidden"
+  ],
+  "bind": [
+   "bound",
+   "bound"
+  ],
+  "bite": [
+   "bit",
+   "bitten"
+  ],
+  "bleed": [
+   "bled",
+   "bled"
+  ],
+  "blow": [
+   "blew",
+   "blown"
+  ],
+  "break": [
+   "broke",
+   "broken"
+  ],
+  "breed": [
+   "bred",
+   "bred"
+  ],
+  "bring": [
+   "brought",
+   "brought"
+  ],
+  "build": [
+   "built",
+   "built"
+  ],
+  "burst": [
+   "burst",
+   "burst"
+  ],
+  "buy": [
+   "bought",
+   "bought"
+  ],
+  "cast": [
+   "cast",
+   "cast"
+  ],
+  "catch": [
+   "caught",
+   "caught"
+  ],
+  "chide": [
+   "chided",
+   "chided"
+  ],
+  "choose": [
+   "chose",
+   "chosen"
+  ],
+  "cling": [
+   "clung",
+   "clung"
+  ],
+  "come": [
+   "came",
+   "come"
+  ],
+  "creep": [
+   "crept",
+   "crept"
+  ],
+  "cut": [
+   "cut",
+   "cut"
+  ],
+  "deal": [
+   "dealt",
+   "dealt"
+  ],
+  "dig": [
+   "dug",
+   "dug"
+  ],
+  "do": [
+   "did",
+   "done"
+  ],
+  "draw": [
+   "drew",
+   "drawn"
+  ],
+  "dream": [
+   "dreamt",
+   "dreamt"
+  ],
+  "drink": [
+   "drank",
+   "drunk"
+  ],
+  "drive": [
+   "drove",
+   "driven"
+  ],
+  "dwell": [
+   "dwelt",
+   "dwelt"
+  ],
+  "eat": [
+   "ate",
+   "eaten"
+  ],
+  "fall": [
+   "fell",
+   "fallen"
+  ],
+  "feed": [
+   "fed",
+   "fed"
+  ],
+  "feel": [
+   "felt",
+   "felt"
+  ],
+  "fight": [
+   "fought",
+   "fought"
+  ],
+  "find": [
+   "found",
+   "found"
+  ],
+  "flee": [
+   "fled",
+   "fled"
+  ],
+  "fling": [
+   "flung",
+   "flung"
+  ],
+  "fly": [
+   "flew",
+   "flown"
+  ],
+  "forbid": [
+   "forbade",
+   "forbidden"
+  ],
+  "foretell": [
+   "foretold",
+   "foretold"
+  ],
+  "forget": [
+   "forgot",
+   "forgotten"
+  ],
+  "forgive": [
+   "forgave",
+   "forgiven"
+  ],
+  "forsake": [
+   "forsook",
+   "forsaken"
+  ],
+  "freeze": [
+   "froze",
+   "frozen"
+  ],
+  "get": [
+   "got",
+   "got"
+  ],
+  "give": [
+   "gave",
+   "given"
+  ],
+  "go": [
+   "went",
+   "gone"
+  ],
+  "grind": [
+   "ground",
+   "ground"
+  ],
+  "grow": [
+   "grew",
+   "grown"
+  ],
+  "hang": [
+   "hung",
+   "hung"
+  ],
+  "have": [
+   "had",
+   "had"
+  ],
+  "hear": [
+   "heard",
+   "heard"
+  ],
+  "hew": [
+   "hewed",
+   "hewn"
+  ],
+  "hide": [
+   "hid",
+   "hidden"
+  ],
+  "hit": [
+   "hit",
+   "hit"
+  ],
+  "hold": [
+   "held",
+   "held"
+  ],
+  "hurt": [
+   "hurt",
+   "hurt"
+  ],
+  "keep": [
+   "kept",
+   "kept"
+  ],
+  "kneel": [
+   "knelt",
+   "knelt"
+  ],
+  "know": [
+   "knew",
+   "known"
+  ],
+  "lay": [
+   "laid",
+   "laid"
+  ],
+  "lead": [
+   "led",
+   "led"
+  ],
+  "leap": [
+   "leapt",
+   "leapt"
+  ],
+  "leave": [
+   "left",
+   "left"
+  ],
+  "lend": [
+   "lent",
+   "lent"
+  ],
+  "let": [
+   "let",
+   "let"
+  ],
+  "lie": [
+   "lay",
+   "lain"
+  ],
+  "light": [
+   "lit",
+   "lit"
+  ],
+  "lose": [
+   "lost",
+   "lost"
+  ],
+  "make": [
+   "made",
+   "made"
+  ],
+  "mean": [
+   "meant",
+   "meant"
+  ],
+  "meet": [
+   "met",
+   "met"
+  ],
+  "outweigh": [
+   "outweighed",
+   "outweighed"
+  ],
+  "overcome": [
+   "overcame",
+   "overcome"
+  ],
+  "overlook": [
+   "overlooked",
+   "overlooked"
+  ],
+  "overstep": [
+   "overstepped",
+   "overstepped"
+  ],
+  "overthrow": [
+   "overthrew",
+   "overthrown"
+  ],
+  "pay": [
+   "paid",
+   "paid"
+  ],
+  "put": [
+   "put",
+   "put"
+  ],
+  "quit": [
+   "quit",
+   "quit"
+  ],
+  "read": [
+   "read",
+   "read"
+  ],
+  "rebuild": [
+   "rebuilt",
+   "rebuilt"
+  ],
+  "rend": [
+   "rent",
+   "rent"
+  ],
+  "repay": [
+   "repaid",
+   "repaid"
+  ],
+  "rid": [
+   "rid",
+   "rid"
+  ],
+  "ride": [
+   "rode",
+   "ridden"
+  ],
+  "ring": [
+   "rang",
+   "rung"
+  ],
+  "rise": [
+   "rose",
+   "risen"
+  ],
+  "run": [
+   "ran",
+   "run"
+  ],
+  "say": [
+   "said",
+   "said"
+  ],
+  "see": [
+   "saw",
+   "seen"
+  ],
+  "seek": [
+   "sought",
+   "sought"
+  ],
+  "sell": [
+   "sold",
+   "sold"
+  ],
+  "send": [
+   "sent",
+   "sent"
+  ],
+  "set": [
+   "set",
+   "set"
+  ],
+  "sew": [
+   "sewed",
+   "sewn"
+  ],
+  "shake": [
+   "shook",
+   "shaken"
+  ],
+  "shed": [
+   "shed",
+   "shed"
+  ],
+  "shine": [
+   "shone",
+   "shone"
+  ],
+  "shoe": [
+   "shod",
+   "shod"
+  ],
+  "shoot": [
+   "shot",
+   "shot"
+  ],
+  "show": [
+   "showed",
+   "shown"
+  ],
+  "shrink": [
+   "shrank",
+   "shrunk"
+  ],
+  "shut": [
+   "shut",
+   "shut"
+  ],
+  "sing": [
+   "sang",
+   "sung"
+  ],
+  "sink": [
+   "sank",
+   "sunk"
+  ],
+  "sit": [
+   "sat",
+   "sat"
+  ],
+  "slay": [
+   "slew",
+   "slain"
+  ],
+  "sleep": [
+   "slept",
+   "slept"
+  ],
+  "slide": [
+   "slid",
+   "slid"
+  ],
+  "sling": [
+   "slung",
+   "slung"
+  ],
+  "smite": [
+   "smote",
+   "smitten"
+  ],
+  "sow": [
+   "sowed",
+   "sown"
+  ],
+  "speak": [
+   "spoke",
+   "spoken"
+  ],
+  "spend": [
+   "spent",
+   "spent"
+  ],
+  "spin": [
+   "spun",
+   "spun"
+  ],
+  "split": [
+   "split",
+   "split"
+  ],
+  "spread": [
+   "spread",
+   "spread"
+  ],
+  "spring": [
+   "sprang",
+   "sprung"
+  ],
+  "stand": [
+   "stood",
+   "stood"
+  ],
+  "steal": [
+   "stole",
+   "stolen"
+  ],
+  "stick": [
+   "stuck",
+   "stuck"
+  ],
+  "sting": [
+   "stung",
+   "stung"
+  ],
+  "stride": [
+   "strode",
+   "stridden"
+  ],
+  "strike": [
+   "struck",
+   "struck"
+  ],
+  "string": [
+   "strung",
+   "strung"
+  ],
+  "strive": [
+   "strove",
+   "striven"
+  ],
+  "swear": [
+   "swore",
+   "sworn"
+  ],
+  "sweep": [
+   "swept",
+   "swept"
+  ],
+  "swell": [
+   "swelled",
+   "swollen"
+  ],
+  "swim": [
+   "swam",
+   "swum"
+  ],
+  "swing": [
+   "swung",
+   "swung"
+  ],
+  "take": [
+   "took",
+   "taken"
+  ],
+  "teach": [
+   "taught",
+   "taught"
+  ],
+  "tear": [
+   "tore",
+   "torn"
+  ],
+  "tell": [
+   "told",
+   "told"
+  ],
+  "think": [
+   "thought",
+   "thought"
+  ],
+  "throw": [
+   "threw",
+   "thrown"
+  ],
+  "thrust": [
+   "thrust",
+   "thrust"
+  ],
+  "tread": [
+   "trod",
+   "trodden"
+  ],
+  "undergo": [
+   "underwent",
+   "undergone"
+  ],
+  "understand": [
+   "understood",
+   "understood"
+  ],
+  "undertake": [
+   "undertook",
+   "undertaken"
+  ],
+  "undo": [
+   "undid",
+   "undone"
+  ],
+  "uphold": [
+   "upheld",
+   "upheld"
+  ],
+  "wake": [
+   "woke",
+   "woken"
+  ],
+  "waylay": [
+   "waylaid",
+   "waylaid"
+  ],
+  "wear": [
+   "wore",
+   "worn"
+  ],
+  "weave": [
+   "wove",
+   "woven"
+  ],
+  "wed": [
+   "wedded",
+   "wedded"
+  ],
+  "weep": [
+   "wept",
+   "wept"
+  ],
+  "win": [
+   "won",
+   "won"
+  ],
+  "withdraw": [
+   "withdrew",
+   "withdrawn"
+  ],
+  "withhold": [
+   "withheld",
+   "withheld"
+  ],
+  "wreak": [
+   "wreaked",
+   "wreaked"
+  ],
+  "wring": [
+   "wrung",
+   "wrung"
+  ],
+  "write": [
+   "wrote",
+   "written"
+  ]
+ },
+ "dbl": [
+  "abet",
+  "abhor",
+  "abut",
+  "acquit",
+  "admit",
+  "allot",
+  "annul",
+  "befit",
+  "commit",
+  "compel",
+  "control",
+  "defer",
+  "deter",
+  "embed",
+  "emit",
+  "excel",
+  "expel",
+  "forget",
+  "impel",
+  "incur",
+  "infer",
+  "occur",
+  "omit",
+  "outstrip",
+  "patrol",
+  "permit",
+  "prefer",
+  "propel",
+  "rebel",
+  "rebut",
+  "recur",
+  "refer",
+  "regret",
+  "remit",
+  "repel",
+  "submit",
+  "transfer",
+  "transmit",
+  "cancel",
+  "counsel",
+  "dispel",
+  "equal",
+  "label",
+  "marvel",
+  "quarrel",
+  "shovel",
+  "travel",
+  "level",
+  "model",
+  "revel",
+  "enrol",
+  "fulfil",
+  "instil",
+  "distil", "equip", "worship", "cavil", "shrivel", "tunnel"
+ ],
+ "hush": [],
+ "pas": {
+  "anla": "anlaşıl",
+  "de": "denil",
+  "ye": "yenil",
+  "doğur": "doğ",
+  "çevir": "çevril",
+  "ayır": "ayrıl",
+  "devir": "devril",
+  "kavur": "kavrul",
+  "savur": "savrul",
+  "buyur": "buyrul",
+  "sıyır": "sıyrıl",
+  "kıvır": "kıvrıl",
+  "çağır": "çağrıl"
+ },
+ "nov": [
+  "a",
+  "abased",
+  "abashed",
+  "abundant",
+  "after",
+  "alarmed",
+  "also",
+  "an",
+  "and",
+  "as",
+  "at",
+  "before",
+  "blessed",
+  "bloody",
+  "bore",
+  "bound",
+  "by",
+  "covered",
+  "cultured",
+  "daring",
+  "deceived",
+  "deluded",
+  "devoid",
+  "devoted",
+  "dumbfounded",
+  "effaced",
+  "elsewhere",
+  "enthusiastic",
+  "finished",
+  "fortunate",
+  "found",
+  "frantic",
+  "furnished",
+  "generous",
+  "giving",
+  "graceful",
+  "hard",
+  "here",
+  "in",
+  "inverted",
+  "its",
+  "knees",
+  "looking",
+  "loose",
+  "made",
+  "majestic",
+  "makrūh",
+  "munṣarif",
+  "narrated",
+  "never",
+  "not",
+  "of",
+  "on",
+  "one's",
+  "passive",
+  "perplexed",
+  "proper",
+  "raggedly",
+  "rarely",
+  "salaka",
+  "scarce",
+  "sitting",
+  "sober",
+  "spacious",
+  "stained",
+  "straight",
+  "swaying",
+  "the",
+  "to",
+  "trying",
+  "unaware",
+  "undone",
+  "unfeasible",
+  "unlawful",
+  "unprepared",
+  "valid",
+  "was",
+  "well-nigh",
+  "with",
+  "without"
+ ]
+}
