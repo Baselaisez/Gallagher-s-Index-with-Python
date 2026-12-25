@@ -21458,6 +21458,7 @@ function* jumlaGen367(){
   Sade492.css(); const all492 = Sade492.on();
   let h = verifyMarkHtml(null), hs = "";   // (v492-THL) hs: what waits under the fold; (v338) a typed sentence is the engine's reading, and says so
   if (tv368) h += Typed368.note(tv368, lang);
+  try { h += Zabt492.says(conjState.jumla); } catch (e) {}
   const yqT = [], yq491 = []; let yqOn = false; try { Yaqin369.css(); yqOn = true; h += Yaqin369.SUM_HOLD; } catch (e) { yqOn = false; }   // (v369) the certainty of each reading: one summary line here, filled when the last card is read
   const tv369 = tv368 && tv368.w && tv368.w.length === rows.length ? tv368 : tv368 ? { text: tv368.text } : null;
   const st = sentenceType(rows);
@@ -21578,8 +21579,8 @@ function* jumlaGen367(){
   yield { h, rows, i: 0 };
   /* (v492-THL) every word's line first, then one check across all panels (Tutarli492.settle), then the cards */
   const C492 = []; for (let i = 0; i < rows.length; i++) { let mb = null, chip = null; try { mb = Murib.line(rows, i); } catch (e) {} yield { h, rows, i: 0 };
-    let yq = null; if (yqOn && mb) { try { yq = Yaqin369.card(rows, i, mb, tv369); } catch (e) { yq = null; } } try { chip = (CaseEngine.claim(rows, i) || {}).k || null; } catch (e) {} C492.push({ mb, yq, chip }); }
-  const V492 = Tutarli492.settle(rows, C492);
+    let yq = null; if (yqOn && mb) { try { yq = Yaqin369.card(rows, i, mb, tv369); } catch (e) { yq = null; } } try { chip = (CaseEngine.claim(Vekil492.sh(rows), i) || {}).k || null; } catch (e) {} C492.push({ mb, yq, chip }); }
+  const V492 = Tutarli492.settle(rows, C492); if (tv368) Vekil492.passive(rows, C492);
   yield { h, rows, i: 0 };
   for (let i = 0; i < rows.length; i++) { const r = rows[i];
     const chips = [];
@@ -23062,7 +23063,7 @@ function renderFahmOut(){
       const nfeats = a.nearFeatures.map(f => `<li><button class="qw-note" data-note="${E(f.note)}" title="${E(f.title)}" aria-label="${E(f.title)}">§</button> ${E(f.title)} <small>×${f.n}</small></li>`).join("");
       const sharedSet = new Set(a.near.flatMap(n => n.shared));
       const near = a.near.length ? a.near.map(n => `<li><button class="fahm-jump qw-note" data-jump="${E(n.st.id)}|${E(n.sn.id)}|${n.ch.n}" title="${E(u.fahmJump)}">↗</button><span class="ar">${(n.sn.tokens || []).map(t => sharedSet.has(t.s.full) ? `<mark>${E(t.s.full)}</mark>` : E(t.s.full)).join(" ")}</span><small>${E(T(n.st.title))}${n.sn.translation ? " — " + E(T(n.sn.translation)) : ""}</small></li>`).join("") : `<li><small>${u.fahmNearNone}</small></li>`;
-      out.innerHTML = dabtLineHtml(a.v, { compare: false, pick }) +
+      out.innerHTML = dabtLineHtml(a.v, { compare: false, pick }) + Zabt492.says(txt, a.v) +
         `<div class="fahm-meaning"><div class="qw-head">${u.fahmMeaning} · ${a.type === "verbal" ? u.fahmVerbal : u.fahmNominal}${a.clauses > 1 ? " · " + u.fahmClauses.replace("{n}", a.clauses) : ""}</div><p class="fahm-${lang}" dir="ltr">${E(a.meaning[lang])}</p>${lang === "en" ? `<p class="fahm-tr" dir="ltr"><small>TR</small> ${E(a.meaning.tr)}</p>` : `<p class="fahm-en" dir="ltr"><small>EN</small> ${E(a.meaning.en)}</p>`}<small>${u.fahmApprox}</small></div>
          <p class="fahm-sure">${u.fahmSure.replace("{k}", a.known).replace("{n}", a.n).replace("{d}", a.decided).replace("{u}", a.byRoot)}</p>
          <div class="fahm-struct">${a.structure.map(s0 => `<b lang="ar">${E(s0.w)}</b> ${E(s0.lbl)}`).join(" · ")}</div>
@@ -23097,7 +23098,7 @@ function renderDabtOut(){
       const decided = v.words.filter(x => x.src !== "none" && x.src !== "kept").length;
       const pick = conjState.dabtPick >= 0 && conjState.dabtPick < v.words.length ? conjState.dabtPick : -1;
       const gv = GovView.forDabt(v), gw = v.words.map(x => Imla377.out(x));
-      out.innerHTML = (marked && decided ? `<p class="dabt-verdict ${nd ? "bad" : "ok"}">${nd ? u.dabtDisagree.replace("{n}", nd) : u.dabtAgree}</p>` : "") +
+      out.innerHTML = (marked && decided ? Zabt492.verdict(v, nd) : "") + Zabt492.says(txt) +
         `<p class="gov-hint">${u.zabtTapHint}</p>` +
         dabtLineHtml(v, { compare: marked, pick }) + dabtLegendHtml() + (pick >= 0 ? GovView.cardHtml(gw, gv.r, pick) + dabtDetailHtml(v, pick, lang) : "") +
         `<ul class="dabt-ledger" hidden></ul>` + seeds + tools;
@@ -23106,7 +23107,7 @@ function renderDabtOut(){
         b.addEventListener("click", () => { conjState.dabtPick = i; renderDabtOut(); }); });
       out.__gov = gv;
       setTimeout(() => { try { LabFrame.foot(); } catch (e) {} }, 0);   // the rule reference follows the chosen word
-      out.__v = v;
+      out.__v = v; if (marked && decided) Zabt492.run(out, v, txt);
     }
   }
   out.querySelectorAll("[data-note]").forEach(b => b.addEventListener("click", () => openRef(b.dataset.note)));
@@ -23147,7 +23148,7 @@ function renderDabtOut(){
   });
 }
 function qawaidLedgerHtml(rows, lang, V){
-  let a = null; try { a = QawaidEngine.audit(rows); if (V) { const c = Tutarli492.checks(a.checks, V); a = { checks: c, violations: c.filter(x => !x.ok) }; } } catch (e) { return ""; }
+  let a = null; try { a = V ? Vekil492.mine(rows, QawaidEngine.audit(Vekil492.sh(rows)), "checks") : QawaidEngine.audit(rows); if (V) { const c = Tutarli492.checks(a.checks, V); a = { checks: c, violations: c.filter(x => !x.ok) }; } } catch (e) { return ""; }
   if (!a || !a.checks.length) return `<p class="qw-none">${ui().qawaidNone}</p>`;
   const E = escapeAttr;
   const CK = k => k ? ((CaseEngine.LBL[k] || {}).ar || k) : "—";
@@ -32354,7 +32355,7 @@ class Shajara {
   }
   // an RTL arc diagram: words on a baseline right-to-left, arcs above.
   static svg(rows, lang, V){
-    const g = this.build(rows); if (V) { g.edges = Tutarli492.edges(rows, g.edges, V); g.nodes.forEach((n, i) => { if (V[i].cls === "noun") n.ck = V[i].k; }); }
+    const g = V ? Vekil492.mine(rows, this.build(Vekil492.sh(rows)), "nodes") : this.build(rows); if (V) { g.edges = Tutarli492.edges(rows, g.edges, V); g.nodes.forEach((n, i) => { if (V[i].cls === "noun") n.ck = V[i].k; }); }
     const E = escapeAttr;
     const widths = g.nodes.map(n => Math.max(46, 13 * stripAr(n.w).length + 26));
     const gap = 14, pad = 12;
@@ -65084,6 +65085,7 @@ class Tutarli492 {
     this.open(C[j], want); }
   /* the notes under a word that speak of an office: kept only where the cards say the same */
   static notes(rows, V, i){ const v = V[i], n = V[i + 1]; return (rows[i].notes || []).filter(x => { const e = x.en || "";
+      { const m = /^([\u0600-\u06FF]+) — /.exec(e), w = this.flat(rows[i].w).replace(/^[وف]?ال/, ""); if (m && this.flat(m[1]).length - w.length > 1) return false; }   /* «مِفْعَال» is no measure of «مَال» */
       if (/^MUDAF — and its consequences/.test(e)) return !!n && n.role === "mudafIlayh" && this.fits("mudafIlayh", n.k);
       if (/^MUDAF ILAYH — in jarr/.test(e)) return v.role === "mudafIlayh"; if (v.cls !== "noun") return !/likely the (fa'il|MAF'UL)/.test(e);
       if (/likely the fa'il/.test(e)) return v.role === "fail" || v.role === "naib"; if (/likely the MAF'UL/.test(e)) return v.role === "maful"; return true; }); }
@@ -65103,6 +65105,111 @@ class Tutarli492 {
 }
 Object.assign(Shajara.LBL, { naib: { ar: "نَائِبُ فَاعِلِهِ", en: "the doer's deputy", tr: "nâib-i fâili" }, zarf: { ar: "ظَرْفُهُ", en: "its time or place", tr: "zarfı" }, hal: { ar: "حَالٌ", en: "the state", tr: "hâl" }, mutlaq: { ar: "مَفْعُولُهُ الْمُطْلَقُ", en: "its own maṣdar", tr: "mef'ûl-i mutlak" }, lah: { ar: "مَفْعُولٌ لِأَجْلِهِ", en: "its reason", tr: "mef'ûlün lieclih" }, maah: { ar: "مَفْعُولٌ مَعَهُ", en: "in company with", tr: "mef'ûlün maah" }, tamyiz: { ar: "تَمْيِيزُهُ", en: "its specification", tr: "temyizi" } });
 Object.assign(QawaidEngine.RULES, { naib: { note: "naib-al-fail", ar: "نَائِبُ الْفَاعِلِ مَرْفُوعٌ", en: "the deputy of the doer is marfūʿ", tr: "nâib-i fâil merfûdur" }, zarf: { ar: "الظَّرْفُ مَنْصُوبٌ", en: "the ẓarf (time or place) is manṣūb", tr: "zarf (zaman, mekân) mansubdur" }, hal: { note: "hal", ar: "الْحَالُ مَنْصُوبٌ", en: "the ḥāl is manṣūb", tr: "hâl mansubdur" } });
+/* Vekil492: some very common words are read as something else, because their letters are also another word's: «أَخِي» (my brother, or the yāʾ of jarr of the five nouns),
+   «جَارَهُ» (his neighbour, or «he wronged him»), «عَلِيًّا», «عَادَ», «فهم» at the head of a sentence. Where the sentence settles which word it is, the engines read
+   the sentence with a stand-in that has no double (صَدِيقِي, كِتَابَهُ, زَيْدًا, رَجَعَ), and every word gets its own letters back. Where it does not, nothing is touched. */
+class Vekil492 {
+  static off = false; static err = "";
+  static n(x){ return String(x || "").normalize("NFC"); }
+  static f(x){ return this.n(x).replace(/[^ء-ي]/g, "").replace(/[أإآٱ]/g, "ا"); }
+  static v(x){ return /[\u064B-\u0652]/.test(this.n(x)); }
+  static end(x){ const m = this.n(x).replace(/[^ء-ي\u064B-\u0652]/g, "").match(/([\u064B-\u0650])\u0651?ا?$/); return m ? m[1] : ""; }
+  static PART = /^[وف]?(?:من|في|على|علي|عن|الي|الى|حتى|مع|عند|ثم|او|ام|لا|ما|لم|لن|قد|هو|هي|هذا|هذه|ان|اذا|الان|امس|اليوم|غدا|هنا|هناك|جدا|كل|بعد|قبل|كما|لما|حين)$/;
+  static JARR = /^[وف]?(?:من|في|على|عن|الى|حتى)$/;
+  static name(x){ try { const r = RootFinder.nounFromCorpus(this.n(x).replace(/[^ء-ي\u064B-\u0652]/g, "")); return !!r && /propn/.test(r.pos || ""); } catch (e) { return false; } }
+  /* «أَبِي»: my father, or the first part of a kunya. A kunya has its annexed name after it: «أَبِي حَنِيفَةَ», «أَبِي الصَّبِيِّ» */
+  static KIN = /^((?:[وف]\u064E?)?(?:[بل]\u0650?|ك\u064E?)?)([أا]\u064E?[بخ]\u0650?ي|[أا]\u0650?بن\u0650?ي|[أا]\u0650?ب\u0652?ن\u0650?ي|[أا]\u064F?م\u0650?\u0651?\u0650?ي)(\u064E?|\u0652?)([.،؛:!؟»"]*)$/;
+  static STAND = [["أُسْتَاذِي", "أستاذي", /أُ?سْ?تَ?اذِ?ي/g], ["صَدِيقِي", "صديقي", /صَ?دِ?يقِ?ي/g], ["كِتَابِي", "كتابي", /كِ?تَ?ابِ?ي/g]];
+  static kin(W, i, no = 0){ const m = this.n(W[i]).match(this.KIN); if (!m) return null; const k = this.f(m[2]), five = /^ا[بخ]ي$/.test(k), nx = m[4] ? "" : W[i + 1] || "", nf = this.f(nx), e = this.end(nx), al = /^ال/.test(nf);
+    if (m[3] === "\u0652" || /^[وف]?(?:يا|ايا)$/.test(this.f(W[i - 1] || "")) && !nx) return null;
+    if (!five) { if (k === "ابني" && (nf === "ادم" || m[3])) return null; if (al && (e === "\u0650" && !/ات$/.test(nf)) && k === "ابني" && this.v(W[i]) && /^[\u0650\u064D]$/.test(this.end(W[i - 1] || ""))) return null; }
+    else if (nx) { const gov = /[بلك]/.test(m[1]) || this.JARR.test(this.f(W[i - 1] || "").replace(/ي$/, "ى")) || /^[\u064E\u064F\u0650]$/.test(this.end(W[i - 1] || "")) && !/^(?:ا|ي|ت|ن)?\S*$/.test("");
+      if (/^(?:بن|ابن)$/.test(nf)) return null; const part = this.PART.test(nf) || /^(?:[وف]?(?:بال|لل|كال)|[وف]ال)/.test(nf);
+      if (!part) { if (/[\u064C\u064B]/.test(e) || al && /[\u064E\u064F]/.test(e)) { /* a written rafʿ or naṣb refuses the seat */ } else if (e === "\u0650" || e === "\u064D") return null; else if (!al && this.name(nx)) return null; else if (gov) return null; } }
+    const fem = k === "امي", v = this.v(W[i]), sd = this.STAND[Math.min(no, 2)]; return { i, kin: k, to: m[1] + (fem ? (v ? "صَدِيقَتِي" : "صديقتي") : v ? sd[0] : sd[1]) + m[3] + m[4], re: fem ? /صَ?دِ?يقَ?تِ?ي/g : sd[2], w: { "ابي": "أَبِي", "اخي": "أَخِي", "ابني": "ابْنِي", "امي": "أُمِّي" }[k], lem: { "ابي": "أَب", "اخي": "أَخ", "ابني": "ابْن", "امي": "أُمّ" }[k], enc: "ي" }; }
+  static noun(b){ try { const e = RootFinder.nounIndex().get(b), L = e ? [e].concat(e.alts || []) : []; return L.find(x => x && /^noun/.test(x.pos || "") && !x.verbal && this.n(x.lemma).replace(/[^ء-ي]/g, "") === b) || null; } catch (e) { return null; } }
+  static SAY = /^(?:قال|قيل|ظن|زعم|علم|حسب|خال|كان|صار|ليس|لعل)$/;
+  /* «سَاعَدَ الرَّجُلُ جَارَهُ»: a verb, its doer, and at once a word that is a noun of the lexicon with a pronoun. A second verb would want a joining letter, a relative, or an indefinite noun to describe */
+  static obj(W, R, i){ const r = R[i]; if (i < 2 || !/^verb/.test(r.kind || "") || /^(?:و|ف)/.test(this.f(W[i])) && !this.noun(this.f(W[i]).replace(/(?:هما|هم|ها|ه)$/, ""))) return null; const m = this.n(W[i]).match(/^([ء-ي\u064B-\u0652]+?)([\u064E\u064F]?)\u0651?(هُ?|هَ?ا|هُ?مْ?|هُ?مَ?ا)([.،؛:!؟»"]*)$/); if (!m) return null;
+    const v = this.v(W[i]); if (v && m[2] !== "\u064E") return null; let j = i - 1; const N = R[j]; if (!/^noun/.test(N.kind || "") || N.pk || N.fusedJarr || N.afterJarr || /[.،؛:!؟]$/.test(W[j]) || /^[\u064E\u064B\u0650\u064D]$/.test(this.end(W[j]))) return null;
+    const d = this.f(W[j]); if (!/^ال/.test(d) && !N.enc && !this.name(W[j]) && !N.alam) return null; if (!/^verb/.test(R[j - 1].kind || "") || R[j - 1].enc || R[j - 1].pk || this.SAY.test(this.f(R[j - 1].lemma))) return null; if (/ت[\u064F\u064E\u0650]$|نَا$/.test(this.n(W[j - 1]))) return null;
+    const nx = R[i + 1]; if (nx && /^noun/.test(nx.kind || "") && !nx.fusedJarr && this.end(W[i + 1]) !== "\u064B" && !/^[وف]?(?:في|من)/.test(this.f(W[i + 1])) && (this.end(W[i + 1]) === "\u064F" || this.end(W[i + 1]) === "\u064C" || !this.v(W[i + 1]) && /^ال/.test(this.f(W[i + 1])))) return null;
+    const h0 = m[1].replace(/[^ء-ي]/g, ""), ta = /ت$/.test(h0), n = this.noun(h0) || ta && this.noun(h0.replace(/ت$/, "ة")); if (!n) return null; const L = this.n(n.lemma).split(/[()\s]/)[0].replace(/[\u064B-\u0650]$/, "");
+    if (v && L.replace(/ة$/, "ت").replace(/\u0651$/, "") !== m[1].replace(/\u064E$/, "").replace(/ة$/, "ت")) return null; const t = /ة$/.test(L), h = L.replace(/ة$/, "ت");
+    return { i, to: (v ? (t ? "رِسَالَتَ" : "كِتَابَ") : t ? "رسالت" : "كتاب") + m[3] + m[4], re: t ? /رِ?سَ?الَ?ت/g : /كِ?تَ?اب/g, w: h, part: true, lem: n.lemma, n, enc: m[3].replace(/[^ء-ي]/g, "") }; }
+  static plan(W, R){ const P = []; for (let i = 0; i < W.length; i++) { const f = this.f(W[i]), nf = this.f(W[i + 1] || ""); let p = this.kin(W, i, P.filter(x => x.kin && x.kin !== "امي").length); if (!p && R) p = this.obj(W, R, i);
+      if (!p && f === "عليا" && i > 1 && (!this.v(W[i]) || /\u0651/.test(this.n(W[i]))) && R && /^verb/.test(R[i - 2].kind || "") && /^noun/.test(R[i - 1].kind || "") && !/^ال.*ة$/.test(this.f(W[i - 1]))) p = { i, to: this.v(W[i]) ? "زَيْدًا" : "زيدا", re: /زَ?يْ?دً?ا/g, w: "عَلِيًّا", lem: "عَلِيّ" };
+      if (!p && /^[وف]?عاد$/.test(f) && nf && !this.PART.test(nf) && this.end(W[i]) !== "\u064C" && !/^اد/.test(nf)) { const m = this.n(W[i]).match(/^([وف]\u064E?)?عَ?ادَ?$/); if (m && !/^[بلك]/.test(nf)) p = { i, to: (m[1] || "") + (this.v(W[i]) ? "رَجَعَ" : "رجع"), re: /رَ?جَ?عَ?/g, w: "عَادَ", lem: "عَادَ", verb: true }; }
+      if (!p && i === 0 && f === "فهم" && !this.v(W[0]) && nf && !this.PART.test(nf) && !/^[ينتا]?ك?[ء-ي]{2,3}ون$/.test(nf)) p = { i, to: "فَهِمَ", re: /فَهِمَ/g, w: "فَهِمَ", keep: true };
+      if (!p) { const m = this.n(W[i]).match(/^((?:[وف]\u064E?)?(?:[بل]\u0650?|ك\u064E?)?(?:ال\u0652?)?)(أَ?مْ?و\u064E?ات|أَ?وْ?ق\u064E?ات|أَ?صْ?و\u064E?ات|أَ?بْ?ي\u064E?ات|أَ?قْ?و\u064E?ات)([\u064B-\u0650]?ا?[.،؛:!؟»"]*)$/); if (m) p = { i, to: m[1] + (this.v(W[i]) ? "أَوْلَاد" : "أولاد") + m[3], re: /أَ?وْ?لَ?اد/g, w: { "اموات": "أَمْوَات", "اوقات": "أَوْقَات", "اصوات": "أَصْوَات", "ابيات": "أَبْيَات", "اقوات": "أَقْوَات" }[this.f(m[2])], lem: this.v(m[2]) ? m[2] : this.f(m[2]) }; }
+      if (!p && R && this.noAlif(W, R, i)) p = { i, to: this.n(W[i]).replace(/([.،؛:!؟»"]*)$/, "ا$1"), keep: true, alif: true };
+      if (p && p.kin === "امي" && i > 0 && !this.v(W[i - 1]) && /[ء-ي]{3}ت$/.test(this.n(W[i - 1]))) { let c = null; try { c = RootFinder.fromCorpus(this.n(W[i - 1]).replace(/^[وف](?=[ء-ي]{4})/, "").slice(0, -1)); } catch (e) {} const fm = c && c.cell && c.cell.tense === "mazi" && c.cell.i === 0 && this.n(c.cell.form); if (fm && /[ء-ي]\u064E$/.test(fm)) P.push({ i: i - 1, to: fm + "تْ", keep: true }); }   /* «طبخت أمي الطعام»: she cooked it */
+      if (p) P.push(p); } return P; }
+  /* «كان الولد طويل»: the khabar of kāna with no alif for its tanwīn — a slip of spelling, and a common one */
+  static noAlif(W, R, i){ if (i < 2 || this.v(W.join(""))) return false; const f = this.f(W[i]), v0 = this.f(W[0]); if (!/^[وف]?(?:كان|كانت|ليس|ليست|صار|صارت|اصبح|اصبحت|امسي|امسى|ظل|بات)$/.test(v0) || i !== 2 || W[i + 1] && !this.PART.test(this.f(W[i + 1])) && !/[.،؛:!؟]$/.test(W[i])) return false;
+    if (!/^ال/.test(this.f(W[1])) && !this.name(W[1]) || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc || R[i].fusedJarr || f.length < 3 || /^(?:ال|ا[ء-ي]{3}$|[بل]ال)|[ةىاءن]$|^[ء-ي]{2}ا[ء-ي]ي?[ء-ي]$/.test(this.n(W[i]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"))) return false;
+    try { return !!DabtEngine.sifaShape(R[i], W[i]) || /^م/.test(f) && f.length > 3; } catch (e) { return false; } }
+  static QUICK = /(?:^|\s)[وف]?[بلك]?(?:[أا][بخ]ي|[أا]بني|[أا]مي)(?=\s|$|[.،؛:!؟»"])|عليا|(?:^|\s)[وف]?عاد(?=\s)|^فهم\s|[أا](?:مو|وق|صو|بي|قو)ات|^[وف]?(?:كانت?|ليست?|صارت?|[أا]صبحت?|[أا]مسى|ظل|بات)\s|[ء-ي]{2}ه(?:ا|م|ما)?(?=\s|$|[.،؛:!؟»"])/;
+  static memo = new Map();
+  static of(text, A){ const s = this.n(text).trim(); if (!this.QUICK.test(s.replace(/[\u064B-\u0652\u0670]/g, ""))) return null; let q = this.memo.get(s); if (q !== undefined) return q; q = null; const W = s.split(/\s+/);
+    if (W.length > 1 && W.length < 60) { const R = A(s); if (R && R.length === W.length) { const P = this.plan(W, R); if (P.length) { const X = W.slice(); P.forEach(p => { X[p.i] = p.to; }); q = { P, W, text: X.join(" ") }; } } }
+    if (this.memo.size > 800) this.memo.clear(); this.memo.set(s, q); return q; }
+  static back(s, P){ s = String(s || ""); P.forEach(p => { if (!p.keep) s = s.replace(p.re, p.w); }); return s; }
+  static NOTE = /MUDAF|FIVE NOUNS|MUDAF ILAYH|^[\u0600-\u06FF]+ —|A plainly written vowel/;
+  static analyze(text, A){ const q = this.of(text, A); if (!q) return A(text); const S = A(q.text); if (!S || S.length !== q.W.length) return A(text); const O = A(text), R = S.map(r => ({ ...r, notes: (r.notes || []).slice(), seg: Array.isArray(r.seg) ? r.seg.slice() : r.seg }));
+    q.P.forEach(p => { const r = R[p.i], o = O[p.i]; r.w = o.w; if (p.keep) return; r.notes = r.notes.filter(n => !this.NOTE.test(n.en || "")); let e = p.n || null; if (!e) try { e = p.verb ? RootFinder.fromCorpus(p.w) : RootFinder.nounIndex().get(this.n(p.lem).replace(/[^ء-ي]/g, "")); } catch (x) {}
+      r.lemma = p.lem; r.root = e && e.root || null; if (e && e.gloss) r.gloss = e.gloss; r.wazn = null; r.wajh = null; delete r.realize; if (p.enc) { r.enc = p.enc; r.seg = [this.n(o.w).replace(/[^ء-ي]/g, "").slice(0, -p.enc.length), p.enc]; } else r.seg = [this.n(o.w).replace(/[^ء-ي]/g, "")]; if (r.cell && p.verb) r.cell = { ...r.cell, form: p.w }; });
+    R.forEach(r => { r.notes = r.notes.map(n => ({ ...n, en: this.back(n.en, q.P), tr: this.back(n.tr, q.P) })); }); Object.defineProperty(R, "sh492", { value: { S, P: q.P } }); return R; }
+  static line(rows, i, L0){ const s = rows.sh492, L = L0(s.S, i); if (!L) return L; const o = { ...L }; ["ar", "en", "tr"].forEach(k => { o[k] = this.back(L[k], s.P); }); return o; }
+  /* the map and the ledger are read from the stand-ins too; the words they show are the learner's own */
+  static mine(rows, g, k){ if (rows.sh492) (g[k] || []).forEach((x, i) => { const at = k === "nodes" ? i : x.i; if (rows.sh492.P.some(p => p.i === at)) x.w = rows[at].w; }); return g; }
+  static sh(rows){ return rows && rows.sh492 ? rows.sh492.S : rows; }
+  static vowel(q, v){ if (!v || !Array.isArray(v.words) || v.words.length !== q.W.length) return null; q.P.forEach(p => { const x = v.words[p.i]; if (!x) return; if (!p.keep) x.out = this.back(x.out, [p]).normalize("NFC"); x.w = q.W[p.i]; if (Array.isArray(x.alts)) x.alts = []; }); if (typeof v.text === "string") v.text = this.back(v.text, q.P); return v; }
+  /* the offices the lines left out or called an object: a quality in naṣb after a verb with no object is its ḥāl; a word of time in naṣb is its ẓarf */
+  static MOVE = /^(?:رجع|عاد|جاء|اتي|اتى|اقبل|ذهب|خرج|دخل|وصل|حضر|قام|وقف|جلس|قعد|نام|مشي|مشى|سار|سافر|نزل|صعد|بكي|بكى|ضحك|عاش|مات|هرب|رحل|انصرف|حضر|ركض|جري|جرى|ظهر|بقي|بات)$/;
+  static TIME = /^(?:صباحا|مساء|ليلا|نهارا|غدا|يوما|شهرا|عاما|سنه|سنة|اسبوعا|ساعه|ساعة|دقيقه|دقيقة|يومين|شهرين|ظهرا|عصرا|فجرا|ضحى|دائما|ابدا|حينا|زمنا|مده|مدة)$/;
+  static post(rows, i, L){ const r = rows[i]; if (!L || !L.ar || i < 1 || !/^noun/.test(r.kind || "") || r.fusedJarr || r.afterJarr || r.enc) return L; const e = this.end(r.w), f = this.f(r.w); if (e ? e !== "\u064B" : !/ا$/.test(f) && !this.TIME.test(f) || /^ال/.test(f)) return L;
+    const rd = Yaqin369.read(L.ar), time = this.TIME.test(f); if (rd.role && !/^(?:maful|tamyiz|mudafIlayh|nat|mutlaq)$/.test(rd.role)) return L; let j = i - 1, seen = 0, obj = false; for (; j >= 0 && !/^verb/.test(rows[j].kind || ""); j--) { const x = rows[j]; if (/^noun/.test(x.kind || "") && !x.fusedJarr && !x.afterJarr && !/^verb/.test((rows[j - 1] || {}).kind || "") && !(rows[j - 1] || {}).pk) { obj = true; } if (/[.؟!:؛]$/.test(x.w)) return L; if (x.pk && !/^jarr/.test(x.pk)) return L; seen++; }
+    if (j < 0 || seen > 4 || rows[j].pk) return L; const vb = this.f(rows[j].lemma).replace(/ي$/, "ى"), mv = this.MOVE.test(vb) || this.MOVE.test(this.f(rows[j].lemma)); const S = { ar: L.ar.split("، ").slice(0, 2).filter(x => !/مفعول|تمييز|نعت|مضاف/.test(this.n(x).replace(/[\u064B-\u0652]/g, ""))).join("، ").replace(/\.$/, ""), cut: (s, t) => String(s || "").split(" — ").slice(0, 3).filter(x => !/MAF|MEF|TAMY|TEMY|MUD|MUZ|NAʿT|NA'T|object|mef/.test(x)).join(" — ") + " — " + t };
+    if (this.kaseOf(S.ar) !== "nasb") S.ar = "اسْمٌ مَنْصُوبٌ";
+    if (time && (mv || obj || !/^(?:احب|انتظر|قضي|قضى|امضي|امضى)$/.test(vb) && /^(?:صباحا|مساء|ليلا|نهارا|غدا|ظهرا|عصرا|فجرا)$/.test(f))) return { ...L, ar: S.ar + "، مَفْعُولٌ فِيهِ (ظَرْفُ زَمَانٍ).", en: S.cut(L.en, "a ẒARF (mafʿūl fīhi): when it was done"), tr: S.cut(L.tr, "ZARF (mef'ûlün fîh): işin vakti"), ml: null, thl492: "zarf" };
+    if (mv && !time && !obj) { const w = this.n(r.w), shape = /^مُ?[ء-ي]/.test(w) && f.length >= 5 || /^[ء-ي]\u064E?ا[ء-ي]/.test(w) && f.length === 5 || /(?:يلا|ينا|ورا|يدا|يعا|يبا|يرا|انا?)$/.test(f) && f.length >= 5; let sf = false; try { sf = shape && !!DabtEngine.sifaShape(r, r.w); } catch (x) {} if (sf || shape && /^م/.test(f)) return { ...L, ar: S.ar + "، حَالٌ.", en: S.cut(L.en, "a ḤĀL"), tr: S.cut(L.tr, "HÂL"), ml: null, thl492: "hal" }; }
+    return L; }
+  /* «سرق المال», typed bare: the letters are those of the passive too; with no object said, the deputy of the doer is offered beside the doer */
+  static passive(rows, C){ rows.forEach((r, i) => { const n = C[i + 1]; if (!n || !n.yq || !/^verb/.test(r.kind || "") || r.enc || r.pk || !r.cell || r.cell.tense !== "mazi" || ![0, 3].includes(r.cell.i) || n.v.role !== "fail" || C.some((c, k) => k > i + 1 && /^(?:maful|khabar)/.test(c.v.role || ""))) return; const b = this.f(r.lemma); if (b.length !== 3 || this.MOVE.test(b)) return; try { if (DabtEngine.intransAll32(r)) return; } catch (e) {} Tutarli492.open(n, "naib"); }); }
+  static kaseOf(ar){ return Tutarli492.kase(ar); }
+}
+{ const A0 = SentenceAnalyzer.analyze; let d = 0; SentenceAnalyzer.analyze = function (text) { if (d || Vekil492.off || arguments.length > 1) return A0.apply(this, arguments); d++; try { return Vekil492.analyze(text, t => A0.call(this, t)); } catch (e) { Vekil492.err = String(e && e.stack || e); return A0.apply(this, arguments); } finally { d--; } };
+  const V0 = DabtEngine.vowel; let dv = 0; DabtEngine.vowel = function (text, mode) { if (dv || d || Vekil492.off || !/^(?:full|endings)$/.test(mode || "endings")) return V0.apply(this, arguments); let q = null; try { q = Vekil492.of(text, t => { d++; try { return A0.call(SentenceAnalyzer, t); } finally { d--; } }); } catch (e) { Vekil492.err = String(e && e.stack || e); } if (!q) return V0.apply(this, arguments); dv++; try { return Vekil492.vowel(q, V0.call(this, q.text, mode)) || V0.apply(this, arguments); } finally { dv--; } };
+  const L0 = Murib.line; let dl = 0; Murib.line = function (rows, i) { if (dl || Vekil492.off || !Array.isArray(rows) || arguments.length > 2) return L0.apply(this, arguments); dl++; try { const L = rows.sh492 ? Vekil492.line(rows, i, (R, k) => L0.call(this, R, k)) : L0.apply(this, arguments); try { return Vekil492.post(rows, i, L); } catch (e) { Vekil492.err = String(e && e.stack || e); return L; } } finally { dl--; } };
+  const D0 = Murib._decide; Murib._decide = function (rows) { return D0.call(this, Vekil492.sh(rows)); }; }
+window.Vekil492 = Vekil492;
+/* Zabt492: the vowelling lab looks again at the words the rules left alone: the ending of one such word is taken off, the others keep theirs, and the engine is asked for it.
+   Green is said only where every noun's ending was judged; a word that could not be judged is named. A slip of spelling is said aloud. */
+const Zabt492 = {
+  T: { tr: { wait: "Kelime sonlarına bakılıyor…", part: "Bakılan sonlar doğru. Karar verilemeyen: {w}", alif: "Yazım: «{a}» yerine «{b}» yazılır; nasb tenvininin elifi eksik.", mend: "Yazdığınız: «{a}». Burada «{b}» beklenir." }, en: { wait: "Checking the endings…", part: "The endings that were checked are right. Not judged: {w}", alif: "Spelling: write «{b}», not «{a}»; the alif of the tanwīn of naṣb is missing.", mend: "You wrote «{a}». Here «{b}» is expected." } },
+  t(){ return this.T[state.uiLang === "tr" ? "tr" : "en"]; },
+  toks(s){ return String(s || "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim().split(/\s+/).filter(Boolean); },
+  /* one word at a time: each question is a task of its own, so the page stays free */
+  *ask(v, text){ const W = this.toks(text); v.left492 = []; if (W.length !== v.words.length || W.length > 24) return; let R = null; try { R = SentenceAnalyzer.analyze(W.join(" ")); } catch (e) {} if (!R || R.length !== W.length) return; yield;
+    for (let i = 0; i < W.length; i++) { const x = v.words[i]; if (x.ok === false || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc) continue; const m = W[i].match(/^(.*[ء-ي])([\u064B-\u0650])(\u0651?)(ا?)$/); if (!m) continue; let y = null;
+      try { const Z = W.slice(); Z[i] = m[1] + m[3] + m[4]; const q = DabtEngine.vowel(Z.join(" "), "endings"); y = q && q.words[i]; } catch (e) { y = null; }
+      const e = y && y.src !== "none" && y.src !== "kept" ? y.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) : null, K = c => "\u064C\u064F".includes(c) ? 1 : "\u064B\u064E".includes(c) ? 2 : 3;
+      if (!e) { if (x.ok !== true) v.left492.push(x); } else if (K(e[1]) === K(m[2])) x.ok = true; else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
+      else { x.ok = false; x.out = y.out; x.src = y.src; x.rule = y.rule; x.k = y.k; }
+      yield; } },
+  n: 0,
+  run(out, v, text){ const g = this.ask(v, text), me = ++this.n, end = () => { const nd = v.words.filter(x => x.ok === false).length, d = out.querySelector(".dabt-verdict"); if (d) d.outerHTML = this.verdict(v, nd);
+      out.querySelectorAll(".dabt-w").forEach((b, i) => { const x = v.words[i]; if (x.ok === false && !b.classList.contains("diff")) { b.classList.add("diff"); b.innerHTML = `${escapeAttr(Imla377.out(x))}<s>${escapeAttr(x.want || "")}</s>`; } }); };
+    if (window.__QISSA_RENDER_SYNC === true) { while (!g.next().done) {} end(); return; } const step = () => { if (me !== this.n || !out.querySelector(".dabt-verdict")) return; if (g.next().done) end(); else setTimeout(step, 0); }; setTimeout(step, 0); },
+  verdict(v, nd){ const u = ui(), L = v.left492 || []; return v.left492 === undefined && !nd ? `<p class="dabt-verdict part492">${this.t().wait}</p>` : nd ? `<p class="dabt-verdict bad">${u.dabtDisagree.replace("{n}", nd)}</p>` : L.length ? `<p class="dabt-verdict part492">${this.t().part.replace("{w}", L.map(x => `<span lang="ar" dir="rtl">${escapeAttr(x.want)}</span>`).join("، "))}</p>` : `<p class="dabt-verdict ok">${u.dabtAgree}</p>`; },
+  /* what the learner wrote and the page shows otherwise: a missing alif, a wrong ending (the lab «Anla» mended it without a word) */
+  says(text, v){ const W = this.toks(text), t = this.t(), o = []; const A = x => `<bdi lang="ar">${escapeAttr(x)}</bdi>`, say = (s, a, b) => o.push(`<p class="sd-say">${s.replace("«{a}»", "«" + A(a) + "»").replace("«{b}»", "«" + A(b) + "»")}</p>`);
+    try { const q = Vekil492.of(text, x => SentenceAnalyzer.analyze(x)); (q ? q.P : []).forEach(p => { if (p.alif) say(t.alif, q.W[p.i], p.to); }); } catch (e) {}
+    if (v && v.words.length === W.length) v.words.forEach((x, i) => { const a = (W[i].match(/([\u064B-\u0650])\u0651?ا?$/) || [])[1], b = (String(x.out || "").normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) || [])[1]; if (a && b && a !== b && W[i].replace(/[^ء-ي]/g, "") === String(x.out).replace(/[^ء-ي]/g, "")) say(t.mend, W[i], x.out); }); return o.join(""); },
+};
+{ const V1 = DabtEngine.vowel; DabtEngine.vowel = function () { const v = V1.apply(this, arguments); if (v && Array.isArray(v.words)) v.words.forEach(x => { if (x && typeof x.out === "string" && /عَ?دُ?و[\u064E\u064F]\u0651ي/.test(x.out)) x.out = x.out.replace(/و[\u064E\u064F]\u0651ي/, "و\u0650\u0651ي"); /* «عَدُوِّي» whatever the case */ }); return v; }; }
+window.Zabt492 = Zabt492;
 const Sade492 = {
   KEY: "qissa-tahlil492",
   T: { tr: { who: "Kim ne yaptı?", all: "Medrese tahlili", hide: "Tahlili kapat", keep: "Tahlil hep açık gelsin", src: "Bu bilgi nereden?", doer: "İşi yapan", act: "Yapılan iş", obj: "İşten etkilenen", hid: "gizli zamir", of: "Söz konusu", said: "Onun için denen", tap: "Bir kelimeye dokunun: i'râbı ve nedeni açılır.",
@@ -65126,6 +65233,7 @@ const Sade492 = {
 .sd-line { font-family: var(--ui-font); font-size: var(--t-md); line-height: var(--lh-body); margin: var(--s3) 0; } .sd-line [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); }
 .sd-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: var(--s2) var(--s4); border: 1px solid var(--accent); border-radius: var(--r-full); background: transparent; color: var(--accent); font: 600 var(--t-md)/1.3 var(--ui-font); cursor: pointer; }
 .sd-h { font: 600 var(--t-xl)/1.3 var(--ui-font); margin: 0 0 var(--s3); outline: none; }
+.sd-say { font: 600 var(--t-md)/1.5 var(--ui-font); color: var(--ink); border-inline-start: 3px solid var(--danger); padding-inline-start: var(--s3); margin: var(--s2) 0; } .sd-say bdi { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; }
 .sd-bar { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
 .sd-keep { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); cursor: pointer; } .sd-keep input { inline-size: 22px; block-size: 22px; accent-color: var(--accent); }
 .sd-fold { margin: var(--s3) 0; border-top: 1px solid var(--line); } .sd-fold > summary { display: flex; align-items: center; min-block-size: 44px; cursor: pointer; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--accent); }
