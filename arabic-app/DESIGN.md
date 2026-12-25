@@ -1389,3 +1389,11 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A changed form** (steps 4–6) shows the word again with only the changed part in the accent colour («الْ», «ـهُ», «ـتْ») and one sentence under it. An ending is asked as an ending («كِتَابُـ» and a gap), never as a table.
 - **Two ways in, side by side** (`.tc-two` on Today's card, the last screen of the onboarding): «First steps» filled, «Straight to a story» outlined, same height, same line; after a step done today they change places. On a phone the folded card gives the pair a row of its own under the ring and the title (58 px more than one button; only for a level-1 learner who still has steps), and the onboarding keeps it in sight at the foot (`.end-foot376.onb-way379`), because the five looks above it are taller than the screen. No banner.
 - **Under a gap stands the sentence's meaning** (`.easy379`), before the answer and after it.
+
+## v491 — the lessons' road and the sitting (`.dr-road`, `.dr491`)
+
+- **One sheet, two tabs** (`.dr-tabs`, 44 px, the chosen one on the panel with an accent line). On the first visit one line under the other tab says what is there; it never comes again.
+- **One main button on the road**: the card on top (cover, title, one line that makes curious, minutes). Below it the parts with a count, the last lesson done and the next; the rest in a fold. Nothing is grey, nothing is locked.
+- **The circle says how far**: number = open, half ring = worked through, filled with a tick = learned. The word stands at the right of the row as well: shape and word, never colour alone.
+- **A sitting has one thing on a screen.** What was said stays covered as a block of the same width (`.dr-cov`), so nothing moves when it is uncovered. A vowel that is asked for is a dashed box at its place (`.dr-mk`).
+- **Help is a soft box, not a red one** (`.dr-box`): hint, answer, one question like it. Red is only on the option that was chosen, dashed, with «Bu değil».
