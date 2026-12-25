@@ -3,6 +3,8 @@
 The bar does not move: GEÇTİ and KALDI stay as the notebook prints them. This page says only what we do next. Nothing goes into the app on either answer.
 
 ## First, on both answers (half a day, no GPU)
+Steps 1 to 4 are one command since v491: `python3 -I tools/llm/edu_intake.py edu2_sonuc.zip`. It refuses a damaged package (exit 2), stops when its own verdict differs from the notebook's (exit 3) or the run is not whole (exit 4), and writes the report and the blind sheet.
+
 1. **Is the run whole?** `edu2_sonuc.zip`: 600 answers before and after, the pinned revision, how many rows were trained, does the loss still fall in the last third?
 2. **The second reading** (`tools/llm/edu_second.py --panel … --pred before=… after=…`). The exam's «wrong» also counts lines that differ only in the governor or a clause, or say less. On office, state and sign alone:
 

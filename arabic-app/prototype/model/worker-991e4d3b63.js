@@ -145,6 +145,9 @@ import * as ort from "./ort-559822fa5b.js";
       return { f: W.map((ch, j) => ch + (K[j] < 0 ? '' : mk[K[j]])).join('').normalize('NFC'), p: lo }; });
   }
 
+  // (v491) the likeliest class of a head's word and its probability scaled by the head's temperature (ft_calib.scale); null when the word had none
+  function best(q, labels, T) { if (!q) return null; const g = q.map(x => Math.log(Math.max(x, 1e-6)) / T), m = Math.max(...g), r = g.map(x => Math.exp(x - m)), k = argmax(r); return [labels[k], r[k] / r.reduce((a, b) => a + b, 0)]; }
+
   // as a reader writes it: the head has one class for «sukūn» and «no mark», so the sukūn is written back (tashkil_silver.dress, letter for letter)
   function dress(v) { const L = []; for (const ch of v.normalize('NFC')) if (/[\u064B-\u0652\u0670]/.test(ch) && L.length) L[L.length - 1][1] += ch; else L.push([ch, '']);
     const n = L.length, out = []; L.forEach(([c, m], i) => { if (!m && i && !'اآٱىإة'.includes(c)) { const pm = L[i - 1][1], nx = L[i + 1]; if (nx && nx[0] === 'ى' && !nx[1]) { out.push(c); return; }
@@ -152,14 +155,14 @@ import * as ort from "./ort-559822fa5b.js";
         if (!long && !(nx && nx[0] === 'ا' && !nx[1] && !(c === 'و' && i + 2 === n)) && !(c === 'ل' && 'اٱل'.includes(L[i - 1][0]) && nx && nx[1].includes('\u0651'))) m = '\u0652'; }
       out.push(c + m); }); return out.join('').normalize('NFC'); }
 
-  const API = { loadVocab, wordpiece, charMap, Pieces, feeds, softmax, argmax, readRow, forms, counted, stem, dress };
+  const API = { loadVocab, wordpiece, charMap, Pieces, feeds, softmax, argmax, readRow, best, forms, counted, stem, dress };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.FtWeb = API;
 })(typeof self !== 'undefined' ? self : this);
 const FtWeb = self.FtWeb;
 /* (v377-ML) the vowelling model on the learner's own device, off the page's main thread. The page (Harekele377 in reader.html) fetches and keeps the
    files and hands their bytes over; nothing is fetched here but the runtime's own module, and nothing leaves the device.
    in:  { k: "open", net, rt }  → { k: "ready", ms } · { k: "read", id, words: [bare words], offers: [the page's own readings of an open word, or null], t, counts: [the books' counts of an open word, or null] }
-   → { k: "read", id, f: [forms], s: [the same with their sukūns, to be shown], p: [lowest letter's probability], ms }  (raw: true adds d, the letters' probabilities, for harekele_equal.py)
+   → { k: "read", id, f: [forms], s: [the same with their sukūns, to be shown], p: [lowest letter's probability], r: [[the word's likeliest office, its probability] …] or null when the net has no such head, ms }  (raw: true adds d, the letters' probabilities, for harekele_equal.py)
    any fault → { k: "fail", id?, why } */
 let W377 = null;
 const unzip377 = async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
@@ -174,5 +177,5 @@ let line377 = Promise.resolve();   // one at a time, in the order asked
 onmessage = e => { const m = e.data; line377 = line377.then(async () => { try {
   if (m.k === "open") postMessage({ k: "ready", ms: await open377(m) });
   else if (m.k === "read" && m.words) { const t0 = performance.now(), { probs } = await FtWeb.readRow(W377.s, ort, W377.P, m.words, W377.meta), r = FtWeb.forms(m.words, probs.diac, W377.meta.labels.diac, W377.meta.calibration_T.diac, m.offers, m.t, m.counts);
-    postMessage({ k: "read", id: m.id, f: r.map(x => x.f), s: r.map(x => FtWeb.dress(x.f).replace(/^\u0628(?=\u0646)/, '\u0628\u0652')), p: r.map(x => x.p), ms: Math.round(performance.now() - t0), d: m.raw ? probs.diac : undefined }); }
+    postMessage({ k: "read", id: m.id, f: r.map(x => x.f), s: r.map(x => FtWeb.dress(x.f).replace(/^\u0628(?=\u0646)/, '\u0628\u0652')), p: r.map(x => x.p), r: probs.role ? probs.role.map(q => FtWeb.best(q, W377.meta.labels.role, W377.meta.calibration_T.role)) : null, ms: Math.round(performance.now() - t0), d: m.raw ? probs.diac : undefined }); }
 } catch (x) { postMessage({ k: "fail", id: m.id, why: String(x && x.message || x) }); } }); };

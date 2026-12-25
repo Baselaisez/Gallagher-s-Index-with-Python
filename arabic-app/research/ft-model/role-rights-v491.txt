@@ -1,0 +1,21 @@
+v491-MOD — who taught the role head of the student s6 and of its teacher seed372 (tools/ml/role_rights.py)
+
+rows of the bundle: 12715, sha256 4639b0c69ead8f49ea8b6aded18d0a665fb1e816c8d08ceafa8130192c83e6af; the bundle's trainer sha256 7769ce61369c2394
+  source           rows  role labels   of them taught   heads the row may teach
+  iarab-hadith      454          591              591   {'end,role,case,diac': 454}
+  iarab-quran       515          756              756   {'end,role,case,diac': 515}
+  owner             289         6054             6054   {'end,role,case,diac': 289}
+  quran-roles      3497        34824                0   {'end,diac': 3497}
+  shelf            7960        91401            91401   {'end,role,case,diac': 7960}
+
+  yes  the rows are those of tools/ml/ft_split.json (sha256, 12715 rows)
+  yes  the teacher's own args.json counts exactly these rows, source by source, and 13293 with the owner's 3 times
+  yes  every «quran-roles» row (3497) teaches the ending and the vowels only
+  yes  role labels of the book in copyright that reach a loss: 0
+  yes  the student's program makes its rows with the same function (ft_distill.py: F.make_samples)
+  yes  the student's windows: 163294 = the teacher's 13294 + 150000 of bare letters without any label
+  yes  its teacher is that run (seed372), its sources «ship»
+
+What the role head did learn from: 98,802 role labels — the stories' own analysis, the owner's gold, and classical books in the public domain (d. 338–911 H).
+What the book in copyright did do: the DEV sūras' labels were COUNTED against the answers — to choose the step that is kept, the temperature of the head, and here the limit .9. No label of it was ever a target.
+RESULT: the office may be shown.
