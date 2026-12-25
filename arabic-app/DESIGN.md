@@ -50,23 +50,35 @@ it looks right.
 `--s5`+ between sections. If you want something between two steps, you want
 one of the two steps.
 
-### Type — ratio ≈ 1.2
+### Type — ratio ≈ 1.2 (new scale, v491-GOR: the owner found the type too small)
 
 ```
---t-xs .72   --t-sm .82   --t-md .94   --t-lg 1.1   --t-xl 1.35   --t-2xl 1.7   (rem)
+              phone (to 999 px)            wide (from 1000 px)
+--t-xs        .8125rem  13 px              .875rem   14 px     labels, counts
+--t-sm        .875rem   14                 .9375rem  15        second lines, chips
+--t-md        1rem      16                 1.0625rem 17        body, buttons
+--t-lg        1.125rem  18                 1.1875rem 19        headings of a row or a sheet
+--t-xl        1.3125rem 21                 1.5rem    24        a story's name in the window
+--t-2xl       1.75rem   28                 2.125rem  34        the page's title
+--ar-sm 1.25rem   --ar-md 1.5rem   --ar-lg 1.875rem            vowelled Arabic: 20 · 24 · 30 px
 --lh-tight 1.25   --lh-body 1.6   --track-caps .1em
 ```
 
-`--t-xs` is the smallest size of the interface (v491-DSA). Below it stand only the meaning under a word in
-«Medium» (`.w-gl`, .68rem, because a longer line of meanings breaks the Arabic line), a mark that is not
-text, and the figures inside a drawing. In the high-contrast mode `--t-xs` is .8rem and `--t-sm` .88rem, so
-write the token, never its value.
+Two floors, read from the drawn page by the check «v491-GOR sizes»: **no interface text under 13 px, no
+vowelled Arabic under 20 px**, the meaning under a word in «Medium» included. Only an ornament and the
+figures inside a drawing stand below. In the high-contrast mode `--t-xs` is .875rem and `--t-sm` .9375rem.
+Write the token, never its value.
 
-Arabic is **not** on this scale. It rides `--ar-font` at sizes chosen per
-surface, because naskh at 0.94rem is unreadable while Latin at 0.94rem is
-comfortable — a shared scale across scripts would be a false economy. Arabic
-display sizes in this app run 1.05rem (an inline rule) to 1.7rem (a headline
-form) and always carry `direction: rtl`.
+«Text size» (`Size491`, Settings and the Aa sheet) sets the root to 100, 112.5 or 125 %, and everything
+follows because every size is in rem: never write a font size in px, and look at a new screen at 320 px
+with «very large» before calling it done.
+
+Arabic is **not** on the Latin scale. Vowelled Arabic takes `--ar-sm` or more, because the marks close up
+below 20 px. It always carries `direction: rtl`.
+
+**The page's title** («Library», «Kütüphane») stands in `--ui-font`, 700. `--body-font` begins with
+Charter and Georgia, which many devices lack, and fell back to a plain serif there. A story's own title
+keeps its face.
 
 **The Arabic face (v491-DSA)** is Noto Naskh Arabic, 400 and 700, shipped with the app: before, each
 device drew its own. `FACE` in `tools/ar_font.py` is the one place that names it; the build writes the
@@ -132,6 +144,18 @@ The reading column. Long enough to carry a matn line without breaking it in
 an ugly place, short enough that the eye finds the next line without hunting.
 Applied to `#story` only when it is NOT holding library cards — the shelf
 wants the full width, the text does not.
+
+From 861 px the story stands on a desk (v491-GOR): `--measure` is 44rem, the painting 62rem wide, and ONE
+row of controls above them. What does not fit that row is in the Aa sheet or the navigation at the top.
+
+### Library (v491-GOR)
+
+The shop window first: a painting, the story's name, one vowelled line whose words answer a tap, one
+button. Then what the reader has begun, then a row for each level. Rows run to the edge of the screen and
+the last card is always cut off, which says that there is more. The window shows only stories that have a
+painting, and never one of the Qurʾān, ḥadīth or creed. A card's picture is the painting where there is
+one, else the drawing, which stands on its own ground colour (`#F4E8CC` in the window). The paintings
+arrive after the page answers a tap; until then, and in the one-file reader, the drawing stands there.
 
 ### Touch
 

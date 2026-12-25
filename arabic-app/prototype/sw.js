@@ -89,7 +89,7 @@ const NARR = 'qissa-narration';
 // (v377-ML) model/: the page fetches these itself (Files377 in reader.html: after the shelf, or when the learner asks; never on data-saver) and keeps them
 // here; a version bump leaves them, and the worker only hands out what is kept — it stores nothing of its own accord.
 const MODEL = 'qissa-model';
-const PICS = 'qissa-pictures', PICS_MAX = 80, PICTURE = /\/pictures\/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$/;
+const PICS = 'qissa-pictures', PICS_MAX = 140, PICTURE = /\/pictures\/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$/;
 const ASSETS = [
   './reader.html',
   './manifest.webmanifest',
