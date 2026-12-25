@@ -23104,7 +23104,7 @@ function qawaidLedgerHtml(rows, lang, V){
     if (x.out.normalize("NFC") === (c.w || "").normalize("NFC")) return "";
     return `<span class="qw-fix" lang="ar" dir="rtl"><small>${ui().qawaidFix}</small> ${E(Imla377.out(x))}</span>`; };
   const rows2 = a.checks.map(c => {
-    const R = QawaidEngine.RULES[c.rule] || { ar: c.rule, en: c.rule, tr: c.rule };
+    const R = QawaidEngine.RULES[c.rule] || Tutarli492.RULES[c.rule] || { ar: c.rule, en: c.rule, tr: c.rule };
     return `<li class="qw-row ${c.ok ? "ok" : "bad"}">
       <span class="qw-mark" aria-hidden="true">${c.ok ? "✓" : "✗"}</span>
       <span class="qw-w" lang="ar" dir="rtl">${E(c.w)} <small>#${c.i + 1}</small></span>
@@ -65043,7 +65043,7 @@ class Tutarli492 {
   static roleOf(e, V, rows){ const inna = () => /^[وف]?[لبك]?(?:ان|لكن|لعل|ليت|كان$)/.test(this.flat(rows[e.from].w)) && V[e.from].cls !== "verb"; return { jarr: "majrur", idafa: "mudafIlayh", fail: "fail", maful: "maful", nida: "munada", lajins: "ismInna", atf: "atf", khabar: "khabar", ism: inna() ? "ismInna" : "ismKana" }[e.kind] || null; }
   static edges(rows, E, V){ const out = [], seen = new Set(); for (const e of E) { const r = this.roleOf(e, V, rows), v = V[e.to]; let kind = e.kind;
       if (r) { if (e.kind === "atf" && v.cls !== "noun") { /* a verb joined to a verb */ } else if (v.cls !== "noun" || !v.role) continue;
-        else if (/^(ism|khabar)$/.test(e.kind) && (/Inna$|Kana$/.test(v.role) && /Inna$/.test(v.role) === (V[e.from].cls === "verb") || v.role === "khabar" && V[e.from].cls === "verb")) continue;   /* «كَانَ يَعْلَمُ أَنَّ الْأَمَانَةَ قَلِيلَةٌ»: the ism and the khabar are those of «أَنَّ», no arrow from «كَانَ» */
+        else if (/^(ism|khabar)$/.test(e.kind) && (/Inna$|Kana$/.test(v.role) && /Inna$/.test(v.role) === (V[e.from].cls === "verb") || v.role === "khabar" && V[e.from].cls === "verb" || v.role === "khabarKana" && V[e.from].cls !== "verb")) continue;   /* «كَانَ يَعْلَمُ أَنَّ الْأَمَانَةَ قَلِيلَةٌ»: the ism and the khabar are those of «أَنَّ», no arrow from «كَانَ» */
         else if (this.kin(r) !== this.kin(v.role)) { if (!/^(fail|maful|khabar|ism)$/.test(e.kind) || !this.KIND[v.role] || V[e.from].cls !== "verb" && !/^khabar|^ism/.test(v.role) || V[e.from].cls === "verb" && /Inna$/.test(v.role)) continue; kind = this.KIND[v.role]; } }
       const key = kind === e.kind && !r ? e.from + ">" + e.to + kind : "r" + e.to + kind; if (seen.has(key)) continue; seen.add(key); out.push(kind === e.kind ? e : { ...e, kind }); } return out; }
   /* the rows of the ledger; a rule is said of a word only in the office its card gives it */
@@ -65054,7 +65054,7 @@ class Tutarli492 {
       const key = rule + c.i; if (seen.has(key)) continue; seen.add(key); out.push(rule === c.rule ? c : { ...c, rule }); } return out; }
 }
 Object.assign(Shajara.LBL, { naib: { ar: "نَائِبُ فَاعِلِهِ", en: "the doer's deputy", tr: "nâib-i fâili" }, zarf: { ar: "ظَرْفُهُ", en: "its time or place", tr: "zarfı" }, hal: { ar: "حَالٌ", en: "the state", tr: "hâl" }, mutlaq: { ar: "مَفْعُولُهُ الْمُطْلَقُ", en: "its own maṣdar", tr: "mef'ûl-i mutlak" }, lah: { ar: "مَفْعُولٌ لِأَجْلِهِ", en: "its reason", tr: "mef'ûlün lieclih" }, maah: { ar: "مَفْعُولٌ مَعَهُ", en: "in company with", tr: "mef'ûlün maah" }, tamyiz: { ar: "تَمْيِيزُهُ", en: "its specification", tr: "temyizi" } });
-Object.assign(QawaidEngine.RULES, { naib: { note: "naib-al-fail", ar: "نَائِبُ الْفَاعِلِ مَرْفُوعٌ", en: "the deputy of the doer is marfūʿ", tr: "nâib-i fâil merfûdur" }, zarf: { ar: "الظَّرْفُ مَنْصُوبٌ", en: "the ẓarf (time or place) is manṣūb", tr: "zarf (zaman, mekân) mansubdur" }, hal: { note: "hal", ar: "الْحَالُ مَنْصُوبٌ", en: "the ḥāl is manṣūb", tr: "hâl mansubdur" } });
+Tutarli492.RULES = { naib: { note: "naib-al-fail", ar: "نَائِبُ الْفَاعِلِ مَرْفُوعٌ", en: "the deputy of the doer is marfūʿ", tr: "nâib-i fâil merfûdur" }, zarf: { ar: "الظَّرْفُ مَنْصُوبٌ", en: "the ẓarf (time or place) is manṣūb", tr: "zarf (zaman, mekân) mansubdur" }, hal: { note: "hal", ar: "الْحَالُ مَنْصُوبٌ", en: "the ḥāl is manṣūb", tr: "hâl mansubdur" } };
 /* Vekil492: some very common words are read as something else, because their letters are also another word's: «أَخِي» (my brother, or the yāʾ of jarr of the five nouns),
    «جَارَهُ» (his neighbour, or «he wronged him»), «عَلِيًّا», «عَادَ», «فهم» at the head of a sentence. Where the sentence settles which word it is, the engines read
    the sentence with a stand-in that has no double (صَدِيقِي, كِتَابَهُ, زَيْدًا, رَجَعَ), and every word gets its own letters back. Where it does not, nothing is touched. */
@@ -65074,7 +65074,7 @@ class Vekil492 {
     if (m[3] === "\u0652" || /^[وف]?(?:يا|ايا)$/.test(this.f(W[i - 1] || "")) && !nx) return null;
     if (!five) { if (k === "ابني" && (nf === "ادم" || m[3])) return null; if (al && (e === "\u0650" && !/ات$/.test(nf)) && k === "ابني" && this.v(W[i]) && /^[\u0650\u064D]$/.test(this.end(W[i - 1] || ""))) return null; }
     else if (nx) { const gov = /[بلك]/.test(m[1]) || this.JARR.test(this.f(W[i - 1] || "").replace(/ي$/, "ى")) || /^[\u064E\u064F\u0650]$/.test(this.end(W[i - 1] || "")) && !/^(?:ا|ي|ت|ن)?\S*$/.test("");
-      if (/^(?:بن|ابن)$/.test(nf)) return null; const part = this.PART.test(nf) || /^(?:[وف]?(?:بال|لل|كال)|[وف]ال)/.test(nf);
+      if (/^(?:بن|ابن)$/.test(nf) || nf && /^[وف]?[بلك]?(?:ا?بن|ا?بنت|ابنه|بني|بنو|ا[بخ][ويا]|ام|ال)$/.test(this.f(W[i - 1] || "")) && !this.PART.test(nf)) return null; const part = this.PART.test(nf) || /^(?:[وف]?(?:بال|لل|كال)|[وف]ال)/.test(nf);
       if (!part) { if (/[\u064C\u064B]/.test(e) || al && /[\u064E\u064F]/.test(e)) { /* a written rafʿ or naṣb refuses the seat */ } else if (e === "\u0650" || e === "\u064D") return null; else if (!al && this.name(nx)) return null; else if (gov) return null; } }
     const fem = k === "امي", v = this.v(W[i]), sd = this.STAND[Math.min(no, 2)]; return { i, kin: k, to: m[1] + (fem ? (v ? "صَدِيقَتِي" : "صديقتي") : v ? sd[0] : sd[1]) + m[3] + m[4], re: fem ? /صَ?دِ?يقَ?تِ?ي/g : sd[2], w: { "ابي": "أَبِي", "اخي": "أَخِي", "ابني": "ابْنِي", "امي": "أُمِّي" }[k], lem: { "ابي": "أَب", "اخي": "أَخ", "ابني": "ابْن", "امي": "أُمّ" }[k], enc: "ي" }; }
   static noun(b){ try { const e = RootFinder.nounIndex().get(b), L = e ? [e].concat(e.alts || []) : []; return L.find(x => x && /^noun/.test(x.pos || "") && !x.verbal && this.n(x.lemma).replace(/[^ء-ي]/g, "") === b) || null; } catch (e) { return null; } }
@@ -65170,7 +65170,7 @@ const Zabt492 = {
     for (let i = 0; i < W.length; i++) { const x = v.words[i]; if (x.ok === false || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc) continue; const m = W[i].match(/^(.*[ء-ي])([\u064B-\u0650])(\u0651?)(ا?)$/); if (!m) continue; let y = null, z = null;
       try { const Z = W.slice(); Z[i] = m[1] + m[3] + m[4]; const q = DabtEngine.vowel(Z.join(" "), "endings"); y = q && q.words[i]; if (m[4]) { Z[i] = m[1] + m[3]; const q2 = DabtEngine.vowel(Z.join(" "), "endings"); z = q2 && q2.words[i]; } } catch (e) { y = null; }
       const e = y && y.src !== "none" && y.src !== "kept" ? y.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) : null, K = c => "\u064C\u064F".includes(c) ? 1 : "\u064B\u064E".includes(c) ? 2 : 3;
-      if (!e) { if (x.ok !== true) v.left492.push(x); } else if ((y.rule === "nat" || y.rule === "badal") && /^ال/.test(S0(W[i])) && takes(i)) { x.ok = null; v.left492.push(x); } else if (K(e[1]) === K(m[2])) { /* «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right */
+      if (!e) { if (x.ok !== true) v.left492.push(x); } else if ((y.rule === "nat" || y.rule === "badal") && /^ال/.test(S0(W[i])) && K(m[2]) < 3 && takes(i)) { if (K(m[2]) === 2) x.ok = true; else { x.ok = null; v.left492.push(x); } } else if (K(e[1]) === K(m[2])) { /* «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right */
         const alt = z && z.src !== "none" && z.src !== "kept" ? (z.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) || [])[1] : null;
         if (alt && K(alt) !== 2) { x.ok = null; v.left492.push(x); } else x.ok = true; } else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
       else { x.ok = false; x.out = y.out; x.src = y.src; x.rule = y.rule; x.k = y.k; }
@@ -65210,7 +65210,7 @@ const Sade492 = {
 .sd-line { font-family: var(--ui-font); font-size: var(--t-md); line-height: var(--lh-body); margin: var(--s3) 0; } .sd-line [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); }
 .sd-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: var(--s2) var(--s4); border: 1px solid var(--accent); border-radius: var(--r-full); background: transparent; color: var(--accent); font: 600 var(--t-md)/1.3 var(--ui-font); cursor: pointer; }
 .sd-h { font: 600 var(--t-xl)/1.3 var(--ui-font); margin: 0 0 var(--s3); outline: none; }
-.sd-say { font: 600 var(--t-md)/1.5 var(--ui-font); color: var(--ink); border-inline-start: 3px solid var(--danger); padding-inline-start: var(--s3); margin: var(--s2) 0; } .sd-say bdi { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; }
+.sd-say { font: 600 var(--t-md)/1.5 var(--ui-font); color: var(--ink); border-inline-start: 3px solid var(--danger); padding-inline-start: var(--s3); margin: var(--s2) 0; } .sd-say bdi, .part492 [lang="ar"] { font-family: var(--ar-font); font-size: var(--ar-sm); font-weight: 400; }
 .sd-bar { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
 .sd-keep { display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); cursor: pointer; background: none; border: 0; padding: 0; text-align: start; } .sd-keep i { flex: none; inline-size: 22px; block-size: 22px; border: 2px solid var(--ink-soft); border-radius: 6px; display: grid; place-items: center; } .sd-keep[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); } .sd-keep[aria-pressed="true"] i::after { content: ""; inline-size: 6px; block-size: 11px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 .sd-fold { margin: var(--s3) 0; border-top: 1px solid var(--line); } .sd-fold > summary { display: flex; align-items: center; min-block-size: 44px; cursor: pointer; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--accent); }
