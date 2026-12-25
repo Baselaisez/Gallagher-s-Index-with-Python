@@ -2861,3 +2861,27 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - The owner, ~21:28 UTC: «You can stop at 06.00 morning İstanbul time. If tasks will be finished until that time its fine». So: work ends at 03:00 UTC on 25 Dec. From the 02:22 trace on, start nothing new: commit what stands, push only what is green, stop my own running agents, write the state and the open list, tell him in Turkish. Ultracode was switched off at the same time: no NEW workflow without his word; the three running ones go on.
 
 **Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.
+## 2026-12-25 00:28 UTC — v490: the launch test found the first screen's code over its budget; the whole suite on the merged tree
+
+**Running**
+- The whole suite (without the speed pass) on v490 as it will be pushed: branch tmp/v490, 7d88f343 (scratch `int377/v490/runG.sh`, logs `logsG`), with the shelf shared between checks, so it also gives the comparison owed since task 6.
+- `tools/split_measure.js` on v490: which code the door and the first story really run.
+- v491 wave 1 (`w3flvddxi`): spd491 544b03de (6 commits), dsa491 c7744632 (3), sta491 9f6a8456 (8), mod491 e16d0fa3 (4), eng491 f580d459 (2, a third part written, not committed); they wait for places on the machine.
+- Plan of the live faults and the new look (`wvtmiyyoz`, scratch `live491`): two of three drawings under way or done (`skf`, `vitrin`). Plan of Dersler and Qissa Ustadh (`wu8tt0cjo`, scratch `r492`): three designs written, the judge next.
+
+**Landed on tmp/v490 since the last entry** (not pushed): 7a0f563e the stamp qissa-v490 and the notes, 7d88f343 this trace merged in. Release gates without the suite: all green; inventory: nothing lost; Harekele page: 1,769 words, 0 forms differ.
+
+**Speed, measured instead of excused.** The same three checks on v490 and v489 in turn, twice, the machine to themselves:
+- v343 (root lab): each version failed once and passed once. v362 (the jump, budget 65 ms): both versions failed both times (v490 87 and 69 ms, v489 83 and 67), ratio to the base 0.86–1.02. These two are this machine.
+- v367 (typed sentence): v489 passed twice; v490 passed once and failed once (1473 ms against a ceiling of 1430, ratio 1.16, limit 1.5). The threefold decision is gone; v490 stands nearer its ceiling than v489.
+
+**Failed**
+- Launch test of the v490 bundle: 4 failures.
+  - REAL: the code before the first card grew: core 269 KB (budget 260), all before the first card 481 KB (480); v489 had 233 and 444. The classes of v490 are not in the list of late code, and what the list does not know goes into the core. The list is being measured again; the budget stays.
+  - Three about the update v489 → v490 are being checked as faults of the test: it opened the page eight times half a second apart, and the browser looks for a new worker about ten seconds after a start (found by spd491 in the server's log); and it waited for a message that only builds up to v487 need. The test is mended, not yet run again.
+- At 00:24 the main conversation told the owner that all package gates were green while the launch test was still running; corrected to him some minutes later.
+- The first start of this whole suite never ran (a stuck preparing command, the script was missing) though its task ended with code 0; started again at 00:26.
+
+**The owner:** nothing new since ~21:28 UTC («You can stop at 06.00 morning İstanbul time…»). Wind-down from 02:22, end at 03:00 UTC.
+
+**Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.
