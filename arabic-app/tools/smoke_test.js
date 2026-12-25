@@ -29206,6 +29206,26 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + Object.keys(IDS).length + ' received tales, ' + Object.values(IDS).reduce((s, x) => s + x[1], 0) + ' sentences, ' + tokens + ' tokens; ' + marks + ' quoted mistakes; ' + printed + ' printed vowel marks, 1 changed and named; ' + fresh.size + ' new keys; ' + Object.keys(r.tales).length + ' notes open a tale');
   });
   // <<< v491-STA
+  // >>> v491-UST
+  await check('v491-UST ladder — the «Neden?» ladder names a governor only where the line names one: «بِحَرْفِ الْجَرِّ» gives the jarr letter of the sentence (or «a jarr letter»), never a word «حرف»; «بَعْدَ لَا», «بِحَرَكَةٍ», «بِمَعْنَى» and a sign with a colon name nobody; and no step of levels 1 and 2 goes in a circle («meczûmdur; bu yüzden meczûm»)', async () => {
+    const r = await page.evaluate(() => { const o = { harf: [], bad: [], circ: { en: [], tr: [] }, n: 0, fam: 0 }, S = x => String(x).replace(/<[^>]+>/g, '');
+      const JARR = /^[وف]?(من|إلى|على|عن|في|حتى|منذ|مذ|رب)$/;
+      for (const st of STORIES) for (const ch of st.chapters || []) for (const sen of ch.sentences || []) sen.tokens.forEach((t, ti) => { if (!t.irab || !t.irab.ar) return; const L = Illa346.S(t.irab.ar), said = /^[^،]*مجرور بحرف (الجر|القسم)/.test(L), low = st.level <= 2;
+        if (!said && !low) { const x = Illa346.read(t.irab.ar, t.s.full); if (x && x.named && /^(حرف|عد|عده|حركة|معنى|دل|قي)$|[:؟)]/.test(x.named)) o.bad.push(st.id + ':' + sen.id + ' ' + x.named); return; }
+        const c = Illa346.chain(t, { sen, ti, st }); if (!c) return; const g = c.steps.find(s => s.kind === 'governor'), f = c.steps.find(s => s.kind === 'family'); o.n++;
+        if (c.r && c.r.named && /^(حرف|عد|عده|حركة|معنى|دل|قي)$|[:؟)]/.test(c.r.named)) o.bad.push(st.id + ':' + sen.id + ' ' + c.r.named);
+        if (said) o.harf.push({ at: st.id + ':' + ch.n + ':' + sen.id, w: t.s.full, before: sen.tokens[ti - 1] && sen.tokens[ti - 1].s.full, letter: !!(sen.tokens[ti - 1] && JARR.test(Illa346.S(sen.tokens[ti - 1].s.full))), tr: g ? S(g.tr) : '', en: g ? S(g.en) : '', alone: ((Illa346.chain(null, { line: t.irab.ar, w: t.s.full, auto: true }) || { steps: [] }).steps.find(s => s.kind === 'governor') || {}).tr || '' });
+        if (f) { o.fam++; const m = S(f.tr).match(/bu yüzden (\S+) olmalıdır/), e = S(f.en).match(/so it must be (\S+)/);
+          if (m && new RegExp('(^|\\s)' + m[1] + '(\\s|dur|dır|;)').test(S(f.tr).slice(0, m.index))) o.circ.tr.push(st.id + ':' + sen.id + ' ' + S(f.tr)); if (e && new RegExp('(^|[\\s(])' + e[1] + '([\\s,;)])').test(S(f.en).slice(0, e.index))) o.circ.en.push(st.id + ':' + sen.id + ' ' + S(f.en)); } });
+      return o; });
+    const J = JSON.stringify, ju = r.harf.filter(x => /^jumal-al-tadrib:/.test(x.at));
+    if (ju.length !== 8 || ju.some(x => !x.letter || !x.tr.includes('«' + x.before + '»') || !x.en.includes('«' + x.before + '»') || x.alone !== 'Onu mecrûr kılan: bir cer harfi.')) throw new Error('the eight lines of jumal-al-tadrib: ' + J(ju));
+    if (r.harf.some(x => /«حَرْفِ?»/.test(x.tr + x.en + x.alone)) || !r.harf.some(x => /^izhar/.test(x.at) && /mahzûf/.test(x.tr) && /dropped/.test(x.en))) throw new Error('«harf» governs again: ' + J(r.harf));
+    if (r.bad.length) throw new Error('a word that is no governor was named: ' + J(r.bad.slice(0, 5)));
+    if (r.circ.tr.length || r.circ.en.length || r.fam < 9000) throw new Error('a step in a circle (' + r.circ.tr.length + ' tr, ' + r.circ.en.length + ' en of ' + r.fam + '): ' + J([r.circ.tr.slice(0, 3), r.circ.en.slice(0, 3)]));
+    console.log('      ' + r.n + ' words; the lines with «بحرف الجر»: ' + r.harf.length + '; ' + r.fam + ' family steps of levels 1 and 2, none in a circle');
+  });
+  // <<< v491-UST
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

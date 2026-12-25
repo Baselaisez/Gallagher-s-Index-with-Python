@@ -5302,6 +5302,10 @@ Object.assign(L.en, {
   illaHead: "Why?", illaAuto: "Automatic", illaBecause: "because:", illaShowAll: "show all", illaEst: "estimated",
   illaRoleT: "{t}: {d}",
   illaFam: "{role} is among the {fam}; so it must be {state}.",
+  illaFamHarf: "A noun that comes after a jarr letter is among the {fam}; so it must be {state}.",   /* (v491-UST) */
+  illaFamVerb: { raf: "A muḍāriʿ that no particle of naṣb or jazm governs is among the {fam}; so it must be {state}.", nasb: "A muḍāriʿ that a naṣb particle governs is among the {fam}; so it must be {state}.",
+    jazm: "After a jazm particle the muḍāriʿ becomes {state}.", jazmX: "When something that gives jazm governs it, the muḍāriʿ becomes {state}." },
+  illaGovHarf: "What makes it {v}: a jarr letter.", illaGovHarfH: "What makes it {v}: a jarr letter that is dropped from the sentence.",
   illaFamTabi: "{role} is a follower: it takes the case of the word it follows, {h} — here {state}.",
   illaFamTabiN: "{role} is a follower: it takes the case of the word it follows — here {state}.",
   illaGovAmil: "What makes it {v}: {g} ({kind}).", illaGovNamed: "What makes it {v}: {g}, as the line names it.",
@@ -5332,6 +5336,10 @@ Object.assign(L.tr, {
   illaHead: "Neden?", illaAuto: "Otomatik", illaBecause: "çünkü", illaShowAll: "tamamını göster", illaEst: "takdirî",
   illaRoleT: "{t}: {d}",
   illaFam: "{role} {fam}; bu yüzden {state} olmalıdır.",
+  illaFamHarf: "Cer harfinden sonra gelen isim {fam}; bu yüzden {state} olmalıdır.",   /* (v491-UST) */
+  illaFamVerb: { raf: "Hiçbir nasb ya da cezm harfinin etkilemediği muzâri {fam}; bu yüzden {state} olmalıdır.", nasb: "Bir nasb harfinin etkilediği muzâri {fam}; bu yüzden {state} olmalıdır.",
+    jazm: "Cezm harfinden sonra muzâri {state} olur.", jazmX: "Onu cezmeden bir âmil varsa muzâri {state} olur." },
+  illaGovHarf: "Onu {v} kılan: bir cer harfi.", illaGovHarfH: "Onu {v} kılan: cümleden düşürülmüş (mahzûf) bir cer harfi.",
   illaFamTabi: "{role} bir tâbi'dir: metbûu {h} hangi i'rabdaysa o da odur — burada {state}.",
   illaFamTabiN: "{role} bir tâbi'dir: metbûu hangi i'rabdaysa o da odur — burada {state}.",
   illaGovAmil: "Onu {v} kılan: {g} ({kind}).", illaGovNamed: "Onu {v} kılan: {g} — satır böyle söylüyor.",
@@ -23709,8 +23717,13 @@ const Illa346 = {
     const b = o.match(/مبني(?:ة)? على ([^،.]{1,24}?)(?=\s(?:في|لا|لاتصاله|لأنه)|[،.]|$)/); if (Naw357.BUILT.test(o)) { out.built = true; out.builtOn = b ? "مبني على " + b[1].trim() : ""; }   // (v357-N) «مَبْنِيٌّ لِلْمَجْهُولِ» is the passive, not the building
     if (/لا محل له/.test(o)) out.noPlace = true;
     // a governor the line names: «مَجْرُورٌ بِـ«فِي»», «مَنْصُوبٌ بِأَنْ», «مَجْزُومٌ بِلَمْ»
-    const SIGNW = /^(ال)?(ضمة|فتحة|كسرة|سكون|واو|ألف|ياء|حذف|ثبوت|عامله|ه|ها|التبعية|الإضافة|الابتداء|العطف)$/;
-    const nm = o.match(/(?:مرفوع|منصوب|مجرور|مجزوم)\s+بـ?«?([^\s»،.]+)»?/); if (nm && !SIGNW.test(nm[1]) && !SIGNW.test(nm[1].replace(/^ال/, ""))) out.named = nm[1];
+    /* (v491-UST) «بِحَرْفِ الْجَرِّ» names the KIND of the governor, not a word «حرف»; «بَعْدَ لَا النَّافِيَةِ»، «بَقِيَ» do not begin with the letter بِ; «بِحَرَكَةٍ مُقَدَّرَةٍ»، «بِالنُّونِ» are signs;
+       «بِمَعْنَى» is a gloss; «الضَّمَّةِ:» has a colon. The governor's written form is the one that stands after the case word (namedW), not the first letters like it («عْنَ» of «بِمَعْنَى») */
+    const SIGNW = /^(ال)?(ضمة|فتحة|كسرة|سكون|واو|ألف|ياء|نون|حركة|حذف|ثبوت|عامله|ه|ها|التبعية|الإضافة|إضافة|إضافتها|الابتداء|العطف|معنى)$/;
+    const nm = o.match(/(?:مرفوع|منصوب|مجرور|مجزوم)\s+بـ?«?([^\s»،.:؟)]+)»?/), nf = nm && this.frag(orig, nm[0]), nq = nf && (nf.normalize("NFD").match(/\sب([\u064B-\u065F]*)(ـ?)(«?)/) || []);
+    if (nq && nq[1] && !/\u0650/.test(nq[1])) { /* بَعْدَ، بَقِيَ، بَدَلٌ: no preposition */ }
+    else if (nm && /^حرف$/.test(nm[1])) out.harf = /^\s*(?:ال)?[ء-ي]*\s*(?:ال)?محذوف/.test(o.slice(nm.index + nm[0].length)) ? "hidden" : "said";
+    else if (nm && !SIGNW.test(nm[1]) && !SIGNW.test(nm[1].replace(/^ال/, ""))) { out.named = nm[1]; if (nf) out.namedW = nf.replace(/^\S+\s+ب[\u064B-\u065F]*ـ?«?/, "").replace(/[»:؟)]+$/, ""); }
     if (!out.named && o.includes("في محل جر")) { const n2 = o.match(/في محل جر\s+بـ?«?(من|في|إلى|على|عن|حتى|مذ|منذ|رب)»?(?=\s|[،.]|$)/); if (n2) out.named = n2[1]; }   // (v357-N)
     if (/مجرور (به|بها)(\s|$|[،.])/.test(o) && procl) out.self = true;
     const th = o.match(/(?:نعت|معطوف|بدل|توكيد|تأكيد)\s+(?:على|من|ل|لـ)?\s?«([^»]+)»/); if (th) out.head = th[1];
@@ -23767,13 +23780,14 @@ const Illa346 = {
     const kase = r.kase || (pl && pl.k) || undefined, fam = R ? this.famOf(R) : (r.verb === "mudari" && kase && this.VERB_FAM[kase] ? { k: this.KASE_FAM[kase], src: this.VERB_FAM[kase] } : null);
     if (who && kase && fam) {
       const fk = typeof fam === "string" ? fam : fam.k, src = typeof fam === "string" ? this.FAM[fam].note : fam.src;
+      const fT = (u, l, k) => (V && u.illaFamVerb[k === "jazm" && !/^(لم|لما|لا|لام)$/.test(r.named || "") ? "jazmX" : k] || (R && R.id === "majrur" ? u.illaFamHarf : u.illaFam)).replace("{role}", who[l].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[k]);   // (v491-UST) no step says «majzūm, so it must be majzūm»
       if (fk === "tabai") add("family", both((u, l) => (r.head ? u.illaFamTabi : u.illaFamTabiN).replace("{role}", who[l].t).replace("{h}", this.B(r.head)).replace("{state}", u.illaState[kase])),
         { ar: this.famAr("tabai"), en: U.en.illaFamName.tabai, tr: U.tr.illaFamName.tabai }, this.famAr("tabai"), null);
-      else if (this.FAM[fk] && this.FAM[fk].kase === kase) { add("family", both((u, l) => u.illaFam.replace("{role}", who[l].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[kase])),
+      else if (this.FAM[fk] && this.FAM[fk].kase === kase) { add("family", both((u, l) => fT(u, l, kase)),
         { ar: this.famAr(fk), en: U.en.illaFamName[fk], tr: U.tr.illaFamName[fk] }, this.famAr(fk), null); add.last().st = kase; }
       else if (this.FAM[fk] && r.lm357 === undefined && (r.lm357 = (/مجرور لفظا/.test(r.own) && (r.own.match(/(مرفوع|منصوب) محلا/) || [])[1]) || "") && SignEngine.CASE_WORD[r.lm357] === this.FAM[fk].kase) {
         // (v357-N) «مَجْرُورٌ لَفْظًا مَرْفُوعٌ مَحَلًّا»: the line itself names the place the family requires — the books' lafẓan / maḥallan, not a disagreement
-        const ms = this.FAM[fk].kase; add("family", both((u, l) => u.illaFam.replace("{role}", who[l].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[ms])),
+        const ms = this.FAM[fk].kase; add("family", both((u, l) => fT(u, l, ms)),
         { ar: this.famAr(fk), en: U.en.illaFamName[fk], tr: U.tr.illaFamName[fk] }, this.famAr(fk), null); const s = add.last(); s.st = ms; s.mahall = true; }
       else r.famConflict = fk;
       if (R) Ilal348.tag(steps, "family", Ilal348.forRole(R.id, (add.last() && add.last().st) || kase));   // (v348-F) one book reason for «family → state»
@@ -23840,7 +23854,9 @@ const Illa346 = {
   },
   governor(r, tok, ctx, k){
     const kase = k || r.kase;
-    if (r.named) return { t: "illaGovNamed", w: this.frag(r.orig, r.named) || r.named };
+    if (r.named) return { t: "illaGovNamed", w: r.namedW || this.frag(r.orig, r.named) || r.named };
+    if (r.harf) { const s = r.harf === "said" && ctx.sen && Number.isInteger(ctx.ti) ? ctx.sen.tokens[ctx.ti - 1] : null;   // (v491-UST) «مَجْرُورٌ بِحَرْفِ الْجَرِّ»: the letter is read from the sentence, or not named
+      return s && /^[وف]?(من|إلى|على|عن|في|حتى|منذ|مذ|رب)$/.test(this.S(s.s.full)) ? { t: "illaGovAmil", w: s.s.full, kind: GovView.KIND.amil } : { t: r.harf === "hidden" ? "illaGovHarfH" : "illaGovHarf" }; }
     if (r.self) return { t: "illaGovSelf" };
     if (r.role && r.role.id === "mubtada" && kase === "raf" && !r.mahall) return { t: "illaGovIbtida" };
     if (r.verb === "mudari" && kase === "raf") return { t: "illaGovTajarrud" };
@@ -23907,7 +23923,7 @@ const Illa346 = {
     const bits = []; if (r && r.term) bits.push(r.term[lang]); if (f && f.term) bits.push(f.term[lang]);
     if (N && N.grp === "mabniN") { const nw = s("naw"); if (nw && nw.term) bits.push(nw.term[lang] + ": " + u.nawMabniS); if (b && b.term) bits.push(b.term[lang]); return bits.join(" → "); }   // (v357-N)
     const lmS = ch.steps.find(x => x.kind === "irab" && x.lm); if (lmS) { bits.push(lmS.term[lang]); if (g && g.term) bits.push(g.term[lang]); return bits.join(" → "); }   // (v357-N)
-    if (ch.r && ch.r.kase) bits.push(u.illaState[ch.r.kase]); if (g && g.term) bits.push(g.term[lang]); else if (b) bits.push(b.term[lang]);
+    if (ch.r && ch.r.kase && bits[bits.length - 1] !== u.illaState[ch.r.kase]) bits.push(u.illaState[ch.r.kase]); if (g && g.term) bits.push(g.term[lang]); else if (b) bits.push(b.term[lang]);
     else if (N && N.grp === "part") { const ir = s("irab"); if (ir && ir.term) bits.push(ir.term[lang]); }   // (v357-N)
     if (!bits.length) { const j = s("jumla"); if (j && j.term) bits.push(j.term[lang]); }   // (v357-N) a word whose only reason is its clause's
     return bits.join(" → "); },
@@ -23944,7 +23960,7 @@ const Illa346 = {
     for (const R of rs) { const f = this.famOf(R), fk = f ? (typeof f === "string" ? f : f.k) : null, kase = fk && this.FAM[fk] ? this.FAM[fk].kase : "";
       const li = [`<li>${u.illaRoleT.replace("{t}", R[lang].t).replace("{d}", R[lang].d)}</li>`];
       if (fk === "tabai") li.push(`<li>${u.illaFamTabiN.replace("{role}", R[lang].t).replace("{state}", u.illaStateAny)} <span class="chip illa-term" lang="ar">${E(this.famAr("tabai"))}</span></li>`);
-      else if (kase) li.push(`<li>${u.illaFam.replace("{role}", R[lang].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[kase])} <span class="chip illa-term" lang="ar">${E(this.famAr(fk))}</span></li>`);
+      else if (kase) li.push(`<li>${(R.id === "majrur" ? u.illaFamHarf : u.illaFam).replace("{role}", R[lang].t).replace("{fam}", u.illaFamIn[fk]).replace("{state}", u.illaState[kase])} <span class="chip illa-term" lang="ar">${E(this.famAr(fk))}</span></li>`);
       const gv = this.GOVS[R.id]; if (gv) li.push(`<li>${u.illaNoteGov.replace("{g}", gv[lang])}</li>`);
       if (kase) { const rows = Object.entries(SignEngine.CLASSES).filter(([k, C]) => C.part === "ism" && C.signs[kase]).map(([k, C]) => { const s = C.signs[kase]; return `<tr><td>${E(L[lang].illaKind[k === "sahih" ? "sahih" : k] || C[lang])}</td><td>${E(this.signName(s[0], lang))}${s[1] === "taqdiri" ? " · " + u.illaEst : ""}</td><td>${s[1] === "taqdiri" ? u.nawTaqdiri : u.nawLafzi}</td></tr>`; }).join("");
         // (v357-N) one compact table: how this role's iʿrāb shows by the kind of word — lafẓī / taqdīrī for the muʿrab, maḥallī for a built word

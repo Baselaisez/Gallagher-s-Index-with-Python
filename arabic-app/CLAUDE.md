@@ -24594,3 +24594,13 @@ the cascade and measures 900 pairs in the four themes, the device's own light an
 
 **Checks**: «v491-DSA font / underlines / contrast». «wave 72» reads the three buttons in place of the toggle, «wave 150» knows `fonts/`, «v374-WEB» the button's new name (no longer «Levels»). «v376-GAM — praise» failed once in a run of 67
 checks on the busy machine (`clear`), then passed twice and in a probe of its own (the height of the sheet and the points beside the close button stood still): counted as a hiccup, not explained.
+
+## v491-UST — the ladder no longer names a governor the line does not name, and the small teacher (2026-12-25)
+
+**0 · «Neden?» mended first (Illa346).** The governor's name was the word after «مجرور بـ», whatever it was. So «مَجْرُورٌ بِحَرْفِ الْجَرِّ» said «Onu mecrûr kılan: حَرْفِ» (9 lines: 8 of jumal-al-tadrib in 4 chapters, 1 of izhar-al-asrar), and the same
+pattern read the بَـ of «بَعْدَ لَا النَّافِيَةِ» as the preposition: «Onu merfû kılan: عْدَ» on **106 lines, 78 of them at levels 1 and 2**, which nobody had reported; «بِحَرَكَةٍ مُقَدَّرَةٍ» (16), «بِمَعْنَى» (6) and signs before a colon the same way.
+- Now the ب must carry a kasra, those words name nobody, and «بِحَرْفِ الْجَرِّ» takes the letter that stands before the word in the sentence; without the sentence it says «bir cer harfi», and a dropped oath letter is called dropped. `r.harf` says so; `r.namedW` is the governor as it is written after the case word
+  («عَنْ» was shown as «عْنَ», found inside «بِمَعْنَى»). `Khatwa378` answers as before (its word `w` beside a governor is right now).
+- **Circles.** At levels 1 and 2 the family step said the same thing twice in 1,575 of 10,029 steps, not in 28: «Harf-i cerle mecrûr mecrûrâttandır; bu yüzden mecrûr …» 1,429 and «Muzâri fiil meczûmdur; bu yüzden meczûm …» 146. The muḍāriʿ's other 1,306 steps drew its family from its own case. The step stays
+  (no floor moved) and names the cause: «Cer harfinden sonra gelen isim …», «Cezm harfinden sonra muzâri …», «Bir nasb harfinin etkilediği muzâri …». After: 0, in both languages (`v491-UST ladder`).
+- For the hoca, lines of the shelf that name a wrong governor: al-usul-al-munifa ch. 1 s7 «بِسْمِ»: «مَجْرُورٌ بِـ«الْعَالِم»». The line was not touched.
