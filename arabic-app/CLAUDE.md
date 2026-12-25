@@ -24541,6 +24541,29 @@ The owner: «Oyunlar atölye opens so slow». Two causes: on a first visit every
   in the duel because its line names the PRONOUN so. (3) At levels 4 and up the quoted words of the grammar books («لَفْظٌ مَحْكِيٌّ»), on which Khatwa378 is silent by design.
   `Sure491` asks Khatwa378's reading of the line: one office, case or sign, and the same as the key. `Pick376.round(items, n, sure)` takes the others last of all; the duel drops a wrong option that the line would bear (`fits`). The floor, Khatwa378 and the pools' counts are as they were.
   **A new game that asks for an office, a case or a sign**: enter its start function in `Quest376.games()` and pass `Sure491.of(id)`, or its misses teach nothing.
+- **A. A tab is a place** (`Page491`, core; late: everything it shows). The deck, Games, Atölye and progress open as `.sheet.show.page491`: the whole window, no library behind, own head; on a desk (861 px up) the five tabs stand on top
+  and the content is at most 72rem. The element is the old one, so the ~190 checks that read `.sheet.show` stand. `syncTabbar` decides (`paint`, `sync`): `NAV_AT` names a place, the class is on. A story's word stays a sheet. **The back key**: one history entry a step
+  (place, then lab or round), written only after a real tap (`navigator.userActivation`), so a check or a link that opens a place leaves no entry; a back goes a lab → the index → the reader; Escape and ✕ leave at once and take their entries back.
+- **B. The hub** (`gamesHub491()`, called by `openGames`; drs491 wraps it). One large card with a painting and one button that starts the round of the reader's own level (the first steps at levels 1–2, else the weakest area); then five rows
+  that move sideways, cards of one size, one plain line each (`G491`: id, sign, title, TR, EN), a letter for a sign, no emoji, no numbers but «Hepsi (n)». **A new game**: a row in `G491`, or the check «v317 — the games hub» names it. `HubLayout` and the four-card fold are gone.
+- **C. The Atölye.** The index is Başlangıç 6 · Sarf 10 · Nahiv 23 · Belâgat 5 (`Lab491`; `LAB_TOOLS.group` still names the SCIENCE and did not move), each tool with one line of purpose in two languages (**a new tool**: a line in `Lab491.D`). In a lab: back, name, search; from 1100 px the list beside it,
+  the input beside the answer where a lab has one of each. A sweep of 44 labs in five themes found 17 kinds of text under 4.5:1, all older than this (1.05 the worst: a white pill in the dark theme; `var(--bg)`, a token that does not exist, twice): 0 now.
+- **D. The end of a round** says «Bildiklerin» and «Yeniden bakılacak» first (`Joy376.learnt491`), then the missed ones; one filled button, the other way is a link.
+- **On a metered line** a card that needs the whole shelf used to promise «it starts by itself», and nothing came: two pieces of work (FST's waiting card, SPD's `thin()`) that had not met. `Hub491.wait`: the card says what is missing, under its row stands Rest491's own offer with the size, scrolled into sight; after the yes the game starts itself.
+- **Where the styles live**: the place's frame in the page's `<style>`, the hub, the end screen and the labs in `Css491` with the late code. All in the page cost the door 3.5 KB gzip.
+
+| the packed site, a phone's width, 8 Mbps, first visit | |
+|---|---|
+| Games, tapped 3 s after the shelf (three visits) | 0.22 / 0.25 / 0.26 s |
+| Games, tapped at the very moment the shelf stands (the late code still on its way) | 2.0–2.1 s |
+| the first question after «Oyna» | 0.03–0.05 s |
+| Atölye 3 s after / a lab after that | 0.04–0.06 / 0.02–0.03 s |
+| core code / all before the first card, gzip | 251.2 / 493.2 KB (the merged base: 251.7 / 492.9) |
+
+**The door is over its limit of 480 KB, and was before this**: the merge of the first wave brought it to 492.9. **The merged page's iʿrāb model was stale** (fitted on 274 stories, the page holds 276): the page trains it in one task of 9–17 s at CPU 4x, which turns «v343 first use», «v341 first Jumla», «v350 a sheet
+paints first» and «v368-ML» red and stops build_site.sh. The refit is the release's step and is not in these commits.
+**Smoke**: three new checks «v491-OYN — a tab is a place / the hub and the index read plainly / a game that waits». Changed openly, because they held the old look: «v317 — the games hub» (was: 51 at once on a desk, four a shelf on a phone; now: 51 in five rows, equal cards, each row's own toggle, and the hub equals the catalogue),
+«v317 — the Atölye index» (the four new groups, every tool once, the old sciences counted from the table), «the workshop rail» (was a scrolling line; now one row on a phone, every tool in the list on a desk, the open one in sight), «the games hub is shelved» (reads the rows). «v376-GAM every answer» moves the pointer away first: the hover's 1 px on the first option was read as a jump.
 
 ## v491-SPD — the GitHub check on eleven machines, an update that sends what changed, a metered line, will the browser keep the data (2026-12-24)
 

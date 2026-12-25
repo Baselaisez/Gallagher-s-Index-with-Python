@@ -1389,3 +1389,12 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A changed form** (steps 4–6) shows the word again with only the changed part in the accent colour («الْ», «ـهُ», «ـتْ») and one sentence under it. An ending is asked as an ending («كِتَابُـ» and a gap), never as a table.
 - **Two ways in, side by side** (`.tc-two` on Today's card, the last screen of the onboarding): «First steps» filled, «Straight to a story» outlined, same height, same line; after a step done today they change places. On a phone the folded card gives the pair a row of its own under the ring and the title (58 px more than one button; only for a level-1 learner who still has steps), and the onboarding keeps it in sight at the foot (`.end-foot376.onb-way379`), because the five looks above it are taller than the screen. No banner.
 - **Under a gap stands the sentence's meaning** (`.easy379`), before the answer and after it.
+
+## v491 — Places: the deck, Games, Atölye, progress (`.page491`)
+
+- **A tab opens a place, a word opens a sheet.** A place fills the window, has its own head and nothing dark behind it; the back key goes one step up. A sheet lies over what you read and is pushed away. Never open a tab's page as a sheet, nor a word as a place.
+- **One large thing first**: a painting, a name, one line, one amber button on the dark band (`.play491`). It starts at once; it never opens another choice. Beside it at most three small rows.
+- **Then rows that move sideways** (`.row491`): a heading, «Hepsi (n)», arrows on a desk; cards of one size, the next one cut at the edge so that the row is seen to go on. Two cards need no row: two short shelves stand side by side.
+- **A card says what you do, in words a beginner has** («Kelimeyi anlamıyla eşleştir»), two lines at most. A sign is an Arabic letter or word, or a drawn icon: no emoji, no counts. What cannot be played yet has a dashed edge and says what to do first.
+- **Inside a tool**: back, name, search in one row; the input beside the answer from 1100 px, above it on a phone.
+- **The end of a round**: the score, what you know, what to look at again, one filled button. The other way is a link.
