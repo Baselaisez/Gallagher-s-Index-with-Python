@@ -24633,6 +24633,6 @@ Taking a history entry back made the browser restore an old scroll position: a r
 The tip was drawn by `openStory` alone and every redraw (size, mode, language) wiped it: `renderOne` draws it now, after the first sentence of the text («v362» was red for it; that check taps a word between its two pictures, so it runs without the line).
 
 **Checks.** New: «v491-ACL — the opening», «v491-ACL — the browser's back key». Rewritten openly for the new welcome: «first run asks the level once», «wave 127», «v351» (the tour starts from the Guide only), «v376-GAM — where do I start», «v379-BEG — the way in», the first
-page of «v374-WEB». Red in the base too, run side by side, and not mended here: «v362 … within budget» (its old page cannot be put together: `page_data.py whole`), «v338», «v341», «v343», «v351-I» (one example), «v368-ML», «v368-Q»; the first i'rab model on the page is fitted on 274 stories and the page holds 276, so the refit chain has to be run at the release.
+page of «v374-WEB». Red in the base too, run side by side, and not mended here: «wave 136», «v362 … within budget» (its old page cannot be put together: `page_data.py whole`), «v338», «v341», «v343», «v351-I» (one example), «v368-ML», «v368-Q»; the first i'rab model on the page is fitted on 274 stories and the page holds 276, so the refit chain has to be run at the release.
 
 **Not done.** Emsile and Binâ in the Atölye search lead to the tools, not to the lessons (the index is being rewritten elsewhere). At 320 px in English the date line runs 12 px under the search button, as before.
