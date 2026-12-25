@@ -54,6 +54,13 @@ jobs:
         run: |
           python -m unittest discover -s qissa_core/tests -t .
 
+      - name: the first Emsile and Binâ sittings against the engine and the tales (content/lessons491.json)
+        working-directory: arabic-app
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python tools/lessons491.py --check
+
       - name: ft tools unit tests (tools/ml/tests — no torch; the web tokenizer against Python's)
         working-directory: arabic-app
         env:

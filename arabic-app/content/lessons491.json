@@ -1,0 +1,290 @@
+{
+ "v": 1,
+ "review": "pending-scholarly-review",
+ "note": "Our own sittings and our own words (v491-EMB): the ORDER of the rows and their names follow our notes content/grammar/emsile-00 to -07 and -18. Nothing here is the text of the Emsile or of the Binâ. Every sentence is a reference {st, ch, sen, from, to} (token places, both ends in); every verb form is {root, bab, cell} with `s`, the form as it is written, and `end` for the tanwin the engine leaves open («un» ٌ, «an» ًا); {p} is one of the small words before or between. tools/lessons491.py --check reads all of it; tests in qissa_core/tests/test_lessons491.py.",
+ "before": ["al-asad-wa-al-far"],
+ "units": [
+  {
+   "id": "emsile",
+   "tr": "Emsile sırasına göre",
+   "en": "In the order of the Emsile",
+   "sittings": [
+    {
+     "id": "e1",
+     "tr": "Üç harf, üç kelime",
+     "en": "Three letters, three words",
+     "min": 4,
+     "tale": {"st": "al-ghurab-wa-jaruh", "ch": 1, "from": "s1", "to": "s8"},
+     "rule": {
+      "tr": "Üç kelimede aynı üç harf var: ن ص ر. Kalıp değişince mânâ değişir: نَصَرَ yardım etti, نَاصِرٌ yardım eden, مَنْصُورٌ yardım edilen.",
+      "en": "Three words share three letters: ن ص ر. The pattern changes the meaning: نَصَرَ he helped, نَاصِرٌ one who helps, مَنْصُورٌ one who is helped.",
+      "ar": [
+       {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "cover": true,
+       "tr": "Aynı kalıp, başka harfler: فَتَحَ açtı, فَاتِحٌ açan, مَفْتُوحٌ açılan. Kapat ve söyle.",
+       "en": "Same patterns, other letters: فَتَحَ he opened, فَاتِحٌ one who opens, مَفْتُوحٌ opened. Cover and say."
+      },
+      {
+       "ar": [
+        {"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"},
+        {"root": "س م ع", "bab": 4, "cell": "fail", "end": "un", "s": "سَامِعٌ"},
+        {"root": "س م ع", "bab": 4, "cell": "maful", "end": "un", "s": "مَسْمُوعٌ"}
+       ],
+       "gap": 2,
+       "tr": "سَمِعَ işitti, سَامِعٌ işiten. İşitilen nasıl denir? Önce söyle, sonra aç.",
+       "en": "سَمِعَ he heard, سَامِعٌ one who hears. How do you say «heard», the thing that is heard? Say it first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım eden»?", "en": "Which one is «one who helps»?"},
+       "want": {"cell": "fail"},
+       "opts": [
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}
+       ],
+       "right": 1,
+       "hint": {"tr": "İlk harften sonra uzun «â» sesini ara.", "en": "Look for the long «ā» after the first letter."},
+       "tell": {"tr": "نَاصِرٌ. İlk harften sonra elif var: işi yapan.", "en": "نَاصِرٌ. An alif follows the first letter: the one who does it."}
+      },
+      {
+       "k": "who",
+       "ask": {"tr": "Bu cümlede مَنْصُورٌ kim?", "en": "Who is مَنْصُورٌ in this sentence?"},
+       "ar": [{"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s5", "from": 0, "to": 2}],
+       "by": "done",
+       "opts": [
+        {"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s5", "from": 1, "to": 1, "tr": "karga", "en": "the crow"},
+        {"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s5", "from": 2, "to": 2, "tr": "komşusu", "en": "his neighbour"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Önce yapanı bul. Kalan, yapılan olabilir.", "en": "Find the doer first. The other one may be the one it is done to."},
+       "tell": {"tr": "Komşusu. Karga yardım etti, yardım komşusuna ulaştı.", "en": "His neighbour. The crow helped, and the help reached his neighbour."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "مَفْتُوحٌ ne demek?", "en": "What does مَفْتُوحٌ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}],
+       "opts": [{"tr": "açan", "en": "one who opens", "cell": "fail"}, {"tr": "açılan", "en": "opened", "cell": "maful"}],
+       "right": 1,
+       "hint": {"tr": "Başındaki مَـ sesine ve ortadaki uzun «û» sesine bak.", "en": "Look at the مَـ in front and the long «ū» in the middle."},
+       "tell": {"tr": "Açılan. مَنْصُورٌ ile aynı kalıp: iş ona yapılır.", "en": "Opened. It has the pattern of مَنْصُورٌ: the thing is done to it."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "قَطَعَ kesti demek. Hangisi «kesen»?", "en": "قَطَعَ means he cut. Which one is «one who cuts»?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "want": {"cell": "fail"},
+       "opts": [{"root": "ق ط ع", "bab": 3, "cell": "fail", "end": "un", "s": "قَاطِعٌ"}, {"root": "ق ط ع", "bab": 3, "cell": "maful", "end": "un", "s": "مَقْطُوعٌ"}],
+       "right": 0,
+       "hint": {"tr": "نَاصِرٌ gibi olanı seç.", "en": "Choose the one that sounds like نَاصِرٌ."},
+       "tell": {"tr": "قَاطِعٌ kesen, مَقْطُوعٌ kesilen.", "en": "قَاطِعٌ is one who cuts, مَقْطُوعٌ is what is cut."}
+      },
+      {
+       "k": "who",
+       "ask": {"tr": "Aslan ile Fare’den: ipi kim kesti? İşte o, aslana نَاصِرٌ oldu.", "en": "From The Lion and the Mouse: who cut the rope? That one was نَاصِرٌ to the lion."},
+       "ar": [{"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 0, "to": 2}],
+       "by": "doer",
+       "opts": [
+        {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 1, "to": 1, "tr": "fare", "en": "the mouse"},
+        {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 5, "to": 5, "tr": "aslan", "en": "the lion"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Fiilden hemen sonra gelen kelimeye bak.", "en": "Look at the word right after the verb."},
+       "tell": {"tr": "Fare. İpi o kesti, aslana o yardım etti.", "en": "The mouse. It cut the rope, so it helped the lion."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur: «O yardım eden, şu da yardım edilen.»", "en": "Fill the gap: «He is a helper, and that one is helped.»"},
+       "ar": [{"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s6", "from": 0, "to": 3}],
+       "gap": 1,
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}, {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"}],
+       "right": 1,
+       "hint": {"tr": "Boş yer «yardım eden» demeli.", "en": "The gap must say «one who helps»."},
+       "tell": {"tr": "هُوَ نَاصِرٌ: o, yardım eden.", "en": "هُوَ نَاصِرٌ: he is the one who helps."}
+      }
+     ],
+     "recall": [],
+     "terms": [
+      {"ar": "اسْمُ الْفَاعِلِ", "tr": "ism-i fâil: yapan", "en": "the doer noun (ism al-fāʿil)"},
+      {"ar": "اسْمُ الْمَفْعُولِ", "tr": "ism-i mef’ûl: yapılan", "en": "the done-to noun (ism al-mafʿūl)"}
+     ],
+     "hook": {"tr": "Yarın karga bir ağa düşer. Bu defa kim yardım edecek?", "en": "Tomorrow the crow falls into a net. Who will help this time?"},
+     "say": {"tr": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Sonra her birinin mânâsını söyle.", "en": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Then say what each one means."}
+    },
+    {
+     "id": "e2",
+     "tr": "Beş kelime bir nefeste",
+     "en": "Five words in one breath",
+     "min": 4,
+     "tale": {"st": "al-ghurab-wa-jaruh", "ch": 2, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "İki kelime daha: يَنْصُرُ yardım eder; başına يَـ geldi. نَصْرًا yardım etmek; zamanı da yapanı da söylemez. Beşi hep aynı sırayla okunur.",
+      "en": "Two more words: يَنْصُرُ he helps, with يَـ in front. نَصْرًا helping: no time, no doer. The five always keep one order.",
+      "ar": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"}]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}
+       ],
+       "cover": true,
+       "tr": "Üç kere oku. Sonra kapat ve söyle. فَهُوَ «işte o», وَذَاكَ «şu da» demek; okuyuşun parçasıdır.",
+       "en": "Read it three times. Then cover and say it. فَهُوَ is «so he is», وَذَاكَ «and that one is»."
+      },
+      {
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "gap": 6,
+       "tr": "Aynı sıra, başka harfler. Son kelimeyi önce söyle, sonra aç.",
+       "en": "The same order, other letters. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "who",
+       "ask": {"tr": "Karga serçeyle konuşuyor. Bugün نَاصِرٌ kim?", "en": "The crow speaks to the sparrow. Who is نَاصِرٌ today?"},
+       "ar": [{"st": "al-ghurab-wa-jaruh", "ch": 2, "sen": "s4", "from": 0, "to": 7}],
+       "by": "told",
+       "opts": [
+        {"st": "al-ghurab-wa-jaruh", "ch": 2, "sen": "s4", "from": 1, "to": 1, "tr": "karga", "en": "the crow"},
+        {"st": "al-ghurab-wa-jaruh", "ch": 2, "sen": "s4", "from": 2, "to": 2, "tr": "serçe", "en": "the sparrow"},
+        {"st": "al-ghurab-wa-jaruh", "ch": 1, "sen": "s7", "from": 1, "to": 1, "tr": "kedi", "en": "the cat"}
+       ],
+       "right": 1,
+       "hint": {"tr": "أَنْتَ «sen» demek. Karga kime söylüyor?", "en": "أَنْتَ means «you». To whom does the crow say it?"},
+       "tell": {"tr": "Serçe. Dün yardım edilen oydu; bugün yardım eden o.", "en": "The sparrow. Yesterday it was helped; today it is the helper."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım eder»?", "en": "Which one is «he helps»?"},
+       "want": {"cell": "mudari"},
+       "opts": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}
+       ],
+       "right": 2,
+       "hint": {"tr": "Başında يَـ olanı ara.", "en": "Look for the one with يَـ in front."},
+       "tell": {"tr": "يَنْصُرُ yardım eder. نَصَرَ yardım etti: iş bitmiş.", "en": "يَنْصُرُ he helps. نَصَرَ he helped: it is over."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصْرًا ne demek?", "en": "What does نَصْرًا mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"}],
+       "opts": [
+        {"tr": "yardım etmek", "en": "helping", "cell": "masdar"},
+        {"tr": "yardım etti", "en": "he helped", "cell": "mazi"},
+        {"tr": "yardım eden", "en": "one who helps", "cell": "fail"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Bu kelime kimin yaptığını söylemez.", "en": "This word does not say who does it."},
+       "tell": {
+        "tr": "Yardım etmek. Bu kelime kuralla kurulmaz; her fiilde işitilir ve öğrenilir.",
+        "en": "Helping. This word is not built by rule; you hear it and learn it with each verb."
+       }
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}
+       ],
+       "hint": {"tr": "Önce biten iş, sonra يَـ ile başlayan.", "en": "First the finished act, then the one that starts with يَـ."},
+       "tell": {"tr": "Sıra: geçmiş, şimdi, iş, yapan, yapılan.", "en": "The order: past, present, the act, the doer, the done-to."}
+      },
+      {
+       "k": "fill",
+       "ask": {"tr": "Boş yeri doldur: «açtı, açar, açmak; işte o … , şu da açılan.»", "en": "Fill the gap: «he opened, he opens, opening; so he is … , and that one is opened.»"},
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "masdar", "end": "an", "s": "فَتْحًا"},
+        {"p": "فَهُوَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"p": "وَذَاكَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "gap": 4,
+       "want": {"cell": "fail"},
+       "opts": [
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"}
+       ],
+       "right": 1,
+       "hint": {"tr": "فَهُوَ sözünden sonra yapan gelir.", "en": "After فَهُوَ comes the doer."},
+       "tell": {"tr": "فَاتِحٌ: açan. نَاصِرٌ ile aynı kalıp.", "en": "فَاتِحٌ: one who opens. It has the pattern of نَاصِرٌ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "قَطَعَ kesti demek. Hangisi «kesilen»?", "en": "قَطَعَ means he cut. Which one is «cut», the thing that is cut?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "want": {"cell": "maful"},
+       "opts": [{"root": "ق ط ع", "bab": 3, "cell": "fail", "end": "un", "s": "قَاطِعٌ"}, {"root": "ق ط ع", "bab": 3, "cell": "maful", "end": "un", "s": "مَقْطُوعٌ"}],
+       "right": 1,
+       "hint": {"tr": "مَنْصُورٌ gibi olanı seç.", "en": "Choose the one that sounds like مَنْصُورٌ."},
+       "tell": {"tr": "مَقْطُوعٌ kesilen. قَاطِعٌ kesen.", "en": "مَقْطُوعٌ is what is cut. قَاطِعٌ is one who cuts."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım edilen»?", "en": "Which one is «one who is helped»?"},
+       "want": {"cell": "maful"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"}, {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"}],
+       "right": 0,
+       "hint": {"tr": "Başında مَـ olanı ara.", "en": "Look for the one with مَـ in front."},
+       "tell": {"tr": "مَنْصُورٌ: iş ona yapılır.", "en": "مَنْصُورٌ: the thing is done to him."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "فَاتِحٌ ne demek?", "en": "What does فَاتِحٌ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"}],
+       "opts": [{"tr": "açılan", "en": "opened", "cell": "maful"}, {"tr": "açan", "en": "one who opens", "cell": "fail"}, {"tr": "açtı", "en": "he opened", "cell": "mazi"}],
+       "right": 1,
+       "hint": {"tr": "نَاصِرٌ ile aynı kalıp.", "en": "It has the pattern of نَاصِرٌ."},
+       "tell": {"tr": "Açan.", "en": "One who opens."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْمَاضِي", "tr": "fiil-i mâzî: geçmiş", "en": "the past (al-māḍī)"},
+      {"ar": "الْمُضَارِعُ", "tr": "fiil-i muzâri: şimdi ya da sonra", "en": "the present or future (al-muḍāriʿ)"},
+      {"ar": "الْمَصْدَرُ", "tr": "masdar: işin adı", "en": "the verbal noun (al-maṣdar)"}
+     ],
+     "hook": {"tr": "Yarın bir maymun kilitli bir sandık bulur. Açabilecek mi?", "en": "Tomorrow a monkey finds a locked chest. Can he open it?"},
+     "say": {"tr": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. Bir nefeste.", "en": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. In one breath."}
+    }
+   ]
+  }
+ ]
+}
