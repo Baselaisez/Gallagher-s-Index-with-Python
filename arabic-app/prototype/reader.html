@@ -2857,7 +2857,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .today-card .tc-step.done b { color: var(--ink-soft); }
   .today-card .tc-go { width: 100%; }
   .today-card .tc-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); padding: 0; } .today-card .tc-two.rev > :first-child { order: 1; } .tc-two .btn { min-width: 0; padding-inline: var(--s2); white-space: normal; line-height: 1.25; }   /* (v379-BEG) */
-  .onb-way379 { margin-top: 0; grid-template-columns: 1fr 1fr; } .onb-way379 p { grid-column: 1 / -1; margin: 0; font-size: var(--t-sm); line-height: 1.45; color: var(--ink-soft); } .onb-way379 .btn { min-width: 0; padding-inline: var(--s2); line-height: 1.25; }
   .today-card .tc-done { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
   .today-card .tc-done .goal-ring { width: 40px; height: 40px; }
   .today-card .tc-done .goal-ring > span { width: 30px; height: 30px; color: var(--accent); }
@@ -3017,41 +3016,6 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
      sentence count and prev / stop / next, so the reader's hand never has
      to find the toolbar. The word sheet leads with the meaning in the
      reader's language. */
-  .onb { font-family: var(--ui-font); display: grid; gap: var(--s4); }
-  .onb-head { display: flex; align-items: center; gap: var(--s3); }
-  .onb-dots { flex: 1; display: flex; gap: 6px; }
-  .onb-dots i { flex: 1; height: 5px; border-radius: var(--r-full); background: var(--sf2); transition: background .3s; }
-  .onb-dots i.on { background: var(--accent); }
-  .onb-count { font-size: var(--t-sm); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-  .onb-back { border: 0; background: transparent; color: var(--ink); cursor: pointer; width: var(--tap); height: var(--tap);
-    display: grid; place-items: center; border-radius: 50%; margin-inline-start: calc(-1 * var(--s2)); }
-  .onb-back svg { width: 22px; height: 22px; transform: scaleX(-1); }
-  .onb-back[hidden] { display: none; }
-  .onb-hero { height: 150px; border-radius: var(--radius); background: var(--hero); color: var(--hero-ink); display: grid;
-    place-items: center; position: relative; overflow: hidden; }
-  .onb-hero::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--hero-soft); border-radius: calc(var(--radius) - 6px); }
-  .onb-hero b { font-family: var(--ar-font); font-size: 4rem; line-height: 1.2; color: var(--hero-ac); font-weight: 700; }
-  .onb-hero small { position: absolute; bottom: 16px; font-size: var(--t-xs); letter-spacing: .3em; text-transform: uppercase; opacity: .8; }
-  .onb h3 { font-family: var(--ui-font); font-size: var(--t-2xl); line-height: var(--lh-tight); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-  .onb .onb-sub { font-size: var(--t-md); color: var(--ink-soft); line-height: var(--lh-body); margin: 0; text-wrap: pretty; }
-  .onb-feats { display: grid; gap: var(--s2); }
-  .onb-feats > span { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-md); font-weight: 500; }
-  .onb-feats i { width: 36px; height: 36px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center; flex: none; }
-  .onb-feats i svg { width: 20px; height: 20px; }
-  .onb .level-pick { margin: 0; }
-  .onb-goals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
-  .onb-goal { display: grid; gap: 4px; text-align: start; padding: var(--s4); border: 2px solid var(--line); border-radius: var(--radius);
-    background: var(--panel); color: var(--ink); cursor: pointer; font-family: var(--ui-font); box-shadow: var(--btn-sh2); }
-  .onb-goal b { font-size: var(--t-xl); line-height: 1; }
-  .onb-goal span { font-size: var(--t-xs); color: var(--ink-soft); }
-  .onb-goal .og-n { font-weight: 700; font-size: var(--t-md); color: var(--ink); margin-top: var(--s2); }
-  .onb-goal.on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); box-shadow: var(--btn-sh); }
-  .onb-goal.on span, .onb-goal.on .og-n { color: inherit; }
-  .onb-cta { display: grid; gap: var(--s2); }
-  .onb-cta .btn.primary { width: 100%; min-height: 54px; font-size: var(--t-md); }
-  .onb-cta .btn.primary svg { width: 20px; height: 20px; }
-  .onb-cta .onb-skip { border: 0; background: transparent; color: var(--ink-soft); min-height: var(--tap); cursor: pointer; font-family: var(--ui-font); font-size: var(--t-sm); }
   .player-pill { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 39; width: min(40rem - 2rem, calc(100% - 28px));
     display: flex; align-items: center; gap: var(--s1); padding: 6px; border-radius: var(--r-full); background: var(--panel);
     border: 1px solid var(--line); box-shadow: var(--shadow); font-family: var(--ui-font); }
@@ -3737,10 +3701,8 @@ header.app > .story-sub { text-wrap: balance; }
       field speaks its hint in the interface face, unspaced (the letter spacing is for a typed root); 4) a story's head: the chips and the
       subtitle stand on paper, not on the ornament; 5) 44 px taps on the reading row, the chapters and the language, drawn no larger;
       6) the chapters breathe under the bar and the first sentence stands nearer its chapter. */
-.sheet-inner > .onb:first-child, .sheet-inner > .ws-head:first-child { max-width: none; }
-.onb > .onb-head, .sheet-inner > .ws-head:first-child > .ws-top { max-width: calc(100% - var(--tap) - var(--s2)); }
-.onb[data-step="0"] > .onb-feats { order: 1; }
-.onb[data-step="0"] > .onb-hero { height: calc(var(--s7) * 2); } .onb[data-step="0"] > .onb-hero b { font-size: 2.6rem; } .onb[data-step="0"] > .onb-hero small { display: none; }
+.sheet-inner > .ws-head:first-child { max-width: none; }
+.sheet-inner > .ws-head:first-child > .ws-top { max-width: calc(100% - var(--tap) - var(--s2)); }
 .conj-lab input::placeholder { font-family: var(--ui-font); font-size: var(--t-md); letter-spacing: normal; opacity: .8; }
 body:not(.lib-mode) header.app .chip { background: var(--panel); }
 body:not(.lib-mode) header.app::before { opacity: .22; }
@@ -3948,27 +3910,6 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .rh-st:not(.bare) > img { opacity: 1 !important; } .rh-st:not(.bare) > .rh-mark, .rh-st:not(.bare) > .rh-pl { z-index: 1; }
 .rh-st:not(.bare):not(.here):not(.past)::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--panel) 22%, transparent); pointer-events: none; }
 .rh-st.here:not(.bare) + .rh-st::after { background: linear-gradient(transparent, color-mix(in srgb, var(--panel) 22%, transparent) 80px); }
-/* the opening (first visit, and «watch again»): a lantern is lit, a book opens, the painted road rises out of it. Seven still pictures, moved by transform and opacity only; the markup and the clock are in the small script at the head of the body */
-#op377 { position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: #0d2224; perspective: 900px; transition: opacity .3s ease; cursor: pointer; direction: ltr; -webkit-tap-highlight-color: transparent; }
-#op377.bye { opacity: 0; pointer-events: none; }
-/* the app is ready before the scene has ended: its last picture at once, fading over a page that can already be used */
-#op377.end { pointer-events: none; animation: op-z .5s ease-in .16s both; } #op377.end .o-r { animation: op-q .16s ease-out both; } #op377.end .o-s, #op377.end .o-n { animation: none; opacity: 1; } #op377.end .o-x { display: none; }
-@keyframes op-z { to { opacity: 0; } } @keyframes op-q { from { opacity: 0; transform: translate(-50%, -50%) scale(1); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } } #op377 * { position: absolute; pointer-events: none; } #op377 img { display: block; max-width: none; }
-#op377 .o-t { inset: 60% 0 0; background: linear-gradient(#3b2a1c, #1d1510 70%); } #op377 .o-w { inset: 0 0 40%; background: linear-gradient(#0a1a1c, #14383a); }
-#op377 .o-g { left: 50%; top: 52%; width: 900px; height: 900px; margin: -450px 0 0 -545px; background: radial-gradient(closest-side, rgba(255, 196, 104, .62), rgba(226, 142, 58, .26) 42%, transparent); opacity: 0; }
-#op377 .o-l { left: 50%; top: 64%; width: 132px; height: 228px; margin: -222px 0 0 -160px; } #op377 .o-l img { left: 0; top: 0; width: 132px; } #op377 .o-l .o-f { top: 75.4px; opacity: 0; }
-#op377 .o-b { left: 50%; top: 71%; width: 150px; height: 196px; margin: -98px 0 0 -34px; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-7deg); }
-#op377 .o-b img { left: 0; top: 0; width: 150px; height: 196px; } #op377 .o-c { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; } #op377 .o-c img { backface-visibility: hidden; -webkit-backface-visibility: hidden; } #op377 .o-c .o-k { transform: rotateY(180deg); }
-#op377 .o-r { left: 50%; top: 50%; width: max(150vw, 72vh); aspect-ratio: 585 / 1170; transform: translate(-50%, -50%) translateY(21vh) scale(.08); opacity: 0; } #op377 .o-r img { left: 0; width: 100%; height: 33.4%; } #op377 .o-r img:nth-child(2) { top: 33.3%; } #op377 .o-r img:nth-child(3) { top: 66.6%; }
-#op377 .o-r { -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
-#op377 .o-s { inset: 0; background: radial-gradient(120% 60% at 50% 40%, rgba(9, 26, 28, .66), rgba(9, 26, 28, .12) 70%); opacity: 0; } #op377 .o-n { left: 0; right: 0; top: 29%; text-align: center; color: #fbf1d9; font: 400 5.4rem/1.7 var(--ar-font); opacity: 0; } #op377 .o-n span { position: static; display: block; font: 600 var(--t-lg)/1.4 var(--ui-font); letter-spacing: .3em; padding-inline-start: .3em; }
-#op377 .o-x { right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); color: #f4e8cc; font: 600 var(--t-md)/1 var(--ui-font); padding: .75rem 1.1rem; border: 1px solid rgba(244, 232, 204, .45); border-radius: 999px; background: rgba(9, 26, 28, .45); }
-#op377.go .o-f { animation: op-f .55s ease-out .15s both; } #op377.go .o-g { animation: op-g .7s ease-out .2s both; } #op377.go .o-c { animation: op-c .62s cubic-bezier(.5, .05, .3, 1) .6s both; } #op377.go .o-b { animation: op-b .62s ease-in-out .6s both; }
-#op377.go .o-r { animation: op-r 1.15s cubic-bezier(.3, 0, .15, 1) 1s both; } #op377.go .o-s { animation: op-s .4s ease-out 1.75s both; } #op377.go .o-n { animation: op-n .5s ease-out 1.8s both; }
-@keyframes op-f { 0% { opacity: 0; } 35% { opacity: .8; } 55% { opacity: .5; } 100% { opacity: 1; } } @keyframes op-g { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-@keyframes op-c { from { transform: rotateY(0); } to { transform: rotateY(-179deg); } } @keyframes op-b { from { transform: rotateX(52deg) rotateZ(-7deg); } to { transform: translateX(34px) rotateX(52deg) rotateZ(0); } }
-@keyframes op-r { 0% { opacity: 0; transform: translate(-50%, -50%) translateY(21vh) scale(.08); } 22% { opacity: 1; } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-@keyframes op-s { to { opacity: 1; } } @keyframes op-n { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 /* the cards (v377-ART): the picture gives way under the finger and a light passes over it once; a story in hand carries its bar, a finished one an illuminated frame and a gold seal. transform and opacity only; nothing stands ready on the other cards */
 #story.rows368 .cd368 .cover { transition: transform var(--dur-base) var(--ease); } #story.rows368 .cd368:active .cover, #story.rows368 .cd368.press377 .cover { transform: scale(.955); transition-duration: 80ms; }
 #story.rows368 .cd368.press377 .cover::before { content: ""; position: absolute; z-index: 1; inset: -10% -40%; background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 214, .5) 49%, rgba(255, 244, 214, .12) 56%, transparent 62%); animation: sh377 .46s ease-out both; pointer-events: none; }
@@ -4338,19 +4279,72 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
 /* a phone: the chips under a painted title are one line that moves sideways, so the first sentence stays in the upper half */
 @media (max-width: 860px) { body:not(.lib-mode) header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } body:not(.lib-mode) header.app > .meta-row::-webkit-scrollbar { display: none; } body:not(.lib-mode) header.app > .meta-row > * { flex: none; } }
 /* v491-GOR END */
+/* ==== v491-ACL BEGIN ==== */
+/* the opening: the painted road (--w wide), the lantern at --at of the map's height; everything that moves is transform or opacity */
+#op491 { --w: min(140vw, 1040px); --at: 25vh; --col: 0px; --gr: #0d2224; position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: var(--gr); color: #f6ecd2; font-family: var(--ui-font); transition: opacity .24s ease; }
+#op491.solo { --w: min(140vw, 1040px); --at: 50vh; } #op491.bye { opacity: 0; pointer-events: none; }
+#op491 .o-map { position: absolute; inset: 0 0 0 var(--col); overflow: hidden; }
+#op491 .o-map::before, #op491 .o-map::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: max(0px, calc(50% - var(--w) / 2 + 90px)); background: linear-gradient(90deg, var(--gr) calc(100% - 89px), transparent); } #op491 .o-map::after { left: auto; right: 0; transform: scaleX(-1); }
+#op491 .o-strip { position: absolute; top: 0; left: 50%; width: var(--w); height: calc(var(--w) * 4); margin-left: calc(var(--w) / -2); transform: translateY(min(0px, calc(var(--at) - var(--w) / 3))); }
+#op491 .o-strip > img { position: absolute; left: 0; width: 100%; height: 16.7%; opacity: 0; } #op491 .o-strip > img.in { opacity: 1; }
+#op491 .o-lamp { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translate(calc(var(--w) * .3026), calc(var(--w) / 3)); }
+#op491 .o-lamp img { position: absolute; left: -30px; top: -98px; width: 60px; } #op491 .o-lamp img + img { top: -63.7px; } #op491 .o-lamp i { position: absolute; left: -130px; top: -178px; width: 260px; height: 260px; background: radial-gradient(closest-side, rgba(255, 206, 120, .62), rgba(240, 160, 70, .2) 45%, transparent); }
+#op491 .o-spot, #op491 .o-dark { position: absolute; inset: 0; transition: opacity .9s ease; } #op491 .o-dark { background: var(--gr); } #op491.lit .o-dark { opacity: 0; }
+#op491 .o-spot { background: radial-gradient(circle calc(110px + 24vmin) at calc(50% - var(--w) * .1974) calc(min(var(--w) / 3, var(--at)) - 40px), rgba(8, 24, 26, 0) 22%, rgba(8, 24, 26, .8) 74%, rgba(8, 24, 26, .95)); } #op491.walk .o-spot, #op491.asking .o-spot { opacity: 0; }
+#op491 .o-logo { position: absolute; left: 0; right: 0; top: 56%; display: grid; justify-items: center; text-align: center; transition: opacity .16s ease; } #op491 .o-logo svg { width: 104px; fill: #f6ecd2; } #op491 .o-logo .g { fill: #e0a83e; }
+#op491 .o-logo b { font: 700 2.6rem/1.2 var(--ui-font); } #op491 .o-logo span { font-size: 1.05rem; line-height: 1.5; } #op491:not(.bare).walk .o-logo, #op491:not(.bare).asking .o-logo { opacity: 0; }
+#op491 .o-skip { position: absolute; z-index: 3; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; min-width: 64px; min-height: 44px; padding: 0 1.1rem; border: 1px solid rgba(246, 236, 210, .5); border-radius: 999px; background: rgba(9, 26, 28, .82); color: #f6ecd2; font: 600 var(--t-md)/1 var(--ui-font); cursor: pointer; }
+#op491 .o-sign { position: absolute; left: 50%; display: flex; align-items: center; gap: .5rem; transform: translateX(-50%); padding: .2rem .9rem .2rem .3rem; border-radius: 999px; background: #fffdf7; color: #22303a; font: 600 var(--t-lg)/1.3 var(--ui-font); white-space: nowrap; opacity: 0; box-shadow: 0 3px 12px rgba(8, 24, 26, .35); } #op491 .o-sign.on { opacity: 1; transition: opacity .25s ease; }
+#op491 .o-sign i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #f0dcae; font: 700 var(--t-md)/1 var(--ui-font); } #op491 .o-sign b { font: 400 1.35rem/1.7 var(--ar-font); }
+#op491.bare .o-map { background: radial-gradient(80vmin 60vmin at 50% 18%, rgba(224, 168, 62, .28), transparent), linear-gradient(#17393b, var(--gr) 60%); } #op491.bare .o-strip, #op491.bare .o-spot, #op491.bare .o-dark { display: none; } #op491.bare .o-logo { top: 7%; } #op491.bare .o-logo svg { width: 78px; }
+#op491 .o-ask { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; box-sizing: border-box; max-height: calc(100% - 132px); overflow-y: auto; overscroll-behavior: contain; padding: var(--s4) var(--s5) calc(var(--s4) + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; background: var(--panel); color: var(--ink); transform: translateY(102%); visibility: hidden; }
+#op491.asking .o-ask { transform: none; visibility: visible; transition: transform .36s cubic-bezier(.2, .7, .2, 1) .12s; } #op491.still .o-ask, #op491.still .o-logo, #op491.still .o-dark, #op491.still .o-spot { transition: none !important; }
+.ac491-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: var(--tap); } .ac491-top > b { font: 700 var(--t-xl)/1 var(--ui-font); } .ac491-top .seg > button { min-height: var(--tap); min-width: 3.4rem; font-size: var(--t-md); }
+.ac491-back { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--tap); padding: 0 var(--s3) 0 0; border: 0; background: none; color: var(--accent); font: 600 var(--t-md)/1.2 var(--ui-font); cursor: pointer; } .ac491-back svg { width: 1.1em; height: 1.1em; transform: scaleX(-1); }
+.o-ask h2 { margin: var(--s3) 0 var(--s3); font: 700 var(--t-2xl)/var(--lh-tight) var(--ui-font); outline: none; text-wrap: balance; } .o-ask .ac491-p { margin: 0 0 var(--s3); font-size: var(--t-md); line-height: var(--lh-body); color: var(--ink-soft); }
+.ac491-ways { display: grid; gap: var(--s2); } .ac491-ways > button { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s3); min-height: 60px; padding: var(--s2) var(--s4); border: 2px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font-family: var(--ui-font); text-align: start; cursor: pointer; }
+.ac491-ways b { font-size: 1rem; font-weight: 650; line-height: 1.3; } .ac491-ways small { grid-column: 1; font-size: max(13px, var(--t-sm)); line-height: 1.4; color: var(--ink-soft); } .ac491-ways svg { grid-column: 2; grid-row: 1 / span 2; width: 1.15rem; height: 1.15rem; color: var(--accent); }
+@media (hover: hover) { .ac491-ways > button:hover { border-color: var(--accent); } } .ac491-ways > button:active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); } #op491 h2:focus-visible { outline: none; } #op491:not(.walk):not(.asking) .o-sign { opacity: 0; } #op491 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ac491-quiet { display: block; min-height: var(--tap); margin: var(--s2) auto 0; padding: 0 var(--s4); border: 0; background: none; color: var(--accent); font: 600 var(--t-md)/1.2 var(--ui-font); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.ac491-lv { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin-top: var(--s2); } .ac491-lv button { min-height: 52px; border: 2px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 600 1rem/1.25 var(--ui-font); cursor: pointer; } .ac491-lv small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.ac491-w { margin: var(--s2) 0 0; text-align: center; font: 400 3.4rem/1.75 var(--ar-font); } .ac491-g { margin: 0 0 var(--s2); text-align: center; font-size: var(--t-lg); } .ac491-q { margin: 0 0 var(--s3); text-align: center; font: 700 var(--t-xl)/var(--lh-tight) var(--ui-font); }
+.ac491-pics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); width: 100%; max-width: 24rem; margin: 0 auto; } .ac491-pics button { position: relative; padding: var(--s1); border: 3px solid var(--line); border-radius: var(--r-md); background: var(--panel); cursor: pointer; } .ac491-pics span { display: block; aspect-ratio: 1; border-radius: var(--r-sm); background: #f2e8d0 center / cover; }
+.ac491-pics button.ok { border-color: var(--ok); } .ac491-pics button.no { opacity: .55; cursor: default; } .ac491-pics em { position: absolute; right: -8px; top: -8px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ok); color: var(--accent-ink); } .ac491-pics em svg { width: 20px; height: 20px; }
+.ac491-say { min-height: 3.2em; margin: var(--s3) 0; text-align: center; font-size: 1rem; line-height: 1.6; } .ac491-say [lang=ar] { font: 400 1.45rem/1.5 var(--ar-font); } .ac491-do { display: grid; gap: var(--s2); width: 100%; max-width: 24rem; margin: 0 auto; } .ac491-do .btn { min-height: 52px; font-size: 1rem; } .ac491-do.off { visibility: hidden; }   /* its place is kept: nothing moves when the answer is right */
+@media (min-width: 900px) { #op491:not(.solo) { --col: clamp(430px, 34vw, 540px); --w: min(1040px, 100vw - var(--col)); --at: 46vh; }
+  #op491:not(.solo) .o-logo { right: auto; width: var(--col); top: 50%; transform: translateY(-60%); } #op491 .o-ask { right: auto; top: 0; width: var(--col); max-height: none; padding: var(--s5) var(--s6); border-radius: 0; transform: none; opacity: 0; display: grid; align-content: center; } #op491.asking .o-ask { opacity: 1; transition: opacity .3s ease .16s; } #op491.bare .o-logo { left: var(--col); width: auto; right: 0; } }
+@media (min-width: 900px) and (max-height: 640px) { #op491 .o-ask { align-content: start; } }
+@media (max-height: 620px) and (max-width: 899px) { #op491 .o-ask { max-height: calc(100% - 92px); padding-inline: var(--s4); } .ac491-ways > button { min-height: 52px; padding-block: var(--s1); } .o-ask h2 { margin-block: var(--s2); font-size: var(--t-xl); } .ac491-pics { max-width: 17rem; } }
+@media (max-width: 860px) { #story.rows368 .today-card:not(.x368) #todayHide491 { display: none; } #story.rows368 .today-card.x368 #todayHide491 { grid-column: 1 / -1; } }   /* the folded card keeps its one row */
+#todayHide491 { margin-block: 0; font-size: var(--t-md, 14px); font-weight: 400; color: var(--ink-soft); }
+body.op491on { overflow: hidden; } body.op491on #wait374, body.op491on #toast { z-index: 3100; }
+/* the city of the reader's level, behind the library's head: the first child of header.app, the ground's own colour over it wherever words stand */
+#city491 { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; } body:not(.lib-mode) #city491 { display: none; }
+#city491 img { position: absolute; right: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; opacity: 0; } #city491 img.in { opacity: 1; transition: opacity .5s ease; }
+#city491::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--hero) 6%, color-mix(in srgb, var(--hero) 78%, transparent) 40%, color-mix(in srgb, var(--hero) 30%, transparent) 74%, color-mix(in srgb, var(--hero) 45%, transparent)), linear-gradient(transparent 55%, var(--hero)); }
+@media (min-width: 861px) { #city491 img { left: auto; width: min(100%, 1000px); object-position: 50% 42%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); } }
+@media (prefers-reduced-motion: reduce) { #city491 img.in { transition: none; } }
+/* once after the update: the opening offered to a reader who came before it */
+#see491 { position: fixed; z-index: 40; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); box-sizing: border-box; width: min(100% - 1.5rem, 30rem); display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); box-shadow: 0 8px 28px rgba(8, 24, 26, .28); }
+#see491 img { display: block; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; } #see491 p { margin: 0 0 var(--s1); font: 400 var(--t-md)/1.35 var(--ui-font); } #see491 .btn { min-height: var(--tap); padding-inline: var(--s4); } #see491 .x491 { align-self: start; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font: 400 1.5rem/1 var(--ui-font); cursor: pointer; }
+body:not(.lib-mode) #see491, body.sheet-open347 #see491, body.op491on #see491 { display: none; } @media (min-width: 861px) { #see491 { left: auto; right: 24px; bottom: 24px; transform: none; } }
+/* the one line of the first story ever opened */
+#tip491 { margin: var(--s3) 0; padding: var(--s3) var(--s4); border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); color: var(--ink); font: 600 1rem/1.45 var(--ui-font); } #tip491.gone { visibility: hidden; } body.lib-mode #tip491 { display: none; }
+/* the head's own ground and ink, the values the new library gives it (NOTE-gor-to-all): where gor491 is merged this small block goes out */
+/* ==== v491-ACL END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
-<script id="op377js">/* (v377-ART) the opening: it plays WHILE the app loads (first visit) and goes over to its last picture, fading, the moment the app is ready; a tap or a key ends it; else its own end */
-(function(){ var F = /*OP377[*/["pictures/rihle-1-636d58b8a9.avif", "pictures/rihle-2-8aa7911577.avif", "pictures/rihle-3-bb97d1a888.avif", "pictures/open-lamp-15c515eb3e.avif", "pictures/open-flame-eefa1fbe66.avif", "pictures/open-cover-3fd6d5ce5c.avif", "pictures/open-page-8c0a548751.avif"]/*]OP377*/;
-window.__op377 = function(again){ var c = navigator.connection, D = document, s; if (!F.length || location.protocol === "file:" || window.Capacitor || (c && c.saveData) || matchMedia("(prefers-reduced-motion: reduce)").matches || D.getElementById("op377")) return;
-  try { if (!again && (localStorage.getItem("qissa-welcomed") === "1" || localStorage.getItem("qissa-op377") || location.hash || JSON.parse(localStorage.getItem("qissa-fx376") || "{}").fx === 0)) return; localStorage.setItem("qissa-op377", "1"); s = localStorage.getItem("qissa-lang"); } catch (e) { return; }
-  var i = function(n, k){ return '<img alt="" fetchpriority="low" src="' + F[n] + '"' + (k ? ' class="' + k + '"' : "") + ">"; }, d = D.createElement("div"); d.id = "op377"; d.setAttribute("aria-hidden", "true");
-  d.innerHTML = '<div class="o-w"></div><div class="o-t"></div><div class="o-l">' + i(3) + i(4, "o-f") + '</div><div class="o-b">' + i(6) + '<div class="o-c">' + i(5) + i(6, "o-k") + '</div></div><div class="o-g"></div><div class="o-r">' + i(0) + i(1) + i(2) + '</div><div class="o-s"></div><div class="o-n" lang="ar">قِصَّة<span lang="en">QISSA</span></div><div class="o-x">' + ((s || navigator.language || "").slice(0, 2) === "tr" ? "Geç" : "Skip") + "</div>";
-  var over = 0, key = function(){ bye(); }, bye = function(ready){ if (over) return; over = 1; removeEventListener("keydown", key); var e = ready === 1 && d.classList.contains("go"); if (e) { d.classList.remove("go"); d.classList.add("end"); } else d.classList.add("bye"); setTimeout(function(){ d.remove(); }, e ? 700 : 320); };
-  d.addEventListener("click", key); addEventListener("keydown", key); if (!again) window.__op377bye = bye; D.body.appendChild(d);
-  Promise.all([].map.call(d.querySelectorAll("img"), function(m){ return m.decode ? m.decode() : 1; })).then(function(){ if (over) return; d.classList.add("go"); setTimeout(key, 2900); }, key); setTimeout(function(){ if (!d.classList.contains("go")) bye(); }, 1500); };
-window.__op377(); })();</script>
+<script id="op491js">/* (v491-ACL) the opening's first picture, drawn before the app's code is there: a lantern is lit at Basra. Its walk past the six cities, the welcome and «watch the opening» are Open491's (in the app's code); F = content/scenes.json «open» */
+(function(){ var F = /*OP377[*/["pictures/rihle-1-636d58b8a9.avif", "pictures/rihle-2-8aa7911577.avif", "pictures/rihle-3-bb97d1a888.avif", "pictures/rihle-4-7209a61a86.avif", "pictures/rihle-5-88030d93be.avif", "pictures/rihle-6-1b9086e023.avif", "pictures/open-lamp-15c515eb3e.avif", "pictures/open-flame-eefa1fbe66.avif", "pictures/road-1-55e526492c.avif", "pictures/road-2-335de93781.avif", "pictures/road-3-6186c982c0.avif", "pictures/road-4-9b2cae368d.avif", "pictures/road-5-fc00df71d1.avif", "pictures/road-6-69e9e2aea9.avif"]/*]OP377*/, D = document, L = location, C = navigator.connection || {}, get = function(k){ try { return localStorage.getItem(k) || ""; } catch (e) { return "1"; } };
+window.__op491 = function(o){ var d = D.getElementById("op491"), p = L.protocol !== "file:" && !window.Capacitor && F.length > 13, fx = 1, tr = (get("qissa-lang") || get("qissa-entrance-lang") || navigator.language || "").slice(0, 2) === "tr", h = "", i; if (d) return d; try { fx = JSON.parse(get("qissa-fx376") || "{}").fx; } catch (e) {}
+  d = D.createElement("div"); d.id = "op491"; d.F = F; d.pic = p; d.slow = !!C.saveData || /cellular/.test(C.type || "") || /(^|-)[23]g$/.test(C.effectiveType || ""); d.still = !p || (o && o.again ? !!C.saveData : d.slow) || fx === 0 || !!(o && o.still) || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.className = (p ? "" : "bare ") + (d.still ? "still " : "") + (o && o.again ? "solo" : ""); if (p) for (i = 0; i < 9; i++) h += (i === 6 ? '<div class="o-lamp"><i></i>' : "") + (i < 8 ? '<img alt="" fetchpriority="low"' + (i < 6 ? ' style="top:' + i * 100 / 6 + '%"' : "") + ">" : "</div>");
+  d.innerHTML = '<div class="o-map" aria-hidden="true"><div class="o-strip">' + h + '</div><div class="o-spot"></div><div class="o-dark"></div></div><div class="o-logo" aria-hidden="true"><svg viewBox="80 80 352 380"><path fill-rule="evenodd" d="M96.8 232.7C146.4 234.7 198.1 251.3 222.9 284.3V329.8C222.9 354.6 238.4 362.9 262.2 354.6 283.9 347.4 303.5 342.2 324.2 340.2L342.8 305C328.4 307.1 315.9 308.1 303.5 308.1 274.6 308.1 251.9 284.3 251.9 252.3 251.9 205.8 324.2 181 390.4 184.1 404.8 185.1 415.2 194.4 415.2 209.9V383.6C349 383.6 291.1 400.1 262.2 443.5H249.8C220.9 400.1 163 383.6 96.8 383.6ZM302.5 247.1 332.5 217.2 362.5 247.1 332.5 277.1Z"/><path class="g" d="M256.9 126.2 289.1 94.1 321.2 126.2 289.1 158.3ZM347.9 126.2 380 94.1 412.2 126.2 380 158.3Z"/></svg><b>Qissa</b><span>' + (tr ? "Arapçayı hikâyelerle oku." : "Read Arabic through stories.") + '</span></div><button type="button" class="o-skip">' + (tr ? "Geç" : "Skip") + "</button>";
+  d.skip = function(){ d.gone = 1; d.classList.add("bye"); setTimeout(function(){ d.remove(); }, 260); }; d.querySelector(".o-skip").onclick = function(){ d.skip(); };
+  d.load = function(i){ return new Promise(function(ok, no){ var m = d.querySelectorAll("img")[i]; m.onload = function(){ m.className = "in"; ok(); }; m.onerror = no; m.src = F[i]; }); };
+  D.body.appendChild(d); d.lit = p ? Promise.all([0, 6, 7].map(d.load)).then(function(){ d.classList.add("lit"); d.t0 = Date.now(); }) : Promise.reject(); d.lit.catch(function(){}); return d; };
+if (get("qissa-welcomed") !== "1" && !get("qissa-mylevel") && !L.hash) window.__op491(); })();</script>
 <div class="wrap">
   <header class="app">
     <div class="eyebrow" id="eyebrow"></div>
@@ -4451,9 +4445,7 @@ const L = {
         modelBook:"In the book", modelAgree:"The model agrees with the book", modelDisagree:"The model is unsure — the rules and the book win",
         modelBookNote:"Bars are belief; the line under them is the book's own analysis. Where they part, the book is right and the model has something to learn.",
         modelSentN:"Sentence {n}", modelTally:"{a} of {b} words: the model's first guess is the book's",
-        /* wave 80 */ onbStep:"{a} / {b}", onbTitleLevel:"What is your level?", onbTitleGoal:"How much each day?", onbSubGoal:"Small and regular beats big and rare. The goal feeds the ring on the front door.",
-        onbTitleTheme:"Choose your look", onbSubTheme:"Tap one and watch the app change. You can change it any time from «Aa» or the toolbar.", onbNext:"Continue", onbStart:"Start reading", onbBack:"Back",
-        onbF1:"Tap a word — meaning, ṣarf and iʿrāb at a glance", onbF2:"A deck that remembers for you", onbF3:"Streaks, games and badges",
+        /* wave 80 */ 
         goalRelaxed:"Relaxed", goalRegular:"Regular", goalSerious:"Serious", goalIntense:"Intense", goalPreset:"{r} reviews · {n} new words",
         playerSent:"Sentence {i} / {n}", playerListening:"Listening", playerPrev:"Previous sentence", playerNext:"Next sentence", playerStop:"Stop",
         /* wave 79 */ goalH:"Daily goal · {p}%", goalSub:"{r} reviews and {n} new words still to go today.", goalDone:"Today's goal is done.",
@@ -4904,9 +4896,7 @@ const L = {
         modelBook:"Kitapta", modelAgree:"Model kitapla aynı fikirde", modelDisagree:"Model kararsız — kural ve kitap kazanır",
         modelBookNote:"Çubuklar inançtır; altlarındaki satır kitabın kendi tahlilidir. Ayrıldıkları yerde kitap haklıdır, modelin öğreneceği bir şey vardır.",
         modelSentN:"Cümle {n}", modelTally:"{b} kelimeden {a}: modelin ilk tahmini kitabınki",
-        /* wave 80 */ onbStep:"{a} / {b}", onbTitleLevel:"Seviyen nedir?", onbTitleGoal:"Günde ne kadar?", onbSubGoal:"Küçük ve düzenli, büyük ve seyrekten iyidir. Hedef, kütüphanedeki halkayı besler.",
-        onbTitleTheme:"Görünümünü seç", onbSubTheme:"Birine dokun, uygulamanın değiştiğini gör. «Aa» sayfasından ya da araç çubuğundan istediğin an değiştirebilirsin.", onbNext:"Devam", onbStart:"Okumaya başla", onbBack:"Geri",
-        onbF1:"Kelimeye dokun — anlamı, sarfı ve i'rabı tek bakışta", onbF2:"Senin yerine hatırlayan deste", onbF3:"Seri, oyunlar ve rozetler",
+        /* wave 80 */
         goalRelaxed:"Rahat", goalRegular:"Düzenli", goalSerious:"Ciddi", goalIntense:"Yoğun", goalPreset:"{r} tekrar · {n} yeni kelime",
         playerSent:"Cümle {i} / {n}", playerListening:"Dinleniyor", playerPrev:"Önceki cümle", playerNext:"Sonraki cümle", playerStop:"Durdur",
         /* wave 79 */ goalH:"Günlük hedef · %{p}", goalSub:"Bugün {r} tekrar ve {n} yeni kelime kaldı.", goalDone:"Bugünün hedefi tamam.",
@@ -6368,7 +6358,7 @@ function renderStory(open362){
     tr.hidden = mode380 !== "easy";
     tools.appendChild(tr);
     sec.appendChild(tools);
-    storyEl.insertBefore(sec, at362w);
+    storyEl.insertBefore(sec, at362w); Tip491.under(sen, at362w);   /* (v491-ACL) */
     if (si === ch.sentences.length - 1 && !storyLocked(CUR)) storyEl.insertBefore(chEndEl(CUR, ch), at362w);   // (v338) the chapter's foot: its state, its three questions
   };
   const tail = () => {
@@ -6813,7 +6803,7 @@ function bodyGate341(fn, id){ if (BODY341.ready(id)) { if (id && BODY341.thin())
      the network returns, or by the pill's button. */
 const Late374 = {
   on: !!window.__lateMiss374, parts: null, got: 0, busy: false, ran: false, bad: false, want: null, after: [], marks: [], lexN: false,
-  OWN: "#wait374,#vit491 button,[data-go491],[data-open491],#tbHome491,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#onb button,#onb input,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],[data-rest491],a[href]",
+  OWN: "#op491 button,#see491 button,#wait374,#vit491 button,[data-go491],[data-open491],#tbHome491,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],[data-rest491],a[href]",
   code(){ return this.on && !this.ran; },
   init(S){ if (!this.on) return; this.parts = S && Array.isArray(S.code) ? S.code : null; try { addEventListener("online", () => { this.bad = false; this.paint(); BODY341.pump(); }); addEventListener("offline", () => this.paint()); } catch (e) {} },
   when(fn){ if (this.code()) this.after.push(fn); else fn(); },   // a boot job that reads late names
@@ -7239,6 +7229,7 @@ function setHeader(titleAr, sub, chipsHtml){
   // (v340) the story page wears its own cover behind the title
   if (CUR) app.style.setProperty("--cover-img", `url("${coverArt(CUR)}")`); else app.style.removeProperty("--cover-img");
   Scene377.head();   // (v377-ART) the story's painted scene, where it has one
+  City491.head();   // (v491-ACL) the city of the reader's level, behind the library's head
 }
 // ---------- generated cover art ----------
 // (v340) Every story wears a cover that is ITS OWN and still an honest placeholder: no picture of anyone, only a geometric
@@ -7718,7 +7709,7 @@ const Visit380 = { at: null, from: null,
 };
 function openStory(st, resume){
   if (st && bodyGate341(() => openStory(st, resume), st.id)) return;   /* (v341-S) its body first */
-  stopPlayAll(); Bare380.id = null;
+  stopPlayAll(); Bare380.id = null; Tip491.before();   /* (v491-ACL) */
   CUR = st; GLOSSARY = st.glossary; MORPH = st.morph; CHAPTERS = st.chapters;
   if (Visit380.at && Visit380.at !== st.id) Visit380.end(); else Visit380.bar();   // (v380-ID)
   if (STORIES.length > 1 && !Visit380.at) {
@@ -7781,11 +7772,11 @@ function openStory(st, resume){
 // what six transcriptions of one idea do. Match stays outside the shell: a
 // pairing grid with no rounds, no reveal and no score-per-question is
 // genuinely a different game, not a seventh copy of this one.
-function emptyGame(title, msg){
+function emptyGame(title, msg, next){   /* (v491-ACL) next: one button with the one next thing */
   sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${ui().back2}</button></div>
     <div class="tabs"><button class="on">${title}</button></div>
-    <p class="empty">${msg}</p>`;
-  document.getElementById("gBack").addEventListener("click", openGames);
+    <p class="empty">${msg}</p>${next ? `<p class="empty"><button class="btn primary" id="gNext491">${next.t}</button></p>` : ""}`;
+  document.getElementById("gBack").addEventListener("click", openGames); if (next) document.getElementById("gNext491").addEventListener("click", next.go);
 }
 // cfg: { title, ask, items, restart, question(it), options(it) -> [{html, ok, ar?}],
 //        why(it), after?(it), extras?: [{label(it), run(it)}] }
@@ -8910,63 +8901,9 @@ let playAllActive = false;
 let playAllIdx = -1;
 
 
-// ================= design wave 80: the design package, part II =================
-// The first run, as the package drew it: three steps with a dot row, a hero
-// tile, and one primary button. Step one is the level question the app has
-// always asked (same buttons, same storage); step two sets the daily goal the
-// deck's editor also sets; step three is the theme picker. Nothing is written
-// until «Start reading», except the theme, which must be seen to be chosen.
-const GOAL_PRESETS = [["goalRelaxed", 10, 3], ["goalRegular", 20, 5], ["goalSerious", 30, 8], ["goalIntense", 50, 12]];
-class Onboarding {
-  static step = 0; static level = 0; static goal = 1;
-  static open(){
-    this.step = 0; this.level = state.myLevel || 0;
-    this.goal = Math.max(0, GOAL_PRESETS.findIndex(([, r, n]) => r === state.goal.reviews && n === state.goal.newWords));
-    if (this.goal < 0) this.goal = 1;
-    this.draw(); showSheet();
-  }
-  static draw(){
-    const U = ui(), lvls = levelChoices(), lo = lvls[0][0], hi = lvls[lvls.length - 1][0];
-    const dots = [0, 1, 2].map(i => `<i class="${i <= this.step ? "on" : ""}"></i>`).join("");
-    let body = "";
-    if (this.step === 0) body = `
-      <div class="onb-hero"><b lang="ar">قِصَّة</b><small>Qissa</small></div>
-      <h3>${U.onbTitleLevel}</h3><p class="onb-sub">${U.welcomeBody.replace("{a}", lo).replace("{b}", hi)}</p>
-      <div class="onb-feats"><span><i>${IconSet.svg("sparkle", true)}</i>${U.onbF1}</span><span><i>${IconSet.svg("deck", true)}</i>${U.onbF2}</span><span><i>${IconSet.svg("fire", true)}</i>${U.onbF3}</span></div>
-      <div class="level-pick">${lvls.map(([lv, en]) => `<button class="btn ${this.level === lv ? "saved" : ""}" data-pick-level="${lv}">${U.level} ${lv} · ${levelLabel(en)}</button>`).join("")}</div>
-      <div class="onb-cta"><button class="btn onb-find378" id="onbFind378">${U.pl378Go}</button><button class="btn unsure onb-skip" data-pick-level="${lo}">${U.welcomeUnsure.replace("{a}", lo)}</button></div>`;   /* (v376-GAM) the placement */
-    else if (this.step === 1) body = `
-      <h3>${U.onbTitleGoal}</h3><p class="onb-sub">${U.onbSubGoal}</p>
-      <div class="onb-goals">${GOAL_PRESETS.map(([k, r, n], i) => `<button class="onb-goal${this.goal === i ? " on" : ""}" data-goal="${i}"><b>${r}</b><span>${U.goalPreset.replace("{r}", r).replace("{n}", n)}</span><span class="og-n">${U[k]}</span></button>`).join("")}</div>
-      <div class="onb-cta"><button class="btn primary" id="onbNext">${U.onbNext} ${IconSet.svg("chev", false)}</button></div>`;
-    else body = `
-      <h3>${U.onbTitleTheme}</h3><p class="onb-sub">${U.onbSubTheme}</p>
-      ${themeCardsHtml()}
-      ${(this.level || lo) === 1 && Adim379.done().length < Adim379.N ? `<div class="end-foot376 onb-way379"><p id="onbAdimSub">${U.il379OnbSub}</p><button class="btn primary" id="onbAdim">${U.il379Door}</button><button class="btn" id="onbNext">${U.il379Shelf}</button></div>`   /* (v379-BEG) always in sight: the five looks are taller than a phone */
-      : `<div class="onb-cta"><button class="btn primary" id="onbNext">${U.onbStart} ${IconSet.svg("chev", false)}</button></div>`}`;
-    sheetInner.innerHTML = `<div class="onb" id="onb" data-step="${this.step}">
-      <div class="onb-head"><button class="onb-back" id="onbBack" aria-label="${escapeAttr(U.onbBack)}" ${this.step ? "" : "hidden"}>${IconSet.svg("chev", false)}</button>
-        <div class="onb-dots">${dots}</div><span class="onb-count">${U.onbStep.replace("{a}", this.step + 1).replace("{b}", 3)}</span></div>${body}</div>`;
-    const back = document.getElementById("onbBack");
-    if (back) back.addEventListener("click", () => { this.step = Math.max(0, this.step - 1); this.draw(); });
-    sheetInner.querySelectorAll("[data-pick-level]").forEach(b =>
-      b.addEventListener("click", () => { this.level = parseInt(b.dataset.pickLevel, 10); this.step = 1; this.draw(); }));
-    sheetInner.querySelectorAll("[data-goal]").forEach(b =>
-      b.addEventListener("click", () => { this.goal = parseInt(b.dataset.goal, 10); this.draw(); }));
-    bindThemePicks(sheetInner, () => this.draw());
-    const f378 = document.getElementById("onbFind378"); if (f378) f378.addEventListener("click", () => Late374.need(() => Place378.open("onb")));   /* (v376-GAM) */
-    const adim = document.getElementById("onbAdim"); if (adim) adim.addEventListener("click", () => { this.finish(true); Late374.need(() => Ilk379.open()); });   /* (v379-BEG) the tour comes when he puts the steps down */
-    const next = document.getElementById("onbNext");
-    if (next) next.addEventListener("click", () => { if (this.step < 2) { this.step++; this.draw(); } else this.finish(); });
-  }
-  static finish(steps){
-    const [, r, n] = GOAL_PRESETS[this.goal] || GOAL_PRESETS[1];
-    state.goal = { reviews: r, newWords: n };
-    localStorage.setItem("qissa-goal", JSON.stringify(state.goal));
-    setMyLevel(this.level || levelChoices()[0][0]);   // persists the level, selects «For you», re-renders and closes
-    if (!steps) Guide351.afterOnboarding();   // (v351) the guided tour, once
-  }
-}
+// The first run. (v491-ACL) Three steps (level, daily goal, look) became one question with four plain answers, beside the painted road: Open491. The goal stays
+// the middle one and the look follows the device; both are changed in Settings. Nothing is asked twice and nobody who has a level sees any of it.
+class Onboarding { static open(){ Open491.ask(); } }
 // ================= v351 — «Qissa'yı tanı / Get to know Qissa»: the guided tour, one-time hints, the Guide page =================
 // Three small classes beside Onboarding. Nothing here runs before the door is usable except Guide351.boot()'s ONE key read
 // (and two labels for the door's «?» and Settings). The tour, the hints and the Guide page add their CSS and their strings
@@ -9102,8 +9039,8 @@ class Guide351 {
   // opened once), arm the hints after the door while any is unseen — two key reads
   static boot(){ try { if (this.offered() && !Hint351.allSeen()) setTimeout(() => { try { Hint351.arm(); } catch (e) {} }, 2000); } catch (e) {} }
   static offered(){ try { return !!localStorage.getItem(this.KEY); } catch (e) { return false; } }
-  // first run: Onboarding.finish → here; the tour starts once the library has drawn and the sheet has slid away
-  static afterOnboarding(){ if (this.offered()) return; try { localStorage.setItem(this.KEY, "1"); } catch (e) {} setTimeout(() => Tour351.start(0), 450); }
+  // first run: the welcome → here. (v491-ACL) The tour no longer starts by itself: it is in the Guide; the one-time hints are armed as before
+  static afterOnboarding(){ if (this.offered()) return; try { localStorage.setItem(this.KEY, "1"); } catch (e) {} setTimeout(() => { try { Hint351.arm(); } catch (e) {} }, 0); }
   static settingsHtml(){ const U = ui(), E = escapeAttr;
     return `<div class="set-group" id="g351Set"><span class="ls-lbl">${E(U.g351Guide)}</span><button class="btn" id="g351Open" type="button">${E(U.g351Help)}</button></div>`; }
   static bindSettings(){ const b = document.getElementById("g351Open"); if (b) b.addEventListener("click", () => this.openPage()); }
@@ -23677,7 +23614,9 @@ const LAB_GROUPS = ["sarf", "nahw", "balagha", "fahm"];
 const LabIndex = {
   fold(x){ return String(x || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
     .replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase().replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’ʼʻ`ʿʾ\-·\s]+/g, ""); },
-  names(t){ return [L.tr[t.key], L.en[t.key], t.ar, t.id].filter(Boolean); },
+  // (v491-ACL) what people type for a tool whose own name is another
+  ALIAS: { sarf: "emsile emsele binâ bina çekim fiil çekimi sîga siga conjugation verb table", bab35: "emsile binâ bina bab bâb kalıp vezin baplar pattern form", jadhr: "kök kök harfler root", mizan: "vezin kalıp ölçü pattern measure", isht: "müştak masdar ism-i fâil derived words", alama: "i'rab irab hareke case ending", irabshop: "i'rab irab", dabt: "hareke vowels", ilal: "illetli weak letters", damir: "zamir pronoun", idafa: "isim tamlaması possessive", adad: "sayılar numbers", jumla: "cümle tahlili sentence" },
+  names(t){ return [L.tr[t.key], L.en[t.key], t.ar, t.id, this.ALIAS[t.id]].filter(Boolean); },
   match(q){ const f = this.fold(q); if (!f) return LAB_TOOLS.slice(); return LAB_TOOLS.filter(t => this.names(t).some(n => this.fold(n).includes(f))); },
   recent(){ try { return (JSON.parse(localStorage.getItem("qissa-lab-recent") || "[]") || []).filter(id => LAB_TOOLS.some(t => t.id === id)).slice(0, 3); } catch (e) { return []; } },
   use(id){ if (!LAB_TOOLS.some(t => t.id === id)) return; const r = [id, ...this.recent().filter(x => x !== id)].slice(0, 3); try { localStorage.setItem("qissa-lab-recent", JSON.stringify(r)); } catch (e) {} },
@@ -45731,6 +45670,7 @@ function coachPlan(st){
   const nf = fadingWords(3).length;
   if (st.due) return { msg: ui().coachReview.replace("{n}", st.due), act: "review" };
   if (nf) return { msg: ui().coachFading.replace("{n}", nf), act: "game", area: "vocab" };
+  if (state.myLevel && state.myLevel < 3 && Adim379.open()) return { msg: ui().ac491Coach, act: "steps" };   /* (v491-ACL) */
   const { weak, why } = hubRecoPick();   /* (v380-ID) the hub's own pick, and «weakest» only where it is */
   const msg = (why !== "weak" ? ui().rc380Coach + (why === "new" ? " " + ui().rc380New : "") : state.deck.length ? ui().coachWeak : ui().coachFresh)
     .replace("{a}", ui().coachAreas[weak]);
@@ -45765,7 +45705,8 @@ function bindCoach(){
   const go = document.getElementById("coachGo");
   if (!go) return;
   go.addEventListener("click", () => {
-    if (go.dataset.act === "review") {
+    if (go.dataset.act === "steps") Adim379.go();   /* (v491-ACL) */
+    else if (go.dataset.act === "review") {
       // the review card is already on this page — flip it open and go
       if (reviewStep < 2) reviewStep++;
       renderDeck();
@@ -56137,7 +56078,7 @@ function startAdadGame(){
 
 function startCloze(){
   const easy = Easy379.on(), items = easy ? Easy379.round(8) : clozeRound(8);   /* (v379-BEG) */
-  if (!items.length) { emptyGame(ui().clozeGame, ui().clozeNeedsReading); return; }
+  if (!items.length) { const l = lessonStory(); emptyGame(ui().clozeGame, ui().clozeNeedsReading, l && { t: ui().ac491Read, go: () => { closeSheet(); openStory(l.st); } }); return; }
   runQuiz({
     title: ui().clozeGame, ask: ui().clozeAsk, items, restart: startCloze,
     area: "vocab", lvl: it => (it.entry && it.entry.level) || 3,
@@ -56559,13 +56500,16 @@ function bindHubTask(){
 // round finished from the card (qissa-today.strong). Nothing here grades, schedules or scores on its own.
 // (v379-BEG) the way into the first steps for a new learner of level 1: offered first, a story one tap away beside them. The door reads one small key and nothing
 // of the steps themselves (they are late code); N is their number (tools/first_steps.py holds it to content/first_steps.json)
-Object.assign(L.en, { il379Door: "First steps", il379Straight: "Straight to a story", il379Shelf: "Straight to the stories", il379OnbSub: "New to Arabic sentences? Begin with a few words and pictures. The stories stay open." });
-Object.assign(L.tr, { il379Door: "İlk adımlar", il379Straight: "Doğrudan hikâyeye", il379Shelf: "Doğrudan hikâyelere", il379OnbSub: "Arapça cümle okumaya yeni mi başlıyorsun? Birkaç kelime ve resimle başla. Hikâyeler hep açık." });
+Object.assign(L.en, { il379Door: "First steps", il379Straight: "Straight to a story" });
+Object.assign(L.tr, { il379Door: "İlk adımlar", il379Straight: "Doğrudan hikâyeye" });
 const Adim379 = {
   N: 9,
   done(){ try { return Object.values((JSON.parse(localStorage.getItem("qissa-ilk379") || "{}") || {}).done || {}); } catch (e) { return []; } },
   // 2 = lead with the steps, 1 = the story leads and the steps stand beside it (a step was done today), 0 = nothing
-  due(rd){ if (state.myLevel !== 1 || (rd && rd.cont)) return 0; const d = this.done(); return d.length >= this.N ? 0 : d.some(x => x && x.d === todayKey()) ? 1 : 2; },
+  // (v491-ACL) a story in hand does not take them away any more: they stand second (1); «hide» puts them away for good, and Lessons keeps them
+  due(rd){ if (state.myLevel !== 1 || localStorage.getItem("qissa-adim491") === "0") return 0; const d = this.done(); return d.length >= this.N ? 0 : (rd && rd.cont) || d.some(x => x && x.d === todayKey()) ? 1 : 2; },
+  open(){ return localStorage.getItem("qissa-adim491") !== "0" && this.done().length < this.N; },   // steps are left and not put away
+  hide(){ try { localStorage.setItem("qissa-adim491", "0"); } catch (e) {} renderLibrary(); },
   go(){ LESSON = null; Late374.need(() => Ilk379.go()); },
 };
 /* ==== v491-DRS BEGIN (core) · the lessons' tab: which of the two tabs opens, and what is due next. The road itself and the sittings are late code (Ders491).
@@ -56655,7 +56599,7 @@ function lessonSteps(){
 function lessonNext(steps){ return steps.find(s => !s.done && s.run && s.id !== "collect") || steps.find(s => !s.done && s.run) || null; }
 // the primary button leads the steps, so the one tap into the text sits in a phone's upper half (wave 72's gate)
 function todayCardHtml(steps, fresh){
-  const U = ui(), nDone = steps.filter(s => s.done).length, all = nDone === steps.length, next = all ? null : lessonNext(steps);
+  const U = ui(), nDone = steps.filter(s => s.done).length, all = nDone === steps.length, next = all ? null : lessonNext(steps), adim = next && Math.max(...steps.map(s => s.adim || 0)), sit = steps.find(s => s.sit);   /* (v491-ACL) whichever step is next · (v491-DRS) or the sitting that is due */
   // (v340) the goal ring opens the card's head (it was a card of its own): the ring is the goal's button (one tap into the deck),
   // the goal line and today's XP sit beside it, and renderLibrary folds the three stat chips into the same head
   const t = rollDay(), pct = goalPct();
@@ -56669,15 +56613,15 @@ function todayCardHtml(steps, fresh){
     </div>
     ${fresh ? `<p class="tc-first" id="tcFirst">${U.lsFirst}</p>` : ""}
     ${all ? `<div class="tc-done"><span class="goal-ring" style="--pct:100%"><span>${IconSet.svg("check", true)}</span></span><span>${U.lsDone}</span></div>`
-      : next && next.adim ? `<span class="tc-go tc-two${next.adim === 2 ? "" : " rev"}"><button class="btn${next.adim === 2 ? " primary" : ""}" id="todayAdim">${next.sit ? escapeAttr(next.sit) : U.il379Door}</button><button class="btn${next.adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${next.id}">${U.il379Straight}</button></span>`   /* (v379-BEG) */
+      : adim ? `<span class="tc-go tc-two${adim === 2 ? "" : " rev"}"><button class="btn${adim === 2 ? " primary" : ""}" id="todayAdim">${sit ? escapeAttr(sit.sit) : U.il379Door}</button><button class="btn${adim === 2 ? "" : " primary"}" id="todayGo" data-ls="${next.id}">${adim === 2 ? U.il379Straight : nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button></span>`   /* (v379-BEG) */
       : next ? `<button class="btn primary tc-go" id="todayGo" data-ls="${next.id}">${nDone ? U.lsNext.replace("{s}", next.label) : U.lsStart}</button>` : ""}
     <ol class="tc-steps">${steps.map((s, i) => `<li><button class="tc-step${s.done ? " done" : ""}${next === s ? " next" : ""}" data-ls="${s.id}"${s.run ? "" : " disabled"}>
-      <span class="tc-i">${s.done ? IconSet.svg("check", true) : i + 1}</span><span class="tc-t"><b>${s.label}</b><small>${s.sub}</small></span></button></li>`).join("")}</ol>
+      <span class="tc-i">${s.done ? IconSet.svg("check", true) : i + 1}</span><span class="tc-t"><b>${s.label}</b><small>${s.sub}</small></span></button></li>`).join("")}</ol>${adim && !sit ? `<button type="button" class="ac491-quiet" id="todayHide491">${U.ac491Hide}</button>` : ""}
   </section>`;
 }
 function bindTodayCard(steps){
   const card = document.getElementById("todayCard"); if (!card) return;
-  { const a = document.getElementById("todayAdim"); if (a) a.addEventListener("click", () => steps.some(s => s.sit) ? Yol491.go() : Adim379.go()); }   /* (v491-DRS) */
+  { const a = document.getElementById("todayAdim"); if (a) a.addEventListener("click", () => steps.some(s => s.sit) ? Yol491.go() : Adim379.go()); const h = document.getElementById("todayHide491"); if (h) h.addEventListener("click", () => Adim379.hide()); }   /* (v491-DRS, v491-ACL) */
   card.querySelectorAll("[data-ls]").forEach(b => b.addEventListener("click", () => { const s = steps.find(x => x.id === b.dataset.ls); if (s && s.run) s.run(); }));
 }
 // a step that ends brings the learner back to the door, where the card shows the next one
@@ -57287,7 +57231,6 @@ function bootWithData(){
   hydrateStories148();   // (wave 148) the bodies become lazy getters before anything reads a story
   BODY341.init();        // (v341-S) the hosted copy's bodies arrive after the door, in slices
   window.__qissaBootedAt = performance.now();   // the moment the stories are in — the speed gate reads it
-  if (window.__op377bye) window.__op377bye(1);   // (v377-ART) the shelf is ready: the opening shows its last picture and fades, the page under it already takes the taps
   document.body.classList.remove("data-pending");
   if (STORIES.length === 1) openStory(STORIES[0]); else renderLibrary();
   if (PENDING_OPEN) { const st = STORIES.find(x => x.id === PENDING_OPEN); PENDING_OPEN = null; if (st) openStory(st); }
@@ -57295,10 +57238,11 @@ function bootWithData(){
   // story with nothing steering them. Ask once — the answer feeds "For you" —
   // and never ask again on boot: dismissing the sheet is also an answer, and
   // the level chip (or the "For you" button) reopens the picker on demand.
-  if (!state.myLevel && STORIES.length > 1 && localStorage.getItem("qissa-welcomed") !== "1") {
+  if (!state.myLevel && STORIES.length > 1 && localStorage.getItem("qissa-welcomed") !== "1" && !location.hash) {
     localStorage.setItem("qissa-welcomed", "1");
-    Onboarding.open();   // wave 80: level → daily goal → look
-  }
+    Onboarding.open(); Guide351.afterOnboarding();   // (v491-ACL) one question beside the road; a visitor who came by a link (#deck) is asked the next time
+  } else if (Open491.el) Open491.leave();
+  City491.ask(); Back491.start(); Late374.when(() => setTimeout(() => Open491.card(), 1200));   // (v491-ACL)
   Guide351.boot();   // (v351) one key read: arms the one-time hints after the door
   if (pruneDeck()) persistDeck(); else updateDeckCount();
   try { Relax.sweep(); } catch (e) {}   /* (wave 32p) */
@@ -57585,6 +57529,7 @@ const NATIVE_SHELL = !!(window.Capacitor && typeof window.Capacitor.isNativePlat
 // back key to retreat one layer: the open sheet first, then the story (to the shelf), and only then the app.
 // The decision is a pure function so the suite can test it in a browser; only the wiring needs the App plugin.
 function onNativeBack(){
+  if (Open491.back()) return "welcome";   // (v491-ACL)
   if (sheet && sheet.classList.contains("show")) { closeSheet(); return "sheet"; }
   if (!document.body.classList.contains("lib-mode")) { renderLibrary(); window.scrollTo(0, 0); return "library"; }
   return "exit";
@@ -61994,7 +61939,8 @@ const Door368 = {
   to(sec){ try { const nav = document.querySelector("nav.controls"), off = nav && nav.offsetParent && getComputedStyle(nav).position === "sticky" ? nav.offsetHeight : 0;   /* a wide screen's toolbar stays on top */
     window.scrollTo(0, Math.max(0, Math.round(sec.getBoundingClientRect().top + (window.scrollY || 0)) - 8 - off)); } catch (e) {} },
   // the student's own level opens in view: scrolled to, never by hiding or reordering the levels before it
-  land(){ const my = state.myLevel; if (!my || !storyEl.classList.contains("rows368")) return; const sec = storyEl.querySelector(`.lv368[data-lv="${my}"]`);
+  land(){ if (!this.in491) { this.in491 = true; if (Scene377.can()) return; }   /* (v491-ACL) a visit opens on the head and its city; coming back from a story lands on the level */
+    const my = state.myLevel; if (!my || !storyEl.classList.contains("rows368")) return; const sec = storyEl.querySelector(`.lv368[data-lv="${my}"]`);
     if (storyEl.dataset.lvf || !sec || !sec.offsetParent || !sec.previousElementSibling || !sec.previousElementSibling.classList.contains("lv368")) return; Door369.low(sec); },
   title(st){ return T(st.title) || st.title.ar; },
   size(st){ const n = stripAr(st.title.ar).replace(/[^ء-ي]/g, "").length; return n > 16 ? " t2" : ""; },   // (v369-D) a long title a step smaller, so its two lines hold more of it
@@ -64084,7 +64030,7 @@ const Place378 = {
   ODD: /[«»!\u0621-\u064A]/,   // a gloss that explains a form instead of giving a meaning
   flat(x){ return x.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"); },
   plain(sen){ return !sen.tokens.some(t => this.NOT.test(this.flat(t.s.full))); },
-  open(from){ this.s = { from: from || "", log: [], used: new Set(), at: state.myLevel || 2, q: null }; this.ask(); },
+  open(from){ this.s = { from: from || "", log: [], used: new Set(), at: state.myLevel || 2, q: null }; this.ask(); if (!sheet.classList.contains("show")) showSheet(); /* (v491-ACL) from the welcome no sheet is open yet */ },
   // what the answers say: the likelihood of each level (quarter steps), a guess of one in four allowed for, a mild pull to the middle
   est(log){ let sw = 0, sx = 0, sq = 0; for (let t = .5; t <= 7; t += .25) { let w = Math.exp(-((t - 3.2) ** 2) / 16); for (const a of log) { const p = .22 + .78 / (1 + Math.exp(-2.2 * (t - a.lv + .25))); w *= a.ok ? p : 1 - p; } sw += w; sx += w * t; sq += w * t * t; }
     const m = sx / sw; return { m, sd: Math.sqrt(Math.max(0, sq / sw - m * m)) }; },
@@ -64116,7 +64062,7 @@ const Place378 = {
     sheet.scrollTop = 0; try { document.getElementById("pl378Q").focus({ preventScroll: true }); } catch (x) {}
     sheetInner.querySelectorAll("[data-pl]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.pl, o = q.opts[i]; if (s.q !== q) return; s.q = null; s.log.push({ q, lv: q.lv, ok: !!(o && o.ok), dk: i < 0 }); this.ask(); }));
     document.getElementById("pl378Skip").addEventListener("click", () => this.leave()); },
-  leave(){ const f = this.s && this.s.from; this.s = null; if (f === "onb") { Onboarding.step = 0; Onboarding.draw(); } else openLevelPicker(); },
+  leave(){ const f = this.s && this.s.from; this.s = null; if (f === "onb") { closeSheet(); Onboarding.open(); } else openLevelPicker(); },
   first(lv){ const xs = STORIES.filter(st => st.level === lv && !storyLocked(st) && !Next378.done(st)); return Next378.best(xs) || STORIES.find(st => st.level === lv && !storyLocked(st)) || null; },
   end(){ const s = this.s, U = ui(), log = s.log, lv = log.length ? this.level(log) : state.myLevel || 1, ok = log.filter(a => a.ok).length, miss = log.filter(a => !a.ok), st = this.first(lv); s.lv = lv;
     sheetInner.classList.toggle("fx376", Fx376.get().fx);
@@ -64124,8 +64070,8 @@ const Place378 = {
       <p class="e-sub"><span>${(log.length ? U.pl378Got : U.pl378None).replace("{n}", log.length).replace("{k}", ok)}</span></p>
       ${st ? `<h4>${U.pl378First}</h4><button class="pl-story" id="pl378Story">${Joy376.cov(st, "cov")}<span><b lang="ar" dir="rtl">${st.title.ar}</b><small>${escapeAttr(T(st.title))}</small></span></button>` : ""}
       ${miss.length ? `<h4>${U.pl378Miss}</h4><ul class="e-miss">${miss.map(a => `<li><div class="e-c"><span lang="ar" dir="rtl">${a.q.sen.tokens[a.q.ti].s.full}</span></div><div class="e-a">${a.q.right}</div></li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
-      <div class="end-foot376"><button class="btn primary" id="pl378Ok">${s.from === "onb" ? U.pl378Take.replace("{l}", lv) : st ? U.pl378Read : U.pl378Take.replace("{l}", lv)}</button><button class="btn" id="pl378Other">${U.pl378Other}</button></div></section>`;
-    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { Down378.start(lv); if (s.from === "onb") { Onboarding.level = lv; Onboarding.step = 1; Onboarding.draw(); return; } setMyLevel(lv); if (st) openStory(st); };
+      <div class="end-foot376"><button class="btn primary" id="pl378Ok">${st ? U.pl378Read : U.pl378Take.replace("{l}", lv)}</button><button class="btn" id="pl378Other">${U.pl378Other}</button></div></section>`;
+    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { Down378.start(lv); setMyLevel(lv); if (st) openStory(st); };
     go("pl378Ok").addEventListener("click", take); if (go("pl378Story")) go("pl378Story").addEventListener("click", take); go("pl378Other").addEventListener("click", () => this.leave());
     try { go("pl378T").focus({ preventScroll: true }); } catch (e) {} },
 };
@@ -64399,8 +64345,8 @@ const Scene377 = {
     const go = () => { if (!d.isConnected) return; const i = new Image(780, 390); i.alt = ""; i.decoding = "async"; i.onerror = () => i.remove(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(() => d.classList.add("on"))); i.src = f; d.appendChild(i); };
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 0))); },
   // «watch again», in the settings: only where the opening can play
-  again(){ return window.__op377 && this.can() && SCENES377.f && SCENES377.f["open-lamp"] && !matchMedia("(prefers-reduced-motion: reduce)").matches ? `<div class="set-group"><span class="ls-lbl">${ui().op377T}</span><button class="tbtn" type="button" id="op377Go">${ui().op377Go}</button></div>` : ""; },
-  bindAgain(){ const b = document.getElementById("op377Go"); if (b) b.addEventListener("click", () => { closeSheet(); window.__op377(1); }); },
+  again(){ return window.__op491 && this.can() ? `<div class="set-group"><span class="ls-lbl">${ui().op377T}</span><button class="tbtn" type="button" id="op377Go">${ui().op377Go}</button></div>` : ""; },   // (v491-ACL) Open491's walk
+  bindAgain(){ const b = document.getElementById("op377Go"); if (b) b.addEventListener("click", () => { closeSheet(); Open491.play(); }); },
 };
 /* the other texts of the same story (its group): none, no button; one, a button that says its level and goes there, or nothing where it is of the same level; more, one button and the list */
 const Same377 = {
@@ -64431,6 +64377,114 @@ document.addEventListener("pointerdown", e => Card377.press(e), { passive: true 
 Object.assign(L.en, { op377T: "The opening", op377Go: "Watch it again" });
 Object.assign(L.tr, { op377T: "Açılış", op377Go: "Yeniden izle" });
 /* ==== v377-ART END ==== */
+/* ==== v491-ACL BEGIN ==== */
+// The opening, the welcome and what a reader meets first. The opening's first picture (the lantern lit at Basra) is drawn by the small script at the head of the
+// page, before this code is there; here the lantern walks the painted road past the six cities, the welcome comes up beside it the moment the app is ready, and
+// the first question follows in the same place. Nothing here holds the app: a picture that is late is a picture not seen, never a wait.
+Object.assign(L.en, { ac491H: "Where shall we set out?", ac491W: ["I know no Arabic", "From Basra, with the first words", "I read the script, not the meaning", "From Basra, with short stories", "I understand short stories", "From Kūfa, at level two", "I have studied Arabic at a madrasa", "From Baghdad, at level three"], ac491Teach: "I am a teacher", ac491Back: "Back",
+  ac491MedH: "Where do you want to go on?", ac491Med: ["Begin with the Emsile", "The first book of ṣarf, with its lessons", "Find my place with a few questions", "At most ten questions, no marks", "Straight to the level-three stories", "You can change the level at any time"], ac491Own: "Or choose the level yourself",
+  ac491TeaH: "For teachers", ac491Tea: ["See the stories", "The whole shelf, level by level", "See the lessons", "The order of the books, from the Emsile on", "Read the Guide", "What the marks mean, and how to leave review notes"],
+  ac491Q: "In which picture is it?", ac491Yes: "Yes. {w} means “{g}”. That is your first Arabic word.", ac491No: "That is a book: {b}. Tap the lion.", ac491On: "Go on with the first words", ac491Lib: "To the stories", ac491Card: "The opening has changed: a road past six cities.", ac491See: "Watch the opening", ac491X: "Close", ac491Tip: "Tap a word to see what it means.", ac491Hide: "Hide the first steps", ac491Coach: "Go on with the first steps: nine short ones, from a word to a sentence.", ac491Read: "Read a short story" });
+Object.assign(L.tr, { ac491H: "Yola nereden çıkalım?", ac491W: ["Arapça hiç bilmiyorum", "Basra'dan, ilk kelimelerle", "Yazıyı okuyorum, anlamını bilmiyorum", "Basra'dan, kısa hikâyelerle", "Kısa hikâyeleri anlıyorum", "Kûfe'den, ikinci seviyeyle", "Medresede Arapça okudum", "Bağdat'tan, üçüncü seviyeyle"], ac491Teach: "Hocayım", ac491Back: "Geri",
+  ac491MedH: "Nereden devam edelim?", ac491Med: ["Emsile'den başla", "Sarfın ilk kitabı, dersleriyle", "Birkaç soruyla yerimi bul", "En çok on soru, not verilmez", "Üçüncü seviye hikâyelere geç", "Seviyeyi istediğin zaman değiştirebilirsin"], ac491Own: "Ya da seviyeni kendin seç",
+  ac491TeaH: "Hocalar için", ac491Tea: ["Hikâyeleri gör", "Bütün raf, seviye seviye", "Dersleri gör", "Emsile'den başlayarak kitap sırası", "Kılavuzu oku", "İşaretler ne demek, inceleme notu nasıl yazılır"],
+  ac491Q: "Hangi resimde?", ac491Yes: "Doğru. {w}, «{g}» demek. İlk Arapça kelimeni öğrendin.", ac491No: "O bir kitap: {b}. Aslana dokun.", ac491On: "İlk kelimelerle devam et", ac491Lib: "Hikâyelere geç", ac491Card: "Açılış yenilendi: altı şehirden geçen bir yol.", ac491See: "Açılışı izle", ac491X: "Kapat", ac491Tip: "Bir kelimeye dokun, anlamı açılır.", ac491Hide: "İlk adımları gizle", ac491Coach: "İlk adımlarla devam et: bir kelimeden bir cümleye, dokuz kısa adım.", ac491Read: "Kısa bir hikâye oku" });
+const Open491 = {
+  KEY: "qissa-op491", el: null, y: 130, run: [], view: "", hidden: [],
+  // the six cities as Rihle378 names them (that is late code; a check holds the two together)
+  CITY: [["Basra", "Basra", "الْبَصْرَةُ"], ["Kūfa", "Kûfe", "الْكُوفَةُ"], ["Baghdad", "Bağdat", "بَغْدَادُ"], ["Damascus", "Şam", "دِمَشْقُ"], ["Cairo", "Kahire", "الْقَاهِرَةُ"], ["Istanbul", "İstanbul", "إِسْتَانْبُولُ"]],
+  // the middle of the road, every 20 units of a painting of 390 by 1560; a city's resting place is at 130 + 260 k
+  X: [194, 193, 192, 188, 173, 141, 119, 115, 118, 134, 163, 197, 226, 246, 260, 271, 278, 283, 284, 280, 277, 268, 252, 227, 196, 165, 141, 127, 118, 112, 108, 108, 109, 112, 126, 146, 170, 188, 198, 202, 199, 198, 202, 216, 247, 269, 273, 271, 257, 229, 194, 163, 143, 132, 120, 113, 108, 106, 109, 112, 121, 137, 159, 189, 220, 245, 263, 272, 278, 282, 284, 280, 277, 269, 253, 234, 214, 199, 195],
+  x(y){ const i = Math.min(77, Math.max(0, Math.floor(y / 20))); return this.X[i] + (this.X[i + 1] - this.X[i]) * (y / 20 - i); },
+  city(k){ return this.CITY[k][state.uiLang === "tr" ? 1 : 0]; },
+  at(y){ const d = this.el, m = d.querySelector(".o-map"), h = m.clientHeight, W = this.strip.offsetWidth, s = W / 390, own = d.classList.contains("solo") || innerWidth >= 900, t = h * (d.classList.contains("solo") ? .5 : own ? .46 : .25) - y * s;
+    return ["translateY(" + Math.min(0, own ? Math.max(h - 1560 * s, t) : t) + "px)", `translate(${this.x(y) * s}px, ${y * s}px)`]; },
+  put(y){ this.y = y; const a = this.at(y); this.strip.style.transform = a[0]; this.lamp.style.transform = a[1]; this.signs.forEach((e, k) => e.classList.toggle("on", Math.abs(k * 260 + 130 - y) < 20)); },
+  halt(){ if (!this.run.length) return; const p = this.run[0].effect.getComputedTiming().progress; this.y = this.pos(p === null ? 1 : p); this.run.forEach(r => r.cancel()); this.run = []; },
+  // the lantern goes along the road to height y; the painting goes under it. Compositor work only; past a city it slows down, and the city's name stands there
+  go(y, ms, then){ if (!this.lamp) return; this.halt(); const from = this.y, D = y - from, far = Math.abs(D) > 1200, N = Math.max(12, Math.round(Math.abs(D) / 14)), a = [], b = []; if (this.el.still || !D || !this.strip.animate) { this.put(y); if (then) then(); return; }
+    const pos = this.pos = u => from + D * (far && D > 0 ? u - .8 * Math.sin(10 * Math.PI * u) / (10 * Math.PI) : u * u * (3 - 2 * u)); for (let i = 0; i <= N; i++) { const v = this.at(pos(i / N)); a.push({ transform: v[0] }); b.push({ transform: v[1] }); }
+    const run = this.run = [this.strip.animate(a, { duration: ms, fill: "forwards" }), this.lamp.animate(b, { duration: ms, fill: "forwards" })];
+    this.signs.forEach((e, k) => { e.classList.remove("on"); if (!far || D < 0) return; const u = k / 5, c = x => Math.min(1, Math.max(0, x)); run.push(e.animate([[0, k ? 0 : 1], [c(u - .07), k ? 0 : 1], [c(u - .03), 1], [c(u + .025), 1], [c(u + .045), k < 5 ? 0 : 1], [1, k < 5 ? 0 : 1]].map(v => ({ offset: v[0], opacity: v[1] })), { duration: ms })); });
+    run[0].onfinish = () => { if (this.run !== run) return; this.run = []; this.put(y); run.forEach(r => r.cancel()); if (then) then(); }; },
+  // take the scene the head script drew (or draw it now) and set the walk going once the whole road is there
+  take(o){ const z = document.getElementById("op491"); if (z && z.gone) z.remove(); const d = window.__op491 && window.__op491(o); if (!d || d === this.el) return d; this.el = d; this.strip = d.querySelector(".o-strip"); this.lamp = d.querySelector(".o-lamp"); this.run = []; this.y = 130; this.signs = []; const again = !!(o && o.again); document.body.classList.add("op491on");
+    d.skip = () => { d.gone = 1; this.leave(); }; if (!this.lamp) return d;
+    this.strip.insertAdjacentHTML("beforeend", this.CITY.map((c, k) => `<span class="o-sign" style="top:${(k * 260 + 160) / 15.6}%"></span>`).join("")); this.signs = [...d.querySelectorAll(".o-sign")]; this.names(); this.put(130);
+    d.lit.then(() => { if (d.still) return d.load(1).then(() => this.seen()); return [1, 2, 3, 4, 5].reduce((p, k) => p.then(() => d.load(k)), Promise.resolve()).then(() => setTimeout(() => { if (d.gone || d.held) return; this.seen(); d.classList.add("walk"); this.go(1430, again ? 10000 : 9000, () => { if (again) setTimeout(() => d.isConnected && this.leave(), 1200); else setTimeout(() => { if (!d.held && !d.gone) this.go(130, 2400); }, 900); }); }, Math.max(0, 1400 - Date.now() + d.t0))); }).catch(() => { if (!d.classList.contains("lit")) d.classList.add("bare"); });
+    if (again) this.sharp(); return d; },
+  names(){ this.signs.forEach((e, k) => { e.innerHTML = `<i>${k + 1}</i>${this.city(k)} <b lang="ar" dir="rtl">${this.CITY[k][2]}</b>`; }); },
+  seen(){ try { localStorage.setItem(this.KEY, "1"); } catch (e) {} const c = document.getElementById("see491"); if (c) c.remove(); },
+  // a wide or a sharp screen gets the painting's larger tiles, once the app is ready and only on a good line; each takes its place when it is decoded
+  sharp(){ const d = this.el; if (!this.lamp || d.slow || this.strip.offsetWidth * (window.devicePixelRatio || 1) < 760) return; const im = d.querySelectorAll(".o-strip > img"); d.lit.then(() => (d.still ? [0, 1] : [0, 1, 2, 3, 4, 5]).reduce((p, k) => p.then(() => { if (d.gone) return; const n = new Image(); n.fetchPriority = "low"; n.src = d.F[8 + k]; return n.decode().then(() => { im[k].src = n.src; im[k].className = "in"; }, () => {}); }), Promise.resolve())).catch(() => {}); },
+  // the app is ready: the welcome comes up beside the walk. The brand goes first, so that two texts never stand in one place
+  ask(){ const d = this.take({ still: !document.getElementById("op491") }); if (!d) return; this.sharp(); const p = document.createElement("section"); p.className = "o-ask"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "ac491H"); d.insertBefore(p, d.querySelector(".o-skip")); this.panel = p;
+    this.hidden = [...document.body.children].filter(e => e !== d && !e.inert && !/^(wait374|toast)$/.test(e.id) && !/^(SCRIPT|STYLE)$/.test(e.tagName)); this.hidden.forEach(e => { e.inert = true; }); this.main(); void p.offsetHeight; d.classList.add("asking"); this.focus();
+    setTimeout(() => { try { const s = d.gone ? null : (lessonStory() || {}).st; if (s && s.level === 1) { this.one = s; if (BODY341.slices) BODY341.hurry(s.id); } } catch (e) {} }, 350); },   /* the first easy story (9–14 KB) comes while the question is read */
+  focus(){ const h = document.getElementById("ac491H"); if (h) try { h.focus({ preventScroll: true }); } catch (e) {} if (this.panel) this.panel.scrollTop = 0; },
+  leave(){ const d = this.el; if (!d) return; this.halt(); this.el = this.panel = null; this.view = ""; d.gone = 1; this.hidden.forEach(e => { e.inert = false; }); this.hidden = []; document.body.classList.remove("op491on"); d.classList.add("bye"); setTimeout(() => d.remove(), 260); if (Back491.later) Back491.later(); },
+  key(e){ if (!Open491.el || e.key !== "Escape") return; e.preventDefault(); e.stopImmediatePropagation(); if (!Open491.back()) Open491.el.skip(); },
+  // one step back inside the welcome (the back key, the back button, Escape)
+  back(){ if (!this.panel || !this.view || this.view === "main") return false; this.main(); this.focus(); return true; },
+  draw(view, html, backTo){ this.view = view; if (Back491.later) Back491.later(); const U = ui(); this.panel.innerHTML = `<div class="ac491-top">${backTo ? `<button type="button" class="ac491-back" data-ac="back">${IconSet.svg("chev", false)}${U.ac491Back}</button>` : "<b>Qissa</b>"}<div class="seg" role="group" aria-label="App language · Uygulama dili">${[["en", "English"], ["tr", "Türkçe"]].map(x => `<button type="button" data-ac-l="${x[0]}" class="${state.uiLang === x[0] ? "on" : ""}" aria-pressed="${state.uiLang === x[0]}" lang="${x[0]}">${x[1]}</button>`).join("")}</div></div>${html}`;
+    const s = this.el.querySelector(".o-skip"); s.textContent = state.uiLang === "tr" ? "Geç" : "Skip"; const b = this.panel.querySelector("[data-ac=back]"); if (b) b.onclick = () => this.back();
+    this.panel.querySelectorAll("[data-ac-l]").forEach(x => { x.onclick = () => { const l = x.dataset.acL; if (l === state.uiLang) return; const b = document.querySelector(`#uiLangSeg [data-ui="${l}"]`); if (b) b.click(); this.names(); this[this.view](); const y = this.panel.querySelector(`[data-ac-l="${l}"]`); if (y) y.focus(); }; }); },
+  ways(xs, fs){ return { html: `<div class="ac491-ways">${fs.map((f, i) => `<button type="button" data-w="${i}"><b>${xs[2 * i]}</b><small>${xs[2 * i + 1]}</small>${IconSet.svg("chev", false)}</button>`).join("")}</div>`, bind: () => this.panel.querySelectorAll("[data-w]").forEach(b => { b.onclick = () => fs[+b.dataset.w](); }) }; },
+  main(){ const U = ui(), w = this.ways(U.ac491W, [() => this.first(), () => this.story(1), () => this.story(2), () => { this.toCity(3); this.med(); this.focus(); }]); this.draw("main", `<h2 id="ac491H" tabindex="-1">${U.ac491H}</h2>${w.html}<button type="button" class="ac491-quiet" data-ac="teach">${U.ac491Teach}</button>`); w.bind(); this.panel.querySelector("[data-ac=teach]").onclick = () => { this.tea(); this.focus(); }; },
+  toCity(lv){ if (this.el) { this.el.held = 1; this.el.classList.add("walk"); this.go((lv - 1) * 260 + 130, 900); } },
+  level(lv, quiet){ state.myLevel = lv; localStorage.setItem("qissa-mylevel", String(lv)); state.libSort = "foryou"; localStorage.setItem("qissa-libsort", "foryou"); if (!quiet) setTimeout(() => { if (!CUR && !sheet.classList.contains("show")) renderLibrary(); }, 60); },   /* the shelf is drawn after the answer is on the screen */
+  story(lv){ this.toCity(lv); this.level(lv, true); const s = lv === 1 && this.one || (lessonStory() || {}).st; this.leave(); if (s) openStory(s); },   /* no shelf drawn on the way: «Kütüphane» draws it */
+  late(f){ Late374.need(() => { this.leave(); f(); }); },
+  med(){ const U = ui(), w = this.ways(U.ac491Med, [() => { this.level(3); this.late(() => openRef("emsile-00-amthila")); }, () => this.late(() => Place378.open("onb")), () => this.story(3)]);
+    this.draw("med", `<h2 id="ac491H" tabindex="-1">${U.ac491MedH}</h2>${w.html}<p class="ac491-p" style="margin-top:var(--s4)">${U.ac491Own}</p><div class="ac491-lv">${levelChoices().map(([n, en]) => `<button type="button" data-lv="${n}">${n}<small>${levelLabel(en)}</small></button>`).join("")}</div>`, 1); w.bind(); this.panel.querySelectorAll("[data-lv]").forEach(b => { b.onclick = () => { const n = +b.dataset.lv; this.leave(); setMyLevel(n); }; }); },
+  tea(){ const U = ui(), w = this.ways(U.ac491Tea, [() => this.leave(), () => this.late(() => openGames("ders")), () => { this.leave(); Guide351.openPage(); }]); this.draw("tea", `<h2 id="ac491H" tabindex="-1">${U.ac491TeaH}</h2>${w.html}`, 1); w.bind(); },
+  // ---- the first question: the first step's own first word (content/first_steps.json, a check compares them) between a lion and a book
+  Q: { asad: ["lionalone", "أَسَدٌ", "a lion", "aslan"], kitab: ["kitab", "كِتَابٌ", "a book", "kitap"] }, turn: null,
+  first(){ this.turn = this.turn || (Math.random() < .5 ? ["asad", "kitab"] : ["kitab", "asad"]); const U = ui(), i = state.uiLang === "tr" ? 3 : 2, Q = this.Q; if (this.view !== "first") { this.toCity(1); this.level(1); this.ok = false; }
+    this.draw("first", `<p class="ac491-w" lang="ar" dir="rtl">${Q.asad[1]}</p><p class="ac491-g">${Q.asad[i]}</p><h2 class="ac491-q" id="ac491H" tabindex="-1">${U.ac491Q}</h2><div class="ac491-pics">${this.turn.map(k => `<button type="button" data-pic="${k}" aria-label="${escapeAttr(Q[k][i])}"><span class="${Door369.cls(Q[k][0])}"></span></button>`).join("")}</div><p class="ac491-say" role="status"></p><div class="ac491-do off"><button type="button" class="btn primary" data-ac="on">${U.ac491On}</button><button type="button" class="btn" data-ac="lib">${U.ac491Lib}</button></div>`, 1);
+    const $ = s => this.panel.querySelector(s), ar = w => `<span lang="ar" dir="rtl">${w}</span>`, right = () => { this.ok = true; $("[data-pic=asad]").classList.add("ok"); $("[data-pic=asad]").insertAdjacentHTML("beforeend", `<em>${IconSet.svg("check", true)}</em>`); this.panel.querySelectorAll("[data-pic]").forEach(b => { b.disabled = true; }); $(".ac491-say").innerHTML = U.ac491Yes.replace("{w}", ar(Q.asad[1])).replace("{g}", Q.asad[i]); $(".ac491-do").classList.remove("off"); };
+    $("[data-pic=asad]").onclick = () => { right(); $("[data-ac=on]").focus({ preventScroll: true }); $("[data-ac=on]").scrollIntoView({ block: "nearest" }); }; $("[data-pic=kitab]").onclick = e => { e.currentTarget.disabled = true; e.currentTarget.classList.add("no"); $(".ac491-say").innerHTML = U.ac491No.replace("{b}", ar(Q.kitab[1])); };
+    $("[data-ac=on]").onclick = () => this.steps(); $("[data-ac=lib]").onclick = () => this.leave(); if (this.ok) right(); this.focus(); },
+  // on into the first step itself: its first word has just been met and asked, so it goes on after them
+  steps(){ LESSON = null; Late374.need(() => { const f = () => { if (bodyGate341(f)) return; this.leave(); Ilk379.go(); try { const G = Ilk379.G, st = G && G.st, a = st && st.pool.a; if (!a || G.i || !a.includes("asad") || !a.includes("kitab")) return; const P = Object.assign(Ilk379.draw0(st), { a: ["asad", "kitab", ...a.filter(w => w !== "asad" && w !== "kitab")] }), q = Ilk379.build(st, P);
+      if (q[0].k === "see" && q[0].w === "asad" && q[1].k === "w2p" && q[1].w === "asad") { Object.assign(G, { P, q, n: q.length, i: 2, at: 2 }); Ilk379.draw(); } } catch (e) {} }; f(); }); },
+  // ---- for the reader who was here before the opening was: once, a small card; and at any time the button in Settings
+  play(){ this.take({ again: 1 }); if (this.el) this.el.querySelector(".o-skip").focus(); },
+  card(){ try { if (!Scene377.can() || this.el || localStorage.getItem(this.KEY) || localStorage.getItem("qissa-welcomed") !== "1" || document.getElementById("see491")) return; const n = +(localStorage.getItem("qissa-see491") || 0); if (n >= 3) return; localStorage.setItem("qissa-see491", n + 1); } catch (e) { return; }
+    const U = ui(), c = document.createElement("aside"); c.id = "see491"; c.setAttribute("aria-label", U.ac491See); c.innerHTML = `<img src="${Scene377.file("rihle-" + City491.lv())}" alt="" width="72" height="72"><div><p>${U.ac491Card}</p><button type="button" class="btn primary">${U.ac491See}</button></div><button type="button" class="x491" aria-label="${escapeAttr(U.ac491X)}">×</button>`; document.body.appendChild(c);
+    c.querySelector(".btn").onclick = () => { this.seen(); this.play(); }; c.querySelector(".x491").onclick = () => this.seen(); },
+};
+window.addEventListener("keydown", e => Open491.key(e), true);
+window.addEventListener("resize", () => { if (!Open491.el || !Open491.lamp) return; const on = Open491.run.length; Open491.halt(); if (on && !Open491.el.held) Open491.go(Open491.y < 700 ? 1430 : Open491.y, 5000); else Open491.put(Open491.y); });
+if (document.getElementById("op491")) Open491.take();
+// the city of the reader's level behind the library's head, on every visit: one tile of the road (9–10 KB; the larger one on a wide screen), asked for when the shelf stands
+const City491 = {
+  lv(){ return Math.min(6, Math.max(1, state.myLevel || 1)); },
+  head(){ const app = document.querySelector("header.app"), can = Scene377.can(); let d = document.getElementById("city491"); app.classList.toggle("lit491", can && document.body.classList.contains("lib-mode")); if (!can || !document.body.classList.contains("lib-mode")) return;
+    if (!d) { d = document.createElement("div"); d.id = "city491"; d.setAttribute("aria-hidden", "true"); } if (app.firstElementChild !== d) app.prepend(d); if (window.__qissaBootedAt) this.ask(); },
+  ask(){ const d = document.getElementById("city491"), lv = this.lv(), wide = innerWidth * (window.devicePixelRatio || 1) > 1300 && innerWidth > 860 && !BODY341.metered(), f = Scene377.file((wide ? "road-" : "rihle-") + lv); if (!d || !f || d.dataset.f === f) return; d.dataset.f = f; d.dataset.lv = lv;
+    const go = () => { const i = new Image(); i.alt = ""; i.decoding = "async"; i.fetchPriority = "low"; i.onload = () => { if (d.dataset.f !== f) return; d.replaceChildren(i); void i.offsetWidth; i.className = "in"; }; i.src = f; }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 400); },
+};
+// the browser's back key goes back one layer, as the phone app's does: the welcome's second page, the open sheet, the story, and only then the app is left. There
+// are as many entries as open layers (two at most), each made by the reader's own tap, and a layer closed by its own button takes its entry with it
+const Back491 = {
+  on: false, skip: false,
+  depth(){ return (Open491.view && Open491.view !== "main" ? 1 : 0) + (document.body.classList.contains("lib-mode") ? 0 : 1) + (sheet.classList.contains("show") ? 1 : 0); },
+  have(){ return (history.state && history.state.q491) || 0; },
+  sync(){ if (this.skip) return; const h = this.have(), w = this.depth(); if (w > h) for (let i = h + 1; i <= w; i++) history.pushState({ q491: i }, ""); else if (w < h) { this.skip = true; history.go(w - h); } },
+  pop(){ if (this.skip) { this.skip = false; this.sync(); return; } for (let n = 0; n < 3 && this.depth() > this.have(); n++) if (onNativeBack() === "exit") break; this.sync(); },
+  start(){ if (this.on || NATIVE_SHELL || typeof MutationObserver === "undefined") return; try { history.scrollRestoration = "manual"; /* taking an entry back must not move the page: the browser put the shelf back to its old place under the reader's finger */ history.replaceState(history.state, ""); } catch (e) { return; } this.on = true; let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => this.sync(), 0); }, mo = new MutationObserver(later), o = { attributes: true, attributeFilter: ["class"] }; mo.observe(document.body, o); mo.observe(sheet, o); mo.observe(document.body, { childList: true });
+    window.addEventListener("popstate", () => this.pop()); this.later = later; later(); },
+};
+// the first story ever opened says one thing, once: a word can be tapped. It goes with the first tap
+const Tip491 = {
+  KEY: "qissa-tip491", get(){ try { return localStorage.getItem(this.KEY); } catch (e) { return "1"; } }, put(v){ try { localStorage.setItem(this.KEY, v); } catch (e) {} },
+  before(){ if (this.get() === null) this.put(state.lastRead || state.deck.length || Object.keys(state.progress).length || STORIES.length < 2 ? "1" : "0"); },
+  under(sen, before){ if (sen !== CHAPTERS[0].sentences[0] || this.get() !== "0") return; const p = document.createElement("p"); p.id = "tip491"; p.textContent = ui().ac491Tip; storyEl.insertBefore(p, before); },   /* under the first sentence, by whoever draws it: a redraw (size, mode, language) keeps it */
+  tap(e){ const p = document.getElementById("tip491"); if (p && e.target.closest && e.target.closest("#story .word")) { Tip491.put("1"); p.className = "gone"; } },
+};
+document.addEventListener("click", Tip491.tap, true);
+/* ==== v491-ACL END ==== */
 /* ==== v379-BEG BEGIN · the first steps (CLAUDE.md «v379-BEG»; content/first_steps.json → FIRST379)
    For a learner who reads the letters and knows little else. A step is 3–5 minutes: one new thing is shown on a screen of its own, tried once with half
    of it given, then used alone. A wrong answer says in one line why THAT choice does not fit, asks an easier question of the same kind, and brings the

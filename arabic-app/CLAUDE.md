@@ -24734,3 +24734,45 @@ the title are one line that moves sideways. Roles, layers, speed, underlines are
 «v338 / v340 / v379-BEG way in» (the window opens the page; the first shelf card may begin at 730, for a new learner with two buttons at 800, before 640: the first story is now at the top), «v368-D» (own level first), «v369-D» (larger cards, a level
 row ≤ 320 px, before 210), «wave 72» (the window's painting is the first way in), «v377-ART served / opening» (the shelf shows paintings of its own; they may not come before the boot). The harness presses a control that is hidden from 861 px
 in the page itself; the check of what is visible there is «front».
+
+## v491-ACL — the opening past six cities, one plain question, the city behind the library's head, the browser's back key (2026-12-25)
+
+**1 · The opening** (`Open491`, `script#op491js` in the head, 3 KB, runs before the app). One painted road through Basra, Kufa, Baghdad, Damascus, Cairo and Istanbul, a lantern (an `<img>`) going along it, a small sign with each city's name. It starts
+with the first three small files, lights up when they are decoded, and walks on only when the app has let go of the line. Nothing waits for it: the welcome comes up beside it as soon as the app is ready, and the brand line goes away first, so that two
+texts never stand in one place. `qissa-op377` (the old key would have hidden the new opening from everybody) is not read; the new key is written only after the pictures stood. «Geç» is there from the first paint. Reduced motion: the first city, still.
+Data saver, a lost file, `file://`: the welcome alone on the plain ground (class `bare`). Wide or sharp screens take the larger tiles (`road-1..6`, 6 files, at most 42 KB each) after the app is ready, one by one, each put in place when it is decoded.
+**2 · The welcome** (`Open491.main`): «Yola nereden çıkalım?» with four answers, one tap each; the three-step form (level, goal, look) and its strings are gone. The goal stays 20 / 5 and the look follows the device until the reader changes them.
+- «Arapça hiç bilmiyorum»: level 1 and at once the first question: أَسَدٌ, its meaning under it, lion or book. Then the first steps go on from their third item, or the library.
+- «Yazıyı okuyorum»: the first easy story. It is fetched while the question is read (`this.one`), and no shelf is drawn on the way (`level(lv, quiet)`): the redraw stood in the middle of the story's arrival and cost 0.3 s on a slow phone.
+- «Kısa hikâyeleri anlıyorum»: level 2, its first story. «Medresede okudum»: Emsile, the placement, the stories of level 3, or a level by hand. Quietly «Hocayım»: stories, lessons, the Guide.
+- Where the task asked for the Arabic question as the very first screen, the plain question won: somebody who reads no Arabic should not meet Arabic before being asked. It is one tap away, with its meaning.
+**3 · A returning reader** (`City491`): the city of the reader's level as a band behind the library's head (`rihle-N`, 9–10.5 KB, asked for after the shelf stands, text at least 6.78:1 in 144 measurements), and one card «Açılışı izle», on at most three
+visits until it is watched or closed. `Door368.land` leaves the FIRST landing of a visit at the head: from level 3 on, and on wide screens, the door used to land past it and nobody would have seen the band. The Settings button stays.
+**4 · The browser's back key** (`Back491`): entries are open layers, at most two (story, sheet). Word card → story → library → out of the app; a reload in the middle and a `#` link work. The Android shell's `onNativeBack` asks the opening first.
+**5 · Smaller.** No tour by itself; in the first story one line under the first sentence, «Bir kelimeye dokun, anlamı açılır», until the first word is tapped (`Tip491`). The placement opens its own sheet and ends in a story at the level found. The first
+steps stand on Today's card while steps are left, second once a story is in hand, and can be hidden. A game without enough words has a button to a short story. The Atölye search knows emsile, binâ, çekim, sîga, kalıp, vezin, kök, i'rab.
+
+**Figures**, the hosted copy before and after, empty profile. `tools/first_use_gauge.js` (new; TR / EN):
+
+| | before | after |
+|---|---|---|
+| taps to the first right answer | 6 | 2 |
+| taps to the end of the first step | 27 | 23 |
+| words to read before the first answer | 286 / 374 | 38 / 65 |
+| the back key on an open sheet | out of the app | the sheet closes |
+| core code / all before the first card (`web_launch_test --only split`) | 252 / **493 KB, over its 480** | 229 / 472 KB |
+| first story's words, 8 Mbps and 4× slower CPU, median of 10 | 1.76 s | 1.70 s with «Geç», 1.80 s with the second answer |
+| the same, from the tap | 0.31 s | 0.29 s and 0.39 s |
+| first story at 1.6 Mbps, median of 3 | 4.98 s | 4.95 s |
+
+The runs lie between 1.5 and 2.2 s, so a tenth of a second is within the noise; before the shelf's redraw was taken out of the way the answer's path stood at 2.07–2.31 s against 1.65–1.99 s. The size came down by measuring `tools/code_split.json` again (6 names and 16
+strings more in the late code, most of them from other tasks of v491; 2 strings back in the core); five names the measurement would also have moved stay in the core, because the welcome's hand-picked level needs them.
+**What went wrong on the way.** The opening's first form drew broken-picture icons without its files. The tip stood ABOVE the first sentence and pushed it past its pin of 460 px («v377-ART: served»); it stands under it now. The link «İlk adımları gizle»
+squeezed the title on the folded card of a phone to «Bugünün …»; it shows on the open card only. `v377-ART: served` asked for no picture at the door: it now asks for exactly one, `rihle-1`.
+Taking a history entry back made the browser restore an old scroll position: a reader who closed a sheet and scrolled at once was thrown back («v368-D» was red for it, and only it). `history.scrollRestoration = "manual"`, with a case of its own.
+The tip was drawn by `openStory` alone and every redraw (size, mode, language) wiped it: `renderOne` draws it now, after the first sentence of the text («v362» was red for it; that check taps a word between its two pictures, so it runs without the line).
+
+**Checks.** New: «v491-ACL — the opening», «v491-ACL — the browser's back key». Rewritten openly for the new welcome: «first run asks the level once», «wave 127», «v351» (the tour starts from the Guide only), «v376-GAM — where do I start», «v379-BEG — the way in», the first
+page of «v374-WEB». Red in the base too, run side by side, and not mended here: «v362 … within budget» (its old page cannot be put together: `page_data.py whole`), «v338», «v341», «v343», «v351-I» (one example), «v368-ML», «v368-Q»; «wave 136» is red with that model's own message (not run on the base): the i'rab model on the page is fitted on 274 stories and the page holds 276, so the refit chain has to be run at the release.
+
+**Not done.** Emsile and Binâ in the Atölye search lead to the tools, not to the lessons (the index is being rewritten elsewhere). At 320 px in English the date line runs 12 px under the search button, as before.
