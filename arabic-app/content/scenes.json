@@ -1,5 +1,5 @@
 {
- "note": "(v377-ART) The painted pictures of the app. pictures: name → what it shows, the tool that made it, the generation's id, the day; the file is prototype/pictures/<name>-<hash>.avif|webp (tools/picture.py). stories: story id → the scene at the head of its page. A scene shows a line of its own story: line = chapter.sentence. No human figure, no writing, no building of worship in any of them.",
+ "note": "(v377-ART) The painted pictures of the app. pictures: name → what it shows, the tool that made it, the generation's id, the day; the file is prototype/pictures/<name>-<hash>.avif|webp (tools/picture.py). stories: story id → the scene at the head of its page. A scene shows a line of its own story: line = chapter.sentence. No human figure, no writing, no building of worship in any of them. cards (v491-GOR): story id → the left edge x of the 585-wide window its shelf card shows, and the scene file it was cut from (tools/scene_cards.py cuts them and checks them).",
  "stories": {
   "al-asad-wa-al-far": "scene-al-asad-wa-al-far",
   "al-ghurab-wa-al-thalab": "scene-al-ghurab-wa-al-thalab",
@@ -48,6 +48,196 @@
   "sahl-al-hamama": "scene-sahl-al-hamama",
   "sahl-al-saratan": "scene-sahl-al-saratan",
   "sahl-nakhlat-urqub": "scene-sahl-nakhlat-urqub"
+ },
+ "cards": {
+  "al-asad-wa-al-far": {
+   "x": 130,
+   "of": "0c53d9551d"
+  },
+  "al-ghurab-wa-al-thalab": {
+   "x": 100,
+   "of": "eb62354b5f"
+  },
+  "ashab-al-kahf": {
+   "x": 130,
+   "of": "524b3dac04"
+  },
+  "sahl-al-kalb-wa-al-zill": {
+   "x": 120,
+   "of": "536f255d98"
+  },
+  "sahl-al-sabi-wa-al-taam": {
+   "x": 97,
+   "of": "0f76515b9f"
+  },
+  "sahl-al-naim-wa-al-liss": {
+   "x": 195,
+   "of": "5e33be8c61"
+  },
+  "sahl-al-dhib-wa-al-qaws": {
+   "x": 140,
+   "of": "c3d206c4c0"
+  },
+  "sahl-juha-wa-al-sahaba": {
+   "x": 97,
+   "of": "7a65191ef2"
+  },
+  "sahl-al-qamis-al-ahmar": {
+   "x": 97,
+   "of": "acfc80b481"
+  },
+  "sahl-al-ijl-wa-al-jarra": {
+   "x": 97,
+   "of": "5502c5a6fa"
+  },
+  "ashab-al-fil": {
+   "x": 100,
+   "of": "84ce965bb4"
+  },
+  "hud-wa-aad": {
+   "x": 110,
+   "of": "1a5aeed24b"
+  },
+  "musa-fi-madyan": {
+   "x": 97,
+   "of": "ad06d9534b"
+  },
+  "musa-wa-bani-israil": {
+   "x": 97,
+   "of": "238ff18079"
+  },
+  "musa-wa-firawn": {
+   "x": 80,
+   "of": "f741753812"
+  },
+  "musa-wal-khadir": {
+   "x": 60,
+   "of": "22f496310c"
+  },
+  "nuh-wa-al-safina": {
+   "x": 110,
+   "of": "27c454cf1e"
+  },
+  "qisas-al-nabiyyin-1": {
+   "x": 97,
+   "of": "03736b2440"
+  },
+  "qisas-al-nabiyyin-2": {
+   "x": 120,
+   "of": "2117496be8"
+  },
+  "salih-wa-al-naqa": {
+   "x": 130,
+   "of": "2bf8b93cec"
+  },
+  "sulayman-wa-al-hudhud": {
+   "x": 170,
+   "of": "c9218b4a76"
+  },
+  "suwar-ma-bika-ya-umayr": {
+   "x": 60,
+   "of": "d7241bcc40"
+  },
+  "yunus-wa-al-hut": {
+   "x": 97,
+   "of": "7c8f59dbde"
+  },
+  "kalila-01-al-sawt": {
+   "x": 120,
+   "of": "98ac5747bb"
+  },
+  "kalila-02-al-tabl": {
+   "x": 50,
+   "of": "779719af7e"
+  },
+  "kalila-03-al-thawr-al-sadiq": {
+   "x": 100,
+   "of": "f082cce087"
+  },
+  "kalila-04-al-ghurab-wa-al-hayya": {
+   "x": 70,
+   "of": "fb3bfc7ecb"
+  },
+  "kalila-05-al-samakat-al-thalath": {
+   "x": 97,
+   "of": "c1a361b408"
+  },
+  "kalila-06-al-batta-wa-al-najm": {
+   "x": 40,
+   "of": "12def89ee3"
+  },
+  "kalila-07-al-sulahfah": {
+   "x": 100,
+   "of": "d1863ad073"
+  },
+  "kalila-08-al-asad-wa-al-thawr": {
+   "x": 110,
+   "of": "f1eda2236a"
+  },
+  "kalila-09-al-qurud-wa-al-nur": {
+   "x": 130,
+   "of": "c0e5ab4102"
+  },
+  "kalila-10-al-haqq": {
+   "x": 120,
+   "of": "360154cd33"
+  },
+  "rihla-01-al-tair": {
+   "x": 97,
+   "of": "12da1fdeac"
+  },
+  "rihla-02-al-salam": {
+   "x": 120,
+   "of": "5c63d8688c"
+  },
+  "rihla-03-al-ghanam": {
+   "x": 97,
+   "of": "65aa283577"
+  },
+  "rihla-05-al-dayf": {
+   "x": 97,
+   "of": "20403829c1"
+  },
+  "rihla-06-al-dalil": {
+   "x": 150,
+   "of": "bcf439458d"
+  },
+  "rihla-07-al-jalid": {
+   "x": 97,
+   "of": "beff0e7963"
+  },
+  "rihla-08-al-safina": {
+   "x": 97,
+   "of": "e62cb7939b"
+  },
+  "rihla-10-khayl-al-bahr": {
+   "x": 110,
+   "of": "3be418bd92"
+  },
+  "juha-wa-al-himar": {
+   "x": 97,
+   "of": "0e2d4d92c6"
+  },
+  "al-asad-wa-al-arnab": {
+   "x": 20,
+   "of": "36c66dc93b"
+  },
+  "sahl-al-thawr-al-abyad": {
+   "x": 20,
+   "of": "337ec812d6"
+  },
+  "sahl-al-hamama": {
+   "x": 120,
+   "of": "618fbc561c"
+  },
+  "sahl-al-saratan": {
+   "x": 70,
+   "of": "f3d8a21a48"
+  },
+  "sahl-nakhlat-urqub": {
+   "x": 130,
+   "of": "8810f7a605"
+  }
  },
  "pictures": {
   "scene-al-asad-wa-al-far": {

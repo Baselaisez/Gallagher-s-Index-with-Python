@@ -30,7 +30,7 @@ cp -r prototype/icons "$OUT/icons"
 # (v349) recorded narration (narration/<story>/audio/): plain files beside the page, fetched only on a story's first listen
 if [ -d prototype/narration ]; then cp -r prototype/narration "$OUT/narration"; fi
 # (v375-WEB) pictures/<name>-<10 hex>.webp (tools/picture.py names and checks them): fetched only when a screen shows one
-if [ -d prototype/pictures ]; then python3 tools/picture.py --check >/dev/null || { python3 tools/picture.py --check >&2; exit 3; }; mkdir "$OUT/pictures"; find prototype/pictures -maxdepth 1 -type f ! -name '*.json' -exec cp {} "$OUT/pictures/" \;; fi
+if [ -d prototype/pictures ]; then python3 tools/picture.py --check >/dev/null || { python3 tools/picture.py --check >&2; exit 3; }; python3 tools/scene_cards.py --check >&2 || exit 3; mkdir "$OUT/pictures"; find prototype/pictures -maxdepth 1 -type f ! -name '*.json' -exec cp {} "$OUT/pictures/" \;; fi
 # (v491-DSA) fonts/: pubsplit wrote the reader's files from the page itself; the entrance page names the same ones. The licence goes with them.
 python3 tools/ar_font.py --check >&2 || exit 3; face="$(python3 -c 'import sys; sys.path.insert(0, "tools"); import ar_font; print(ar_font.FACE)')"
 cp "prototype/fonts/OFL-$face.txt" "$OUT/fonts/"

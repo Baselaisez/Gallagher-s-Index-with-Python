@@ -335,7 +335,8 @@ def load_covers(stories):
 
 
 def load_scenes(stories):
-    """(v377-ART) the painted scenes: SCENES377 = {f: name → "pictures/<name>-<hash>.webp", s: story id → name}. The names are content/scenes.json's
+    """(v377-ART) the painted scenes: SCENES377 = {f: name → "pictures/<name>-<hash>.webp", s: story id → name, c: story id → its shelf card's
+    file (v491-GOR, tools/scene_cards.py)}. The names are content/scenes.json's
     (each scene with the line of its story it shows, how it was made); the file is the one of prototype/pictures/ that carries the name.
     A scene without a file, or of a story that is not here, is dropped, so the page never asks for a missing picture."""
     import re
@@ -349,7 +350,8 @@ def load_scenes(stories):
             files[x[1]] = "pictures/" + f.name
     ids = {s["id"] for s in stories}
     op = m.get("open") or []
-    return {"o": [files[n] for n in op] if all(n in files for n in op) else [], "f": {n: files[n] for n in m["pictures"] if n in files}, "s": {k: v for k, v in m["stories"].items() if k in ids and v in files}}
+    return {"o": [files[n] for n in op] if all(n in files for n in op) else [], "f": {n: files[n] for n in m["pictures"] if n in files}, "s": {k: v for k, v in m["stories"].items() if k in ids and v in files},
+            "c": {k: files["card-" + k] for k in m["stories"] if k in ids and "card-" + k in files}}
 
 
 def build_shelf_catalog(stories):

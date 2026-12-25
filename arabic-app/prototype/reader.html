@@ -4070,6 +4070,31 @@ table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0;
 /* the names screen is longer than the phone: it fades out above the button, so one sees that it goes on; at its end the text stands clear of the fade */
 .lk379:has(.lk-bk) .end-foot376::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 44px; margin-bottom: 1px; background: linear-gradient(to bottom, transparent, var(--panel)); pointer-events: none; } .lk379 .lk-bk { margin-bottom: 40px; }
 /* ==== v379-BAL END ==== */
+/* v491-GOR BEGIN — the library the owner asked for (CLAUDE.md «v491-GOR»; code: Pic491, Vit491, after «v368-D END») */
+/* A · the card: a painting (or the story's drawing) in one 3:2 frame, the Arabic title, the title in the reader's language, the length */
+#story.rows368 { --cw: clamp(8.75rem, calc((100vw - 3.4rem) / 2.2), 13rem); --gap491: .875rem; --ph491: calc(var(--cw) * 2 / 3); --ch: calc(var(--ph491) + 8.5rem); }
+#story.rows368 .cd368 { display: flex; flex-direction: column; text-align: start; border-radius: var(--r-md); }
+#story.rows368 .cd368 .cover { flex: none; height: auto; aspect-ratio: 3 / 2; border: 0; border-radius: 12px; background-size: contain; background-color: color-mix(in srgb, var(--lvlc, var(--accent)) 16%, var(--tile369)); }
+#story.rows368 .cd368 .cover:not(.cv369) { background-size: cover; }
+#story.rows368 .cd368.ph368::after { height: auto; aspect-ratio: 3 / 2; border: 0; border-radius: 12px; }
+.pn491 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.pn491.in { opacity: 1; }
+#story.rows368 .cover.pt491::after { background: rgba(10, 14, 22, .08); }
+#story.rows368 .cd368 .t { flex: none; display: -webkit-box; height: auto; max-height: calc(4.2rem + 6px); padding: 5px 2px 1px; font: 700 1.375rem/2.1rem var(--ar-font); text-align: left; }
+#story.rows368 .cd368.t2 .t { font-size: 1.25rem; line-height: 1.95rem; }
+#story.rows368 .cd368 .tt491 { flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; padding: 0 2px; font: 600 var(--t-md)/1.35 var(--ui-font); color: var(--ink); text-wrap: pretty; }
+#story.rows368 .cd368 .meta-row { flex: none; justify-content: flex-start; height: 1.375rem; margin: 2px 0 0; padding: 0 2px; }
+#story.rows368 .cd368 .meta-row .chip { font: 400 var(--t-sm)/1.375rem var(--ui-font); }
+#story.rows368 .cd368 .chip.newchip { top: var(--s2); inset-inline-end: var(--s2); padding: 1px 8px; font: 700 var(--t-xs)/1.5 var(--ui-font); }
+.row368 { gap: var(--gap491, var(--s2)); }
+.ok368 { width: 28px; height: 28px; inset-block-end: var(--s2); inset-inline-end: var(--s2); } .ok368 svg { width: 16px; height: 16px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pn491 { transition: opacity .3s var(--ease), transform .5s var(--ease); }
+  #story.rows368 .cd368:hover .pn491 { transform: scale(1.045); }
+}
+@media (prefers-reduced-motion: no-preference) { .pn491 { transition: opacity .3s var(--ease), transform .5s var(--ease); } }
+@media (min-width: 700px) { #story.rows368 { --cw: 13rem; --gap491: 1.25rem; } }
+/* v491-GOR END */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -59644,14 +59669,14 @@ const Door369 = {
   cv: null, cuts: new Map(), font: "",
   // v491-DSA BEGIN — the titles were measured before the page's own Arabic face was there: measured again once it is, and a drawn card whose cut
   // changed gets its new words (the text of the title alone; its card, its place and its label stay)
-  recut491(){ this.cuts.clear(); let list = []; try { list = STORIES; } catch (e) { try { list = CATALOG; } catch (x) {} } const by = new Map(list.map(s => [s.id, s])); let n = 0;
+  recut491(){ this.cuts.clear(); this.font = ""; let list = []; try { list = STORIES; } catch (e) { try { list = CATALOG; } catch (x) {} } const by = new Map(list.map(s => [s.id, s])); let n = 0;
     document.querySelectorAll("#story .it368 [data-sid368] .t, #story .it368 [data-story-id] .t").forEach(t => { const c = t.closest("[data-sid368],[data-story-id]"), st = by.get(c.dataset.sid368 || c.dataset.storyId);
       if (!st || !t.firstChild || t.childNodes.length !== 1 || t.firstChild.nodeType !== 3) return; const s = this.cut(st); if (s !== t.textContent) { t.textContent = s; n++; } }); return n; },
   face491(){ try { const f = getComputedStyle(document.documentElement).getPropertyValue("--ar-font"); return Promise.all(["", "700 "].map(w => document.fonts.load(w + "16px " + f, "ق"))).then(() => document.fonts.ready).then(() => this.recut491()).catch(() => 0); } catch (e) { return Promise.resolve(0); } },
   // v491-DSA END
   width(){ let w = 390; try { w = window.innerWidth || 390; } catch (e) {} return w >= 700 ? 116 : Math.min(108, Math.max(92, (w - 41.6) / 3.3)); },
-  cut(st){ const ar = st.title.ar; if (stripAr(ar).replace(/[^ء-ي]/g, "").length < 20) return ar; const W = this.width() - 3, k = st.id + "|" + Math.round(W), hit = this.cuts.get(k); if (hit !== undefined) return hit; let out = ar;
-    try { if (!this.cv) { this.cv = document.createElement("canvas").getContext("2d"); const cs = getComputedStyle(document.documentElement); this.font = `${0.9375 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--ar-font") || "serif"}`; }
+  cut(st){ const ar = st.title.ar; if (stripAr(ar).replace(/[^ء-ي]/g, "").length < 20) return ar; const W = this.width() - 5, k = st.id + "|" + Math.round(W), hit = this.cuts.get(k); if (hit !== undefined) return hit; let out = ar;
+    try { if (!this.cv) { this.cv = document.createElement("canvas").getContext("2d"); } if (!this.font) { const cs = getComputedStyle(document.documentElement); this.font = `700 ${1.25 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--ar-font") || "serif"}`;   /* (v491-GOR) .cd368.t2 .t */ }
       const g = this.cv; g.font = this.font; g.direction = "rtl"; const ws = ar.split(/\s+/).filter(Boolean), sp = g.measureText(" ").width, dots = g.measureText("…").width; let line = 1, x = 0, end2 = -1, x2 = 0;
       for (let i = 0; i < ws.length; i++) { const wd = g.measureText(ws[i]).width; if (x && x + sp + wd > W) { line++; x = wd; if (line === 3) { end2 = i; break; } } else x += (x ? sp : 0) + wd; if (line === 2) x2 = x; }
       if (end2 > 0) { let n = end2; while (n > 1 && x2 + dots > W) { n--; x2 -= sp + g.measureText(ws[n]).width; } out = ws.slice(0, n).join(" ") + "…"; } } catch (e) {}
@@ -61755,6 +61780,29 @@ Object.assign(L.tr, {
   view368: "Kütüphane görünümü", view368Rows: "Satırlar", view368List: "Liste", tc368More: "Dersin adımlarını göster", tc368Less: "Dersin adımlarını gizle",
 });
 // ── v368-D END
+// ── v491-GOR BEGIN · the library the owner asked for: paintings, bigger type, a wide screen, rows that move sideways (CLAUDE.md «v491-GOR»)
+/* A · a card's painting (SCENES377.c, tools/scene_cards.py) lies over the story's drawing and is asked for only when its card comes near the screen,
+   which is never before the first frame. It fades in over the drawing; where it does not come (offline, the one-file reader, the APK, data saver)
+   the drawing stays. A painting seen once in this visit is there at once when the shelf is drawn anew. */
+const Pic491 = {
+  io: null, got: new Set(),
+  file(id){ return SCENES377.c && SCENES377.c[id] && Scene377.can() ? SCENES377.c[id] : ""; },
+  tag(id){ const f = this.file(id); return !f ? "" : this.got.has(f) ? `<img class="pn491 in" src="${f}" width="480" height="320" alt="" decoding="async">` : `<img class="pn491" data-pn="${f}" width="480" height="320" alt="" decoding="async">`; },
+  load(i){ const f = i.dataset.pn; if (!f) return; delete i.dataset.pn; i.onerror = () => i.remove();
+    i.onload = () => { this.got.add(f); (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => { i.classList.add("in"); if (i.parentElement) i.parentElement.classList.add("pt491"); }); }; i.src = f; },
+  // the cards of `root` that wait for a painting are watched; scrollMargin: a card just outside its sideways row counts as near (an older browser loads it as it comes in)
+  watch(root){ const xs = root.querySelectorAll("img[data-pn]"); if (!xs.length) return; if (!window.IntersectionObserver) { xs.forEach(i => this.load(i)); return; }
+    if (!this.io) this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.io.unobserve(e.target); const i = e.target.querySelector("img[data-pn]"); if (i) this.load(i); } }, { rootMargin: "200px 0px", scrollMargin: "0px 260px" });
+    xs.forEach(i => this.io.observe(i.closest(".cd368, .sl491") || i.parentElement)); },
+};
+{ const C0 = Door369.cover; Door369.cover = function (st, m, inner) { const p = Pic491.tag(st.id), h = C0.call(this, st, m, p + (inner || "")); return p && / in"/.test(p) ? h.replace('class="cover', 'class="cover pt491') : h; };
+  const I0 = Door368.inner; Door368.inner = function (st, m) { return I0.call(this, st, m).replace('<div class="s">', `<div class="tt491">${this.E(T(st.title) || "")}</div><div class="s">`); };
+  const B0 = Door368.build; Door368.build = function () { const r = B0.apply(this, arguments); Pic491.watch(storyEl); return r; };
+  const F0 = Door368.fill; Door368.fill = function (card) { const r = F0.call(this, card); if (r) Pic491.watch(card.parentElement); return r; }; }
+// the title is cut for the card's own width and size (v369-D's cut, two lines): the numbers of the CSS above
+Door369.width = function () { let w = 390; try { w = window.innerWidth || 390; } catch (e) {} const r = this.rem491(); return w >= 700 ? 13 * r : Math.min(13 * r, Math.max(8.75 * r, (w - 3.4 * r) / 2.2)); };
+Door369.rem491 = function () { return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; };
+// ── v491-GOR END
 // ── v371-T · the stored line's ghost and its unsaid seat, remembered by the line. A story's render reads every token's iʿrāb line twice
 // over (TaqdirEngine.fromLine → HadhfEngine.authored, ~30 regular expressions a line and more each round): 28 % of an open of al-Nadwī's
 // Sīra at 4× CPU, the chief share of its ×1.2–1.4 against the release (v362's A/B). Both read the LINE's text and nothing else, so the
