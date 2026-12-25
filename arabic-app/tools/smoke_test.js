@@ -2738,6 +2738,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const btn = await page.locator('.sentence .irab-btn').first().textContent();
     if (!btn.includes('تركيب')) throw new Error('sentence button reads: ' + btn);
     await page.locator('.sentence .irab-btn').first().click();
+    // (v492-THL) at levels 1 and 2 the sheet opens short; the whole analysis is one tap away
+    await page.waitForSelector('.sheet.show .sd-btn, .sheet.show .irab-sheet', { timeout: 10000 }); if (await page.locator('.sheet.show .sd-btn').count() && !(await page.locator('.sheet.show .irab-sheet').count())) await page.locator('.sheet.show .sd-btn').first().click();
     await page.waitForSelector('.sheet.show .irab-sheet', { timeout: 10000 });
     // Every Samti sentence carries authored clause rows; count must match data.
     const exp = await page.evaluate(() => (CUR.chapters[0].sentences[0].jumal || []).length);
