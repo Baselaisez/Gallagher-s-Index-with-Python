@@ -196,7 +196,40 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
     gtext=glate+"__qissaGrammar350("+jp(dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {})))+");\n"
     if PACK: gsplit=packjs("vars",gtabs+[["=",dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {}))]],"g1")["name"]
     else: gsplit=hname("g1",gtext); open(os.path.join(out,gsplit),"w",encoding="utf-8").write(gtext)
-core_text=head+"const STORIES = "+jp(meta)+";\n"+rest
+# ==== v492-HIZ BEGIN — the core slice carries nothing twice and nothing the core code does not read (hosted copy only: QISSA_CODESPLIT)
+# 1. The page's own CATALOG (inline, for the first cards) names every story already: what a story repeats from it is taken from there when the slice runs, in the
+#    key order the repository's page has. Only a field equal in ALL stories is left out; tools/web_launch_test.js compares every story with the repository's page.
+# 2. The code is split first, so that this file can look (core_words.json): a table (NAME = JSON;) whose name stands nowhere in the core code rides at the head of the first late file.
+#    Nobody has to list it. BODY341.arriveG350 fills CATECHISM from the grammar slice, which is asked for after the late code only: that one use does not count.
+# 3. The titles of the notes: the core reads those of the rule of the day (rd_line). A course's page names others, but it waits for the tables (Lab375.course); they ride with the late code.
+LATE492=[]; split492=None
+if CODESPLIT:
+    pg=t[:i]+"\n</script>"; cs=pg.find("<script>"); code=pg[cs+len("<script>"):pg.find("</script>",cs)]
+    a,z=code.find("// __CATALOG_START__"),code.find("// __CATALOG_END__"); assert 0<=a<z,"catalog markers"
+    CAT={c["id"]:c for c in json.loads(re.search(r"(?m)^const CATALOG = (.*);$",code[a:z])[1])}
+    with tempfile.TemporaryDirectory() as td:
+        f=os.path.join(td,"app.js"); open(f,"w",encoding="utf-8").write(code[:a]+code[z+len("// __CATALOG_END__"):])
+        if subprocess.run(["node",SPLITJS,f,td]).returncode!=0: sys.exit("pubsplit: the code split failed (QISSA_CODESPLIT=1) — nothing written for the code")
+        split492=[open(os.path.join(td,"core.js"),encoding="utf-8").read()]; k=1; seen=set(json.load(open(os.path.join(td,"core_words.json"),encoding="utf-8")))
+        while os.path.exists(os.path.join(td,f"late{k}.js")): split492.append(open(os.path.join(td,f"late{k}.js"),encoding="utf-8").read()); k+=1
+    same=[k for k in meta[0] if k!="id" and all(m["id"] in CAT and k in m and k in CAT[m["id"]] and d(m[k])==d(CAT[m["id"]][k]) for m in meta)]
+    order=list(meta[0]); odd=[m["id"] for m in meta if list(m)!=order]; assert not odd,"a story's fields stand in another order: "+", ".join(odd[:3])
+    stories492="const STORIES = ((A, K, C) => A.map(s => { const c = C.get(s.id), o = {}; for (const k of K) o[k] = k in s ? s[k] : c[k]; return o; }))("+jp([{k:v for k,v in m.items() if k not in same} for m in meta])+", "+jp(order)+", new Map(CATALOG.map(c => [c.id, c])));\n"
+    keep=[]
+    for line in rest.split("\n"):
+        m=re.match(r"const (\w+) = (?=[\[{\"]).*;$",line)
+        if m and m[1] not in seen: LATE492.append(line)
+        else: keep.append(line)
+    rest="\n".join(keep)
+    gt=_cut(rest,"GRAMMAR")
+    if gsplit and gt:
+        out492={n:g["title"] for n,g in gt[2].items() if "title" in g and not g.get("examples") and n in gh}
+        light={n:({k:v for k,v in g.items() if k!="title"} if n in out492 else g) for n,g in gt[2].items()}
+        rest=rest[:gt[0]]+"const GRAMMAR = "+jp(light)+";"+rest[gt[1]:]
+        LATE492.append("for (const [k, t] of Object.entries("+jp(out492)+")) GRAMMAR[k].title = t;")   # (their place among the keys comes back with the grammar slice: __o)
+    core_text="// __DATA_START__\n"+stories492+re.sub(r"\n{2,}","\n",rest)
+else: core_text=head+"const STORIES = "+jp(meta)+";\n"+rest
+# ==== v492-HIZ END
 core=hname("d1",core_text); open(os.path.join(out,core),"w",encoding="utf-8").write(core_text)
 ones=[packs["one"][i] for _,ids in body_list for i in ids] if PACK else []
 names=[core]+([gsplit] if gsplit else [])+([tabs] if tabs else [])+([packs["base"]] if PACK else [])+[b[0] for b in body_list]
@@ -236,14 +269,15 @@ def appfile(text):
     open(os.path.join(out,n),"w",encoding="utf-8").write(text); return n
 late_names=[]
 if CODESPLIT:
-    with tempfile.TemporaryDirectory() as td:
-        a_in=os.path.join(td,"app.js"); open(a_in,"w",encoding="utf-8").write(app)
-        if subprocess.run(["node",SPLITJS,a_in,td]).returncode!=0: sys.exit("pubsplit: the code split failed (QISSA_CODESPLIT=1) — nothing written for the code")
-        app=open(os.path.join(td,"core.js"),encoding="utf-8").read(); k=1
-        while os.path.exists(os.path.join(td,f"late{k}.js")): late_names.append(appfile(minify(open(os.path.join(td,f"late{k}.js"),encoding="utf-8").read()))); k+=1
+    app=split492[0]   # (v492-HIZ) split above, before the core slice was written
+    for k,x in enumerate(split492[1:]): late_names.append(appfile(("\n".join(LATE492)+"\n" if not k else "")+minify(x)))
 appname=appfile(minify(app))
 data_names=list(names)
-loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+",mb:"+str(max(1,round(sum(os.path.getsize(os.path.join(out,n)) for n in names[1:])/1e6)))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+# (v492-HIZ) what each file weighs on the line, in KB: the waiting pill counts these (Late374.sum492); raw: the code files' bytes as the browser reads them
+import gzip as gz492
+def kb492(n): b=open(os.path.join(out,n),"rb").read(); return max(1,round((len(b) if n.endswith(".bin") else len(gz492.compress(b,6)))/1024))
+sizes492={"code":[kb492(n) for n in late_names],"raw":[os.path.getsize(os.path.join(out,n)) for n in late_names],"g":kb492(gsplit) if gsplit else 0,"t":kb492(tabs) if tabs else 0,"b":[kb492(b[0]) for b in body_list]} if late_names else None
+loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+",kb492:"+json.dumps(sizes492,separators=(",",":"))+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+",mb:"+str(max(1,round(sum(os.path.getsize(os.path.join(out,n)) for n in names[1:])/1e6)))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
         ("function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>" if not PACK else

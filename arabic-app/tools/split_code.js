@@ -94,17 +94,36 @@ function split(src, manifest, parts){
   /* a named core statement that needs a late name at load keeps it in the core (the list was measured on older code) */
   for (let again = true; again;) { again = false; S.forEach((n, i) => { if (late.has(i)) return; for (const x of eager[i]) if (late.has(tops.get(x))) { late.delete(tops.get(x)); promoted.push(x); again = true; } }); }
   const closed = i => /^(Function|Class)Declaration$|^(Block|If|Try|For|While)/.test(S[i].type) || src[S[i].end - 1] === ';' ? '' : ';', at = i => src.slice(S[i].start, S[i].end) + closed(i), cut = new Set(manifest.strings || []), moved = [], edits = new Map();
-  for (const t of stringTables(S)) { const go = t.props.filter(p => cut.has(p.key)); if (!go.length || late.has(t.i)) continue; moved.push(`Object.assign(L.${t.lang}, { ${go.map(p => src.slice(p.start, p.end)).join(', ')} });`);
+  for (const t of stringTables(S)) { const go = t.props.filter(p => cut.has(p.key)); if (!go.length || late.has(t.i)) continue; moved.push({ lang: t.lang, go });
     const keep = t.props.filter(p => !cut.has(p.key)); if (!edits.has(t.i)) edits.set(t.i, []); edits.get(t.i).push([t.o.start, t.o.end, `{ ${keep.map(p => src.slice(p.start, p.end)).join(',\n')} }`]); }
   const text = i => { let s = at(i); for (const [a, b, r] of (edits.get(i) || []).sort((x, y) => y[0] - x[0])) s = s.slice(0, a - S[i].start) + r + s.slice(b - S[i].start); return s; };
   const ids = S.map((n, i) => i), lateIds = ids.filter(i => late.has(i)), names = lateIds.flatMap(i => declared(S[i])).sort();
-  const fns = lateIds.filter(i => S[i].type === 'FunctionDeclaration'), rest = lateIds.filter(i => S[i].type !== 'FunctionDeclaration');
-  const list = [...moved, ...fns.map(at), ...rest.map(at)], total = list.reduce((a, x) => a + x.length, 0), files = []; let cur = [], size = 0;
-  for (const x of list) { cur.push(x); size += x.length; if (files.length < parts - 1 && size >= total / parts) { files.push(cur); cur = []; size = 0; } } if (cur.length) files.push(cur);
+  /* (v492-HIZ) THE FIRST LATE FILE OPENS THE FIVE PLACES. manifest.first (measured: tools/split_measure.js opens Lessons, Games, Atölye, the deck and the progress page on the
+     code alone) names what those pages read; the file holds these statements, what they need while they load, and the strings they spell or read, so the page can stand
+     before the other two files are in (Late374.hub). A statement that names nothing (a patch) goes with them when all it reads at load is there; one that must wait holds back
+     every later one that touches a name it touches: two patches of one thing keep their order. */
+  const one = new Set(), want = new Set(manifest.first || []), lateRefs = i => [...eager[i]].filter(x => late.has(tops.get(x)));
+  if (want.size) { lateIds.forEach(i => { if (declared(S[i]).some(x => want.has(x))) one.add(i); });
+    for (let again = true; again;) { again = false; for (const i of [...one]) for (const x of lateRefs(i)) if (!one.has(tops.get(x))) { one.add(tops.get(x)); again = true; } }
+    const held = new Set(); for (const i of lateIds) if (!declared(S[i]).length) { const r = lateRefs(i); if (r.length && r.every(x => one.has(tops.get(x)) && !held.has(x))) one.add(i); else r.forEach(x => held.add(x)); } }
+  const fns = lateIds.filter(i => !one.has(i) && S[i].type === 'FunctionDeclaration'), rest = lateIds.filter(i => !one.has(i) && S[i].type !== 'FunctionDeclaration');
+  const oneIds = [...one].sort((a, b) => a - b), head = [...oneIds.filter(i => S[i].type === 'FunctionDeclaration'), ...oneIds.filter(i => S[i].type !== 'FunctionDeclaration')].map(at), words = new Set(manifest.firstStrings || []); if (one.size) for (const x of head) for (const m of x.matchAll(/[A-Za-z_$][\w$]*/g)) words.add(m[0]);
+  const near = moved.map(m => m.go.filter(p => words.has(p.key))), put = (m, go) => go.length ? [`Object.assign(L.${m.lang}, { ${go.map(p => src.slice(p.start, p.end)).join(', ')} });`] : [];
+  const list = [...moved.flatMap((m, k) => put(m, m.go.filter(p => !near[k].includes(p)))), ...fns.map(at), ...rest.map(at)], files = []; let cur = [], size = 0;
+  if (one.size) { files.push([...moved.flatMap((m, k) => put(m, near[k])), ...head]); parts--; } const base = files.length, total = list.reduce((a, x) => a + x.length, 0);
+  for (const x of list) { cur.push(x); size += x.length; if (files.length - base < parts - 1 && size >= total / parts) { files.push(cur); cur = []; size = 0; } } if (cur.length) files.push(cur);
   /* the late names stand on window until their code is in: a read is written down (Late374.miss) and answers undefined, as «typeof» would */
   const trap = `(N => { const M = window.__lateMiss374 = []; for (const k of N) Object.defineProperty(window, k, { configurable: true, get(){ M.push(k); return undefined; }, set(v){ Object.defineProperty(window, k, { value: v, writable: true, configurable: true, enumerable: true }); } });\n` +
     `window.__lateOpen374 = () => { for (const k of N) { const d = Object.getOwnPropertyDescriptor(window, k); if (d && d.get) delete window[k]; } }; })(${JSON.stringify(names)});\n`;
-  return { core: trap + ids.filter(i => !late.has(i)).map(text).join('\n') + '\n', late: files.map((f, k) => f.join('\n') + (k === files.length - 1 ? '\nwindow.__lateOpen374();' : '') + '\n'), names, promoted, stats: { statements: S.length, core: S.length - late.size, late: late.size, strings: cut.size } };
+  return { core: trap + ids.filter(i => !late.has(i)).map(text).join('\n') + '\n', late: files.map((f, k) => f.join('\n') + (k === files.length - 1 ? '\nwindow.__lateOpen374();' : '') + `\nwindow.__late492 = ${k + 1};\n`), names, promoted, stats: { statements: S.length, core: S.length - late.size, late: late.size, strings: cut.size, first: one.size } };
+}
+/* (v492-HIZ) every name and every string of one word the core code spells, comments not counted: pubsplit.py leaves a table it does not find here out of the core slice.
+   BODY341.arriveG350 is not counted: it puts the grammar slice's parts into tables, and that slice is asked for after the late code. */
+function words492(src){
+  const tree = loadAcorn().parse(src, { ecmaVersion: 'latest', sourceType: 'script' }).body, out = new Set();
+  (function go(n){ if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(go); if (n.type === 'Property' && n.key && n.key.name === 'arriveG350') return;
+    if (n.type === 'Identifier') out.add(n.name); else if (n.type === 'Literal' && typeof n.value === 'string' && /^[\w$]+$/.test(n.value)) out.add(n.value); for (const k in n) if (k !== 'type') go(n[k]); })(tree);
+  return [...out].sort();
 }
 module.exports = { walkRefs, declared, loadAcorn, stringTables, spelled, split };
 
@@ -112,6 +131,6 @@ if (require.main === module) {
   const [inp, out, list, parts] = process.argv.slice(2);
   if (!inp || !out) { console.error('usage: split_code.js IN OUTDIR [tools/code_split.json] [parts]'); process.exit(2); }
   const r = split(fs.readFileSync(inp, 'utf8'), JSON.parse(fs.readFileSync(list || path.join(__dirname, 'code_split.json'), 'utf8')), +(parts || 3));
-  fs.writeFileSync(path.join(out, 'core.js'), r.core); r.late.forEach((t, k) => fs.writeFileSync(path.join(out, `late${k + 1}.js`), t));
-  console.error(`split_code: ${r.stats.statements} statements → core ${r.stats.core}, late ${r.stats.late} in ${r.late.length} files; ${r.names.length} late names, ${r.stats.strings} late strings` + (r.promoted.length ? `; kept in the core, needed at load: ${[...new Set(r.promoted)].join(', ')} — run tools/split_measure.js` : ''));
+  fs.writeFileSync(path.join(out, 'core.js'), r.core); fs.writeFileSync(path.join(out, 'core_words.json'), JSON.stringify(words492(r.core))); r.late.forEach((t, k) => fs.writeFileSync(path.join(out, `late${k + 1}.js`), t));
+  console.error(`split_code: ${r.stats.statements} statements → core ${r.stats.core}, late ${r.stats.late} in ${r.late.length} files; ${r.names.length} late names, ${r.stats.strings} late strings` + (r.stats.first ? `; the first late file: ${r.stats.first} statements, ${Math.round(r.late[0].length / 1024)} KB of text` : '') + (r.promoted.length ? `; kept in the core, needed at load: ${[...new Set(r.promoted)].join(', ')} — run tools/split_measure.js` : ''));
 }
