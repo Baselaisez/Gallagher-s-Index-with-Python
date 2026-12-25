@@ -74,6 +74,23 @@ class Mana492(unittest.TestCase):
         self.assertEqual([], bad[:8])
         self.assertTrue(n[0] > 450 and n[1] > 100 and n[2] > 220, n)
 
+    def test_shelf_senses(self):
+        """a sense the dictionary keeps for one object, one preposition or one story is not said of every verb: God is not «mentioned with blame», a man called is not «prayed»"""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+        import mana492_fixture
+        n, bad = 0, []
+        for st, _, ch, s, i, t, e in mana492_fixture.shelf():
+            r = mana492.of(t, s, i, e)
+            if not r:
+                continue
+            tr, en = r["tr"] or "", r["en"] or ""
+            n += 1
+            if ("ayıplayarak" in tr and ", " in tr) or re.search("birine söyle(?:di|n)", tr) and "ilkā" in tr or "bastı" in tr and "vurdu" in tr or "tam alındı" in tr or ("çağır" in tr and re.search("pray", en) and "dua" not in tr) \
+                    or ("takdir et" in tr and re.search("güç yetir|gücü", s["translation"]["tr"]) and mana492.bare(s["tokens"][min(i + 1, len(s["tokens"]) - 1)]["surface"]["full"]) in ("على", "أن")):
+                bad.append((st, ch, t["surface"]["full"], tr, en))
+        self.assertEqual([], bad[:8])
+        self.assertGreater(n, 19000)
+
 
 if __name__ == "__main__":
     unittest.main()

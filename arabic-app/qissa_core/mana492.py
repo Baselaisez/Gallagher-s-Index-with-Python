@@ -495,7 +495,9 @@ def senses(entry, lang):
             if re.search("(?:^| )(?:someone|something|one)$", x["s"]):
                 x["s"] = re.sub(" (?:someone|something|one)$", "", x["s"])
         x["pas"] = bool(re.search("meçhul|passive", lead))
-        x["need"] = bool(re.search("ile|with|[ء-ي]", lead)) and not x["pas"]
+        # «(burada)» is one story's sense; «to subsist (بِ: in)» holds with that preposition
+        x["need"] = bool(re.search("ile|with|[ء-ي]|burada|here", lead) or re.search("\\([ء-ي][ًٌٍَُِّْ]*\\s*:", raw)) and not x["pas"]
+        x["nar"] = bool(lead or (lang == "en" and re.search("\\((?:coins?|a word)\\b", raw))) and not x["pas"]        # «(sikke) basmak», «(sözü) birine söylemek»: one object's sense
         out.append(x)
     return out
 
@@ -1013,6 +1015,7 @@ def of(tok, sen, i=None, entry=None, why=False):
         if pas and any(x["pas"] for x in S):
             S = [x for x in S if x["pas"]]
         rest = [x for x in S if not x["need"] and not x["alt"]]
+        rest = [x for x in rest if not x["nar"]] or rest
         return [x for x in rest if x["s"] != "will" or len(rest) == 1][:3]
     same = ng["tr"] == ng["en"] and ng["tr"] > 1
     htr, hen = [x for x in G["tr"] if x["W"]], [x for x in G["en"] if x["W"]]
@@ -1022,6 +1025,17 @@ def of(tok, sen, i=None, entry=None, why=False):
         return {"silent": "tāba ʿalā", "f": f} if why else None     # God's turning to the servant is no «repenting»
     if lem == "صلى" and f["by"][:3] != "dua" and not re.search("namaz", str(((entry or {}).get("gloss") or {}).get("tr"))) and not any(re.match("^(?:الله|على|علي[هكن]?(?:م|ما|ا|نا)?)$", bare(x["surface"]["full"])) for x in toks[i + 1:i + 3]):
         return {"silent": "a prayer or a blessing", "f": f} if why else None
+    after = [bare(x["surface"]["full"]) for x in toks[i + 1:i + 5]]
+    if lem == "قدر" and not htr and not any(re.search("güç|yapabil", x["s"]) for x in G["tr"]) and _S not in tok["surface"]["full"] and any(re.match("^(?:على|علي[هكن]?(?:م|ما|ا|نا)?|أن)$", x) for x in after):
+        return {"silent": "to be able, or to decree", "f": f} if why else None
+    if lem == "صرف" and not htr and not hen and any(re.match("^عن(?:ه|ها|هم|ك|ي|نا)?$", x) for x in after):
+        return {"silent": "to turn away, or to decline", "f": f} if why else None
+    if pas and not htr and re.search("(?:^|[^ء-ي])" + re.sub("^[وف](?=...)", "", bare(tok["surface"]["full"])) + "\\s*:", bare(str(((entry or {}).get("gloss") or {}).get("tr")))):
+        return {"silent": "the dictionary gives this form a sense of its own", "f": f} if why else None
+    if lem == "دعا" and not htr and (re.search("(?:هم|كم|ك)$", bare(tok["surface"]["full"])) or "إلى" in after[:3]):
+        G["tr"], G["en"] = [x for x in G["tr"] if x["s"] != "dua et"] or G["tr"], [dict(x, alt=False) for x in G["en"] if x["s"] != "pray"] or G["en"]      # to call men to a thing
+    if lem == "دعا" and htr[:1] and htr[0]["s"] == "çağır":
+        G["en"] = [dict(x, alt=False) for x in G["en"] if x["s"] != "pray"] or G["en"]
     tr = choose(G["tr"], hen[:1], same)
     en = choose(G["en"], htr[:1], same)
     W, WE = (tr[0]["W"] if tr else set()), (en[0]["W"] if en else set())
