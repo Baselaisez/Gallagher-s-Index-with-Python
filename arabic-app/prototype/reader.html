@@ -1823,7 +1823,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
        one «Aa»; every other reading control lives in the reading sheet, whose buttons click the bar's hidden
        controls (one implementation each). The front door hides the two story-only toggles. Measured on 390×844:
        the first sentence came down from 514px to the first screen's upper half, the first card from 411px. */
-    body:not(.lib-mode) .controls [aria-label="Tashkeel"], body:not(.lib-mode) #ulToggle, body:not(.lib-mode) #uiLangSeg,
+    body:not(.lib-mode) #layerSeg, body:not(.lib-mode) #ulToggle, body:not(.lib-mode) #uiLangSeg,
     body:not(.lib-mode) #themeToggle, body:not(.lib-mode) #speedSeg, body:not(.lib-mode) #fontMinus,
     body:not(.lib-mode) #fontPlus, body:not(.lib-mode) #roleToggle, body:not(.lib-mode) #taqdirToggle,
     body:not(.lib-mode) #streakChip { display: none !important; }
@@ -2069,7 +2069,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .deck-list button { border: 0; background: none; color: var(--danger); cursor: pointer; font-size: var(--t-sm); }
   .empty { color: var(--ink-soft); font-size: var(--t-md); }
   .backrow { margin-bottom: .4rem; }
-  .ky492 { display: block; margin: -.3rem auto; min-height: var(--tap); padding: 0 .5rem; border: 0; background: none; color: inherit; font: 500 var(--t-xs)/1.35 var(--ui-font); text-wrap: balance; cursor: pointer; text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .3em; } .lib-mode .ky492, .ky492:empty { display: none; } #storyTitle:focus { outline: 0; }
+  .ky492 { display: block; margin: -26px auto 0; min-height: var(--tap); padding: 26px .5rem 0; border: 0; background: none; color: inherit; font: 500 var(--t-xs)/1.35 var(--ui-font); text-wrap: balance; cursor: pointer; text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .3em; } .lib-mode .ky492, .ky492:empty { display: none; } #storyTitle:focus { outline: 0; } @media (max-width: 860px) { #storySub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
   .backrow button { border: 0; background: none; color: var(--accent); cursor: pointer; font-family: var(--ui-font); font-size: var(--t-sm); font-weight: 600; padding: 0; }
   /* ============ design wave 10: the arabesque dresses the chrome ==========
      One eight-fold star-and-cross tile, drawn once as an inline SVG and laid
@@ -3894,7 +3894,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 @media (hover: hover) and (pointer: fine) { .ch-nav.ch-nav-row { scrollbar-width: thin; } .ch-nav-row::-webkit-scrollbar { display: block; height: 6px; } }
 .same377 { display: grid; gap: var(--s2); list-style: none; margin: var(--s3) 0 0; padding: 0; } .same377 button { width: 100%; text-align: start; display: grid; gap: var(--s1); padding: var(--s3); min-height: 44px; }
 .same377 b { font-family: var(--ar-font); font-size: 1.35rem; font-weight: 400; line-height: 1.7; } .same377 span { font-size: var(--t-sm); font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
-@media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 24svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 20svh)); } .pic377 #story > .chapter-head:first-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pic377 header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377 header.app > .meta-row > * { flex: none; } }
 .scn377:is([data-f*="yunus"], [data-f*="kalila-06"], [data-f*="kalila-09"], [data-f*="kalila-10"], [data-f*="rihla-10"]) { --dim377: 1; }   /* a night already: the dark page would drown the whale, the duck … */
 :root[data-theme="dark"] .scn377 > img, :root[data-theme="gece"] .scn377 > img, :root[data-theme="dark"] .rh-st > img, :root[data-theme="gece"] .rh-st > img { filter: brightness(var(--dim377, .8)); }
@@ -4264,7 +4264,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
   .pic377:not(.lib-mode) header.app > .story-sub { margin-block: 0 .25rem; }
   body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
-  body:not(.lib-mode) :is(.controls [aria-label="Tashkeel"], #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
+  body:not(.lib-mode) :is(#layerSeg, #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
   body:not(.lib-mode) nav.controls { justify-content: center; flex-wrap: nowrap; gap: .75rem; padding-block: .5rem; }
   body:not(.lib-mode) nav.controls:has(#back380) { flex-wrap: wrap; }   /* «back to …» takes a line of its own: in one line it pushed the way back to the library off the screen */
   body:not(.lib-mode) nav.controls :is(.tbtn, .seg button) { min-height: var(--tap); white-space: nowrap; } body:not(.lib-mode) nav.controls .seg button { padding-inline: 1rem; } body:not(.lib-mode) #modeSeg .m-en { font-size: var(--t-sm); }
@@ -4390,7 +4390,7 @@ if (get("qissa-welcomed") !== "1" && !get("qissa-mylevel") && !L.hash) window.__
 
   <nav class="controls" aria-label="Reading controls">
     <button class="tbtn" id="backLib" hidden>← Library</button>
-    <div class="seg reader-only" role="group" aria-label="Tashkeel">
+    <div class="seg reader-only" role="group" aria-label="Tashkeel" id="layerSeg">
       <button data-layer="full" class="on">كَامِل</button>
       <button data-layer="smart">ذكي</button>
       <button data-layer="bare">بدون</button>
@@ -65438,7 +65438,7 @@ addEventListener("beforeprint", Paper492.before); addEventListener("afterprint",
   const F0 = Ilk379.frame; Ilk379.frame = function () { const h = F0.apply(this, arguments), own = this === Ilk379, id = own ? this.G.st.id : Ders491.G && Ders491.G.s.id; return this.G.at || !id ? h : h.replace("</div>", Bag492.btn("ders", id, "btn go492") + "</div>"); };
   for (const [o, id] of [[Ilk379, g => g.st.id], [Ders491, g => g.s.id]]) { const E0 = o.end; o.end = function () { const g = this.G, r = E0.apply(this, arguments); try { const s = sheetInner.querySelector(".dock-pad376") || sheetInner.querySelector("section.il379 > :last-child"); s.insertAdjacentHTML("beforebegin", Bag492.btn("ders", id(g), "btn end492")); } catch (e) {} return r; }; }
   // the names a screen reader says, in the interface's language: they stood in English for everybody
-  const A = ["nav.controls", "#tabbar", "#readCtrlBtn", "#modeSeg", "nav.controls > .seg.reader-only:not([id])", "#uiLangSeg", "#speedSeg", "#fontMinus", "#fontPlus", "#scrim", "#themeToggle", "#sheetClose"], say = () => { ui().ky492Aria.split("|").forEach((t, i) => { const e = document.querySelector(A[i]); if (e) { e.setAttribute("aria-label", t); if (e.title) e.title = t; } }); sheet.setAttribute("aria-label", ui().sheet491); }, R0 = renderLegend;
+  const A = ["nav.controls", "#tabbar", "#readCtrlBtn", "#modeSeg", "#layerSeg", "#uiLangSeg", "#speedSeg", "#fontMinus", "#fontPlus", "#scrim", "#themeToggle", "#sheetClose"], say = () => { ui().ky492Aria.split("|").forEach((t, i) => { const e = document.querySelector(A[i]); if (e) { e.setAttribute("aria-label", t); if (e.title) e.title = t; } }); sheet.setAttribute("aria-label", ui().sheet491); }, R0 = renderLegend;
   renderLegend = function () { R0(); say(); }; say(); Bag492.chip(); }
 /* ==== v492-KAY END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
