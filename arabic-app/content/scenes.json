@@ -308,6 +308,49 @@
    "id": "g2Z5LyXv3qoxeujkfuKF",
    "day": "2026-12-23"
   },
+  "road-1": {
+   "shows": "Basra: mud brick, palm groves, canals (rihle-1, larger)",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst; six tiles of one painting",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "terms": "elevenlabs",
+   "note": "(v491-ACL) No new picture: the same painting and the same warp, cut at 975×650 for a wide or a sharp screen. Asked for by the opening only, after the app is ready."
+  },
+  "road-2": {
+   "shows": "Kūfa: a walled town by the Euphrates (rihle-2, larger)",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "note": "(v491-ACL) No new picture: the same painting and the same warp, cut at 975×650 for a wide or a sharp screen. Asked for by the opening only, after the app is ready."
+  },
+  "road-3": {
+   "shows": "Baghdad: the round city by the Tigris (rihle-3, larger)",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "note": "(v491-ACL) No new picture: the same painting and the same warp, cut at 975×650 for a wide or a sharp screen. Asked for by the opening only, after the app is ready."
+  },
+  "road-4": {
+   "shows": "Damascus: orchards, the bare mountain across the road (rihle-4, larger)",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "note": "(v491-ACL) No new picture: the same painting and the same warp, cut at 975×650 for a wide or a sharp screen. Asked for by the opening only, after the app is ready."
+  },
+  "road-5": {
+   "shows": "Cairo: the gate with two round towers, the Nile (rihle-5, larger)",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "note": "(v491-ACL) No new picture: the same painting and the same warp, cut at 975×650 for a wide or a sharp screen. Asked for by the opening only, after the app is ready."
+  },
+  "road-6": {
+   "shows": "Istanbul: wooden houses, cypresses and stone pines over the strait (rihle-6, larger)",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "note": "(v491-ACL) No new picture: the same painting and the same warp, cut at 975×650 for a wide or a sharp screen. Asked for by the opening only, after the app is ready."
+  },
   "rest": {
    "shows": "a glass of tea beside a closed book: nothing is due",
    "tool": "Figma, generated vector",
@@ -325,20 +368,6 @@
   },
   "open-flame": {
    "shows": "the opening: the same lantern's glass with its flame",
-   "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
-   "id": "own drawing",
-   "day": "2026-12-23",
-   "terms": "own work"
-  },
-  "open-cover": {
-   "shows": "the opening: a closed book in green leather, a lobed shamsa with pendants above and below, as on Ottoman bindings",
-   "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
-   "id": "own drawing",
-   "day": "2026-12-23",
-   "terms": "own work"
-  },
-  "open-page": {
-   "shows": "the opening: an open, empty page",
    "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
    "id": "own drawing",
    "day": "2026-12-23",
@@ -611,9 +640,16 @@
   "rihle-1",
   "rihle-2",
   "rihle-3",
+  "rihle-4",
+  "rihle-5",
+  "rihle-6",
   "open-lamp",
   "open-flame",
-  "open-cover",
-  "open-page"
+  "road-1",
+  "road-2",
+  "road-3",
+  "road-4",
+  "road-5",
+  "road-6"
  ]
 }

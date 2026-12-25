@@ -49,10 +49,9 @@ async function drive(dir){
   const W = { 'qissa-welcomed': '1' }, today = new Date().toISOString().slice(0, 10), yday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   const deck = JSON.stringify([{ type: 'word', id: 'word:asad', lex: 'asad', due: 0, ar: 'أَسَد', gloss: { en: 'lion', tr: 'aslan' } }]);
   const back1 = { ...W, 'qissa-mylevel': '2', 'qissa-lastread': 'al-asad-wa-al-far', 'qissa-progress': '{"al-asad-wa-al-far":{"1:s1":1,"1:s2":1,"1:s3":1}}', 'qissa-streak': JSON.stringify({ days: 3, last: yday }), 'qissa-deck': deck, 'qissa-guide351': 'done', 'qissa-xp': JSON.stringify({ total: 120 }) };
-  await run('new-tr', {}, [['pick level', async () => { document.querySelector('[data-pick-level="1"]').click(); }], ['goal', async () => { document.querySelector('[data-goal="0"]').click(); }], ['next', async () => { document.getElementById('onbNext').click(); }],
-    ['back step', async () => { document.getElementById('onbBack').click(); document.getElementById('onbNext').click(); }], ['theme', async () => { const t = document.querySelector('#onb [data-theme-pick], #onb .theme-card, #onb [data-theme]'); if (t) t.click(); }], ['start', async () => { document.getElementById('onbNext').click(); await new Promise(r => setTimeout(r, 900)); }],
-    ['tour next', async () => { const n = document.getElementById('t351Next'); if (n) n.click(); await new Promise(r => setTimeout(r, 900)); }], ['tour skip', async () => { const n = document.getElementById('t351Skip'); if (n) n.click(); await new Promise(r => setTimeout(r, 300)); }], one, back, door]);
-  await run('new-en-skip', { lang: 'en', dark: true }, [['close', async () => { closeSheet(); }], one, back]);
+  await run('new-tr', {}, [['no Arabic', async () => { document.querySelector('#op491 [data-w="0"]').click(); }], ['lion', async () => { document.querySelector('#op491 [data-pic="asad"]').click(); }], ['to the stories', async () => { document.querySelector('#op491 [data-ac="lib"]').click(); await new Promise(r => setTimeout(r, 900)); }],
+    one, back, door]);
+  await run('new-en-skip', { lang: 'en', dark: true }, [['skip', async () => { document.querySelector('#op491 .o-skip').click(); await new Promise(r => setTimeout(r, 400)); }], one, back]);
   await run('plain-tr', { store: W }, [door, one, word, chap, back, cont, back, stories]);
   await run('plain-en', { lang: 'en', store: W }, [door, one, word, chap, back, cont, back, stories]);
   await run('back-tr', { store: back1 }, [door, one, word, chap, back, cont, back]);
