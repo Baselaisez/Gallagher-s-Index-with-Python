@@ -25,6 +25,9 @@ earlier pass is never given up for one of a later. In each pass a verb must get 
 6. otherwise the first verb in the ORDER of the index — and what that order is, is one object, :class:`VerbOrder`:
    :class:`ShelfOrder` (the packages' order; the page up to v378) or :class:`MostRecitedFirst` (the verb most stories recite; v378-FIX).
 
+**An unmarked word is asked once more** (v380-RUL): a present behind a pronoun is not given to a verb on فَعُلَ, and a lone jussive with no governor yields to a full
+present of the same letters (:meth:`VerbIndex._unmarked`).
+
 Rules 1–3 and 5 rest on what the books call the root and the branch of a form (the singular before the dual, the past before the command);
 4 and 6 are no rule of grammar but the habit of these texts, and are kept apart for that reason.
 
@@ -430,6 +433,7 @@ REFUSALS: Tuple[Refusal, ...] = (
 
 
 # ------------------------------------------------------------------------------------------------------------------ the walk
+_GOVERNED_PRESENT, _PRESENT_NOT_I = ("mudari", "majzum", "mansub"), rx("^[وف]?[يتن]")      # (v380-RUL (f), (h))
 _MOOD_END, _PRESENT = rx("[^اىو][\u064e\u0652]$"), ("mudari", "mansub", "majzum", "majzum2", "majhulMudari")
 
 
@@ -713,8 +717,31 @@ class VerbIndex:
         w = js_str(word)
         key = (w, expected or None, behind_pronoun)
         if key not in self._answers:
-            self._answers[key] = None if self.never_a_verb(w) else _Walk(self, w, expected or None, behind_pronoun).run()
+            self._answers[key] = None if self.never_a_verb(w) else self._unmarked(w, expected or None, behind_pronoun, _Walk(self, w, expected or None, behind_pronoun).run())
         return self._answers[key]
+
+    def _unmarked(self, w: str, expected: Optional[str], behind_pronoun: bool, hit: Optional[VerbHit]) -> Optional[VerbHit]:
+        """The two rules of v380-RUL for a word with no vowel on it. (f) A verb on فَعُلَ takes no object, so a present behind a pronoun goes to another verb of these
+        letters («يقربه»: قَرِبَ). (h) The jussive stands only behind what governs it, so with no tense asked for the word goes to a verb whose full present has these
+        letters («يجب»: وَجَبَ, not أَجَابَ), unless the lexicon has a noun of them («تسع») or it is the first person."""
+        if hit is None or _ANY_WRITTEN.search(w) is not None:
+            return hit
+
+        def without(keep: Callable[[VerbEntry], bool]) -> Optional[VerbHit]:
+            walk = _Walk(self, w, expected, behind_pronoun)
+            walk.verbs = [v for v in walk.verbs if keep(v)]
+            return walk.run()
+
+        if behind_pronoun and hit.cell.tense in _GOVERNED_PRESENT and TransitivityLedger.faula(hit.lemma):
+            other = without(lambda v: not TransitivityLedger.faula(v.lemma))
+            if other is not None and other.cell.tense in _GOVERNED_PRESENT:
+                hit = other
+        if expected is None and hit.cell.tense.startswith("majzum") and _PRESENT_NOT_I.search(w) is not None and not self.is_noun(w):
+            lemma = hit.lemma
+            other = without(lambda v: v.lemma != lemma)
+            if other is not None and other.cell.tense == "mudari":
+                hit = other
+        return hit
 
     def root_of(self, word: Any) -> Optional[str]:
         """``fromCorpus(word).root``: what the transitivity ledger asks for a verb whose analysis names no root."""
