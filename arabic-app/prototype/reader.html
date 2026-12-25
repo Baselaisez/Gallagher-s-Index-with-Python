@@ -4105,7 +4105,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   body:not(.lib-mode) :is(header.app, nav.controls) { margin-inline: calc(50% - var(--desk491) / 2); }
   body:not(.lib-mode) header.app { padding: 1.25rem 1.1rem .75rem; border-bottom: 0; } body:not(.lib-mode) header.app > .eyebrow { display: none; }
   body:not(.lib-mode) header.app.has377 { padding-top: 1.2rem; }
-  .pic377:not(.lib-mode) .scn377.ch492 { height: clamp(7rem, 17svh, 11rem); } .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
+  .pic377:not(.lib-mode) .scn377.ch492 { height: clamp(7rem, 16svh, 11rem); } .pic377:not(.lib-mode) header.app .ky492 { margin-bottom: 4px; } .pic377:not(.lib-mode) .scn377 { height: clamp(9rem, 22svh, 14rem); border-radius: 0 0 16px 16px; }
   .pic377:not(.lib-mode) header.app > .story-sub { margin-block: 0 .25rem; }
   body:not(.lib-mode) header.app > .meta-row { margin-top: .35rem; }
   body:not(.lib-mode) :is(#layerSeg, #ulToggle, #uiLangSeg, #themeToggle, #speedSeg, #fontMinus, #fontPlus, #roleToggle, #taqdirToggle, #streakChip, #statsOpen, #searchOpen, #refOpen, #conjOpen, #gamesOpen, #deckOpen, #readCtrlChip, .controls .spacer) { display: none !important; }
@@ -4114,6 +4114,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
   body:not(.lib-mode) nav.controls :is(.tbtn, .seg button) { min-height: var(--tap); white-space: nowrap; } body:not(.lib-mode) nav.controls .seg button { padding-inline: 1rem; } body:not(.lib-mode) #modeSeg .m-en { font-size: var(--t-sm); }
   #readCtrlBtn { display: inline-flex; align-items: center; min-width: var(--tap); justify-content: center; }
   body:not(.lib-mode) #story > .chapter-head:first-child, body:not(.lib-mode) #story > .ch-nav:first-child + .chapter-head { margin-top: 1rem; }
+  body.pic377:not(.lib-mode) #story > .ch-nav:first-child + .chapter-head { margin-top: 4px; }   /* (v492) the line under the title takes this room */
   .pic377 #story > .chapter-head:first-child + .sentence { margin-top: 0; padding-top: 0; }
 }
 @media (min-width: 861px) and (max-width: 1080px) { body:not(.lib-mode) #modeSeg .m-en { display: none; } }
