@@ -1,0 +1,17 @@
+{
+ "tag": "sto372",
+ "wave": "v372-STO",
+ "note": "Records the v372-STO content created on OLDER packages (the new packages' own records are in research/story-audit-triage-delta-imports371.json, al-Nadwī 129–131's in research/story-audit-triage-delta-sira.json). One: the case layer now reads «حَيَّانِ» in Taṣrīf al-ʿIzzī as the name Ḥayyān, which the batch's glossary entry «hayyan» (Harim ibn Ḥayyān, tabaqat-uways-ala-shatt-al-furat) brought into the lexicon.",
+ "records": [
+  {
+   "engine": "case",
+   "key": "tasrif-al-izzi:16:s4:9",
+   "pkg": "tasrif-al-izzi",
+   "ch": "16",
+   "sen": "s4",
+   "word": "حَيَّانِ",
+   "verdict": "E",
+   "why": "«فَهُمَا حَيَّانِ» — the dual of «حَيٌّ» (the two of them are alive), the khabar of «هُمَا» in rafʿ by the alif; the case layer now finds the proper name «حَيَّان» (Ḥayyān, the father of Harim ibn Ḥayyān in the new tabaqat-uways-ala-shatt-al-furat) in the lexicon and asks for «حَيَّانُ». The authored line («خَبَرٌ مَرْفُوعٌ») is right; the engine should not let a proper name outrank the dual right after «هُمَا»."
+  }
+ ]
+}

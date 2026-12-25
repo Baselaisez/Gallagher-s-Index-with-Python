@@ -1,0 +1,318 @@
+# v368-Q (tag qatr368) — the map of Sharḥ Qaṭr al-Nadā, chosen by hand, read by tools/ledger/qatr_toc.py.
+#   @ <words of a section title>                       the bāb the rules below stand under (the book's headings, in the book's order)
+#   M<n> | <first words, or ^> | en | tr | examples     ONE rule: the matn (run n, counted from the book's first «ص») from these words
+#                                                      to the next rule's first words (or the run's end). Nothing of the matn is left out.
+# Only LETTERS are typed here: qatr_toc.py finds them in research/sources/sharh-qatr-al-nada-src.txt and stores the source's own words.
+# examples: «;»-separated, each found in the rule's matn or in the sharḥ under it;  q: = a Qurʾān shāhid, v: = a verse. Where the book's
+# sentence joins the example by a prefixed و / ف / ك, the source's word is stored whole and the row is flagged `pre`.
+# en / tr are OURS (review: pending).
+@ تعريف الكلمة
+M1 | ^ | A word is a single meaningful utterance. | Kelime, müfred bir kavildir. |
+M2 | ^ | It is of three kinds: noun, verb and particle. | Üç kısımdır: isim, fiil ve harf. |
+@ علامات الاسم
+M3 | ^ | The noun is known by «al», by tanwīn, and by being spoken about. | İsim; «el» takısı, tenvin ve kendisinden haber verilmesiyle tanınır. |
+@ انقسام الاسم
+M4 | ^ | The noun is muʿrab (its end changes with the governors) or mabnī. | İsim ya mu'rabdır (sonu âmillerle değişir) ya mebnîdir. |
+M4 | ومبني وهو بخالفه | The mabnī: fixed on kasr, as هؤلاء, and حذام / أمس in the Ḥijāzī usage. | Mebnî: kesre üzere sabit; هؤلاء ve Hicaz lügatinde حذام / أمس gibi. |
+M4 | وكأحد عشر | Fixed on fatḥ: أحد عشر and its sisters. | Fetha üzere mebnî: أحد عشر ve kardeşleri. |
+M4 | وكقبل وبعد | Fixed on ḍamm: قبل, بعد and the like when the muḍāf ilayh is dropped and its meaning intended. | Damme üzere mebnî: muzâfun ileyh hazfedilip mânâsı kastedildiğinde قبل، بعد ve benzerleri. | q: لله الامر من قبل ومن بعد
+M4 | وكمن وكم | Fixed on sukūn — the root state of bināʾ: مَنْ and كَمْ. | Sükûn üzere mebnî (binânın aslı): مَنْ ve كَمْ. |
+@ أقسام الفعل
+M5 | ^ | The verb is of three kinds. The māḍī is known by the quiescent tāʾ of the feminine. | Fiil üç kısımdır. Mâzî, sâkin te'nis tâsıyla tanınır. |
+@ الفعل الماضي
+M5 | وبناؤه على الفتح | The māḍī is built on fatḥ; on ḍamm with the plural wāw; on sukūn with a vowelled subject pronoun. | Mâzî fetha üzere mebnîdir; cemi vâvıyla damme, harekeli merfû zamirle sükûn üzere. |
+M5 | ومنه نعم وبئس | نعم, بئس, عسى and ليس are māḍī verbs, by the sounder view. | نعم، بئس، عسى ve ليس esah görüşe göre mâzî fiildir. |
+@ فعل الأمر
+M5 | وأمر ويعرف | The amr is known by meaning a demand while accepting the yāʾ of the addressed woman. | Emir, talep bildirmesi ve muhâtaba yâsını kabul etmesiyle tanınır. |
+M5 | وبناؤه على السكون كاضرب | The amr is built on sukūn; the weak-final on dropping its last letter; with ا / و / ي pronouns on dropping the nūn. | Emir sükûn üzere mebnîdir; nâkıs olan son harfin hazfi, elif / vâv / yâ zamirleriyle nûnun hazfi üzere. |
+M5 | ومنه هلم | هلمّ (in Tamīm's usage), هات and تعال are amr verbs. | هلمّ (Temîm lügatinde)، هات ve تعال emir fiilidir. |
+@ الفعل المضارع
+M5 | ومضارع ويعرف بلم | The muḍāriʿ is known by لم and opens with one of the letters of «نأيت». | Muzâri لم ile tanınır; «نأيت» harflerinden biriyle başlar. |
+M5 | ويضم أوله | Its first letter takes ḍamm if the māḍī has four letters, fatḥ otherwise. | Mâzîsi dört harfli ise ilk harfi mazmûm, değilse meftûhtur. |
+M5 | ويسكن آخره مع نون النسوة | With the nūn of the women the muḍāriʿ is built on sukūn. | Nûn-ı nisve ile muzâri sükûn üzere mebnî olur. | q: الا ان يعفون
+M5 | ويفتح مع نون التوكيد | With the nūn of emphasis touching it the muḍāriʿ is built on fatḥ. | Bitişik te'kid nûnuyla muzâri fetha üzere mebnî olur. | q: لينبذن
+M5 | ويعرب فيما عدا ذلك | Otherwise the muḍāriʿ is muʿrab. | Bunların dışında muzâri mu'rabdır. | يقوم زيد
+@ الحرف وعلاماته
+M6 | ^ | The particle is known by accepting no sign of the noun or the verb. | Harf, isim ve fiil alâmetlerinden hiçbirini kabul etmemesiyle tanınır. |
+M6 | وليس منه مهما | مهما and إذ ما are not particles; the maṣdar-mā and the linking لمّا are, by the sounder view. | مهما ve إذ ما harf değildir; mastar mâ'sı ve bağlayan لمّا ise esah görüşe göre harftir. |
+M7 | ^ | Every particle is mabnī. | Bütün harfler mebnîdir. |
+@ تعريف الكلام
+M8 | ^ | Speech is a meaningful utterance. | Kelâm, müfîd bir lafızdır. |
+M9 | ^ | The least it is made of: two nouns, or a verb and a noun. | En azı iki isimden yahut bir fiil ile bir isimden oluşur. | زيد قائم ; قام زيد
+@ أنواع الإعراب
+M10 | ^ | Iʿrāb is of four kinds: rafʿ and naṣb in noun and verb, jarr in the noun, jazm in the verb. | İ'râb dört çeşittir: isim ve fiilde ref ve nasb, isimde cer, fiilde cezm. | زيد يقوم ; ان زيدا لن يقوم ; لم يقم
+M10 | فيرفع بضمة | The root signs: ḍamma, fatḥa, kasra, and dropping the vowel. | Aslî alâmetler: damme, fetha, kesre ve harekenin hazfi. |
+@ الستة
+M11 | ^ | The six nouns: rafʿ by wāw, naṣb by alif, jarr by yāʾ. | Esmâ-i sitte: vâv ile ref, elif ile nasb, yâ ile cer. |
+M12 | ^ | The purer usage declines «هن» like غد, by vowels. | En fasih kullanımda «هن» kelimesi غد gibi harekeyle i'râblanır. |
+@ المثنى وجمع المذكر
+M13 | ^ | The dual takes rafʿ by alif. | Tesniye elif ile merfû olur. |
+M13 | وجمع المذكر السالم | The sound masculine plural takes rafʿ by wāw; both take jarr and naṣb by yāʾ. | Cem-i müzekker sâlim vâv ile merfû olur; ikisi de yâ ile mecrûr ve mansûb olur. |
+M13 | وكلا وكلتا | كلا / كلتا with a pronoun, and اثنان / اثنتان always, go like the dual. | كلا / كلتا zamire muzâf olunca, اثنان / اثنتان ise her zaman tesniye gibidir. |
+M13 | وأولو وعشرون | أولو, عشرون and its sisters, عالمون, أهلون, أرضون, سنون, بنون, عليون go like the plural. | أولو، عشرون ve kardeşleri، عالمون، أهلون، أرضون، سنون، بنون، عليون cemi gibidir. |
+M14 | ^ | أولات and the plural in alif and tāʾ take naṣb by kasra. | أولات ve elif-tâ ile yapılan cemi kesre ile mansûb olur. | q: خلق الله السموات ; q: واصطفى البنات
+@ ما لا ينصرف
+M15 | ^ | The diptote takes jarr by fatḥa, unless it has «al» or is muḍāf. | Gayr-i munsarif fetha ile mecrûr olur; «el» alırsa veya muzâf olursa kesre ile. |
+@ الأفعال الخمسة
+M16 | ^ | The five verbs: rafʿ by keeping the nūn, jazm and naṣb by dropping it. | Ef'âl-i hamse: nûnun sübûtuyla merfû, hazfiyle meczûm ve mansûb olur. | q: فان لم تفعلوا ولن تفعلوا
+@ أقسامه وعلامات إعرابه
+M17 | ^ | The weak-final muḍāriʿ takes jazm by dropping its last letter. | Son harfi illetli muzâri, bu harfin hazfiyle meczûm olur. | لم يغز ; لم يخش ; لم يرم
+M18 | ^ | All the vowels are assumed on غلامي and الفتى (the maqṣūr). | غلامي ve الفتى (maksûr) gibilerde bütün harekeler takdîr edilir. |
+M18 | والضمة والكسرة في نحو القاضي | Ḍamma and kasra are assumed on القاضي (the manqūṣ). | القاضي (menkûs) gibilerde damme ve kesre takdîr edilir. |
+M18 | والضمة والفتحة في نحو يخشى | Ḍamma and fatḥa are assumed on يخشى; ḍamma alone on يدعو and يقضي. | يخشى'da damme ve fetha, يدعو ve يقضي'de yalnız damme takdîr edilir. |
+M18 | وتظهر الفتحة | The fatḥa shows on the manqūṣ and on the verb in wāw / yāʾ. | Menkûsta ve vâvlı / yâlı fiilde fetha zâhir olur. | ان القاضي لن يقضي ولن يدعو
+@ رفع الفعل المضارع
+M19 | ^ | The muḍāriʿ is marfūʿ when free of a nāṣib and a jāzim. | Muzâri, nâsıb ve câzimden hâlî olunca merfû olur. | يقوم زيد
+@ نواصب الفعل المضارع
+M20 | ^ | It takes naṣb by لن. | لن ile mansûb olur. | q: لن نبرح
+M21 | ^ | And by the maṣdar-making كي. | Mastar yapan كي ile de. | q: لكيلا تاسوا
+M22 | ^ | And by إذن when it opens the reply, the verb is future, and nothing but an oath parts them. | Söz başında gelen إذن ile; fiil müstakbel ve bitişik (yahut yeminle ayrılmış) olmalı. | اذن اكرمك
+M23 | ^ | And by the maṣdar-making أن, written out. | Açıkça yazılan mastar أن'i ile. | q: ان يغفر لي
+M23 | ما لم تسبق بعلم | After a verb of knowing أن is the lightened one (rafʿ); after ẓann both are allowed. | İlim fiilinden sonra أن muhaffefedir (ref); zan fiilinden sonra iki vecih câizdir. | q: علم ان سيكون منكم مرضى ; q: وحسبوا ان لا تكون فتنه
+M23 | ومضمرة جوازا بعد عاطف | أن may be hidden after a conjunction that follows a pure noun. | Hâlis isme atıf yapan harften sonra أن cevâzen gizlenir. | v: ولبس عباءه وتقر عيني
+M23 | وبعد اللام نحو لتبين | And may be hidden after the lām (of cause); it must show before لا. | Ta'lîl lâmından sonra da cevâzen gizlenir; لا'dan önce ise açık yazılır. | q: لتبين للناس ; q: لئلا يعلم
+M23 | ونحو وما كان الله ليعذبهم | After the lām of denial (after كان negated) أن must be hidden. | Cuhûd lâmından (menfî كان'den) sonra أن vücûben gizlenir. | q: وما كان الله ليعذبهم
+M23 | كإضمارها بعد حتى | It must be hidden after حتى when the verb is future. | Fiil müstakbel ise حتى'dan sonra vücûben gizlenir. | q: حتى يرجع الينا موسى
+M23 | وبعد أو التي بمعنى إلى | And after أو meaning «until» or «unless». | «إلى» veya «إلا» mânâsındaki أو'den sonra da. | v: كسرت كعوبها او تستقيما
+M23 | وبعد فاء السببية | And after the fāʾ of cause or the wāw of accompaniment, preceded by a pure negation or a demand. | Mahz nefy veya talepten sonra gelen sebebiyye fâsı ve maiyye vâvından sonra da. | q: لا يقضى عليهم فيموتوا ; لا تاكل السمك وتشرب اللبن
+@ جوازم الفعل المضارع
+M24 | ^ | If the fāʾ falls away after a demand and the reward is meant, the verb is majzūm. | Talepten sonra fâ düşer ve cezâ kastedilirse fiil meczûm olur. | q: قل تعالوا اتل
+M24 | وشرط الجزم بعد النهي | After a prohibition the jazm needs «إن لا» to fit in its place. | Nehiyden sonra cezmin şartı, yerine «إن لا» konabilmesidir. | لا تدن من الاسد تسلم
+@ ما يجزم فعل واحد
+M24 | ويجزم أيضا بلم | It takes jazm by لم. | لم ile meczûm olur. | q: لم يلد ولم يولد
+M24 | ولما نحو | And by لمّا. | لمّا ile de. | q: ولما يقض
+M24 | وباللام ولا | And by the lām and the لا of demand. | Talep lâmı ve talep لا'sı ile de. | q: لينفق ; q: لا تشرك ; q: لا تؤاخذنا
+@ ما يجزم فعلين
+M24 | ويجزم فعلين | Eleven words put two verbs in jazm: إن, إذ ما, أين, أنّى, أيّان, متى, مهما, من, ما, حيثما … | İki fiili cezmedenler: إن، إذ ما، أين، أنّى، أيّان، متى، مهما، من، ما، حيثما … | q: ان يشا يذهبكم ; q: ما ننسخ من ايه او ننسها نات بخير منها
+M24 | ويسمى الأول شرطا | The first is called the condition, the second the answer and reward. | Birincisine şart, ikincisine cevap ve cezâ denir. |
+M24 | وإذا لم يصلح | An answer that cannot follow the particle directly is joined by the fāʾ, or by the إذا of surprise. | Edatın hemen ardına gelmeye elverişli olmayan cevap fâ ile yahut müfâcee إذا'sı ile bağlanır. | q: وان يمسسك بخير فهو على كل شيء قدير
+@ النكرة
+M25 | ^ | The noun is indefinite — what is spread over a kind, existing or assumed … | İsim ya nekredir — mevcut veya mukadder bir cinste yaygın olan … |
+@ المعرفة وأقسامها
+M25 | ومعرفة وهي ستة | … or definite, of six kinds. The pronoun: what points to a speaker, an addressee or an absent one. | … ya ma'rifedir, altı çeşittir. Zamir: mütekellim, muhâtab veya gâibe delâlet edendir. |
+@ الضمير البارز والمستتر
+M25 | وهو إما مستتر | The hidden pronoun: by necessity as in أقوم / نقوم, by permission as in زيد يقوم. | Müstetir zamir: أقوم / نقوم'da vücûben, زيد يقوم'da cevâzen. | زيد يقوم
+M25 | أو بارز | The written pronoun: attached (the tāʾ of قمت, the kāf of أكرمك, the hāʾ of غلامه) or detached (أنا, هو, إيّاي). | Bâriz zamir: muttasıl (قمت'nun tâsı, أكرمك'nin kâfı, غلامه'nun hâsı) veya munfasıl (أنا، هو، إيّاي). |
+M25 | ولا فصل مع إمكان الوصل | No detached pronoun where an attached one is possible — except the hāʾ of سلنيه, ظننتكه and كنته. | Muttasıl mümkünken munfasıl getirilmez — سلنيه، ظننتكه ve كنته'deki hâ müstesnâ. |
+@ القسم الثاني العلم
+M26 | ^ | Then the proper name: of a person (زيد) or of a kind (أسامة). | Sonra alem: şahıs alemi (زيد) veya cins alemi (أسامة). |
+M26 | وإما اسم كما مثلنا | A name, a laqab (زين العابدين) or a kunya (أبو عمرو, أم كلثوم). | İsim, lakap (زين العابدين) veya künye (أبو عمرو، أم كلثوم). |
+M26 | ويؤخر اللقب | The laqab comes after the name, following it — or as its muḍāf ilayh if both are single words. | Lakap isimden sonra gelir ve ona tâbi olur — ikisi de müfred ise izâfetle mecrûr da olur. | سعيد كرز
+@ اسم الاشارة
+M27 | ^ | Then the demonstrative: ذا for the masculine; ذي, ذه, تي, ته, تا for the feminine; ذان / تان for the dual; أولاء for the plural. | Sonra ism-i işâret: müzekker için ذا; müennes için ذي، ذه، تي، ته، تا; tesniye için ذان / تان; cemi için أولاء. |
+M27 | والبعيد بالكاف | For the far one the kāf is added, with or without the lām. | Uzak için kâf eklenir; lâm ile veya lâmsız. |
+@ اسم الموصول
+M28 | ^ | Then the relative: الذي, التي, the duals, الذين, الألى, اللائي, اللاتي. | Sonra ism-i mevsûl: الذي، التي, tesniyeleri, الذين، الألى، اللائي، اللاتي. |
+M28 | وبمعنى الجميع من وما | For all alike: من, ما, أيّ, «al» on a plain adjective, Ṭayyiʾ's ذو, and ذا after an interrogative ما / من. | Hepsi için ortak: من، ما، أيّ, sarîh sıfattaki «el», Tay lügatinde ذو ve istifhâm ما / من'den sonra ذا. |
+@ صلة الموصول
+M28 | وصلة أل الوصف | The ṣila of «al» is the adjective; of the others a statement holding a matching pronoun (the ʿāʾid, which may be dropped), or a ẓarf / jārr-majrūr attached to a dropped «استقرّ». | «El»in sılası sıfattır; diğerlerinin sılası mevsûle uygun zamir (âid; hazfedilebilir) taşıyan haber cümlesi yahut mahzûf «استقرّ»ye müteallik zarf / câr-mecrûrdur. | q: ايهم اشد ; q: فاقض ما انت قاض ; q: ويشرب مما تشربون
+@ القسم الخامس ذو الأداة
+M29 | ^ | Then the noun with the article: the article is «al» (al-Khalīl, Sībawayh), not the lām alone. | Sonra harf-i ta'rîfli isim: edat «el»dir (Halîl, Sîbeveyh), yalnız lâm değil. |
+M29 | وتكون للعهد | «al» is for the known one, for the kind, or for taking in all its members or qualities. | «El» ahd, cins yahut fertlerin veya sıfatların istiğrâkı içindir. | جاء القاضي ; q: وخلق الانسان ضعيفا ; زيد الرجل
+M30 | ^ | Turning its lām into mīm is a Ḥimyarī usage. | Lâmının mîme çevrilmesi Himyer lügatidir. |
+@ القسم السادس المضاف
+M31 | ^ | The noun annexed to one of these is as definite as what it is annexed to; annexed to a pronoun it ranks as the proper name. | Bunlardan birine muzâf olan, muzâfun ileyhi derecesindedir; zamire muzâf olan ise alem derecesindedir. |
+@ المبتدأ والخبر
+M32 | ^ | The mubtadaʾ and the khabar are marfūʿ. | Mübtedâ ve haber merfûdur. | الله ربنا ; محمد نبينا
+M33 | ^ | The mubtadaʾ may be indefinite if it is general or specified. | Mübtedâ, umûm veya husûs ifade ederse nekre gelebilir. | ما رجل في الدار ; q: ولعبد مؤمن خير من مشرك
+M34 | ^ | The khabar may be a sentence with a link back to the mubtadaʾ. | Haber, mübtedâya bağlayan bir râbıtı bulunan cümle olabilir. | زيد ابوه قائم ; q: ولباس التقوى ذلك خير ; زيد نعم الرجل ; q: قل هو الله احد
+M35 | ^ | And a ẓarf in naṣb or a jārr-majrūr, attached to a dropped «مستقرّ» or «استقرّ». | Haber mansûb zarf veya câr-mecrûr da olur; mahzûf «مستقرّ» veya «استقرّ»ye müteallik. | q: والركب اسفل منكم ; q: الحمد لله رب العالمين
+M36 | ^ | A time-word is not the khabar of a body; «الليلة الهلال» is interpreted. | Zaman zarfı zâttan haber olmaz; «الليلة الهلال» te'vîl edilir. | الليله الهلال
+M37 | ^ | A descriptive leaning on a question or a negation: its marfūʿ stands in for the khabar. | İstifhâm veya nefye dayanan sıfatın merfûu haberin yerini tutar. | v: اقاطن قوم سلمى ; ما مضروب العمران
+M38 | ^ | The khabar may be more than one. | Haber birden fazla olabilir. | q: وهو الغفور الودود
+M39 | ^ | The khabar may come first. | Haber öne geçebilir. | في الدار زيد ; اين زيد
+M40 | ^ | Either the mubtadaʾ or the khabar may be dropped. | Mübtedâ da haber de hazfedilebilir. | q: سلام قوم منكرون
+M41 | ^ | The khabar must be dropped before the answer of لولا and of a plain oath, before a ḥāl that cannot be khabar, and after the wāw of «with». | لولا'nın ve sarîh yeminin cevabından, haber olamayan hâlden önce ve maiyyet vâvından sonra haber vücûben hazfedilir. | q: لولا انتم لكنا مؤمنين ; لعمرك لافعلن ; ضربي زيدا قائما ; كل رجل وضيعته
+@ نواسخ المبتدأ
+M42 | ^ | The abrogators are three kinds. First: كان and its sisters raise the mubtadaʾ as their ism and put the khabar in naṣb. | Nevâsih üç çeşittir. Birincisi: كان ve kardeşleri mübtedâyı isimleri olarak ref, haberi nasbeder. | q: وكان ربك قديرا
+@ كان وأخواتها
+M43 | ^ | The khabar may stand between the verb and its ism. | Haber, fiil ile ismi arasına girebilir. | v: فليس سواء عالم وجهول
+M44 | ^ | The khabar may come before the verb — except with دام and ليس. | Haber fiilden öne geçebilir — دام ve ليس hariç. | عالما كان زيد
+M45 | ^ | The first five (كان, أمسى, أصبح, أضحى, ظلّ) may mean «became». | İlk beşi (كان، أمسى، أصبح، أضحى، ظلّ) «صار» mânâsında kullanılabilir. |
+M46 | ^ | All but ليس, فتئ and زال may be complete, needing no khabar. | ليس، فتئ ve زال dışındakiler tâm olabilir, habere ihtiyaç duymaz. | q: وان كان ذو عسره فنظره الى ميسره
+M47 | ^ | كان may be added in the middle, with no work. | كان ortada zâid olarak gelebilir, amel etmez. | ما كان احسن زيدا
+M48 | ^ | The nūn of its majzūm muḍāriʿ may drop in connected speech, if no quiescent letter or attached object pronoun follows. | Meczûm muzârisinin nûnu vasıl hâlinde düşebilir; ardından sâkin veya muttasıl nasb zamiri gelmemelidir. | q: ولم اك بغيا
+M49 | ^ | كان may be dropped alone with «ما» in its place, or with its ism. | كان tek başına hazfedilip yerine «ما» gelebilir, yahut ismiyle birlikte hazfedilir. | v: اما انت ذا نفر ; ان خيرا فخير ; التمس ولو خاتما من حديد
+@ ما النافية
+M50 | ^ | The negative ما works like ليس for the Ḥijāzīs: the ism first, no إنْ before, no إلّا on the khabar. | Nâfiye ما Hicazlılara göre ليس gibi amel eder: isim önce gelmeli, إنْ bulunmamalı, haber إلّا ile nakzedilmemeli. | q: ما هذا بشرا
+@ لا النافية
+M51 | ^ | So too the negative لا in verse, when both its terms are indefinite. | Şiirde nâfiye لا da böyledir; iki ma'mûlü nekre olmak şartıyla. | v: تعز فلا شيء على الارض باقيا
+@ لات النافية
+M52 | ^ | And لات, but only with «time» words; its two terms are never both said, and the marfūʿ is usually the one dropped. | لات de böyledir; yalnız «حين» lafızlarında amel eder, iki cüz'ü bir arada zikredilmez; çoğunlukla merfûu hazfedilir. | q: ولات حين مناص
+@ إن وأخواتها
+M53 | ^ | Second: إنّ and أنّ for stress, لكنّ for correction, كأنّ for likeness or supposing, ليت for wishing, لعلّ for hope, fear or cause. | İkincisi: إنّ ve أنّ te'kid, لكنّ istidrâk, كأنّ teşbîh veya zan, ليت temennî, لعلّ tereccî, işfâk veya ta'lîl içindir. |
+M53 | فينصبن المبتدأ | They put the mubtadaʾ in naṣb as their ism and raise the khabar. | Mübtedâyı isimleri olarak nasb, haberi ref ederler. | ان زيدا قائم
+M54 | ^ | Unless the particle «ما» joins them; with ليت both ways are allowed. | Harf olan «ما» bitişirse amel etmezler; ليت'de iki vecih câizdir. | q: انما الله اله واحد
+M55 | ^ | So too the lightened إنْ (it may work or not). | Muhaffefe إنْ de böyledir (amel de eder, ihmâl de edilir). |
+M56 | ^ | The lightened لكنْ does not work. | Muhaffefe لكنْ amel etmez. |
+M57 | ^ | The lightened أنْ works: its ism, the pronoun of the matter, must be dropped; its khabar is a sentence, parted by قد, a future particle, a negation or لو if it opens with a conjugable non-prayer verb. | Muhaffefe أنْ amel eder: ismi olan şan zamiri vücûben hazfedilir; haberi cümledir, mutasarrıf ve dua olmayan fiille başlarsa قد, tenfîs, nefy veya لو ile ayrılır. | q: علم ان سيكون منكم مرضى
+M58 | ^ | The lightened كأنْ works; its ism is seldom said, and a verb is parted from it by لم or قد. | Muhaffefe كأنْ amel eder; ismi nâdiren zikredilir, fiil ondan لم veya قد ile ayrılır. | q: كان لم تغن بالامس
+M59 | ^ | Their khabar never stands in the middle unless it is a ẓarf or a jārr-majrūr. | Haberleri ancak zarf veya câr-mecrûr olursa ortaya girebilir. | q: ان في ذلك لعبره ; q: ان لدينا انكالا
+M60 | ^ | إنّ takes kasr at the head, after an oath, after «say», and before the lām. | إنّ söz başında, yeminden sonra, kavlden sonra ve lâmdan önce kesre ile okunur. | q: انا انزلناه في ليله القدر ; q: قال اني عبد الله ; q: والله يعلم انك لرسوله
+M61 | ^ | The lām may enter the delayed khabar or ism of إنّ, the khabar's object standing between, or the separating pronoun. | Lâm, إنّ'nin sona kalan haberine veya ismine, araya giren haber ma'mûlüne yahut fasl zamirine girebilir. | q: ان في ذلك لعبره
+@ لا النافية للجنس
+M62 | ^ | لا that denies the kind works like إنّ, but only on indefinites next to it. | Cinsi nefyeden لا, إنّ gibi amel eder; ancak yalnız kendisine bitişik nekrelerde. | لا صاحب علم ممقوت ; لا عشرين درهما عندي
+M62 | وان كان اسمها غير مضاف | Its ism, when neither muḍāf nor like one, is built on what it would take in naṣb. | İsmi muzâf veya şibh-i muzâf değilse nasb alâmeti üzere mebnî olur. | لا رجل ; لا رجال ; لا مسلمات ; لا رجلين
+M63 | ^ | In «لا حول ولا قوة»: fatḥ on the first; on the second fatḥ, naṣb or rafʿ. | «لا حول ولا قوة»de birincisi fetha üzere; ikincisinde fetha, nasb ve ref câizdir. | لا حول ولا قوه
+M63 | كالصفة في نحو | So too the adjective in «لا رجل ظريف»; fatḥ is barred if لا is not repeated, or the adjective is parted or not a single word. | «لا رجل ظريف»deki sıfat da böyledir; لا tekrarlanmaz, sıfat ayrılır veya müfred olmazsa fetha câiz olmaz. | لا رجل ظريف
+@ ظن وأخواتها
+M64 | ^ | Third: ظنّ, رأى, حسب, درى, خال, زعم, وجد, علم — verbs of the heart — put both in naṣb as two objects. | Üçüncüsü: ظنّ، رأى، حسب، درى، خال، زعم، وجد، علم — kalbî fiiller — ikisini iki mef'ûl olarak nasbeder. | v: رايت الله اكبر كل شيء
+M64 | ويلغين برجحان | Their work is cancelled, preferably, when they come last, and equally when they stand in the middle. | Sona kalırlarsa ilgâ râcih, ortada olurlarsa ilgâ ile i'mâl eşittir. | v: القوم في اثري ظننت
+M64 | وإن وليهن ما | Followed by a negative ما / لا / إنْ, the lām of beginning, an oath or a question, their work in the wording is void: taʿlīq. | Ardlarından nâfiye ما / لا / إنْ, ibtidâ lâmı, kasem veya istifhâm gelirse lafızda amelleri vücûben bâtıl olur: ta'lîk. | q: لنعلم اي الحزبين احصى
+@ الفاعل
+M65 | ^ | The fāʿil is marfūʿ. | Fâil merfûdur. | قام زيد ; مات عمرو
+M65 | ولا يتأخر عامله عنه | Its governor never comes after it. | Âmili ondan sonra gelmez. |
+M65 | ولا تلحقه علامة تثنية | The verb takes no sign of dual or plural. | Fiile tesniye ve cemi alâmeti bitişmez. | قام رجلان ; q: يتعاقبون فيكم ملائكه بالليل
+M65 | وتلحقه علامة تأنيث | The verb takes a feminine sign if the fāʿil is feminine. | Fâil müennes ise fiile te'nîs alâmeti bitişir. | قامت هند ; طلعت الشمس
+M65 | ويجوز الوجهان | Both ways are allowed with a figurative feminine, a real feminine parted from the verb, نعم / بئس, and a (broken) plural. | Mecâzî müenneste, fiilden ayrılmış hakîkî müenneste, نعم / بئس bâbında ve cemide iki vecih câizdir. | نعمت المراه هند ; q: قالت الاعراب
+M65 | وإنما امتنع في النثر | «ما قامت إلا هند» is barred in prose because the fāʿil is a dropped masculine. | Nesirde «ما قامت إلا هند» câiz değildir; çünkü fâil mahzûf bir müzekkerdir. | ما قام الا هند
+M66 | ^ | The fāʿil should follow its verb; it may be delayed, by choice or by necessity. | Aslolan fâilin âmilinin hemen ardından gelmesidir; cevâzen veya vücûben geri kalabilir. | q: ولقد جاء ال فرعون النذر ; q: واذ ابتلى ابراهيم ربه ; ضربني زيد
+M66 | وقد يجب تأخير المفعول | The object must sometimes be delayed. | Bazen mef'ûlün geri kalması vâciptir. | ضربت زيدا ; ضرب موسى عيسى ; ارضعت الصغرى الكبرى
+M66 | وقد يتقدم على العامل | The object may come before the verb, by choice or by necessity. | Mef'ûl âmilden öne geçebilir; cevâzen veya vücûben. | q: فريقا هدى ; q: ايا ما تدعوا
+M66 | وإذا كان الفعل نعم | With نعم / بئس the fāʿil has the generic «al», is annexed to what has it, or is a hidden pronoun explained by a tamyīz. | Fiil نعم / بئس ise fâil cins «el»i taşır, onu taşıyana muzâf olur veya temyizle açıklanan müstetir zamirdir. | q: نعم العبد ; q: ولنعم دار المتقين ; q: بئس للظالمين بدلا
+@ نائب الفاعل
+M67 | ^ | The fāʿil is dropped and an object takes its place in all its rulings; failing that, a specified, declinable ẓarf, majrūr or maṣdar. | Fâil hazfedilir, bütün hükümlerinde yerine mef'ûlün bih geçer; yoksa muhtas ve mutasarrıf zarf, mecrûr veya mastar. | ضرب زيد
+M67 | ويضم أول الفعل | The verb's first letter takes ḍamm; the letter before the last takes fatḥ in the muḍāriʿ, kasr in the māḍī. | Fiilin ilk harfi mazmûm olur; sondan önceki harf muzâride meftûh, mâzîde meksûr olur. |
+@ الاشتغال
+M68 | ^ | In «زيدا ضربته»: rafʿ as mubtadaʾ, or naṣb by a hidden verb that must stay dropped. | «زيدا ضربته»de: ibtidâ ile ref veya hazfi vâcip gizli bir fiille nasb câizdir. | زيدا ضربته
+M68 | ويترجح النصب | Naṣb is preferred before a demand, for symmetry, and after what mostly takes a verb. | Talepten önce, tenâsüp için ve çoğunlukla fiile giren edattan sonra nasb râcihtir. | زيدا اضربه ; q: والانعام خلقها لكم ; q: ابشرا منا واحدا نتبعه ; ما زيدا رايته
+M68 | ويجب في نحو إن زيدا | Naṣb is required after what takes only a verb. | Yalnız fiile giren edattan sonra nasb vâciptir. | ان زيدا لقيته فاكرمه ; هلا زيدا اكرمته
+M68 | ويجب الرفع | Rafʿ is required after what never takes a verb. | Fiile girmeyen edattan sonra ref vâciptir. | خرجت فاذا زيد يضربه عمرو
+M68 | ويستويان | The two are equal in «زيد قام أبوه وعمرو أكرمته». | «زيد قام أبوه وعمرو أكرمته»de iki vecih eşittir. | زيد قام ابوه وعمرو اكرمته
+M68 | وليس منه وكل شيء | Not of this bāb: «وكل شيء فعلوه في الزبر», «أزيد ذهب به». | Bu bâbdan değildir: «وكل شيء فعلوه في الزبر»، «أزيد ذهب به». | q: وكل شيء فعلوه في الزبر
+@ التنازع
+M69 | ^ | In «ضربني وضربت زيدا» either verb may govern: the first (Kūfans) or the second (Basrans). | «ضربني وضربت زيدا»de iki fiilden biri amel eder: birincisi (Kûfeliler) veya ikincisi (Basralılar). | ضربني وضربت زيدا ; v: جفوني ولم اجف الاخلاء
+M69 | وليس منه كفاني | Not of it: «كفاني ولم أطلب قليل من المال» — the meaning would be spoiled. | Bundan değildir: «كفاني ولم أطلب قليل من المال» — mânâ bozulur. | v: كفاني ولم اطلب قليل من المال
+@ المفعول وأنواعه
+M70 | ^ | The mafʿūl is manṣūb. | Mef'ûl mansûbdur. |
+M71 | ^ | It is of five kinds. | Beş çeşittir. |
+@ المفعول به
+M72 | ^ | The mafʿūl bih: what the doer's act falls on. | Mef'ûlün bih: fâilin fiilinin üzerine vâki olduğu şeydir. | ضربت زيدا
+@ المنادى
+M73 | ^ | The one called is a mafʿūl bih. | Münâdâ mef'ûlün bih kabîlindendir. |
+M74 | ^ | It is put in naṣb when muḍāf, like a muḍāf, or an unintended indefinite. | Muzâf, şibh-i muzâf veya nekre-i gayr-i maksûde olursa mansûb olur. | يا عبد الله ; يا طالعا جبلا ; يا رجلا خذ بيدي
+M75 | ^ | The single definite is built on what it takes in rafʿ. | Müfred ma'rife, ref alâmeti üzere mebnî olur. | يا زيد ; يا زيدان ; يا زيدون ; يا رجل
+M76 | ^ | «يا غلام» (annexed to the speaker's yāʾ) is said six ways. | «يا غلام» (mütekellim yâsına muzâf) altı şekilde söylenir. | يا غلام
+M77 | ^ | «يا أبت», «يا أمت», «يا ابن أم», «يا ابن عم»: with fatḥ and with kasr. | «يا أبت»، «يا أمت»، «يا ابن أم»، «يا ابن عم»: fetha ile ve kesre ile. | يا ابت
+@ تابع المنادى
+M78 | ^ | What follows a built munādā — a single word, or annexed with «al» — follows its wording or its place; annexed without «al», its place; a bare badal or coordinated noun is as a munādā on its own. | Mebnî münâdânın tâbii müfred veya «el»li muzâf ise lafza yahut mahalle; «el»siz muzâf ise mahalle tâbi olur; «el»siz bedel ve atıf müstakil münâdâ gibidir. | يا زيد الظريف
+M79 | ^ | In «يا زيد زيد اليعملات»: fatḥ on both, or ḍamm on the first. | «يا زيد زيد اليعملات»te ikisi de meftûh, yahut birincisi mazmûm okunur. | v: يا زيد زيد اليعملات
+@ ترخيم
+M80 | ^ | Tarkhīm — dropping the end of a definite munādā for lightness: always with the tāʾ; otherwise a name built on ḍamm of more than three letters. | Terhîm — ma'rife münâdânın sonunu hafiflik için atmak: tâ'lı olan her hâlde; diğeri damme üzere mebnî, alem ve üç harften fazla olmalı. | يا طلح ; يا جعف
+M81 | ^ | Two letters drop from سلمان, منصور, مسكين; the second word from معدي كرب. | سلمان، منصور، مسكين gibilerden iki harf, معدي كرب gibilerden ikinci kelime atılır. |
+@ المستغاث
+M82 | ^ | The one calling for help says «يا لَلّه لِلمسلمين»: fatḥ on the lām of the one called. | İstigâse eden «يا لَلّه لِلمسلمين» der: müstegâsün bihin lâmı meftûhtur. | يا لله للمسلمين
+@ النادب والمندوب
+M83 | ^ | The mourner says «وا زيدا», «وا أمير المؤمنينا», «وا رأسا»; the hāʾ may be added in pause. | Nüdbe eden «وا زيدا»، «وا أمير المؤمنينا»، «وا رأسا» der; vakıfta hâ eklenebilir. | وا امير المؤمنينا
+@ المفعول المطلق
+M84 | ^ | The mafʿūl muṭlaq: the maṣdar, not a pillar of the sentence, governed by a word of its own root or meaning. | Mef'ûl-i mutlak: fazla olan mastardır; kendi lafzından veya mânâsından bir âmil ona musallat olur. | ضربت ضربا ; قعدت جلوسا
+M84 | وقد ينوب عنه غيره | Another word may stand in for the maṣdar. | Mastarın yerine başka kelime nâib olabilir. | ضربته سوطا ; q: فاجلدوهم ثمانين جلده ; q: فلا تميلوا كل الميل
+M84 | وليس منه وكلا منها | «وكلا منها رغدا» is not of it. | «وكلا منها رغدا» bundan değildir. | q: وكلا منها رغدا
+@ المفعول له
+M85 | ^ | The mafʿūl lah: the maṣdar that gives the cause of an event sharing its time and doer. | Mef'ûlün leh: vakit ve fâilde ortak olduğu bir olayın sebebini bildiren mastardır. | قمت اجلالا لك
+M85 | فإن فقد المعلل | If a condition is missing, it takes the particle of cause. | Şartlardan biri eksikse ta'lîl harfiyle mecrûr olur. | q: خلق لكم ; v: واني لتعروني لذكراك هزه
+@ المفعول فيه
+M86 | ^ | The mafʿūl fīh: a noun of time, or of vague place, on which a governor acts in the sense of «in». | Mef'ûlün fîh: âmilin «في» mânâsıyla musallat olduğu zaman ismi veya mübhem mekân ismidir. | صمت يوم الخميس ; قعدت مقعد زيد
+@ المفعول معه
+M87 | ^ | The mafʿūl maʿah: a noun after a wāw meaning «with», preceded by a verb or what holds its letters and meaning. | Mef'ûlün maah: maiyyet vâvından sonra gelen fazla isimdir; önünde fiil veya fiilin harf ve mânâsını taşıyan bulunur. | سرت والنيل ; انا سائر والنيل
+M88 | ^ | Naṣb is sometimes required. | Nasb bazen vâciptir. | لا تنه عن القبيح واتيانه ; قمت وزيدا ; مررت بك وزيدا
+M88 | ويترجح في نحو | Naṣb is preferred in «كن أنت وزيدا كالأخ». | «كن أنت وزيدا كالأخ»ta nasb râcihtir. | كن انت وزيدا كالاخ
+M88 | ويضعف | Naṣb is weak in «قام زيد وعمرو». | «قام زيد وعمرو»da nasb zayıftır. | قام زيد وعمرو
+@ الحال
+M89 | ^ | The ḥāl: a descriptive, not a pillar, that answers «how?». | Hâl: «nasıl?» sorusunun cevabında gelen, fazla olan sıfattır. | ضربت اللص مكتوفا
+M90 | ^ | Its condition: being indefinite. | Şartı nekre olmasıdır. |
+M91 | ^ | Its owner must be definite, specified, general, or placed after it. | Sâhibü'l-hâl ma'rife, muhtas, âmm veya hâlden sonra olmalıdır. | q: خشعا ابصارهم يخرجون ; q: في اربعه ايام سواء للسائلين ; v: لميه موحشا طلل
+@ التمييز
+M92 | ^ | The tamyīz: an indefinite, underived noun, not a pillar, explaining an unclear thing. | Temyiz: kapalı kalan zâtı açıklayan, nekre, câmid, fazla isimdir. |
+@ التمييز نوعان
+M93 | ^ | It mostly follows measures and numbers. | Çoğunlukla ölçülerden ve sayılardan sonra gelir. | جريب نخلا ; صاع تمرا ; q: احد عشر كوكبا ; q: تسع وتسعون نعجه
+M93 | ومنه تمييز كم | The tamyīz of the asking كم is manṣūb; of the telling كم, majrūr. | İstifhâm كم'inin temyizi mansûb, haberiyye كم'inin temyizi mecrûrdur. | كم عبدا ملكت
+M93 | ويكون التمييز مفسرا للنسبة | The tamyīz may explain a relation: shifted (from the doer, the object, the mubtadaʾ) or not shifted. | Temyiz nisbeti açıklayabilir: muhavvel (fâilden, mef'ûlden, mübtedâdan) veya gayr-i muhavvel. | q: اشتعل الراس شيبا ; q: وفجرنا الارض عيونا ; q: انا اكثر منك مالا ; امتلا الاناء ماء
+M93 | وقد يؤكدان | The ḥāl and the tamyīz may merely confirm. | Hâl ve temyiz te'kid için de gelebilir. | q: ولا تعثوا في الارض مفسدين ; v: بئس الفحل فحلهم فحلا
+@ المسثنى بإلا
+M94 | ^ | What is excepted by إلّا from a complete affirmative sentence is manṣūb. | Tâm ve mûceb kelâmdan إلّا ile istisnâ edilen mansûbdur. | q: فشربوا منه الا قليلا منهم
+M94 | فإن فقد الإيجاب | Without the affirmation, badal is preferred in the connected exception; in the disconnected, naṣb (required for the Ḥijāzīs). | Kelâm mûceb değilse muttasılda bedel râcihtir; munkatı'da nasb (Hicazlılara göre vâcip). | q: ما فعلوه الا قليل ; q: ما لهم به من علم الا اتباع الظن
+M94 | ما لم يتقدم فيهما | Unless the excepted comes first: then naṣb. | Müstesnâ öne geçerse nasb gerekir. | v: وما لي الا ال احمد شيعه
+M94 | أو فقد التمام | Without completeness it goes by the governors: the emptied exception. | Kelâm tâm değilse âmillere göre i'râblanır: müferrağ istisnâ. | q: وما امرنا الا واحده
+@ المستثنى بغير
+M95 | ^ | غير and سوى except and take jarr, themselves declined as the noun after إلّا; خلا, عدا, حاشا take naṣb or jarr; ما خلا, ما عدا, ليس, لا يكون take naṣb. | غير ve سوى ile istisnâ edilen mecrûrdur, kendileri إلّا'dan sonraki ismin i'râbını alır; خلا، عدا، حاشا nasb veya cer eder; ما خلا، ما عدا، ليس، لا يكون nasbeder. | قام القوم غير زيد
+@ مخفوضات الأسماء
+M96 | ^ | A noun takes jarr by a particle shared by nouns and pronouns: من, إلى, عن, على, في, the lām, and the bāʾ for the oath and else. | İsim ya zâhire ve zamire ortak bir harfle mecrûr olur: من، إلى، عن، على، في, lâm ve kasem ile diğerleri için bâ. |
+@ حروف الجر
+M96 | أو مختص بالظاهر | Or by one kept to written nouns: رُبّ, مذ, منذ, the kāf, حتى, and the wāw and tāʾ of the oath. | Yahut yalnız zâhire mahsus bir harfle: رُبّ، مذ، منذ, kâf, حتى, kasem vâvı ve tâsı. |
+@ بالإضافة
+M97 | ^ | Or by annexation in the sense of the lām, of من or of في: the «meaning» annexation, which defines or specifies. | Yahut lâm, من veya في mânâsında izâfetle: ma'neviyye izâfet; ta'rîf veya tahsîs ifade eder. | غلام زيد ; خاتم حديد ; q: مكر الليل
+M97 | أو بإضافة الوصف | Or by annexing a descriptive to what it governs: the «wording» annexation, only for lightness. | Yahut sıfatın ma'mûlüne izâfetiyle: lafziyye izâfet; yalnız hafiflik içindir. | q: بالغ الكعبه ; معمور الدار ; حسن الوجه
+M98 | ^ | Annexation never meets tanwīn or the nūn after the iʿrāb sign; nor «al», except in الضاربا زيدٍ, الضاربو زيدٍ, الضارب الرجلِ … | İzâfet tenvinle ve i'râb nûnuyla bir arada bulunmaz; «el» ile de bulunmaz, ancak الضاربا زيدٍ، الضاربو زيدٍ، الضارب الرجلِ … müstesnâ. | الضارب الرجل ; الضارب راس الجاني
+@ ما يعمل عمل الفعل
+M99 | ^ | Seven work as their verb does. The verbal noun (هيهات, صه, وي): never dropped, never after what it governs, its pronoun never written. | Yedi şey fiili gibi amel eder. İsim-fiil (هيهات، صه، وي): hazfedilmez, ma'mûlünden sonra gelmez, zamiri bâriz olmaz. | v: مكانك تحمدي او تستريحي
+@ الثاني المصدر
+M100 | ^ | The maṣdar works if a verb with أن or ما can stand in its place, and it is not diminutive, a pronoun, counted, described before working, dropped, parted or delayed. | Mastar, yerine أن veya ما ile fiil konabilirse amel eder; musaggar, zamir, sayı bildiren, amelden önce sıfatlanmış, mahzûf, ma'mûlünden ayrı veya ondan sonra olmamalı. |
+M100 | واعماله مضافا أكثر | It works most often when annexed; with tanwīn by analogy; with «al» rarely. | Muzâf olarak ameli daha çoktur; tenvinli ameli kıyâsa daha uygundur; «el»li ameli şâzdır. | q: ولولا دفع الله الناس ; q: او اطعام في يوم ذي مسغبه يتيما
+@ الثالث اسم الفاعل
+M101 | ^ | The active participle: with «al» it works always; bare, only for present or future and leaning on a negation, a question, a mubtadaʾ or a described noun. | İsm-i fâil: «el»li ise mutlak amel eder; «el»siz ise hâl veya istikbâl mânâsında olmalı ve nefy, istifhâm, mübtedâ veya mevsûfa dayanmalıdır. | q: وكلبهم باسط ذراعيه
+@ أمثلة المبالغة
+M101 | والمثال هو ما حول | The intensive forms — فعّال, فعول, مفعال (often), فعيل, فعِل (seldom) — work likewise. | Mübâlağa kalıpları — فعّال، فعول، مفعال (çokça), فعيل، فعِل (az) — aynı şekilde amel eder. | اما العسل فانا شراب
+@ الخامس اسم المفعول
+M102 | ^ | The passive participle works as its (passive) verb does, on the terms of the active participle. | İsm-i mef'ûl, (meçhul) fiili gibi amel eder; şartları ism-i fâil gibidir. | زيد مضروب عبده
+@ الصفة المشبهة
+M103 | ^ | The ṣifa mushabbaha: a descriptive made, not for comparison, to mean a lasting quality. | Sıfat-ı müşebbehe: tafdîl için olmayan, sübût ifade etmek üzere yapılmış sıfattır. |
+M103 | ولا يتقدمها معمولها | What it governs never precedes it and is never a stranger: rafʿ as fāʿil, naṣb as tamyīz or like an object, jarr by annexation. | Ma'mûlü öne geçmez ve ecnebî olmaz: fâil olarak merfû, temyiz veya mef'ûle benzetilerek mansûb, izâfetle mecrûr olur. |
+@ السابع التفضيل
+M104 | ^ | The ism al-tafḍīl: a descriptive of sharing with more. | İsm-i tafdîl: ortaklık ve fazlalık bildiren sıfattır. |
+M104 | ويستعمل بمن | With من, or annexed to an indefinite, it stays singular masculine; with «al» it agrees; annexed to a definite, both. It takes no object, and seldom raises a written noun (the «kohl» case). | من ile veya nekreye muzâf olunca müfred müzekker kalır; «el»li ise mutâbık olur; ma'rifeye muzâf ise iki vecih. Mef'ûl nasbetmez; zâhiri nâdiren ref eder (kuhl meselesi). | زيد افضل من عمرو
+@ التوابع
+M105 | ^ | Five follow what is before them in iʿrāb. | Beş şey i'râbda öncesine tâbi olur. |
+@ الأول النعت
+M106 | ^ | The naʿt: the follower that is derived, or read as derived, differing in wording from what it follows. | Na't: müştak veya müştakla te'vîl edilen, lafzı metbûundan farklı olan tâbidir. |
+M107 | ^ | It serves to specify, clarify, praise, blame, pity or confirm. | Faydası tahsîs, tavzîh, medh, zem, terahhum veya te'kiddir. | q: نفخه واحده
+M108 | ^ | It follows in case and in definiteness; if it raises a hidden pronoun, also in gender and number — otherwise it behaves as the verb would. | İ'râbda ve ta'rîf-tenkîrde tâbi olur; müstetir zamiri ref ediyorsa cinsiyet ve sayıda da — değilse fiil gibidir. | جاءني رجل قعود غلمانه
+M109 | ^ | A naʿt whose described noun is known may be cut off: rafʿ by a hidden «هو», naṣb by a hidden «أعني / أمدح / أذمّ / أرحم». | Mevsûfu bilinen sıfat kat' edilebilir: gizli «هو» ile ref, gizli «أعني / أمدح / أذمّ / أرحم» ile nasb. | q: وامراته حماله الحطب
+@ الثاني التوكيد
+M110 | ^ | Tawkīd is by wording — repeating the word. | Te'kid ya lafzîdir — kelimenin tekrarı. | v: اخاك اخاك ان من لا اخا له ; v: اتاك اتاك اللاحقون احبس احبس ; q: دكا دكا
+M111 | ^ | Or by meaning: with النفس and العين. | Yahut ma'nevîdir: النفس ve العين ile. | جاء زيد نفسه
+M111 | وبكل لغير مثنى | With كلّ for what has parts, with كلا / كلتا for the dual; all annexed to the pronoun of what they confirm. | Cüzleri olan için كلّ, tesniye için كلا / كلتا ile; hepsi müekkedin zamirine muzâf olur. |
+M111 | وبأجمع وجمعاء | With أجمع, جمعاء and their plurals, not annexed. | أجمع، جمعاء ve cemileriyle; bunlar muzâf olmaz. | q: فسجد الملائكه كلهم اجمعون
+M112 | ^ | Unlike naʿts, confirmers are not joined by conjunctions and do not follow an indefinite. | Na'tların aksine te'kid lafızları birbirine atfedilmez ve nekreye tâbi olmaz. | v: يا ليت عده حول كله رجب
+@ الثالث العطف
+M113 | ^ | ʿAṭf al-bayān: an underived follower, not read as derived, that clarifies or specifies. | Atf-ı beyân: müştakla te'vîl edilmeyen, câmid, açıklayan veya tahsîs eden tâbidir. |
+M114 | ^ | It agrees with what it follows. | Metbûuna uyar. |
+M115 | ^ | As in «أقسم بالله أبو حفص عمر» and «هذا خاتم حديد». | «أقسم بالله أبو حفص عمر» ve «هذا خاتم حديد» gibi. | v: اقسم بالله ابو حفص عمر ; هذا خاتم حديد
+M116 | ^ | It may be parsed as a badal of the whole, unless it cannot stand in the first's place. | Birincinin yerine konması imkânsız olmadıkça bedel-i kül olarak da i'râblanır. | v: انا ابن التارك البكري بشر
+@ عطف النسق
+M117 | ^ | ʿAṭf al-nasaq — coordination: with the wāw. | Atf-ı nesak: vâv ile. |
+M118 | ^ | The wāw is for joining, simply. | Vâv mutlak cem içindir. |
+M119 | ^ | The fāʾ is for order and immediacy. | Fâ tertîb ve ta'kîb içindir. | جاء زيد فعمرو
+M120 | ^ | ثمّ is for order and delay. | ثمّ tertîb ve terâhî içindir. | جاء زيد ثم عمرو
+M121 | ^ | حتى is for the limit, by degrees. | حتى gâye ve tedrîc içindir. |
+M122 | ^ | — not for order. | — tertîb için değildir. |
+M123 | ^ | أو is for one of two or more: after a demand it gives choice or permission, after a statement doubt or making doubtful. | أو iki veya daha fazla şeyden biri içindir: talepten sonra tahyîr veya ibâha, haberden sonra şek veya teşkîk bildirir. | تزوج هندا او اختها ; q: لبثنا يوما او بعض يوم
+M124 | ^ | أم asks which one, after a hamza set on one of two equals. | أم, iki denkten birine giren hemzeden sonra ta'yîn talebi içindir. | ازيد عندك ام عمرو
+M125 | ^ | For correcting a judgement: لا after an affirmation, لكن and بل after a negation; بل after an affirmation turns the judgement to what follows. | Hükümdeki hatayı düzeltmek için: îcâbdan sonra لا, nefiyden sonra لكن ve بل; îcâbdan sonra بل hükmü sonrakine çevirir. | جاءني زيد لا عمرو ; ما جاءني زيد لكن عمرو
+@ الخامس البدل
+M126 | ^ | The badal: the follower the judgement is meant for, with no go-between. Six kinds: whole, part, inclusion, turning away, slip, forgetting. | Bedel: hükümde vasıtasız olarak kastedilen tâbidir. Altı çeşittir: kül, ba'z, iştimâl, idrâb, galat, nisyân. | q: مفازا حدائق ; q: من استطاع ; q: قتال فيه ; تصدقت بدرهم دينار
+@ السادس العدد
+M127 | ^ | Numbers three to nine are feminine with a masculine and masculine with a feminine; so too ten when not compounded. | Üçten dokuza kadar sayılar müzekkerle müennes, müennesle müzekker gelir; mürekkeb olmayan on da böyledir. | q: سبع ليال وثمانيه ايام
+M127 | وفاعل كثالث | What is below three, and the pattern فاعل (ثالث, رابع), agree as expected. | Üçten aşağısı ve فاعل vezni (ثالث، رابع) kıyâsa uygun gelir. | q: ثاني اثنين
+@ موانع صرف
+M128 | ^ | The barriers to tanwīn are nine: the verb's pattern, compounding, foreignness, definiteness, deviation, description, the plural, the added (alif-nūn), femininity. | Gayr-i munsarifliğin sebepleri dokuzdur: vezn-i fiil, terkîb, ucme, ta'rîf, adl, vasıf, cemi, ziyâde (elif-nûn), te'nîs. |
+M128 | فألف التأنيث والجمع | The feminine alif and the plural with no singular-like pattern each bar it alone; the others need description or being a name. | Te'nîs elifi ve âhâdda benzeri olmayan cemi tek başına mâni olur; diğerlerine vasfiyet veya alemiyet eşlik etmelidir. |
+M128 | وشرط العجمة | Foreignness needs a name in the foreign tongue of more than three letters; description must be original and reject the tāʾ. | Ucmenin şartı, Acemcede alem olması ve üç harften fazla olmasıdır; vasfın şartı aslî olması ve tâ kabul etmemesidir. |
+M128 | ويجوز في نحو هند | هند may go both ways — not زينب, سقر, بلخ. | هند gibilerde iki vecih câizdir — زينب، سقر، بلخ böyle değildir. |
+M128 | وكعمر عند تميم | For Tamīm the pattern of حذام is like عمر; so أمس for a set day when marfūʿ, and سحر as a ẓarf of a set day. | Temîm'e göre حذام bâbı عمر gibidir; muayyen gün için merfû أمس ve muayyen günün zarfı olan سحر de böyledir. |
+@ السابع التعجب
+M129 | ^ | Wonder has two forms. «ما أفعل زيدا»: ما is a mubtadaʾ meaning «a great thing», أفعل a māḍī verb whose doer is ما's pronoun, زيدا its object, and the sentence the khabar. | Taaccübün iki sîgası vardır. «ما أفعل زيدا»: ما «büyük bir şey» mânâsında mübtedâ, أفعل fâili ما'nın zamiri olan mâzî fiil, زيدا mef'ûl, cümle de haberdir. |
+M129 | وأفعل به وهو بمعنى | «أفعل به» means «ما أفعله»: at root a māḍī, its wording changed and the bāʾ added on the doer. | «أفعل به», «ما أفعله» mânâsındadır: aslı mâzîdir, lafzı değiştirilmiş ve fâile bâ eklenmiştir. |
+M129 | وإنما يبنى فعلا التعجب | Both wonder verbs and the ism al-tafḍīl are made only from a three-letter, affirmative, gradable, complete, active verb whose descriptive is not on أفعل. | İki taaccüb fiili ve ism-i tafdîl ancak sülâsî, müsbet, derecelenebilir, tâm, ma'lûm ve sıfatı أفعل vezninde olmayan fiilden yapılır. |
+@ الوقف
+M130 | ^ | In the purer usage the pause on رحمة is with hāʾ, on مسلمات with tāʾ. | En fasih kullanımda رحمة gibilerde hâ ile, مسلمات gibilerde tâ ile vakfedilir. |
+M131 | ^ | On قاضٍ in rafʿ and jarr, by dropping (the yāʾ); on القاضي, by keeping it. | Ref ve cer hâlinde قاضٍ üzerinde (yânın) hazfiyle, القاضي üzerinde isbâtıyla vakfedilir. |
+M132 | ^ | The reverse occurs in them. | Bunlarda aksi de vâki olur. |
+M133 | ^ | In naṣb, قاضيا and القاضي only keep the yāʾ. | Nasb hâlinde قاضيا ve القاضي'de yalnız yâ ile vakfedilir. |
+M134 | ^ | The pause on إذًا, on لنسفعًا and on رأيت زيدًا is with alif. | إذًا، لنسفعًا ve رأيت زيدًا üzerinde elif ile vakfedilir. |
+M135 | ^ | — as they are written. | — yazıldıkları gibi. |
+M136 | ^ | An alif is written after the plural wāw (قالوا), not after a root wāw (يدعو). | Cemi vâvından sonra elif yazılır (قالوا); aslî vâvdan sonra yazılmaz (يدعو). |
+M136 | وترسم الألف ياء | A final alif is drawn as yāʾ beyond three letters or when its root is yāʾ; otherwise as alif. The verb is tested by the tāʾ, the noun by the dual. | Sondaki elif üç harfi aşarsa veya aslı yâ ise yâ şeklinde, değilse elif şeklinde yazılır. Fiilde tâ ile, isimde tesniye ile anlaşılır. |
+@ همزة الوصل
+M137 | ^ | The hamza of اسم, است, ابن, ابنم, ابنة, امرئ, امرأة, their duals, اثنين / اثنتين, «al» and ايمن الله is a joining hamza: said at the start, dropped in connection. | اسم، است، ابن، ابنم، ابنة، امرئ، امرأة, tesniyeleri, اثنين / اثنتين, «el» ve ايمن الله'ın hemzesi vasıl hemzesidir: başta okunur, vasılda düşer. |
+M137 | وكذا همزة الماضي | So too the hamza of a māḍī of more than four letters, its amr and maṣdar, and the amr of the three-letter verb. | Dört harften fazla mâzînin, emrinin ve mastarının hemzesi ile sülâsînin emrinin hemzesi de böyledir. |

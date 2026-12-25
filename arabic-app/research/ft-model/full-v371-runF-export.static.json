@@ -1,0 +1,37 @@
+{
+ "exporter": "torch.onnx.export (TorchScript exporter), opset 17",
+ "onnxruntime": "1.32.0",
+ "torch": "2.15.0+cpu",
+ "threads": 1,
+ "sentences": 300,
+ "load_1min_start": 4.0,
+ "words_per_sentence": 13.8,
+ "subtokens_per_sentence": 19.6,
+ "matmul_kept_float_in_head_variants": 10,
+ "matmul_in_graph": 98,
+ "variants": {
+  "float32": {
+   "file_MB": 434.3,
+   "gzip_MB": 404.1,
+   "ms_per_sentence_median": 59.3,
+   "ms_p90": 79.8,
+   "ending_same_as_torch_pct": 100.0,
+   "ending_accuracy": 94.47,
+   "seconds_to_make": 0.9,
+   "load_1min": 3.4
+  },
+  "static": {
+   "file_MB": 180.2,
+   "gzip_MB": 164.9,
+   "ms_per_sentence_median": 20.9,
+   "ms_p90": 27.4,
+   "ending_same_as_torch_pct": 98.58,
+   "ending_accuracy": 94.1,
+   "seconds_to_make": 23.8,
+   "load_1min": 4.7
+  }
+ },
+ "words": 4142,
+ "words_with_gold": 3997,
+ "torch_ending_accuracy": 94.47
+}

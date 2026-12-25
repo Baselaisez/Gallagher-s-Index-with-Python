@@ -1,0 +1,37 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3832,4 +3832,13 @@
+ :is(#conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button[lang="ar"] { font-size: 1.2rem; }
+ :is(#conjFormSeg, #conjBabSeg) > button.attested::after { position: static; transform: none; width: auto; height: auto; }
++.set-group:has(> .rv344-sw), .set368 { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); }
++:is(.set-group:has(> .rv344-sw), .set368) > * { grid-column: 1 / -1; } .set368 > .seg { justify-self: start; }
++.sheet :is(.set-group, .set368) > .ls-lbl:has(+ .rv344-sw) { grid-column: 1; margin: 0; font: 600 var(--t-md)/1.4 var(--ui-font); letter-spacing: 0; text-transform: none; color: var(--ink); } .sheet :is(.set-group, .set368) > .rv344-sw { grid-column: 2; }
++.sheet .rv344-sw[role] { position: relative; min-height: var(--tap); padding: 0 52px 0 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-soft); font-weight: 500; }
++.set376 .rv344-sw > span { flex: 1; font-size: var(--t-md); color: var(--ink); } .set376 { gap: 0; } .set376 .rv344-sw + .rv344-sw { border-top: 1px solid var(--line); }
++.rv344-sw::before, .rv344-sw::after { content: ""; position: absolute; top: 50%; border-radius: var(--r-full); }
++.rv344-sw::before { right: 0; width: 44px; height: 26px; margin-top: -13px; background: color-mix(in srgb, var(--ink-soft) 70%, var(--panel)); } .rv344-sw.on::before { background: var(--accent); }
++.rv344-sw::after { right: 21px; width: 20px; height: 20px; margin-top: -10px; background: var(--panel); } .rv344-sw.on::after { transform: translateX(18px); }
++@media (prefers-reduced-motion: no-preference) { .rv344-sw::after { transition: transform var(--dur-fast) var(--ease); } }
+ /* ==== v380-DES END ==== */
+ </style>
+@@ -9129,5 +9138,5 @@
+   static settingsHtml(){ const U = ui(), E = escapeAttr, on = this.on();
+     return `<div class="set-group" id="st347Set"><span class="ls-lbl">${E(U.set347Studio)}</span>
+-      <button class="tbtn rv344-sw${on ? " on" : ""}" id="st347Toggle" role="switch" aria-checked="${on}" type="button">${E(on ? U.rv344On : U.rv344Off)}</button>
++      <button class="tbtn rv344-sw${on ? " on" : ""}" id="st347Toggle" role="switch" aria-label="${E(U.set347Studio)}" aria-checked="${on}" type="button">${E(on ? U.rv344On : U.rv344Off)}</button>
+       ${on ? `<button class="btn" id="st347Open" type="button">${E(U.st347Open)}</button>` : ""}<p class="ref-intro">${E(U.st347Intro)}</p></div>`; }
+   static bindSettings(redraw){ const tg = document.getElementById("st347Toggle"); if (tg) tg.addEventListener("click", () => { const d = this.load(); d.on = !d.on; this.save(d); redraw(); });
+@@ -54861,5 +54870,5 @@
+   settingsHtml(){ const U = ui(), E = escapeAttr, d = this.load();
+     return `<div class="set-group" id="rv344Set"><span class="ls-lbl">${E(U.rv344Mode)}</span>
+-      <button class="tbtn rv344-sw${d.on ? " on" : ""}" id="rv344Toggle" role="switch" aria-checked="${d.on}">${E(d.on ? U.rv344On : U.rv344Off)}</button>
++      <button class="tbtn rv344-sw${d.on ? " on" : ""}" id="rv344Toggle" role="switch" aria-label="${E(U.rv344Mode)}" aria-checked="${d.on}">${E(d.on ? U.rv344On : U.rv344Off)}</button>
+       ${d.on && !d.by ? `<label class="rv344-nm">${E(U.rv344NameAsk)} <input type="text" id="rv344SetName" autocomplete="name"></label><button class="btn" id="rv344SetNameOk">${E(U.rv344NameSave)}</button>` : ""}
+       ${d.on ? `<button class="btn" id="rv344Open">${E(U.rv344File)}${d.by ? " · " + E(d.by) : ""}</button>` : ""}
+@@ -56879,5 +56888,5 @@
+   static settingsHtml(){ this.bind(); this.css(); const U = ui(), E = s => this.E(s), on = this.waqfOn();
+     return `<div class="set368"><span class="ls-lbl">${E(U.set368Rate)}</span><div class="seg" role="group" aria-label="${E(U.set368Rate)}">${Listen347.RATES.map(r => `<button type="button" data-set368-rate="${r}" class="${(state.rate || 1) === r ? "on" : ""}">${r}×</button>`).join("")}</div>
+-      <span class="ls-lbl">${E(U.set368Waqf)}</span><button class="tbtn rv344-sw${on ? " on" : ""}" type="button" role="switch" aria-checked="${on}" data-set368-waqf>${E(on ? U.rv344On : U.rv344Off)}</button><p class="ref-intro">${E(U.set368WaqfSub)}</p></div>`; }
++      <span class="ls-lbl">${E(U.set368Waqf)}</span><button class="tbtn rv344-sw${on ? " on" : ""}" type="button" role="switch" aria-label="${E(U.set368Waqf)}" aria-checked="${on}" data-set368-waqf>${E(on ? U.rv344On : U.rv344Off)}</button><p class="ref-intro">${E(U.set368WaqfSub)}</p></div>`; }
+   static syncSet(){ const on = this.waqfOn(), U = ui();
+     document.querySelectorAll("[data-set368-rate]").forEach(x => x.classList.toggle("on", parseFloat(x.dataset.set368Rate) === (state.rate || 1)));

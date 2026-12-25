@@ -1,0 +1,156 @@
+{
+ "id": "al-hal-jumla-wa-rabituha",
+ "title": {
+  "ar": "الْحَالُ جُمْلَةً وَرَابِطُهَا، وَتَعَدُّدُ الْحَالِ، وَحَذْفُ عَامِلِهَا",
+  "en": "The ḥāl as a sentence and its binder; the ḥāl multiplied; its governor dropped",
+  "tr": "Cümle olarak hâl ve râbıtı; hâlin taaddüdü; âmilinin hazfi"
+ },
+ "level": 5,
+ "group": "awamil",
+ "review": "pending-scholarly-review",
+ "classicalSources": [
+  "إظهار الأسرار للبركوي — المنصوبات: الحال جملةً",
+  "الكافية لابن الحاجب — الحال",
+  "شرح قطر الندى لابن هشام — الجملة الحالية ورابطها"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:24.hal.jumla",
+   "ar": "وتكون جملة خبرية، فالاسميّة بالواو والضّمير، أو بالواو، أو بالضّمير على ضعف.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "24",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:319",
+   "en": "The ḥāl may be a sentence that states something. The nominal one comes with the wāw and the pronoun, or with the wāw, or, weakly, with the pronoun.",
+   "tr": "Hâl, haber cümlesi de olur. İsim cümlesi vâv ve zamirle, yahut vâvla, yahut zayıf olarak zamirle gelir."
+  },
+  {
+   "id": "kafiya:24.hal.mudari",
+   "ar": "والمضارع المثبت بالضّمير وحده، وما سواهما بالواو والضّمير، أو بأحدهما.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "24",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:320",
+   "en": "The affirmed present verb comes with the pronoun alone; what is other than these two, with the wāw and the pronoun or with one of them.",
+   "tr": "Olumlu muzâri yalnız zamirle gelir; bu ikisinden başkası vâv ve zamirle yahut ikisinden biriyle gelir."
+  }
+ ],
+ "amil": "the ḥāl may be a declarative sentence, and then a binder is a must: in the affirmed muḍāriʿ the pronoun alone (جَاءَنِي زَيْدٌ يَرْكَبُ — never وَيَرْكَبُ); elsewhere the pronoun with the wāw, the wāw alone or the pronoun alone, the wāw prevailing in the nominal clause (لَا يَرْكَبُ، وَلَا يَرْكَبُ، وَلَا يَرْكَبُ عَمْرٌو؛ رَكِبَ، وَرَكِبَ، وَرَكِبَ عَمْرٌو؛ هُوَ رَاكِبٌ، وَهُوَ رَاكِبٌ، وَعَمْرٌو رَاكِبٌ); the ḥāl may be multiplied (جَاءَنِي زَيْدٌ رَاكِبًا ضَاحِكًا) and its governor dropped by a clue (رَاشِدًا مَهْدِيًّا to one who said أُرِيدُ السَّفَرَ: the dropped governor سِرْ)",
+ "amilTr": "hâl haber cümlesi olabilir, o zaman râbıt şarttır: müsbet muzâride yalnız zamir (جَاءَنِي زَيْدٌ يَرْكَبُ, vâv ile söylenmez: وَيَرْكَبُ); diğerlerinde vâv ile zamir, yalnız vâv yahut yalnız zamir; isim cümlesinde vâv galiptir (لَا يَرْكَبُ، وَلَا يَرْكَبُ، وَلَا يَرْكَبُ عَمْرٌو؛ رَكِبَ، وَرَكِبَ، وَرَكِبَ عَمْرٌو؛ هُوَ رَاكِبٌ، وَهُوَ رَاكِبٌ، وَعَمْرٌو رَاكِبٌ); hâl birden çok olabilir (جَاءَنِي زَيْدٌ رَاكِبًا ضَاحِكًا); âmili karîne ile hazfedilir (رَاشِدًا مَهْدِيًّا — bu söz, أُرِيدُ السَّفَرَ diyene söylenir, hazfedilen âmil سِرْ)",
+ "question": {
+  "en": [
+   "May the ḥāl be a sentence? Yes, a declarative one — and then a binder tying the clause to the owner of the ḥāl is a must.",
+   "What binds the affirmed muḍāriʿ? The pronoun only: جَاءَنِي زَيْدٌ يَرْكَبُ — the hidden هُوَ; the wāw is refused here (not وَيَرْكَبُ).",
+   "And the other clauses? The pronoun with the wāw, the wāw alone, or the pronoun alone (weak in the nominal clause): the negated muḍāriʿ (لَا يَرْكَبُ، وَلَا يَرْكَبُ، وَلَا يَرْكَبُ عَمْرٌو), the māḍī (رَكِبَ، وَرَكِبَ، وَرَكِبَ عَمْرٌو; if it is affirmed it needs قَدْ, said or understood, as in وَقَدْ رَكِبَ), the nominal (هُوَ رَاكِبٌ، وَهُوَ رَاكِبٌ، وَعَمْرٌو رَاكِبٌ).",
+   "Which binder prevails in the nominal clause? The wāw — وَهُوَ رَاكِبٌ is the usual; هُوَ رَاكِبٌ with the pronoun alone is rarer.",
+   "May the ḥāl be multiplied? Yes: جَاءَنِي زَيْدٌ رَاكِبًا ضَاحِكًا — two ḥāls of one owner.",
+   "May its governor be dropped? By a clue: رَاشِدًا مَهْدِيًّا to one who said أُرِيدُ السَّفَرَ — the governor سِرْ «go» is understood from what he said.",
+   "What does the engine READ here? The DabtEngine reads the muḍāriʿ after a doer as its ḥāl-clause, the wāw-initial verb or pronoun after the doer as a ḥāl-clause with its wāw, the أَوْ-list of cited clauses word by word, the two tanwīn-fatḥ participles after the doer as ḥāls, and the cited رَاشِدًا مَهْدِيًّا without a governor as ḥāls."
+  ],
+  "tr": [
+   "Hâl cümle olabilir mi? Evet, haber cümlesi — o zaman cümleyi hâl sahibine bağlayan bir râbıt zorunludur.",
+   "Müsbet muzâriyi ne bağlar? Yalnız zamir: câenî Zeydün yerkebu — gizli hüve; burada vâv reddedilir (ve-yerkebu değil).",
+   "Diğer cümleler? Vâv ile zamir, yalnız vâv ya da yalnız zamir (isim cümlesinde zayıftır): menfî muzâri (lâ yerkebu, ve-lâ yerkebu, ve-lâ yerkebu Amrun), mâzî (rakibe, ve-rakibe, ve-rakibe Amrun; müsbet ise söylenmiş veya takdîr edilmiş قَدْ ister: وَقَدْ رَكِبَ), isim cümlesi (hüve râkibün, ve-hüve râkibün, ve-Amrun râkibün).",
+   "İsim cümlesinde hangi râbıt galiptir? Vâv — ve-hüve râkibün olağandır; yalnız zamirli hüve râkibün daha seyrektir.",
+   "Hâl taaddüd eder mi? Evet: câenî Zeydün râkiben dâhiken — bir sahibin iki hâli.",
+   "Âmili hazfedilir mi? Karîne ile: ürîdü's-sefera diyene râşiden mehdiyyen — âmil sir «git» konuşanın sözünden anlaşılır.",
+   "Motor burada neyi OKUR? DabtEngine fâilden sonraki muzâriyi hâl cümlesi; fâilden sonraki vâv'lı fiil veya zamiri vâv'ıyla hâl cümlesi; ev ile sıralanan alıntı cümleleri kelime kelime; fâilden sonraki iki tenvîn-fethalı ism-i fâili hâl; âmilsiz alıntılanan râşiden mehdiyyen'i hâl okur."
+  ]
+ },
+ "plain": {
+  "en": "A whole sentence can tell how someone was: «the crow stood, cheese in its mouth».",
+  "tr": "Tam bir cümle, birinin hâlini anlatabilir: «karga, ağzında peynir olduğu hâlde durdu»."
+ },
+ "explanation": {
+  "en": "A state-word may be a whole clause, but then a pronoun, an «and», or both must tie it to its owner. A plain present-tense clause takes the pronoun only («Zayd came to me riding»); other clauses take «and» too, sentences that begin with a noun usually take «and». Two state-words may stack, and the verb may be left unsaid when obvious.\n\nThe ḥāl may be a declarative sentence, and then a binder is a must. In the affirmed muḍāriʿ the binder is the pronoun only (جَاءَنِي زَيْدٌ يَرْكَبُ — the hidden هُوَ; the wāw is not added, since the muḍāriʿ already stands for the participle). Elsewhere — the negated muḍāriʿ, the māḍī, the nominal clause — the binder is the pronoun with the wāw, the wāw alone or the pronoun alone, though in the nominal clause the wāw prevails: لَا يَرْكَبُ، وَلَا يَرْكَبُ، وَلَا يَرْكَبُ عَمْرٌو؛ رَكِبَ، وَرَكِبَ، وَرَكِبَ عَمْرٌو؛ هُوَ رَاكِبٌ، وَهُوَ رَاكِبٌ، وَعَمْرٌو رَاكِبٌ. The ḥāl may be multiplied (جَاءَنِي زَيْدٌ رَاكِبًا ضَاحِكًا), and its governor dropped by a clue: رَاشِدًا مَهْدِيًّا said to one who announced أُرِيدُ السَّفَرَ, the governor سِرْ understood. The lithograph's line skips the middle member of the negated-muḍāriʿ triplet; the Ottoman commentary prints all three, and the chapter follows it.",
+  "tr": "Hâl bütün bir cümle olabilir, ama o zaman onu sahibine bağlayan bir şey gerekir: zamir, «ve» ya da ikisi. Düz bir muzâri cümlesi yalnız zamir alır («Zeyd bana binekli olarak geldi»); diğerleri «ve» de alır, isim cümleleri çoğunlukla «ve» alır. İki hâl üst üste gelebilir («binmiş, gülerek»), fiil belliyse söylenmeyebilir.\n\nHâl haber cümlesi olabilir; o zaman râbıt zorunludur. Müsbet muzâride râbıt yalnız zamirdir (câenî Zeydün yerkebu — gizli hüve; muzâri zaten ism-i fâilin yerini tuttuğundan vâv eklenmez). Diğerlerinde — menfî muzâri, mâzî, isim cümlesi — râbıt vâv ile zamir, yalnız vâv ya da yalnız zamirdir; isim cümlesinde ise vâv galiptir: lâ yerkebu, ve-lâ yerkebu, ve-lâ yerkebu Amrun; rakibe, ve-rakibe, ve-rakibe Amrun; hüve râkibün, ve-hüve râkibün, ve-Amrun râkibün. Hâl taaddüd edebilir (câenî Zeydün râkiben dâhiken); âmili de karîne ile hazfedilir: ürîdü's-sefera diyene râşiden mehdiyyen; âmil sir anlaşılır. Taşbaskının satırı menfî muzâri üçlüsünün ortadaki üyesini atlar; Osmanlıca şerh üçünü de basar, bab onu izler."
+ },
+ "examples": [
+  {
+   "ar": "وَقَفَ الْغُرَابُ فَوْقَ الشَّجَرَةِ وَالْجُبْنُ فِي فَمِهِ",
+   "en": "The crow stood on top of the tree with the cheese in its mouth. — وَالْجُبْنُ فِي فَمِهِ is a sentence of its own: how the crow stood; وَ and ـهِ «its» tie it to the crow.",
+   "tr": "Karga, peynir ağzında, ağacın tepesinde durdu. — وَالْجُبْنُ فِي فَمِهِ kendi başına bir cümledir: karganın nasıl durduğunu söyler; وَ ve ـهِ «onun» onu kargaya bağlar.",
+   "sourceStory": "al-ghurab-wa-al-thalab",
+   "chapter": 1,
+   "sentence": "s2"
+  },
+  {
+   "ar": "ثُمَّ جَاءَتْ إِحْدَاهُمَا إِلَى مُوسَى وَهِيَ تَسْتَحْيِي",
+   "en": "Then one of the two came to Musa, feeling shy. — وَهِيَ تَسْتَحْيِي tells how she came.",
+   "tr": "Sonra ikisinden biri utana utana Mûsâ'ya geldi. — وَهِيَ تَسْتَحْيِي onun nasıl geldiğini söyler.",
+   "sourceStory": "musa-fi-madyan",
+   "chapter": 3,
+   "sentence": "s1"
+  },
+  {
+   "ar": "وَتَكُونُ جُمْلَةً خَبَرِيَّةً فَلَا بُدَّ فِيهَا مِنْ رَابِطٍ",
+   "en": "the ḥāl-sentence needs a binder",
+   "tr": "hâl cümlesi râbıt ister",
+   "sourceStory": "izhar-al-asrar",
+   "sentence": "s1"
+  },
+  {
+   "ar": "جَاءَنِي زَيْدٌ يَرْكَبُ",
+   "en": "Zayd came to me riding. — the affirmed muḍāriʿ bound by the pronoun alone",
+   "tr": "Zeyd bana binekli olarak geldi. — yalnız zamirle bağlı müsbet muzâri",
+   "sourceStory": "izhar-al-asrar",
+   "sentence": "s2"
+  },
+  {
+   "ar": "لَا يَرْكَبُ، أَوْ وَلَا يَرْكَبُ، أَوْ وَلَا يَرْكَبُ عَمْرٌو",
+   "en": "… not riding; … while ʿAmr was not riding. — the negated muḍāriʿ triplet",
+   "tr": "… binmeden; … Amr binmiş değilken. — menfî muzâri üçlüsü",
+   "sourceStory": "izhar-al-asrar",
+   "sentence": "s4"
+  },
+  {
+   "ar": "هُوَ رَاكِبٌ، أَوْ وَهُوَ رَاكِبٌ، أَوْ وَعَمْرٌو رَاكِبٌ",
+   "en": "… while he was riding; … while ʿAmr was riding. — the nominal triplet, the wāw prevailing",
+   "tr": "… kendisi binekliyken; … Amr binekliyken. — isim cümlesi üçlüsü, vâv galip",
+   "sourceStory": "izhar-al-asrar",
+   "sentence": "s6"
+  },
+  {
+   "ar": "جَاءَنِي زَيْدٌ رَاكِبًا ضَاحِكًا",
+   "en": "Zayd came to me riding, laughing. — the ḥāl multiplied",
+   "tr": "Zeyd bana binekli olarak, gülerek geldi. — hâlin taaddüdü",
+   "sourceStory": "izhar-al-asrar",
+   "sentence": "s7"
+  },
+  {
+   "ar": "رَاشِدًا مَهْدِيًّا لِمَنْ قَالَ أُرِيدُ السَّفَرَ",
+   "en": "«Rightly led, well guided!», to one who said «I want to travel». — the governor dropped by a clue",
+   "tr": "«Doğru yolda, hidayet üzere!» — «yolculuk istiyorum» diyene. — karîne ile hazfedilen âmil",
+   "sourceStory": "izhar-al-asrar",
+   "sentence": "s8"
+  }
+ ],
+ "commonMistakes": [
+  {
+   "wrong": "جَاءَنِي زَيْدٌ وَيَرْكَبُ",
+   "right": "جَاءَنِي زَيْدٌ يَرْكَبُ",
+   "why": {
+    "en": "the affirmed muḍāriʿ takes the pronoun alone as its binder — no wāw",
+    "tr": "müsbet muzâri yalnız zamirle bağlanır — vâv yok"
+   }
+  },
+  {
+   "wrong": "جَاءَنِي زَيْدٌ عَمْرٌو رَاكِبٌ",
+   "right": "جَاءَنِي زَيْدٌ وَعَمْرٌو رَاكِبٌ",
+   "why": {
+    "en": "a nominal clause with no pronoun of the owner needs the wāw to bind it",
+    "tr": "sahibin zamirini taşımayan isim cümlesi vâv ile bağlanır"
+   }
+  },
+  {
+   "wrong": "رَاشِدٌ مَهْدِيٌّ (cevap olarak)",
+   "wrongEn": "رَاشِدٌ مَهْدِيٌّ (as the answer)",
+   "right": "رَاشِدًا مَهْدِيًّا",
+   "why": {
+    "en": "the answer is the ḥāl of a dropped سِرْ and keeps its naṣb",
+    "tr": "cevap hazfedilmiş sir'in hâlidir ve nasbını korur"
+   }
+  }
+ ],
+ "relatedNotes": [
+  "al-tamyiz-wa-ahkamuh"
+ ]
+}

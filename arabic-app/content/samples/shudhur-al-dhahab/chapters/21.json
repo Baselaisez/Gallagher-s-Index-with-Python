@@ -1,0 +1,163 @@
+{
+ "chapter": 21,
+ "sentences": [
+  {
+   "id": "s1",
+   "page": 187,
+   "translation": {
+    "en": "The sixth is the noun annexed to a definite one, as in «ghulāmī» (my servant) and «ghulāmi Zaydin» (Zayd's servant).",
+    "tr": "Altıncısı marifeye muzâf olan isimdir: «gulâmî» (hizmetçim) ve «gulâmi Zeydin» (Zeyd'in hizmetçisi) gibi."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "السَّادِسُ",
+      "smart": "السَّادِسُ",
+      "bare": "السادس"
+     },
+     "lex": "sadis",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The mubtada (subject of the nominal sentence), in raf'; the sign is the damma.",
+      "tr": "Mübtedâ, merfû; alâmeti damme ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمُضَافُ",
+      "smart": "الْمُضَافُ",
+      "bare": "المضاف"
+     },
+     "lex": "mudaf",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The khabar (predicate), in raf'; the sign is the damma.",
+      "tr": "Haber, merfû; alâmeti damme ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "لِمَعْرِفَةٍ",
+      "smart": "لِمَعْرِفَةٍ",
+      "bare": "لمعرفة"
+     },
+     "lex": "marifa-definite",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَمَجْرُورٌ بِهِ بِالْكَسْرَةِ.",
+      "en": "preposition + noun: In jarr after the preposition; the sign is the kasra.",
+      "tr": "harf-i cer + isim: Mecrûr; alâmeti kesre ile."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "مَعْرِفَةٍ",
+       "lex": "marifa-definite",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "كَغُلَامِي",
+      "smart": "كَغُلَامِي",
+      "bare": "كغلامي"
+     },
+     "lex": "ghulam",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَ«غُلَامِي» لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ بِحَرْفِ الْجَرِّ — وَهُوَ فِي نَفْسِهِ اسْمٌ مُضَافٌ إِلَى يَاءِ الْمُتَكَلِّمِ، تَعَرَّفَ بِإِضَافَتِهِ إِلَى الضَّمِيرِ.",
+      "en": "«ka» (such as) is a preposition; «ghulāmī»: a quoted word, in the seat of jarr after the preposition — in itself a noun annexed to the speaker's yāʾ: made definite by its annexation to a pronoun.",
+      "tr": "«ke» (gibi) temsil için harf-i cer; «gulâmî»: hikâye edilen kelime, harf-i cer ile cer mahallinde — kendisi mütekellim yâsına muzâf isim: zamire izâfetle marife olmuştur."
+     },
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "غُلَامِ",
+       "lex": "ghulam",
+       "pos": "noun"
+      },
+      {
+       "form": "ي",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "huruf-jarr",
+      "idafa-definiteness",
+      "ya-al-mutakallim"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَغُلَامِ",
+      "smart": "وَغُلَامِ",
+      "bare": "وغلام"
+     },
+     "lex": "ghulam",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ مِثَالٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«غُلَامِ» فِيهِ اسْمٌ مُضَافٌ، تَعَرَّفَ بِإِضَافَتِهِ إِلَى الْعَلَمِ بَعْدَهُ.",
+      "en": "The wāw conjoins; what is joined is a quoted example, in the seat of jarr — in it «ghulāmi»: an annexed noun: made definite by its annexation to the proper name after it.",
+      "tr": "Vâv atıf harfi; ma'tûf hikâye edilen misaldir, cer mahallinde — içinde «gulâmi»: muzâf isim: sonraki aleme izâfetle marife olmuştur."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "غُلَامِ",
+       "lex": "ghulam",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "زَيْدٍ",
+      "smart": "زَيْدٍ",
+      "bare": "زيد"
+     },
+     "lex": "zayd",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

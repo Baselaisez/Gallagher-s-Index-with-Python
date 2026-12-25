@@ -1,0 +1,187 @@
+"""Author content/samples/tabaqat-ibrahim-al-taymi-fi-al-sijn — «إِبْرَاهِيمُ التَّيْمِيُّ فِي السِّجْنِ», the shelf «مِنَ الطَّبَقَاتِ الْكُبْرَى» (v371-A, batch 2).
+
+RECEIVED TEXT: Ibn Saʿd, al-Ṭabaqāt al-kubrā (ed. ʿAṭā; Shamela 1686), the Successors of Kūfa, Ibrāhīm al-Taymī's entry, vol. 6 p. 291 (Shamela
+p. 2223): ʿAlī ibn Muḥammad's khabar whole, isnād included — «قال: أخبرنا علي بن محمد» … «فألقى على الكناسة.». Imported verbatim in v371-I.
+The exact passage: research/sources/tabaqat-ibrahim-al-taymi-fi-al-sijn-src.txt. No correction. Every vowel is ours. The e-text's «فأتي» and
+«فألقى» are written فَأُتِيَ and فَأُلْقِيَ (passive) — the same letters, ى and ي being one letter in the e-text (the v358-T precedent).
+Run: python3 tools/authoring/author_tabaqat_ibrahim_al_taymi_fi_al_sijn.py
+"""
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from imports371_common import *
+
+SLUG = "tabaqat-ibrahim-al-taymi-fi-al-sijn"
+AM = ("عَلِيِّ بْنِ مُحَمَّدٍ", "ʿAlī ibn Muḥammad", "Ali b. Muhammed")
+HJ = ("الْحَجَّاجِ", "al-Ḥajjāj", "Haccâc")
+TY = ("إِبْرَاهِيمَ التَّيْمِيِّ", "Ibrāhīm al-Taymī", "İbrâhim et-Teymî")
+NK = ("إِبْرَاهِيمَ النَّخَعِيِّ", "Ibrāhīm al-Nakhaʿī", "İbrâhim en-Nehaî")
+MS = ("الَّذِي طَلَبَهُ", "the man sent to seek him", "onu aramaya gelen adam")
+UM = ("أُمِّهِ", "his mother", "annesi")
+PR = ("أَهْلِ الْحَبْسِ", "the prisoners", "mahpuslar")
+QA = ("قَائِلًا", "the speaker", "söyleyen")
+CL_KH = (" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ", "; the clause is the predicate, in the seat of raf'", "; cümle haber, mahallen merfû")
+TAYMI = lambda case, of, p=None: NOUN({"raf": "التَّيْمِيُّ", "nasb": "التَّيْمِيَّ", "jarr": "التَّيْمِيِّ"}[case], "taymi", "naat", case, of=of,
+                                     note=(" — نِسْبَةٌ إِلَى تَيْمِ الرِّبَابِ", " — a nisba to Taym al-Ribāb", " — Teymürribâb'a nisbet"), p=p)
+NAKHAI = lambda case, of, p=None: NAME({"raf": "النَّخَعِيُّ", "nasb": "النَّخَعِيَّ", "jarr": "النَّخَعِيِّ"}[case], "nakhai", "naat", case, of=of,
+                                      note=(" — نِسْبَةٌ إِلَى النَّخَعِ مِنْ مَذْحِجٍ", " — a nisba to al-Nakhaʿ of Madhḥij", " — Mezhic'ten Neha'a nisbet"), p=p)
+IB = ("إِبْرَاهِيمَ", "Ibrāhīm", "İbrâhim")
+TITLES = [{"ar": "إِبْرَاهِيمُ التَّيْمِيُّ فِي السِّجْنِ", "en": "Ibrāhīm al-Taymī in prison", "tr": "İbrâhim et-Teymî zindanda"}]
+S1 = [
+ SEN(1, "He said: ʿAlī ibn Muḥammad told us; he said:", "Dedi ki: Bize Ali b. Muhammed haber verdi; dedi ki:",
+ [QALA_HID(IBN_SAD), ISNAD_AKHBARANA(), NAME("عَلِيُّ", "ali", "fail", note=NT), BN("raf", ("عَلِيُّ", "ʿAlī", "Ali")), NAME("مُحَمَّدٍ", "muhammad", "mi"), QALA_HID(AM)]),
+ SEN(2, "The cause of Ibrāhīm al-Taymī's imprisonment was that al-Ḥajjāj sought Ibrāhīm al-Nakhaʿī;",
+     "İbrâhim et-Teymî'nin hapsedilmesinin sebebi, Haccâc'ın İbrâhim en-Nehaî'yi aratmasıydı;",
+ [VERB("كَانَ", "kana", "m", form="kana-wa-akhawatuha", g=["hollow-verbs"], note=(" — نَاقِصٌ", " — defective", " — nâkıs"), cl=(" — وَالْجُمْلَةُ مَقُولُ الْقَوْلِ", "; the clause is what is said", "; cümle mekūlü'l-kavl")),
+  NOUN("سَبَبُ", "sabab", "ismk", mudaf=True), NOUN("حَبْسِ", "habs", "mi", mudaf=True), NAME("إِبْرَاهِيمَ", "ibrahim", "mi", dipt="ujma"), TAYMI("jarr", IB),
+  PART("أَنَّ", "anna", "حَرْفُ تَوْكِيدٍ وَنَصْبٍ مُشَبَّهٌ بِالْفِعْلِ — وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ نَصْبٍ خَبَرُ كَانَ.", "أَنَّ «that», which puts its noun in nasb — the maṣdar it makes is the predicate of kāna, in the seat of nasb.",
+       "«Enne» te'kîd ve nasb harfi — oluşan masdar kâne'nin haberi, mahallen mansûb.", ["inna-wa-akhawatuha", "kana-wa-akhawatuha"]),
+  NAME("الْحَجَّاجَ", "hajjaj-ibn-yusuf", "isminna-anna"),
+  VERB("طَلَبَ", "talaba", "m", hid="هُوَ", ref=HJ, cl=KH_ANNA),
+  NAME("إِبْرَاهِيمَ", "ibrahim", "maful", dipt="ujma"), NAKHAI("nasb", IB, p="؛")]),
+ SEN(3, "and the man who was sent to seek him came and said: I want Ibrāhīm.", "onu aramaya gelen adam geldi ve: İbrâhim'i istiyorum, dedi.",
+ [VERB("فَجَاءَ", "jaa", "m", g=["hollow-verbs", "mahmuz-verbs"], doer_after=True, pre=("fa",)),
+  PART("الَّذِي", "alladhi", "اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.", "A relative noun «the one who», built on sukūn, the doer in the seat of raf'.", "İsm-i mevsûl «ellezî», sükûn üzere mebnî, mahallen merfû fâil.", ["ism-mawsul", "fail"], pos="pron"),
+  VERB("طَلَبَهُ", "talaba", "m", enc="هُ", encref=NK, hid="هُوَ", ref=MS, cl=SILA_, note=(" — أَيْ: جَاءَ يَطْلُبُهُ", " — that is, came seeking him", " — yani onu aramaya geldi")),
+  QALA_HID(MS, pre=("fa",)), VERB("أُرِيدُ", "arada", "u", form="form-iv-verbs", g=["hollow-verbs"], hid="أَنَا", ref=MS),
+  NAME("إِبْرَاهِيمَ", "ibrahim", "maful", dipt="ujma", p=".")]),
+ SEN(4, "Ibrāhīm al-Taymī said: I am Ibrāhīm.", "İbrâhim et-Teymî: İbrâhim benim, dedi.",
+ [QALA_AFTER(pre=("fa",)), NAME("إِبْرَاهِيمُ", "ibrahim", "fail", dipt="ujma"), TAYMI("raf", IB, p=":"),
+  PART("أَنَا", "ana", "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.", "«I», a detached pronoun built on sukūn, the mubtadaʾ in the seat of raf'.", "«Ene» munfasıl zamir, sükûn üzere mebnî, mahallen merfû mübtedâ.", ["mubtada-khabar"], pos="pron"),
+  NAME("إِبْرَاهِيمُ", "ibrahim", "khabar", dipt="ujma", p=".")]),
+ SEN(5, "So he took him — and he knew that the man wanted Ibrāhīm al-Nakhaʿī; and he did not think it lawful to point him out to him.",
+     "Adam onu aldı; oysa o, adamın İbrâhim en-Nehaî'yi istediğini biliyordu; onu ona göstermeyi helal saymadı.",
+ [VERB("فَأَخَذَهُ", "akhadha", "m", g=["mahmuz-verbs"], enc="هُ", encref=TY, hid="هُوَ", ref=MS, pre=("fa",)),
+  PART("وَهُوَ", "huwa", "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى إِبْرَاهِيمَ التَّيْمِيِّ.", "«he» (Ibrāhīm al-Taymī), a detached pronoun built on fatḥa, the mubtadaʾ in the seat of raf'.",
+       "«Hüve» (İbrâhim et-Teymî) munfasıl zamir, fetha üzere mebnî, mahallen merfû mübtedâ.", ["mubtada-khabar", "al-hal-jumla-wa-rabituha"], pre=("wa-hal",), pos="pron"),
+  VERB("يَعْلَمُ", "alima", "u", hid="هُوَ", ref=TY,
+       cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ، وَجُمْلَةُ «وَهُوَ يَعْلَمُ» فِي مَحَلِّ نَصْبٍ حَالٌ", "; the clause is the predicate, and «while he knew» is a ḥāl, in the seat of nasb", "; cümle haber; «ve hüve ya'lemu» cümlesi hâl, mahallen mansûb")),
+  PART("أَنَّهُ", "anna", "أَنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ اسْمُهَا، يَعُودُ عَلَى الَّذِي طَلَبَهُ — وَالْمَصْدَرُ الْمُؤَوَّلُ سَدَّ مَسَدَّ مَفْعُولَيْ «يَعْلَمُ».",
+       "أَنَّ «that», with the attached «he» (the man sent) its noun in the seat of nasb — the maṣdar stands in for both objects of «knew».",
+       "«Enne»; bitişik zamir (gönderilen adam) ismi, mahallen mansûb — masdar «ya'lemu»nun iki mef'ûlünün yerini tutar.", ["inna-wa-akhawatuha", "al-bariz-al-muttasil", "mafulayn"], enc="هُ"),
+  VERB("يُرِيدُ", "arada", "u", form="form-iv-verbs", g=["hollow-verbs"], hid="هُوَ", ref=MS, cl=KH_ANNA),
+  NAME("إِبْرَاهِيمَ", "ibrahim", "maful", dipt="ujma"), NAKHAI("nasb", IB, p="؛"),
+  PART("فَلَمْ", "lam-jazima", "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.", "لَمْ, which negates, puts the verb in jazm and turns it to the past.", "«Lem» nefy, cezm ve kalb harfi.",
+       ["jawazim-al-mudari-wal-amr-fil-kafiya"], pre=("fa",)),
+  tok("يَسْتَحِلَّ", "istahalla", "verb", ["form-x-verbs", "doubled-verbs", "al-majzum-wal-shart-wal-jaza"],
+      "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْفَتْحِ لِلتَّخَلُّصِ مِنَ الْتِقَاءِ السَّاكِنَيْنِ مَعَ الْإِدْغَامِ (لَمْ يَسْتَحْلِلْ ← لَمْ يَسْتَحِلَّ)، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى إِبْرَاهِيمَ التَّيْمِيِّ.",
+      "A present verb in jazm after لَمْ by the sukūn — moved to fatḥa to undo the meeting of two quiescent letters, the doubling kept (lam yastaḥlil → lam yastaḥilla); its doer is the hidden «he» (Ibrāhīm al-Taymī).",
+      "«Lem» ile meczûm muzâri, alameti sükûn; idgâm korunarak iki sâkinin karşılaşmasından kurtulmak için fetha aldı (lem yestahlil → lem yestehılle); fâili gizli «hüve» (İbrâhim et-Teymî)."),
+  PART("أَنْ", "an-masdariyya", "حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ — وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ لِـ«يَسْتَحِلَّ».", "أَنْ, which makes a maṣdar and puts the verb in nasb — the maṣdar is the object of «think it lawful».",
+       "«En» masdar ve nasb harfi — masdar «yestehılle»nin mef'ûlü.", ["an-masdariyya"]),
+  VERB("يَدُلَّهُ", "dalla", "us", g=["doubled-verbs"], enc="هُ", encref=MS, hid="هُوَ", ref=TY),
+  PRON_J("عَلَيْهِ", "ala", "هِ", H("بِـ«يَدُلَّ»", "«point out»", "«yedulle»ye"), ref=NK, p=".")]),
+ SEN(6, "He was brought to al-Ḥajjāj, who ordered him to be held in al-Dīmās.", "Haccâc'a getirildi; Haccâc onun Dîmâs'ta hapsedilmesini emretti.",
+ [tok("فَأُتِيَ", "ata", "verb", ["naqis-verbs", "mahmuz-verbs", "al-majhul-fil-kafiya", "naib-al-fail"],
+      "الْفَاءُ عَاطِفَةٌ، وَأُتِيَ فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى الْفَتْحِ، وَنَائِبُ الْفَاعِلِ «الْحَجَّاجُ» بَعْدَهُ — وَأَصْلُهُ: أَتَى الرَّسُولُ الْحَجَّاجَ بِهِ؛ وَفِي النَّصِّ الْإِلِكْتُرُونِيِّ «فأتي».",
+      "The fa conjoins; «was brought», a past verb in the passive, built on fatḥa; its deputy doer is «al-Ḥajjāj» after it — in the active, «the man brought al-Ḥajjāj him» (أَتَاهُ بِهِ); the e-text writes «فأتي».",
+      "Fâ atıf; «utiye» meçhul mâzî, fetha üzere mebnî; nâib-i fâili sonraki «el-Haccâc» — aslı: «elçi Haccâc'a onu getirdi»; e-metinde «فأتي».",
+      segments=[seg("فَ", "fa", "conj"), seg("أُتِيَ", "ata", "verb")]),
+  PRON_J("بِهِ", "bi", "هِ", H("بِـ«أُتِيَ»", "«was brought»", "«utiye»ye"), ref=TY),
+  NAME("الْحَجَّاجُ", "hajjaj-ibn-yusuf", "naib", p="،"),
+  VERB("فَأَمَرَ", "amara-command", "m", g=["mahmuz-verbs"], hid="هُوَ", ref=HJ, pre=("fa",)),
+  NOUN("بِحَبْسِهِ", "habs", "majr", pre=("bi",), enc="هِ", ref=TY, note=("، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«أَمَرَ»؛ وَهُوَ مَصْدَرٌ مُضَافٌ إِلَى مَفْعُولِهِ", " — the phrase hangs on «ordered»; a maṣdar annexed to its object", " — câr-mecrûr «emera»ya müteallik; mef'ûlüne muzâf masdar")),
+  PREPT("فِي", "fi", H("بِـ«حَبْسِ»", "«holding»", "«habs»e")), NOUN("الدِّيمَاسِ", "dimas", "majr", p=".")]),
+ SEN(7, "They had no shade from the sun and no shelter from the cold,", "Onların ne güneşten bir gölgesi vardı ne de soğuktan bir siperi;",
+ [PART("وَلَمْ", "lam-jazima", "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.", "لَمْ, which negates, puts the verb in jazm and turns it to the past.", "«Lem» nefy, cezm ve kalb harfi.",
+       ["jawazim-al-mudari-wal-amr-fil-kafiya"], pre=("wa-isti",)),
+  VERB("يَكُنْ", "kana", "uj", form="kana-wa-akhawatuha", g=["hollow-verbs"], note=(" — نَاقِصٌ، وَحُذِفَتِ الْوَاوُ لِالْتِقَاءِ السَّاكِنَيْنِ", " — defective; its waw dropped where two quiescent letters met", " — nâkıs; iki sâkin karşılaşınca vâvı düştü")),
+  PRON_J("لَهُمْ", "li", "هُمْ", H("بِمَحْذُوفٍ خَبَرِ «يَكُنْ» مُقَدَّمٍ", "yakun's omitted predicate, put first", "«yekun»un öne alınmış mahzûf haberine"), ref=PR),
+  NOUN("ظِلٌّ", "zill", "ismk", note=(" — مُؤَخَّرٌ", " — put after", " — sonraya bırakılmış")),
+  PREPT("مِنَ", "min", H("بِمَحْذُوفٍ نَعْتٍ لِـ«ظِلٌّ»", "an omitted adjective of «shade»", "«zıllun»un mahzûf na'tına")), NOUN("الشَّمْسِ", "shams", "majr", p="،"),
+  PART("وَلَا", "la-nafiya", "الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَأْكِيدِ النَّفْيِ لَا عَمَلَ لَهَا.", "The waw conjoins; لَا only stresses the negation, governing nothing.", "Vâv atıf; «lâ» nefyi pekiştiren zâide, amel etmez.", ["la-nafiya"], pre=("wa",)),
+  NOUN("كِنٌّ", "kinn", "atf", "raf", of=("ظِلٌّ", "shade", "gölge")),
+  PREPT("مِنَ", "min", H("بِمَحْذُوفٍ نَعْتٍ لِـ«كِنٌّ»", "an omitted adjective of «shelter»", "«kinnun»un mahzûf na'tına")), NOUN("الْبَرْدِ", "bard", "majr", p="،")]),
+ SEN(8, "and every two were in one chain.", "ve her iki kişi bir zincirdeydi.",
+ [VERB("وَكَانَ", "kana", "m", form="kana-wa-akhawatuha", g=["hollow-verbs"], pre=("wa",), note=(" — نَاقِصٌ", " — defective", " — nâkıs")),
+  NOUN("كُلُّ", "kull", "ismk", mudaf=True), NOUN("اثْنَيْنِ", "ithnan", "mi", sign="du", note=(" — مُلْحَقٌ بِالْمُثَنَّى", " — declined like the dual", " — tesniyeye mülhak")),
+  PREPT("فِي", "fi", H("بِمَحْذُوفٍ خَبَرِ كَانَ", "kāna's omitted predicate", "kâne'nin mahzûf haberine")), NOUN("سِلْسِلَةٍ", "silsila", "majr", p=".")]),
+ SEN(9, "Ibrāhīm was changed, and his mother came to him in the prison and did not know him until he spoke to her,",
+     "İbrâhim değişti; annesi zindana onu görmeye geldi ve o kendisiyle konuşuncaya kadar onu tanımadı;",
+ [VERB("فَتَغَيَّرَ", "taghayyara", "m", form="form-v-verbs", doer_after=True, pre=("fa",)), NAME("إِبْرَاهِيمُ", "ibrahim", "fail", dipt="ujma", p="،"),
+  VERB("فَجَاءَتْهُ", "jaa", "mt", g=["hollow-verbs", "mahmuz-verbs"], enc="هُ", encref=TY, doer_after=True, pre=("fa",)),
+  NOUN("أُمُّهُ", "umm", "fail", enc="هُ", ref=TY),
+  PREPT("فِي", "fi", H("بِـ«جَاءَتْ»", "«came»", "«câet»e")), NOUN("الْحَبْسِ", "habs", "majr"),
+  PART("فَلَمْ", "lam-jazima", "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.", "لَمْ, which negates, puts the verb in jazm and turns it to the past.", "«Lem» nefy, cezm ve kalb harfi.",
+       ["jawazim-al-mudari-wal-amr-fil-kafiya"], pre=("fa",)),
+  VERB("تَعْرِفْهُ", "arafa", "uj", enc="هُ", encref=TY, hid="هِيَ", ref=UM),
+  PART("حَتَّى", "hatta", "حَرْفُ ابْتِدَاءٍ وَغَايَةٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَالْجُمْلَةُ بَعْدَهُ مُسْتَأْنَفَةٌ لَا مَحَلَّ لَهَا.", "حَتَّى «until», here a particle opening a fresh clause that marks the end point; the clause after it has no seat.",
+       "«Hattâ» burada gâye bildiren ibtidâ harfi; sonraki cümlenin mahalli yoktur.", ["ila-hatta-fi-wal-ba-fil-kafiya"]),
+  VERB("كَلَّمَهَا", "kallama", "m", form="form-ii-verbs", enc="هَا", encref=UM, hid="هُوَ", ref=TY, p="،")]),
+ SEN(10, "and he died in prison.", "ve zindanda öldü.",
+ [VERB("فَمَاتَ", "mata-die", "m", g=["hollow-verbs"], hid="هُوَ", ref=TY, pre=("fa",)), PREPT("فِي", "fi", H("بِـ«مَاتَ»", "«died»", "«mâte»ye")), NOUN("السِّجْنِ", "sijn", "majr", p=".")]),
+ SEN(11, "Then al-Ḥajjāj saw in his sleep someone saying: Tonight a man of the people of Paradise has died in this town.",
+     "Haccâc rüyasında birinin şöyle dediğini gördü: Bu gece bu şehirde cennet ehlinden bir adam öldü.",
+ [VERB("فَرَأَى", "raa", "ma", g=["naqis-verbs", "mahmuz-verbs"], doer_after=True, pre=("fa",)), NAME("الْحَجَّاجُ", "hajjaj-ibn-yusuf", "fail"),
+  PREPT("فِي", "fi", H("بِـ«رَأَى»", "«saw»", "«raâ»ya")), NOUN("مَنَامِهِ", "manam", "majr", enc="هِ", ref=HJ),
+  NOUN("قَائِلًا", "qail", "maful", g=["ism-fail"], note=(" — مَفْعُولٌ أَوَّلُ لِـ«رَأَى» الْحُلُمِيَّةِ", " — the first object of «saw» in a dream", " — rüya «raâ»sının birinci mef'ûlü")),
+  VERB("يَقُولُ", "qala", "u", g=["hollow-verbs"], hid="هُوَ", ref=QA,
+       cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ ثَانٍ لِـ«رَأَى» الْحُلُمِيَّةِ" + QALA_W[0], "; the clause is the second object of the dream-«saw», in the seat of nasb" + QALA_W[1], "; cümle rüya «raâ»sının ikinci mef'ûlü, mahallen mansûb" + QALA_W[2]), p=":"),
+  VERB("مَاتَ", "mata-die", "m", g=["hollow-verbs"], doer_after=True),
+  PREPT("فِي", "fi", H("بِـ«مَاتَ»", "«died»", "«mâte»ye")),
+  HADHIHI("فِي مَحَلِّ جَرٍّ بِـ«فِي»", "in the seat of jarr after «in»", "«fî» ile mahallen mecrûr"),
+  NOUN("الْبَلْدَةِ", "balda", "badal", "jarr", of=("هٰذِهِ", "this", "bu")),
+  NOUN("اللَّيْلَةَ", "layla", "zarf", note=(" — ظَرْفُ زَمَانٍ مُتَعَلِّقٌ بِـ«مَاتَ»", " — an adverb of time hanging on «died»", " — «mâte»ye müteallik zaman zarfı")),
+  NOUN("رَجُلٌ", "rajul", "fail"),
+  PREPT("مِنْ", "min", H("بِمَحْذُوفٍ نَعْتٍ لِـ«رَجُلٌ»", "an omitted adjective of «a man»", "«racülün»ün mahzûf na'tına")), NOUN("أَهْلِ", "ahl", "majr", by="مِنْ", mudaf=True), NOUN("الْجَنَّةِ", "janna", "mi", p=".")]),
+ SEN(12, "When morning came he said: Did anyone die last night in Wāsiṭ?", "Sabah olunca dedi ki: Bu gece Vâsıt'ta kimse öldü mü?",
+ [PART("فَلَمَّا", "lamma", "ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ، مُتَعَلِّقٌ بِجَوَابِهِ «قَالَ».",
+       "«when», an adverb built on sukūn in the seat of nasb, annexed to the clause after it; it hangs on its answer, «said».",
+       "«-ınca» anlamında zarf, sükûn üzere mebnî, mahallen mansûb; sonraki cümleye muzâf, cevabı «kâle»ye müteallik.", ["maful-fih"], pre=("fa",)),
+  VERB("أَصْبَحَ", "asbaha", "m", form="form-iv-verbs", hid="هُوَ", ref=HJ,
+       note=(" — وَهُوَ هُنَا تَامٌّ بِمَعْنَى: دَخَلَ فِي الصَّبَاحِ", " — here complete, «he entered the morning»", " — burada tâm: «sabaha girdi»"), cl=LAMMA_SHART),
+  QALA_HID(HJ),
+  PART("هَلْ", "hal-istifham", "حَرْفُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ.", "هَلْ, the particle of a yes-or-no question, with no seat.", "«Hel» soru harfi, mahalli yoktur.", ["al-istifham"]),
+  VERB("مَاتَ", "mata-die", "m", g=["hollow-verbs"], doer_after=True),
+  NOUN("اللَّيْلَةَ", "layla", "zarf", note=(" — ظَرْفُ زَمَانٍ مُتَعَلِّقٌ بِـ«مَاتَ»، يُرَادُ اللَّيْلَةُ الْمَاضِيَةُ", " — an adverb of time hanging on «died»: the night just gone", " — «mâte»ye müteallik zaman zarfı: geçen gece")),
+  NOUN("أَحَدٌ", "ahad", "fail"),
+  NAME("بِوَاسِطٍ", "wasit-city", "majr", pre=("bi",), note=("، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«مَاتَ»؛ وَصُرِفَ عَلَى أَنَّهُ اسْمُ مَكَانٍ مُذَكَّرٌ", " — the phrase hangs on «died»; taken with tanwīn, as a masculine place-name", " — câr-mecrûr «mâte»ye müteallik; müzekker yer adı olarak munsarif alındı"), p="؟")]),
+ SEN(13, "They said: Yes — Ibrāhīm al-Taymī died in prison.", "Dediler ki: Evet, İbrâhim et-Teymî zindanda öldü.",
+ [QALU(("مَنْ حَوْلَهُ", "those about him", "etrafındakiler")),
+  PART("نَعَمْ", "naam", "حَرْفُ جَوَابٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ.", "نَعَمْ «yes», the particle of answer; it has no seat.", "«Neam» cevap harfi; mahalli yoktur.", [], p="،"),
+  NAME("إِبْرَاهِيمُ", "ibrahim", "mubt", dipt="ujma"), TAYMI("raf", IB),
+  VERB("مَاتَ", "mata-die", "m", g=["hollow-verbs"], hid="هُوَ", ref=TY, cl=CL_KH),
+  PREPT("فِي", "fi", H("بِـ«مَاتَ»", "«died»", "«mâte»ye")), NOUN("السِّجْنِ", "sijn", "majr", p=".")]),
+ SEN(14, "He said: A dream — one of Satan's promptings.", "Dedi ki: Bir rüya; şeytanın vesveselerinden bir vesvese.",
+ [QALA_HID(HJ, pre=("fa",)),
+  NOUN("حُلْمٌ", "hulm", "khabar", note=(" — لِمُبْتَدَإٍ مَحْذُوفٍ: هٰذَا حُلْمٌ", " — of an omitted mubtadaʾ: «this is a dream»", " — mahzûf mübtedânın: «bu bir rüya»"), p="،"),
+  NOUN("نَزْغَةٌ", "nazgha", "khabar", note=(" — خَبَرٌ ثَانٍ", " — a second predicate", " — ikinci haber")),
+  PREPT("مِنْ", "min", H("بِمَحْذُوفٍ نَعْتٍ لِـ«نَزْغَةٌ»", "an omitted adjective of «a prompting»", "«nezğatun»un mahzûf na'tına")),
+  NOUN("نَزَغَاتِ", "nazgha", "majr", by="مِنْ", mudaf=True, note=(" — جَمْعُ نَزْغَةٍ", " — plural of nazgha", " — nezğa'nın çoğulu")), NOUN("الشَّيْطَانِ", "shaytan", "mi", p=".")]),
+ SEN(15, "And he gave orders about him, and he was thrown onto the refuse-heap.", "Onun hakkında emir verdi ve çöplüğe atıldı.",
+ [VERB("وَأَمَرَ", "amara-command", "m", g=["mahmuz-verbs"], hid="هُوَ", ref=HJ, pre=("wa",)),
+  PRON_J("بِهِ", "bi", "هِ", H("بِـ«أَمَرَ»", "«gave orders»", "«emera»ya"), ref=TY),
+  tok("فَأُلْقِيَ", "alqa", "verb", ["form-iv-verbs", "naqis-verbs", "al-majhul-fil-kafiya", "naib-al-fail"],
+      "الْفَاءُ عَاطِفَةٌ، وَأُلْقِيَ فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى الْفَتْحِ، وَنَائِبُ الْفَاعِلِ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى إِبْرَاهِيمَ التَّيْمِيِّ — وَفِي النَّصِّ الْإِلِكْتُرُونِيِّ «فألقى».",
+      "The fa conjoins; «was thrown», a past verb in the passive, built on fatḥa; its deputy doer is the hidden «he» (Ibrāhīm al-Taymī) — the e-text writes «فألقى».",
+      "Fâ atıf; «ulkıye» meçhul mâzî, fetha üzere mebnî; nâib-i fâili gizli «hüve» (İbrâhim et-Teymî) — e-metinde «فألقى».",
+      segments=[seg("فَ", "fa", "conj"), seg("أُلْقِيَ", "alqa", "verb")]),
+  PREPT("عَلَى", "ala", H("بِـ«أُلْقِيَ»", "«was thrown»", "«ulkıye»ye")), NOUN("الْكُنَاسَةِ", "kunasa", "majr", p=".")]),
+]
+CHAPS = [S1]
+NEW_GLOSS = {
+ "dimas": NN("دِيمَاس", "د م س", "al-Dīmās — a prison (properly an underground vault); the name of al-Ḥajjāj's prison at Wāsiṭ", "Dîmâs — zindan (aslında yer altı mahzeni); Haccâc'ın Vâsıt'taki zindanının adı", level=5),
+ "wasit-city": NP("وَاسِط", "Wāsiṭ — the city al-Ḥajjāj built between Kūfa and Baṣra", "Vâsıt — Haccâc'ın Kûfe ile Basra arasında kurduğu şehir", level=5),
+ "nazgha": NN("نَزْغَة", "ن ز غ", "a prompting, a goading (of Satan); pl. نَزَغَات", "(şeytanın) dürtmesi, vesvesesi; çoğulu nezeğât", level=5),
+}
+GLOSS_HERE = {"ali": ("ʿAlī — here ʿAlī ibn Muḥammad al-Madāʾinī, the historian", "Ali — burada tarihçi Ali b. Muhammed el-Medâinî"),
+              "muhammad": ("Muḥammad — here the father of ʿAlī ibn Muḥammad", "Muhammed — burada Ali b. Muhammed'in babası"),
+              "ibrahim": ("Ibrāhīm — here Ibrāhīm ibn Yazīd al-Taymī and Ibrāhīm ibn Yazīd al-Nakhaʿī, the two Kūfans", "İbrâhim — burada iki Kûfeli: İbrâhim b. Yezîd et-Teymî ve İbrâhim b. Yezîd en-Nehaî"),
+              "taymi": ("al-Taymī — a nisba to Taym (here Taym al-Ribāb)", "et-Teymî — Teym'e nisbet (burada Teymürribâb)"),
+              "asbaha": ("to become (a sister of kāna); complete, to enter the morning", "olmak (kâne'nin kardeşi); tâm olarak sabaha girmek"),
+              "amara-command": ("to command; أَمَرَ بِهِ: to give orders about him", "emretmek; «emera bihî»: onun hakkında emir vermek"),
+              "dalla": ("to show, point (to); دَلَّهُ عَلَيْهِ: to point him out to him", "göstermek; «dellehû aleyhi»: onu ona göstermek")}
+HOCA = [("«فَأُتِيَ بِهِ الْحَجَّاجُ» — read in the passive with «الْحَجَّاجُ» its deputy doer (أَتَاهُ بِهِ: brought him to him); the e-text's «فأتي»", "«fe-utiye bihi'l-Haccâcu» — meçhul okundu, «el-Haccâc» nâib-i fâil (etâhu bihî); e-metinde «فأتي»"),
+        ("«فَأُلْقِيَ عَلَى الْكُنَاسَةِ» — read in the passive for the e-text's «فألقى» (the active «فَأَلْقَى», with the doer hidden, is the other reading)", "«fe-ulkıye ale'l-kunâse» — e-metnin «فألقى»sı meçhul okundu (fâili gizli malum «fe-elkā» da okunabilir)"),
+        ("«بِوَاسِطٍ» given tanwīn (a masculine place-name); «بِوَاسِطَ» as a diptote is also said", "«bi-Vâsıtın» tenvinli (müzekker yer adı); gayr-i munsarif «bi-Vâsıta» da denir"),
+        ("«قَائِلًا يَقُولُ» — the two objects of the dream-«رَأَى»; a naʿt for «يَقُولُ» is the other reading", "«kāilen yekūlu» — rüya «raâ»sının iki mef'ûlü; «yekūlu» na't da olabilir"),
+        ("«حُلْمٌ، نَزْغَةٌ» — two predicates of an omitted «هٰذَا»", "«hulmun, nezğatun» — mahzûf «hâzâ»nın iki haberi"),
+        ("«الَّذِي طَلَبَهُ» — the man sent for Ibrāhīm al-Nakhaʿī; the hidden doer of «طَلَبَهُ» taken as returning to the relative", "«ellezî talebehû» — en-Nehaî'yi aramaya gönderilen adam; «talebehû»nun gizli fâili mevsûle döner")]
+MANIFEST = manifest_tabaqat(SLUG, 4, {"ar": "إِبْرَاهِيمُ التَّيْمِيُّ فِي السِّجْنِ", "en": "Ibrāhīm al-Taymī in Prison", "tr": "İbrâhim et-Teymî Zindanda"},
+  {"ar": "الْإِبْرَاهِيمَانِ وَالْحَجَّاجُ", "en": "The two Ibrāhīms and al-Ḥajjāj", "tr": "İki İbrâhim ve Haccâc"}, "tabiun",
+  "Ibrāhīm al-Taymī's entry, vol. 6, printed p. 291 (Shamela p. 2223)", "İbrâhim et-Teymî maddesi, cilt 6, matbû s. 291 (Şâmile s. 2223)", "تَرْجَمَةُ إِبْرَاهِيمَ التَّيْمِيِّ، الْجُزْءُ ٦، ص ٢٩١ (الشَّامِلَةُ ص ٢٢٢٣)",
+  "ʿAlī ibn Muḥammad's khabar whole, from «قال: أخبرنا علي بن محمد» to «فألقى على الكناسة.»", "Ali b. Muhammed'in haberinin tamamı, «قال: أخبرنا علي بن محمد»den «فألقى على الكناسة.»ya kadar",
+  "خَبَرُ عَلِيِّ بْنِ مُحَمَّدٍ كُلُّهُ، مِنْ «قَالَ: أَخْبَرَنَا عَلِيُّ بْنُ مُحَمَّدٍ» إِلَى «فَأُلْقِيَ عَلَى الْكُنَاسَةِ»",
+  kept=[("«فأتي» وَ«فألقى» كَمَا فِي النَّصِّ الْإِلِكْتُرُونِيِّ، وَكُتِبَا «فَأُتِيَ» وَ«فَأُلْقِيَ» بِالْحُرُوفِ نَفْسِهَا", "the e-text's «فأتي» and «فألقى» are written فَأُتِيَ and فَأُلْقِيَ (passive) — the same letters", "e-metnin «فأتي» ve «فألقى» yazımı aynı harflerle فَأُتِيَ ve فَأُلْقِيَ (meçhul) yazıldı")],
+  hoca=HOCA)
+if __name__ == "__main__":
+    finish(SLUG, TITLES, CHAPS, NEW_GLOSS, MANIFEST, GLOSS_HERE)

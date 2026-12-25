@@ -1,0 +1,108 @@
+name: Qissa CI
+
+on:
+  push:
+    paths:
+      - 'arabic-app/**'
+      # (v372) the trace and the notes do not run the suite: the scheduled trace pushes every two hours, and a private
+      # repository pays for every Actions minute (GitHub Free: 2,000 a month; one whole-suite run is 40–60)
+      - '!arabic-app/research/**'
+      - '!arabic-app/**/*.md'
+  pull_request:
+    paths:
+      - 'arabic-app/**'
+      # (v372) the trace and the notes do not run the suite: the scheduled trace pushes every two hours, and a private
+      # repository pays for every Actions minute (GitHub Free: 2,000 a month; one whole-suite run is 40–60)
+      - '!arabic-app/research/**'
+      - '!arabic-app/**/*.md'
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.x
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Node 20+
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # (v372-OPS) EVERY package, as tools/release.py does (it was 3 of 136: the Shudhūr package's 25 errors passed for weeks).
+      # tools/local_gate.sh runs the same loop.
+      - name: Validate every content package
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          cd arabic-app
+          vfail=0; vn=0
+          for p in content/samples/*/ content/user-uploads/*/; do
+            vn=$((vn+1))
+            if out=$(python tools/validate_content.py "${p%/}" 2>&1); then :; else echo "$out"; echo "::error::validate_content failed: ${p%/}"; vfail=$((vfail+1)); fi
+          done
+          echo "validated $vn packages, $vfail failed"
+          [ "$vfail" -eq 0 ]
+
+      - name: qissa_core unit tests (the typed interpreter of the law tables)
+        working-directory: arabic-app
+        run: |
+          python -m unittest discover -s qissa_core/tests -t .
+
+      - name: ft tools unit tests (tools/ml/tests — no torch; the web tokenizer against Python's)
+        working-directory: arabic-app
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python -m unittest discover -s tools/ml/tests
+
+      - name: Rebuild prototype with build_prototype.py
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          cd arabic-app
+          python tools/build_prototype.py
+
+      # Catches a contributor who edited content but forgot to run build_prototype.py:
+      # both the embedded reader data block and the generated catalog index must match
+      # what the packages produce.
+      # (v380-SIZE) git stores the page without its data; content/page_data.lock.json names them, one line per story, so the
+      # diff shows the story that moved.
+      - name: Verify reader.html, catalog.json and page_data.lock.json are up to date
+        run: |
+          cd arabic-app
+          git diff --exit-code prototype/reader.html content/catalog.json content/page_data.lock.json
+        if: always()
+
+      # (v380-SIZE) GitHub refuses a push with a file above 104,857,600 bytes in any of its commits: no stored file above 50 MB
+      - name: The size of what git stores
+        run: |
+          cd arabic-app
+          python tools/page_data.py sizes
+        if: always()
+
+      - name: Install npm dependencies
+        run: |
+          cd arabic-app
+          npm install
+
+      # Set up Chromium for Playwright smoke test via browser-actions/setup-chrome.
+      # The smoke_test.js uses playwright-core (no bundled browser), so we must
+      # provide a Chrome binary. This action installs Chrome and exports its path
+      # via CHROME_BIN; we pass this to the smoke test via CHROMIUM_PATH.
+      - name: Set up Chrome for Playwright
+        uses: browser-actions/setup-chrome@latest
+
+      - name: Run smoke test
+        env:
+          # browser-actions/setup-chrome exports CHROME_BIN pointing to the installed Chrome binary.
+          # The smoke_test.js checks CHROMIUM_PATH first, then falls back to system Chrome locations.
+          CHROMIUM_PATH: ${{ env.CHROME_BIN }}
+        run: |
+          cd arabic-app
+          node tools/smoke_test.js

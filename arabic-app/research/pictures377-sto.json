@@ -1,0 +1,476 @@
+{
+ "note": "One picture line per new beginner story (v376-STO, stage two) for v377-ART: what the picture shows — an animal, an object or a place, never a person — and the line of the story it comes from. `cover_now` is the small flat cover that stands on the shelf today. The first ten are one serial: the same lion, bull and two jackals come back, and should look the same in every picture.",
+ "keep_the_same": {
+  "lion": "episodes 1, 3, 8, 10",
+  "bull (brown)": "episodes 1, 3, 7, 8",
+  "the two jackals": "Kalīla the quiet one, Dimna the sly one: 1, 3, 9, 10"
+ },
+ "pictures": [
+  {
+   "story": "kalila-01-al-sawt",
+   "level": 1,
+   "title": "Kalīla and Dimna 1: The Voice",
+   "shows": "a strong bull on green grass beside a stream, its head up, calling out; the forest behind it",
+   "line_ar": "جَاءَ ثَوْرٌ قَوِيٌّ إِلَى الْعُشْبِ وَالْمَاءِ.",
+   "sentence": 4,
+   "line_en": "A strong bull came to the grass and the water.",
+   "cover_now": "bullgrass"
+  },
+  {
+   "story": "kalila-02-al-tabl",
+   "level": 1,
+   "title": "Kalīla and Dimna 2: The Drum",
+   "shows": "a big drum hanging in a tree, a branch blown against it by the wind; a fox looks up from below",
+   "line_ar": "ضَرَبَتِ الرِّيحُ الشَّجَرَةَ، فَضَرَبَتِ الشَّجَرَةُ الطَّبْلَ، فَخَرَجَ الصَّوْتُ.",
+   "sentence": 5,
+   "line_en": "The wind struck the tree, the tree struck the drum, and the voice came out.",
+   "cover_now": "drumtree"
+  },
+  {
+   "story": "kalila-03-al-thawr-al-sadiq",
+   "level": 1,
+   "title": "Kalīla and Dimna 3: The King's Friend",
+   "shows": "a lion and a bull sitting together in the shade; behind a bush a jackal watches them",
+   "line_ar": "جَلَسَ الْأَسَدُ مَعَ الثَّوْرِ كُلَّ يَوْمٍ، وَنَسِيَ دِمْنَةَ.",
+   "sentence": 5,
+   "line_en": "The lion sat with the bull every day, and forgot Dimna.",
+   "cover_now": "lionbull"
+  },
+  {
+   "story": "kalila-04-al-ghurab-wa-al-hayya",
+   "level": 1,
+   "title": "Kalīla and Dimna 4: The Crow",
+   "shows": "a crow letting a gold necklace fall beside the hole of a black snake under a tree",
+   "line_ar": "رَمَى الْغُرَابُ الْعِقْدَ عِنْدَ الْحَيَّةِ.",
+   "sentence": 8,
+   "line_en": "The crow threw the necklace beside the snake.",
+   "cover_now": "crownecklace"
+  },
+  {
+   "story": "kalila-05-al-samakat-al-thalath",
+   "level": 1,
+   "title": "Kalīla and Dimna 5: The Fish",
+   "shows": "three fish in a pool under a net: one leaves by the channel, one floats as if dead, one turns round and round",
+   "line_ar": "رَأَتِ الثَّانِيَةُ الشَّبَكَةَ، فَنَامَتْ عَلَى الْمَاءِ كَالْمَيِّتَةِ.",
+   "sentence": 5,
+   "line_en": "The second saw the net, and lay on the water like the dead.",
+   "cover_now": "threefish"
+  },
+  {
+   "story": "kalila-06-al-batta-wa-al-najm",
+   "level": 1,
+   "title": "Kalīla and Dimna 6: The Duck",
+   "shows": "a duck at night on dark water, its beak at the light of a star that lies on the water",
+   "line_ar": "رَأَتْ بَطَّةٌ فِي الْمَاءِ نُورَ نَجْمٍ.",
+   "sentence": 3,
+   "line_en": "A duck saw a star's light in the water.",
+   "cover_now": "duckstar"
+  },
+  {
+   "story": "kalila-07-al-sulahfah",
+   "level": 1,
+   "title": "Kalīla and Dimna 7: The Tortoise",
+   "shows": "two ducks flying with a stick between them, a tortoise holding it by its mouth, fields far below",
+   "line_ar": "وَطَارَتِ الْبَطَّتَانِ بِالْعُودِ وَالسُّلَحْفَاةِ.",
+   "sentence": 5,
+   "line_en": "The two ducks flew with the stick, and with the tortoise.",
+   "cover_now": "tortoisestick"
+  },
+  {
+   "story": "kalila-08-al-asad-wa-al-thawr",
+   "level": 1,
+   "title": "Kalīla and Dimna 8: The Lion",
+   "shows": "a lion sitting alone at sunset, its head low, an empty place on the grass beside it",
+   "line_ar": "جَلَسَ الْأَسَدُ حَزِينًا، وَقَالَ: مَاتَ صَدِيقِي!",
+   "sentence": 7,
+   "line_en": "The lion sat, sad, and said: My friend is dead!",
+   "cover_now": "lionalone"
+  },
+  {
+   "story": "kalila-09-al-qurud-wa-al-nur",
+   "level": 1,
+   "title": "Kalīla and Dimna 9: The Monkeys",
+   "shows": "monkeys round a pile of sticks on a cold night, a firefly shining on top of it, a small bird above",
+   "line_ar": "وَضَعُوا عَلَيْهَا الْحَطَبَ، وَنَفَخُوا فِيهَا.",
+   "sentence": 5,
+   "line_en": "They put wood on it and blew into it.",
+   "cover_now": "fireflywood"
+  },
+  {
+   "story": "kalila-10-al-haqq",
+   "level": 1,
+   "title": "Kalīla and Dimna 10: The Truth",
+   "shows": "a barred prison door at night, a jackal sitting outside it in the moonlight",
+   "line_ar": "وَفِي اللَّيْلِ ذَهَبَ كَلِيلَةُ إِلَى السِّجْنِ، وَبَكَى.",
+   "sentence": 6,
+   "line_en": "In the night Kalīla went to the prison and wept.",
+   "cover_now": "prisonbars"
+  },
+  {
+   "story": "sahl-al-kalb-wa-al-zill",
+   "level": 1,
+   "title": "The Dog and the Shadow",
+   "shows": "a dog with a bone in its mouth on a river bank, looking at its own reflection",
+   "line_ar": "نَظَرَ الْكَلْبُ فِي الْمَاءِ، فَرَأَى فِيهِ كَلْبًا!",
+   "sentence": 4,
+   "line_en": "The dog looked into the water and saw a dog in it!",
+   "cover_now": "fatdog"
+  },
+  {
+   "story": "sahl-al-sabi-wa-al-taam",
+   "level": 1,
+   "title": "The Boy and the Hot Food",
+   "shows": "a round tray with one steaming bowl in the middle",
+   "line_ar": "قَالَ الْوَلَدُ: الطَّعَامُ حَارٌّ!",
+   "sentence": 4,
+   "line_en": "The boy said: The food is hot!",
+   "cover_now": "hotbowl"
+  },
+  {
+   "story": "sahl-al-naim-wa-al-liss",
+   "level": 1,
+   "title": "The Man and the Thief",
+   "shows": "an open house door at night, moonlight falling into a room with nothing in it",
+   "line_ar": "دَخَلَ سَارِقٌ إِلَى بَيْتٍ، وَفِي الْبَيْتِ رَجُلٌ.",
+   "sentence": 1,
+   "line_en": "A thief went into a house, and in the house was a man.",
+   "cover_now": "key"
+  },
+  {
+   "story": "sahl-al-dhib-wa-al-qaws",
+   "level": 1,
+   "title": "The Wolf and the Bow",
+   "shows": "a wolf beside a bow whose string is bitten through; a gazelle lies behind it, no blood",
+   "line_ar": "أَكَلَ الذِّئْبُ الْوَتَرَ، فَضَرَبَتْهُ الْقَوْسُ.",
+   "sentence": 5,
+   "line_en": "The wolf ate the bowstring, and the bow struck him.",
+   "cover_now": "bow"
+  },
+  {
+   "story": "sahl-juha-wa-al-sahaba",
+   "level": 1,
+   "title": "Juḥā and the Cloud",
+   "shows": "one white cloud over an empty desert, a small hole in the sand with a purse in it",
+   "line_ar": "قَالَ جُحَا: الْمَالُ تَحْتَ السَّحَابَةِ!",
+   "sentence": 5,
+   "line_en": "Juḥā said: The money is under the cloud!",
+   "cover_now": "cloudsand"
+  },
+  {
+   "story": "sahl-al-qamis-al-ahmar",
+   "level": 1,
+   "title": "The Red Shirt",
+   "shows": "a small red shirt on a clothes line, no figure",
+   "line_ar": "خَرَجَ رَجُلٌ مَعَ وَلَدِهِ، وَعَلَى الْوَلَدِ قَمِيصٌ أَحْمَرُ.",
+   "sentence": 1,
+   "line_en": "A man went out with his boy, and on the boy was a red shirt.",
+   "cover_now": "redshirt"
+  },
+  {
+   "story": "sahl-al-ijl-wa-al-jarra",
+   "level": 1,
+   "title": "The Calf and the Jar",
+   "shows": "a calf with its head inside a big clay jar",
+   "line_ar": "شَرِبَ الْعِجْلُ مِنَ الْجَرَّةِ، فَدَخَلَ رَأْسُهُ فِيهَا.",
+   "sentence": 2,
+   "line_en": "The calf drank from the jar, and its head went into it.",
+   "cover_now": "calfjar"
+  },
+  {
+   "story": "sahl-al-hamama",
+   "level": 2,
+   "title": "The Dove and the Net",
+   "shows": "a flock of doves lifting a net into the sky, a tree below",
+   "line_ar": "طَارَ الطَّيْرُ، وَطَارَتِ الشَّبَكَةُ مَعَهُمْ!",
+   "sentence": 4,
+   "line_en": "The birds flew, and the net flew with them!",
+   "cover_now": "netbirds"
+  },
+  {
+   "story": "sahl-al-thawr-al-abyad",
+   "level": 2,
+   "title": "The White Bull",
+   "shows": "three bulls close together in a green wood, white, black and red; a lion far off",
+   "line_ar": "فِي الْغَابَةِ ثَلَاثَةُ ثِيرَانٍ: أَبْيَضُ وَأَسْوَدُ وَأَحْمَرُ.",
+   "sentence": 1,
+   "line_en": "In the forest are three bulls: a white, a black and a red.",
+   "cover_now": "threebulls"
+  },
+  {
+   "story": "sahl-al-arnab-wa-al-dabb",
+   "level": 2,
+   "title": "The Hare and the Lizard Judge",
+   "shows": "a desert lizard at the mouth of its burrow, a hare on one side and a fox on the other, facing it",
+   "line_ar": "ذَهَبَا إِلَى الضَّبِّ، وَهُوَ الْحَكَمُ.",
+   "sentence": 4,
+   "line_en": "They went to the lizard, and he is the judge.",
+   "cover_now": "dabbhole"
+  },
+  {
+   "story": "sahl-nakhlat-urqub",
+   "level": 2,
+   "title": "ʿUrqūb's Palm",
+   "shows": "a palm tree by day with no dates left on it",
+   "line_ar": "رَجَعَ أَخُوهُ مَرَّةً ثَالِثَةً، وَنَظَرَ إِلَى النَّخْلَةِ. مَا وَجَدَ عَلَيْهَا ثَمَرًا!",
+   "sentence": 6,
+   "line_en": "His brother came back a third time and looked at the palm. He found no fruit on it!",
+   "cover_now": "palm"
+  },
+  {
+   "story": "sahl-bair-habannaqa",
+   "level": 2,
+   "title": "Who Has Found My Camel?",
+   "shows": "a camel going away over the sand, its footprints behind it",
+   "line_ar": "ضَاعَ الْبَعِيرُ، فَبَكَى الرَّجُلُ.",
+   "sentence": 2,
+   "line_en": "The camel was lost, and the man wept.",
+   "cover_now": "runcamel"
+  },
+  {
+   "story": "sahl-al-hadid-wa-al-far",
+   "level": 2,
+   "title": "The Mice That Ate Iron",
+   "shows": "a small mouse sitting beside a heap of iron bars",
+   "line_ar": "قَالَ الصَّدِيقُ: أَكَلَ الْفَأْرُ حَدِيدَكَ!",
+   "sentence": 3,
+   "line_en": "The friend said: The mice ate your iron!",
+   "cover_now": "ironmouse"
+  },
+  {
+   "story": "sahl-al-saratan",
+   "level": 2,
+   "title": "The Crab and the Heron",
+   "shows": "a crab on a big bird's back in the air, fish bones on the hill below",
+   "line_ar": "نَظَرَ السَّرَطَانُ إِلَى الْأَرْضِ، فَرَأَى عَظْمَ السَّمَكِ!",
+   "sentence": 6,
+   "line_en": "The crab looked at the ground and saw the bones of the fish!",
+   "cover_now": "crab"
+  }
+ ],
+ "serial2_note": "The second serial, the travels of Ibn Baṭṭūṭa (rihla-01…10, Level 2): one picture line per episode, same rules. The traveller himself is never shown.",
+ "serial2": [
+  {
+   "story": "rihla-01-al-tair",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 1: The Bird",
+   "shows": "a small bird flying up from its nest on a branch",
+   "line_ar": "لِلطَّائِرِ عُشٌّ، وَالطَّائِرُ يَتْرُكُ الْعُشَّ وَيَطِيرُ.",
+   "sentence": 6,
+   "line_en": "The bird has a nest; and the bird leaves the nest and flies.",
+   "cover_now": "nestbird"
+  },
+  {
+   "story": "rihla-02-al-salam",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 2: The Greeting",
+   "shows": "the gate of a white city by the sea, open, in evening light",
+   "line_ar": "خَرَجَ النَّاسُ مِنَ الْمَدِينَةِ إِلَى الْقَوْمِ.",
+   "sentence": 2,
+   "line_en": "The people came out of the city to the travellers.",
+   "cover_now": "whitegate"
+  },
+  {
+   "story": "rihla-03-al-ghanam",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 3: The Sheep",
+   "shows": "three sheep walking alone in a lane between palm and banana trees",
+   "line_ar": "وَالْغَنَمُ تَمْشِي فِي الطَّرِيقِ فِي اللَّيْلِ وَالنَّهَارِ.",
+   "sentence": 5,
+   "line_en": "And the sheep walk on the road in the night and in the day.",
+   "cover_now": "sheeplane"
+  },
+  {
+   "story": "rihla-04-al-sahn",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 4: The Dish",
+   "shows": "a blue and white dish in pieces on the stones of a lane",
+   "line_ar": "سَقَطَ الصَّحْنُ مِنْ يَدِهِ وَانْكَسَرَ!",
+   "sentence": 3,
+   "line_en": "The dish fell from his hand and broke!",
+   "cover_now": "brokendish"
+  },
+  {
+   "story": "rihla-05-al-dayf",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 5: The Guest",
+   "shows": "a great room at night, many oil lamps, rugs and bowls of fruit",
+   "line_ar": "رَأَى بَيْتًا كَبِيرًا، وَفِيهِ نُورٌ وَطَعَامٌ كَثِيرٌ.",
+   "sentence": 9,
+   "line_en": "He saw a big house, and in it light and much food.",
+   "cover_now": "oillamps"
+  },
+  {
+   "story": "rihla-06-al-dalil",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 6: The Guide",
+   "shows": "big dogs drawing a sledge over ice, one dog in front",
+   "line_ar": "وَالدَّلِيلُ كَلْبٌ: هُوَ يَعْرِفُ الطَّرِيقَ!",
+   "sentence": 4,
+   "line_en": "And the guide is a dog: he knows the road!",
+   "cover_now": "dogsledge"
+  },
+  {
+   "story": "rihla-07-al-jalid",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 7: The Ice",
+   "shows": "a frozen river and a cooking pot on a fire beside it",
+   "line_ar": "وَالنَّهْرُ جَلِيدٌ، فَكَسَرَ النَّاسُ الْجَلِيدَ وَوَضَعُوهُ فِي الْقِدْرِ.",
+   "sentence": 8,
+   "line_en": "The river is ice; so the people broke the ice and put it in the pot.",
+   "cover_now": "frozenpot"
+  },
+  {
+   "story": "rihla-08-al-safina",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 8: The Ship",
+   "shows": "a great ship with woven sails and a wooden trough of green plants on its deck",
+   "line_ar": "يَزْرَعُ الْمَلَّاحُ الزَّنْجَبِيلَ فِي حَوْضٍ مِنْ خَشَبٍ.",
+   "sentence": 6,
+   "line_en": "The sailor plants ginger in a trough of wood.",
+   "cover_now": "gardenship"
+  },
+  {
+   "story": "rihla-09-rajul-min-sabta",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 9: The Man",
+   "shows": "a river boat under willows before the walls of a city in China",
+   "line_ar": "سَافَرَ ابْنُ بَطُّوطَةَ إِلَى الصِّينِ، وَهِيَ بَعِيدَةٌ.",
+   "sentence": 1,
+   "line_en": "Ibn Baṭṭūṭa travelled to China, and it is far.",
+   "cover_now": "willowboat"
+  },
+  {
+   "story": "rihla-10-khayl-al-bahr",
+   "level": 2,
+   "title": "Ibn Baṭṭūṭa 10: The Horses",
+   "shows": "a hippopotamus on a river bank in moonlight",
+   "line_ar": "رَأَى حَيَوَانًا كَبِيرًا وَقَالَ فِي نَفْسِهِ: هَذَا فِيلٌ!",
+   "sentence": 3,
+   "line_en": "He saw a big animal and said to himself: This is an elephant!",
+   "cover_now": "hipponight"
+  }
+ ],
+ "single2_note": "The twelve single tales of round 379 (six of Level 1, six of Level 2): one picture line each, same rules. No person is shown.",
+ "single2": [
+  {
+   "story": "sahl-al-hajala",
+   "level": 1,
+   "title": "The Raven and the Partridge",
+   "shows": "a plump partridge with a red beak walks proudly over the grass; behind it a black raven lifts one foot the same way",
+   "line_ar": "رَأَى غُرَابٌ حَجَلَةً.",
+   "sentence": 1,
+   "line_en": "A raven saw a partridge.",
+   "cover_now": "partridge"
+  },
+  {
+   "story": "sahl-qamis-juha",
+   "level": 1,
+   "title": "Juḥā's Shirt",
+   "shows": "a white shirt falling from the flat roof of a mud-brick house, its sleeves spread in the air; no one is near",
+   "line_ar": "قَالَ جُحَا: سَقَطَ قَمِيصِي مِنْ فَوْقِ الْبَيْتِ!",
+   "sentence": 4,
+   "line_en": "Juḥā said: My shirt fell from the top of the house!",
+   "cover_now": "door"
+  },
+  {
+   "story": "sahl-al-qird-wa-al-adas",
+   "level": 1,
+   "title": "The Monkey and the Lentils",
+   "shows": "a monkey on the ground under a tree, its hand open, the lentils spilling round its feet",
+   "line_ar": "نَزَلَ وَفَتَحَ يَدَهُ، فَسَقَطَ كُلُّ الْعَدَسِ!",
+   "sentence": 8,
+   "line_en": "He came down and opened his hand, and all the lentils fell!",
+   "cover_now": "monkeytree"
+  },
+  {
+   "story": "sahl-qamis-al-sariq",
+   "level": 1,
+   "title": "The Thief's Shirt",
+   "shows": "a shirt spread on the floor of a dark room, a heap of wheat on it, a clay jar beside it; moonlight through the window",
+   "line_ar": "وَضَعَ قَمِيصَهُ عَلَى الْأَرْضِ، وَوَضَعَ الْحِنْطَةَ عَلَيْهِ.",
+   "sentence": 5,
+   "line_en": "He put his shirt on the ground, and put the wheat on it.",
+   "cover_now": "garments"
+  },
+  {
+   "story": "sahl-al-aqwa",
+   "level": 1,
+   "title": "Who Is Strong?",
+   "shows": "a great mountain under sun, cloud and wind, and at its foot a small mouse at the mouth of its hole",
+   "line_ar": "قَالَ الْجَبَلُ: الْفَأْرُ أَقْوَى مِنِّي، وَهُوَ يَحْفِرُ فِي بَطْنِي!",
+   "sentence": 8,
+   "line_en": "The mountain said: The mouse is stronger than I, and it digs in my belly!",
+   "cover_now": "naturesounds"
+  },
+  {
+   "story": "sahl-al-kabsh-wa-al-kalb",
+   "level": 1,
+   "title": "The Ram and the Dog",
+   "shows": "a strong ram with curled horns on a rope, standing in a village lane",
+   "line_ar": "اشْتَرَى رَجُلٌ كَبْشًا وَمَشَى إِلَى بَيْتِهِ.",
+   "sentence": 1,
+   "line_en": "A man bought a ram and walked to his house.",
+   "cover_now": "sheeplane"
+  },
+  {
+   "story": "sahl-al-arnab-wa-al-fil",
+   "level": 2,
+   "title": "The Hare and the Elephant",
+   "shows": "an elephant puts its trunk into a spring at night; the moon trembles in the water, and a hare watches from the bank",
+   "line_ar": "وَضَعَ خُرْطُومَهُ فِي الْمَاءِ، فَتَحَرَّكَ الْقَمَرُ!",
+   "sentence": 8,
+   "line_en": "He put his trunk in the water, and the moon moved!",
+   "cover_now": "moonspring"
+  },
+  {
+   "story": "sahl-al-qird-wa-al-ghaylam",
+   "level": 2,
+   "title": "The Monkey's Heart",
+   "shows": "a monkey sits on the back of a big turtle that swims in the sea; a fig tree on the shore behind them",
+   "line_ar": "فَجَلَسَ الْقِرْدُ عَلَى ظَهْرِهِ.",
+   "sentence": 6,
+   "line_en": "The monkey sat on his back.",
+   "cover_now": "seaturtle"
+  },
+  {
+   "story": "sahl-jarrat-al-asal",
+   "level": 2,
+   "title": "The Jar of Honey",
+   "shows": "a hanging clay jar breaking in two, golden honey running down, a wooden staff beside it",
+   "line_ar": "انْكَسَرَتِ الْجَرَّةُ، وَنَزَلَ الْعَسَلُ عَلَى وَجْهِهِ.",
+   "sentence": 8,
+   "line_en": "The jar broke, and the honey came down on his face.",
+   "cover_now": "honeyjar"
+  },
+  {
+   "story": "sahl-al-far-wa-al-sinnawr",
+   "level": 2,
+   "title": "The Mouse and the Cat",
+   "shows": "a cat caught in a rope net under a tree, a small mouse gnawing the last rope, an owl flying away",
+   "line_ar": "قَطَعَ الْفَأْرُ الْحِبَالَ، وَتَرَكَ حَبْلًا وَاحِدًا.",
+   "sentence": 8,
+   "line_en": "The mouse cut the ropes, and left one rope.",
+   "cover_now": "catnet"
+  },
+  {
+   "story": "sahl-ibn-irs",
+   "level": 2,
+   "title": "The Faithful Weasel",
+   "shows": "a brave little weasel stands before a cradle, a snake lying still on the floor",
+   "line_ar": "قَتَلَ ابْنُ عِرْسٍ الْحَيَّةَ، وَكَانَ دَمُهَا فِي فَمِهِ.",
+   "sentence": 4,
+   "line_en": "The weasel killed the snake, and her blood was in his mouth.",
+   "cover_now": "weasel"
+  },
+  {
+   "story": "sahl-amal-yawm",
+   "level": 2,
+   "title": "One Day's Work",
+   "shows": "the great gate of a walled city, writing in chalk on its wooden door, a bundle of firewood leaning on the wall",
+   "line_ar": "وَكَتَبَ عَلَى بَابِ الْمَدِينَةِ: عَمَلُ يَوْمٍ وَاحِدٍ ثَمَنُهُ دِرْهَمٌ.",
+   "sentence": 4,
+   "line_en": "He wrote on the city's gate: One day's work — its price is a dirham.",
+   "cover_now": "roundcity"
+  }
+ ]
+}

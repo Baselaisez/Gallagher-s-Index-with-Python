@@ -1,0 +1,496 @@
+{
+ "chapter": 37,
+ "sentences": [
+  {
+   "id": "s1",
+   "page": 262,
+   "translation": {
+    "en": "The fifth is the object of accompaniment: the noun, not a pillar of the sentence, that follows the wāw of «with», that wāw being preceded by a verb or by what has a verb's sense and letters — as in «sirtu wa-l-nīla» (I travelled along the Nile) and «anā sāʾirun wa-l-nīla» (I am travelling along the Nile).",
+    "tr": "Beşincisi mef'ûlün maahtır: bir fiilden ya da fiilin mânâsını ve harflerini taşıyan bir kelimeden sonra gelen maiyyet vâvını takip eden, fazla (umde olmayan) isimdir: «sirtü ve'n-Nîle» (Nil boyunca yürüdüm) ve «ene sâirun ve'n-Nîle» (ben Nil boyunca yürüyorum) gibi."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "الْخَامِسُ",
+      "smart": "الْخَامِسُ",
+      "bare": "الخامس"
+     },
+     "lex": "khamis",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The mubtada (subject of the nominal sentence), in raf'; the sign is the damma.",
+      "tr": "Mübtedâ, merfû; alâmeti damme ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمَفْعُولُ",
+      "smart": "الْمَفْعُولُ",
+      "bare": "المفعول"
+     },
+     "lex": "maful-noun",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The khabar (predicate), in raf'; the sign is the damma.",
+      "tr": "Haber, merfû; alâmeti damme ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَعَهُ",
+      "smart": "مَعَهُ",
+      "bare": "معه"
+     },
+     "lex": "maa",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، وَهُوَ مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "An adverb of time or place (zarf), in nasb; the sign is the fatha; annexed, the pronoun «his/its» is the mudaf ilayh.",
+      "tr": "Zarf, mansûb; alâmeti fetha ile; muzâf, zamir «onun» muzâfun ileyh."
+     },
+     "segments": [
+      {
+       "form": "مَعَ",
+       "lex": "maa",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَهُوَ",
+      "smart": "وَهُوَ",
+      "bare": "وهو"
+     },
+     "lex": "huwa",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَ«هُوَ» ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.",
+      "en": "The wāw opens a new statement; «huwa»: a detached pronoun, built on fatḥa, in the seat of rafʿ as mubtadaʾ.",
+      "tr": "Vâv isti'nâfiyye; «hüve»: munfasıl zamir, fetha üzere mebnî, ref mahallinde mübtedâ."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": ":",
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "الِاسْمُ",
+      "smart": "الِاسْمُ",
+      "bare": "الاسم"
+     },
+     "lex": "ism",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The khabar (predicate), in raf'; the sign is the damma.",
+      "tr": "Haber, merfû; alâmeti damme ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْفَضْلَةُ",
+      "smart": "الْفَضْلَةُ",
+      "bare": "الفضلة"
+     },
+     "lex": "fadla",
+     "pos": "noun",
+     "irab": {
+      "ar": "نَعْتٌ لِـ«الِاسْمُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "An adjective (naʿt) of «ilismu», in rafʿ by the ḍamma.",
+      "tr": "«ilismu» lafzının na'tı, damme ile merfû."
+     },
+     "grammar": [
+      "naat-sifa"
+     ]
+    },
+    {
+     "surface": {
+      "full": "التَّالِي",
+      "smart": "التَّالِي",
+      "bare": "التالي"
+     },
+     "lex": "tali-next",
+     "pos": "noun",
+     "irab": {
+      "ar": "نَعْتٌ لِـ«الِاسْمُ» مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ عَلَى الْيَاءِ لِلثِّقَلِ.",
+      "en": "An adjective (naʿt) of «ilismu», in rafʿ by a ḍamma implied on the yāʾ.",
+      "tr": "«ilismu» lafzının na'tı, yâ üzerinde takdîrî damme ile merfû."
+     },
+     "grammar": [
+      "naat-sifa",
+      "ism-maqsur-manqus"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَاوَ",
+      "smart": "وَاوَ",
+      "bare": "واو"
+     },
+     "lex": "waw-letter",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ لِاسْمِ الْفَاعِلِ «التَّالِي» مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "The object of the participle «al-tālī», in naṣb by the fatḥa; annexed.",
+      "tr": "İsm-i fâil «et-tâlî»nin mef'ûlü, fetha ile mansûb; muzâf."
+     },
+     "grammar": [
+      "maful-bihi",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْمُصَاحَبَةِ",
+      "smart": "الْمُصَاحَبَةِ",
+      "bare": "المصاحبة"
+     },
+     "lex": "musahaba",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَسْبُوقَةً",
+      "smart": "مَسْبُوقَةً",
+      "bare": "مسبوقة"
+     },
+     "lex": "masbuq",
+     "pos": "noun",
+     "irab": {
+      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ — مِنْ «وَاوَ».",
+      "en": "A ḥāl, in naṣb by the fatḥa — of «wāwa».",
+      "tr": "Hâl, fetha ile mansûb — «vâve» lafzından."
+     },
+     "grammar": [
+      "hal"
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِفِعْلٍ",
+      "smart": "بِفِعْلٍ",
+      "bare": "بفعل"
+     },
+     "lex": "fil",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَ«فِعْلٍ» مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقٌ بِـ«مَسْبُوقَةً».",
+      "en": "«bi» is a preposition; «fiʿlin»: in jarr, by the kasra; the phrase is tied to «masbūqatan».",
+      "tr": "«bi» harf-i cer; «fi'lin»: kesre ile mecrûr; câr-mecrûr «mesbûkaten» lafzına müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "فِعْلٍ",
+       "lex": "fil",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "huruf-jarr"
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«or».",
+      "tr": "«veya»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "irab": {
+      "ar": "اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ مَعْطُوفٌ عَلَى «فِعْلٍ»، وَصِلَتُهُ الْجُمْلَةُ الِاسْمِيَّةُ «فِيهِ مَعْنَاهُ» لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ.",
+      "en": "A relative, built on sukūn, in the seat of jarr as joined to «fiʿlin»; its ṣila is the nominal clause «fīhi maʿnāhu», with no place in the iʿrāb.",
+      "tr": "İsm-i mevsûl, sükûn üzere mebnî, cer mahallinde «fi'lin» lafzına ma'tûf; sılası «fîhi ma'nâhu» isim cümlesidir, i'râbdan mahalli yoktur."
+     },
+     "grammar": [
+      "ism-mawsul",
+      "atf-nasaq"
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِيهِ",
+      "smart": "فِيهِ",
+      "bare": "فيه"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ بِهِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ مُقَدَّمٌ.",
+      "en": "«fī» is a preposition; the suffixed pronoun «-hu» is in the seat of jarr after it; the phrase is tied to an omitted fronted khabar.",
+      "tr": "«fî» harf-i cer; bitişik zamir «-hû» onunla cer mahallinde; câr-mecrûr hazfedilmiş mukaddem habere müteallik."
+     },
+     "grammar": [
+      "huruf-jarr",
+      "mubtada-khabar",
+      "hadhf-wa-taqdir"
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَعْنَاهُ",
+      "smart": "مَعْنَاهُ",
+      "bare": "معناه"
+     },
+     "lex": "mana",
+     "pos": "noun",
+     "irab": {
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "A delayed mubtadaʾ, in rafʿ by a ḍamma implied on the alif; annexed; the suffixed pronoun «-hu» is in the seat of jarr as the annexed noun.",
+      "tr": "Muahhar mübtedâ, elif üzerinde takdîrî damme ile merfû; muzâf; bitişik zamir «-hû» cer mahallinde muzâfun ileyh."
+     },
+     "segments": [
+      {
+       "form": "مَعْنَا",
+       "lex": "mana",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "mubtada-khabar",
+      "ism-maqsur-manqus",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَحُرُوفُهُ",
+      "smart": "وَحُرُوفُهُ",
+      "bare": "وحروفه"
+     },
+     "lex": "harf",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَ«حُرُوفُ» مَعْطُوفٌ عَلَى «مَعْنَاهُ» مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "The wāw conjoins; «ḥurūfu»: joined to «maʿnāhu», in rafʿ by the ḍamma; annexed; the suffixed pronoun «-hu» is in the seat of jarr as the annexed noun.",
+      "tr": "Vâv atıf harfi; «hurûfu»: «ma'nâhu» lafzına ma'tûf, damme ile merfû; muzâf; bitişik zamir «-hû» cer mahallinde muzâfun ileyh."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "حُرُوفُ",
+       "lex": "harf",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،",
+     "grammar": [
+      "atf-nasaq",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "كَسِرْتُ",
+      "smart": "كَسِرْتُ",
+      "bare": "كسرت"
+     },
+     "lex": "sara-travel",
+     "pos": "verb",
+     "irab": {
+      "ar": "الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَمَا بَعْدَهَا مِثَالٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ بِهَا — وَ«سِرْتُ» فِيهِ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِضَمِيرِ رَفْعٍ مُتَحَرِّكٍ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.",
+      "en": "«ka» (such as) is a preposition; what follows it is a quoted example, in the seat of jarr after it — in it «sirtu»: a past verb, built on sukūn (a vowelled subject pronoun is attached); the tāʾ is an attached pronoun, in the seat of rafʿ as the doer.",
+      "tr": "«ke» (gibi) temsil için harf-i cer; sonrası hikâye edilen misaldir, onunla cer mahallinde — içinde «sirtu»: mâzî fiil, müteharrik ref zamirine bitiştiği için sükûn üzere mebnî; tâ bitişik zamir, ref mahallinde fâil."
+     },
+     "grammar": [
+      "huruf-jarr",
+      "fail"
+     ],
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "سِرْتُ",
+       "lex": "sara-travel",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَالنِّيلَ",
+      "smart": "وَالنِّيلَ",
+      "bare": "والنيل"
+     },
+     "lex": "nil",
+     "pos": "propn",
+     "irab": {
+      "ar": "الْوَاوُ وَاوُ الْمَعِيَّةِ، وَ«النِّيلَ» مَفْعُولٌ مَعَهُ مَنْصُوبٌ بِالْفَتْحَةِ — وَهُوَ مَوْضِعُ الشَّاهِدِ: سَبَقَهُ فِعْلٌ.",
+      "en": "The wāw of accompaniment; «al-nīla»: an object of accompaniment, in naṣb by the fatḥa — the point of the example: a verb precedes it.",
+      "tr": "Vâv maiyyet vâvıdır; «en-nîle»: mef'ûlün maah, fetha ile mansûb — misalin yeri: öncesinde fiil vardır."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "النِّيلَ",
+       "lex": "nil",
+       "pos": "propn"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَأَنَا",
+      "smart": "وَأَنَا",
+      "bare": "وأنا"
+     },
+     "lex": "ana",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ مِثَالٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«أَنَا» فِيهِ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.",
+      "en": "The wāw conjoins; what is joined is a quoted example, in the seat of jarr — in it «anā»: a detached pronoun, built on sukūn, in the seat of rafʿ as mubtadaʾ.",
+      "tr": "Vâv atıf harfi; ma'tûf hikâye edilen misaldir, cer mahallinde — içinde «ene»: munfasıl zamir, sükûn üzere mebnî, ref mahallinde mübtedâ."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "أَنَا",
+       "lex": "ana",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "al-mabni-wal-mudmar",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "سَائِرٌ",
+      "smart": "سَائِرٌ",
+      "bare": "سائر"
+     },
+     "lex": "sair-walking",
+     "pos": "noun",
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ — اسْمُ فَاعِلٍ فِيهِ مَعْنَى الْفِعْلِ وَحُرُوفُهُ.",
+      "en": "The khabar, in rafʿ by the ḍamma — an active participle: it has the verb's sense and its letters.",
+      "tr": "Haber, damme ile merfû — ism-i fâil: fiilin mânâsını ve harflerini taşır."
+     },
+     "grammar": [
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَالنِّيلَ",
+      "smart": "وَالنِّيلَ",
+      "bare": "والنيل"
+     },
+     "lex": "nil",
+     "pos": "propn",
+     "irab": {
+      "ar": "الْوَاوُ وَاوُ الْمَعِيَّةِ، وَ«النِّيلَ» مَفْعُولٌ مَعَهُ مَنْصُوبٌ بِالْفَتْحَةِ — سَبَقَهُ مَا فِيهِ مَعْنَى الْفِعْلِ وَحُرُوفُهُ.",
+      "en": "The wāw of accompaniment; «al-nīla»: an object of accompaniment, in naṣb by the fatḥa — what has the verb's sense and letters precedes it.",
+      "tr": "Vâv maiyyet vâvıdır; «en-nîle»: mef'ûlün maah, fetha ile mansûb — öncesinde fiilin mânâsını ve harflerini taşıyan kelime vardır."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "النِّيلَ",
+       "lex": "nil",
+       "pos": "propn"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

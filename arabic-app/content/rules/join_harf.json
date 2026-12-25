@@ -1,0 +1,3619 @@
+{
+ "about": "python3 -I tools/ledger/mughni_join.py\n\nFor every particle both books head (PAIRS, by hand: the hamza's seat and the shadda keep إنْ / إنّ, أَمَا / أمّا … apart), the two\nbooks' SENSES are set side by side through content/rules/harf_concepts.json (OURS, review pending — what each book's own label says):\n    agree   — both books list the sense (their names may differ: «التعليل» / «السببية» — both names are kept, never merged);\n    m_only  — Mughnī lists it, al-Janā's list for this particle does not («Mughnī adds»);\n    j_only  — al-Janā lists it, Mughnī's does not;\n    unpaired — a listed item our concept table does not name (shown under its own book, claimed for neither side).\nA book that makes NO list for the particle is not compared (rows stay under the book that has them, kind «list in one book»).\nDisputes are NOT inferred: tools/ledger/harf_khilaf.json (by hand) gives the rows where a book speaks of a khilāf, each side's sentence\ncut from its own source file and proved here. Nothing in this file is composed: ids point into toc_mughni.json / toc_jana.json.",
+ "tag": "mughni368",
+ "review": "pending",
+ "pairs": [
+  {
+   "m": "M1",
+   "j": [
+    "J1"
+   ],
+   "m_n": 2,
+   "j_n": 12,
+   "rows": [
+    {
+     "c": "nida",
+     "kind": "m_only",
+     "m": [
+      "M1.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "taswiya",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.1"
+     ]
+    },
+    {
+     "c": "inkar",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.3",
+      "J1.0.10"
+     ]
+    },
+    {
+     "c": "taqrir",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.2"
+     ]
+    },
+    {
+     "c": "tahakkum",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.11"
+     ]
+    },
+    {
+     "c": "taajjub",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.8"
+     ]
+    },
+    {
+     "c": "istibta",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.9"
+     ]
+    },
+    {
+     "c": "istifham",
+     "kind": "m_only",
+     "m": [
+      "M1.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "istiftah",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.7"
+     ]
+    },
+    {
+     "c": "qasam",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.12"
+     ]
+    },
+    {
+     "c": "tahqiq",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J1.0.4"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J1.0.5",
+    "J1.0.6"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M2",
+   "j": [
+    "J21"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M3",
+   "j": [
+    "J55"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M4",
+   "j": [
+    "J46"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M5",
+   "j": [
+    "J47"
+   ],
+   "m_n": 0,
+   "j_n": 9,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M6",
+   "j": [
+    "J18"
+   ],
+   "m_n": 4,
+   "j_n": 7,
+   "rows": [
+    {
+     "c": "shart",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M6.0.1"
+     ],
+     "j": [
+      "J18.0.1"
+     ]
+    },
+    {
+     "c": "nafy",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M6.0.2"
+     ],
+     "j": [
+      "J18.0.3"
+     ]
+    },
+    {
+     "c": "mukhaffafa",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M6.0.3"
+     ],
+     "j": [
+      "J18.0.2"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M6.0.4"
+     ],
+     "j": [
+      "J18.0.4"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J18.0.5",
+    "J18.0.6",
+    "J18.0.7"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M7",
+   "j": [
+    "J19"
+   ],
+   "m_n": 12,
+   "j_n": 10,
+   "rows": [
+    {
+     "c": "shart",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M7.5.1"
+     ],
+     "j": [
+      "J19.0.5"
+     ]
+    },
+    {
+     "c": "nafy",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M7.5.2"
+     ],
+     "j": [
+      "J19.0.6"
+     ]
+    },
+    {
+     "c": "mukhaffafa",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J19.0.2",
+      "J19.0.9"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M7.0.4"
+     ],
+     "j": [
+      "J19.0.4"
+     ]
+    },
+    {
+     "c": "masdariyya",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M7.0.1"
+     ],
+     "j": [
+      "J19.0.1"
+     ]
+    },
+    {
+     "c": "mufassira",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M7.0.3"
+     ],
+     "j": [
+      "J19.0.3"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M7.5.4"
+     ],
+     "j": [
+      "J19.0.7"
+     ]
+    },
+    {
+     "c": "qasam",
+     "kind": "m_only",
+     "m": [
+      "M7.3.2"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [
+    "M7.0.2",
+    "M7.3.1",
+    "M7.3.3",
+    "M7.3.4",
+    "M7.5.3"
+   ],
+   "unpaired_j": [
+    "J19.0.8",
+    "J19.0.10"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M8",
+   "j": [
+    "J51"
+   ],
+   "m_n": 2,
+   "j_n": 1,
+   "rows": [
+    {
+     "c": "tawkid_nasb",
+     "kind": "m_only",
+     "m": [
+      "M8.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "jawab",
+     "kind": "m_only",
+     "m": [
+      "M8.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "ism",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J51.0.1"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M9",
+   "j": [
+    "J52"
+   ],
+   "m_n": 2,
+   "j_n": 31,
+   "rows": [
+    {
+     "c": "shart",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J52.4.5"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J52.1.4",
+      "J52.2.2"
+     ]
+    },
+    {
+     "c": "tawkid_nasb",
+     "kind": "m_only",
+     "m": [
+      "M9.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "qasam",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J52.2.3"
+     ]
+    },
+    {
+     "c": "hal",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J52.2.5"
+     ]
+    },
+    {
+     "c": "ism",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J52.2.7",
+      "J52.3.4",
+      "J52.3.5",
+      "J52.3.6"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M9.0.2"
+   ],
+   "unpaired_j": [
+    "J52.0.1",
+    "J52.1.1",
+    "J52.1.2",
+    "J52.1.3",
+    "J52.1.5",
+    "J52.1.6",
+    "J52.2.1",
+    "J52.2.4",
+    "J52.2.6",
+    "J52.2.8",
+    "J52.3.1",
+    "J52.3.2",
+    "J52.3.3",
+    "J52.3.7",
+    "J52.3.8",
+    "J52.4.1",
+    "J52.4.2",
+    "J52.4.3",
+    "J52.4.4",
+    "J52.4.6",
+    "J52.4.7",
+    "J52.4.8"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M10",
+   "j": [
+    "J17"
+   ],
+   "m_n": 4,
+   "j_n": 4,
+   "rows": [
+    {
+     "c": "taswiya",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J17.0.1"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M10.0.1",
+      "M10.0.3"
+     ],
+     "j": [
+      "J17.0.3"
+     ]
+    },
+    {
+     "c": "munqatia",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M10.0.2"
+     ],
+     "j": [
+      "J17.0.2"
+     ]
+    },
+    {
+     "c": "tarif",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M10.0.4"
+     ],
+     "j": [
+      "J17.0.4"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M11",
+   "j": [
+    "J16"
+   ],
+   "m_n": 3,
+   "j_n": 11,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J16.0.5",
+      "J16.0.6"
+     ]
+    },
+    {
+     "c": "tarif",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J16.0.1"
+     ]
+    },
+    {
+     "c": "mawsul",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M11.0.1"
+     ],
+     "j": [
+      "J16.0.11"
+     ]
+    },
+    {
+     "c": "sifa",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J16.0.4"
+     ]
+    },
+    {
+     "c": "damir",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J16.0.7"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M11.0.2",
+    "M11.0.3"
+   ],
+   "unpaired_j": [
+    "J16.0.2",
+    "J16.0.3",
+    "J16.0.8",
+    "J16.0.9",
+    "J16.0.10"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M12",
+   "j": [
+    "J50"
+   ],
+   "m_n": 2,
+   "j_n": 2,
+   "rows": [
+    {
+     "c": "istiftah",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M12.0.1"
+     ],
+     "j": [
+      "J50.0.1"
+     ]
+    },
+    {
+     "c": "haqqan",
+     "kind": "m_only",
+     "m": [
+      "M12.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "ard",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J50.0.3"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M13",
+   "j": [
+    "J80"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M14",
+   "j": [
+    "J81"
+   ],
+   "m_n": 5,
+   "j_n": 3,
+   "rows": [
+    {
+     "c": "shakk",
+     "kind": "m_only",
+     "m": [
+      "M14.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "ibham",
+     "kind": "m_only",
+     "m": [
+      "M14.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "takhyir",
+     "kind": "m_only",
+     "m": [
+      "M14.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "ibaha",
+     "kind": "m_only",
+     "m": [
+      "M14.0.4"
+     ],
+     "j": []
+    },
+    {
+     "c": "tafsil",
+     "kind": "m_only",
+     "m": [
+      "M14.0.5"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J81.0.1",
+    "J81.0.2",
+    "J81.0.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M15",
+   "j": [
+    "J20"
+   ],
+   "m_n": 12,
+   "j_n": 7,
+   "rows": [
+    {
+     "c": "shart",
+     "kind": "m_only",
+     "m": [
+      "M15.0.11"
+     ],
+     "j": []
+    },
+    {
+     "c": "shakk",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M15.0.1"
+     ],
+     "j": [
+      "J20.0.1"
+     ]
+    },
+    {
+     "c": "ibham",
+     "kind": "m_only",
+     "m": [
+      "M15.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "takhyir",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M15.0.3"
+     ],
+     "j": [
+      "J20.0.3"
+     ]
+    },
+    {
+     "c": "ibaha",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M15.0.4"
+     ],
+     "j": [
+      "J20.0.4"
+     ]
+    },
+    {
+     "c": "jam",
+     "kind": "m_only",
+     "m": [
+      "M15.0.5"
+     ],
+     "j": []
+    },
+    {
+     "c": "idrab",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M15.0.6"
+     ],
+     "j": [
+      "J20.0.6"
+     ]
+    },
+    {
+     "c": "taqsim",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M15.0.7"
+     ],
+     "j": [
+      "J20.0.5"
+     ]
+    },
+    {
+     "c": "illa",
+     "kind": "m_only",
+     "m": [
+      "M15.0.8"
+     ],
+     "j": []
+    },
+    {
+     "c": "ila_an",
+     "kind": "m_only",
+     "m": [
+      "M15.0.9"
+     ],
+     "j": []
+    },
+    {
+     "c": "taqrib",
+     "kind": "m_only",
+     "m": [
+      "M15.0.10"
+     ],
+     "j": []
+    },
+    {
+     "c": "tabid",
+     "kind": "m_only",
+     "m": [
+      "M15.0.12"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J20.0.7",
+    "J20.0.8"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M16",
+   "j": [
+    "J48"
+   ],
+   "m_n": 5,
+   "j_n": 4,
+   "rows": [
+    {
+     "c": "inkar",
+     "kind": "m_only",
+     "m": [
+      "M16.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "istifham",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M16.0.4"
+     ],
+     "j": [
+      "J48.1.1"
+     ]
+    },
+    {
+     "c": "istiftah",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M16.0.1"
+     ],
+     "j": [
+      "J48.0.1"
+     ]
+    },
+    {
+     "c": "tamanni",
+     "kind": "m_only",
+     "m": [
+      "M16.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "ard",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M16.0.5"
+     ],
+     "j": [
+      "J48.0.2"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J48.0.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M17",
+   "j": [
+    "J79"
+   ],
+   "m_n": 2,
+   "j_n": 1,
+   "rows": [
+    {
+     "c": "illa",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M17.0.1"
+     ],
+     "j": [
+      "J79.0.1"
+     ]
+    },
+    {
+     "c": "sifa",
+     "kind": "m_only",
+     "m": [
+      "M17.0.2"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M18",
+   "j": [
+    "J78"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M19",
+   "j": [
+    "J49"
+   ],
+   "m_n": 8,
+   "j_n": 8,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M19.0.8"
+     ],
+     "j": [
+      "J49.0.8"
+     ]
+    },
+    {
+     "c": "intiha",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M19.0.1"
+     ],
+     "j": [
+      "J49.0.1"
+     ]
+    },
+    {
+     "c": "ibtida",
+     "kind": "m_only",
+     "m": [
+      "M19.0.6"
+     ],
+     "j": []
+    },
+    {
+     "c": "maiyya",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M19.0.2"
+     ],
+     "j": [
+      "J49.0.2"
+     ]
+    },
+    {
+     "c": "tabyin",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M19.0.3"
+     ],
+     "j": [
+      "J49.0.3"
+     ]
+    },
+    {
+     "c": "lam",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M19.0.4"
+     ],
+     "j": [
+      "J49.0.4"
+     ]
+    },
+    {
+     "c": "fi",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M19.0.5"
+     ],
+     "j": [
+      "J49.0.5"
+     ]
+    },
+    {
+     "c": "inda",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M19.0.7"
+     ],
+     "j": [
+      "J49.0.7"
+     ]
+    },
+    {
+     "c": "min",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J49.0.6"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M20",
+   "j": [
+    "J23"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M21",
+   "j": [
+    "J22"
+   ],
+   "m_n": 0,
+   "j_n": 2,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M23",
+   "j": [
+    "J15"
+   ],
+   "m_n": 4,
+   "j_n": 6,
+   "rows": [
+    {
+     "c": "shart",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J15.0.5"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J15.0.6"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M23.0.3"
+     ],
+     "j": [
+      "J15.0.3"
+     ]
+    },
+    {
+     "c": "mufajaa",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M23.0.4"
+     ],
+     "j": [
+      "J15.0.4"
+     ]
+    },
+    {
+     "c": "zarf_madi",
+     "kind": "m_only",
+     "m": [
+      "M23.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "mafulbih",
+     "kind": "m_only",
+     "m": [
+      "M23.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "tawqit",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J15.0.1",
+      "J15.0.2"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M24",
+   "j": [
+    "J77"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M26",
+   "j": [
+    "J84"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M27",
+   "j": [
+    "J2"
+   ],
+   "m_n": 20,
+   "j_n": 19,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M27.0.14",
+      "M27.1.6"
+     ],
+     "j": [
+      "J2.1.5"
+     ]
+    },
+    {
+     "c": "intiha",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M27.0.13"
+     ],
+     "j": [
+      "J2.0.13"
+     ]
+    },
+    {
+     "c": "maiyya",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.5"
+     ],
+     "j": [
+      "J2.0.5"
+     ]
+    },
+    {
+     "c": "fi",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.6"
+     ],
+     "j": [
+      "J2.0.6"
+     ]
+    },
+    {
+     "c": "ilsaq",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.1"
+     ],
+     "j": [
+      "J2.0.1"
+     ]
+    },
+    {
+     "c": "tadiya",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.2"
+     ],
+     "j": [
+      "J2.0.2"
+     ]
+    },
+    {
+     "c": "istiana",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.3"
+     ],
+     "j": [
+      "J2.0.3"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M27.0.4"
+     ],
+     "j": [
+      "J2.0.4"
+     ]
+    },
+    {
+     "c": "badal",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.7"
+     ],
+     "j": [
+      "J2.0.7"
+     ]
+    },
+    {
+     "c": "muqabala",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.8"
+     ],
+     "j": [
+      "J2.0.8"
+     ]
+    },
+    {
+     "c": "mujawaza",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.9"
+     ],
+     "j": [
+      "J2.0.9"
+     ]
+    },
+    {
+     "c": "istila",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.10"
+     ],
+     "j": [
+      "J2.0.10"
+     ]
+    },
+    {
+     "c": "tabid",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.11"
+     ],
+     "j": [
+      "J2.0.11"
+     ]
+    },
+    {
+     "c": "qasam",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M27.0.12"
+     ],
+     "j": [
+      "J2.0.12"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M27.1.1",
+    "M27.1.2",
+    "M27.1.3",
+    "M27.1.4",
+    "M27.1.5"
+   ],
+   "unpaired_j": [
+    "J2.1.1",
+    "J2.1.2",
+    "J2.1.3",
+    "J2.1.4",
+    "J2.1.6"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M28",
+   "j": [
+    "J56"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M29",
+   "j": [
+    "J24"
+   ],
+   "m_n": 0,
+   "j_n": 2,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M30",
+   "j": [
+    "J57"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M32",
+   "j": [
+    "J58"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M33",
+   "j": [
+    "J3"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M34",
+   "j": [
+    "J59"
+   ],
+   "m_n": 0,
+   "j_n": 2,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M36",
+   "j": [
+    "J61"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M37",
+   "j": [
+    "J60"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M38",
+   "j": [
+    "J86"
+   ],
+   "m_n": 3,
+   "j_n": 3,
+   "rows": [
+    {
+     "c": "illa",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M38.0.3"
+     ],
+     "j": [
+      "J86.0.3"
+     ]
+    },
+    {
+     "c": "fil",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M38.0.1"
+     ],
+     "j": [
+      "J86.0.1"
+     ]
+    },
+    {
+     "c": "tanzih",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M38.0.2"
+     ],
+     "j": [
+      "J86.0.2"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M39",
+   "j": [
+    "J85"
+   ],
+   "m_n": 3,
+   "j_n": 4,
+   "rows": [
+    {
+     "c": "jam",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M39.0.2"
+     ],
+     "j": [
+      "J85.4.1",
+      "J85.4.2",
+      "J85.4.3"
+     ]
+    },
+    {
+     "c": "intiha",
+     "kind": "m_only",
+     "m": [
+      "M39.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "jarr",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J85.0.1"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M39.0.3"
+   ],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M41",
+   "j": [
+    "J62"
+   ],
+   "m_n": 2,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M42",
+   "j": [
+    "J63"
+   ],
+   "m_n": 0,
+   "j_n": 10,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M43",
+   "j": [
+    "J4"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M44",
+   "j": [
+    "J64"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M47",
+   "j": [
+    "J65"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M48",
+   "j": [
+    "J67"
+   ],
+   "m_n": 10,
+   "j_n": 8,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M48.1.8"
+     ],
+     "j": [
+      "J67.0.8"
+     ]
+    },
+    {
+     "c": "maiyya",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M48.1.2"
+     ],
+     "j": [
+      "J67.0.2"
+     ]
+    },
+    {
+     "c": "fi",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M48.1.5"
+     ],
+     "j": [
+      "J67.0.5"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M48.1.4"
+     ],
+     "j": [
+      "J67.0.4"
+     ]
+    },
+    {
+     "c": "mujawaza",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M48.1.3"
+     ],
+     "j": [
+      "J67.0.3"
+     ]
+    },
+    {
+     "c": "istila",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M48.1.1"
+     ],
+     "j": [
+      "J67.0.1"
+     ]
+    },
+    {
+     "c": "min",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M48.1.6"
+     ],
+     "j": [
+      "J67.0.6"
+     ]
+    },
+    {
+     "c": "ba",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M48.1.7"
+     ],
+     "j": [
+      "J67.0.7"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M48.0.1",
+    "M48.0.2"
+   ],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M49",
+   "j": [
+    "J26"
+   ],
+   "m_n": 16,
+   "j_n": 9,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "m_only",
+     "m": [
+      "M49.1.10"
+     ],
+     "j": []
+    },
+    {
+     "c": "masdariyya",
+     "kind": "m_only",
+     "m": [
+      "M49.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "fi",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M49.1.6"
+     ],
+     "j": [
+      "J26.1.7"
+     ]
+    },
+    {
+     "c": "istiana",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M49.1.9"
+     ],
+     "j": [
+      "J26.1.4"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M49.1.4"
+     ],
+     "j": [
+      "J26.1.5"
+     ]
+    },
+    {
+     "c": "badal",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M49.1.2"
+     ],
+     "j": [
+      "J26.1.2"
+     ]
+    },
+    {
+     "c": "mujawaza",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M49.1.1"
+     ],
+     "j": [
+      "J26.1.1"
+     ]
+    },
+    {
+     "c": "istila",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M49.1.3"
+     ],
+     "j": [
+      "J26.1.3"
+     ]
+    },
+    {
+     "c": "min",
+     "kind": "m_only",
+     "m": [
+      "M49.1.7"
+     ],
+     "j": []
+    },
+    {
+     "c": "ba",
+     "kind": "m_only",
+     "m": [
+      "M49.1.8"
+     ],
+     "j": []
+    },
+    {
+     "c": "bada",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M49.1.5"
+     ],
+     "j": [
+      "J26.1.6"
+     ]
+    },
+    {
+     "c": "jarr",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M49.0.1"
+     ],
+     "j": [
+      "J26.0.1"
+     ]
+    },
+    {
+     "c": "ism",
+     "kind": "m_only",
+     "m": [
+      "M49.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "damir",
+     "kind": "m_only",
+     "m": [
+      "M49.2.3"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [
+    "M49.2.1",
+    "M49.2.2"
+   ],
+   "unpaired_j": [
+    "J26.1.8"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M51",
+   "j": [
+    "J66"
+   ],
+   "m_n": 6,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M56",
+   "j": [
+    "J6"
+   ],
+   "m_n": 3,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M57",
+   "j": [
+    "J27"
+   ],
+   "m_n": 10,
+   "j_n": 9,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.10"
+     ],
+     "j": [
+      "J27.0.9"
+     ]
+    },
+    {
+     "c": "intiha",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.6"
+     ],
+     "j": [
+      "J27.0.7"
+     ]
+    },
+    {
+     "c": "maiyya",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.2"
+     ],
+     "j": [
+      "J27.0.2"
+     ]
+    },
+    {
+     "c": "fi",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M57.0.1"
+     ],
+     "j": [
+      "J27.0.1"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.3"
+     ],
+     "j": [
+      "J27.0.3"
+     ]
+    },
+    {
+     "c": "muqabala",
+     "kind": "m_only",
+     "m": [
+      "M57.0.9"
+     ],
+     "j": []
+    },
+    {
+     "c": "istila",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.4"
+     ],
+     "j": [
+      "J27.0.5"
+     ]
+    },
+    {
+     "c": "min",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.7"
+     ],
+     "j": [
+      "J27.0.8"
+     ]
+    },
+    {
+     "c": "ba",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.5"
+     ],
+     "j": [
+      "J27.0.6"
+     ]
+    },
+    {
+     "c": "muqayasa",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M57.0.8"
+     ],
+     "j": [
+      "J27.0.4"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M58",
+   "j": [
+    "J28"
+   ],
+   "m_n": 6,
+   "j_n": 7,
+   "rows": [
+    {
+     "c": "nafy",
+     "kind": "m_only",
+     "m": [
+      "M58.0.6"
+     ],
+     "j": []
+    },
+    {
+     "c": "taqrib",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M58.0.2"
+     ],
+     "j": [
+      "J28.1.2"
+     ]
+    },
+    {
+     "c": "tawaqqu",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M58.0.1"
+     ],
+     "j": [
+      "J28.1.1"
+     ]
+    },
+    {
+     "c": "taqlil",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M58.0.3"
+     ],
+     "j": [
+      "J28.1.3"
+     ]
+    },
+    {
+     "c": "takthir",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M58.0.4"
+     ],
+     "j": [
+      "J28.1.4"
+     ]
+    },
+    {
+     "c": "tahqiq",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M58.0.5"
+     ],
+     "j": [
+      "J28.1.5"
+     ]
+    },
+    {
+     "c": "ism_fil",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J28.0.2"
+     ]
+    },
+    {
+     "c": "hasb",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J28.0.1"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M60",
+   "j": [
+    "J7"
+   ],
+   "m_n": 5,
+   "j_n": 6,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M60.0.5"
+     ],
+     "j": [
+      "J7.1.1"
+     ]
+    },
+    {
+     "c": "mawsul",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J7.1.4"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M60.0.2"
+     ],
+     "j": [
+      "J7.0.2"
+     ]
+    },
+    {
+     "c": "istila",
+     "kind": "m_only",
+     "m": [
+      "M60.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "tashbih",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M60.0.1"
+     ],
+     "j": [
+      "J7.0.1"
+     ]
+    },
+    {
+     "c": "mubadara",
+     "kind": "m_only",
+     "m": [
+      "M60.0.4"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J7.1.2",
+    "J7.1.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M61",
+   "j": [
+    "J30"
+   ],
+   "m_n": 3,
+   "j_n": 3,
+   "rows": [
+    {
+     "c": "masdariyya",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M61.0.3"
+     ],
+     "j": [
+      "J30.0.2"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M61.0.2"
+     ],
+     "j": [
+      "J30.0.1"
+     ]
+    },
+    {
+     "c": "ism",
+     "kind": "m_only",
+     "m": [
+      "M61.0.1"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J30.0.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M62",
+   "j": [
+    "J29"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M65",
+   "j": [
+    "J88"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M66",
+   "j": [
+    "J87"
+   ],
+   "m_n": 4,
+   "j_n": 4,
+   "rows": [
+    {
+     "c": "shakk",
+     "kind": "m_only",
+     "m": [
+      "M66.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "taqrib",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M66.0.4"
+     ],
+     "j": [
+      "J87.0.4"
+     ]
+    },
+    {
+     "c": "tashbih",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J87.0.1"
+     ]
+    },
+    {
+     "c": "tahqiq",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M66.0.3"
+     ],
+     "j": [
+      "J87.0.2"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M66.0.1"
+   ],
+   "unpaired_j": [
+    "J87.0.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M70",
+   "j": [
+    "J8"
+   ],
+   "m_n": 24,
+   "j_n": 10,
+   "rows": [
+    {
+     "c": "nida",
+     "kind": "m_only",
+     "m": [
+      "M70.0.19"
+     ],
+     "j": []
+    },
+    {
+     "c": "qasam_taajjub",
+     "kind": "m_only",
+     "m": [
+      "M70.0.18"
+     ],
+     "j": []
+    },
+    {
+     "c": "shart",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J8.3.1"
+     ]
+    },
+    {
+     "c": "nafy_tawkid",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M70.0.7"
+     ],
+     "j": [
+      "J8.2.2"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M70.0.21"
+     ],
+     "j": [
+      "J8.2.4"
+     ]
+    },
+    {
+     "c": "haqqan",
+     "kind": "m_only",
+     "m": [
+      "M70.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "intiha",
+     "kind": "m_only",
+     "m": [
+      "M70.0.8"
+     ],
+     "j": []
+    },
+    {
+     "c": "maiyya",
+     "kind": "m_only",
+     "m": [
+      "M70.0.13"
+     ],
+     "j": []
+    },
+    {
+     "c": "tabyin",
+     "kind": "m_only",
+     "m": [
+      "M70.0.22",
+      "M70.1.1",
+      "M70.1.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "fi",
+     "kind": "m_only",
+     "m": [
+      "M70.0.10"
+     ],
+     "j": []
+    },
+    {
+     "c": "inda",
+     "kind": "m_only",
+     "m": [
+      "M70.0.11"
+     ],
+     "j": []
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M70.0.6"
+     ],
+     "j": [
+      "J8.2.1"
+     ]
+    },
+    {
+     "c": "mujawaza",
+     "kind": "m_only",
+     "m": [
+      "M70.0.16"
+     ],
+     "j": []
+    },
+    {
+     "c": "istila",
+     "kind": "m_only",
+     "m": [
+      "M70.0.9"
+     ],
+     "j": []
+    },
+    {
+     "c": "min",
+     "kind": "m_only",
+     "m": [
+      "M70.0.14"
+     ],
+     "j": []
+    },
+    {
+     "c": "bada",
+     "kind": "m_only",
+     "m": [
+      "M70.0.12"
+     ],
+     "j": []
+    },
+    {
+     "c": "fasl",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J8.3.4"
+     ]
+    },
+    {
+     "c": "ikhtisas",
+     "kind": "m_only",
+     "m": [
+      "M70.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "milk",
+     "kind": "m_only",
+     "m": [
+      "M70.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "shibh_tamlik",
+     "kind": "m_only",
+     "m": [
+      "M70.0.5"
+     ],
+     "j": []
+    },
+    {
+     "c": "tamlik",
+     "kind": "m_only",
+     "m": [
+      "M70.0.4"
+     ],
+     "j": []
+    },
+    {
+     "c": "tabligh",
+     "kind": "m_only",
+     "m": [
+      "M70.0.15"
+     ],
+     "j": []
+    },
+    {
+     "c": "sayrura",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M70.0.17"
+     ],
+     "j": [
+      "J8.2.3"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M70.1.2"
+   ],
+   "unpaired_j": [
+    "J8.2.5",
+    "J8.2.6",
+    "J8.3.2",
+    "J8.3.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M71",
+   "j": [
+    "J34"
+   ],
+   "m_n": 5,
+   "j_n": 6,
+   "rows": [
+    {
+     "c": "nafy_tawkid",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J34.1.2"
+     ]
+    },
+    {
+     "c": "nafy",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M71.0.1"
+     ],
+     "j": [
+      "J34.0.3"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J34.1.1",
+      "J34.1.3"
+     ]
+    },
+    {
+     "c": "jam",
+     "kind": "m_only",
+     "m": [
+      "M71.1.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "amila_inna",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M71.1.1"
+     ],
+     "j": [
+      "J34.0.1"
+     ]
+    },
+    {
+     "c": "amila_laysa",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M71.1.2"
+     ],
+     "j": [
+      "J34.0.2"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M71.0.2"
+   ],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M72",
+   "j": [
+    "J69"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M73",
+   "j": [
+    "J33"
+   ],
+   "m_n": 4,
+   "j_n": 1,
+   "rows": [
+    {
+     "c": "taqrir",
+     "kind": "m_only",
+     "m": [
+      "M73.3.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "qasam",
+     "kind": "m_only",
+     "m": [
+      "M73.0.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "imtina",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J33.0.1"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M73.0.1",
+    "M73.3.2"
+   ],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M74",
+   "j": [
+    "J92"
+   ],
+   "m_n": 4,
+   "j_n": 2,
+   "rows": [
+    {
+     "c": "inkar",
+     "kind": "m_only",
+     "m": [
+      "M74.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "istifham",
+     "kind": "m_only",
+     "m": [
+      "M74.0.4"
+     ],
+     "j": []
+    },
+    {
+     "c": "ard",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M74.0.2"
+     ],
+     "j": [
+      "J92.0.2"
+     ]
+    },
+    {
+     "c": "imtina",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M74.0.1"
+     ],
+     "j": [
+      "J92.0.1"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M75",
+   "j": [
+    "J93"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M76",
+   "j": [
+    "J31"
+   ],
+   "m_n": 0,
+   "j_n": 3,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M77",
+   "j": [
+    "J91"
+   ],
+   "m_n": 3,
+   "j_n": 3,
+   "rows": [
+    {
+     "c": "illa",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M77.0.3"
+     ],
+     "j": [
+      "J91.0.2"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M77.0.1",
+    "M77.0.2"
+   ],
+   "unpaired_j": [
+    "J91.0.1",
+    "J91.0.3"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M78",
+   "j": [
+    "J32"
+   ],
+   "m_n": 0,
+   "j_n": 3,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M79",
+   "j": [
+    "J70"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M80",
+   "j": [
+    "J89"
+   ],
+   "m_n": 3,
+   "j_n": 6,
+   "rows": [
+    {
+     "c": "istifham",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M80.0.3"
+     ],
+     "j": [
+      "J89.1.4"
+     ]
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M80.0.2"
+     ],
+     "j": [
+      "J89.1.3"
+     ]
+    },
+    {
+     "c": "tawaqqu",
+     "kind": "m_only",
+     "m": [
+      "M80.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "tarajji",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J89.1.1"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J89.0.1",
+    "J89.1.2",
+    "J89.1.5"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M81",
+   "j": [
+    "J96"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M82",
+   "j": [
+    "J90"
+   ],
+   "m_n": 0,
+   "j_n": 2,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M83",
+   "j": [
+    "J71"
+   ],
+   "m_n": 0,
+   "j_n": 4,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M84",
+   "j": [
+    "J39"
+   ],
+   "m_n": 15,
+   "j_n": 6,
+   "rows": [
+    {
+     "c": "taajjub",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J39.2.1"
+     ]
+    },
+    {
+     "c": "istifham",
+     "kind": "m_only",
+     "m": [
+      "M84.1.1",
+      "M84.2.1",
+      "M84.2.2",
+      "M84.2.3",
+      "M84.2.6"
+     ],
+     "j": []
+    },
+    {
+     "c": "shart",
+     "kind": "m_only",
+     "m": [
+      "M84.1.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "nafy",
+     "kind": "m_only",
+     "m": [
+      "M84.3.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M84.2.5",
+      "M84.3.3"
+     ],
+     "j": [
+      "J39.1.1"
+     ]
+    },
+    {
+     "c": "masdariyya",
+     "kind": "m_only",
+     "m": [
+      "M84.3.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "ism",
+     "kind": "m_only",
+     "m": [
+      "M84.2.4"
+     ],
+     "j": []
+    },
+    {
+     "c": "kaffa",
+     "kind": "m_only",
+     "m": [
+      "M84.4.1",
+      "M84.4.2",
+      "M84.4.3"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [
+    "M84.4.4"
+   ],
+   "unpaired_j": [
+    "J39.1.2",
+    "J39.1.3",
+    "J39.1.4",
+    "J39.2.2"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M85",
+   "j": [
+    "J37"
+   ],
+   "m_n": 15,
+   "j_n": 17,
+   "rows": [
+    {
+     "c": "tansis",
+     "kind": "m_only",
+     "m": [
+      "M85.0.14"
+     ],
+     "j": []
+    },
+    {
+     "c": "tawkid_umum",
+     "kind": "m_only",
+     "m": [
+      "M85.0.15"
+     ],
+     "j": []
+    },
+    {
+     "c": "intiha",
+     "kind": "m_only",
+     "m": [
+      "M85.0.1",
+      "M85.0.13"
+     ],
+     "j": []
+    },
+    {
+     "c": "ibtida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J37.0.1"
+     ]
+    },
+    {
+     "c": "fi",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.8"
+     ],
+     "j": [
+      "J37.0.12"
+     ]
+    },
+    {
+     "c": "inda",
+     "kind": "m_only",
+     "m": [
+      "M85.0.9"
+     ],
+     "j": []
+    },
+    {
+     "c": "sabab",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.4"
+     ],
+     "j": [
+      "J37.0.4"
+     ]
+    },
+    {
+     "c": "badal",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.5"
+     ],
+     "j": [
+      "J37.0.5"
+     ]
+    },
+    {
+     "c": "mujawaza",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.6"
+     ],
+     "j": [
+      "J37.0.6"
+     ]
+    },
+    {
+     "c": "istila",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.11"
+     ],
+     "j": [
+      "J37.0.9"
+     ]
+    },
+    {
+     "c": "tabid",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.2"
+     ],
+     "j": [
+      "J37.0.2"
+     ]
+    },
+    {
+     "c": "qasam",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J37.0.14"
+     ]
+    },
+    {
+     "c": "bayan_jins",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M85.0.3"
+     ],
+     "j": [
+      "J37.0.3"
+     ]
+    },
+    {
+     "c": "ba",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.7"
+     ],
+     "j": [
+      "J37.0.11"
+     ]
+    },
+    {
+     "c": "fasl",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M85.0.12"
+     ],
+     "j": [
+      "J37.0.10"
+     ]
+    },
+    {
+     "c": "rubbama",
+     "kind": "m_only",
+     "m": [
+      "M85.0.10"
+     ],
+     "j": []
+    },
+    {
+     "c": "rubb",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J37.0.13"
+     ]
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [
+    "J37.0.7",
+    "J37.0.8",
+    "J37.2.1",
+    "J37.2.2",
+    "J37.2.4"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M87",
+   "j": [
+    "J94"
+   ],
+   "m_n": 3,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M88",
+   "j": [
+    "J36"
+   ],
+   "m_n": 3,
+   "j_n": 2,
+   "rows": [
+    {
+     "c": "inda",
+     "kind": "m_only",
+     "m": [
+      "M88.0.3"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [
+    "M88.0.1",
+    "M88.0.2"
+   ],
+   "unpaired_j": [
+    "J36.0.1",
+    "J36.0.2"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M89",
+   "j": [
+    "J73"
+   ],
+   "m_n": 4,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M90",
+   "j": [
+    "J72",
+    "J35"
+   ],
+   "m_n": 3,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M91",
+   "j": [
+    "J10"
+   ],
+   "m_n": 4,
+   "j_n": 7,
+   "rows": [
+    {
+     "c": "zaida",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M91.0.1"
+     ],
+     "j": [
+      "J10.0.1"
+     ]
+    },
+    {
+     "c": "muqabala",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J10.1.3"
+     ]
+    }
+   ],
+   "unpaired_m": [
+    "M91.0.2",
+    "M91.0.3",
+    "M91.0.4"
+   ],
+   "unpaired_j": [
+    "J10.0.2",
+    "J10.1.1",
+    "J10.1.2",
+    "J10.1.4",
+    "J10.1.5"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M92",
+   "j": [
+    "J74"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M93",
+   "j": [
+    "J11"
+   ],
+   "m_n": 5,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M94",
+   "j": [
+    "J41"
+   ],
+   "m_n": 4,
+   "j_n": 4,
+   "rows": [
+    {
+     "c": "nida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J41.0.2"
+     ]
+    },
+    {
+     "c": "istiftah",
+     "kind": "m_only",
+     "m": [
+      "M94.0.3"
+     ],
+     "j": []
+    },
+    {
+     "c": "qasam",
+     "kind": "agree",
+     "names_differ": true,
+     "m": [
+      "M94.0.4"
+     ],
+     "j": [
+      "J41.0.4"
+     ]
+    },
+    {
+     "c": "ism_fil",
+     "kind": "m_only",
+     "m": [
+      "M94.0.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "ism",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J41.0.1",
+      "J41.0.3"
+     ]
+    },
+    {
+     "c": "damir",
+     "kind": "m_only",
+     "m": [
+      "M94.0.2"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M95",
+   "j": [
+    "J40"
+   ],
+   "m_n": 0,
+   "j_n": 4,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M96",
+   "j": [
+    "J42"
+   ],
+   "m_n": 0,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; neither lists senses"
+  },
+  {
+   "m": "M97",
+   "j": [
+    "J12"
+   ],
+   "m_n": 19,
+   "j_n": 1,
+   "rows": [
+    {
+     "c": "inkar",
+     "kind": "m_only",
+     "m": [
+      "M97.0.13"
+     ],
+     "j": []
+    },
+    {
+     "c": "istifham",
+     "kind": "m_only",
+     "m": [
+      "M97.0.15"
+     ],
+     "j": []
+    },
+    {
+     "c": "thamaniya",
+     "kind": "m_only",
+     "m": [
+      "M97.0.9"
+     ],
+     "j": []
+    },
+    {
+     "c": "jam",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M97.0.1"
+     ],
+     "j": [
+      "J12.0.1"
+     ]
+    },
+    {
+     "c": "qasam",
+     "kind": "m_only",
+     "m": [
+      "M97.4.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "hal",
+     "kind": "m_only",
+     "m": [
+      "M97.3.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "istinaf",
+     "kind": "m_only",
+     "m": [
+      "M97.3.1"
+     ],
+     "j": []
+    },
+    {
+     "c": "damir",
+     "kind": "m_only",
+     "m": [
+      "M97.0.11"
+     ],
+     "j": []
+    },
+    {
+     "c": "rubb",
+     "kind": "m_only",
+     "m": [
+      "M97.4.2"
+     ],
+     "j": []
+    },
+    {
+     "c": "mafulmaah",
+     "kind": "m_only",
+     "m": [
+      "M97.0.5"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [
+    "M97.0.2",
+    "M97.0.3",
+    "M97.0.4",
+    "M97.0.6",
+    "M97.0.7",
+    "M97.0.8",
+    "M97.0.10",
+    "M97.0.12",
+    "M97.0.14"
+   ],
+   "unpaired_j": [],
+   "kind": "compared"
+  },
+  {
+   "m": "M98",
+   "j": [
+    "J43"
+   ],
+   "m_n": 2,
+   "j_n": 0,
+   "rows": [],
+   "kind": "both head it; only Mughnī lists senses"
+  },
+  {
+   "m": "M99",
+   "j": [
+    "J13"
+   ],
+   "m_n": 9,
+   "j_n": 10,
+   "rows": [
+    {
+     "c": "nida",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J13.0.6"
+     ]
+    },
+    {
+     "c": "inkar",
+     "kind": "agree",
+     "names_differ": false,
+     "m": [
+      "M99.0.1"
+     ],
+     "j": [
+      "J13.0.1"
+     ]
+    },
+    {
+     "c": "taajjub",
+     "kind": "j_only",
+     "m": [],
+     "j": [
+      "J13.0.8"
+     ]
+    },
+    {
+     "c": "zaida",
+     "kind": "m_only",
+     "m": [
+      "M99.0.6",
+      "M99.0.7"
+     ],
+     "j": []
+    },
+    {
+     "c": "kaffa",
+     "kind": "m_only",
+     "m": [
+      "M99.0.5"
+     ],
+     "j": []
+    },
+    {
+     "c": "damir",
+     "kind": "m_only",
+     "m": [
+      "M99.0.3"
+     ],
+     "j": []
+    }
+   ],
+   "unpaired_m": [
+    "M99.0.2",
+    "M99.0.4",
+    "M99.0.8",
+    "M99.0.9"
+   ],
+   "unpaired_j": [
+    "J13.0.2",
+    "J13.0.3",
+    "J13.0.4",
+    "J13.0.5",
+    "J13.0.7",
+    "J13.0.9",
+    "J13.0.10"
+   ],
+   "kind": "compared"
+  },
+  {
+   "m": "M100",
+   "j": [
+    "J14"
+   ],
+   "m_n": 0,
+   "j_n": 3,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  },
+  {
+   "m": "M101",
+   "j": [
+    "J45"
+   ],
+   "m_n": 0,
+   "j_n": 2,
+   "rows": [],
+   "kind": "both head it; only al-Janā lists senses"
+  }
+ ],
+ "khilaf": [
+  {
+   "id": "K1",
+   "m": "M58",
+   "j": "J28",
+   "kind": "dispute",
+   "concept": "tawaqqu",
+   "m_ar": "وَالَّذِي يظْهر لي قَول ثَالِث وَهُوَ أَنَّهَا لَا تفِيد التوقع أصلا",
+   "m_page": 216,
+   "m_printed": 228,
+   "en": "al-Murādī lists «the expected» first among qad's senses; Ibn Hishām's own view is that qad gives no sense of expectation at all.",
+   "tr": "Murâdî «tevakku'» mânâsını kad'ın ilk anlamı sayar; İbn Hişâm'ın kendi görüşü: kad hiç tevakku' bildirmez.",
+   "j_ar": "الأول: التوقع.",
+   "j_page": 238
+  },
+  {
+   "id": "K2",
+   "m": "M97",
+   "j": "J12",
+   "kind": "both",
+   "concept": "thamaniya",
+   "m_ar": "وَالتَّاسِع وَاو الثَّمَانِية ذكرهَا جمَاعَة من الأدباء كالحريري وَمن النَّحْوِيين الضُّعَفَاء كَابْن خالويه وَمن الْمُفَسّرين كَالثَّعْلَبِي",
+   "m_page": 462,
+   "m_printed": 474,
+   "en": "The «wāw of eight»: both books name who affirmed it and count them among the weak grammarians.",
+   "tr": "«Sekiz vâvı»: iki kitap da onu kabul edenleri sayar ve zayıf nahivcilerden olduklarını söyler.",
+   "j_ar": "واو الثمانية: ذهب قوم إلى إثبات هذه الواو، منهم ابن خالويه، والحريري، وجماعة من ضعفة النحويين.",
+   "j_page": 149
+  },
+  {
+   "id": "K3",
+   "m": "M27",
+   "j": "J2",
+   "kind": "both",
+   "concept": "tabid",
+   "m_ar": "الْحَادِي عشر التَّبْعِيض أثبت ذَلِك الْأَصْمَعِي والفارسي والقتبي وَابْن مَالك قيل والكوفيون",
+   "m_page": 131,
+   "m_printed": 142,
+   "en": "The bāʾ of «part of»: both books report it as disputed and name the same scholars who affirmed it.",
+   "tr": "Teb'îz bâ'sı: iki kitap da ihtilaflı olduğunu ve onu kabul eden aynı âlimleri bildirir.",
+   "j_ar": "وفي هذا المعنى خلاف، وممن ذكره الأصمعي، والفارسي في التذكرة.",
+   "j_page": 25
+  },
+  {
+   "id": "K4",
+   "m": "M15",
+   "j": "J20",
+   "kind": "dispute",
+   "concept": "",
+   "m_ar": "التَّحْقِيق أَن أَو مَوْضُوعَة لأحد الشَّيْئَيْنِ أَو الْأَشْيَاء وَهُوَ الَّذِي يَقُوله المتقدمون وَقد تخرج إِلَى معنى بل وَإِلَى معنى الْوَاو وَأما بَقِيَّة الْمعَانِي فمستفاده من غَيرهَا",
+   "m_page": 84,
+   "m_printed": 95,
+   "en": "al-Murādī sets out aw's senses as a list; Ibn Hishām, after listing twelve, holds that aw means only «one of two (or more)», at times «rather» or «and», and that the other senses come from the context.",
+   "tr": "Murâdî ev'in anlamlarını liste hâlinde verir; İbn Hişâm on iki anlam saydıktan sonra der ki: ev yalnız «iki (veya daha çok) şeyden biri» içindir, bazen «bel» veya «ve» mânâsına gelir; öteki anlamlar siyaktan anlaşılır.",
+   "j_ar": "ول أو ثمانية معان.",
+   "j_page": 210
+  },
+  {
+   "id": "K5",
+   "m": "M78",
+   "j": "J32",
+   "kind": "both",
+   "concept": "",
+   "m_ar": "وَلَا تفِيد لن توكيد النَّفْي خلافًا للزمخشري فِي كشافه وَلَا تأبيده خلافًا لَهُ فِي أنموذجه",
+   "m_page": 362,
+   "m_printed": 374,
+   "en": "lan: both books reject al-Zamakhsharī's claim that its negation is for ever.",
+   "tr": "len: iki kitap da Zemahşerî'nin «nefyi ebedîdir» iddiasını reddeder.",
+   "j_ar": "ولا يلزم أن يكون نفيها مؤبداً، خلافاً للزمخشري.",
+   "j_page": 252
+  },
+  {
+   "id": "K6",
+   "m": "M27",
+   "j": "J2",
+   "kind": "both",
+   "concept": "",
+   "m_ar": "مَذْهَب الْبَصرِيين أَن أحرف الْجَرّ لَا يَنُوب بَعْضهَا عَن بعض بِقِيَاس",
+   "m_page": 139,
+   "m_printed": 150,
+   "en": "One preposition standing for another («bi» = «ʿan», «fī» …): both books give the Basran view that a preposition keeps its own sense, by reinterpretation or by taḍmīn of the verb.",
+   "tr": "Harf-i cerlerin birbirinin yerine geçmesi: iki kitap da Basralıların görüşünü verir — harf kendi mânâsında kalır; te'vil veya fiilin tazmîni ile açıklanır.",
+   "j_ar": "ومذهب البصريين إبقاء الحرف على موضوعه الأول، إما بتأويل يقبله اللفظ، أو تضمين الفعل معنى فعل آخر، يتعدى بذلك الحرف.",
+   "j_page": 28
+  },
+  {
+   "id": "K7",
+   "m": "M1",
+   "j": "J1",
+   "kind": "dispute",
+   "concept": "",
+   "m_ar": "وَذكر بَعضهم مَعَاني أخر لَا صِحَة لَهَا",
+   "m_page": 16,
+   "m_printed": 27,
+   "en": "The hamza beyond the real question: Ibn Hishām lists eight senses and says the further ones some mention are not sound; al-Murādī's list has senses Ibn Hishām's does not.",
+   "tr": "Hakikî istifhâm dışındaki hemze: İbn Hişâm sekiz anlam sayar ve bazılarının andığı diğerlerinin sahih olmadığını söyler; Murâdî'nin listesinde İbn Hişâm'da bulunmayan anlamlar vardır.",
+   "j_items": [
+    "J1.0.1",
+    "J1.0.3",
+    "J1.0.10",
+    "J1.0.2",
+    "J1.0.11",
+    "J1.0.8",
+    "J1.0.9",
+    "J1.0.7",
+    "J1.0.12",
+    "J1.0.4",
+    "J1.0.5",
+    "J1.0.6"
+   ],
+   "j_ar": "",
+   "j_page": 12
+  }
+ ],
+ "m_only_entries": [
+  "M22",
+  "M25",
+  "M31",
+  "M35",
+  "M40",
+  "M45",
+  "M46",
+  "M50",
+  "M52",
+  "M53",
+  "M54",
+  "M55",
+  "M59",
+  "M63",
+  "M64",
+  "M67",
+  "M68",
+  "M69",
+  "M86"
+ ],
+ "j_only_harfs": [
+  "J5",
+  "J9",
+  "J25",
+  "J38",
+  "J44",
+  "J53",
+  "J54",
+  "J68",
+  "J75",
+  "J76",
+  "J82",
+  "J83",
+  "J95",
+  "J97"
+ ],
+ "counts": {
+  "pairs": 82,
+  "compared": 37,
+  "agree": 114,
+  "agree_names_differ": 61,
+  "m_only": 88,
+  "j_only": 46,
+  "unpaired_m": 44,
+  "unpaired_j": 82,
+  "khilaf": 7,
+  "khilaf_dispute": 3,
+  "m_only_entries": 19,
+  "j_only_harfs": 14
+ }
+}

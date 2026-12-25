@@ -1,0 +1,43 @@
+v371-M — the owner's TEST records (read 1 of this run; τ = {"open": 0.2, "likely": 0.7} and θ = 0.70 frozen on DEV; sums only)
+run: runM
+records 30, words judged 557, not judged: none
+
+owner-test (both batches) — 552 words with a written ending
+   ending, all words        engine first 89.49 % (494 / 552) · engine + ranking 95.47 % (527 / 552) · right or offered 98.37 % (543 / 552) · model alone 94.02 % (519 / 552)
+     tier certain     136      engine first 99.26 % (135 / 136) · engine + ranking 99.26 % (135 / 136) · offered 99.26 % (135 / 136) · model alone 95.59 % (130 / 136)
+     tier likely      263      engine first 98.86 % (260 / 263) · engine + ranking 99.24 % (261 / 263) · offered 100.00 % (263 / 263) · model alone 96.58 % (254 / 263)
+     tier open        153      engine first 64.71 % (99 / 153) · engine + ranking 85.62 % (131 / 153) · offered 94.77 % (145 / 153) · model alone 88.24 % (135 / 153)
+   ranking moved 51 words off the engine's first choice: wrong→right 40, right→wrong 7 (net +33; exact sign test p = 1.1e-06)
+   whole word (552 written whole)   engine first 85.87 % (474 / 552) · engine + ranking 91.85 % (507 / 552) · right or offered 96.01 % (530 / 552)
+   checker θ=0.70, tier all      engine wrong 58 of 552 · flags 65 · precision 75.38 % (49 / 65) · recall 84.48 % (49 / 58)
+   checker θ=0.70, tier likely   engine wrong 3 of 263 · flags 11 · precision 27.27 % (3 / 11) · recall 100.00 % (3 / 3)
+   checker θ=0.70, tier open     engine wrong 54 of 153 · flags 51 · precision 90.20 % (46 / 51) · recall 85.19 % (46 / 54)
+   checker θ=0.70, tier certain  engine wrong 1 of 136 · flags 3 · precision  0.00 % (0 / 3) · recall  0.00 % (0 / 1)
+   role (555 words with a gold role)   engine first 86.13 % (478 / 555) (silent 26) · engine + ranking 88.83 % (493 / 555) · right or offered 90.99 % (505 / 555) · model alone 92.61 % (514 / 555)
+
+owner ibare — 273 words with a written ending
+   ending, all words        engine first 90.84 % (248 / 273) · engine + ranking 97.07 % (265 / 273) · right or offered 98.17 % (268 / 273) · model alone 95.24 % (260 / 273)
+     tier certain      78      engine first 98.72 % (77 / 78) · engine + ranking 98.72 % (77 / 78) · offered 98.72 % (77 / 78) · model alone 96.15 % (75 / 78)
+     tier likely      129      engine first 98.45 % (127 / 129) · engine + ranking 98.45 % (127 / 129) · offered 100.00 % (129 / 129) · model alone 95.35 % (123 / 129)
+     tier open         66      engine first 66.67 % (44 / 66) · engine + ranking 92.42 % (61 / 66) · offered 93.94 % (62 / 66) · model alone 93.94 % (62 / 66)
+   ranking moved 25 words off the engine's first choice: wrong→right 20, right→wrong 3 (net +17; exact sign test p = 0.00049)
+   whole word (273 written whole)   engine first 89.01 % (243 / 273) · engine + ranking 95.24 % (260 / 273) · right or offered 98.17 % (268 / 273)
+   checker θ=0.70, tier all      engine wrong 25 of 273 · flags 31 · precision 77.42 % (24 / 31) · recall 96.00 % (24 / 25)
+   checker θ=0.70, tier likely   engine wrong 2 of 129 · flags 7 · precision 28.57 % (2 / 7) · recall 100.00 % (2 / 2)
+   checker θ=0.70, tier open     engine wrong 22 of 66 · flags 23 · precision 95.65 % (22 / 23) · recall 100.00 % (22 / 22)
+   checker θ=0.70, tier certain  engine wrong 1 of 78 · flags 1 · precision  0.00 % (0 / 1) · recall  0.00 % (0 / 1)
+   role (275 words with a gold role)   engine first 88.73 % (244 / 275) (silent 13) · engine + ranking 90.55 % (249 / 275) · right or offered 93.45 % (257 / 275) · model alone 91.64 % (252 / 275)
+
+owner kanal — 279 words with a written ending
+   ending, all words        engine first 88.17 % (246 / 279) · engine + ranking 93.91 % (262 / 279) · right or offered 98.57 % (275 / 279) · model alone 92.83 % (259 / 279)
+     tier certain      58      engine first 100.00 % (58 / 58) · engine + ranking 100.00 % (58 / 58) · offered 100.00 % (58 / 58) · model alone 94.83 % (55 / 58)
+     tier likely      134      engine first 99.25 % (133 / 134) · engine + ranking 100.00 % (134 / 134) · offered 100.00 % (134 / 134) · model alone 97.76 % (131 / 134)
+     tier open         87      engine first 63.22 % (55 / 87) · engine + ranking 80.46 % (70 / 87) · offered 95.40 % (83 / 87) · model alone 83.91 % (73 / 87)
+   ranking moved 26 words off the engine's first choice: wrong→right 20, right→wrong 4 (net +16; exact sign test p = 0.0015)
+   whole word (279 written whole)   engine first 82.80 % (231 / 279) · engine + ranking 88.53 % (247 / 279) · right or offered 93.91 % (262 / 279)
+   checker θ=0.70, tier all      engine wrong 33 of 279 · flags 34 · precision 73.53 % (25 / 34) · recall 75.76 % (25 / 33)
+   checker θ=0.70, tier likely   engine wrong 1 of 134 · flags 4 · precision 25.00 % (1 / 4) · recall 100.00 % (1 / 1)
+   checker θ=0.70, tier open     engine wrong 32 of 87 · flags 28 · precision 85.71 % (24 / 28) · recall 75.00 % (24 / 32)
+   checker θ=0.70, tier certain  engine wrong 0 of 58 · flags 2 · precision  0.00 % (0 / 2) · recall —
+   role (280 words with a gold role)   engine first 83.57 % (234 / 280) (silent 13) · engine + ranking 87.14 % (244 / 280) · right or offered 88.57 % (248 / 280) · model alone 93.57 % (262 / 280)
+

@@ -1,0 +1,71 @@
+{
+ "exporter": "torch.onnx.export (TorchScript exporter), opset 17",
+ "onnxruntime": "1.32.0",
+ "torch": "2.15.0+cpu",
+ "threads": 1,
+ "sentences": 300,
+ "load_1min_start": 3.2,
+ "words_per_sentence": 13.8,
+ "subtokens_per_sentence": 19.6,
+ "matmul_kept_float_in_head_variants": 10,
+ "matmul_in_graph": 98,
+ "variants": {
+  "float32": {
+   "file_MB": 434.3,
+   "gzip_MB": 404.1,
+   "ms_per_sentence_median": 58.6,
+   "ms_p90": 81.2,
+   "ending_same_as_torch_pct": 100.0,
+   "ending_accuracy": 94.47,
+   "seconds_to_make": 0.9,
+   "load_1min": 3.8
+  },
+  "fp16w": {
+   "file_MB": 217.6,
+   "gzip_MB": 201.2,
+   "ms_per_sentence_median": 58.7,
+   "ms_p90": 81.5,
+   "ending_same_as_torch_pct": 100.0,
+   "ending_accuracy": 94.47,
+   "seconds_to_make": 2.3,
+   "load_1min": 3.9
+  },
+  "int8": {
+   "file_MB": 109.4,
+   "gzip_MB": 70.2,
+   "ms_per_sentence_median": 14.1,
+   "ms_p90": 20.2,
+   "ending_same_as_torch_pct": 97.32,
+   "ending_accuracy": 93.67,
+   "seconds_to_make": 3.1,
+   "load_1min": 4.3,
+   "dev_rows_predicted": 4172,
+   "dev_predict_seconds": 63.7
+  },
+  "int8pc": {
+   "file_MB": 109.8,
+   "gzip_MB": 93.4,
+   "ms_per_sentence_median": 14.7,
+   "ms_p90": 21.1,
+   "ending_same_as_torch_pct": 99.47,
+   "ending_accuracy": 94.4,
+   "seconds_to_make": 10.1,
+   "load_1min": 4.6,
+   "dev_rows_predicted": 4172,
+   "dev_predict_seconds": 67.2
+  },
+  "int8pchead": {
+   "file_MB": 131.0,
+   "gzip_MB": 113.4,
+   "ms_per_sentence_median": 20.3,
+   "ms_p90": 28.5,
+   "ending_same_as_torch_pct": 99.42,
+   "ending_accuracy": 94.37,
+   "seconds_to_make": 10.2,
+   "load_1min": 3.1
+  }
+ },
+ "words": 4142,
+ "words_with_gold": 3997,
+ "torch_ending_accuracy": 94.47
+}

@@ -1,0 +1,153 @@
+{
+ "id": "anwa-ma",
+ "title": {
+  "ar": "أَنْوَاعُ «مَا» — الْوُجُوهُ الِاثْنَا عَشَرَ",
+  "en": "The kinds of ma — its twelve readings",
+  "tr": "«Mâ»nın çeşitleri — on iki vecih"
+ },
+ "level": 4,
+ "group": "nahw",
+ "review": "pending-scholarly-review",
+ "classicalSources": [
+  "قواعد الإعراب (ابن هشام)",
+  "مغني اللبيب (ابن هشام)",
+  "الكافية (ابن الحاجب)",
+  "الإعراب عن قواعد الإعراب (ابن هشام) — الباب الثالث"
+ ],
+ "statement": [
+  {
+   "id": "qawaid_al_irab:Q415",
+   "ar": "فإنها على ضربين: اسمية، وأوجهها سبعة: معرفة تامة …",
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "141",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:415",
+   "en": "It is of two sorts. As a noun it has seven ways: a complete definite …",
+   "tr": "O iki çeşittir: isim olanın yedi vechi vardır: tam marife …"
+  },
+  {
+   "id": "qawaid_al_irab:Q439",
+   "ar": "وتأتي حرفيةً، وأوجهها خمسة: …",
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "146",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:439",
+   "en": "It also comes as a particle, and then it has five ways: …",
+   "tr": "Harf olarak da gelir; o zaman beş vechi vardır: …"
+  }
+ ],
+ "question": {
+  "tr": [
+   "Sonrasında fiil mi var? Nefiy, şart, mevsûle yahut masdariyye olabilir. Fiilden sonra مَا'ya dönen bir zamir varsa mevsûledir.",
+   "«O şey ki» diye çevrilebiliyor mu? Mevsûldür.",
+   "Bir âmilin üstüne mi binmiş? Kâffedir."
+  ],
+  "en": [
+   "Does a verb follow? It can be negation, the conditional, the relative or the masdar-maker. If a pronoun after the verb goes back to مَا, it is the relative.",
+   "Can you read it «that which»? Then it is the relative.",
+   "Does it ride a governor? Then it is the restraining ma."
+  ]
+ },
+ "plain": {
+  "en": "The little word مَا can mean «what», «that which», «not», and more.",
+  "tr": "Küçük مَا kelimesi «ne», «… olan şey», «değil» ve daha başka anlamlara gelebilir."
+ },
+ "explanation": {
+  "en": "One spelling, twelve jobs. Seven times a NOUN, five times a PARTICLE — and only the neighbours tell you which.\n\nIbn Hisham gives مَا its own chapter because nothing else in the language carries so many jobs on one spelling. As a NOUN it is: (1) the relative مَا الْمَوْصُولَة — «that which», which the book calls the incomplete definite; (2) the conditional مَا الشَّرْطِيَّة, putting two verbs in jazm (مَا تَفْعَلْ مِنْ خَيْرٍ يَعْلَمْهُ اللهُ); (3) the interrogative مَا الِاسْتِفْهَامِيَّة (مَا هٰذَا؟); (4) the complete definite, «the thing»; (5) the described indefinite مَا النَّكِرَة الْمَوْصُوفَة (مَرَرْتُ بِمَا مُعْجِبٍ لَكَ); (6) the bare indefinite مَا النَّكِرَة التَّامَّة, «a thing», which needs no description after it (نِعِمَّا, where some read the complete definite) — here belongs the ma of wonder مَا التَّعَجُّبِيَّة, which needs أَفْعَلَ after it and a mansub noun after that (مَا أَحْسَنَ زَيْدًا!); and (7) the indefinite ma that itself describes the indefinite noun before it. As a PARTICLE: (8) the negation مَا النَّافِيَة, and with it the Hijazi مَا الْحِجَازِيَّة, which works like لَيْسَ — raf' on its noun, NASB on its khabar (مَا هٰذَا بَشَرًا); (9) the masdar-maker مَا الْمَصْدَرِيَّة (عَجِبْتُ مِمَّا صَنَعْتَ = مِنْ صُنْعِكَ); (10) the same with a time sense, مَا الْمَصْدَرِيَّة الظَّرْفِيَّة (مَا دُمْتُ حَيًّا = مُدَّةَ دَوَامِي); (11) the restraining مَا الْكَافَّة, which disarms the governor it sits on — إِنَّمَا, رُبَّمَا, قَلَّمَا — and (12) the plain extra مَا الزَّائِدَة. The Atölye's sentence analyzer applies these signals live: it names the reading AND the neighbour that proposed it, and offers the runners-up when the signal is weak.",
+  "tr": "Tek yazılış, on iki görev. Yedisinde İSİM, beşinde HARF — hangisi olduğunu ancak komşuları söyler.\n\nİbn Hişâm «mâ»ya müstakil bir bâb ayırır; çünkü dilde tek yazılışla bu kadar görev taşıyan başka kelime yoktur. İSİM olarak: (1) mevsûle mâ — «o şey ki»; kitap buna nâkısa ma'rife der; (2) şart mâsı, iki fiili cezmeder (مَا تَفْعَلْ مِنْ خَيْرٍ يَعْلَمْهُ اللهُ); (3) istifham mâsı (مَا هٰذَا؟); (4) tâmme ma'rife mâ — «o şey»; (5) mevsûfe nekre mâ (مَرَرْتُ بِمَا مُعْجِبٍ لَكَ); (6) tâmme nekre mâ — «bir şey», ardından sıfat istemez (نِعِمَّا; bazıları burada tâmme ma'rife okur); taaccüb mâsı da buradadır, ardından أَفْعَلَ, ondan sonra mansûb isim ister (مَا أَحْسَنَ زَيْدًا!); (7) kendisi, önündeki nekre isme sıfat olan nekre mâ. HARF olarak: (8) nefiy mâsı; hicâzî olanı da buradadır ve leyse gibi amel eder, ismini ref haberini NASB eder (مَا هٰذَا بَشَرًا); (9) masdariyye mâ (عَجِبْتُ مِمَّا صَنَعْتَ = مِنْ صُنْعِكَ); (10) zarfiyye masdariyye (مَا دُمْتُ حَيًّا = مُدَّةَ دَوَامِي); (11) kâffe mâ — üzerine bindiği âmilin amelini keser: إِنَّمَا، رُبَّمَا، قَلَّمَا — ve (12) zâid mâ. Atölye'deki cümle çözücü bu işaretleri canlı uygular: hem vechi hem onu öneren komşuyu söyler, işaret zayıfsa diğer ihtimalleri de sıralar."
+ },
+ "examples": [
+  {
+   "ar": "قَالَ الْأَسَدُ مَا هَذَا الصَّوْتُ",
+   "en": "The lion said: What is this voice? — مَا asks: «what?».",
+   "tr": "Aslan dedi ki: Bu ses nedir? — مَا sorar: «ne?».",
+   "sourceStory": "kalila-01-al-sawt",
+   "chapter": 1,
+   "sentence": "s7"
+  },
+  {
+   "ar": "مَا وَجَدَ فِيهِ شَيْئًا",
+   "en": "He found nothing in it. — مَا says «not»: وَجَدَ «he found», مَا وَجَدَ «he did not find».",
+   "tr": "İçinde hiçbir şey bulamadı. — مَا «-medi» der: وَجَدَ «buldu», مَا وَجَدَ «bulmadı».",
+   "sourceStory": "kalila-02-al-tabl",
+   "chapter": 1,
+   "sentence": "s8"
+  },
+  {
+   "ar": "فَقَالَ عُمَرُ وَأَيْنَ مَا أَتَيْتَ بِهِ لِبَيْتِ الْمَالِ",
+   "en": "ʿUmar said: And where is what you brought for the treasury? — مَا stands for a thing: «that which you brought».",
+   "tr": "Ömer dedi ki: Peki beytülmâl için getirdiğin nerede? — مَا bir şeyin yerini tutar: «getirdiğin şey».",
+   "sourceStory": "suwar-ma-bika-ya-umayr",
+   "chapter": 2,
+   "sentence": "s15"
+  },
+  {
+   "ar": "مَا أَحْسَنَ زَيْدًا!",
+   "en": "How good Zayd is! — for wonder, مَا comes before a word shaped أَفْعَلَ, and the noun after it ends in «-a» (mansub).",
+   "tr": "Zeyd ne kadar iyi! — şaşma için مَا, أَفْعَلَ vezninde bir kelimenin önüne gelir; ondan sonraki isim «-e» ile biter (mansûb)."
+  },
+  {
+   "ar": "مَا هٰذَا بَشَرًا.",
+   "en": "This is no human being. (12:31) — in the speech of the Hijaz مَا works like لَيْسَ: its khabar بَشَرًا is mansub.",
+   "tr": "Bu bir beşer değildir. (12:31) — Hicazlıların dilinde مَا, لَيْسَ gibi amel eder: haberi بَشَرًا mansûbdur."
+  },
+  {
+    "ar": "فَقَالُوا إِنَّمَا أَنْتَ مِنَ الْمُسَحَّرِينَ",
+    "en": "So they said: «You are only one of the bewitched» (26:153). — the مَا joined to إِنَّ: together they mean «only», and إِنَّ no longer changes what follows.",
+    "tr": "Dediler: «Sen ancak büyülenmişlerdensin» (26:153). — إِنَّ'ye bitişen مَا: birlikte «ancak» demektir ve إِنَّ artık kendinden sonrakini değiştirmez.",
+    "sourceStory": "qisas-al-nabiyyin-2",
+    "chapter": 35,
+    "sentence": "s9"
+  },
+  {
+   "ar": "فَبِمَا رَحْمَةٍ مِنَ اللهِ لِنْتَ لَهُمْ.",
+   "en": "It is by a mercy from Allah that you were gentle with them. (3:159) — رَحْمَةٍ is majrur by بِ; the مَا between them changes no ending.",
+   "tr": "Allah'tan bir rahmet sayesinde onlara yumuşak davrandın. (3:159) — رَحْمَةٍ kelimesini بِ mecrûr yapar; aradaki مَا hiçbir sonu değiştirmez."
+  },
+  {
+   "ar": "عَمَّ يَتَسَاءَلُونَ؟",
+   "en": "What do they ask one another about? (78:1) — The alif of ما is elided after the jarr letter — a contraction that happens ONLY when the ma is interrogative.",
+   "tr": "Birbirlerine neyi soruyorlar? (78:1) — Cer harfinden sonra مَا'nın elifi düşmüştür — bu hazif YALNIZ mâ istifhâmiyye olduğunda olur."
+  },
+  {
+   "ar": "نعم ما صنعتَ",
+   "en": "How good is what you did! — «mā» as a noun after «niʿma»: a complete indefinite, or a described one (the matn: two views).",
+   "tr": "Yaptığın ne güzel! — «Niʿme»den sonra isim olan «mâ»: tam nekre ya da mevsûf nekre (metin: iki görüş).",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:435 (Qawāʿid al-Iʿrāb bāb 3)"
+  },
+  {
+   "ar": "أنشدك الله لما فعلت",
+   "en": "«lammā» meaning «illā» (except): «I ask you by God only that you do it». It is a particle of its own, not one of the twelve kinds of «mā».",
+   "tr": "«İllâ» mânâsında «lemmâ»: «Allah aşkına, yalnız şunu yapmanı isterim». Kendi başına bir harftir, «mâ»nın on iki vechinden biri değildir.",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:201 (Qawāʿid al-Iʿrāb bāb 3)"
+  }
+ ],
+ "commonMistakes": [
+  {
+   "wrong": "مَا هٰذَا بَشَرٌ",
+   "right": "مَا هٰذَا بَشَرًا",
+   "why": {
+    "en": "If the ma is the Hijazi one, it governs: its khabar takes nasb. Leaving the khabar in raf' is the Tamimi dialect's reading, in which ma governs nothing — a different choice, not a free one.",
+    "tr": "Mâ hicâzî ise amel eder: haberi mansub olur. Haberi merfû bırakmak Temîm lehçesinin okuyuşudur; orada mâ amel etmez — bu başka bir tercihtir, serbestlik değil."
+   }
+  },
+  {
+   "wrong": "إِنَّمَا الْأَعْمَالَ بِالنِّيَّاتِ",
+   "right": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+   "why": {
+    "en": "The kaffa ma has already disarmed إِنَّ; there is no governor left to put الأعمال in nasb.",
+    "tr": "Kâffe mâ إِنَّ'nin amelini çoktan kesmiştir; الأعمال'i nasbedecek âmil kalmamıştır."
+   }
+  }
+ ],
+ "relatedNotes": [
+  "ma-la-mushabbaha",
+  "ma-nafiya",
+  "innama-kaffa",
+  "an-masdariyya",
+  "ism-mawsul",
+  "fil-al-taajjub-fil-kafiya",
+  "huruf-al-ziyada-fil-kafiya"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
+}

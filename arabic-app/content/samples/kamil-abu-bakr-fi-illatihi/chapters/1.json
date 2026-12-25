@@ -1,0 +1,1341 @@
+{
+ "chapter": 1,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "Abū al-ʿAbbās said: Among the wise reports and the finest refinements that are handed down is what we were told of ʿAbd al-Raḥmān ibn ʿAwf — namely that he said:",
+    "tr": "Ebü'l-Abbas dedi ki: Rivayet edilen hikmetli haberlerden ve seçkin edeplerden biri, Abdurrahman b. Avf'tan bize anlatılandır; o şöyle demiştir:"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "A past verb built on fatḥa; its doer follows.",
+      "tr": "Fetha üzere mebnî mâzî; fâili sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَبُو",
+      "smart": "أَبُو",
+      "bare": "أبو"
+     },
+     "lex": "ab",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مُضَافٌ.",
+      "en": "The doer (fāʿil), in raf' by the waw (one of the five nouns), annexed.",
+      "tr": "Fâil, merfû (vâv ile; beş isimden), muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْعَبَّاسِ",
+      "smart": "الْعَبَّاسِ",
+      "bare": "العباس"
+     },
+     "lex": "abbas-mubarrad",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ — وَأَبُو الْعَبَّاسِ كُنْيَةُ الْمُبَرِّدِ صَاحِبِ الْكِتَابِ.",
+      "en": "The second term of the iḍāfa, in jarr — Abū al-ʿAbbās is the kunya of al-Mubarrad, the author.",
+      "tr": "Muzâfun ileyh, mecrûr — Ebü'l-Abbas kitabın sahibi Müberred'in künyesi."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "وَمِمَّا",
+      "smart": "وَمِمَّا",
+      "bare": "ومما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "huruf-jarr",
+      "ism-mawsul"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمِنْ حَرْفُ جَرٍّ لِلتَّبْعِيضِ، وَمَا اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ، وَأُدْغِمَتِ النُّونُ فِي الْمِيمِ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
+      "en": "The waw resumes; مِنْ «(some) of», a jarr letter, with مَا «what», a relative built on sukūn in the seat of jarr (the nūn merged into the mīm) — the phrase hangs on an omitted, fronted khabar.",
+      "tr": "Vâv isti'nâf içindir; «min» teb'îz için cer harfi; «mâ» sükûn üzere mebnî ism-i mevsûl, mahallen mecrûr (nûn mîme idgâm edildi) — câr-mecrûr öne alınmış mahzûf habere müteallik."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مِ",
+       "lex": "min",
+       "pos": "prep"
+      },
+      {
+       "form": "مَّا",
+       "lex": "ma-mawsula",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يُؤْثَرُ",
+      "smart": "يُؤْثَرُ",
+      "bare": "يؤثر"
+     },
+     "lex": "athara-relate",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs",
+      "al-majhul-fil-kafiya"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَنَائِبُ الْفَاعِلِ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَا» — أَثَرَ الْحَدِيثَ: نَقَلَهُ وَرَوَاهُ — وَالْجُمْلَةُ صِلَةٌ لَا مَحَلَّ لَهَا.",
+      "en": "A present verb in the passive, in raf' (nothing puts it in nasb or jazm), by the ḍamma; its deputy doer is the hidden «he» («what») — أَثَرَ الْحَدِيثَ: to hand down a report; the clause is the ṣila, with no seat.",
+      "tr": "Meçhul muzâri, nâsıb ve câzimden uzak olduğu için damme ile merfû; nâib-i fâili gizli «hüve» («mâ») — «esera'l-hadîse»: haberi nakletmek; cümle sıla, mahalli yok."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِنْ",
+      "smart": "مِنْ",
+      "bare": "من"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ لِبَيَانِ الْجِنْسِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ حَالٍ مِنَ الضَّمِيرِ فِي «يُؤْثَرُ».",
+      "en": "A jarr letter making plain the kind; the phrase hangs on an omitted ḥāl of the pronoun in «is handed down».",
+      "tr": "Cer harfi cinsi beyan için; câr-mecrûr «yu'seru»daki zamirden mahzûf hâle müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَكِيمِ",
+      "smart": "حَكِيمِ",
+      "bare": "حكيم"
+     },
+     "lex": "hakim",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ — مِنْ إِضَافَةِ الصِّفَةِ إِلَى الْمَوْصُوفِ: الْأَخْبَارُ الْحَكِيمَةُ.",
+      "en": "A noun, in jarr, annexed — an adjective annexed to what it describes: «the wise reports».",
+      "tr": "İsim, mecrûr, muzâf — sıfatın mevsûfuna izâfeti: hikmetli haberler."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْأَخْبَارِ",
+      "smart": "الْأَخْبَارِ",
+      "bare": "الأخبار"
+     },
+     "lex": "khabar",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ — جَمْعُ خَبَرٍ.",
+      "en": "The second term of the iḍāfa, in jarr — plural of خَبَر.",
+      "tr": "Muzâfun ileyh, mecrûr — haber'in çoğulu."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَبَارِعِ",
+      "smart": "وَبَارِعِ",
+      "bare": "وبارع"
+     },
+     "lex": "bari-excellent",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَبَارِعِ مَعْطُوفٌ لِـ«حَكِيمِ» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "The waw conjoins; conjoined to the word before to «wise», in jarr, annexed.",
+      "tr": "«ve» + Ma'tûf («hakîm»), mecrûr, muzâf."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "بَارِعِ",
+       "lex": "bari-excellent",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْآدَابِ",
+      "smart": "الْآدَابِ",
+      "bare": "الآداب"
+     },
+     "lex": "adab",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ — جَمْعُ أَدَبٍ.",
+      "en": "The second term of the iḍāfa, in jarr — plural of أَدَب.",
+      "tr": "Muzâfun ileyh, mecrûr — edeb'in çoğulu."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "ism-mawsul"
+     ],
+     "irab": {
+      "ar": "مَا اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ مُؤَخَّرٌ.",
+      "en": "«what» — a relative noun built on sukūn, in the seat of raf' as the mubtadaʾ placed after its khabar.",
+      "tr": "«mâ» sükûn üzere mebnî ism-i mevsûl, sonraya bırakılmış mübtedâ olarak mahallen merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "حُدِّثْنَا",
+      "smart": "حُدِّثْنَا",
+      "bare": "حدثنا"
+     },
+     "lex": "haddatha",
+     "pos": "verb",
+     "grammar": [
+      "form-ii-verbs",
+      "al-majhul-fil-kafiya"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِـ«نَا»، وَنَا ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلٍ — وَالْجُمْلَةُ صِلَةٌ لَا مَحَلَّ لَهَا.",
+      "en": "A past verb in the passive, built on sukūn because «nā» is attached; «nā» («we») is its deputy doer, in the seat of raf'; the clause is the ṣila, with no seat.",
+      "tr": "Meçhul mâzî, «nâ» bitiştiği için sükûn üzere mebnî; «nâ» (biz) nâib-i fâil, mahallen merfû; cümle sıla, mahalli yok."
+     },
+     "segments": [
+      {
+       "form": "حُدِّثْ",
+       "lex": "haddatha",
+       "pos": "verb"
+      },
+      {
+       "form": "نَا",
+       "lex": "pron-1p",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِهِ",
+      "smart": "بِهِ",
+      "bare": "به"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى «مَا»، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«حُدِّثْنَا».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr («what» (the returning pronoun)); the phrase hangs on «we were told».",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr («mâ» (âid)); câr-mecrûr «huddisnâ»ya müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "عَنْ",
+      "smart": "عَنْ",
+      "bare": "عن"
+     },
+     "lex": "an",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«حُدِّثْنَا».",
+      "en": "A jarr letter; the phrase hangs on «we were told».",
+      "tr": "Cer harfi; câr-mecrûr «huddisnâ»ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَبْدِ",
+      "smart": "عَبْدِ",
+      "bare": "عبد"
+     },
+     "lex": "abd",
+     "pos": "propn",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "A noun, in jarr, annexed.",
+      "tr": "İsim, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الرَّحْمَنِ",
+      "smart": "الرَّحْمَنِ",
+      "bare": "الرحمن"
+     },
+     "lex": "rahman",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "بْنِ",
+      "smart": "بْنِ",
+      "bare": "بن"
+     },
+     "lex": "ibn-bn",
+     "pos": "noun",
+     "grammar": [
+      "naat-sifa",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "نَعْتٌ لِـ«عَبْدِ الرَّحْمَنِ» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ — وَحُذِفَتْ أَلِفُهُ خَطًّا لِوُقُوعِهِ بَيْنَ عَلَمَيْنِ.",
+      "en": "An adjective (naʿt) of «ʿAbd al-Raḥmān», in jarr and annexed — its alif is dropped in writing because it stands between two names.",
+      "tr": "«Abdurrahman» isminin na'tı, mecrûr, muzâf — iki alem arasında geldiği için elifi yazıda düşer."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَوْفٍ",
+      "smart": "عَوْفٍ",
+      "bare": "عوف"
+     },
+     "lex": "awf",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَهُوَ",
+      "smart": "وَهُوَ",
+      "bare": "وهو"
+     },
+     "lex": "huwa",
+     "pos": "pron",
+     "grammar": [
+      "mubtada-khabar",
+      "al-mabni-wal-mudmar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَهُوَ الْوَاوُ اسْتِئْنَافِيَّةٌ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى الْخَبَرِ الْمُحَدَّثِ بِهِ.",
+      "en": "The waw conjoins; the waw resumes; «it» (the report) — a detached pronoun in the seat of raf' as the mubtadaʾ.",
+      "tr": "«ve» + Vâv isti'nâf içindir; «o» (haber) — munfasıl zamir, mübtedâ olarak mahallen merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَنَّهُ",
+      "smart": "أَنَّهُ",
+      "bare": "أنه"
+     },
+     "lex": "anna",
+     "pos": "part",
+     "grammar": [
+      "inna-wa-akhawatuha",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "أَنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ اسْمُهُ، يَعُودُ عَلَى عَبْدِ الرَّحْمَنِ — وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ رَفْعٍ خَبَرُ «هُوَ».",
+      "en": "أَنَّ «that» with «he» (ʿAbd al-Raḥmān) as its noun — the masdar it makes is the khabar of «it».",
+      "tr": "«Enne» ve ismi olan zamir (Abdurrahman) — te'vil edilen masdar «hüve»nin haberi, mahallen merfû."
+     },
+     "segments": [
+      {
+       "form": "أَنَّ",
+       "lex": "anna",
+       "pos": "part"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى عَبْدِ الرَّحْمَنِ بْنِ عَوْفٍ — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ «أَنَّ»، وَمَا بَعْدَهَا مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (ʿAbd al-Raḥmān ibn ʿAwf); the clause is the predicate of anna; what follows is what is said.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (Abdurrahman b. Avf); cümle enne'nin haberi; sonrası mekūlü'l-kavl."
+     },
+     "punctAfter": ":"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "I went in one day to Abū Bakr al-Ṣiddīq — God's mercy be upon him — in the illness of which he died,",
+    "tr": "Bir gün Ebû Bekir es-Sıddîk'ın —Allah'ın rahmeti onun üzerine olsun— vefat ettiği hastalığında yanına girdim;"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "دَخَلْتُ",
+      "smart": "دَخَلْتُ",
+      "bare": "دخلت"
+     },
+     "lex": "dakhala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِتَاءِ الْفَاعِلِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.",
+      "en": "A past verb built on sukūn because the doer's ta is attached; the ta («I») is its doer, in the seat of raf'.",
+      "tr": "Fâil tâsı bitiştiği için sükûn üzere mebnî mâzî; tâ (ben) fâildir, mahallen merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَوْمًا",
+      "smart": "يَوْمًا",
+      "bare": "يوما"
+     },
+     "lex": "yawm",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ — ظَرْفُ زَمَانٍ مُتَعَلِّقٌ بِـ«دَخَلْتُ».",
+      "en": "An adverbial (ẓarf), in nasb — an adverb of time hanging on «went in».",
+      "tr": "Zarf, mansûb — «dahaltu»ya müteallik zaman zarfı."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«دَخَلْتُ».",
+      "en": "A jarr letter; the phrase hangs on «went in».",
+      "tr": "Cer harfi; câr-mecrûr «dahaltu»ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَبِي",
+      "smart": "أَبِي",
+      "bare": "أبي"
+     },
+     "lex": "ab",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَجْرُورٌ بِالْيَاءِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مُضَافٌ.",
+      "en": "A noun, in jarr by the ya (one of the five nouns), annexed.",
+      "tr": "İsim, mecrûr (yâ ile; beş isimden), muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَكْرٍ",
+      "smart": "بَكْرٍ",
+      "bare": "بكر"
+     },
+     "lex": "bakr",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "الصِّدِّيقِ",
+      "smart": "الصِّدِّيقِ",
+      "bare": "الصديق"
+     },
+     "lex": "siddiq",
+     "pos": "propn",
+     "grammar": [
+      "naat-sifa"
+     ],
+     "irab": {
+      "ar": "نَعْتٌ لِـ«أَبِي بَكْرٍ» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "An adjective (naʿt) «Abū Bakr», in jarr.",
+      "tr": "Na't («Ebû Bekir»), mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "رَحْمَةُ",
+      "smart": "رَحْمَةُ",
+      "bare": "رحمة"
+     },
+     "lex": "rahma",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ — وَالْجُمْلَةُ دُعَائِيَّةٌ مُعْتَرِضَةٌ لَا مَحَلَّ لَهَا.",
+      "en": "The mubtadaʾ, in raf', annexed — a prayer set in between, with no seat.",
+      "tr": "Mübtedâ, merfû, muzâf — araya giren dua cümlesi, mahalli yok."
+     }
+    },
+    {
+     "surface": {
+      "full": "اللهِ",
+      "smart": "اللهِ",
+      "bare": "الله"
+     },
+     "lex": "allah",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "لَفْظُ الْجَلَالَةِ مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The name of God, the second term of the iḍāfa, in jarr.",
+      "tr": "Lafza-i celâl, muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَيْهِ",
+      "smart": "عَلَيْهِ",
+      "bare": "عليه"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى أَبِي بَكْرٍ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرٍ.",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (Abū Bakr); the phrase hangs on an omitted khabar.",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (Ebû Bekir); câr-mecrûr mahzûf habere müteallik."
+     },
+     "segments": [
+      {
+       "form": "عَلَيْ",
+       "lex": "ala",
+       "pos": "prep"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«دَخَلْتُ».",
+      "en": "A jarr letter; the phrase hangs on «went in».",
+      "tr": "Cer harfi; câr-mecrûr «dahaltu»ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "عِلَّتِهِ",
+      "smart": "عِلَّتِهِ",
+      "bare": "علته"
+     },
+     "lex": "illa-sickness",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى أَبِي بَكْرٍ.",
+      "en": "A noun, in jarr, annexed; the attached pronoun is in the seat of jarr, the second term (Abū Bakr).",
+      "tr": "İsim, mecrûr, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (Ebû Bekir)."
+     },
+     "segments": [
+      {
+       "form": "عِلَّتِ",
+       "lex": "illa-sickness",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الَّتِي",
+      "smart": "الَّتِي",
+      "bare": "التي"
+     },
+     "lex": "allati",
+     "pos": "pron",
+     "grammar": [
+      "ism-mawsul",
+      "naat-sifa"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ نَعْتٌ لِـ«عِلَّتِهِ».",
+      "en": "«in which» — a relative noun built on sukūn, in the seat of jarr as an adjective of «his illness».",
+      "tr": "«ki o» — sükûn üzere mebnî ism-i mevsûl, «illetihî»nin na'tı olarak mahallen mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَاتَ",
+      "smart": "مَاتَ",
+      "bare": "مات"
+     },
+     "lex": "mata-die",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى أَبِي بَكْرٍ — وَالْجُمْلَةُ صِلَةٌ لَا مَحَلَّ لَهَا.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (Abū Bakr); the clause is the ṣila, with no seat.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (Ebû Bekir); cümle sıla, mahalli yok."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِيهَا",
+      "smart": "فِيهَا",
+      "bare": "فيها"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَهَا ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى الْعِلَّةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«مَاتَ».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (the illness); the phrase hangs on «died».",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (hastalık); câr-mecrûr «mâte»ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "فِي",
+       "lex": "fi",
+       "pos": "prep"
+      },
+      {
+       "form": "هَا",
+       "lex": "pron-3fs",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "and I said to him: I see you are recovering, O caliph of God's Messenger.",
+    "tr": "ona dedim ki: Seni iyileşmiş görüyorum, ey Resûlullah'ın halifesi."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَقُلْتُ",
+      "smart": "فَقُلْتُ",
+      "bare": "فقلت"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَقُلْتُ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِتَاءِ الْفَاعِلِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "The fa conjoins; a past verb built on sukūn because the doer's ta is attached; the ta («I») is its doer, in the seat of raf'; what follows is what is said, in the seat of nasb.",
+      "tr": "«bunun üzerine» + Fâil tâsı bitiştiği için sükûn üzere mebnî mâzî; tâ (ben) fâildir, mahallen merfû; sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "قُلْتُ",
+       "lex": "qala",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَهُ",
+      "smart": "لَهُ",
+      "bare": "له"
+     },
+     "lex": "li",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى أَبِي بَكْرٍ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«قُلْتُ».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (Abū Bakr); the phrase hangs on «said».",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (Ebû Bekir); câr-mecrûr «kultu»ya müteallik."
+     },
+     "segments": [
+      {
+       "form": "لَ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "أَرَاكَ",
+      "smart": "أَرَاكَ",
+      "bare": "أراك"
+     },
+     "lex": "raa",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs",
+      "naqis-verbs",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى أَبِي بَكْرٍ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: أَنَا، يَعُودُ عَلَى عَبْدِ الرَّحْمَنِ بْنِ عَوْفٍ.",
+      "en": "A present verb in raf', the ḍamma estimated on the alif; the attached pronoun is in the seat of nasb, the object (Abū Bakr); its doer is the hidden «I» (ʿAbd al-Raḥmān ibn ʿAwf).",
+      "tr": "Merfû muzâri; damme elif üzerinde takdîrî; bitişik zamir mahallen mansûb mef'ûlün bih (Ebû Bekir); fâili gizli «ene» (Abdurrahman b. Avf)."
+     },
+     "segments": [
+      {
+       "form": "أَرَا",
+       "lex": "raa",
+       "pos": "verb"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بَارِئًا",
+      "smart": "بَارِئًا",
+      "bare": "بارئا"
+     },
+     "lex": "bari-healed",
+     "pos": "noun",
+     "grammar": [
+      "hal"
+     ],
+     "irab": {
+      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ مِنَ الْكَافِ — اسْمُ فَاعِلٍ مِنْ «بَرِئَ / بَرَأَ مِنَ الْمَرَضِ» (أَوْ مَفْعُولٌ بِهِ ثَانٍ إِنْ جُعِلَتْ «أَرَى» قَلْبِيَّةً).",
+      "en": "A ḥāl (state), in nasb of «you» — the active participle of بَرِئَ «to recover» (or the second object if «see» is taken as «think»).",
+      "tr": "Hâl, mansûb («seni»den) — «beria»nın ism-i fâili (ya da «erâ» kalbî sayılırsa ikinci mef'ûl)."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَا",
+      "smart": "يَا",
+      "bare": "يا"
+     },
+     "lex": "ya-nida",
+     "pos": "part",
+     "grammar": [
+      "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "يَا, the particle of calling.",
+      "tr": "«Yâ» nidâ harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "خَلِيفَةَ",
+      "smart": "خَلِيفَةَ",
+      "bare": "خليفة"
+     },
+     "lex": "khalifa",
+     "pos": "noun",
+     "grammar": [
+      "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+     ],
+     "irab": {
+      "ar": "مُنَادًى مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ — مُنَادًى مُضَافٌ.",
+      "en": "Called (munādā), in nasb, annexed — a called noun that is annexed.",
+      "tr": "Münâdâ, mansûb, muzâf — muzâf münâdâ."
+     }
+    },
+    {
+     "surface": {
+      "full": "رَسُولِ",
+      "smart": "رَسُولِ",
+      "bare": "رسول"
+     },
+     "lex": "rasul",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "The second term of the iḍāfa, in jarr, annexed.",
+      "tr": "Muzâfun ileyh, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "اللهِ",
+      "smart": "اللهِ",
+      "bare": "الله"
+     },
+     "lex": "allah",
+     "pos": "propn",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "لَفْظُ الْجَلَالَةِ مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The name of God, the second term of the iḍāfa, in jarr.",
+      "tr": "Lafza-i celâl, muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "translation": {
+    "en": "He said: Yet for all that I am in grievous pain,",
+    "tr": "Dedi ki: Bununla birlikte ağrım çok şiddetli;"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَقَالَ",
+      "smart": "فَقَالَ",
+      "bare": "فقال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَقَالَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى أَبِي بَكْرٍ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "The fa conjoins; a past verb built on fatḥa; its doer is the hidden «he» (Abū Bakr); what follows is what is said, in the seat of nasb.",
+      "tr": "«bunun üzerine» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (Ebû Bekir); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "قَالَ",
+       "lex": "qala",
+       "pos": "verb"
+      }
+     ],
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "أَمَا",
+      "smart": "أَمَا",
+      "bare": "أما"
+     },
+     "lex": "ama-istiftah",
+     "pos": "part",
+     "irab": {
+      "ar": "حَرْفُ اسْتِفْتَاحٍ وَتَنْبِيهٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "أَمَا, a particle opening the speech and calling attention.",
+      "tr": "«emâ» — söze başlama ve dikkat çekme harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِنِّي",
+      "smart": "إِنِّي",
+      "bare": "إني"
+     },
+     "lex": "inna",
+     "pos": "part",
+     "grammar": [
+      "inna-wa-akhawatuha",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "إِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ اسْمُهَا.",
+      "en": "إِنَّ «truly» with «I» as its noun, in the seat of nasb.",
+      "tr": "«İnne» ve ismi olan «yâ» (ben), mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "إِنِّ",
+       "lex": "inna",
+       "pos": "part"
+      },
+      {
+       "form": "ي",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ بِمَعْنَى «مَعَ»، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ حَالٍ.",
+      "en": "A jarr letter meaning «with, despite»; the phrase hangs on an omitted ḥāl («despite that»).",
+      "tr": "Cer harfi «ile, rağmen» anlamında; câr-mecrûr mahzûf hâle («buna rağmen») müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "ذَلِكَ",
+      "smart": "ذَلِكَ",
+      "bare": "ذلك"
+     },
+     "lex": "dhalika",
+     "pos": "pron",
+     "grammar": [
+      "asma-al-ishara-wa-sighuha"
+     ],
+     "irab": {
+      "ar": "اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ بِـ«عَلَى».",
+      "en": "A demonstrative, built, in the seat of jarr after «على».",
+      "tr": "İşaret ismi, mebnî, «alâ» ile mahallen mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "لَشَدِيدُ",
+      "smart": "لَشَدِيدُ",
+      "bare": "لشديد"
+     },
+     "lex": "shadid",
+     "pos": "noun",
+     "grammar": [
+      "inna-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "اللَّامُ الْمُزَحْلَقَةُ لِلتَّوْكِيدِ، وَشَدِيدُ خَبَرُ إِنَّ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The emphatic lam (moved onto the predicate); the predicate of inna, in raf', annexed.",
+      "tr": "Haberin başına kaydırılmış te'kîd lâmı; İnne'nin haberi, merfû, muzâf."
+     },
+     "segments": [
+      {
+       "form": "لَ",
+       "lex": "la-ibtida",
+       "pos": "part"
+      },
+      {
+       "form": "شَدِيدُ",
+       "lex": "shadid",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْوَجَعِ",
+      "smart": "الْوَجَعِ",
+      "bare": "الوجع"
+     },
+     "lex": "waja",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "،"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "translation": {
+    "en": "and what I have met from you, O company of the Emigrants, is harder on me than my pain.",
+    "tr": "Sizden, ey Muhâcirler topluluğu, gördüklerim bana ağrımdan daha ağır geliyor."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَلَمَا",
+      "smart": "وَلَمَا",
+      "bare": "ولما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "ism-mawsul",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَاللَّامُ وَاقِعَةٌ فِي جَوَابِ الْقَسَمِ، وَمَا الْوَاوُ عَاطِفَةٌ، وَاللَّامُ لِلِابْتِدَاءِ، وَمَا اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.",
+      "en": "The waw conjoins; The lam answers the oath; the waw conjoins; the lām of the opening (emphasis); مَا «what», a relative built on sukūn, in the seat of raf' as the mubtadaʾ.",
+      "tr": "«ve» + Lâm kasemin cevabındadır; Vâv atıf; ibtidâ lâmı; «mâ» sükûn üzere mebnî ism-i mevsûl, mübtedâ olarak mahallen merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَ",
+       "lex": "la-ibtida",
+       "pos": "part"
+      },
+      {
+       "form": "مَا",
+       "lex": "ma-mawsula",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَقِيتُ",
+      "smart": "لَقِيتُ",
+      "bare": "لقيت"
+     },
+     "lex": "laqiya",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِتَاءِ الْفَاعِلِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ — وَالْجُمْلَةُ صِلَةٌ، وَالْعَائِدُ مَحْذُوفٌ: لَقِيتُهُ.",
+      "en": "A past verb built on sukūn because the doer's ta is attached; the ta («I») is its doer, in the seat of raf'; the clause is the ṣila; the returning pronoun is left out («met it»).",
+      "tr": "Fâil tâsı bitiştiği için sükûn üzere mebnî mâzî; tâ (ben) fâildir, mahallen merfû; cümle sıla, âid mahzûf («onu gördüm»)."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِنْكُمْ",
+      "smart": "مِنْكُمْ",
+      "bare": "منكم"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَكُمْ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى الْمُهَاجِرِينَ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«لَقِيتُ».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (the Emigrants); the phrase hangs on «met».",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (Muhâcirler); câr-mecrûr «lakîtu»ya müteallik."
+     },
+     "segments": [
+      {
+       "form": "مِنْ",
+       "lex": "min",
+       "pos": "prep"
+      },
+      {
+       "form": "كُمْ",
+       "lex": "pron-2mp",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَا",
+      "smart": "يَا",
+      "bare": "يا"
+     },
+     "lex": "ya-nida",
+     "pos": "part",
+     "grammar": [
+      "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "يَا, the particle of calling.",
+      "tr": "«Yâ» nidâ harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَعْشَرَ",
+      "smart": "مَعْشَرَ",
+      "bare": "معشر"
+     },
+     "lex": "mashar",
+     "pos": "noun",
+     "grammar": [
+      "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+     ],
+     "irab": {
+      "ar": "مُنَادًى مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ — مُنَادًى مُضَافٌ.",
+      "en": "Called (munādā), in nasb, annexed — a called noun that is annexed.",
+      "tr": "Münâdâ, mansûb, muzâf — muzâf münâdâ."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمُهَاجِرِينَ",
+      "smart": "الْمُهَاجِرِينَ",
+      "bare": "المهاجرين"
+     },
+     "lex": "muhajir",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْيَاءِ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ.",
+      "en": "The second term of the iḍāfa, in jarr by the ya (a sound masculine plural).",
+      "tr": "Muzâfun ileyh, mecrûr (yâ ile; cem-i müzekker sâlim)."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَشَدُّ",
+      "smart": "أَشَدُّ",
+      "bare": "أشد"
+     },
+     "lex": "ashadd",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar",
+      "ism-tafdil"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ — اسْمُ تَفْضِيلٍ مَمْنُوعٌ مِنَ الصَّرْفِ لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ.",
+      "en": "The khabar, in raf' — an elative, barred from tanwin (an adjective on a verb's pattern).",
+      "tr": "Haber, merfû — ism-i tafdîl, gayr-i munsarif (vasfiyet ve fiil vezni)."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَيَّ",
+      "smart": "عَلَيَّ",
+      "bare": "علي"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى أَبِي بَكْرٍ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«أَشَدُّ».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (Abū Bakr); the phrase hangs on «harder».",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (Ebû Bekir); câr-mecrûr «eşeddü»ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "عَلَ",
+       "lex": "ala",
+       "pos": "prep"
+      },
+      {
+       "form": "يَّ",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مِنْ",
+      "smart": "مِنْ",
+      "bare": "من"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«أَشَدُّ».",
+      "en": "A jarr letter; the phrase hangs on «harder».",
+      "tr": "Cer harfi; câr-mecrûr «eşeddü»ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَجَعِي",
+      "smart": "وَجَعِي",
+      "bare": "وجعي"
+     },
+     "lex": "waja",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ الْمُقَدَّرَةِ عَلَى مَا قَبْلَ يَاءِ الْمُتَكَلِّمِ، مُضَافٌ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "A noun, in jarr (the vowel estimated before the ya of the speaker), annexed; the attached pronoun is in the seat of jarr, the second term.",
+      "tr": "İsim, mecrûr (hareke mütekellim yâsından öncekinde takdîrî), muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh."
+     },
+     "segments": [
+      {
+       "form": "وَجَعِ",
+       "lex": "waja",
+       "pos": "noun"
+      },
+      {
+       "form": "ي",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

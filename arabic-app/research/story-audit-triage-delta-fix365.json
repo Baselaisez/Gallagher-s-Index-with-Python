@@ -1,0 +1,41 @@
+{
+ "tag": "fix365",
+ "wave": "v365-F",
+ "note": "The owner's fix list (v365-F). tools/grammar_audit.js on the whole shelf after the list, against the record list saved before it (scratch fix365/audit_before.json): 3 new records, all case, all judged E here — the engine is wrong by the books and the authored line right; none is the author's, no line changed. All three came from the IsmTagger refit (the sound-plural peel guard and the three diptote scales improve the tagger on unseen roots 91.5 → 91.7 % and the typed words أَمِينٌ، مَضْمُونٌ، فُنُونٌ، مَسَاجِدُ; the analyzer's verb-or-noun arbitration on three unknown cited verbs moved with it). Two older records left the list (tasrif-al-izzi 12:s4:22 «وَأَحَسْتُ» case, al-usul-al-munifa 24:s20:7 «مَنْزِلَةً» mansub).",
+ "corrected": [],
+ "records": [
+  {
+   "engine": "case",
+   "key": "al-kafiya:30:s1:5",
+   "pkg": "al-kafiya",
+   "ch": "30",
+   "sen": "s1",
+   "word": "كَخَرَجْتُ",
+   "verdict": "E",
+   "cluster": "fix365-tagger",
+   "why": "«كَخَرَجْتُ إِلَى السُّوقِ» is a cited example after the kāf of likening: the clause is maḥkiyya (the authored line: «الْجُمْلَةُ مَحْكِيَّةٌ فِي مَحَلِّ جَرٍّ»), and the speaker's tāʾ of «خَرَجْتُ» is built on the ḍamma. The engine's «كَخَرَجْتْ» (a sukūn on the doer's tāʾ) is wrong. It appeared when IsmTagger was refitted (v365-F: the sound-plural peel guard and three new scales) — the noun tagger's probability on this unknown word moved and the walk read a verb cell instead of the cited form."
+  },
+  {
+   "engine": "case",
+   "key": "marah-al-arwah:29:s6:11",
+   "pkg": "marah-al-arwah",
+   "ch": "29",
+   "sen": "s6",
+   "word": "يَضْرِبَانِّ",
+   "verdict": "E",
+   "cluster": "fix365-tagger",
+   "why": "«هَلْ يَضْرِبَانِّ»: the heavy nūn of emphasis after the dual's alif is built on the KASRA (the authored line: «نُونُ التَّوْكِيدِ حَرْفٌ مَبْنِيٌّ عَلَى الْكَسْرِ»; it is likened to the dual's nūn). The engine's «يَضْرِبَانَّ» (fatḥa, the nūn's vowel elsewhere) is wrong. It appeared with the v365-F IsmTagger refit (the arbitration of the two taggers on this word moved)."
+  },
+  {
+   "engine": "case",
+   "key": "muallaqat-zuhayr:9:s3:9",
+   "pkg": "muallaqat-zuhayr",
+   "ch": "9",
+   "sen": "s3",
+   "word": "يُسْتَغْنَ",
+   "verdict": "E",
+   "cluster": "fix365-tagger",
+   "why": "«وَمَنْ يَكُ ذَا فَضْلٍ فَيَبْخَلْ بِفَضْلِهِ عَلَى قَوْمِهِ يُسْتَغْنَ عَنْهُ»: يُسْتَغْنَ is the jawāb of the conditional «مَنْ», majzūm by the dropping of its final alif (أَصْلُهُ يُسْتَغْنَى; the fatḥa before it shows it) — as the authored line says. The engine's «يُسْتَغْنُ» (rafʿ) is wrong. It appeared with the v365-F IsmTagger refit (the noun tagger's three new scales moved this word's reading)."
+  }
+ ]
+}

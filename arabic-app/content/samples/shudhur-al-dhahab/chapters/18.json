@@ -1,0 +1,1082 @@
+{
+ "chapter": 18,
+ "sentences": [
+  {
+   "id": "s1",
+   "page": 172,
+   "translation": {
+    "en": "The third is the demonstrative: what points to a thing named and points at it, like «dhā» and «dhāni» for the masculine, «dhī», «tī», «tā» and «tāni» for the feminine, and «ulāʾi» for both.",
+    "tr": "Üçüncüsü işaret ismidir: bir müsemmâya ve ona işarete delâlet edendir; müzekkerde «zâ» ve «zâni», müennesde «zî», «tî», «tâ» ve «tâni», ikisinde de «ulâi» gibi."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "الثَّالِثُ",
+      "smart": "الثَّالِثُ",
+      "bare": "الثالث"
+     },
+     "lex": "thalith",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The mubtada (subject of the nominal sentence), in raf'; the sign is the damma.",
+      "tr": "Mübtedâ, merfû; alâmeti damme ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْإِشَارَةُ",
+      "smart": "الْإِشَارَةُ",
+      "bare": "الإشارة"
+     },
+     "lex": "ishara-dem",
+     "pos": "noun",
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The khabar, in rafʿ by the ḍamma.",
+      "tr": "Haber, damme ile merfû."
+     },
+     "punctAfter": "،",
+     "grammar": [
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَهُوَ",
+      "smart": "وَهُوَ",
+      "bare": "وهو"
+     },
+     "lex": "huwa",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَ«هُوَ» ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ (يَعُودُ عَلَى اسْمِ الْإِشَارَةِ).",
+      "en": "The wāw opens a new statement; «huwa» is a detached pronoun, built on fatḥa, in the seat of rafʿ as mubtadaʾ (it refers to the demonstrative).",
+      "tr": "Vâv isti'nâfiyye; «hüve» munfasıl zamir, fetha üzere mebnî, ref mahallinde mübtedâ (işaret ismine döner)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": ":",
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "irab": {
+      "ar": "اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ خَبَرُ الْمُبْتَدَإِ، وَصِلَتُهُ جُمْلَةُ «دَلَّ …» الْفِعْلِيَّةُ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ، وَالْعَائِدُ الضَّمِيرُ فِيهَا.",
+      "en": "A relative pronoun — built on sukūn, in the seat of rafʿ as the khabar; its relative clause is the verbal clause «dalla …», with no place in the iʿrāb; the returning pronoun stands inside it.",
+      "tr": "İsm-i mevsûl — sükûn üzere mebnî, ref mahallinde haber; sılası «delle …» fiil cümlesidir, i'râbdan mahalli yoktur; âid zamiri içindedir."
+     },
+     "grammar": [
+      "ism-mawsul",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "دَلَّ",
+      "smart": "دَلَّ",
+      "bare": "دل"
+     },
+     "lex": "dalla",
+     "pos": "verb",
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ.",
+      "en": "A past verb; its doer is a hidden pronoun «هُوَ».",
+      "tr": "Mâzî fiil; fâili gizli zamirdir «هُوَ»."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«عَلَى» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«on, upon» — a preposition.",
+      "tr": "«üzerine» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُسَمًّى",
+      "smart": "مُسَمًّى",
+      "bare": "مسمى"
+     },
+     "lex": "musamma",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«عَلَى» بِكَسْرَةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ الْمَحْذُوفَةِ لِالْتِقَاءِ السَّاكِنَيْنِ (اسْمٌ مَقْصُورٌ مُنَوَّنٌ).",
+      "en": "In jarr after «ʿalā», by a kasra implied on the alif dropped before the tanwīn (a shortened noun with tanwīn).",
+      "tr": "«Alâ» ile mecrûr; iki sâkin buluştuğu için düşen elif üzerinde takdîrî kesre ile (tenvinli maksûr isim)."
+     },
+     "grammar": [
+      "huruf-jarr",
+      "ism-maqsur-manqus"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَإِشَارَةٍ",
+      "smart": "وَإِشَارَةٍ",
+      "bare": "وإشارة"
+     },
+     "lex": "ishara-dem",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَ«إِشَارَةٍ» مَعْطُوفٌ عَلَى «مُسَمًّى» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The wāw conjoins; «ishāratin» (a pointing) is joined to «musamman», in jarr by the kasra.",
+      "tr": "Vâv atıf harfi; «işâretin», «müsemmen»e ma'tûf, kesre ile mecrûr."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِشَارَةٍ",
+       "lex": "ishara-dem",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq"
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِلَيْهِ",
+      "smart": "إِلَيْهِ",
+      "bare": "إليه"
+     },
+     "lex": "ila",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr",
+      "al-mabni-wal-mudmar"
+     ],
+     "irab": {
+      "ar": "«إِلَى» حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ.",
+      "en": "preposition + pronoun «his/its»: the pronoun is in jarr.",
+      "tr": "harf-i cer + zamir «onun»: zamir mecrûr."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "كَذَا",
+      "smart": "كَذَا",
+      "bare": "كذا"
+     },
+     "lex": "dha",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَمَا بَعْدَهَا لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«ذَا» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْمُفْرَدِ الْمُذَكَّرِ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«ka» (like) is a preposition of example; what follows is a quoted word in the seat of jarr — «dhā» in itself is the demonstrative for one masculine, built on sukūn.",
+      "tr": "«Ke» misal bildiren cer harfi; sonrası cer mahallinde hikâye edilen kelime — «zâ» kendisi müfred müzekker işaret ismidir, sükûn üzere mebnî."
+     },
+     "grammar": [
+      "huruf-jarr",
+      "asma-al-ishara"
+     ],
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "ذَا",
+       "lex": "dha",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَذَانِ",
+      "smart": "وَذَانِ",
+      "bare": "وذان"
+     },
+     "lex": "dhani",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«ذَانِ» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْمُثَنَّى الْمُذَكَّرِ فِي حَالِ الرَّفْعِ.",
+      "en": "«and …» — a quoted word, joined to what precedes, in the seat of jarr — «dhāni» in itself is the demonstrative for two masculine, in its rafʿ form.",
+      "tr": "«ve …» — hikâye edilen kelime, öncekine ma'tûf, cer mahallinde — «zâni» kendisi müsennâ müzekker işaret ismidir, ref hâlindeki şekliyle."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "ذَانِ",
+       "lex": "dhani",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "asma-al-ishara",
+      "al-muthanna"
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "التَّذْكِيرِ",
+      "smart": "التَّذْكِيرِ",
+      "bare": "التذكير"
+     },
+     "lex": "tadhkir",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ.",
+      "en": "In jarr after the preposition; the sign is the kasra.",
+      "tr": "Mecrûr; alâmeti kesre ile."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَذِي",
+      "smart": "وَذِي",
+      "bare": "وذي"
+     },
+     "lex": "dhi-ishara",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«ذِي» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْمُفْرَدَةِ الْمُؤَنَّثَةِ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«and …» — a quoted word, joined to what precedes, in the seat of jarr — «dhī» in itself is the demonstrative for one feminine, built on sukūn.",
+      "tr": "«ve …» — hikâye edilen kelime, öncekine ma'tûf, cer mahallinde — «zî» kendisi müfred müennes işaret ismidir, sükûn üzere mebnî."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "ذِي",
+       "lex": "dhi-ishara",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "asma-al-ishara"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَتِي",
+      "smart": "وَتِي",
+      "bare": "وتي"
+     },
+     "lex": "ti-ishara",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«تِي» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْمُفْرَدَةِ الْمُؤَنَّثَةِ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«and …» — a quoted word, joined to what precedes, in the seat of jarr — «tī» in itself is the demonstrative for one feminine, built on sukūn.",
+      "tr": "«ve …» — hikâye edilen kelime, öncekine ma'tûf, cer mahallinde — «tî» kendisi müfred müennes işaret ismidir, sükûn üzere mebnî."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تِي",
+       "lex": "ti-ishara",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "asma-al-ishara"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَتَا",
+      "smart": "وَتَا",
+      "bare": "وتا"
+     },
+     "lex": "ta-ishara",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«تَا» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْمُفْرَدَةِ الْمُؤَنَّثَةِ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«and …» — a quoted word, joined to what precedes, in the seat of jarr — «tā» in itself is the demonstrative for one feminine, built on sukūn.",
+      "tr": "«ve …» — hikâye edilen kelime, öncekine ma'tûf, cer mahallinde — «tâ» kendisi müfred müennes işaret ismidir, sükûn üzere mebnî."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَا",
+       "lex": "ta-ishara",
+       "pos": "part"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "asma-al-ishara"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَتَانِ",
+      "smart": "وَتَانِ",
+      "bare": "وتان"
+     },
+     "lex": "tani-ishara",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«تَانِ» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْمُثَنَّى الْمُؤَنَّثِ فِي حَالِ الرَّفْعِ.",
+      "en": "«and …» — a quoted word, joined to what precedes, in the seat of jarr — «tāni» in itself is the demonstrative for two feminine, in its rafʿ form.",
+      "tr": "«ve …» — hikâye edilen kelime, öncekine ma'tûf, cer mahallinde — «tâni» kendisi müsennâ müennes işaret ismidir, ref hâlindeki şekliyle."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَانِ",
+       "lex": "tani-ishara",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "asma-al-ishara",
+      "al-muthanna"
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "التَّأْنِيثِ",
+      "smart": "التَّأْنِيثِ",
+      "bare": "التأنيث"
+     },
+     "lex": "tanith",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ.",
+      "en": "In jarr after the preposition; the sign is the kasra.",
+      "tr": "Mecrûr; alâmeti kesre ile."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَأُلَاءِ",
+      "smart": "وَأُلَاءِ",
+      "bare": "وألاء"
+     },
+     "lex": "ula-ishara",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«أُلَاءِ» فِي نَفْسِهِ اسْمُ إِشَارَةٍ لِلْجَمْعِ مَبْنِيٌّ عَلَى الْكَسْرِ.",
+      "en": "«and …» — a quoted word, joined to what precedes, in the seat of jarr — «ulāʾi» in itself is the plural demonstrative, built on kasra.",
+      "tr": "«ve …» — hikâye edilen kelime, öncekine ma'tûf, cer mahallinde — «ulâi» kendisi cemi işaret ismidir, kesre üzere mebnî."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "أُلَاءِ",
+       "lex": "ula-ishara",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "asma-al-ishara"
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِيهِمَا",
+      "smart": "فِيهِمَا",
+      "bare": "فيهما"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ، وَ«هِمَا» ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ (يَعُودُ عَلَى التَّذْكِيرِ وَالتَّأْنِيثِ).",
+      "en": "«fī» is a preposition; «himā» (the two) is in the seat of jarr — the masculine and the feminine.",
+      "tr": "«Fî» cer harfi; «himâ» zamiri cer mahallinde (tezkîr ve te'nîse döner)."
+     },
+     "punctAfter": ".",
+     "grammar": [
+      "huruf-jarr",
+      "al-mabni-wal-mudmar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "page": 172,
+   "translation": {
+    "en": "For what is far, a kāf of address joins them — a particle — bare of the lām in every case, or with it, except in the dual, in the plural for those who lengthen it (the more eloquent use), and where «hā» of attention comes before it.",
+    "tr": "Uzak için bunlara harf olan bir hitap kâfı eklenir: her durumda lâmsız, ya da lâmla birlikte — ancak müsennâda, onu meddedenlerin lehçesinde (ki en fasîhidir) cemide ve önüne tenbîh «hâ»sı gelende lâm olmaz."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَتَلْحَقُهُنَّ",
+      "smart": "وَتَلْحَقُهُنَّ",
+      "bare": "وتلحقهن"
+     },
+     "lex": "lahiqa",
+     "pos": "verb",
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَ«تَلْحَقُ» فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَ«هُنَّ» ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ (يَعُودُ عَلَى أَسْمَاءِ الْإِشَارَةِ)، وَالْفَاعِلُ «كَافُ».",
+      "en": "The wāw opens a new statement; «talḥaqu» (joins) is a present verb in rafʿ by the ḍamma; «hunna» (them — the demonstratives) is the object, put first; the doer is «kāfu».",
+      "tr": "Vâv isti'nâfiyye; «telhaku» muzâri fiil, damme ile merfû; «hünne» (işaret isimleri) öne alınmış mef'ûlün bih; fâil «kâfu»dur."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَلْحَقُ",
+       "lex": "lahiqa",
+       "pos": "verb"
+      },
+      {
+       "form": "هُنَّ",
+       "lex": "pron-3fp",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "mudari-marfu",
+      "maful-bihi",
+      "fail"
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْبُعْدِ",
+      "smart": "الْبُعْدِ",
+      "bare": "البعد"
+     },
+     "lex": "bud-distance",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ.",
+      "en": "In jarr after the preposition; the sign is the kasra.",
+      "tr": "Mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "كَافُ",
+      "smart": "كَافُ",
+      "bare": "كاف"
+     },
+     "lex": "kaf-letter",
+     "pos": "noun",
+     "irab": {
+      "ar": "فَاعِلٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The doer, put after the object, in rafʿ by the ḍamma; annexed.",
+      "tr": "Fâil, sona bırakılmış, damme ile merfû; muzâf."
+     },
+     "grammar": [
+      "fail",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "خِطَابٍ",
+      "smart": "خِطَابٍ",
+      "bare": "خطاب"
+     },
+     "lex": "khitab",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَرْفِيَّةٌ",
+      "smart": "حَرْفِيَّةٌ",
+      "bare": "حرفية"
+     },
+     "lex": "harfi",
+     "pos": "noun",
+     "irab": {
+      "ar": "نَعْتٌ لِـ«كَافُ» مَرْفُوعٌ بِالضَّمَّةِ — وَالْيَاءُ الْمُشَدَّدَةُ يَاءُ النِّسْبَةِ.",
+      "en": "An adjective of «kāfu», in rafʿ by the ḍamma — the doubled yāʾ is the yāʾ of relation («of a particle»).",
+      "tr": "«Kâfu»nun na'tı, damme ile merfû — şeddeli yâ nisbet yâsıdır («harfî»)."
+     },
+     "punctAfter": "،",
+     "grammar": [
+      "naat-sifa"
+     ]
+    },
+    {
+     "surface": {
+      "full": "مُجَرَّدَةٌ",
+      "smart": "مُجَرَّدَةٌ",
+      "bare": "مجردة"
+     },
+     "lex": "mujarrad",
+     "pos": "noun",
+     "irab": {
+      "ar": "نَعْتٌ ثَانٍ لِـ«كَافُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "A second adjective of «kāfu», in rafʿ by the ḍamma.",
+      "tr": "«Kâfu»nun ikinci na'tı, damme ile merfû."
+     },
+     "grammar": [
+      "naat-sifa"
+     ]
+    },
+    {
+     "surface": {
+      "full": "مِنَ",
+      "smart": "مِنَ",
+      "bare": "من"
+     },
+     "lex": "min",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«مِنْ» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«from, of» — a preposition.",
+      "tr": "«-den» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "اللَّامِ",
+      "smart": "اللَّامِ",
+      "bare": "اللام"
+     },
+     "lex": "lam-letter",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«مِنَ» بِالْكَسْرَةِ.",
+      "en": "In jarr after the preposition; the sign is the kasra.",
+      "tr": "Mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُطْلَقًا",
+      "smart": "مُطْلَقًا",
+      "bare": "مطلقا"
+     },
+     "lex": "mutlaqan",
+     "pos": "noun",
+     "irab": {
+      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ (كَمَا فِي ٥: ٢ وَ١٢ وَ١٦ وَ١٧).",
+      "en": "A ḥāl, in naṣb by the fatḥa (as in chapters 5, 12, 16 and 17).",
+      "tr": "Hâl, fetha ile mansûb (5., 12., 16. ve 17. bâblardaki gibi)."
+     },
+     "punctAfter": "،",
+     "grammar": [
+      "hal"
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«or».",
+      "tr": "«veya»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَقْرُونَةٌ",
+      "smart": "مَقْرُونَةٌ",
+      "bare": "مقرونة"
+     },
+     "lex": "maqrun",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَعْطُوفٌ عَلَى «مُجَرَّدَةٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "Joined by «aw» to «mujarradatun», in rafʿ by the ḍamma.",
+      "tr": "«Mücerredetün»e «ev» ile ma'tûf, damme ile merfû."
+     },
+     "grammar": [
+      "atf-nasaq",
+      "naat-sifa"
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِهَا",
+      "smart": "بِهَا",
+      "bare": "بها"
+     },
+     "lex": "bi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr",
+      "al-mabni-wal-mudmar"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ.",
+      "en": "preposition + pronoun «her/its»: the pronoun is in jarr.",
+      "tr": "harf-i cer + zamir «onun (dişil)»: zamir mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِلَّا",
+      "smart": "إِلَّا",
+      "bare": "إلا"
+     },
+     "lex": "illa",
+     "pos": "part",
+     "grammar": [
+      "istithna"
+     ],
+     "irab": {
+      "ar": "«إِلَّا» أَدَاةُ اسْتِثْنَاءٍ مَبْنِيَّةٌ عَلَى السُّكُونِ.",
+      "en": "«except» — illa.",
+      "tr": "«-den başka» — istisnâ edatı."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمُثَنَّى",
+      "smart": "الْمُثَنَّى",
+      "bare": "المثنى"
+     },
+     "lex": "muthanna",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr",
+      "ism-maqsur-manqus"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِكَسْرَةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ.",
+      "en": "In jarr after the preposition; the sign is an implied kasra on the alif.",
+      "tr": "Mecrûr; alâmeti elif üzerinde takdîrî kesre ile."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَفِي",
+      "smart": "وَفِي",
+      "bare": "وفي"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَ«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The waw conjoins; «in» — a preposition.",
+      "tr": "«ve» + «-de, içinde» — harf-i cer."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "فِي",
+       "lex": "fi",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْجَمْعِ",
+      "smart": "الْجَمْعِ",
+      "bare": "الجمع"
+     },
+     "lex": "jam",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ.",
+      "en": "In jarr after the preposition; the sign is the kasra.",
+      "tr": "Mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "لُغَةِ",
+      "smart": "لُغَةِ",
+      "bare": "لغة"
+     },
+     "lex": "lugha",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "In jarr after the preposition; the sign is the kasra; annexed (mudaf).",
+      "tr": "Mecrûr; alâmeti kesre ile; muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَنْ",
+      "smart": "مَنْ",
+      "bare": "من"
+     },
+     "lex": "man",
+     "pos": "pron",
+     "grammar": [
+      "asma-al-ishara-wal-mawsulat"
+     ],
+     "irab": {
+      "ar": "«مَنْ» اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، وَصِلَتُهُ جُمْلَةُ «مَدَّهُ …» الْفِعْلِيَّةُ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ، وَالْعَائِدُ الضَّمِيرُ فِيهَا.",
+      "en": "«the one who» — a relative pronoun, built, in the place of jarr as the mudaf ilayh; its relative clause is the verbal clause «مَدَّهُ …», with no place in the iʿrāb; the returning pronoun stands inside it.",
+      "tr": "«kimse ki» — ism-i mevsûl, mebnî, mahallen mecrûr muzâfun ileyh; sılası «مَدَّهُ …» fiil cümlesidir, i'râbdan mahalli yoktur; âid zamiri içindedir."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَدَّهُ",
+      "smart": "مَدَّهُ",
+      "bare": "مده"
+     },
+     "lex": "madda",
+     "pos": "verb",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ.",
+      "en": "A past verb; the pronoun suffix «his/its» is its object.",
+      "tr": "Mâzî fiil; bitişik zamir «onun» mef'ûlün bihtir."
+     },
+     "segments": [
+      {
+       "form": "مَدَّ",
+       "lex": "madda",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَهِيَ",
+      "smart": "وَهِيَ",
+      "bare": "وهي"
+     },
+     "lex": "hiya",
+     "pos": "pron",
+     "irab": {
+      "ar": "الْوَاوُ اعْتِرَاضِيَّةٌ، وَ«هِيَ» ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ (يَعُودُ عَلَى لُغَةِ الْمَدِّ)، وَالْجُمْلَةُ مُعْتَرِضَةٌ بَيْنَ الْمَعْطُوفَيْنِ لَا مَحَلَّ لَهَا.",
+      "en": "The wāw brings in an aside; «hiya» is a detached pronoun, built on fatḥa, in the seat of rafʿ as mubtadaʾ (the dialect that lengthens); the clause stands between the two joined phrases, with no place in the iʿrāb.",
+      "tr": "Vâv i'tirâziyye; «hiye» munfasıl zamir, fetha üzere mebnî, ref mahallinde mübtedâ (meddeden lehçeye döner); cümle iki ma'tûf arasına girmiştir, i'râbdan mahalli yoktur."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "هِيَ",
+       "lex": "hiya",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْفُصْحَى",
+      "smart": "الْفُصْحَى",
+      "bare": "الفصحى"
+     },
+     "lex": "fusha",
+     "pos": "noun",
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ.",
+      "en": "The khabar, in rafʿ by a ḍamma implied on the alif.",
+      "tr": "Haber, elif üzerinde takdîrî damme ile merfû."
+     },
+     "punctAfter": "،",
+     "grammar": [
+      "mubtada-khabar",
+      "ism-maqsur-manqus"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَفِيمَا",
+      "smart": "وَفِيمَا",
+      "bare": "وفيما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "huruf-jarr",
+      "ism-mawsul"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَ«فِي» حَرْفُ جَرٍّ، وَ«مَا» اسْمٌ مَوْصُولٌ فِي مَحَلِّ جَرٍّ، وَصِلَتُهُ جُمْلَةُ «سَبَقَتْهُ …» الْفِعْلِيَّةُ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ، وَالْعَائِدُ الضَّمِيرُ فِيهَا.",
+      "en": "The waw conjoins; «in what»; its relative clause is the verbal clause «سَبَقَتْهُ …», with no place in the iʿrāb; the returning pronoun stands inside it.",
+      "tr": "«ve» + «… şeyde»; sılası «سَبَقَتْهُ …» fiil cümlesidir, i'râbdan mahalli yoktur; âid zamiri içindedir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "فِي",
+       "lex": "fi",
+       "pos": "prep"
+      },
+      {
+       "form": "مَا",
+       "lex": "ma-mawsula",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "سَبَقَتْهُ",
+      "smart": "سَبَقَتْهُ",
+      "bare": "سبقته"
+     },
+     "lex": "sabaqa",
+     "pos": "verb",
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالتَّاءُ لِلتَّأْنِيثِ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ (الْعَائِدُ عَلَى «مَا»)، وَفَاعِلُهُ «هَا» بَعْدَهُ.",
+      "en": "A past verb, built on fatḥa; the tāʾ marks the feminine; the «hu» (it — returning to «mā») is the object, put first; its doer is «hā» after it.",
+      "tr": "Mâzî fiil, fetha üzere mebnî; tâ te'nîs içindir; «hû» («mâ»ya dönen âid) öne alınmış mef'ûlün bih; fâili sonraki «hâ»dır."
+     },
+     "segments": [
+      {
+       "form": "سَبَقَتْ",
+       "lex": "sabaqa",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "fail",
+      "maful-bihi"
+     ]
+    },
+    {
+     "surface": {
+      "full": "هَا",
+      "smart": "هَا",
+      "bare": "ها"
+     },
+     "lex": "ha-tanbih",
+     "pos": "part",
+     "irab": {
+      "ar": "فَاعِلٌ — لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ رَفْعٍ، مُضَافٌ — وَهُوَ فِي نَفْسِهِ حَرْفُ تَنْبِيهٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The doer — a quoted word, in the seat of rafʿ, annexed — in itself the particle of drawing attention, built on sukūn.",
+      "tr": "Fâil — hikâye edilen kelime, ref mahallinde, muzâf — kendisi tenbîh harfidir, sükûn üzere mebnî."
+     },
+     "grammar": [
+      "fail",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "التَّنْبِيهِ",
+      "smart": "التَّنْبِيهِ",
+      "bare": "التنبيه"
+     },
+     "lex": "tanbih",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

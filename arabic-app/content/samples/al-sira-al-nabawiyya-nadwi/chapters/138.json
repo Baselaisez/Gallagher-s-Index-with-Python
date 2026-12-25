@@ -1,0 +1,754 @@
+{
+ "chapter": 138,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "Waraqa said: «Yes; no man ever brought the like of what you have brought but people showed him enmity and made war on him;",
+    "tr": "Varaka dedi ki: «Evet; senin getirdiğinin benzerini getiren hiçbir adam yoktur ki insanlar ona düşmanlık edip savaş açmasın;"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَفَاعِلُهُ بَعْدَهُ — وَمَا بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb «said»; its doer follows — what follows is what is said.",
+      "tr": "Mâzî «dedi»; fâili sonra gelir — sonrası mekūlü'l-kavl."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَرَقَةُ",
+      "smart": "وَرَقَةُ",
+      "bare": "ورقة"
+     },
+     "lex": "waraqa-name",
+     "pos": "propn",
+     "grammar": [
+      "fail",
+      "mamnu-min-sarf"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ بِلَا تَنْوِينٍ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ.",
+      "en": "The doer, in raf' without tanwin (a diptote): «Waraqa».",
+      "tr": "Fâil, tenvinsiz merfû (gayr-i munsarif): «Varaka»."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "نَعَمْ",
+      "smart": "نَعَمْ",
+      "bare": "نعم"
+     },
+     "lex": "naam",
+     "pos": "part",
+     "irab": {
+      "ar": "حَرْفُ جَوَابٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ.",
+      "en": "نَعَمْ «yes», a particle of answer, built, with no seat.",
+      "tr": "«Neam» cevap harfi, mebnî, mahalli yoktur."
+     },
+     "punctAfter": "،",
+     "quoteBefore": "«",
+     "grammar": [
+      "al-iqtibas-wal-tadmin"
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», a particle of negation and jazm that turns the present to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَأْتِ",
+      "smart": "يَأْتِ",
+      "bare": "يأت"
+     },
+     "lex": "ata",
+     "pos": "verb",
+     "grammar": [
+      "naqis-verbs",
+      "mahmuz-verbs",
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ (الْيَاءِ)، وَفَاعِلُهُ بَعْدَهُ.",
+      "en": "A present verb in jazm after lam, by dropping the weak letter (the ya): «came»; its doer follows.",
+      "tr": "«Lem» ile meczûm muzâri, illet harfinin (yâ) hazfiyle: «gelmedi»; fâili sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "رَجُلٌ",
+      "smart": "رَجُلٌ",
+      "bare": "رجل"
+     },
+     "lex": "rajul",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer, in raf': «a man».",
+      "tr": "Fâil, merfû: «adam»."
+     }
+    },
+    {
+     "surface": {
+      "full": "قَطُّ",
+      "smart": "قَطُّ",
+      "bare": "قط"
+     },
+     "lex": "qattu",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ لِاسْتِغْرَاقِ مَا مَضَى مِنَ الزَّمَانِ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِـ«يَأْتِ».",
+      "en": "«Ever (in the past)», an adverb covering all past time, built on ḍamma, in the seat of nasb; it hangs on «came».",
+      "tr": "«Kattu» geçmiş zamanın tamamını kuşatan zarf, damme üzere mebnî, mahallen mansûb; «ye'ti»ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِمِثْلِ",
+      "smart": "بِمِثْلِ",
+      "bare": "بمثل"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ لِلتَّعْدِيَةِ، وَمِثْلِ مَجْرُورٌ بِالْبَاءِ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ، مُضَافٌ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَأْتِ».",
+      "en": "The ba (with «come»: «bring»), a jarr letter; «the like of» in jarr, annexed — the phrase hangs on «came».",
+      "tr": "Bâ (ta'diye: «getirmek») cer harfi; «misl» mecrûr, muzâf — câr-mecrûr «ye'ti»ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "مِثْلِ",
+       "lex": "mithl",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "ism-mawsul",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَوْصُولٌ بِمَعْنَى «الَّذِي» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "«What» (= that which), a relative noun, built, in the seat of jarr as the second term.",
+      "tr": "«Mâ» ism-i mevsûl, mebnî, mahallen mecrûr muzâfun ileyh."
+     }
+    },
+    {
+     "surface": {
+      "full": "جِئْتَ",
+      "smart": "جِئْتَ",
+      "bare": "جئت"
+     },
+     "lex": "jaa",
+     "pos": "verb",
+     "grammar": [
+      "hollow-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِتَاءِ الْفَاعِلِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ — وَالْجُمْلَةُ صِلَةُ «مَا» لَا مَحَلَّ لَهَا.",
+      "en": "A past verb built on sukūn because the doer's ta is attached: «you came»; the ta («you») its doer — the ṣila of mā, with no seat.",
+      "tr": "Fâil tâsı bitiştiği için sükûn üzere mebnî mâzî «geldin»; tâ fâil — «mâ»nın sılası, mahalli yoktur."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِهِ",
+      "smart": "بِهِ",
+      "bare": "به"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ جَرٍّ يَعُودُ عَلَى «مَا» — وَهُوَ الْعَائِدُ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«جِئْتَ».",
+      "en": "The ba with «it» (what — the returning pronoun) — the phrase hangs on «you came (with)»: «brought».",
+      "tr": "Bâ ve zamir («mâ»ya döner, âid) — câr-mecrûr «ci'te»ye müteallik: «getirdin»."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِلَّا",
+      "smart": "إِلَّا",
+      "bare": "إلا"
+     },
+     "lex": "illa",
+     "pos": "part",
+     "grammar": [
+      "istithna-mufarragh",
+      "istithna"
+     ],
+     "irab": {
+      "ar": "أَدَاةُ حَصْرٍ لَا عَمَلَ لَهَا — وَالِاسْتِثْنَاءُ مُفَرَّغٌ مِنْ عُمُومِ الْأَحْوَالِ.",
+      "en": "إِلَّا «but», governing nothing — the exception is emptied from all states.",
+      "tr": "«İllâ» hasr edatı — ahvâlin umumundan müferrağ istisna."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَادَاهُ",
+      "smart": "عَادَاهُ",
+      "bare": "عاداه"
+     },
+     "lex": "ada-enemy",
+     "pos": "verb",
+     "grammar": [
+      "form-iii-verbs",
+      "naqis-verbs",
+      "maful-bihi",
+      "hal"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ يَعُودُ عَلَى «رَجُلٌ»، وَفَاعِلُهُ بَعْدَهُ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ.",
+      "en": "A past verb «showed enmity to», built on a fatḥa estimated on the alif; «him» (the man) its object; its doer follows — the clause is a ḥāl.",
+      "tr": "Mâzî «düşmanlık etti», elif üzerinde takdîrî fetha üzere mebnî; «hû» (adam) mef'ûl; fâili sonra gelir — cümle hâl, mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "عَادَا",
+       "lex": "ada-enemy",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "النَّاسُ",
+      "smart": "النَّاسُ",
+      "bare": "الناس"
+     },
+     "lex": "nas",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer, in raf': «people».",
+      "tr": "Fâil, merfû: «insanlar»."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَحَارَبُوهُ",
+      "smart": "وَحَارَبُوهُ",
+      "bare": "وحاربوه"
+     },
+     "lex": "haraba",
+     "pos": "verb",
+     "grammar": [
+      "form-iii-verbs",
+      "atf-nasaq",
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَحَارَبَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الضَّمِّ لِاتِّصَالِهِ بِوَاوِ الْجَمَاعَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ رَفْعٍ فَاعِلٌ يَعُودُ عَلَى النَّاسِ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ.",
+      "en": "The waw conjoins; «made war on», a past verb built on ḍamma for the waw of the group; the waw (people) its doer, «him» its object.",
+      "tr": "Vâv atıf; «savaştılar» cemaat vâvı için damme üzere mebnî mâzî; vâv (insanlar) fâil, «hû» mef'ûl."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "حَارَبُو",
+       "lex": "haraba",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "and if I live to see that day, and life lasts long for me, I will help you with a mighty help.»",
+    "tr": "o güne yetişir ve ömrüm uzarsa sana güçlü bir yardımla yardım ederim.»"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَإِنْ",
+      "smart": "وَإِنْ",
+      "bare": "وإن"
+     },
+     "lex": "in-shartiyya",
+     "pos": "part",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The waw conjoins; إِنْ «if», a particle of condition that governs jazm.",
+      "tr": "Vâv atıf; «in» cezm eden şart harfi."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَدْرَكْتُ",
+      "smart": "أَدْرَكْتُ",
+      "bare": "أدركت"
+     },
+     "lex": "adraka",
+     "pos": "verb",
+     "grammar": [
+      "form-iv-verbs",
+      "in-shartiyya"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِتَاءِ الْفَاعِلِ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.",
+      "en": "A past verb built on sukūn for the doer's ta, «I reach (live to see)», in the seat of jazm as the verb of the condition; the ta («I») its doer.",
+      "tr": "Fâil tâsı için sükûn üzere mebnî mâzî «yetişirsem», mahallen meczûm şart fiili; tâ (ben) fâil."
+     }
+    },
+    {
+     "surface": {
+      "full": "ذٰلِكَ",
+      "smart": "ذٰلِكَ",
+      "bare": "ذلك"
+     },
+     "lex": "dhalika",
+     "pos": "pron",
+     "grammar": [
+      "asma-al-ishara-wa-sighuha",
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، وَاللَّامُ لِلْبُعْدِ، وَالْكَافُ لِلْخِطَابِ.",
+      "en": "«That», a demonstrative, built, in the seat of nasb as the object.",
+      "tr": "«Zâlike» işaret ismi, mebnî, mahallen mansûb mef'ûlün bih."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْيَوْمَ",
+      "smart": "الْيَوْمَ",
+      "bare": "اليوم"
+     },
+     "lex": "yawm",
+     "pos": "noun",
+     "grammar": [
+      "badal"
+     ],
+     "irab": {
+      "ar": "بَدَلٌ مِنِ اسْمِ الْإِشَارَةِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "A badal of the demonstrative, in nasb: «day».",
+      "tr": "İşaret isminden bedel, mansûb: «gün»."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَطَالَتْ",
+      "smart": "وَطَالَتْ",
+      "bare": "وطالت"
+     },
+     "lex": "tala-long",
+     "pos": "verb",
+     "grammar": [
+      "hollow-verbs",
+      "atf-nasaq",
+      "in-shartiyya"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَطَالَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالتَّاءُ لِلتَّأْنِيثِ، وَفَاعِلُهُ بَعْدَهُ — وَالْجُمْلَةُ مَعْطُوفَةٌ عَلَى فِعْلِ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "The waw conjoins; «lasts long», a past verb, the ta of the feminine; its doer follows — conjoined to the verb of the condition, in the seat of jazm.",
+      "tr": "Vâv atıf; «uzar» mâzî, te'nîs tâsı; fâili sonra gelir — şart fiiline ma'tûf, mahallen meczûm."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "طَالَتْ",
+       "lex": "tala-long",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِيَ",
+      "smart": "بِيَ",
+      "bare": "بي"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "ya-al-mutakallim"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«طَالَتْ».",
+      "en": "The ba with the speaker's ya (built on fatḥa before the article) — the phrase hangs on «lasts long»: «for me».",
+      "tr": "Bâ ve mütekellim yâsı (harf-i târiften önce fetha üzere mebnî) — câr-mecrûr «tâlet»e müteallik: «bende»."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "يَ",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْحَيَاةُ",
+      "smart": "الْحَيَاةُ",
+      "bare": "الحياة"
+     },
+     "lex": "hayat",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer, in raf': «life».",
+      "tr": "Fâil, merfû: «hayat»."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "نَصَرْتُكَ",
+      "smart": "نَصَرْتُكَ",
+      "bare": "نصرتك"
+     },
+     "lex": "nasara",
+     "pos": "verb",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِتَاءِ الْفَاعِلِ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ.",
+      "en": "A past verb built on sukūn for the doer's ta, «I (will) help you», in the seat of jazm as the answer of the condition; the ta («I») its doer, «you» its object.",
+      "tr": "Fâil tâsı için sükûn üzere mebnî mâzî «yardım ederim», mahallen meczûm şartın cevabı; tâ fâil, «ke» mef'ûl."
+     },
+     "segments": [
+      {
+       "form": "نَصَرْتُ",
+       "lex": "nasara",
+       "pos": "verb"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "نَصْرًا",
+      "smart": "نَصْرًا",
+      "bare": "نصرا"
+     },
+     "lex": "nasr",
+     "pos": "noun",
+     "grammar": [
+      "maful-mutlaq"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The absolute object, in nasb: «a help».",
+      "tr": "Mef'ûl-i mutlak, mansûb: «yardım»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُؤَزَّرًا",
+      "smart": "مُؤَزَّرًا",
+      "bare": "مؤزرا"
+     },
+     "lex": "muazzar",
+     "pos": "noun",
+     "grammar": [
+      "naat-sifa",
+      "ism-maful"
+     ],
+     "irab": {
+      "ar": "نَعْتٌ لِـ«نَصْرًا» مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "An adjective of «a help», in nasb: «mighty, strong».",
+      "tr": "«Nasran»ın na'tı, mansûb: «güçlü»."
+     },
+     "punctAfter": ".",
+     "quoteAfter": "»"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "The revelation paused for a time, then came one part after another, and the Qurʾān began to come down.",
+    "tr": "Vahiy bir süre kesildi, sonra ardı ardına geldi ve Kur'ân inmeye başladı."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَفَتَرَ",
+      "smart": "وَفَتَرَ",
+      "bare": "وفتر"
+     },
+     "lex": "fatara-pause",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَفَتَرَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَفَاعِلُهُ بَعْدَهُ.",
+      "en": "The waw opens a fresh sentence; «paused, slackened», a past verb; its doer follows.",
+      "tr": "Vâv isti'nâfiyye; «kesildi, gevşedi» mâzî; fâili sonra gelir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "فَتَرَ",
+       "lex": "fatara-pause",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْوَحْيُ",
+      "smart": "الْوَحْيُ",
+      "bare": "الوحي"
+     },
+     "lex": "wahy",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer, in raf': «the revelation».",
+      "tr": "Fâil, merfû: «vahiy»."
+     }
+    },
+    {
+     "surface": {
+      "full": "زَمَانًا",
+      "smart": "زَمَانًا",
+      "bare": "زمانا"
+     },
+     "lex": "zaman",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفُ زَمَانٍ مَنْصُوبٌ بِالْفَتْحَةِ مُتَعَلِّقٌ بِـ«فَتَرَ».",
+      "en": "An adverb of time in nasb «for a time»; it hangs on «paused».",
+      "tr": "Zaman zarfı, mansûb «bir süre»; «fetera»ya müteallik."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "ثُمَّ",
+      "smart": "ثُمَّ",
+      "bare": "ثم"
+     },
+     "lex": "thumma",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ لِلتَّرْتِيبِ وَالتَّرَاخِي مَبْنِيٌّ عَلَى الْفَتْحِ.",
+      "en": "ثُمَّ «then», a conjunction of order after an interval.",
+      "tr": "«Sümme» terâhî ile tertîb bildiren atıf harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "تَتَابَعَ",
+      "smart": "تَتَابَعَ",
+      "bare": "تتابع"
+     },
+     "lex": "tatabaa",
+     "pos": "verb",
+     "grammar": [
+      "form-vi-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْوَحْيِ.",
+      "en": "A past verb (Form VI) «came in succession»; its doer the hidden «it» (the revelation).",
+      "tr": "Mâzî (VI. bâb) «ardı ardına geldi»; fâili gizli «hüve» (vahiy)."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَبَدَأَ",
+      "smart": "وَبَدَأَ",
+      "bare": "وبدأ"
+     },
+     "lex": "badaa",
+     "pos": "verb",
+     "grammar": [
+      "mahmuz-verbs",
+      "afal-al-muqaraba",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَبَدَأَ فِعْلٌ مَاضٍ نَاقِصٌ مِنْ أَفْعَالِ الشُّرُوعِ مَبْنِيٌّ عَلَى الْفَتْحِ، يَرْفَعُ الِاسْمَ وَخَبَرُهُ جُمْلَةٌ فِعْلِيَّةٌ فِعْلُهَا مُضَارِعٌ.",
+      "en": "The waw conjoins; «began», a defective past verb of beginning (a sister of kāda): it raises its noun, and its predicate is a clause with a present verb.",
+      "tr": "Vâv atıf; «başladı» şurû' fiillerinden nâkıs mâzî (kâde'nin kardeşi): ismini ref' eder, haberi muzâri fiil cümlesidir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "بَدَأَ",
+       "lex": "badaa",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْقُرْآنُ",
+      "smart": "الْقُرْآنُ",
+      "bare": "القرآن"
+     },
+     "lex": "quran",
+     "pos": "noun",
+     "grammar": [
+      "afal-al-muqaraba"
+     ],
+     "irab": {
+      "ar": "اسْمُ «بَدَأَ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The noun of «began», in raf': «the Qurʾān».",
+      "tr": "«Bedee»nin ismi, merfû: «Kur'ân»."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَنْزِلُ",
+      "smart": "يَنْزِلُ",
+      "bare": "ينزل"
+     },
+     "lex": "nazala",
+     "pos": "verb",
+     "grammar": [
+      "mudari-marfu",
+      "afal-al-muqaraba"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْقُرْآنِ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ خَبَرُ «بَدَأَ».",
+      "en": "A present verb in raf' «comes down»; its doer the hidden «it» (the Qurʾān) — the clause is the predicate of «began», in the seat of nasb.",
+      "tr": "Merfû muzâri «iner»; fâili gizli «hüve» (Kur'ân) — cümle «bedee»nin haberi, mahallen mansûb."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

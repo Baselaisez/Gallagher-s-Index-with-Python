@@ -1,0 +1,12 @@
+{
+ "tag": "nahw368",
+ "about": "(v368-N, 2026-12-03) node tools/grammar_audit.js on the tree with the naḥw engines' round (Qawaid368, Nahw368, Jumla368, the readers' fixes): 1,427 records before → 1,417 after. Eleven clause-maḥall records are gone (the audit's reader attributed «وَالْجُمْلَةُ مَعْطُوفَةٌ عَلَى جُمْلَةِ «X»» to X's clause; named in tools/smoke_test.js «v339 — clause maḥall against the authored lines»); every other engine's records are the same keys (sign 67, case 352, taʿalluq 241, adab 569, inna 18, order 1, manṣūbāt 18, sh336 22). ONE record is new, created by the rule Jumla368.mudafZaman (Mughnī p. 535: a clause after a noun of time is its muḍāf ilayh), judged here.",
+ "measured": [["stories", 117], ["records before", 1427], ["records after", 1417]],
+ "records": [
+  {"engine": "jumla", "key": "qisas-al-nabiyyin-4:36:s6:28", "pkg": "qisas-al-nabiyyin-4", "ch": "36", "sen": "s6", "word": "يَشَاءُ", "verdict": "L",
+   "cluster": "clause-mudaf-zaman",
+   "why": "«يُظْهِرُهَا عَلَى أَيْدِي أَنْبِيَائِهِ حِينَ يَشَاءُ»: the line says «وَالْجُمْلَةُ صِلَةُ الْمَوْصُولِ», but no relative noun stands before the verb — «حِينَ» is a noun of time annexed to the clause, which is then in the seat of jarr (the book's fourth clause with a seat: the muḍāf ilayhā; its own example is a noun of time before a verb). The engine's verdict is the book's; the line is listed for the hoca and is NOT edited.",
+   "cite": {"file": "research/sources/sharh-qawaid-al-irab-shaykhzade-src.txt", "line": 358, "ar": "نحو {هَذَا يَوْمُ يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ}"}}
+ ],
+ "corrected": []
+}

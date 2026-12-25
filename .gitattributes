@@ -1,2 +1,13 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# (v380-SIZE) git stores the reader page without its generated data (arabic-app/tools/page_data.py); the page on disk stays whole
+arabic-app/prototype/reader.html filter=qissa-page
+
+# (v380) Files that hold TEST rows (the locked sets, the owner's sentences). `-diff`: `git grep`, `git diff`, `git show` and `git log -p` say
+# «Binary file … matches / differ» and print no row. A guard against an accident, no lock: `git grep -a`, `git diff --text`, `cat` and `grep -r`
+# still print them. A change of the owner's gold is reviewed by counts (a script), or by who may read it with `git diff --text`.
+# The same four entries stand in .rgignore, there without their folders (arabic-app/tools/ml/tests/test_v380.py compares them).
+/arabic-app/content/eval/locked_*.jsonl -diff
+/arabic-app/content/eval/owner_sentences.jsonl -diff
+/arabic-app/content/eval/hadith372_wall.json -diff
+/arabic-app/research/owner-sentences/** -diff

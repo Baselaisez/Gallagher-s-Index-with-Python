@@ -1,0 +1,997 @@
+{
+ "wave": "v371-H",
+ "date": "2026-12-10",
+ "owner": [
+  "2026-12-10: «Hayat al-Sahaba also kind of good resource»"
+ ],
+ "book": "«حياة الصحابة» — محمد يوسف بن محمد إلياس بن محمد إسماعيل الكاندهلوي (ت ١٣٨٤ هـ / 1965)",
+ "author": "Muḥammad Yūsuf al-Kāndhlawī (1335–1384 AH / 1917–1965)",
+ "shamela_book": 8528,
+ "edition": "as Shamela names it: حققه، وضبط نصه، وعلق عليه: الدكتور بشار عوّاد معروف — مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت، الطبعة الأولى ١٤٢٠ هـ - ١٩٩٩ م — عدد الأجزاء: ٥ — [ترقيم الكتاب موافق للمطبوع] (ed. Bashshār ʿAwwād Maʿrūf, Muʾassasat al-Risāla, Beirut, 1st ed. 1999, 5 vols, Shamela's pages matched to the print)",
+ "e_text": "Shamela running pages 1–1779 = printed vol. 1 p. 33 to vol. 4 p. 205; the e-text has no footnotes and stops at 4:205 inside bāb 12 «باب اجتماع الصحابة على الصلوات» (the rest of vol. 4 and vol. 5 are not in it); its last page gives its last heading and paragraph twice. Page 1041 (the opening of vol. 3) carries no printed number.",
+ "rule": "each story is ONE contiguous run of whole paragraphs of the book, from the compiler's «أخرج …» to the end of his source line («كذا في …»، «قال الهيثمي …») — nothing joined, abridged or corrected; 60–250 words counted with the source line",
+ "rights": "Stated plainly, without a legal conclusion. The compiler, Muḥammad Yūsuf al-Kāndhlawī, died in 1384 AH / 1965. The edition, as Shamela describes it, is Bashshār ʿAwwād Maʿrūf's (Muʾassasat al-Risāla, 1st ed. 1999), who «حققه، وضبط نصه، وعلق عليه» — edited it, set its vowelling and annotated it; the Shamela card states nothing further about rights and the e-text carries no rights notice. The narrations themselves are quotations from classical works, each named by the compiler (al-Bukhārī, Muslim, Aḥmad, Ibn Saʿd, al-Ṭabarānī, Ibn Isḥāq, Abū Nuʿaym, Ibn ʿAsākir …, mostly through Ibn Kathīr's al-Bidāya and Tafsīr, Ibn Ḥajar's al-Iṣāba, al-Mundhirī's al-Targhīb, al-Haythamī's Majmaʿ al-Zawāʾid and al-Muttaqī's Kanz al-ʿUmmāl); the selection, arrangement, bāb and section headings, and the linking remarks are the compiler's. The partial vowelling and the inline verse references «(السورة: ن)» as printed are most likely the editor's. Nothing from the editor's notes is imported (the Shamela e-text has none). Whether this edition may be used is for the owner to decide.",
+ "not_imported_twice": "every span checked by 5-word shingles (letters only) against every research/sources/*.txt and the tokens of every content/samples package: no span shares a run of words with any imported story (tabaqat-*/siyar-* slices) or any package; khabars that the shelf's whole-book sources also hold are named in each story's «overlap»",
+ "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet",
+ "stories": [
+  {
+   "slug": "dimad",
+   "from": [
+    51,
+    2
+   ],
+   "to": [
+    52,
+    1
+   ],
+   "title": {
+    "ar": "ضِمَادٌ يَسْمَعُ الْكَلِمَاتِ",
+    "ar_plain": "ضماد يسمع الكلمات",
+    "tr": "Dımâd o sözleri işitiyor",
+    "en": "Ḍimād hears the words"
+   },
+   "level_proposed": 5,
+   "level_why": "≈170 words; rare words (يرقي من هذه الرياح، مطهرة، قاموس البحر), the khuṭba formula, a second scene with an army and a variant reading",
+   "people": [
+    "Ḍimād al-Azdī (of Azd Shanūʾa)",
+    "the Prophet ﷺ",
+    "Ibn ʿAbbās (narrator)"
+   ],
+   "sources_named": [
+    "أخرج مسلم والبيهقي عن ابن عباس",
+    "كذا في البداية"
+   ],
+   "classical_sources": "Muslim; al-Bayhaqī — as quoted in Ibn Kathīr's «البداية والنهاية»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "إنَّ الحمد لله نحمده ونستعينه، من يهدِه الله فلا مضلَّ له ومن يُضْلِلْ فلا هادي له، أشهد أن لا إله إلا الله وحده لا شريك له",
+     "ref": "Muslim, Ṣaḥīḥ, K. al-Jumuʿa (the ḥadīth of Ḍimād, no. 868 in ʿAbd al-Bāqī's numbering) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "no story or import shares it; the shelf's Nadwī Sīra and Ṣuwar sources share only the shahāda formula"
+  },
+  {
+   "slug": "umm-abi-hurayra",
+   "from": [
+    193,
+    3
+   ],
+   "to": [
+    194,
+    0
+   ],
+   "title": {
+    "ar": "أُمُّ أَبِي هُرَيْرَةَ",
+    "ar_plain": "أم أبي هريرة",
+    "tr": "Ebû Hüreyre'nin annesi",
+    "en": "Abū Hurayra's mother"
+   },
+   "level_proposed": 4,
+   "level_why": "≈140 words; a first-person narration, dialogue and the Prophet's prayer; a few rarer words (مجاف، حصحصة الماء، خمار)",
+   "people": [
+    "Abū Hurayra",
+    "his mother (Umayma)",
+    "the Prophet ﷺ"
+   ],
+   "sources_named": [
+    "أخرج مسلم عن أبي هريرة",
+    "وأخرجه أحمد أيضاً بنحوه. كذا في الإِصابة."
+   ],
+   "classical_sources": "Muslim; Aḥmad — as quoted in Ibn Ḥajar's «الإصابة»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«اللَّهم أهدِ أُمَّ أبي هريرة»",
+     "ref": "Muslim, Ṣaḥīḥ, K. Faḍāʾil al-Ṣaḥāba, faḍāʾil Abī Hurayra (no. 2491) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "the same khabar stands in Ibn Saʿd's Ṭabaqāt (the shelf's full text, tabaqat-ibn-sad-src.txt, at 4:244, with Ibn Saʿd's own isnād) and is retold in the shelf's «صور من حياة الصحابة» source (Abū Hurayra chapter); neither is an imported story or a package — not a duplicate",
+   "notes": [
+    "misprints kept as printed: «فدعُ الله» (for فادعُ), «اللَّهم أهدِ» (hamza on the imperative), «لا آله» (for لا إله)"
+   ]
+  },
+  {
+   "slug": "bayat-abi-dharr",
+   "from": [
+    249,
+    2
+   ],
+   "to": [
+    249,
+    2
+   ],
+   "title": {
+    "ar": "بَيْعَةُ أَبِي ذَرٍّ",
+    "ar_plain": "بيعة أبي ذر",
+    "tr": "Ebû Zer'in biatı",
+    "en": "Abū Dharr's pledge"
+   },
+   "level_proposed": 5,
+   "level_why": "≈130 words; numbers and their nouns (خمساً، سبعاً، ستة أيام), the conditions of a pledge in reported speech, two riwāyas joined by «وفي رواية»",
+   "people": [
+    "Abū Dharr al-Ghifārī",
+    "the Prophet ﷺ",
+    "Abū al-Muthannā (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج أحمد عن أبي ذرِ",
+    "كذا في الترغيب"
+   ],
+   "classical_sources": "Aḥmad — as quoted in al-Mundhirī's «الترغيب والترهيب»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«هل لك إلى البَيْعة ولك الجنة؟»",
+     "ref": "Aḥmad, Musnad (musnad Abī Dharr) — as al-Mundhirī gives it in al-Targhīb; to be checked by the hoca"
+    },
+    {
+     "kind": "hadith",
+     "text": "«أوصيك بتقوى الله في سرِّ أمرك وعلانيته، وإذا أسأت فأحسن، ولا تسألنَّ أحداً شيئاً وإن سقط سوطك، ولا تقبضنَّ أمانة»",
+     "ref": "Aḥmad, Musnad — via al-Targhīb; to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)"
+  },
+  {
+   "slug": "juu-abi-hurayra",
+   "from": [
+    341,
+    3
+   ],
+   "to": [
+    342,
+    0
+   ],
+   "title": {
+    "ar": "قَصْعَةُ الصُّفَّةِ",
+    "ar_plain": "قصعة الصفة",
+    "tr": "Suffe'nin tası",
+    "en": "The bowl of the Ṣuffa"
+   },
+   "level_proposed": 3,
+   "level_why": "≈100 words; a first-person anecdote with plain verbs (جئت، جعلت، أكل), the children's teasing, one blessing at the end",
+   "people": [
+    "Abū Hurayra",
+    "the Prophet ﷺ",
+    "the people of the Ṣuffa"
+   ],
+   "sources_named": [
+    "وأخرج ابن حِبَان في صحيحه عن أبي هريرة",
+    "كذا في الترغيب"
+   ],
+   "classical_sources": "Ibn Ḥibbān, Ṣaḥīḥ — as quoted in al-Mundhirī's «الترغيب والترهيب»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«كُلْ، بسم الله»",
+     "ref": "Ibn Ḥibbān, Ṣaḥīḥ — via al-Targhīb; to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprint kept: «فجعلت سقط» (probably أسقط)"
+   ]
+  },
+  {
+   "slug": "taam-al-jumua",
+   "from": [
+    351,
+    2
+   ],
+   "to": [
+    352,
+    0
+   ],
+   "title": {
+    "ar": "طَعَامُ يَوْمِ الْجُمُعَةِ",
+    "ar_plain": "طعام يوم الجمعة",
+    "tr": "Cuma günü yemeği",
+    "en": "The Friday meal"
+   },
+   "level_proposed": 3,
+   "level_why": "≈75 words; a habitual past (كانت … تجعل، كنا ننصرف) and kitchen words (سلق، قدر، شعير، عرقة، ودك)",
+   "people": [
+    "Sahl ibn Saʿd (narrator)",
+    "a woman of the Anṣār (unnamed)"
+   ],
+   "sources_named": [
+    "وأخرج البخاري عن سهل بن سعد",
+    "كذا في الترغيب"
+   ],
+   "classical_sources": "al-Bukhārī — as quoted in al-Mundhirī's «الترغيب والترهيب»",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprint kept: «ننصرف أُليها» (for إليها)"
+   ]
+  },
+  {
+   "slug": "hijrat-suhayb",
+   "from": [
+    398,
+    2
+   ],
+   "to": [
+    398,
+    2
+   ],
+   "title": {
+    "ar": "رَبِحَ صُهَيْبٌ",
+    "ar_plain": "ربح صهيب",
+    "tr": "Suheyb kazandı",
+    "en": "Ṣuhayb has profited"
+   },
+   "level_proposed": 3,
+   "level_why": "≈90 words; a short dialogue with Quraysh, one conditional question (أرأيتم إن دفعت…), the Prophet's two-word praise",
+   "people": [
+    "Ṣuhayb al-Rūmī",
+    "Quraysh",
+    "the Prophet ﷺ",
+    "Abū ʿUthmān al-Nahdī (narrator)"
+   ],
+   "sources_named": [
+    "وأخرجه ابن مَرْدَويه من طريق أبي عثمان النَّهدي",
+    "كذا في التفسير لابن كثير",
+    "وأخرجه ابن سعد من طريق أبي عثمان - نحوه"
+   ],
+   "classical_sources": "Ibn Mardawayh — as quoted in Ibn Kathīr's Tafsīr; also Ibn Saʿd",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«ربح صهيب، ربح صهيب»",
+     "ref": "Ibn Mardawayh (tafsīr, on al-Baqara 2:207) — via Ibn Kathīr's Tafsīr; Ibn Saʿd, Ṭabaqāt 3 (Ṣuhayb); to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "the paragraph begins «وأخرجه» because the compiler has just given other tellings of the same event (Shamela p. 397); the span itself is a complete narration"
+   ]
+  },
+  {
+   "slug": "abd-al-rahman-wa-sad",
+   "from": [
+    417,
+    0
+   ],
+   "to": [
+    417,
+    0
+   ],
+   "title": {
+    "ar": "دُلُّونِي عَلَى السُّوقِ",
+    "ar_plain": "دلوني على السوق",
+    "tr": "Bana çarşıyı gösterin",
+    "en": "Show me the market"
+   },
+   "level_proposed": 4,
+   "level_why": "≈160 words; dialogue, trade words (اشترى وباع فربح، أقط، سمن), the brief questions «مهيم؟» «ما أصدقتها؟»",
+   "people": [
+    "ʿAbd al-Raḥmān ibn ʿAwf",
+    "Saʿd ibn al-Rabīʿ al-Anṣārī",
+    "the Prophet ﷺ",
+    "Anas ibn Mālik (narrator)"
+   ],
+   "sources_named": [
+    "أخرج الإِمام أحمد عن أنس",
+    "كذا في البداية",
+    "وأخرجه أيضاً الشيخان عن أنس",
+    "وابن سعد عن أنس"
+   ],
+   "classical_sources": "Aḥmad — as quoted in Ibn Kathīr's «البداية والنهاية»; also al-Bukhārī and Muslim, and Ibn Saʿd",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«مَهْيَمْ»",
+     "ref": "al-Bukhārī (K. al-Buyūʿ, K. al-Nikāḥ) and Muslim (K. al-Nikāḥ) — to be checked by the hoca"
+    },
+    {
+     "kind": "hadith",
+     "text": "«أوْلم ولو بشاة»",
+     "ref": "al-Bukhārī and Muslim, as above — to be checked by the hoca"
+    }
+   ],
+   "overlap": "the same khabar stands in Ibn Saʿd's Ṭabaqāt (the shelf's full text, 3:93, line 9415) and is retold in the shelf's «صور من حياة الصحابة» and Nadwī «السيرة النبوية» sources; none of these is an imported story or a package — not a duplicate, but a later wave should not import Ibn Saʿd's telling as well"
+  },
+  {
+   "slug": "al-usayrim",
+   "from": [
+    545,
+    4
+   ],
+   "to": [
+    546,
+    0
+   ],
+   "title": {
+    "ar": "الْأُصَيْرِمُ",
+    "ar_plain": "الأصيرم",
+    "tr": "Usayrim",
+    "en": "al-Uṣayrim"
+   },
+   "level_proposed": 5,
+   "level_why": "≈195 words; a riddle-opening, a dialogue on the battlefield, oath (والله), a dense source-note at the end",
+   "people": [
+    "ʿAmr ibn Thābit ibn Waqsh, al-Uṣayrim of Banū ʿAbd al-Ashhal",
+    "Abū Hurayra",
+    "al-Ḥuṣayn and Maḥmūd ibn Asad/Labīd (narrators)",
+    "the Prophet ﷺ"
+   ],
+   "sources_named": [
+    "وأخرج ابن إسحاق عن أبي هريرة",
+    "كذا في البداية",
+    "قال في الإِصابة: هذا إسناد حسن",
+    "وأخرجه أيضاً أبو نعيم في «المعرفة» بمثله، كما في الكنز",
+    "والإِمام أحمد بمثله، كما في المجمع"
+   ],
+   "classical_sources": "Ibn Isḥāq — as quoted in Ibn Kathīr's «البداية والنهاية»; graded from Ibn Ḥajar's «الإصابة»; Abū Nuʿaym's «معرفة الصحابة» via «كنز العمال»; Aḥmad via «مجمع الزوائد»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«إنَّه من أهل الجنة»",
+     "ref": "Ibn Isḥāq (al-Sīra); Aḥmad, Musnad (ḥadīth Abī Hurayra) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "«قال الحصين: فقلت لمحمود بن أسد» comes without the isnād that names al-Ḥuṣayn (the compiler shortened it); the usual name in the sources is Maḥmūd ibn Labīd — kept as printed"
+   ]
+  },
+  {
+   "slug": "anas-ibn-al-nadr",
+   "from": [
+    572,
+    2
+   ],
+   "to": [
+    572,
+    2
+   ],
+   "title": {
+    "ar": "فَمَا تَصْنَعُونَ بِالْحَيَاةِ بَعْدَهُ؟",
+    "ar_plain": "فما تصنعون بالحياة بعده",
+    "tr": "Ondan sonra hayatı ne yapacaksınız?",
+    "en": "What will you do with life after him?"
+   },
+   "level_proposed": 3,
+   "level_why": "≈85 words; one short scene at Uḥud, two questions and an imperative (قوموا فموتوا)",
+   "people": [
+    "Anas ibn al-Naḍr",
+    "ʿUmar ibn al-Khaṭṭāb",
+    "Ṭalḥa ibn ʿUbayd Allāh",
+    "al-Qāsim ibn ʿAbd al-Raḥmān ibn Rāfiʿ (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج ابن إسحاق عن القاسم بن عبد الرحمن بن رافع",
+    "كذا في البداية"
+   ],
+   "classical_sources": "Ibn Isḥāq — as quoted in Ibn Kathīr's «البداية والنهاية»",
+   "quran_hadith": [],
+   "overlap": "the shelf's Nadwī «السيرة النبوية» source quotes the same words of Anas ibn al-Naḍr in its Uḥud chapter; that chapter is not among the Nadwī package's chapters (101–112) — not a duplicate"
+  },
+  {
+   "slug": "al-misri-wa-ibn-amr",
+   "from": [
+    782,
+    6
+   ],
+   "to": [
+    783,
+    0
+   ],
+   "title": {
+    "ar": "ابْنُ الْأَكْرَمَيْنِ",
+    "ar_plain": "ابن الأكرمين",
+    "tr": "İki soylunun oğlu",
+    "en": "Son of the two noblest"
+   },
+   "level_proposed": 4,
+   "level_why": "≈135 words; a complaint, a summons by letter, the famous closing question «مذ كم تعبدتم الناس…»; the printed text has rough patches",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "ʿAmr ibn al-ʿĀṣ",
+    "his son (unnamed)",
+    "a man of Egypt",
+    "Anas ibn Mālik (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج ابن عبد الحكم عن أنس",
+    "كذا في منتخب كنز العمال"
+   ],
+   "classical_sources": "Ibn ʿAbd al-Ḥakam («فتوح مصر») — as quoted in «منتخب كنز العمال»",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "kept as printed: «خذ السوط ضرب» (probably فاضرب), «ابن الألأمَينْ», «فلما أقلع عنه حتى تمنينا» (a word seems missing)"
+   ]
+  },
+  {
+   "slug": "abu-aqil",
+   "from": [
+    854,
+    2
+   ],
+   "to": [
+    854,
+    2
+   ],
+   "title": {
+    "ar": "صَاعُ أَبِي عَقِيلٍ",
+    "ar_plain": "صاع أبي عقيل",
+    "tr": "Ebû Akîl'in bir ölçek hurması",
+    "en": "Abū ʿAqīl's measure of dates"
+   },
+   "level_proposed": 4,
+   "level_why": "≈110 words; a night's labour, the mockers, a verse of the Qurʾān revealed, al-Haythamī's grading",
+   "people": [
+    "Abū ʿAqīl",
+    "the Prophet ﷺ",
+    "the hypocrites",
+    "Khālid ibn Yasār (in al-Haythamī's note)"
+   ],
+   "sources_named": [
+    "أخرج الطبراني عن أبي عقيل",
+    "وقال الهيثمي: رجاله ثقات"
+   ],
+   "classical_sources": "al-Ṭabarānī — graded from al-Haythamī's «مجمع الزوائد»",
+   "quran_hadith": [
+    {
+     "kind": "quran",
+     "text": "{الَّذِينَ يَلْمِزُونَ الْمُطَّوّعِينَ مِنَ الْمُؤْمِنِينَ فِي الصَّدَقَاتِ وَالَّذِينَ لاَ يَجِدُونَ إِلاَّ جُهْدَهُمْ}",
+     "ref": "al-Tawba 9:79 (the edition's own reference «(التوبة: ٧٩)»)"
+    },
+    {
+     "kind": "hadith",
+     "text": "«إنثره في الصدقة»",
+     "ref": "al-Ṭabarānī, al-Muʿjam al-Kabīr — via Majmaʿ al-Zawāʾid; to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)"
+  },
+  {
+   "slug": "abu-al-dahdah",
+   "from": [
+    857,
+    3
+   ],
+   "to": [
+    857,
+    3
+   ],
+   "title": {
+    "ar": "نَخْلَةٌ فِي الْجَنَّةِ",
+    "ar_plain": "نخلة في الجنة",
+    "tr": "Cennette bir hurma ağacı",
+    "en": "A palm tree in Paradise"
+   },
+   "level_proposed": 4,
+   "level_why": "≈120 words; a trade of a garden for one palm, the Prophet's repeated words, a wife's two-word answer",
+   "people": [
+    "Abū al-Daḥdāḥ",
+    "Umm al-Daḥdāḥ",
+    "the owner of the palm (unnamed)",
+    "the Prophet ﷺ",
+    "Anas ibn Mālik (narrator)"
+   ],
+   "sources_named": [
+    "أخرج أحد والبغوي، والحاكم عن أنس",
+    "كذا في الإِصابة",
+    "قال الهيثمي: رواه أحمد، والطبراني ورجالهما رجال الصحيح"
+   ],
+   "classical_sources": "Aḥmad, al-Baghawī, al-Ḥākim — as quoted in Ibn Ḥajar's «الإصابة»; graded from al-Haythamī's «مجمع الزوائد»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«أعطه إِياها بنخلة في الجنة»",
+     "ref": "Aḥmad, Musnad (musnad Anas) — to be checked by the hoca"
+    },
+    {
+     "kind": "hadith",
+     "text": "«كم من عَذْق رَدَاح لأبي الدحداح في الجنة»",
+     "ref": "Aḥmad; al-Ḥākim — to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprint kept: «أخرج أحد» (for أحمد, as al-Haythamī's line at the end shows)"
+   ]
+  },
+  {
+   "slug": "bint-khufaf",
+   "from": [
+    869,
+    2
+   ],
+   "to": [
+    869,
+    2
+   ],
+   "title": {
+    "ar": "بِنْتُ خُفَافٍ",
+    "ar_plain": "بنت خفاف",
+    "tr": "Hufâf'ın kızı",
+    "en": "The daughter of Khufāf"
+   },
+   "level_proposed": 5,
+   "level_why": "≈140 words; a widow's plea with a proverb-like line (ما ينضحون كراعاً، ولا لهم زرع ولا ضرع), dual nouns (غرارتين), an oath and a memory of a siege",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "the daughter of Khufāf ibn Īmāʾ al-Ghifārī",
+    "Aslam, ʿUmar's freedman (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج هو، والبخاري، والبيهقي عن أسلم",
+    "كذا في الكنز"
+   ],
+   "classical_sources": "Abū ʿUbayd («الأموال»), al-Bukhārī, al-Bayhaqī — as quoted in «كنز العمال»",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "«هو» is Abū ʿUbayd («الأموال»), named in the paragraph before the span (Shamela p. 868)",
+    "kept as printed: «ولا هم زرع» (al-Bukhārī: ولا لهم زرع), «شهد أبها» (for أبوها)"
+   ]
+  },
+  {
+   "slug": "haritha-wa-al-miskin",
+   "from": [
+    874,
+    4
+   ],
+   "to": [
+    875,
+    0
+   ],
+   "title": {
+    "ar": "خَيْطُ حَارِثَةَ",
+    "ar_plain": "خيط حارثة",
+    "tr": "Hârise'nin ipi",
+    "en": "Ḥāritha's thread"
+   },
+   "level_proposed": 3,
+   "level_why": "≈90 words; a blind man's habit told in the habitual past, one ḥadīth at the end",
+   "people": [
+    "Ḥāritha ibn al-Nuʿmān",
+    "his family",
+    "Muḥammad ibn ʿUthmān and his father (narrators)"
+   ],
+   "sources_named": [
+    "أخرج الطبراني، والحسن بن سفيان",
+    "كذا في الإِصابة",
+    "وأخرجه أبو نعيم في الحلية، وابن سعد"
+   ],
+   "classical_sources": "al-Ṭabarānī, al-Ḥasan ibn Sufyān — as quoted in Ibn Ḥajar's «الإصابة»; also Abū Nuʿaym's «الحلية» and Ibn Saʿd",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«مناولة المسكين تقي مصارع السوء»",
+     "ref": "al-Ṭabarānī, al-Muʿjam al-Kabīr (Ḥāritha ibn al-Nuʿmān) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "Ibn Saʿd has the report (the compiler names him); the shelf's Ṭabaqāt text shares at most one 5-word run with this telling (3:372) — not imported there as a story"
+  },
+  {
+   "slug": "ibil-ibn-umar",
+   "from": [
+    954,
+    2
+   ],
+   "to": [
+    954,
+    2
+   ],
+   "title": {
+    "ar": "إِبِلُ ابْنِ أَمِيرِ الْمُؤْمِنِينَ",
+    "ar_plain": "إبل ابن أمير المؤمنين",
+    "tr": "Mü'minlerin emîrinin oğlunun develeri",
+    "en": "The camels of the Commander's son"
+   },
+   "level_proposed": 4,
+   "level_why": "≈105 words; ʿUmar's irony (بخ بخ، ارعوا إبل ابن أمير المؤمنين), a public grazing-ground (الحمى) and the treasury",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "ʿAbd Allāh ibn ʿUmar"
+   ],
+   "sources_named": [
+    "وأخرج سعيد بن منصور، وابن أبي شيبة، والبيهقي عن ابن عمر",
+    "كذا في المنتخب"
+   ],
+   "classical_sources": "Saʿīd ibn Manṣūr, Ibn Abī Shayba, al-Bayhaqī — as quoted in «منتخب كنز العمال»",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprint kept: «يا عبد الله بن عر» (for عمر)"
+   ]
+  },
+  {
+   "slug": "thawban-wa-al-sawt",
+   "from": [
+    975,
+    3
+   ],
+   "to": [
+    976,
+    0
+   ],
+   "title": {
+    "ar": "سَوْطُ ثَوْبَانَ",
+    "ar_plain": "سوط ثوبان",
+    "tr": "Sevbân'ın kamçısı",
+    "en": "Thawbān's whip"
+   },
+   "level_proposed": 3,
+   "level_why": "≈125 words; one promise and the habit that kept it, told twice; simple verbs (يسقط، ينزل، يأخذ)",
+   "people": [
+    "Thawbān, the Prophet's freedman",
+    "the Prophet ﷺ",
+    "Abū Umāma (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج أحمد، والنسائي، وابن ماجه، وأبو داود بإسناد صحيح عن ثوبان",
+    "وعند ابن ماجه",
+    "كذا في الترغيب",
+    "أخرجه الطبراني"
+   ],
+   "classical_sources": "Aḥmad, al-Nasāʾī, Ibn Māja, Abū Dāwūd — as quoted in al-Mundhirī's «الترغيب والترهيب»; al-Ṭabarānī",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«من تكفَّل لي أن لا يسأل الناس شيئاً أتكفل له بالجنة»",
+     "ref": "Abū Dāwūd, K. al-Zakāt (no. 1643); Aḥmad; al-Nasāʾī; Ibn Māja — to be checked by the hoca"
+    },
+    {
+     "kind": "hadith",
+     "text": "«لا تسأل الناس شيئاً»",
+     "ref": "Ibn Māja, K. al-Zakāt — to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "two paragraphs of the book (Shamela p. 975 ¶3–4, running onto p. 976): the hadith and Ibn Māja's addition; the compiler's cross-reference to the bayʿa chapter stands inside the span"
+   ]
+  },
+  {
+   "slug": "anta-maa-man-ahbabta",
+   "from": [
+    1051,
+    3
+   ],
+   "to": [
+    1051,
+    3
+   ],
+   "title": {
+    "ar": "أَنْتَ مَعَ مَنْ أَحْبَبْتَ",
+    "ar_plain": "أنت مع من أحببت",
+    "tr": "Sevdiğinle berabersin",
+    "en": "You are with those you love"
+   },
+   "level_proposed": 2,
+   "level_why": "≈75 words; one question, one answer, Anas's joy — short sentences, common words, no isnād beyond the Companion",
+   "people": [
+    "Anas ibn Mālik",
+    "a man (unnamed)",
+    "the Prophet ﷺ",
+    "Abū Bakr",
+    "ʿUmar"
+   ],
+   "sources_named": [
+    "وأخرج الشيخان عن أنس"
+   ],
+   "classical_sources": "al-Bukhārī and Muslim («الشيخان»)",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«أنت مع من أحببت»",
+     "ref": "al-Bukhārī, K. Faḍāʾil Aṣḥāb al-Nabī (no. 3688) and Muslim, K. al-Birr (no. 2639) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprints kept: «وروسله» (for ورسوله), «أنت مع من أحبب» (the second time, for أحببت)",
+    "no «كذا في» line: the compiler names al-Bukhārī and Muslim directly"
+   ]
+  },
+  {
+   "slug": "al-ansariyya-yawm-uhud",
+   "from": [
+    1071,
+    5
+   ],
+   "to": [
+    1072,
+    0
+   ],
+   "title": {
+    "ar": "لَا أُبَالِي إِذَا سَلِمْتَ",
+    "ar_plain": "لا أبالي إذا سلمت",
+    "tr": "Sen sağ oldukça umursamam",
+    "en": "I do not mind, if you are safe"
+   },
+   "level_proposed": 4,
+   "level_why": "≈110 words; a moving scene with a list of kin (أبوك أخوك زوجك ابنك) and the formula بأبي أنت وأمي; al-Haythamī's note at the end",
+   "people": [
+    "a woman of the Anṣār (unnamed)",
+    "the Prophet ﷺ",
+    "Anas ibn Mālik (narrator)"
+   ],
+   "sources_named": [
+    "أخرج الطبراني عن أنس بن مالك",
+    "قال الهيثيم: رواه الطبراني في الأوسط"
+   ],
+   "classical_sources": "al-Ṭabarānī, al-Muʿjam al-Awsaṭ — graded from al-Haythamī's «مجمع الزوائد»",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprint kept: «قال الهيثيم» (for الهيثمي)",
+    "the shelf's tabaqat-umm-sulaym-wa-abu-talha shares only a formula (بأبي أنت وأمي) — not the same khabar"
+   ]
+  },
+  {
+   "slug": "ibn-rawaha-yajlis",
+   "from": [
+    1102,
+    4
+   ],
+   "to": [
+    1103,
+    0
+   ],
+   "title": {
+    "ar": "اجْلِسُوا",
+    "ar_plain": "اجلسوا",
+    "tr": "Oturun",
+    "en": "Sit down"
+   },
+   "level_proposed": 3,
+   "level_why": "≈80 words; one word heard and obeyed, one prayer of the Prophet",
+   "people": [
+    "ʿAbd Allāh ibn Rawāḥa",
+    "the Prophet ﷺ",
+    "ʿAbd al-Raḥmān ibn Abī Laylā (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج ابن عساكر عن عبد الرحمن بن أبي ليلى",
+    "كذا في الكنز",
+    "وأخرجه البيهقي أيضاً نحوه"
+   ],
+   "classical_sources": "Ibn ʿAsākir — as quoted in «كنز العمال»; al-Bayhaqī — via Ibn Ḥajar's «الإصابة»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«زادك الله حرصاً على طواعية الله وطواعية رسوله»",
+     "ref": "Ibn ʿAsākir; al-Bayhaqī — via Kanz al-ʿUmmāl and al-Iṣāba; to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)"
+  },
+  {
+   "slug": "abu-musa-yastadhin",
+   "from": [
+    1311,
+    5
+   ],
+   "to": [
+    1311,
+    5
+   ],
+   "title": {
+    "ar": "اسْتَأْذَنْتُ ثَلَاثًا",
+    "ar_plain": "استأذنت ثلاثا",
+    "tr": "Üç kez izin istedim",
+    "en": "I asked leave three times"
+   },
+   "level_proposed": 4,
+   "level_why": "≈120 words; nested reported speech (he said that he said), an oath (والله لتقيمن), the youngest witness",
+   "people": [
+    "Abū Mūsā al-Ashʿarī",
+    "ʿUmar ibn al-Khaṭṭāb",
+    "Ubayy ibn Kaʿb",
+    "Abū Saʿīd al-Khudrī (narrator)",
+    "ʿUbayd ibn ʿUmayr (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج البخاري عن أبي سعيد الخدري",
+    "وعنده أيضاً من طريق عُبيد بن عُمير"
+   ],
+   "classical_sources": "al-Bukhārī",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "«إذا استأذن أحدكم فلم يُؤذن له فليرجع»",
+     "ref": "al-Bukhārī, K. al-Istiʾdhān (no. 6245); Muslim, K. al-Ādāb (no. 2153) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "misprint kept: «قالت: ما منعك؟» (for قال)"
+   ]
+  },
+  {
+   "slug": "salman-wa-qudama",
+   "from": [
+    1380,
+    2
+   ],
+   "to": [
+    1380,
+    2
+   ],
+   "title": {
+    "ar": "سَلْمَانُ يَسُفُّ الْخُوصَ",
+    "ar_plain": "سلمان يسف الخوص",
+    "tr": "Selmân hurma yaprağı örüyor",
+    "en": "Salmān weaving palm-leaves"
+   },
+   "level_proposed": 2,
+   "level_why": "≈75 words; a visit and a greeting; plain narrative with one rare verb (يسف خوصاً)",
+   "people": [
+    "Salmān al-Fārisī",
+    "Salāma al-ʿIjlī (narrator)",
+    "his nephew Qudāma"
+   ],
+   "sources_named": [
+    "وأخرج أبو نُعَيم في الحلية عن سلامة العجلي"
+   ],
+   "classical_sources": "Abū Nuʿaym, «حلية الأولياء»",
+   "quran_hadith": [],
+   "overlap": "none (no shared run of words with any shelf source)"
+  },
+  {
+   "slug": "salman-fi-al-madbagha",
+   "from": [
+    1380,
+    3
+   ],
+   "to": [
+    1380,
+    3
+   ],
+   "title": {
+    "ar": "سَلْمَانُ فِي الْمَدْبَغَةِ",
+    "ar_plain": "سلمان في المدبغة",
+    "tr": "Selmân tabakhanede",
+    "en": "Salmān at the tannery"
+   },
+   "level_proposed": 3,
+   "level_why": "≈75 words; a short meeting and one saying about souls that know each other",
+   "people": [
+    "Salmān al-Fārisī",
+    "al-Ḥārith ibn ʿUmayra (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج ابن عساكر عن الحارث بن عميرة",
+    "كذا في المنتخب",
+    "وأخرجه أبو نعيم في الحلية عن الحارث مطوَّلاً"
+   ],
+   "classical_sources": "Ibn ʿAsākir — as quoted in «منتخب كنز العمال»; Abū Nuʿaym, «حلية الأولياء»",
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "الأرواح جنود مجنَّدة فما تعارف منها في الله ائتلف وما كان في غير الله اختلف",
+     "ref": "Salmān's words here; the compiler notes that Abū Nuʿaym gives them as the Prophet's; the Prophet's «الأرواح جنود مجندة» is in al-Bukhārī (K. Aḥādīth al-Anbiyāʾ, no. 3336, muʿallaq) and Muslim (K. al-Birr, no. 2638) — to be checked by the hoca"
+    }
+   ],
+   "overlap": "none (no shared run of words with any shelf source)"
+  },
+  {
+   "slug": "al-habashi-yabki",
+   "from": [
+    1456,
+    5
+   ],
+   "to": [
+    1457,
+    0
+   ],
+   "title": {
+    "ar": "بُكَاءُ الْحَبَشِيِّ",
+    "ar_plain": "بكاء الحبشي",
+    "tr": "Habeşlinin ağlaması",
+    "en": "The Abyssinian weeps"
+   },
+   "level_proposed": 4,
+   "level_why": "≈90 words; a verse, a description in three steps (احمرت … ابيضت … اسودت), a ḥadīth qudsī with an oath",
+   "people": [
+    "the Prophet ﷺ",
+    "a black man (unnamed)",
+    "Jibrīl",
+    "Anas ibn Mālik (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج البيهقي والأصبهاني عن أنس",
+    "كذا في الترغيب"
+   ],
+   "classical_sources": "al-Bayhaqī; al-Aṣbahānī — as quoted in al-Mundhirī's «الترغيب والترهيب»",
+   "quran_hadith": [
+    {
+     "kind": "quran",
+     "text": "{وَقُودُهَا النَّاسُ وَالْحِجَارَةُ}",
+     "ref": "al-Baqara 2:24 / al-Taḥrīm 66:6 (no reference printed)"
+    },
+    {
+     "kind": "hadith",
+     "text": "«وعزَّتي وجلالي وارتفاعي فوق عرشي، لا تبكي عين عبد في الدنيا من مخافتي إلا كثرت ضحكها في الجنة»",
+     "ref": "al-Bayhaqī, Shuʿab al-Īmān; al-Aṣbahānī, al-Targhīb — via al-Mundhirī; to be checked by the hoca"
+    }
+   ],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "printed «رجل اسود» without hamza — kept"
+   ]
+  },
+  {
+   "slug": "nil-misr",
+   "from": [
+    1597,
+    2
+   ],
+   "to": [
+    1598,
+    0
+   ],
+   "title": {
+    "ar": "بِطَاقَةُ عُمَرَ إِلَى النِّيلِ",
+    "ar_plain": "بطاقة عمر إلى النيل",
+    "tr": "Ömer'in Nil'e mektubu",
+    "en": "ʿUmar's card to the Nile"
+   },
+   "level_proposed": 6,
+   "level_why": "≈190 words; long sentences, a Coptic month (بؤنة), a custom told in conditionals, a letter, a measure (ستة عشر ذراعاً) and a cross-reference",
+   "people": [
+    "ʿAmr ibn al-ʿĀṣ",
+    "ʿUmar ibn al-Khaṭṭāb",
+    "the people of Egypt",
+    "Qays ibn al-Ḥajjāj (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج الحافظ أبو القاسم اللالكائي في السنة",
+    "كما في التفسير لابن كثير",
+    "وأخرجه أيضاً ابن عساكر وأبو الشيخ وغيرهما"
+   ],
+   "classical_sources": "al-Lālakāʾī, «شرح أصول اعتقاد أهل السنة» (كرامات الأولياء) — as quoted in Ibn Kathīr's Tafsīr; also Ibn ʿAsākir and Abū al-Shaykh",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "the compiler shortens the middle himself («فذكر الحديث كما سيأتي في باب التأييدات الغيبية … وفي آخره») — the span is one contiguous run of the book as printed; ʿUmar's card itself is not quoted here",
+    "misprint kept: «من هذا الشعر» (for الشهر)"
+   ]
+  },
+  {
+   "slug": "abu-muallaq",
+   "from": [
+    1779,
+    2
+   ],
+   "to": [
+    1779,
+    2
+   ],
+   "title": {
+    "ar": "أَبُو مِعْلَقٍ وَاللِّصُّ",
+    "ar_plain": "أبو معلق واللص",
+    "tr": "Ebû Mi'lak ve hırsız",
+    "en": "Abū Miʿlaq and the robber"
+   },
+   "level_proposed": 6,
+   "level_why": "≈200 words; a long supplication full of divine names and rhymed phrases, an angel's account of three heavens, a conditional promise at the end",
+   "people": [
+    "Abū Miʿlaq al-Anṣārī",
+    "a robber",
+    "an angel",
+    "Anas ibn Mālik (narrator)"
+   ],
+   "sources_named": [
+    "وأخرج ابن أبي الدنيا في كتاب مُجَابي الدعوة عن أنس بن مالك",
+    "وأخرجه أبو موسى في كتاب الوظائف بتمامه، كذا في الإصابة"
+   ],
+   "classical_sources": "Ibn Abī al-Dunyā, «مجابو الدعوة»; Abū Mūsā al-Madīnī, «الوظائف» — as quoted in Ibn Ḥajar's «الإصابة»",
+   "quran_hadith": [],
+   "overlap": "none: no line shared with any tabaqat-*/siyar-*/suwar-* source or story package on the shelf (5-word shingle check, the formulae left aside)",
+   "notes": [
+    "the last page of the Shamela e-text (4:205) gives this heading and paragraph TWICE (¶1–2 and ¶3–4, identical); the span is the first copy, the repetition is the e-text's and is recorded here, not imported",
+    "misprint kept: «فإني فاتلك» (for قاتلك)",
+    "the angel's promise «من توضأ وصلَّى أربع ركعات …» is not a ḥadīth of the Prophet; Ibn Ḥajar's grading of the report is not quoted in the span"
+   ]
+  }
+ ]
+}

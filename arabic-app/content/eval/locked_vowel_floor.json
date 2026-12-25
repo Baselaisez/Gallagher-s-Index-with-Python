@@ -1,0 +1,26 @@
+{
+ "_": "v369-vowel floors (CLAUDE.md «v369-vowel»): measured 2026-12-03 on the build of commit «v369-vowel 3» (the shipped one; «v369-vowel 2» gave the same to ±0.01), each pinned a little under the measurement (rates −0.3 pt, coverage −1 pt). floor = the whole locked set (node tools/eval_locked_vowel.js --floor); locked8 / devside8 = every 8th sentence, typed bare, Zabt lab (the smoke check). Measured: whole set — whole 77.37, stem 84.86, ending 82.63, less-endings ending 81.57, offered 88.31, certain 99.46 at 22.19 % coverage; locked8 — whole 78.01, ending 83.44, offered 88.63, certain 99.32 at 22.70 %; devside8 — whole 86.03, ending 87.44, offered 96.07, certain 99.92 at 25.01 %. RE-PINNED 2026-12-22 (v373-REL) for the owner's licence decision of that day: the prior trained on Tashkeela (GPL-2.0) no longer ships, the clean prior does (CLAUDE.md «v373-REL», «v373-ML (clean)»). Measured in the whole suite on the release tree — locked8: whole 71.21, ending 79.62, offered 77.64, coverage 15.73; devside8: whole 77.81, ending 80.94, offered 86.37, coverage 15.00; the precision of «certain» kept its floors (99.0 / 99.6) in both. «floor» (the whole locked set) was NOT measured again: its figures are the old prior's. (v380, 2026-12-23) That block is named «floor_v369_gpl_prior» now and is history; no script compares with it. There is no floor for the whole set: --floor says so and fails until a «floor» is pinned from the next planned read of the whole set.",
+ "floor_v369_gpl_prior": {
+  "whole": 77.0,
+  "stem": 84.5,
+  "ending": 82.3,
+  "pEnding": 81.2,
+  "offered": 88.0,
+  "certain": 99.1,
+  "coverage": 21.1
+ },
+ "locked8": {
+  "whole": 71.2,
+  "ending": 79.6,
+  "offered": 77.6,
+  "certain": 99.0,
+  "coverage": 15.7
+ },
+ "devside8": {
+  "whole": 77.8,
+  "ending": 80.9,
+  "offered": 86.3,
+  "certain": 99.6,
+  "coverage": 14.9
+ }
+}

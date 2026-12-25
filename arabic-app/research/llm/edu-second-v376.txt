@@ -1,0 +1,6 @@
+THE SECOND READING — office, state and sign only, 200 questions
+  rule engine            right  91.0 %  wrong   5.5 %   (the exam's own count: right  55.0 %, wrong  42.0 %)   {'case': 4, 'role': 8, 'sign': 1}
+  copying the old line   right  84.0 %  wrong  13.5 %   (the exam's own count: right  58.5 %, wrong  41.0 %)   {'role': 24, 'case': 6, 'sign': 2}
+  gold                   right 100.0 %  wrong   0.0 %   (the exam's own count: right 100.0 %, wrong   0.0 %)   {}
+  gold against rule engine: better in 18, worse in 0 questions, p = 0.0000
+  gold against copying the old line: better in 32, worse in 0 questions, p = 0.0000

@@ -1,0 +1,13 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3826,4 +3826,10 @@
+ .pg-week > span { grid-template-rows: 30px auto; align-content: start; }
+ .pg-week > .hit { margin: 0; padding: 0; border: 0; background: none; content-visibility: visible; }
++#conjFormSeg, #conjBabSeg, #conjRubaiSeg { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tap), 1fr)); }
++#conjBabSeg, #conjRubaiSeg { direction: rtl; grid-template-columns: repeat(3, 1fr); }
++#conjMulhaqSeg { display: flex; flex-wrap: nowrap; direction: rtl; max-width: 100%; overflow-x: auto; scrollbar-width: none; } #conjMulhaqSeg::-webkit-scrollbar { display: none; }
++:is(#conjFormSeg, #conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button { min-height: var(--tap); padding: 0 var(--s2); white-space: nowrap; font-size: var(--t-md); } #conjMulhaqSeg > button { flex: none; padding: 0 var(--s3); }
++:is(#conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button[lang="ar"] { font-size: 1.2rem; }
++:is(#conjFormSeg, #conjBabSeg) > button.attested::after { position: static; transform: none; width: auto; height: auto; }
+ /* ==== v380-DES END ==== */
+ </style>

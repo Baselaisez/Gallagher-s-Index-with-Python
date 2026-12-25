@@ -1,0 +1,117 @@
+{
+ "when": "2026-12-21T11:43:11.739Z",
+ "chromium": "158.0.8127.88",
+ "page_error": null,
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "load": {
+  "ms_total": 623,
+  "ms_runtime_and_vocab": 30,
+  "ms_model_fetch": 79,
+  "ms_session_create": 514,
+  "model_bytes": 25346388,
+  "downloaded": [
+   {
+    "name": "ft_web.js",
+    "bytes": 6355
+   },
+   {
+    "name": "ort.wasm.min.js",
+    "bytes": 53796
+   },
+   {
+    "name": "vocab.txt",
+    "bytes": 304561
+   },
+   {
+    "name": "meta.json",
+    "bytes": 1279
+   },
+   {
+    "name": "model.onnx",
+    "bytes": 25346388
+   },
+   {
+    "name": "ort-wasm-simd-threaded.mjs",
+    "bytes": 24738
+   },
+   {
+    "name": "ort-wasm-simd-threaded.wasm",
+    "bytes": 14848852
+   }
+  ],
+  "ort_version": "1.31.1",
+  "heap_bytes": 30143479
+ },
+ "compare": {
+  "rows": 200,
+  "words": 2752,
+  "windows_same": 200,
+  "windows": 200,
+  "top_same": {
+   "end": 2744,
+   "role": 2731,
+   "case": 2752,
+   "diac": 10977
+  },
+  "top_n": {
+   "end": 2752,
+   "role": 2752,
+   "case": 2752,
+   "diac": 11002
+  },
+  "max_abs_prob_diff": 0.020035411474097375,
+  "ms_per_sentence_median": 22.1,
+  "ms_p90": 33.2,
+  "equal": false,
+  "heap_bytes_after": 43003772
+ },
+ "download": {
+  "files": [
+   {
+    "url": "/ort/ort.wasm.min.js",
+    "bytes": 53796,
+    "gzip": 17171
+   },
+   {
+    "url": "/trial/vocab.txt",
+    "bytes": 304561,
+    "gzip": 110729
+   },
+   {
+    "url": "/trial/meta.json",
+    "bytes": 1279,
+    "gzip": 603
+   },
+   {
+    "url": "/trial/model.onnx",
+    "bytes": 25346388,
+    "gzip": 22035575
+   },
+   {
+    "url": "/ort/ort-wasm-simd-threaded.mjs",
+    "bytes": 24738,
+    "gzip": 9223
+   },
+   {
+    "url": "/ort/ort-wasm-simd-threaded.wasm",
+    "bytes": 14848852,
+    "gzip": 3836894
+   },
+   {
+    "url": "/trial/vectors.json",
+    "bytes": 3467316,
+    "gzip": 1061200
+   }
+  ],
+  "bytes": 44046930,
+  "gzip": 27071395,
+  "before_load_bytes": 0
+ },
+ "memory": {
+  "renderer_rss_before_load": 200966144,
+  "renderer_rss_after_200": 420708352,
+  "js_heap_after": 43003772
+ }
+}

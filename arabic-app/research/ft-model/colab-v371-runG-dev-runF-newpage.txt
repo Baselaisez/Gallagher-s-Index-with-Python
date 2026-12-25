@@ -1,0 +1,97 @@
+v371-M — DEV: the engine alone against engine + model ranking, and the model as a checker (2026-12-11T08:03Z)
+run: runF2
+rows 4187, words judged 55884, every row aligned
+
+TAU — how much stronger the model's preference must be to leave the engine's first choice (macro ending accuracy of the tier over the DEV sources; «never» = the tier keeps the engine's choice):
+   open   τ=0.0 0.8702  τ=0.1 0.8688  τ=0.2 0.8686  τ=0.3 0.8662  τ=0.5 0.8660  τ=0.7 0.8601  never 0.7081   → chosen τ = 0.0
+   likely τ=0.0 0.9692  τ=0.1 0.9689  τ=0.2 0.9700  τ=0.3 0.9702  τ=0.5 0.9722  τ=0.7 0.9729  never 0.9602   → chosen τ = 0.7
+THETA — the checker's threshold (macro F1 of the flags on LIKELY words):
+   θ=0.00 0.519  θ=0.50 0.517  θ=0.60 0.532  θ=0.70 0.556  θ=0.80 0.569  θ=0.90 0.572  θ=0.95 0.509  θ=0.98 0.447   → chosen θ = 0.90
+
+dev-roles — 8852 words with a written ending
+   ending, all words        engine first 88.59 % (7842 / 8852) · engine + ranking 94.95 % (8405 / 8852) · right or offered 96.67 % (8557 / 8852) · model alone 95.93 % (8492 / 8852)
+     tier certain    1760      engine first 99.09 % (1744 / 1760) · engine + ranking 99.09 % (1744 / 1760) · offered 99.09 % (1744 / 1760) · model alone 99.15 % (1745 / 1760)
+     tier likely     3711      engine first 96.87 % (3595 / 3711) · engine + ranking 98.19 % (3644 / 3711) · offered 98.81 % (3667 / 3711) · model alone 97.63 % (3623 / 3711)
+     tier open       3381      engine first 74.03 % (2503 / 3381) · engine + ranking 89.23 % (3017 / 3381) · offered 93.05 % (3146 / 3381) · model alone 92.40 % (3124 / 3381)
+   ranking moved 743 words off the engine's first choice: wrong→right 629, right→wrong 66 (net +563; exact sign test p = 3.8e-116)
+   whole word (8852 written whole)   engine first 73.08 % (6469 / 8852) · engine + ranking 77.96 % (6901 / 8852) · right or offered 82.42 % (7296 / 8852)
+   checker θ=0.90, tier all      engine wrong 1010 of 8852 · flags 853 · precision 90.15 % (769 / 853) · recall 76.14 % (769 / 1010)
+   checker θ=0.90, tier likely   engine wrong 116 of 3711 · flags 107 · precision 71.96 % (77 / 107) · recall 66.38 % (77 / 116)
+   checker θ=0.90, tier open     engine wrong 878 of 3381 · flags 737 · precision 93.22 % (687 / 737) · recall 78.25 % (687 / 878)
+   checker θ=0.90, tier certain  engine wrong 16 of 1760 · flags 9 · precision 55.56 % (5 / 9) · recall 31.25 % (5 / 16)
+   role (7757 words with a gold role)   engine first 74.50 % (5779 / 7757) (silent 473) · engine + ranking 83.69 % (6492 / 7757) · right or offered 87.53 % (6790 / 7757) · model alone 88.93 % (6898 / 7757)
+
+dev-side — 41133 words with a written ending
+   ending, all words        engine first 89.65 % (36877 / 41133) · engine + ranking 95.32 % (39210 / 41133) · right or offered 98.09 % (40349 / 41133) · model alone 93.80 % (38581 / 41133)
+     tier certain   10432      engine first 99.26 % (10355 / 10432) · engine + ranking 99.26 % (10355 / 10432) · offered 99.26 % (10355 / 10432) · model alone 98.74 % (10301 / 10432)
+     tier likely    18213      engine first 96.82 % (17633 / 18213) · engine + ranking 97.64 % (17784 / 18213) · offered 99.22 % (18071 / 18213) · model alone 94.19 % (17154 / 18213)
+     tier open      12488      engine first 71.18 % (8889 / 12488) · engine + ranking 88.65 % (11071 / 12488) · offered 95.48 % (11923 / 12488) · model alone 89.09 % (11126 / 12488)
+   ranking moved 3549 words off the engine's first choice: wrong→right 2814, right→wrong 481 (net +2333; exact sign test p = 0)
+   whole word (41133 written whole)   engine first 84.99 % (34960 / 41133) · engine + ranking 89.72 % (36903 / 41133) · right or offered 94.95 % (39056 / 41133)
+   checker θ=0.90, tier all      engine wrong 4256 of 41133 · flags 3599 · precision 82.38 % (2965 / 3599) · recall 69.67 % (2965 / 4256)
+   checker θ=0.90, tier likely   engine wrong 580 of 18213 · flags 587 · precision 49.91 % (293 / 587) · recall 50.52 % (293 / 580)
+   checker θ=0.90, tier open     engine wrong 3599 of 12488 · flags 2974 · precision 89.34 % (2657 / 2974) · recall 73.83 % (2657 / 3599)
+   checker θ=0.90, tier certain  engine wrong 77 of 10432 · flags 38 · precision 39.47 % (15 / 38) · recall 19.48 % (15 / 77)
+
+dev-typed — 3102 words with a written ending
+   ending, all words        engine first 79.56 % (2468 / 3102) · engine + ranking 86.98 % (2698 / 3102) · right or offered 90.91 % (2820 / 3102) · model alone 88.59 % (2748 / 3102)
+     tier certain     551      engine first 96.19 % (530 / 551) · engine + ranking 96.19 % (530 / 551) · offered 96.19 % (530 / 551) · model alone 95.64 % (527 / 551)
+     tier likely     1082      engine first 92.24 % (998 / 1082) · engine + ranking 94.73 % (1025 / 1082) · offered 96.86 % (1048 / 1082) · model alone 93.35 % (1010 / 1082)
+     tier open       1469      engine first 63.99 % (940 / 1469) · engine + ranking 77.81 % (1143 / 1469) · offered 84.55 % (1242 / 1469) · model alone 82.44 % (1211 / 1469)
+   ranking moved 340 words off the engine's first choice: wrong→right 258, right→wrong 28 (net +230; exact sign test p = 9.1e-48)
+   whole word (3102 written whole)   engine first 64.41 % (1998 / 3102) · engine + ranking 70.05 % (2173 / 3102) · right or offered 76.24 % (2365 / 3102)
+   checker θ=0.90, tier all      engine wrong 634 of 3102 · flags 361 · precision 88.37 % (319 / 361) · recall 50.32 % (319 / 634)
+   checker θ=0.90, tier likely   engine wrong 84 of 1082 · flags 46 · precision 71.74 % (33 / 46) · recall 39.29 % (33 / 84)
+   checker θ=0.90, tier open     engine wrong 529 of 1469 · flags 313 · precision 91.37 % (286 / 313) · recall 54.06 % (286 / 529)
+   checker θ=0.90, tier certain  engine wrong 21 of 551 · flags 2 · precision  0.00 % (0 / 2) · recall  0.00 % (0 / 21)
+
+owner-dev — 971 words with a written ending
+   ending, all words        engine first 91.45 % (888 / 971) · engine + ranking 97.12 % (943 / 971) · right or offered 98.46 % (956 / 971) · model alone 96.29 % (935 / 971)
+     tier certain     253      engine first 100.00 % (253 / 253) · engine + ranking 100.00 % (253 / 253) · offered 100.00 % (253 / 253) · model alone 100.00 % (253 / 253)
+     tier likely      429      engine first 98.14 % (421 / 429) · engine + ranking 98.60 % (423 / 429) · offered 99.53 % (427 / 429) · model alone 96.04 % (412 / 429)
+     tier open        289      engine first 74.05 % (214 / 289) · engine + ranking 92.39 % (267 / 289) · offered 95.50 % (276 / 289) · model alone 93.43 % (270 / 289)
+   ranking moved 66 words off the engine's first choice: wrong→right 59, right→wrong 4 (net +55; exact sign test p = 1.4e-13)
+   whole word (971 written whole)   engine first 86.92 % (844 / 971) · engine + ranking 91.66 % (890 / 971) · right or offered 96.19 % (934 / 971)
+   checker θ=0.90, tier all      engine wrong 83 of 971 · flags 71 · precision 87.32 % (62 / 71) · recall 74.70 % (62 / 83)
+   checker θ=0.90, tier likely   engine wrong 8 of 429 · flags 9 · precision 55.56 % (5 / 9) · recall 62.50 % (5 / 8)
+   checker θ=0.90, tier open     engine wrong 75 of 289 · flags 62 · precision 91.94 % (57 / 62) · recall 76.00 % (57 / 75)
+   checker θ=0.90, tier certain  engine wrong 0 of 253 · flags 0 · precision — · recall —
+   role (972 words with a gold role)   engine first 87.04 % (846 / 972) (silent 22) · engine + ranking 91.15 % (886 / 972) · right or offered 91.87 % (893 / 972) · model alone 95.68 % (930 / 972)
+
+── dev-side by genre
+dev-side · adab — 10821 words with a written ending
+   ending, all words        engine first 88.81 % (9610 / 10821) · engine + ranking 95.13 % (10294 / 10821) · right or offered 97.58 % (10559 / 10821) · model alone 94.58 % (10235 / 10821)
+dev-side · fiqh — 7892 words with a written ending
+   ending, all words        engine first 90.33 % (7129 / 7892) · engine + ranking 95.51 % (7538 / 7892) · right or offered 98.48 % (7772 / 7892) · model alone 94.39 % (7449 / 7892)
+dev-side · hadith — 10976 words with a written ending
+   ending, all words        engine first 90.26 % (9907 / 10976) · engine + ranking 94.91 % (10417 / 10976) · right or offered 98.82 % (10847 / 10976) · model alone 90.70 % (9955 / 10976)
+dev-side · quran — 5962 words with a written ending
+   ending, all words        engine first 87.86 % (5238 / 5962) · engine + ranking 94.97 % (5662 / 5962) · right or offered 96.46 % (5751 / 5962) · model alone 95.94 % (5720 / 5962)
+dev-side · usul — 5482 words with a written ending
+   ending, all words        engine first 91.08 % (4993 / 5482) · engine + ranking 96.66 % (5299 / 5482) · right or offered 98.87 % (5420 / 5482) · model alone 95.26 % (5222 / 5482)
+
+── the checker at every θ, all DEV sources pooled, by the engine's tier (flags · precision = flagged words the engine had wrong · recall = the engine's wrong words flagged)
+   likely  θ=0.00  engine wrong   788 of  23435 · flags  1434 · precision 35.50 % (509 / 1434) · recall 64.59 % (509 / 788)
+   likely  θ=0.50  engine wrong   788 of  23435 · flags  1402 · precision 35.66 % (500 / 1402) · recall 63.45 % (500 / 788)
+   likely  θ=0.60  engine wrong   788 of  23435 · flags  1244 · precision 39.07 % (486 / 1244) · recall 61.68 % (486 / 788)
+   likely  θ=0.70  engine wrong   788 of  23435 · flags  1101 · precision 43.23 % (476 / 1101) · recall 60.41 % (476 / 788)
+   likely  θ=0.80  engine wrong   788 of  23435 · flags   951 · precision 47.42 % (451 / 951) · recall 57.23 % (451 / 788)
+   likely  θ=0.90  engine wrong   788 of  23435 · flags   749 · precision 54.47 % (408 / 749) · recall 51.78 % (408 / 788)
+   likely  θ=0.95  engine wrong   788 of  23435 · flags   621 · precision 59.74 % (371 / 621) · recall 47.08 % (371 / 788)
+   likely  θ=0.98  engine wrong   788 of  23435 · flags   474 · precision 65.19 % (309 / 474) · recall 39.21 % (309 / 788)
+   open    θ=0.00  engine wrong  5081 of  17627 · flags  5358 · precision 83.22 % (4459 / 5358) · recall 87.76 % (4459 / 5081)
+   open    θ=0.50  engine wrong  5081 of  17627 · flags  5259 · precision 83.82 % (4408 / 5259) · recall 86.75 % (4408 / 5081)
+   open    θ=0.60  engine wrong  5081 of  17627 · flags  5032 · precision 84.96 % (4275 / 5032) · recall 84.14 % (4275 / 5081)
+   open    θ=0.70  engine wrong  5081 of  17627 · flags  4780 · precision 86.30 % (4125 / 4780) · recall 81.18 % (4125 / 5081)
+   open    θ=0.80  engine wrong  5081 of  17627 · flags  4504 · precision 88.10 % (3968 / 4504) · recall 78.09 % (3968 / 5081)
+   open    θ=0.90  engine wrong  5081 of  17627 · flags  4086 · precision 90.23 % (3687 / 4086) · recall 72.56 % (3687 / 5081)
+   open    θ=0.95  engine wrong  5081 of  17627 · flags  3728 · precision 92.22 % (3438 / 3728) · recall 67.66 % (3438 / 5081)
+   open    θ=0.98  engine wrong  5081 of  17627 · flags  3227 · precision 94.64 % (3054 / 3227) · recall 60.11 % (3054 / 5081)
+   certain θ=0.00  engine wrong   114 of  12996 · flags   134 · precision 29.10 % (39 / 134) · recall 34.21 % (39 / 114)
+   certain θ=0.50  engine wrong   114 of  12996 · flags   132 · precision 29.55 % (39 / 132) · recall 34.21 % (39 / 114)
+   certain θ=0.60  engine wrong   114 of  12996 · flags   109 · precision 28.44 % (31 / 109) · recall 27.19 % (31 / 114)
+   certain θ=0.70  engine wrong   114 of  12996 · flags    93 · precision 29.03 % (27 / 93) · recall 23.68 % (27 / 114)
+   certain θ=0.80  engine wrong   114 of  12996 · flags    75 · precision 34.67 % (26 / 75) · recall 22.81 % (26 / 114)
+   certain θ=0.90  engine wrong   114 of  12996 · flags    49 · precision 40.82 % (20 / 49) · recall 17.54 % (20 / 114)
+   certain θ=0.95  engine wrong   114 of  12996 · flags    36 · precision 44.44 % (16 / 36) · recall 14.04 % (16 / 114)
+   certain θ=0.98  engine wrong   114 of  12996 · flags    17 · precision 47.06 % (8 / 17) · recall  7.02 % (8 / 114)

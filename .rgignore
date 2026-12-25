@@ -1,0 +1,11 @@
+# (v380) Files that hold TEST rows (the locked sets, the owner's sentences): a plain `rg WORD` passes them over, so no row lands in a log by accident.
+# THIS IS A GUARD AGAINST ACCIDENTS, NO LOCK: `rg WORD FILE`, a shell pattern (`rg WORD content/eval/*.jsonl` names every file), the folder owner-sentences named,
+# `rg -g`, `rg -u` and `grep -r` still print them; so does an agent's search tool when its file filter («glob») is set, because that is `rg -g`. The rule stays: name the files you
+# search, never `grep -r content/eval`. No tool of ours searches with rg, and a tool that opens a file by its path is not touched by this list.
+# The TRAIN rows of owner_sentences.jsonl are passed over too: read them with a script that filters by «split».
+# Names without a folder on purpose: rg applies an anchored line of this file (/arabic-app/…) only when it runs in this folder, and our commands run in
+# arabic-app/. The same four entries stand in .gitattributes with their folders (tools/ml/tests/test_v380.py compares them).
+locked_*.jsonl
+owner_sentences.jsonl
+hadith372_wall.json
+owner-sentences/

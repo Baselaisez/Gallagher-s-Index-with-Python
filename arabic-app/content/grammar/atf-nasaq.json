@@ -1,0 +1,113 @@
+{
+ "id": "atf-nasaq",
+ "title": {
+  "ar": "عَطْفُ النَّسَق",
+  "en": "Coupling (atf al-nasaq)",
+  "tr": "Atf-ı nesak (bağlama)"
+ },
+ "level": 2,
+ "group": "nahw",
+ "review": "pending-scholarly-review",
+ "mamul": "tabai",
+ "classicalSources": [
+  "العوامل (البيركوي) — التوابع",
+  "إظهار الأسرار (البيركوي)",
+  "قطر الندى (ابن هشام)",
+  "الكافية (ابن الحاجب) — ص 30",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 15"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:30.atf",
+   "ar": "العطف: تابع مقصود بالنّسبة مع متبوعه، يتوسّط بينه وبين متبوعه أحد الحروف العشرة …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "30",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:432",
+   "en": "Coupling: a word that follows another, and what is said is meant of the two together; one of the ten letters stands between them …",
+   "tr": "Atıf: kendinden önceki kelimeye uyan kelimedir (tâbi); söylenen söz ikisi hakkında birlikte kastedilir. Aralarında on harften biri bulunur …"
+  },
+  {
+   "id": "ajurrumiyya:106.1",
+   "ar": "فإن عَطَفْتَ بها على مرفوعٍ رَفَعْتَ، أو على منصوب نَصَبْتَ، أو على مخفوض خَفَضْتَ، أو على مجزوم جَزَمْتَ …",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "15",
+   "source": "research/sources/al-ajurrumiyya-src.txt:107",
+   "en": "Join with them to a word in rafʿ and you give rafʿ; to one in naṣb, naṣb; to one in jarr, jarr; to one in jazm, jazm …",
+   "tr": "Onlarla merfûa atfedersen ref', mansûba nasb, mecrûra cer, meczûma cezm verirsin …"
+  }
+ ],
+ "plain": {
+  "en": "«And», «or», «then» join two words, and the second does the same work as the first.",
+  "tr": "«Ve», «veya», «sonra» iki kelimeyi bağlar; ikincisi birinciyle aynı görevi görür."
+ },
+ "explanation": {
+  "en": "Coupling joins a second word to a first through one of the letters of atf, and the second then takes the FIRST'S CASE — it is governed «by way of following» (بِالتَّبَعِيَّةِ), which is why Birgivi puts it among the tawabi' rather than among the governed-by-a-word. The Awamil lists ten letters: وَ (mere joining), فَ (joining with sequence), ثُمَّ (sequence with delay), حَتَّى (up to and including), أَوْ and إِمَّا (alternatives), أَمْ (in questions), لَا and بَلْ and لَكِنْ (correcting or setting aside). The rule to hold onto is that the conjunct copies whatever case the first word had: after a mansub it is mansub, after a majrur it is majrur.",
+  "tr": "Atf, ikinci bir kelimeyi atıf harflerinden biriyle birinciye bağlar; ikinci kelime böylece BİRİNCİNİN İ'RABINI alır — «tebe'iyyet yoluyla» âmillenmiştir; Birgivî'nin onu bir kelimeyle âmillenenler arasında değil, tâbiler arasında sayması bundandır. Avâmil on harf sayar: وَ (mutlak bağlama), فَ (tertip ile), ثُمَّ (tertip ve mühlet ile), حَتَّى (gaye ile), أَوْ ve إِمَّا (tercih), أَمْ (soruda), لَا ile بَلْ ve لَكِنْ (idrâb ve istidrâk). Akılda tutulacak kural: ma'tûf, birincinin i'rabını kopyalar — mansubdan sonra mansub, mecrûrdan sonra mecrûr olur."
+ },
+ "examples": [
+  {
+   "ar": "قَالَ كَلِيلَةُ الثَّوْرُ قَوِيٌّ وَعَاقِلٌ",
+   "en": "Kalīla said: The bull is strong and wise. — both words tell about the bull; here both show it with the same sign ـٌ.",
+   "tr": "Kelîle dedi ki: Öküz hem güçlü hem akıllıdır. — iki kelime de öküzü anlatır; burada ikisi de bunu aynı işaretle, ـٌ ile gösterir.",
+   "sourceStory": "kalila-04-al-ghurab-wa-al-hayya",
+   "chapter": 1,
+   "sentence": "s10"
+  },
+  {
+    "ar": "فَخَرَجَ دِمْنَةُ وَذَهَبَ إِلَى الثَّوْرِ",
+    "en": "So Dimna went out and went to the bull. — وَ joins «he went» to «he went out».",
+    "tr": "Bunun üzerine Dimne çıktı ve öküze gitti. — وَ, «gitti» fiilini «çıktı» fiiline bağlar.",
+    "sourceStory": "kalila-05-al-samakat-al-thalath",
+    "chapter": 1,
+    "sentence": "s10"
+  },
+  {
+   "ar": "لِمَصْلَحَتِكَ وَمَصْلَحَةِ الْمُسْلِمِينَ.",
+   "en": "For your good and the good of the Muslims — the conjunct copies the jarr of the first.",
+   "sourceStory": "wasiyyat-abi-yusuf-L5",
+   "sentence": "s12",
+   "tr": "Senin ve Müslümanların iyiliği için — matûf, birincinin cerrini alır."
+  },
+  {
+   "ar": "جَاءَ زَيْدٌ فَعَمْرٌو ثُمَّ بَكْرٌ.",
+   "en": "Zayd came, then Amr, then later Bakr — فَ marks immediate sequence, ثُمَّ a delayed one.",
+   "tr": "Zeyd geldi, sonra Amr, sonra da Bekir — فَ hemen ardından, ثُمَّ araya zaman girerek."
+  }
+ ],
+ "commonMistakes": [
+  {
+   "wrong": "مررتُ بزيدٍ وعمرٌو",
+   "right": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو",
+   "why": {
+    "en": "The conjunct follows the first word's case. After a majrur it must be majrur, not raf'.",
+    "tr": "Ma'tûf, birincinin i'rabına uyar. Mecrûrdan sonra mecrûr olmalıdır, merfû değil."
+   }
+  },
+  {
+   "wrong": "رأيتُ زيدًا وعمرٌ",
+   "right": "رَأَيْتُ زَيْدًا وَعَمْرًا",
+   "why": {
+    "en": "Same rule after a mansub: the conjunct takes nasb.",
+    "tr": "Mansubdan sonra da aynı kural: ma'tûf nasb alır."
+   }
+  },
+  {
+   "wrong": "جاء زيدٌ ثُمَّ عمرٌو فورًا",
+   "right": "جَاءَ زَيْدٌ فَعَمْرٌو",
+   "why": {
+    "en": "ثُمَّ carries a gap in time; for «immediately after», the letter is فَ.",
+    "tr": "ثُمَّ arada mühlet bulunduğunu bildirir; «hemen ardından» için فَ kullanılır."
+   }
+  }
+ ],
+ "relatedNotes": [
+  "naat-sifa",
+  "badal",
+  "atf-bayan",
+  "al-atf-bil-huruf-wa-ahkamuh",
+  "huruf-al-atf-fil-kafiya"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
+}

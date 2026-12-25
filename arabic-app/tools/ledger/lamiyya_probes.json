@@ -1,0 +1,1375 @@
+{
+ "about": "v371-S — the Lāmiyya ledger's probes, by hand: the book's own examples (the verse's or the commentary's next to it), typed with OUR vowels (the e-text prints few) — for the test only, never shown. tools/ledger/lamiyya_prove.js runs them; tools/ledger/lamiyya_ledger.py reads the results; the smoke check «v371-S — the ledger of the Lāmiyya» re-runs every one.",
+ "review": "pending-scholarly-review",
+ "probes": {
+  "lam:L50": [
+   {
+    "t": "cells",
+    "root": "ن ص ر",
+    "form": "I",
+    "bab": 1,
+    "w": "نَصَرَ",
+    "id": "lam:L50#1"
+   },
+   {
+    "t": "cells",
+    "root": "ك ر م",
+    "form": "I",
+    "bab": 5,
+    "w": "كَرُمَ",
+    "id": "lam:L50#2"
+   },
+   {
+    "t": "cells",
+    "root": "ع ل م",
+    "form": "I",
+    "bab": 4,
+    "w": "عَلِمَ",
+    "id": "lam:L50#3"
+   }
+  ],
+  "lam:L178": [
+   {
+    "t": "bab",
+    "root": "ك ر م",
+    "bab": 5,
+    "id": "lam:L178#1"
+   },
+   {
+    "t": "bab",
+    "root": "ش ر ف",
+    "bab": 5,
+    "id": "lam:L178#2"
+   },
+   {
+    "t": "bab",
+    "root": "ف ر ح",
+    "bab": 4,
+    "id": "lam:L178#3"
+   },
+   {
+    "t": "bab",
+    "root": "س م ع",
+    "bab": 4,
+    "id": "lam:L178#4"
+   },
+   {
+    "t": "cells",
+    "root": "ك ر م",
+    "form": "I",
+    "bab": 5,
+    "w": "يَكْرُمُ",
+    "id": "lam:L178#5"
+   },
+   {
+    "t": "cells",
+    "root": "ف ر ح",
+    "form": "I",
+    "bab": 4,
+    "w": "يَفْرَحُ",
+    "id": "lam:L178#6"
+   },
+   {
+    "t": "q",
+    "root": "ك ر م",
+    "mazi": "u",
+    "bab": 5,
+    "id": "lam:L178#7"
+   },
+   {
+    "t": "q",
+    "root": "ف ر ح",
+    "mazi": "i",
+    "bab": 4,
+    "id": "lam:L178#8"
+   }
+  ],
+  "lam:L183": [
+   {
+    "t": "bab",
+    "root": "ح س ب",
+    "babs": [
+     4,
+     6
+    ],
+    "id": "lam:L183#1"
+   },
+   {
+    "t": "bab",
+    "root": "ي ء س",
+    "babs": [
+     4,
+     6
+    ],
+    "id": "lam:L183#2"
+   },
+   {
+    "t": "bab",
+    "root": "ن ع م",
+    "babs": [
+     4,
+     6
+    ],
+    "id": "lam:L183#3"
+   },
+   {
+    "t": "q",
+    "root": "ح س ب",
+    "mazi": "i",
+    "bab": 6,
+    "id": "lam:L183#4"
+   },
+   {
+    "t": "q",
+    "root": "ي ء س",
+    "mazi": "i",
+    "bab": 6,
+    "id": "lam:L183#5"
+   },
+   {
+    "t": "cells",
+    "root": "ح س ب",
+    "form": "I",
+    "bab": 6,
+    "w": "يَحْسِبُ",
+    "id": "lam:L183#6"
+   }
+  ],
+  "lam:L189": [
+   {
+    "t": "bab",
+    "root": "و ر ث",
+    "bab": 6,
+    "id": "lam:L189#1"
+   },
+   {
+    "t": "bab",
+    "root": "و ل ي",
+    "bab": 6,
+    "id": "lam:L189#2"
+   },
+   {
+    "t": "bab",
+    "root": "و ث ق",
+    "bab": 6,
+    "id": "lam:L189#3"
+   },
+   {
+    "t": "q",
+    "root": "و ر ث",
+    "mazi": "i",
+    "bab": 6,
+    "id": "lam:L189#4"
+   },
+   {
+    "t": "q",
+    "root": "و ث ق",
+    "mazi": "i",
+    "bab": 6,
+    "id": "lam:L189#5"
+   },
+   {
+    "t": "cells",
+    "root": "و ر ث",
+    "form": "I",
+    "bab": 6,
+    "w": "يَرِثُ",
+    "id": "lam:L189#6"
+   }
+  ],
+  "lam:L210": [
+   {
+    "t": "bab",
+    "root": "و ع د",
+    "bab": 2,
+    "id": "lam:L210#1"
+   },
+   {
+    "t": "bab",
+    "root": "ب ي ع",
+    "bab": 2,
+    "id": "lam:L210#2"
+   },
+   {
+    "t": "bab",
+    "root": "ر م ي",
+    "bab": 2,
+    "id": "lam:L210#3"
+   },
+   {
+    "t": "cells",
+    "root": "و ع د",
+    "form": "I",
+    "bab": 2,
+    "w": "يَعِدُ",
+    "id": "lam:L210#4"
+   }
+  ],
+  "lam:L211": [
+   {
+    "t": "bab",
+    "root": "ء ت ي",
+    "bab": 2,
+    "id": "lam:L211#1"
+   },
+   {
+    "t": "bab",
+    "root": "ح ن ن",
+    "bab": 2,
+    "id": "lam:L211#2"
+   },
+   {
+    "t": "q",
+    "root": "و ع د",
+    "mazi": "a",
+    "bab": 2,
+    "id": "lam:L211#3"
+   },
+   {
+    "t": "q",
+    "root": "ب ي ع",
+    "mazi": "a",
+    "bab": 2,
+    "id": "lam:L211#4"
+   },
+   {
+    "t": "q",
+    "root": "ء ت ي",
+    "mazi": "a",
+    "bab": 2,
+    "id": "lam:L211#5"
+   },
+   {
+    "t": "q",
+    "root": "ح ن ن",
+    "mazi": "a",
+    "bab": 2,
+    "lazim": true,
+    "id": "lam:L211#6"
+   },
+   {
+    "t": "cells",
+    "root": "ر م ي",
+    "form": "I",
+    "bab": 2,
+    "w": "يَرْمِي",
+    "id": "lam:L211#7"
+   }
+  ],
+  "lam:L270": [
+   {
+    "t": "bab",
+    "root": "م د د",
+    "bab": 1,
+    "id": "lam:L270#1"
+   },
+   {
+    "t": "bab",
+    "root": "ر د د",
+    "bab": 1,
+    "id": "lam:L270#2"
+   },
+   {
+    "t": "bab",
+    "root": "ش د د",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L270#3"
+   },
+   {
+    "t": "q",
+    "root": "م د د",
+    "mazi": "a",
+    "bab": 1,
+    "lazim": false,
+    "id": "lam:L270#4"
+   },
+   {
+    "t": "q",
+    "root": "ر د د",
+    "mazi": "a",
+    "bab": 1,
+    "lazim": false,
+    "id": "lam:L270#5"
+   },
+   {
+    "t": "cells",
+    "root": "م د د",
+    "form": "I",
+    "bab": 1,
+    "w": "يَمُدُّ",
+    "id": "lam:L270#6"
+   }
+  ],
+  "lam:L285": [
+   {
+    "t": "bab",
+    "root": "م ر ر",
+    "bab": 1,
+    "id": "lam:L285#1"
+   }
+  ],
+  "lam:L286": [
+   {
+    "t": "bab",
+    "root": "ه ب ب",
+    "bab": 1,
+    "id": "lam:L286#1"
+   },
+   {
+    "t": "bab",
+    "root": "ك ر ر",
+    "bab": 1,
+    "id": "lam:L286#2"
+   },
+   {
+    "t": "bab",
+    "root": "ه م م",
+    "bab": 1,
+    "id": "lam:L286#3"
+   },
+   {
+    "t": "bab",
+    "root": "ع م م",
+    "bab": 1,
+    "id": "lam:L286#4"
+   }
+  ],
+  "lam:L287": [
+   {
+    "t": "bab",
+    "root": "ش ك ك",
+    "bab": 1,
+    "id": "lam:L287#1"
+   },
+   {
+    "t": "bab",
+    "root": "ش ق ق",
+    "bab": 1,
+    "id": "lam:L287#2"
+   },
+   {
+    "t": "bab",
+    "root": "غ ل ل",
+    "bab": 1,
+    "id": "lam:L287#3"
+   }
+  ],
+  "lam:L288": [
+   {
+    "t": "bab",
+    "root": "ج ن ن",
+    "bab": 1,
+    "id": "lam:L288#1"
+   }
+  ],
+  "lam:L289": [
+   {
+    "t": "bab",
+    "root": "خ ب ب",
+    "bab": 1,
+    "id": "lam:L289#1"
+   },
+   {
+    "t": "bab",
+    "root": "د م م",
+    "bab": 1,
+    "id": "lam:L289#2"
+   }
+  ],
+  "lam:L342": [
+   {
+    "t": "bab",
+    "root": "ص د د",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L342#1"
+   },
+   {
+    "t": "bab",
+    "root": "خ ر ر",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L342#2"
+   },
+   {
+    "t": "bab",
+    "root": "ج د د",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L342#3"
+   }
+  ],
+  "lam:L343": [
+   {
+    "t": "bab",
+    "root": "ش ب ب",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L343#1"
+   },
+   {
+    "t": "bab",
+    "root": "ش ذ ذ",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L343#2"
+   },
+   {
+    "t": "bab",
+    "root": "ش ح ح",
+    "babs": [
+     1,
+     2
+    ],
+    "id": "lam:L343#3"
+   }
+  ],
+  "lam:L388": [
+   {
+    "t": "bab",
+    "root": "ق و ل",
+    "bab": 1,
+    "id": "lam:L388#1"
+   },
+   {
+    "t": "bab",
+    "root": "د ع و",
+    "bab": 1,
+    "id": "lam:L388#2"
+   },
+   {
+    "t": "q",
+    "root": "ق و ل",
+    "mazi": "a",
+    "bab": 1,
+    "id": "lam:L388#3"
+   },
+   {
+    "t": "q",
+    "root": "د ع و",
+    "mazi": "a",
+    "bab": 1,
+    "id": "lam:L388#4"
+   },
+   {
+    "t": "cells",
+    "root": "ق و ل",
+    "form": "I",
+    "bab": 1,
+    "w": "يَقُولُ",
+    "id": "lam:L388#5"
+   },
+   {
+    "t": "cells",
+    "root": "د ع و",
+    "form": "I",
+    "bab": 1,
+    "w": "يَدْعُو",
+    "id": "lam:L388#6"
+   }
+  ],
+  "lam:L421": [
+   {
+    "t": "bab",
+    "root": "ذ ه ب",
+    "bab": 3,
+    "id": "lam:L421#1"
+   },
+   {
+    "t": "bab",
+    "root": "ف ت ح",
+    "bab": 3,
+    "id": "lam:L421#2"
+   },
+   {
+    "t": "q",
+    "root": "ذ ه ب",
+    "mazi": "a",
+    "bab": 3,
+    "id": "lam:L421#3"
+   },
+   {
+    "t": "q",
+    "root": "ف ت ح",
+    "mazi": "a",
+    "bab": 3,
+    "id": "lam:L421#4"
+   }
+  ],
+  "lam:L426": [
+   {
+    "t": "bab",
+    "root": "س ء ل",
+    "bab": 3,
+    "id": "lam:L426#1"
+   },
+   {
+    "t": "q",
+    "root": "س ء ل",
+    "mazi": "a",
+    "bab": 3,
+    "id": "lam:L426#2"
+   },
+   {
+    "t": "cells",
+    "root": "س ء ل",
+    "form": "I",
+    "bab": 3,
+    "w": "يَسْأَلُ",
+    "id": "lam:L426#3"
+   }
+  ],
+  "lam:L453": [
+   {
+    "t": "bab",
+    "root": "ب غ ي",
+    "bab": 2,
+    "id": "lam:L453#1"
+   },
+   {
+    "t": "bab",
+    "root": "د خ ل",
+    "bab": 1,
+    "id": "lam:L453#2"
+   }
+  ],
+  "lam:L488": [
+   {
+    "t": "bab",
+    "root": "ن ص ر",
+    "bab": 1,
+    "id": "lam:L488#1"
+   },
+   {
+    "t": "bab",
+    "root": "ض ر ب",
+    "bab": 2,
+    "id": "lam:L488#2"
+   },
+   {
+    "t": "q",
+    "root": "ن ص ر",
+    "mazi": "a",
+    "bab": 1,
+    "id": "lam:L488#3"
+   },
+   {
+    "t": "q",
+    "root": "ض ر ب",
+    "mazi": "a",
+    "bab": 2,
+    "id": "lam:L488#4"
+   }
+  ],
+  "lam:L561": [
+   {
+    "t": "cells",
+    "root": "ق و ل",
+    "form": "I",
+    "bab": 1,
+    "w": "قُلْتُ",
+    "id": "lam:L561#1"
+   },
+   {
+    "t": "cells",
+    "root": "ب ي ع",
+    "form": "I",
+    "bab": 2,
+    "w": "بِعْتُ",
+    "id": "lam:L561#2"
+   },
+   {
+    "t": "cells",
+    "root": "خ و ف",
+    "form": "I",
+    "bab": 4,
+    "w": "خِفْتُ",
+    "id": "lam:L561#3"
+   },
+   {
+    "t": "cells",
+    "root": "ط و ل",
+    "form": "I",
+    "bab": 5,
+    "w": "طُلْتُ",
+    "id": "lam:L561#4"
+   }
+  ],
+  "lam:L569": [
+   {
+    "t": "cells",
+    "root": "ق و ل",
+    "form": "I",
+    "bab": 1,
+    "w": "قُلْنَ",
+    "id": "lam:L569#1"
+   },
+   {
+    "t": "cells",
+    "root": "ب ي ع",
+    "form": "I",
+    "bab": 2,
+    "w": "بِعْنَ",
+    "id": "lam:L569#2"
+   }
+  ],
+  "lam:L586": [
+   {
+    "t": "cells",
+    "root": "ع ل م",
+    "form": "IV",
+    "bab": 1,
+    "w": "أَعْلَمَ",
+    "id": "lam:L586#1"
+   },
+   {
+    "t": "cells",
+    "root": "و ل ي",
+    "form": "III",
+    "bab": 1,
+    "w": "وَالَى",
+    "id": "lam:L586#2"
+   },
+   {
+    "t": "cells",
+    "root": "و ل ي",
+    "form": "II",
+    "bab": 1,
+    "w": "وَلَّى",
+    "id": "lam:L586#3"
+   },
+   {
+    "t": "cells",
+    "root": "ق و م",
+    "form": "X",
+    "bab": 1,
+    "w": "اِسْتَقَامَ",
+    "id": "lam:L586#4"
+   },
+   {
+    "t": "cells",
+    "root": "ف ص ل",
+    "form": "VII",
+    "bab": 1,
+    "w": "اِنْفَصَلَ",
+    "id": "lam:L586#5"
+   },
+   {
+    "t": "door",
+    "w": "اِحْرَنْجَمَ",
+    "id": "lam:L586#6"
+   }
+  ],
+  "lam:L616": [
+   {
+    "t": "mqr",
+    "root": "ح م ر",
+    "key": "XI",
+    "w": "اِحْمَارَّ",
+    "id": "lam:L616#1"
+   },
+   {
+    "t": "mqr",
+    "root": "ح م ر",
+    "key": "IX",
+    "w": "اِحْمَرَّ",
+    "id": "lam:L616#2"
+   }
+  ],
+  "lam:L625": [
+   {
+    "t": "door",
+    "w": "تَدَحْرَجَ",
+    "id": "lam:L625#1"
+   },
+   {
+    "t": "mqr",
+    "root": "ح ل و",
+    "key": "XII",
+    "w": "اِحْلَوْلَى",
+    "id": "lam:L625#2"
+   },
+   {
+    "t": "cells",
+    "root": "و ل ي",
+    "form": "VI",
+    "bab": 1,
+    "w": "تَوَالَى",
+    "id": "lam:L625#3"
+   },
+   {
+    "t": "cells",
+    "root": "و ل ي",
+    "form": "V",
+    "bab": 1,
+    "w": "تَوَلَّى",
+    "id": "lam:L625#4"
+   }
+  ],
+  "lam:L647": [
+   {
+    "t": "door",
+    "w": "اِسْلَنْقَى",
+    "id": "lam:L647#1"
+   },
+   {
+    "t": "door",
+    "w": "سَلْقَى",
+    "id": "lam:L647#2"
+   },
+   {
+    "t": "door",
+    "w": "تَجَوْرَبَ",
+    "id": "lam:L647#3"
+   }
+  ],
+  "lam:L704": [
+   {
+    "t": "door",
+    "w": "بَيْطَرَ",
+    "id": "lam:L704#1"
+   },
+   {
+    "t": "door",
+    "w": "تَسَلْقَى",
+    "id": "lam:L704#2"
+   }
+  ],
+  "lam:L733": [
+   {
+    "t": "cells",
+    "root": "ك ر م",
+    "form": "IV",
+    "bab": 1,
+    "w": "يُكْرِمُ",
+    "id": "lam:L733#1"
+   },
+   {
+    "t": "cells",
+    "root": "ق ت ل",
+    "form": "III",
+    "bab": 1,
+    "w": "يُقَاتِلُ",
+    "id": "lam:L733#2"
+   },
+   {
+    "t": "cells",
+    "root": "ف ر ح",
+    "form": "II",
+    "bab": 1,
+    "w": "يُفَرِّحُ",
+    "id": "lam:L733#3"
+   }
+  ],
+  "lam:L753": [
+   {
+    "t": "cells",
+    "root": "خ ر ج",
+    "form": "X",
+    "bab": 1,
+    "w": "يَسْتَخْرِجُ",
+    "id": "lam:L753#1"
+   },
+   {
+    "t": "cells",
+    "root": "ك س ر",
+    "form": "VII",
+    "bab": 1,
+    "w": "يَنْكَسِرُ",
+    "id": "lam:L753#2"
+   }
+  ],
+  "lam:L754": [
+   {
+    "t": "cells",
+    "root": "ك ل م",
+    "form": "V",
+    "bab": 1,
+    "w": "يَتَكَلَّمُ",
+    "id": "lam:L754#1"
+   },
+   {
+    "t": "cells",
+    "root": "ب ع د",
+    "form": "VI",
+    "bab": 1,
+    "w": "يَتَبَاعَدُ",
+    "id": "lam:L754#2"
+   }
+  ],
+  "lam:L776": [
+   {
+    "t": "cells",
+    "root": "ض ر ب",
+    "form": "I",
+    "bab": 2,
+    "w": "ضُرِبَ",
+    "id": "lam:L776#1"
+   },
+   {
+    "t": "cells",
+    "root": "ك ر م",
+    "form": "IV",
+    "bab": 1,
+    "w": "أُكْرِمَ",
+    "id": "lam:L776#2"
+   },
+   {
+    "t": "cells",
+    "root": "خ ر ج",
+    "form": "X",
+    "bab": 1,
+    "w": "اُسْتُخْرِجَ",
+    "id": "lam:L776#3"
+   },
+   {
+    "t": "mj",
+    "cell": "قَاتَلَ",
+    "w": "قُوتِلَ",
+    "id": "lam:L776#4"
+   }
+  ],
+  "lam:L784": [
+   {
+    "t": "cells",
+    "root": "ع ل م",
+    "form": "V",
+    "bab": 1,
+    "w": "تُعُلِّمَ",
+    "id": "lam:L784#1"
+   }
+  ],
+  "lam:L790": [
+   {
+    "t": "mj",
+    "cell": "بَاعَ",
+    "w": "بِيعَ",
+    "id": "lam:L790#1"
+   },
+   {
+    "t": "mj",
+    "cell": "اِخْتَارَ",
+    "w": "اُخْتِيرَ",
+    "id": "lam:L790#2"
+   },
+   {
+    "t": "mj",
+    "cell": "اِنْقَادَ",
+    "w": "اُنْقِيدَ",
+    "id": "lam:L790#3"
+   }
+  ],
+  "lam:L815": [
+   {
+    "t": "cells",
+    "root": "ض ر ب",
+    "form": "I",
+    "bab": 2,
+    "w": "اِضْرِبْ",
+    "id": "lam:L815#1"
+   },
+   {
+    "t": "cells",
+    "root": "ن ص ر",
+    "form": "I",
+    "bab": 1,
+    "w": "اُنْصُرْ",
+    "id": "lam:L815#2"
+   },
+   {
+    "t": "cells",
+    "root": "خ ر ج",
+    "form": "X",
+    "bab": 1,
+    "w": "اِسْتَخْرِجْ",
+    "id": "lam:L815#3"
+   }
+  ],
+  "lam:L839": [
+   {
+    "t": "cells",
+    "root": "ء خ ذ",
+    "form": "I",
+    "bab": 1,
+    "w": "خُذْ",
+    "id": "lam:L839#1"
+   },
+   {
+    "t": "cells",
+    "root": "ء ك ل",
+    "form": "I",
+    "bab": 1,
+    "w": "كُلْ",
+    "id": "lam:L839#2"
+   }
+  ],
+  "lam:L852": [
+   {
+    "t": "cells",
+    "root": "ض ر ب",
+    "form": "I",
+    "bab": 2,
+    "w": "ضَارِبٌ",
+    "id": "lam:L852#1"
+   },
+   {
+    "t": "cells",
+    "root": "ع ل م",
+    "form": "I",
+    "bab": 4,
+    "w": "عَالِمٌ",
+    "id": "lam:L852#2"
+   }
+  ],
+  "lam:L889": [
+   {
+    "t": "cells",
+    "root": "ك ر م",
+    "form": "IV",
+    "bab": 1,
+    "w": "مُكْرِمٌ",
+    "id": "lam:L889#1"
+   },
+   {
+    "t": "cells",
+    "root": "خ ر ج",
+    "form": "X",
+    "bab": 1,
+    "w": "مُسْتَخْرِجٌ",
+    "id": "lam:L889#2"
+   }
+  ],
+  "lam:L907": [
+   {
+    "t": "cells",
+    "root": "ض ر ب",
+    "form": "I",
+    "bab": 2,
+    "w": "مَضْرُوبٌ",
+    "id": "lam:L907#1"
+   },
+   {
+    "t": "cells",
+    "root": "ك ر م",
+    "form": "IV",
+    "bab": 1,
+    "w": "مُكْرَمٌ",
+    "id": "lam:L907#2"
+   }
+  ],
+  "lam:L959": [
+   {
+    "t": "ms",
+    "mazi": "a",
+    "shape": "فَعْل",
+    "lazim": false,
+    "id": "lam:L959#1"
+   },
+   {
+    "t": "ms",
+    "mazi": "i",
+    "shape": "فَعْل",
+    "lazim": false,
+    "id": "lam:L959#2"
+   },
+   {
+    "t": "ms",
+    "mazi": "a",
+    "shape": "فُعُول",
+    "lazim": true,
+    "id": "lam:L959#3"
+   }
+  ],
+  "lam:L977": [
+   {
+    "t": "ms",
+    "mazi": "i",
+    "shape": "فَعَل",
+    "lazim": true,
+    "id": "lam:L977#1"
+   }
+  ],
+  "lam:L983": [
+   {
+    "t": "ms",
+    "mazi": "u",
+    "shape": "فَعَالَة",
+    "id": "lam:L983#1"
+   },
+   {
+    "t": "ms",
+    "mazi": "u",
+    "shape": "فُعُولَة",
+    "id": "lam:L983#2"
+   }
+  ],
+  "lam:L1022": [
+   {
+    "t": "cells",
+    "root": "خ ر ج",
+    "form": "X",
+    "bab": 1,
+    "w": "اِسْتِخْرَاجٌ",
+    "id": "lam:L1022#1"
+   },
+   {
+    "t": "cells",
+    "root": "ك س ر",
+    "form": "VII",
+    "bab": 1,
+    "w": "اِنْكِسَارٌ",
+    "id": "lam:L1022#2"
+   },
+   {
+    "t": "cells",
+    "root": "ج م ع",
+    "form": "VIII",
+    "bab": 1,
+    "w": "اِجْتِمَاعٌ",
+    "id": "lam:L1022#3"
+   }
+  ],
+  "lam:L1028": [
+   {
+    "t": "cells",
+    "root": "ك ل م",
+    "form": "V",
+    "bab": 1,
+    "w": "تَكَلُّمٌ",
+    "id": "lam:L1028#1"
+   },
+   {
+    "t": "cells",
+    "root": "ب ع د",
+    "form": "VI",
+    "bab": 1,
+    "w": "تَبَاعُدٌ",
+    "id": "lam:L1028#2"
+   }
+  ],
+  "lam:L1039": [
+   {
+    "t": "cells",
+    "root": "ز ك و",
+    "form": "II",
+    "bab": 1,
+    "w": "تَزْكِيَةٌ",
+    "id": "lam:L1039#1"
+   }
+  ],
+  "lam:L1046": [
+   {
+    "t": "cells",
+    "root": "ك ل م",
+    "form": "II",
+    "bab": 1,
+    "w": "تَكْلِيمٌ",
+    "id": "lam:L1046#1"
+   }
+  ],
+  "lam:L1112": [
+   {
+    "t": "zm",
+    "root": "و ع د",
+    "kasra": null,
+    "w": "مَوْعِد",
+    "id": "lam:L1112#1"
+   },
+   {
+    "t": "zm",
+    "root": "و ض ع",
+    "kasra": null,
+    "w": "مَوْضِع",
+    "id": "lam:L1112#2"
+   }
+  ],
+  "lam:L1115": [
+   {
+    "t": "zm",
+    "root": "و ل ي",
+    "kasra": null,
+    "w": "مَوْلًى",
+    "id": "lam:L1115#1"
+   }
+  ],
+  "lam:L1129": [
+   {
+    "t": "zm",
+    "root": "ط ل ع",
+    "kasra": false,
+    "w": "مَطْلِع",
+    "id": "lam:L1129#1"
+   },
+   {
+    "t": "zm",
+    "root": "ن س ك",
+    "kasra": false,
+    "w": "مَنْسِك",
+    "id": "lam:L1129#2"
+   }
+  ],
+  "lam:L1130": [
+   {
+    "t": "zm",
+    "root": "ف ر ق",
+    "kasra": false,
+    "w": "مَفْرِق",
+    "id": "lam:L1130#1"
+   },
+   {
+    "t": "zm",
+    "root": "س ك ن",
+    "kasra": false,
+    "w": "مَسْكِن",
+    "id": "lam:L1130#2"
+   }
+  ],
+  "lam:L1147": [
+   {
+    "t": "zm",
+    "root": "س ج د",
+    "kasra": false,
+    "w": "مَسْجِد",
+    "id": "lam:L1147#1"
+   },
+   {
+    "t": "zm",
+    "root": "ر ف ق",
+    "kasra": false,
+    "w": "مَرْفِق",
+    "id": "lam:L1147#2"
+   }
+  ],
+  "lam:L1150": [
+   {
+    "t": "zm",
+    "root": "ن ب ت",
+    "kasra": false,
+    "w": "مَنْبِت",
+    "id": "lam:L1150#1"
+   }
+  ],
+  "lam:L1171": [
+   {
+    "t": "zm",
+    "root": "ب ي ت",
+    "kasra": null,
+    "w": "مَبِيت",
+    "id": "lam:L1171#1"
+   }
+  ],
+  "lam:L1179": [
+   {
+    "t": "cells",
+    "root": "خ ر ج",
+    "form": "X",
+    "bab": 1,
+    "w": "مُسْتَخْرَجٌ",
+    "id": "lam:L1179#1"
+   }
+  ],
+  "lam:L1186": [
+   {
+    "t": "mf",
+    "root": "س ب ع",
+    "w": "مَسْبَعَةٌ",
+    "id": "lam:L1186#1"
+   },
+   {
+    "t": "mf",
+    "root": "ء س د",
+    "w": "مَأْسَدَةٌ",
+    "id": "lam:L1186#2"
+   }
+  ],
+  "lam:L1194": [
+   {
+    "t": "mf",
+    "root": "ض ف د ع",
+    "w": null,
+    "id": "lam:L1194#1"
+   }
+  ],
+  "lam:L1201": [
+   {
+    "t": "alat",
+    "root": "ف ت ح",
+    "w": "مِفْتَاح",
+    "id": "lam:L1201#1"
+   },
+   {
+    "t": "alat",
+    "root": "ب ر د",
+    "w": "مِبْرَد",
+    "id": "lam:L1201#2"
+   },
+   {
+    "t": "alat",
+    "root": "ك ن س",
+    "w": "مِكْنَسَة",
+    "id": "lam:L1201#3"
+   }
+  ],
+  "lam:L1203": [
+   {
+    "t": "alat",
+    "root": "د ق ق",
+    "w": "مُدُقّ",
+    "id": "lam:L1203#1"
+   },
+   {
+    "t": "alat",
+    "root": "ك ح ل",
+    "w": "مُكْحُلَة",
+    "id": "lam:L1203#2"
+   }
+  ],
+  "lam:L1072": [
+   {
+    "t": "cells",
+    "root": "ق ت ل",
+    "form": "III",
+    "bab": 1,
+    "w": "مُقَاتَلَةٌ",
+    "id": "lam:L1072#1"
+   },
+   {
+    "t": "cells",
+    "root": "ق ت ل",
+    "form": "III",
+    "bab": 1,
+    "w": "قِتَالٌ",
+    "id": "lam:L1072#2"
+   }
+  ],
+  "lam:L487": [
+   {
+    "t": "q",
+    "root": "ع ت ل",
+    "mazi": "a",
+    "bab": 1,
+    "id": "lam:L487#1"
+   }
+  ],
+  "lam:L859": [
+   {
+    "t": "isht",
+    "w": "ظَرِيفٌ",
+    "root": "ظ ر ف",
+    "pat": "fail-sifa",
+    "id": "lam:L859#1"
+   }
+  ],
+  "lam:L865": [
+   {
+    "t": "isht",
+    "w": "عَطْشَانُ",
+    "root": "ع ط ش",
+    "pat": "sifa-falan",
+    "id": "lam:L865#1"
+   },
+   {
+    "t": "isht",
+    "w": "شَبْعَانُ",
+    "root": "ش ب ع",
+    "pat": "sifa-falan",
+    "id": "lam:L865#2"
+   }
+  ],
+  "lam:L877": [
+   {
+    "t": "isht",
+    "w": "كَفِيفٌ",
+    "root": "ك ف ف",
+    "pat": "fail-sifa",
+    "id": "lam:L877#1"
+   }
+  ],
+  "lam:L882": [
+   {
+    "t": "isht",
+    "w": "غَادٍ",
+    "root": "غ د و",
+    "pat": "fail-1",
+    "id": "lam:L882#1"
+   },
+   {
+    "t": "isht",
+    "w": "جَاذِلٌ",
+    "root": "ج ذ ل",
+    "pat": "fail-1",
+    "id": "lam:L882#2"
+   }
+  ],
+  "lam:L932": [
+   {
+    "t": "isht",
+    "w": "حِرْمَانٌ",
+    "root": "ح ر م",
+    "pat": "masdar-filan",
+    "id": "lam:L932#1"
+   }
+  ],
+  "lam:L940": [
+   {
+    "t": "isht",
+    "w": "ذَهَابٌ",
+    "root": "ذ ه ب",
+    "pat": "masdar-fa-al",
+    "id": "lam:L940#1"
+   },
+   {
+    "t": "isht",
+    "w": "فَرَحٌ",
+    "root": "ف ر ح",
+    "pat": "masdar-faal",
+    "id": "lam:L940#2"
+   }
+  ],
+  "lam:L941": [
+   {
+    "t": "isht",
+    "w": "كِتَابَةٌ",
+    "root": "ك ت ب",
+    "pat": "masdar-fiala",
+    "id": "lam:L941#1"
+   },
+   {
+    "t": "isht",
+    "w": "سُؤَالٌ",
+    "root": "س ء ل",
+    "pat": "masdar-fual",
+    "id": "lam:L941#2"
+   },
+   {
+    "t": "isht",
+    "w": "قُعُودٌ",
+    "root": "ق ع د",
+    "pat": "masdar-fuul",
+    "id": "lam:L941#3"
+   }
+  ],
+  "lam:L1131": [
+   {
+    "t": "isht",
+    "w": "مَهْلِكٌ",
+    "root": "ه ل ك",
+    "pat": "mafil",
+    "id": "lam:L1131#1"
+   }
+  ]
+ }
+}

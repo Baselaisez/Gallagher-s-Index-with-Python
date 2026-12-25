@@ -1,0 +1,208 @@
+{
+ "_": "v373-RULE — the books of qissa_core/rule_extractor: their files, the lines read where a file holds more than the author's text, and the hand-built ledger each is measured against. role: tune (the cues were tuned on it), held-out (read once, after the cues were frozen), fed (a new source).",
+ "books": {
+  "shudhur": {
+   "title": "Shudhūr al-Dhahab and its Sharḥ (Ibn Hishām)",
+   "role": "tune",
+   "ledger": "content/rules/coverage_shudhur.json",
+   "files": [
+    {
+     "path": "research/sources/shudhur-al-dhahab-src.txt"
+    },
+    {
+     "path": "research/sources/sharh-shudhur-al-dhahab-src.txt"
+    }
+   ]
+  },
+  "marah": {
+   "title": "Marāḥ al-Arwāḥ (Aḥmad b. ʿAlī b. Masʿūd)",
+   "role": "tune",
+   "ledger": "content/rules/coverage_marah.json",
+   "files": [
+    {
+     "path": "research/sources/marah-al-arwah-src.txt"
+    },
+    {
+     "path": "research/sources/marah-al-arwah-matn.txt",
+     "first": 366
+    }
+   ]
+  },
+  "ibn_aqil": {
+   "title": "Sharḥ Ibn ʿAqīl ʿalā al-Alfiyya",
+   "role": "held-out",
+   "ledger": "content/rules/coverage_ibn_aqil.json",
+   "files": [
+    {
+     "path": "research/sources/sharh-ibn-aqil-src.txt",
+     "skip_sections": [
+      "المجلد الأول",
+      "المجلد الثاني",
+      "المجلد الثالث",
+      "المجلد الرابع",
+      "مقدمة الطبعة الثانية",
+      "مقدمة المحقق",
+      "الفهارس",
+      "فهرس",
+      "تكملة في تصريف الأفعال"
+     ]
+    }
+   ]
+  },
+  "izhar": {
+   "title": "Iẓhār al-Asrār (al-Birgivī)",
+   "role": "held-out",
+   "ledger": "content/rules/coverage_izhar.json",
+   "files": [
+    {
+     "path": "research/sources/izhar-al-asrar-matn-lithograph.txt"
+    }
+   ]
+  },
+  "radi_shafiya": {
+   "title": "Sharḥ Shāfiyat Ibn al-Ḥājib (al-Raḍī al-Astarābādhī)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/sharh-al-shafiya-radi-src.txt",
+     "skip_sections": [
+      "الخط"
+     ],
+     "last": 7528
+    }
+   ]
+  },
+  "kafiya_digest_tr": {
+   "title": "Kafiye — modern Turkish digest",
+   "role": "fed",
+   "lang": "tr",
+   "files": [
+    {
+     "path": "research/sources/kafiya-internet-digest.txt",
+     "first": 14
+    }
+   ]
+  },
+  "jami": {
+   "title": "al-Fawāʾid al-Ḍiyāʾiyya (al-Jāmī)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/fawaid-diyaiyya-jami-src.txt",
+     "first": 1546,
+     "last": 6530,
+     "woven": true,
+     "strict_terms": true
+    }
+   ]
+  },
+  "qatr_sharh": {
+   "title": "Sharḥ Qaṭr al-Nadā (Ibn Hishām)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/sharh-qatr-al-nada-src.txt",
+     "strict_terms": true
+    }
+   ]
+  },
+  "awdah": {
+   "title": "Awḍaḥ al-Masālik (Ibn Hishām)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/awdah-al-masalik-src.txt",
+     "headings": "bracket",
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ]
+  },
+  "mumti": {
+   "title": "al-Mumtiʿ al-kabīr (Ibn ʿUṣfūr)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/al-mumti-ibn-usfur-src.txt",
+     "skip_sections": [
+      "خطبة الكتاب"
+     ],
+     "headings": "bracket",
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ]
+  },
+  "mufassal": {
+   "title": "al-Mufaṣṣal (al-Zamakhsharī)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/al-mufassal-zamakhshari-src.txt",
+     "skip_sections": [
+      "مقدمة المؤلف"
+     ],
+     "headings": "inline",
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ]
+  },
+  "ajurrumiyya": {
+   "title": "al-Ājurrūmiyya (Ibn Ājurrūm)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/al-ajurrumiyya-src.txt",
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ]
+  },
+  "kafiya_shafiya": {
+   "title": "Sharḥ al-Kāfiya al-Shāfiya (Ibn Mālik)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/sharh-al-kafiya-al-shafiya-ibn-malik-src.txt",
+     "headings": "table",
+     "skip_sections": [
+      "مقدمة التحقيق",
+      "تقديم",
+      "تعريف بالمؤلف",
+      "تعريف ب الكافية الشافية",
+      "خطبة الكافية الشافية",
+      "الفهارس",
+      "فهرس الأساليب العربية التي أقرها المصنف",
+      "فهرس الحكم والأمثال",
+      "فهرس المراجع التي أشار إليها المؤلف",
+      "فهرس المراجع"
+     ],
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ]
+  },
+  "bahraq": {
+   "title": "Fatḥ al-Aqfāl, Sharḥ Lāmiyyat al-Afʿāl (Baḥraq)",
+   "role": "measured",
+   "files": [
+    {
+     "path": "research/sources/lamiyyat-al-afal-bahraq-src.txt",
+     "skip_sections": [
+      "مقدمة المؤلف"
+     ],
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ],
+   "ledger": "content/rules/coverage_lamiyya.json"
+  }
+ }
+}

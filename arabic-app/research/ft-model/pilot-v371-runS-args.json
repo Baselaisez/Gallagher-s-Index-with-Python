@@ -1,0 +1,43 @@
+{
+ "args": {
+  "cmd": "train",
+  "work": "work",
+  "base": "base/camelbert-ca",
+  "out": "runS",
+  "run": null,
+  "rows": null,
+  "sources": "shelf,quran-roles,owner,tashkeela",
+  "tasks": "end,role",
+  "freeze": 8,
+  "epochs": 3,
+  "max_steps": 2151,
+  "bs": 16,
+  "lr": 0.0001,
+  "lr_head": 0.001,
+  "max_len": 128,
+  "role_sources": "shelf,owner",
+  "repeat": "owner=3",
+  "cap": "tashkeela=11500",
+  "role_weight": 0.5,
+  "save_every": 60,
+  "eval_every": 359,
+  "dev_cap": 150,
+  "seed": 371,
+  "threads": 1,
+  "device": "auto",
+  "half": false
+ },
+ "train_rows": 22965,
+ "windows": 22971,
+ "by_source": {
+  "owner": 138,
+  "quran-roles": 3499,
+  "shelf": 7552,
+  "tashkeela": 34465
+ },
+ "steps_per_epoch": 1436,
+ "total_steps": 2151,
+ "trainable_params": 28377634,
+ "torch": "2.15.0+cpu",
+ "device": "cpu"
+}

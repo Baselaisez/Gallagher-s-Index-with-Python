@@ -1,0 +1,3033 @@
+{
+ "wave": "v380-STO",
+ "note": "What each passage bayan-* feeds. Built by tools/authoring/bayan_feeds380.py (its head explains the fields). «audit»: [agrees, silent, contradicts] of each engine's own audit; the contradictions are judged one by one in research/story-audit-triage-delta-sto376.json. For development only: the passages are in no measure and in no training set.",
+ "rows": [
+  {
+   "passage": "bayan-al-ilm-wa-al-amal",
+   "words": 86,
+   "notes": [
+    {
+     "id": "lam-amr",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 26,
+     "at": [
+      "1:s11:6 فَلْيَكُنِ"
+     ]
+    },
+    {
+     "id": "majaz-murakkab",
+     "level": 6,
+     "words": 1,
+     "rest_of_shelf": 59,
+     "at": [
+      "1:s5:5 وَاشْدُدْ"
+     ]
+    },
+    {
+     "id": "istiara",
+     "level": 5,
+     "words": 5,
+     "rest_of_shelf": 92,
+     "at": [
+      "1:s6:1 يَسْقِكَ",
+      "1:s7:3 يَقُولُ",
+      "1:s7:8 تَقُولُ",
+      "1:s9:3 مِطْمَرَ",
+      "1:s10:3 رِشَاءَ"
+     ]
+    },
+    {
+     "id": "jawab-al-talab",
+     "level": 6,
+     "words": 2,
+     "rest_of_shelf": 106,
+     "at": [
+      "1:s6:1 يَسْقِكَ",
+      "1:s6:5 وَيُحْيِكَ"
+     ]
+    },
+    {
+     "id": "istiara-tabaiyya",
+     "level": 6,
+     "words": 3,
+     "rest_of_shelf": 135,
+     "at": [
+      "1:s6:1 يَسْقِكَ",
+      "1:s7:3 يَقُولُ",
+      "1:s7:8 تَقُولُ"
+     ]
+    },
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 4,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s3:3 الْأَبُ",
+      "1:s4:3 الْأُمُّ",
+      "1:s8:3 كَالْمِطْمَرِ",
+      "1:s8:7 كَالرِّشَاءِ"
+     ]
+    },
+    {
+     "id": "la-nafiya-lil-jins",
+     "level": 4,
+     "words": 4,
+     "rest_of_shelf": 390,
+     "at": [
+      "1:s9:2 لَا",
+      "1:s9:3 مِطْمَرَ",
+      "1:s10:2 لَا",
+      "1:s10:3 رِشَاءَ"
+     ]
+    },
+    {
+     "id": "anwa-ma",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 422,
+     "at": [
+      "1:s1:1 مَا"
+     ]
+    },
+    {
+     "id": "maful-mutlaq",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 537,
+     "at": [
+      "1:s6:6 حَيَاةً"
+     ]
+    },
+    {
+     "id": "idha-shartiyya",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 550,
+     "at": [
+      "1:s1:6 إِذَا",
+      "1:s2:5 إِذَا"
+     ]
+    },
+    {
+     "id": "mithal-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 588,
+     "at": [
+      "1:s7:5 ضَعْنِي",
+      "1:s7:10 دَعْنِي"
+     ]
+    },
+    {
+     "id": "imperative-amr",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 776,
+     "at": [
+      "1:s5:1 فَأَحْرِزْ",
+      "1:s5:5 وَاشْدُدْ",
+      "1:s7:5 ضَعْنِي"
+     ]
+    },
+    {
+     "id": "mafulayn",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 819,
+     "at": [
+      "1:s6:3 نِعْمَةً"
+     ]
+    },
+    {
+     "id": "doubled-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 896,
+     "at": [
+      "1:s5:5 وَاشْدُدْ"
+     ]
+    },
+    {
+     "id": "form-viii-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 915,
+     "at": [
+      "1:s9:6 يَسْتَوِ",
+      "1:s10:6 يَرْتَوِ"
+     ]
+    },
+    {
+     "id": "lam-jazim",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 932,
+     "at": [
+      "1:s9:5 لَمْ",
+      "1:s10:5 لَمْ"
+     ]
+    },
+    {
+     "id": "an-masdariyya",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 1144,
+     "at": [
+      "1:s11:3 أَنْ"
+     ]
+    },
+    {
+     "id": "la-nafiya",
+     "level": 1,
+     "words": 1,
+     "rest_of_shelf": 1911,
+     "at": [
+      "1:s2:1 وَلَا"
+     ]
+    },
+    {
+     "id": "al-mabni-wal-mudmar",
+     "level": 5,
+     "words": 4,
+     "rest_of_shelf": 1986,
+     "at": [
+      "1:s3:2 هُوَ",
+      "1:s3:5 هُوَ",
+      "1:s4:2 هِيَ"
+     ]
+    },
+    {
+     "id": "mamnu-min-sarf",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 2038,
+     "at": [
+      "1:s3:7 أَرْأَبُ",
+      "1:s4:8 أَضَمُّ"
+     ]
+    },
+    {
+     "id": "form-iv-verbs",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 2225,
+     "at": [
+      "1:s5:1 فَأَحْرِزْ",
+      "1:s6:5 وَيُحْيِكَ",
+      "1:s11:2 أَرَادَ"
+     ]
+    },
+    {
+     "id": "ism-mawsul",
+     "level": 4,
+     "words": 2,
+     "rest_of_shelf": 2463,
+     "at": [
+      "1:s9:1 وَمَنْ",
+      "1:s10:1 وَمَنْ"
+     ]
+    },
+    {
+     "id": "naqis-verbs",
+     "level": 3,
+     "words": 4,
+     "rest_of_shelf": 2683,
+     "at": [
+      "1:s6:1 يَسْقِكَ",
+      "1:s6:5 وَيُحْيِكَ",
+      "1:s9:6 يَسْتَوِ"
+     ]
+    },
+    {
+     "id": "maful-fih",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 2996,
+     "at": [
+      "1:s1:6 إِذَا",
+      "1:s2:5 إِذَا"
+     ]
+    },
+    {
+     "id": "naat-sifa",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 4164,
+     "at": [
+      "1:s6:4 صَيِّبَةً",
+      "1:s6:7 طَيِّبَةً",
+      "1:s11:8 الْعَامِلَ"
+     ]
+    },
+    {
+     "id": "al-bariz-al-muttasil",
+     "level": 5,
+     "words": 9,
+     "rest_of_shelf": 5562,
+     "at": [
+      "1:s1:7 رَفَعَهُ",
+      "1:s2:2 يَرْفَعُهُ",
+      "1:s2:6 خَفَضَهُ"
+     ]
+    },
+    {
+     "id": "kana-wa-akhawatuha",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 5564,
+     "at": [
+      "1:s11:4 يَكُونَ",
+      "1:s11:5 الْكَامِلَ",
+      "1:s11:6 فَلْيَكُنِ"
+     ]
+    },
+    {
+     "id": "hollow-verbs",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 5913,
+     "at": [
+      "1:s7:3 يَقُولُ",
+      "1:s7:8 تَقُولُ",
+      "1:s11:2 أَرَادَ"
+     ]
+    },
+    {
+     "id": "thulathi-mujarrad-babs",
+     "level": 2,
+     "words": 10,
+     "rest_of_shelf": 5987,
+     "at": [
+      "1:s1:2 يَخْفِضُ",
+      "1:s1:7 رَفَعَهُ",
+      "1:s2:2 يَرْفَعُهُ"
+     ]
+    },
+    {
+     "id": "fail",
+     "level": 2,
+     "words": 7,
+     "rest_of_shelf": 7348,
+     "at": [
+      "1:s1:4 عُدْمُهُ",
+      "1:s1:8 دِينُهُ",
+      "1:s2:3 مَالُهُ"
+     ]
+    },
+    {
+     "id": "maful-bihi",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 7794,
+     "at": [
+      "1:s1:3 الْمَرْءَ",
+      "1:s5:2 نَفْسَكَ",
+      "1:s5:6 يَدَيْكَ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 13,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s3:1 الْعِلْمُ",
+      "1:s3:2 هُوَ",
+      "1:s3:3 الْأَبُ"
+     ]
+    },
+    {
+     "id": "atf-nasaq",
+     "level": 2,
+     "words": 6,
+     "rest_of_shelf": 11911,
+     "at": [
+      "1:s1:5 وَيُتْمُهُ",
+      "1:s1:9 وَعِلْمُهُ",
+      "1:s2:4 وَأَهْلُهُ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 20,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s3:6 لِلثَّأْيِ",
+      "1:s4:6 إِلَى",
+      "1:s4:7 اللَّبَانِ"
+     ]
+    }
+   ],
+   "bayan": {
+    "istiara": 5,
+    "qarina": 5,
+    "mujmal": 4,
+    "tabaiyya": 3,
+    "radd": 3,
+    "murashshaha": 3,
+    "muakkad": 2,
+    "baligh": 2,
+    "mursal": 2,
+    "tamthil": 2,
+    "tools": 2,
+    "murakkab": 1
+   },
+   "offices": {
+    "two readings named in the line": [
+     "1:s3:2 هُوَ",
+     "1:s4:2 هِيَ",
+     "1:s11:1 فَمَنْ"
+    ],
+    "diptote": [
+     "1:s3:7 أَرْأَبُ",
+     "1:s4:8 أَضَمُّ"
+    ],
+    "jussive in the answer of a command": [
+     "1:s6:1 يَسْقِكَ",
+     "1:s6:5 وَيُحْيِكَ"
+    ],
+    "absolute object": [
+     "1:s6:6 حَيَاةً"
+    ],
+    "jarr phrase hung on an omitted hal": [
+     "1:s8:2 لِلْعَامِلِ",
+     "1:s8:4 لِلْبَانِي",
+     "1:s8:6 لِلْعَالِمِ",
+     "1:s8:8 لِلسَّانِي"
+    ],
+    "jarr phrase hung on an omitted khabar": [
+     "1:s8:3 كَالْمِطْمَرِ",
+     "1:s8:7 كَالرِّشَاءِ",
+     "1:s9:4 لَهُ",
+     "1:s10:4 لَهُ"
+    ],
+    "noun of the la that denies the kind": [
+     "1:s9:3 مِطْمَرَ",
+     "1:s10:3 رِشَاءَ"
+    ],
+    "condition with man or mata": [
+     "1:s11:1 فَمَنْ"
+    ]
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s6:1",
+      "1:s6:5"
+     ],
+     "engine_does": "raises the verb: the command stands before a full stop",
+     "right": "the answer of a command, the fa dropped: jussive",
+     "book": {
+      "file": "research/sources/sharh-qatr-al-nada-src.txt",
+      "line": 325,
+      "ar": "فَإِن سَقَطت الْفَاء بعد الطّلب وَقصد الْجَزَاء جزم نَحْو قَوْله تَعَالَى قل تَعَالَوْا أتل"
+     }
+    }
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      2,
+      10,
+      0
+     ],
+     "sign": [
+      47,
+      0,
+      0
+     ],
+     "case": [
+      84,
+      0,
+      2
+     ],
+     "taalluq": [
+      0,
+      0,
+      0
+     ],
+     "adab": [
+      40,
+      3,
+      0
+     ],
+     "inna": [
+      0,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.maful-sarih": [
+      "1:s1:3 الْمَرْءَ"
+     ],
+     "Kalima374.niswa (typed without marks)": [
+      "1:s7:5 ضَعْنِي،",
+      "1:s7:10 دَعْنِي."
+     ]
+    },
+    "likeness": {
+     "labelled": 4,
+     "found": 2,
+     "missed": [
+      {
+       "at": "1:s3:3 الْأَبُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s4:3 الْأُمُّ",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s8:3 كَالْمِطْمَرِ",
+       "on": [
+        "image",
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s8:7 كَالرِّشَاءِ",
+       "on": [
+        "tamthili"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
+  },
+  {
+   "passage": "bayan-al-rajul-fi-al-bir",
+   "words": 202,
+   "notes": [
+    {
+     "id": "form-vii-verbs",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 131,
+     "at": [
+      "1:s11:10 انْقَطَعَا"
+     ]
+    },
+    {
+     "id": "al-tamyiz-wa-ahkamuh",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 135,
+     "at": [
+      "2:s1:5 آفَاتٍ"
+     ]
+    },
+    {
+     "id": "form-vi-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 181,
+     "at": [
+      "2:s7:5 وَيَتَشَاغَلُ"
+     ]
+    },
+    {
+     "id": "ila-hatta-fi-wal-ba-fil-kafiya",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 202,
+     "at": [
+      "1:s12:8 حَتَّى"
+     ]
+    },
+    {
+     "id": "shurut-amal-ism-al-fail",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 211,
+     "at": [
+      "1:s5:9 فَاهُ"
+     ]
+    },
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 7,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s1:6 مَثَلُ",
+      "2:s1:1 فَشَبَّهْتُ",
+      "2:s2:1 وَشَبَّهْتُ",
+      "2:s3:7 كَحُمَةِ",
+      "2:s4:1 وَشَبَّهْتُ",
+      "2:s5:1 وَشَبَّهْتُ",
+      "2:s6:1 وَشَبَّهْتُ"
+     ]
+    },
+    {
+     "id": "five-nouns",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 336,
+     "at": [
+      "1:s5:9 فَاهُ"
+     ]
+    },
+    {
+     "id": "al-kinayat-wal-zuruf-al-mabniyya",
+     "level": 5,
+     "words": 5,
+     "rest_of_shelf": 343,
+     "at": [
+      "1:s1:4 فَإِذَا",
+      "1:s4:1 فَإِذَا",
+      "1:s5:3 فَإِذَا",
+      "1:s6:5 فَإِذَا",
+      "1:s8:8 إِذَا"
+     ]
+    },
+    {
+     "id": "qad-harf",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 352,
+     "at": [
+      "1:s4:4 قَدْ"
+     ]
+    },
+    {
+     "id": "al-hal-jumla-wa-rabituha",
+     "level": 5,
+     "words": 2,
+     "rest_of_shelf": 355,
+     "at": [
+      "1:s7:6 يَفْتُرَانِ",
+      "1:s10:9 يَدْرِي"
+     ]
+    },
+    {
+     "id": "la-nafiya-lil-jins",
+     "level": 4,
+     "words": 2,
+     "rest_of_shelf": 390,
+     "at": [
+      "2:s5:5 لَا",
+      "2:s5:6 بُدَّ"
+     ]
+    },
+    {
+     "id": "mahmuz-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 409,
+     "at": [
+      "1:s5:13 فَيَأْخُذَهُ"
+     ]
+    },
+    {
+     "id": "anwa-ma",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 422,
+     "at": [
+      "1:s8:1 فَبَيْنَمَا"
+     ]
+    },
+    {
+     "id": "jumla-sifa",
+     "level": 5,
+     "words": 4,
+     "rest_of_shelf": 506,
+     "at": [
+      "1:s1:8 نَجَا",
+      "1:s2:5 كَانَا",
+      "1:s4:5 أَخْرَجْنَ",
+      "1:s8:14 عَسَلُ"
+     ]
+    },
+    {
+     "id": "asma-al-ishara-wa-sighuha",
+     "level": 5,
+     "words": 2,
+     "rest_of_shelf": 532,
+     "at": [
+      "1:s12:6 بِتِلْكَ",
+      "2:s6:3 هَذِهِ"
+     ]
+    },
+    {
+     "id": "form-v-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 534,
+     "at": [
+      "1:s2:1 فَتَدَلَّى",
+      "1:s2:3 وَتَعَلَّقَ"
+     ]
+    },
+    {
+     "id": "mithal-verbs",
+     "level": 3,
+     "words": 4,
+     "rest_of_shelf": 588,
+     "at": [
+      "1:s3:1 فَوَقَعَتْ",
+      "1:s5:12 لِيَقَعَ",
+      "1:s10:11 يَقَعُ",
+      "1:s11:11 وَقَعَ"
+     ]
+    },
+    {
+     "id": "al-istifham",
+     "level": 6,
+     "words": 1,
+     "rest_of_shelf": 717,
+     "at": [
+      "1:s10:10 مَتَى"
+     ]
+    },
+    {
+     "id": "badal",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 824,
+     "at": [
+      "1:s6:9 أَسْوَدُ",
+      "1:s12:7 الْحَلَاوَةِ",
+      "2:s4:3 الْأَسْوَدِ"
+     ]
+    },
+    {
+     "id": "doubled-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 896,
+     "at": [
+      "2:s7:3 وَيَشَمُّ",
+      "2:s7:11 وَيَصُدُّ"
+     ]
+    },
+    {
+     "id": "form-viii-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 915,
+     "at": [
+      "1:s1:1 فَالْتَمَسْتُ",
+      "1:s9:14 يَلْتَمِسَ"
+     ]
+    },
+    {
+     "id": "lam-jazim",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 932,
+     "at": [
+      "1:s10:1 وَلَمْ",
+      "1:s11:1 وَلَمْ",
+      "1:s12:1 فَلَمْ"
+     ]
+    },
+    {
+     "id": "afal-khamsa",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 988,
+     "at": [
+      "1:s7:2 يَقْرِضَانِ",
+      "1:s7:6 يَفْتُرَانِ"
+     ]
+    },
+    {
+     "id": "an-masdariyya",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 1144,
+     "at": [
+      "1:s9:13 وَأَنْ"
+     ]
+    },
+    {
+     "id": "form-ii-verbs",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 1253,
+     "at": [
+      "2:s1:1 فَشَبَّهْتُ",
+      "2:s2:1 وَشَبَّهْتُ",
+      "2:s4:1 وَشَبَّهْتُ"
+     ]
+    },
+    {
+     "id": "hal",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 1332,
+     "at": [
+      "1:s7:4 دَائِبَيْنِ"
+     ]
+    },
+    {
+     "id": "la-nafiya",
+     "level": 1,
+     "words": 2,
+     "rest_of_shelf": 1911,
+     "at": [
+      "1:s7:5 لَا",
+      "1:s10:8 لَا"
+     ]
+    },
+    {
+     "id": "al-mabni-wal-mudmar",
+     "level": 5,
+     "words": 3,
+     "rest_of_shelf": 1986,
+     "at": [
+      "1:s7:1 وَهُمَا",
+      "1:s8:2 هُوَ",
+      "2:s4:8 هُمَا"
+     ]
+    },
+    {
+     "id": "mamnu-min-sarf",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 2038,
+     "at": [
+      "1:s6:9 أَسْوَدُ",
+      "1:s6:10 وَأَبْيَضُ"
+     ]
+    },
+    {
+     "id": "form-iv-verbs",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 2225,
+     "at": [
+      "1:s4:5 أَخْرَجْنَ",
+      "1:s8:9 أَبْصَرَ",
+      "1:s9:5 وَأَلْهَتْهُ"
+     ]
+    },
+    {
+     "id": "ism-mawsul",
+     "level": 4,
+     "words": 4,
+     "rest_of_shelf": 2463,
+     "at": [
+      "2:s2:6 الَّتِي",
+      "2:s4:7 اللَّذَيْنِ",
+      "2:s5:4 الَّذِي"
+     ]
+    },
+    {
+     "id": "naqis-verbs",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 2683,
+     "at": [
+      "1:s1:8 نَجَا",
+      "1:s2:1 فَتَدَلَّى",
+      "1:s9:5 وَأَلْهَتْهُ"
+     ]
+    },
+    {
+     "id": "maful-fih",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 2996,
+     "at": [
+      "1:s8:1 فَبَيْنَمَا",
+      "1:s8:10 قَرِيبًا",
+      "1:s10:10 مَتَى"
+     ]
+    },
+    {
+     "id": "inna-wa-akhawatuha",
+     "level": 2,
+     "words": 6,
+     "rest_of_shelf": 3905,
+     "at": [
+      "1:s10:3 أَنَّ",
+      "1:s10:4 رِجْلَيْهِ",
+      "1:s11:3 أَنَّ"
+     ]
+    },
+    {
+     "id": "naat-sifa",
+     "level": 3,
+     "words": 14,
+     "rest_of_shelf": 4164,
+     "at": [
+      "1:s1:12 هَائِجٍ",
+      "1:s4:3 أَرْبَعٌ",
+      "1:s5:8 فَاتِحٌ"
+     ]
+    },
+    {
+     "id": "al-bariz-al-muttasil",
+     "level": 5,
+     "words": 11,
+     "rest_of_shelf": 5562,
+     "at": [
+      "1:s2:2 فِيهَا",
+      "1:s5:11 لَهُ",
+      "1:s5:13 فَيَأْخُذَهُ"
+     ]
+    },
+    {
+     "id": "kana-wa-akhawatuha",
+     "level": 2,
+     "words": 6,
+     "rest_of_shelf": 5564,
+     "at": [
+      "1:s2:5 كَانَا",
+      "1:s12:2 يَزَلْ",
+      "1:s12:3 لَاهِيًا"
+     ]
+    },
+    {
+     "id": "hollow-verbs",
+     "level": 3,
+     "words": 6,
+     "rest_of_shelf": 5913,
+     "at": [
+      "1:s2:5 كَانَا",
+      "1:s9:1 فَذَاقَ",
+      "1:s12:2 يَزَلْ"
+     ]
+    },
+    {
+     "id": "thulathi-mujarrad-babs",
+     "level": 2,
+     "words": 25,
+     "rest_of_shelf": 5987,
+     "at": [
+      "1:s1:8 نَجَا",
+      "1:s3:1 فَوَقَعَتْ",
+      "1:s5:2 نَظَرَ"
+     ]
+    },
+    {
+     "id": "fail",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 7348,
+     "at": [
+      "1:s3:2 رِجْلَاهُ",
+      "1:s9:4 حَلَاوَتُهُ",
+      "1:s9:6 لَذَّتُهُ"
+     ]
+    },
+    {
+     "id": "maful-bihi",
+     "level": 2,
+     "words": 13,
+     "rest_of_shelf": 7794,
+     "at": [
+      "1:s1:3 مَثَلًا",
+      "1:s4:6 رُءُوسَهُنَّ",
+      "1:s5:9 فَاهُ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 10,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s1:5 مَثَلُهُ",
+      "1:s1:6 مَثَلُ",
+      "1:s4:2 حَيَّاتٌ"
+     ]
+    },
+    {
+     "id": "atf-nasaq",
+     "level": 2,
+     "words": 12,
+     "rest_of_shelf": 11911,
+     "at": [
+      "1:s5:1 ثُمَّ",
+      "1:s6:10 وَأَبْيَضُ",
+      "1:s8:6 وَالِاهْتِمَامِ"
+     ]
+    },
+    {
+     "id": "idafa-definiteness",
+     "level": 2,
+     "words": 10,
+     "rest_of_shelf": 22948,
+     "at": [
+      "1:s1:7 رَجُلٍ",
+      "1:s1:11 فِيلٍ",
+      "1:s3:7 الْبِئْرِ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 63,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s1:2 لِلْإِنْسَانِ",
+      "1:s1:9 مِنْ",
+      "1:s1:10 خَوْفِ"
+     ]
+    }
+   ],
+   "bayan": {
+    "mujmal": 7,
+    "mursal": 6,
+    "tools": 6,
+    "verb": 5,
+    "wasf": 3,
+    "wasf-mushabbah": 3,
+    "muakkad": 1,
+    "tamthil": 1
+   },
+   "offices": {
+    "idha of surprise": [
+     "1:s1:4 فَإِذَا",
+     "1:s4:1 فَإِذَا",
+     "1:s5:3 فَإِذَا",
+     "1:s6:5 فَإِذَا",
+     "1:s8:8 إِذَا"
+    ],
+    "two readings named in the line": [
+     "1:s1:4 فَإِذَا",
+     "1:s4:1 فَإِذَا",
+     "1:s5:3 فَإِذَا",
+     "1:s6:5 فَإِذَا",
+     "1:s8:1 فَبَيْنَمَا",
+     "1:s8:8 إِذَا",
+     "1:s12:8 حَتَّى"
+    ],
+    "clause as adjective": [
+     "1:s1:8 نَجَا",
+     "1:s2:5 كَانَا",
+     "1:s4:5 أَخْرَجْنَ",
+     "1:s8:14 عَسَلُ"
+    ],
+    "jarr phrase hung on an omitted khabar": [
+     "1:s2:6 عَلَى",
+     "1:s5:4 فِي",
+     "1:s6:6 فِي",
+     "1:s8:3 فِي",
+     "1:s8:13 فِيهَا",
+     "1:s10:5 عَلَى",
+     "2:s3:7 كَحُمَةِ",
+     "2:s5:7 مِنْهُ"
+    ],
+    "one of the five nouns": [
+     "1:s5:9 فَاهُ"
+    ],
+    "object of a doer-noun": [
+     "1:s5:9 فَاهُ"
+    ],
+    "substitute": [
+     "1:s6:9 أَسْوَدُ",
+     "1:s12:7 الْحَلَاوَةِ",
+     "2:s4:3 الْأَسْوَدِ",
+     "2:s6:4 الْحَلَاوَةَ"
+    ],
+    "diptote": [
+     "1:s6:9 أَسْوَدُ",
+     "1:s6:10 وَأَبْيَضُ"
+    ],
+    "clause as hal": [
+     "1:s7:6 يَفْتُرَانِ",
+     "1:s10:9 يَدْرِي"
+    ],
+    "bayna-ma and its answer": [
+     "1:s8:1 فَبَيْنَمَا",
+     "1:s8:9 أَبْصَرَ"
+    ],
+    "condition with man or mata": [
+     "1:s11:9 وَمَتَى",
+     "2:s3:2 مَتَى"
+    ],
+    "tamyiz": [
+     "2:s1:5 آفَاتٍ"
+    ],
+    "noun of the la that denies the kind": [
+     "2:s5:6 بُدَّ"
+    ]
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s8:9"
+     ],
+     "engine_does": "reads the clause after this إِذَا as annexed to it",
+     "right": "it is the إِذَا of surprise after «بَيْنَمَا»: it wants no answer and nothing is annexed to it",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 897,
+      "ar": "أَن تكون للمفاجأة فتختص بالجمل الاسمية وَلَا تحْتَاج لي جَوَاب وَلَا تقع فِي الِابْتِدَاء وَمَعْنَاهَا الْحَال لَا الِاسْتِقْبَال"
+     }
+    },
+    {
+     "at": [
+      "1:s5:9"
+     ],
+     "engine_does": "takes «فَاهُ» for a sound noun with fatha",
+     "right": "with no mim, «فو» is one of the six nouns: nasb by the alif",
+     "book": {
+      "file": "research/sources/sharh-ibn-aqil-src.txt",
+      "line": 451,
+      "ar": "زوال الميم منه نحو هذا فوه ورأيت فاه ونظرت إلى فيه"
+     }
+    },
+    {
+     "at": [
+      "1:s8:1"
+     ],
+     "engine_does": "gives «بَيْنَمَا» tanwin and calls it a mubtada",
+     "right": "the zarf «بين» with an extra ma, annexed to the clause",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 3481,
+      "ar": "وَقيل مَا زَائِدَة وَبَين مُضَافَة إِلَى الْجُمْلَة"
+     }
+    },
+    {
+     "at": [
+      "2:s3:10"
+     ],
+     "engine_does": "makes the adjective of a jarr noun the khabar of kana",
+     "right": "an adjective follows the noun it describes",
+     "book": {
+      "file": "research/sources/sharh-ibn-aqil-src.txt",
+      "line": 7776,
+      "ar": "النعت يجب فيه أن يتبع ما قبله في إعرابه"
+     }
+    }
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      5,
+      10,
+      1
+     ],
+     "sign": [
+      105,
+      0,
+      1
+     ],
+     "case": [
+      196,
+      4,
+      2
+     ],
+     "taalluq": [
+      1,
+      1,
+      0
+     ],
+     "adab": [
+      87,
+      4,
+      0
+     ],
+     "inna": [
+      3,
+      0,
+      0
+     ],
+     "tartib": [
+      3,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.nasb-la-idafa (typed without marks)": [
+      "1:s1:2 لِلْإِنْسَانِ",
+      "1:s1:3 مَثَلًا،"
+     ],
+     "Sh336Engine.taliq": [
+      "1:s10:9 يَدْرِي"
+     ],
+     "Nahw374.maful-sarih": [
+      "2:s2:4 الْأَخْلَاطَ"
+     ]
+    },
+    "likeness": {
+     "labelled": 7,
+     "found": 3,
+     "missed": [
+      {
+       "at": "1:s1:6 مَثَلُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "2:s1:2 بِالْبِئْرِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "2:s2:2 بِالْحَيَّاتِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "2:s6:2 بِالْعَسَلِ",
+       "adat": "mursal"
+      }
+     ],
+     "differs": [
+      {
+       "at": "2:s4:2 بِالْجُرَذَيْنِ",
+       "on": [
+        "image"
+       ]
+      },
+      {
+       "at": "2:s5:2 بِالتِّنِّينِ",
+       "on": [
+        "image"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
+  },
+  {
+   "passage": "bayan-amthilat-al-tashbih",
+   "words": 48,
+   "notes": [
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 18,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s1:4 كَالْمِلْحِ",
+      "1:s2:3 كَالشَّمْسِ",
+      "1:s3:2 كَالْمَاءِ",
+      "1:s3:5 وَكَالنَّسِيمِ",
+      "1:s3:8 وَكَالْعَسَلِ",
+      "1:s4:2 كَالْأَسَدِ",
+      "1:s5:3 كَالشَّمْسِ",
+      "1:s6:3 كَالسَّيْفِ",
+      "1:s7:2 كَالْأَسَدِ",
+      "1:s7:4 كَالشَّمْسِ",
+      "1:s7:6 كَالْبَحْرِ",
+      "1:s8:2 الْأَسَدُ",
+      "1:s8:3 وَالشَّمْسُ",
+      "1:s8:4 وَالْبَحْرُ",
+      "1:s8:6 أَسَدٌ",
+      "1:s8:7 وَشَمْسٌ",
+      "1:s8:8 وَبَدْرٌ",
+      "1:s8:9 وَبَحْرٌ"
+     ]
+    },
+    {
+     "id": "asma-al-ishara-wa-sighuha",
+     "level": 5,
+     "words": 2,
+     "rest_of_shelf": 532,
+     "at": [
+      "1:s2:1 هَذِهِ",
+      "1:s5:1 وَهَذَا"
+     ]
+    },
+    {
+     "id": "badal",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 824,
+     "at": [
+      "1:s5:2 الْخَبَرُ"
+     ]
+    },
+    {
+     "id": "al-mabni-wal-mudmar",
+     "level": 5,
+     "words": 3,
+     "rest_of_shelf": 1986,
+     "at": [
+      "1:s7:1 هُوَ",
+      "1:s7:3 وَهُوَ",
+      "1:s7:5 وَهُوَ"
+     ]
+    },
+    {
+     "id": "al-bariz-al-muttasil",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 5562,
+     "at": [
+      "1:s6:1 وَلَهُ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 14,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s1:1 النَّحْوُ",
+      "1:s2:1 هَذِهِ",
+      "1:s2:2 حُجَّةٌ"
+     ]
+    },
+    {
+     "id": "atf-nasaq",
+     "level": 2,
+     "words": 5,
+     "rest_of_shelf": 11911,
+     "at": [
+      "1:s8:3 وَالشَّمْسُ",
+      "1:s8:4 وَالْبَحْرُ",
+      "1:s8:7 وَشَمْسٌ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 28,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s1:2 فِي",
+      "1:s1:3 الْكَلَامِ",
+      "1:s1:4 كَالْمِلْحِ"
+     ]
+    }
+   ],
+   "bayan": {
+    "mujmal": 12,
+    "mursal": 11,
+    "tools": 11,
+    "jam": 10,
+    "muakkad": 7,
+    "asrar-hadhf": 7,
+    "asrar-tashbih": 7,
+    "baligh": 7,
+    "mufassal": 6,
+    "asrar-alfaz": 3,
+    "asrar-sarih": 3,
+    "asrar-marifa": 3,
+    "asrar-nahw": 1,
+    "asrar-hujja": 1
+   },
+   "offices": {
+    "jarr phrase hung on an omitted hal": [
+     "1:s1:2 فِي",
+     "1:s1:5 فِي"
+    ],
+    "jarr phrase hung on an omitted khabar": [
+     "1:s1:4 كَالْمِلْحِ",
+     "1:s3:2 كَالْمَاءِ",
+     "1:s4:2 كَالْأَسَدِ",
+     "1:s5:3 كَالشَّمْسِ",
+     "1:s6:1 وَلَهُ",
+     "1:s7:2 كَالْأَسَدِ",
+     "1:s7:4 كَالشَّمْسِ",
+     "1:s7:6 كَالْبَحْرِ"
+    ],
+    "substitute": [
+     "1:s5:2 الْخَبَرُ"
+    ]
+   },
+   "faults": [],
+   "engines": {
+    "audit": {
+     "jumla": [
+      0,
+      0,
+      0
+     ],
+     "sign": [
+      34,
+      0,
+      0
+     ],
+     "case": [
+      48,
+      0,
+      0
+     ],
+     "taalluq": [
+      0,
+      0,
+      0
+     ],
+     "adab": [
+      8,
+      0,
+      0
+     ],
+     "inna": [
+      0,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {},
+    "likeness": {
+     "labelled": 18,
+     "found": 13,
+     "missed": [
+      {
+       "at": "1:s8:2 الْأَسَدُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:3 وَالشَّمْسُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:4 وَالْبَحْرُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:7 وَشَمْسٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:9 وَبَحْرٌ",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s3:5 وَكَالنَّسِيمِ",
+       "on": [
+        "image",
+        "wajh"
+       ]
+      },
+      {
+       "at": "1:s3:8 وَكَالْعَسَلِ",
+       "on": [
+        "image",
+        "wajh"
+       ]
+      },
+      {
+       "at": "1:s8:6 أَسَدٌ",
+       "on": [
+        "image"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
+  },
+  {
+   "passage": "bayan-jurh-al-lisan",
+   "words": 67,
+   "notes": [
+    {
+     "id": "istiara",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 92,
+     "at": [
+      "1:s3:4 جُرْحُهُ"
+     ]
+    },
+    {
+     "id": "form-vii-verbs",
+     "level": 4,
+     "words": 2,
+     "rest_of_shelf": 131,
+     "at": [
+      "1:s2:6 فَيَنْدَمِلُ",
+      "1:s3:3 يَنْدَمِلُ"
+     ]
+    },
+    {
+     "id": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 184,
+     "at": [
+      "1:s1:1 وَبَعْدُ"
+     ]
+    },
+    {
+     "id": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 246,
+     "at": [
+      "1:s9:3 مَعَاشِرَ"
+     ]
+    },
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 3,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s5:1 وَأَشْبَاهُ",
+      "1:s8:1 وَنَارُ",
+      "1:s9:7 شَجَرَ"
+     ]
+    },
+    {
+     "id": "form-x-verbs",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 274,
+     "at": [
+      "1:s5:12 تُسْتَخْرَجْ"
+     ]
+    },
+    {
+     "id": "qad-harf",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 352,
+     "at": [
+      "1:s9:1 وَقَدْ"
+     ]
+    },
+    {
+     "id": "al-hal-jumla-wa-rabituha",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 355,
+     "at": [
+      "1:s1:9 يَنْبُتُ"
+     ]
+    },
+    {
+     "id": "idha-shartiyya",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 550,
+     "at": [
+      "1:s5:5 إِذَا"
+     ]
+    },
+    {
+     "id": "mithal-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 588,
+     "at": [
+      "1:s5:6 وَصَلَتْ"
+     ]
+    },
+    {
+     "id": "imperative-amr",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 776,
+     "at": [
+      "1:s1:2 فَاعْلَمْ"
+     ]
+    },
+    {
+     "id": "lam-jazim",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 932,
+     "at": [
+      "1:s5:9 لَمْ",
+      "1:s5:11 وَلَمْ"
+     ]
+    },
+    {
+     "id": "la-nafiya",
+     "level": 1,
+     "words": 3,
+     "rest_of_shelf": 1911,
+     "at": [
+      "1:s3:2 لَا",
+      "1:s3:5 وَلَا",
+      "1:s8:3 لَا"
+     ]
+    },
+    {
+     "id": "naib-al-fail",
+     "level": 4,
+     "words": 7,
+     "rest_of_shelf": 2022,
+     "at": [
+      "1:s1:5 يُقْطَعُ",
+      "1:s1:7 الشَّجَرُ",
+      "1:s3:6 تُؤْسَى"
+     ]
+    },
+    {
+     "id": "mamnu-min-sarf",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 2038,
+     "at": [
+      "1:s9:3 مَعَاشِرَ"
+     ]
+    },
+    {
+     "id": "naqis-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 2683,
+     "at": [
+      "1:s3:6 تُؤْسَى",
+      "1:s8:4 تَخْبُو"
+     ]
+    },
+    {
+     "id": "maful-fih",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 2996,
+     "at": [
+      "1:s1:1 وَبَعْدُ",
+      "1:s5:5 إِذَا",
+      "1:s8:5 أَبَدًا"
+     ]
+    },
+    {
+     "id": "inna-wa-akhawatuha",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 3905,
+     "at": [
+      "1:s1:3 أَنَّ",
+      "1:s1:4 الْفَأْسَ"
+     ]
+    },
+    {
+     "id": "al-bariz-al-muttasil",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 5562,
+     "at": [
+      "1:s1:6 بِهِ"
+     ]
+    },
+    {
+     "id": "hollow-verbs",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 5913,
+     "at": [
+      "1:s1:8 فَيَعُودُ",
+      "1:s2:5 يَعُودُ",
+      "1:s4:4 يَغِيبُ"
+     ]
+    },
+    {
+     "id": "thulathi-mujarrad-babs",
+     "level": 2,
+     "words": 14,
+     "rest_of_shelf": 5987,
+     "at": [
+      "1:s1:2 فَاعْلَمْ",
+      "1:s1:5 يُقْطَعُ",
+      "1:s1:8 فَيَعُودُ"
+     ]
+    },
+    {
+     "id": "fail",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 7348,
+     "at": [
+      "1:s3:4 جُرْحُهُ"
+     ]
+    },
+    {
+     "id": "maful-bihi",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 7794,
+     "at": [
+      "1:s2:3 اللَّحْمَ",
+      "1:s9:7 شَجَرَ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 9,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s2:1 السَّيْفُ",
+      "1:s3:1 وَاللِّسَانُ",
+      "1:s4:1 وَالنَّصْلُ"
+     ]
+    },
+    {
+     "id": "atf-nasaq",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 11911,
+     "at": [
+      "1:s2:4 ثُمَّ",
+      "1:s4:7 ثُمَّ",
+      "1:s9:9 وَالْعَدَاوَةِ"
+     ]
+    },
+    {
+     "id": "idafa-definiteness",
+     "level": 2,
+     "words": 5,
+     "rest_of_shelf": 22948,
+     "at": [
+      "1:s5:2 النَّصْلِ",
+      "1:s6:2 حَرِيقٍ",
+      "1:s8:2 الْحِقْدِ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 13,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s1:6 بِهِ",
+      "1:s4:2 مِنَ",
+      "1:s4:3 السَّهْمِ"
+     ]
+    }
+   ],
+   "bayan": {
+    "mujmal": 3,
+    "muakkad": 2,
+    "idafa": 2,
+    "istiara": 1,
+    "qarina": 1,
+    "murashshaha": 1,
+    "mursal": 1,
+    "tools": 1,
+    "baligh": 1,
+    "taswiya": 1
+   },
+   "offices": {
+    "deputy of the doer": [
+     "1:s1:7 الشَّجَرُ",
+     "1:s3:7 مَقَاطِعُهُ"
+    ],
+    "clause as hal": [
+     "1:s1:9 يَنْبُتُ"
+    ],
+    "two readings named in the line": [
+     "1:s1:9 يَنْبُتُ",
+     "1:s9:3 مَعَاشِرَ"
+    ],
+    "jarr phrase hung on an omitted hal": [
+     "1:s4:2 مِنَ",
+     "1:s5:3 مِنَ"
+    ],
+    "jarr phrase hung on an omitted khabar": [
+     "1:s6:1 وَلِكُلِّ",
+     "1:s7:1 فَلِلنَّارِ",
+     "1:s7:3 وَلِلسُّمِّ",
+     "1:s7:5 وَلِلْحُزْنِ"
+    ],
+    "called noun": [
+     "1:s9:3 مَعَاشِرَ"
+    ],
+    "diptote": [
+     "1:s9:3 مَعَاشِرَ"
+    ]
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s9:5"
+     ],
+     "engine_does": "hangs the zarf on «مَعَاشِرَ», a noun with no sense of a verb",
+     "right": "a zarf hangs on a verb or what is like it",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 4787,
+      "ar": "لَا بُد من تعلقهما بِالْفِعْلِ أَو مَا يُشبههُ أَو مَا أول بِمَا يُشبههُ أَو مَا يُشِير إِلَى مَعْنَاه"
+     }
+    },
+    {
+     "at": [
+      "1:s9:10"
+     ],
+     "engine_does": "gives the third joined noun nasb after two in jarr",
+     "right": "joined to «الْحِقْدِ»; one chain, one case"
+    }
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      4,
+      4,
+      0
+     ],
+     "sign": [
+      39,
+      0,
+      0
+     ],
+     "case": [
+      66,
+      0,
+      1
+     ],
+     "taalluq": [
+      0,
+      0,
+      1
+     ],
+     "adab": [
+      47,
+      0,
+      0
+     ],
+     "inna": [
+      1,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {},
+    "likeness": {
+     "labelled": 3,
+     "found": 0,
+     "missed": [
+      {
+       "at": "1:s5:2 النَّصْلِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s8:1 وَنَارُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s9:7 شَجَرَ",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [],
+     "unlabelled": []
+    }
+   }
+  },
+  {
+   "passage": "bayan-kalimat-ibn-hazm",
+   "words": 77,
+   "notes": [
+    {
+     "id": "imal-al-masdar",
+     "level": 5,
+     "words": 3,
+     "rest_of_shelf": 86,
+     "at": [
+      "1:s3:2 الْعَسَلَ",
+      "1:s3:4 مَنْ",
+      "1:s4:3 الْمِسْكَ"
+     ]
+    },
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 7,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s1:6 كَبَائِعِ",
+      "1:s3:1 كَإِطْعَامِكَ",
+      "1:s4:2 كَتَشْمِيمِكَ",
+      "1:s5:3 كَالدَّوَاءِ",
+      "1:s6:3 كَالنَّارِ",
+      "1:s7:1 أَشْبَهُ",
+      "1:s9:3 كَالسَّبْكِ"
+     ]
+    },
+    {
+     "id": "form-iii-verbs",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 339,
+     "at": [
+      "1:s6:7 تُخَالِطُهَا"
+     ]
+    },
+    {
+     "id": "al-hal-jumla-wa-rabituha",
+     "level": 5,
+     "words": 2,
+     "rest_of_shelf": 355,
+     "at": [
+      "1:s5:5 يُصْلِحُ",
+      "1:s6:4 تَدْفَأُ"
+     ]
+    },
+    {
+     "id": "mahmuz-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 409,
+     "at": [
+      "1:s6:4 تَدْفَأُ",
+      "1:s7:3 رَأَيْتُ"
+     ]
+    },
+    {
+     "id": "jumla-sifa",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 506,
+     "at": [
+      "1:s8:7 تُدَارُ"
+     ]
+    },
+    {
+     "id": "imperative-amr",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 776,
+     "at": [
+      "1:s6:2 اجْعَلْهُمْ"
+     ]
+    },
+    {
+     "id": "la-nafiya",
+     "level": 1,
+     "words": 1,
+     "rest_of_shelf": 1911,
+     "at": [
+      "1:s6:6 وَلَا"
+     ]
+    },
+    {
+     "id": "al-mabni-wal-mudmar",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 1986,
+     "at": [
+      "1:s8:1 وَهِيَ"
+     ]
+    },
+    {
+     "id": "naib-al-fail",
+     "level": 4,
+     "words": 1,
+     "rest_of_shelf": 2022,
+     "at": [
+      "1:s8:7 تُدَارُ"
+     ]
+    },
+    {
+     "id": "mamnu-min-sarf",
+     "level": 2,
+     "words": 3,
+     "rest_of_shelf": 2038,
+     "at": [
+      "1:s3:7 وَحُمَّى",
+      "1:s8:2 تَمَاثِيلُ",
+      "1:s8:12 أُخْرَى"
+     ]
+    },
+    {
+     "id": "form-iv-verbs",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 2225,
+     "at": [
+      "1:s5:5 يُصْلِحُ",
+      "1:s5:8 وَيُهْلِكُ",
+      "1:s8:7 تُدَارُ"
+     ]
+    },
+    {
+     "id": "ism-mawsul",
+     "level": 4,
+     "words": 4,
+     "rest_of_shelf": 2463,
+     "at": [
+      "1:s2:4 مَنْ",
+      "1:s3:4 مَنْ",
+      "1:s4:5 لِمَنْ"
+     ]
+    },
+    {
+     "id": "naqis-verbs",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 2683,
+     "at": [
+      "1:s7:3 رَأَيْتُ",
+      "1:s8:11 وَتَبْدُو",
+      "1:s9:6 تَصْفُو"
+     ]
+    },
+    {
+     "id": "maful-fih",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 2996,
+     "at": [
+      "1:s2:3 عِنْدَ"
+     ]
+    },
+    {
+     "id": "naat-sifa",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 4164,
+     "at": [
+      "1:s5:2 الْغَامِضَةُ",
+      "1:s5:4 الْقَوِيِّ",
+      "1:s5:7 الْقَوِيَّةَ"
+     ]
+    },
+    {
+     "id": "al-bariz-al-muttasil",
+     "level": 5,
+     "words": 6,
+     "rest_of_shelf": 5562,
+     "at": [
+      "1:s2:9 لَهُمْ",
+      "1:s3:5 بِهِ",
+      "1:s4:6 بِهِ"
+     ]
+    },
+    {
+     "id": "kana-wa-akhawatuha",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 5564,
+     "at": [
+      "1:s2:5 لَيْسَ"
+     ]
+    },
+    {
+     "id": "hollow-verbs",
+     "level": 3,
+     "words": 3,
+     "rest_of_shelf": 5913,
+     "at": [
+      "1:s8:7 تُدَارُ",
+      "1:s8:9 فَتَغِيبُ",
+      "1:s9:8 تَطِيرُ"
+     ]
+    },
+    {
+     "id": "thulathi-mujarrad-babs",
+     "level": 2,
+     "words": 7,
+     "rest_of_shelf": 5987,
+     "at": [
+      "1:s6:2 اجْعَلْهُمْ",
+      "1:s6:4 تَدْفَأُ",
+      "1:s7:3 رَأَيْتُ"
+     ]
+    },
+    {
+     "id": "fail",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 7348,
+     "at": [
+      "1:s8:10 طَائِفَةٌ",
+      "1:s8:12 أُخْرَى"
+     ]
+    },
+    {
+     "id": "maful-bihi",
+     "level": 2,
+     "words": 4,
+     "rest_of_shelf": 7794,
+     "at": [
+      "1:s3:2 الْعَسَلَ",
+      "1:s4:3 الْمِسْكَ",
+      "1:s5:6 الْأَجْسَادَ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 11,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s1:1 وَبَاذِلُ",
+      "1:s2:1 نَشْرُ",
+      "1:s2:8 مُفْسِدٌ"
+     ]
+    },
+    {
+     "id": "atf-nasaq",
+     "level": 2,
+     "words": 7,
+     "rest_of_shelf": 11911,
+     "at": [
+      "1:s3:3 وَالْحَلْوَاءَ",
+      "1:s3:7 وَحُمَّى",
+      "1:s4:1 أَوْ"
+     ]
+    },
+    {
+     "id": "idafa-definiteness",
+     "level": 2,
+     "words": 7,
+     "rest_of_shelf": 22948,
+     "at": [
+      "1:s1:2 نَفْسِهِ",
+      "1:s1:5 دُنْيَا",
+      "1:s1:7 الْيَاقُوتِ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 24,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s1:3 فِي",
+      "1:s1:4 عَرَضِ",
+      "1:s1:6 كَبَائِعِ"
+     ]
+    }
+   ],
+   "bayan": {
+    "mursal": 7,
+    "tamthil": 7,
+    "tools": 7,
+    "mujmal": 5,
+    "wasf": 4,
+    "mufassal": 2,
+    "jam": 2
+   },
+   "offices": {
+    "jarr phrase hung on an omitted khabar": [
+     "1:s1:6 كَبَائِعِ",
+     "1:s2:6 مِنْ",
+     "1:s3:1 كَإِطْعَامِكَ",
+     "1:s3:5 بِهِ",
+     "1:s4:6 بِهِ",
+     "1:s5:3 كَالدَّوَاءِ",
+     "1:s9:3 كَالسَّبْكِ"
+    ],
+    "object of a masdar": [
+     "1:s3:2 الْعَسَلَ",
+     "1:s3:4 مَنْ",
+     "1:s4:3 الْمِسْكَ"
+    ],
+    "diptote": [
+     "1:s3:7 وَحُمَّى",
+     "1:s8:2 تَمَاثِيلُ",
+     "1:s8:12 أُخْرَى"
+    ],
+    "clause as hal": [
+     "1:s5:5 يُصْلِحُ",
+     "1:s6:4 تَدْفَأُ"
+    ],
+    "clause as adjective": [
+     "1:s8:7 تُدَارُ"
+    ]
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s3:3"
+     ],
+     "engine_does": "joins «وَالْحَلْوَاءَ» to the jarr phrase",
+     "right": "joined to «الْعَسَلَ», the object of the masdar"
+    }
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      0,
+      7,
+      0
+     ],
+     "sign": [
+      48,
+      0,
+      0
+     ],
+     "case": [
+      74,
+      2,
+      1
+     ],
+     "taalluq": [
+      1,
+      0,
+      0
+     ],
+     "adab": [
+      41,
+      3,
+      0
+     ],
+     "inna": [
+      0,
+      0,
+      0
+     ],
+     "tartib": [
+      3,
+      0,
+      0
+     ]
+    },
+    "rules": {},
+    "likeness": {
+     "labelled": 7,
+     "found": 6,
+     "missed": [
+      {
+       "at": "1:s7:5 خَيَالُ",
+       "adat": "mursal"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s1:6 كَبَائِعِ",
+       "on": [
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s3:1 كَإِطْعَامِكَ",
+       "on": [
+        "wajh",
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s4:2 كَتَشْمِيمِكَ",
+       "on": [
+        "wajh",
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s5:3 كَالدَّوَاءِ",
+       "on": [
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s6:3 كَالنَّارِ",
+       "on": [
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s9:3 كَالسَّبْكِ",
+       "on": [
+        "tamthili"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
+  },
+  {
+   "passage": "bayan-shajarat-al-sana",
+   "words": 96,
+   "notes": [
+    {
+     "id": "turuq-al-qasr",
+     "level": 6,
+     "words": 1,
+     "rest_of_shelf": 59,
+     "at": [
+      "1:s4:1 وَإِنَّمَا"
+     ]
+    },
+    {
+     "id": "innama-kaffa",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 64,
+     "at": [
+      "1:s4:1 وَإِنَّمَا"
+     ]
+    },
+    {
+     "id": "istiara",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 92,
+     "at": [
+      "1:s2:6 فَثَمَرَةُ"
+     ]
+    },
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 14,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s1:2 شَجَرَةٌ",
+      "1:s1:4 فُرُوعُهَا",
+      "1:s1:6 أَغْصَانُهَا",
+      "1:s1:8 أَوْرَاقُهَا",
+      "1:s1:10 ثَمَرُهَا",
+      "1:s3:6 حَنْظَلٌ",
+      "1:s5:3 شَجَرَةٌ",
+      "1:s5:6 فُرُوعُهَا",
+      "1:s6:1 وَثَمَرُهَا",
+      "1:s7:1 وَكَمَا",
+      "1:s7:14 كَذَلِكَ",
+      "1:s8:4 شَجَرَةٌ",
+      "1:s9:1 ثَمَرُهَا",
+      "1:s10:1 وَثَمَرُهَا"
+     ]
+    },
+    {
+     "id": "qad-harf",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 352,
+     "at": [
+      "1:s11:1 وَقَدْ"
+     ]
+    },
+    {
+     "id": "asma-al-ishara-wa-sighuha",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 532,
+     "at": [
+      "1:s11:4 هَاتَيْنِ"
+     ]
+    },
+    {
+     "id": "form-v-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 534,
+     "at": [
+      "1:s4:8 يَتَبَيَّنُ"
+     ]
+    },
+    {
+     "id": "badal",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 824,
+     "at": [
+      "1:s11:5 الشَّجَرَتَيْنِ"
+     ]
+    },
+    {
+     "id": "la-nafiya",
+     "level": 1,
+     "words": 2,
+     "rest_of_shelf": 1911,
+     "at": [
+      "1:s7:5 لَا",
+      "1:s7:7 وَلَا"
+     ]
+    },
+    {
+     "id": "mamnu-min-sarf",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 2038,
+     "at": [
+      "1:s11:8 إِبْرَاهِيمَ"
+     ]
+    },
+    {
+     "id": "maful-fih",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 2996,
+     "at": [
+      "1:s4:4 يَوْمَ",
+      "1:s4:6 فَعِنْدَ"
+     ]
+    },
+    {
+     "id": "inna-wa-akhawatuha",
+     "level": 2,
+     "words": 3,
+     "rest_of_shelf": 3905,
+     "at": [
+      "1:s7:2 أَنَّ",
+      "1:s7:3 ثِمَارَ",
+      "1:s7:6 مَقْطُوعَةٌ"
+     ]
+    },
+    {
+     "id": "naat-sifa",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 4164,
+     "at": [
+      "1:s6:7 الْمُقِيمُ",
+      "1:s10:6 الْمُقِيمُ"
+     ]
+    },
+    {
+     "id": "kana-wa-akhawatuha",
+     "level": 2,
+     "words": 5,
+     "rest_of_shelf": 5564,
+     "at": [
+      "1:s2:2 كَانَتْ",
+      "1:s2:3 أَنْفَاسُهُ",
+      "1:s3:2 كَانَتْ"
+     ]
+    },
+    {
+     "id": "hollow-verbs",
+     "level": 3,
+     "words": 4,
+     "rest_of_shelf": 5913,
+     "at": [
+      "1:s2:2 كَانَتْ",
+      "1:s3:2 كَانَتْ",
+      "1:s4:2 يَكُونُ"
+     ]
+    },
+    {
+     "id": "thulathi-mujarrad-babs",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 5987,
+     "at": [
+      "1:s11:2 ذَكَرَ"
+     ]
+    },
+    {
+     "id": "fail",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 7348,
+     "at": [
+      "1:s4:9 حُلْوُ",
+      "1:s11:3 اللَّهُ"
+     ]
+    },
+    {
+     "id": "maful-bihi",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 7794,
+     "at": [
+      "1:s11:4 هَاتَيْنِ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 29,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s1:1 السَّنَةُ",
+      "1:s1:2 شَجَرَةٌ",
+      "1:s1:3 وَالشُّهُورُ"
+     ]
+    },
+    {
+     "id": "atf-nasaq",
+     "level": 2,
+     "words": 11,
+     "rest_of_shelf": 11911,
+     "at": [
+      "1:s5:2 وَالتَّوْحِيدُ",
+      "1:s6:6 وَالنَّعِيمُ",
+      "1:s7:8 مَمْنُوعَةٌ"
+     ]
+    },
+    {
+     "id": "idafa-definiteness",
+     "level": 2,
+     "words": 10,
+     "rest_of_shelf": 22948,
+     "at": [
+      "1:s2:7 شَجَرَتِهِ",
+      "1:s4:5 الْمَعَادِ",
+      "1:s4:7 الْجَدَادِ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 24,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s2:4 فِي",
+      "1:s2:5 طَاعَتِهِ",
+      "1:s3:3 فِي"
+     ]
+    }
+   ],
+   "bayan": {
+    "muakkad": 12,
+    "mujmal": 12,
+    "baligh": 12,
+    "mafruq": 9,
+    "taswiya": 2,
+    "istiara": 1,
+    "qarina": 1,
+    "mursal": 1,
+    "mufassal": 1,
+    "tools": 1
+   },
+   "offices": {
+    "condition with man or mata": [
+     "1:s2:1 فَمَنْ",
+     "1:s3:1 وَمَنْ"
+    ],
+    "two readings named in the line": [
+     "1:s2:1 فَمَنْ",
+     "1:s3:1 وَمَنْ"
+    ],
+    "jarr phrase hung on an omitted khabar": [
+     "1:s2:4 فِي",
+     "1:s3:3 فِي",
+     "1:s4:4 يَوْمَ",
+     "1:s7:14 كَذَلِكَ"
+    ],
+    "jarr phrase hung on an omitted hal": [
+     "1:s7:12 فِي",
+     "1:s9:2 فِي",
+     "1:s10:2 فِي"
+    ],
+    "substitute": [
+     "1:s11:5 الشَّجَرَتَيْنِ"
+    ],
+    "diptote": [
+     "1:s11:8 إِبْرَاهِيمَ"
+    ]
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s4:6"
+     ],
+     "engine_does": "hangs the zarf on the verb of the sentence before",
+     "right": "the same rule: its own verb «يَتَبَيَّنُ» stands after it",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 4787,
+      "ar": "لَا بُد من تعلقهما بِالْفِعْلِ أَو مَا يُشبههُ أَو مَا أول بِمَا يُشبههُ أَو مَا يُشِير إِلَى مَعْنَاه"
+     }
+    }
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      0,
+      7,
+      0
+     ],
+     "sign": [
+      71,
+      0,
+      0
+     ],
+     "case": [
+      96,
+      0,
+      0
+     ],
+     "taalluq": [
+      1,
+      0,
+      1
+     ],
+     "adab": [
+      56,
+      1,
+      0
+     ],
+     "inna": [
+      1,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.zarf-mudaf (typed without marks)": [
+      "1:s4:5 الْمَعَادِ؛"
+     ]
+    },
+    "likeness": {
+     "labelled": 13,
+     "found": 0,
+     "missed": [
+      {
+       "at": "1:s1:2 شَجَرَةٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:4 فُرُوعُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:6 أَغْصَانُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:8 أَوْرَاقُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:10 ثَمَرُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s3:6 حَنْظَلٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s5:3 شَجَرَةٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s5:6 فُرُوعُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s6:1 وَثَمَرُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s7:3 ثِمَارَ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s8:4 شَجَرَةٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s9:1 ثَمَرُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s10:1 وَثَمَرُهَا",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [],
+     "unlabelled": [
+      "1:s9:9 وَظُلْمَةُ"
+     ]
+    }
+   }
+  },
+  {
+   "passage": "bayan-yawm-al-id",
+   "words": 86,
+   "notes": [
+    {
+     "id": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
+     "level": 5,
+     "words": 2,
+     "rest_of_shelf": 246,
+     "at": [
+      "1:s8:1 يَا",
+      "1:s8:2 أَهْلَ"
+     ]
+    },
+    {
+     "id": "tashbih",
+     "level": 4,
+     "words": 5,
+     "rest_of_shelf": 266,
+     "at": [
+      "1:s1:5 فَشَبَّهْتُ",
+      "1:s2:9 كَخُرُوجِ",
+      "1:s5:8 وَكَذَلِكَ",
+      "1:s6:5 كَذَلِكَ",
+      "1:s7:3 كَذَلِكَ"
+     ]
+    },
+    {
+     "id": "qad-harf",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 352,
+     "at": [
+      "1:s8:6 قَدْ",
+      "1:s9:3 قَدْ"
+     ]
+    },
+    {
+     "id": "la-nafiya-lil-jins",
+     "level": 4,
+     "words": 4,
+     "rest_of_shelf": 390,
+     "at": [
+      "1:s8:9 لَا",
+      "1:s8:10 شَقَاوَةَ",
+      "1:s9:6 لَا",
+      "1:s9:7 سَعَادَةَ"
+     ]
+    },
+    {
+     "id": "mahmuz-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 409,
+     "at": [
+      "1:s1:1 رَأَيْتُ",
+      "1:s5:10 يَطَؤُهُمُ"
+     ]
+    },
+    {
+     "id": "jumla-sifa",
+     "level": 5,
+     "words": 2,
+     "rest_of_shelf": 506,
+     "at": [
+      "1:s8:11 بَعْدَهَا",
+      "1:s9:8 بَعْدَهَا"
+     ]
+    },
+    {
+     "id": "asma-al-ishara-wa-sighuha",
+     "level": 5,
+     "words": 1,
+     "rest_of_shelf": 532,
+     "at": [
+      "1:s4:2 هَذَا"
+     ]
+    },
+    {
+     "id": "maful-mutlaq",
+     "level": 4,
+     "words": 2,
+     "rest_of_shelf": 537,
+     "at": [
+      "1:s8:8 سَعَادَةً",
+      "1:s9:5 شَقَاوَةً"
+     ]
+    },
+    {
+     "id": "mithal-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 588,
+     "at": [
+      "1:s5:10 يَطَؤُهُمُ"
+     ]
+    },
+    {
+     "id": "form-viii-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 915,
+     "at": [
+      "1:s2:3 انْتَبَهُوا"
+     ]
+    },
+    {
+     "id": "form-ii-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 1253,
+     "at": [
+      "1:s1:5 فَشَبَّهْتُ"
+     ]
+    },
+    {
+     "id": "naib-al-fail",
+     "level": 4,
+     "words": 4,
+     "rest_of_shelf": 2022,
+     "at": [
+      "1:s5:4 يُدَاسُ",
+      "1:s7:2 يُضْرَبُ",
+      "1:s7:4 يُخْبَرُ"
+     ]
+    },
+    {
+     "id": "form-iv-verbs",
+     "level": 3,
+     "words": 1,
+     "rest_of_shelf": 2225,
+     "at": [
+      "1:s7:4 يُخْبَرُ"
+     ]
+    },
+    {
+     "id": "ism-mawsul",
+     "level": 4,
+     "words": 2,
+     "rest_of_shelf": 2463,
+     "at": [
+      "1:s3:2 مَنْ",
+      "1:s5:3 مَنْ"
+     ]
+    },
+    {
+     "id": "naqis-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 2683,
+     "at": [
+      "1:s1:1 رَأَيْتُ",
+      "1:s9:4 شَقِيَ"
+     ]
+    },
+    {
+     "id": "maful-fih",
+     "level": 3,
+     "words": 5,
+     "rest_of_shelf": 2996,
+     "at": [
+      "1:s1:3 يَوْمَ",
+      "1:s2:2 لَمَّا",
+      "1:s4:5 يَوْمَ"
+     ]
+    },
+    {
+     "id": "inna-wa-akhawatuha",
+     "level": 2,
+     "words": 5,
+     "rest_of_shelf": 3905,
+     "at": [
+      "1:s2:1 فَإِنَّهُمْ",
+      "1:s8:4 إِنَّ",
+      "1:s8:5 فُلَانًا"
+     ]
+    },
+    {
+     "id": "al-bariz-al-muttasil",
+     "level": 5,
+     "words": 5,
+     "rest_of_shelf": 5562,
+     "at": [
+      "1:s2:1 فَإِنَّهُمْ",
+      "1:s3:1 فَمِنْهُمْ",
+      "1:s3:7 وَمِنْهُمُ"
+     ]
+    },
+    {
+     "id": "hollow-verbs",
+     "level": 3,
+     "words": 2,
+     "rest_of_shelf": 5913,
+     "at": [
+      "1:s5:4 يُدَاسُ",
+      "1:s7:7 فَيُقَالُ"
+     ]
+    },
+    {
+     "id": "thulathi-mujarrad-babs",
+     "level": 2,
+     "words": 7,
+     "rest_of_shelf": 5987,
+     "at": [
+      "1:s1:1 رَأَيْتُ",
+      "1:s2:6 خَرَجُوا",
+      "1:s5:4 يُدَاسُ"
+     ]
+    },
+    {
+     "id": "fail",
+     "level": 2,
+     "words": 1,
+     "rest_of_shelf": 7348,
+     "at": [
+      "1:s5:11 النَّاسُ"
+     ]
+    },
+    {
+     "id": "maful-bihi",
+     "level": 2,
+     "words": 2,
+     "rest_of_shelf": 7794,
+     "at": [
+      "1:s1:2 النَّاسَ",
+      "1:s1:6 الْحَالَ"
+     ]
+    },
+    {
+     "id": "mubtada-khabar",
+     "level": 2,
+     "words": 12,
+     "rest_of_shelf": 10466,
+     "at": [
+      "1:s3:3 زِينَتُهُ",
+      "1:s3:4 الْغَايَةُ",
+      "1:s3:5 وَمَرْكَبُهُ"
+     ]
+    },
+    {
+     "id": "idafa-definiteness",
+     "level": 2,
+     "words": 8,
+     "rest_of_shelf": 22948,
+     "at": [
+      "1:s1:4 الْعِيدِ",
+      "1:s2:10 الْمَوْتَى",
+      "1:s4:4 النَّاسِ"
+     ]
+    },
+    {
+     "id": "huruf-jarr",
+     "level": 1,
+     "words": 30,
+     "rest_of_shelf": 25001,
+     "at": [
+      "1:s1:7 بِالْقِيَامَةِ",
+      "1:s2:4 مِنْ",
+      "1:s2:5 نَوْمِهِمْ"
+     ]
+    }
+   ],
+   "bayan": {
+    "mursal": 5,
+    "tools": 5,
+    "mujmal": 3,
+    "tamthil": 2,
+    "mufassal": 2,
+    "verb": 1
+   },
+   "offices": {
+    "jarr phrase hung on an omitted khabar": [
+     "1:s3:1 فَمِنْهُمْ",
+     "1:s3:7 وَمِنْهُمُ",
+     "1:s3:9 وَمِنْهُمُ",
+     "1:s4:1 وَعَلَى",
+     "1:s5:1 وَمِنَ",
+     "1:s5:8 وَكَذَلِكَ",
+     "1:s6:5 كَذَلِكَ",
+     "1:s8:11 بَعْدَهَا",
+     "1:s9:8 بَعْدَهَا"
+    ],
+    "jarr phrase hung on an omitted hal": [
+     "1:s6:8 فِي"
+    ],
+    "deputy of the doer": [
+     "1:s7:5 بِحَالِ"
+    ],
+    "called noun": [
+     "1:s8:2 أَهْلَ"
+    ],
+    "absolute object": [
+     "1:s8:8 سَعَادَةً",
+     "1:s9:5 شَقَاوَةً"
+    ],
+    "noun of the la that denies the kind": [
+     "1:s8:10 شَقَاوَةَ",
+     "1:s9:7 سَعَادَةَ"
+    ],
+    "clause as adjective": [
+     "1:s8:11 بَعْدَهَا",
+     "1:s9:8 بَعْدَهَا"
+    ]
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s8:10",
+      "1:s9:7"
+     ],
+     "engine_does": "joins the noun of la to the word before it and gives it tanwin",
+     "right": "the noun of the la that denies the kind, single: built on fatha",
+     "book": {
+      "file": "research/sources/sharh-qatr-al-nada-src.txt",
+      "line": 764,
+      "ar": "وان كَانَ اسْمهَا غير مُضَاف وَلَا شبهه بني على الْفَتْح فِي نَحْو لَا رجل"
+     }
+    }
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      2,
+      8,
+      0
+     ],
+     "sign": [
+      49,
+      0,
+      0
+     ],
+     "case": [
+      82,
+      2,
+      2
+     ],
+     "taalluq": [
+      2,
+      0,
+      0
+     ],
+     "adab": [
+      52,
+      2,
+      0
+     ],
+     "inna": [
+      3,
+      0,
+      0
+     ],
+     "tartib": [
+      1,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.zarf-mudaf (typed without marks)": [
+      "1:s1:4 الْعِيدِ،",
+      "1:s4:6 الْقِيَامَةِ."
+     ]
+    },
+    "likeness": {
+     "labelled": 5,
+     "found": 1,
+     "missed": [
+      {
+       "at": "1:s2:9 كَخُرُوجِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s5:3 مَنْ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s6:1 وَالْأَعْلَامُ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s7:1 وَالْبُوقُ",
+       "adat": "mursal"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s1:7 بِالْقِيَامَةِ",
+       "on": [
+        "tamthili"
+       ]
+      }
+     ],
+     "unlabelled": [
+      "1:s1:3 يَوْمَ"
+     ]
+    }
+   }
+  }
+ ]
+}

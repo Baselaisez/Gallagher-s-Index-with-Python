@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "status": "induced",
+ "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
+ "trained_on": 783,
+ "gate": {
+  "min_support": 12,
+  "min_confidence": 0.6,
+  "min_gain": 0.08,
+  "min_plurality": 0.33,
+  "min_lift": 2.5,
+  "plurality_support": 24
+ },
+ "default": "فَعْل",
+ "cv_accuracy": 0.5313,
+ "cv_baseline": 0.4866,
+ "rules": [
+  {
+   "if": {
+    "mazi": "a",
+    "mudari": "a",
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 75,
+   "confidence": 0.867,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mazi": "a",
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 242,
+   "confidence": 0.781,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "hollow",
+    "mudari": "u",
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 20,
+   "confidence": 0.75,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mazi": "i",
+    "transitive": "no"
+   },
+   "then": "فَعَل",
+   "support": 55,
+   "confidence": 0.618,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mazi": "a",
+    "transitive": "no"
+   },
+   "then": "فُعُول",
+   "support": 80,
+   "confidence": 0.5,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mudari": "a",
+    "transitive": "no"
+   },
+   "then": "فَعَل",
+   "support": 72,
+   "confidence": 0.472,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mudari": "u",
+    "transitive": "no"
+   },
+   "then": "فُعُول",
+   "support": 66,
+   "confidence": 0.424,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mudari": "i"
+   },
+   "then": "فَعْل",
+   "support": 119,
+   "confidence": 0.773,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "mazi": "a",
+    "mudari": "a"
+   },
+   "then": "فَعْل",
+   "support": 105,
+   "confidence": 0.762,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "mithal",
+    "mazi": "a"
+   },
+   "then": "فَعْل",
+   "support": 28,
+   "confidence": 0.714,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "mahmuz",
+    "mazi": "a"
+   },
+   "then": "فَعْل",
+   "support": 21,
+   "confidence": 0.667,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mazi": "a"
+   },
+   "then": "فَعْل",
+   "support": 322,
+   "confidence": 0.655,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "mazi": "i",
+    "transitive": "no"
+   },
+   "then": "فَعَل",
+   "support": 85,
+   "confidence": 0.482,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "class": "sahih",
+    "mazi": "i"
+   },
+   "then": "فَعَل",
+   "support": 92,
+   "confidence": 0.457,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "mudari": "a",
+    "transitive": "no"
+   },
+   "then": "فَعَل",
+   "support": 114,
+   "confidence": 0.36,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 421,
+   "confidence": 0.648,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "hollow"
+   },
+   "then": "فَعْل",
+   "support": 127,
+   "confidence": 0.614,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "mithal"
+   },
+   "then": "فَعْل",
+   "support": 36,
+   "confidence": 0.611,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "doubled"
+   },
+   "then": "فُعُول",
+   "support": 24,
+   "confidence": 0.375,
+   "kind": "plurality"
+  },
+  {
+   "if": {
+    "mazi": "i"
+   },
+   "then": "فَعَل",
+   "support": 140,
+   "confidence": 0.371,
+   "kind": "plurality"
+  }
+ ]
+}

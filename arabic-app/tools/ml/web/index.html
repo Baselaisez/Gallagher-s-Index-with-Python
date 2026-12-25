@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model web trial</title>
+<!-- (v372-FT) A standalone TEST page — not part of the app (prototype/reader.html is untouched). It loads the distilled student's ONNX
+     file with onnxruntime-web (WASM, one thread) ON DEMAND, tokenizes in JavaScript exactly as tools/ml/ft_train.py does (ft_web.js),
+     and compares its predictions with Python's (vectors.json, written by tools/ml/ft_export.py --web). Driven headless by web_trial.js.
+     Query: ?model=<folder with model.onnx, vocab.txt, meta.json, vectors.json> (default ./trial/) · ?ort=<onnxruntime-web dist folder>
+     (default the PINNED release on jsDelivr) · ?auto=1 (load and run the vectors at once). -->
+<style>
+  :root { --bg: #fbfaf7; --fg: #1f2328; --muted: #646b73; --line: #d9d6cf; --ok: #1a7f37; --bad: #b42318; --accent: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181b; --fg: #e6e6e3; --muted: #9aa1a8; --line: #33373c; --ok: #4ac26b; --bad: #ff7b72; --accent: #6cb6ff; } }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; } p.sub { color: var(--muted); margin: 0 0 16px; }
+  button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  input[type=text] { font: 20px/1.6 "Amiri", "Scheherazade New", serif; width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; } td, th { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: start; }
+  .ar { font: 20px/1.6 "Amiri", "Scheherazade New", serif; direction: rtl; }
+  pre { white-space: pre-wrap; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-size: 13px; overflow-x: auto; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Model web trial</h1>
+  <p class="sub">The distilled student in the browser (onnxruntime-web, WASM, one thread) against Python, on the same file. Not part of the app.</p>
+  <div class="row"><button id="load">Load the model</button><button id="vec" disabled>Compare with Python (vectors)</button><span id="status"></span></div>
+  <div class="row"><input id="txt" type="text" dir="rtl" lang="ar" placeholder="a bare Arabic sentence" disabled><button id="go" disabled>Read</button></div>
+  <div id="out"></div>
+  <pre id="log"></pre>
+</main>
+<script src="ft_web.js"></script>
+<script>
+'use strict';
+const ORT_VERSION = '1.31.1';   // PINNED: the web runtime this trial measured (tools/ml/web/README in CLAUDE.md «v372-FT»)
+const Q = new URLSearchParams(location.search);
+const MODEL = (Q.get('model') || './trial/').replace(/\/?$/, '/');
+const ORT_BASE = (Q.get('ort') || `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`).replace(/\/?$/, '/');
+const $ = id => document.getElementById(id);
+const log = s => { $('log').textContent += s + '\n'; };
+const R = window.__ftTrial = { done: false, error: null };
+let ORTW = null, session = null, P = null, meta = null;   // (not «ort»: the runtime's script declares that global)
+
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('cannot load ' + src)); document.head.appendChild(s); }); }
+
+async function loadModel() {   // ON DEMAND: nothing of the runtime or the model is fetched before this
+  $('load').disabled = true; $('status').textContent = 'loading…'; const t0 = performance.now();
+  await loadScript(ORT_BASE + 'ort.wasm.min.js'); const ort = ORTW = window.ort;
+  if (ort.env.versions && ort.env.versions.web && ort.env.versions.web !== ORT_VERSION) throw new Error('onnxruntime-web ' + ort.env.versions.web + ' is not the pinned ' + ORT_VERSION);
+  ort.env.wasm.numThreads = 1; ort.env.wasm.simd = true; ort.env.wasm.wasmPaths = ORT_BASE;
+  const [vt, mj] = await Promise.all([fetch(MODEL + 'vocab.txt').then(r => r.text()), fetch(MODEL + 'meta.json').then(r => r.json())]); meta = mj;
+  P = new FtWeb.Pieces(FtWeb.loadVocab(vt), meta); const t1 = performance.now();
+  const buf = await fetch(MODEL + 'model.onnx').then(r => r.arrayBuffer()); const t2 = performance.now();
+  session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); const t3 = performance.now();
+  const res = performance.getEntriesByType('resource').map(e => ({ name: e.name.split('/').pop(), bytes: e.encodedBodySize || e.decodedBodySize || 0 }));
+  R.load = { ms_total: Math.round(t3 - t0), ms_runtime_and_vocab: Math.round(t1 - t0), ms_model_fetch: Math.round(t2 - t1), ms_session_create: Math.round(t3 - t2), model_bytes: buf.byteLength,
+    downloaded: res, ort_version: (ORTW.env.versions || {}).web || ORT_VERSION, heap_bytes: performance.memory ? performance.memory.usedJSHeapSize : null };
+  log('loaded in ' + R.load.ms_total + ' ms (model ' + (buf.byteLength / 1e6).toFixed(2) + ' MB; onnxruntime-web ' + R.load.ort_version + ')');
+  $('status').textContent = 'ready'; ['vec', 'txt', 'go'].forEach(k => $(k).disabled = false);
+}
+
+async function readText() {
+  const words = $('txt').value.split(/\s+/).map(w => w.replace(/[^\u0621-\u063A\u0641-\u064A]/g, '')).filter(Boolean); if (!words.length) return;
+  const { probs } = await FtWeb.readRow(session, ORTW, P, words, meta); const L = meta.labels;
+  let h = '<table><tr><th>word</th>' + meta.tasks.filter(t => t !== 'diac').map(t => '<th>' + t + '</th>').join('') + '<th>letters</th></tr>';
+  words.forEach((w, i) => {
+    h += '<tr><td class="ar">' + w + '</td>' + meta.tasks.filter(t => t !== 'diac').map(t => { const p = probs[t][i], k = FtWeb.argmax(p); return '<td>' + L[t][k] + ' <small>' + p[k].toFixed(2) + '</small></td>'; }).join('');
+    h += '<td>' + (probs.diac ? probs.diac[i].map(p => L.diac[FtWeb.argmax(p)]).join(' ') : '') + '</td></tr>';
+  });
+  $('out').innerHTML = h + '</table>';
+}
+
+async function compare() {   // R6: the same windows, the same top class per head and word (diac per letter); the largest probability gap
+  $('vec').disabled = true; const V = (await fetch(MODEL + 'vectors.json').then(r => r.json())).rows;
+  const c = { rows: V.length, words: 0, windows_same: 0, windows: 0, top_same: {}, top_n: {}, max_abs_prob_diff: 0, ms: [] };
+  for (const v of V) {
+    const t0 = performance.now(); const { probs, samples } = await FtWeb.readRow(session, ORTW, P, v.words, meta); c.ms.push(performance.now() - t0); c.words += v.words.length;
+    c.windows += Math.max(samples.length, v.windows.length);
+    samples.forEach((s, k) => { const w = v.windows[k]; if (w && JSON.stringify([s.span, s.ids, s.first, s.last, s.chars, s.ctok, s.take]) === JSON.stringify([w.span, w.ids, w.first, w.last, w.chars, w.ctok, w.take])) c.windows_same++; });
+    for (const h of meta.tasks) {
+      c.top_same[h] = c.top_same[h] || 0; c.top_n[h] = c.top_n[h] || 0;
+      probs[h].forEach((p, i) => {
+        if (h === 'diac') p.forEach((q, j) => { c.top_n[h]++; if (FtWeb.argmax(q) === v.top[h][i][j]) c.top_same[h]++; q.forEach((x, k) => { c.max_abs_prob_diff = Math.max(c.max_abs_prob_diff, Math.abs(x - v.prob[h][i][j][k])); }); });
+        else { c.top_n[h]++; if (FtWeb.argmax(p) === v.top[h][i]) c.top_same[h]++; p.forEach((x, k) => { c.max_abs_prob_diff = Math.max(c.max_abs_prob_diff, Math.abs(x - v.prob[h][i][k])); }); }
+      });
+    }
+  }
+  const ms = c.ms.slice().sort((a, b) => a - b); c.ms_per_sentence_median = +ms[Math.floor(ms.length / 2)].toFixed(2); c.ms_p90 = +ms[Math.floor(ms.length * 0.9)].toFixed(2); delete c.ms;
+  c.equal = c.windows_same === c.windows && Object.keys(c.top_n).every(h => c.top_same[h] === c.top_n[h]);
+  c.heap_bytes_after = performance.memory ? performance.memory.usedJSHeapSize : null;
+  R.compare = c; log(JSON.stringify(c, null, 1)); $('status').innerHTML = c.equal ? '<span class="ok">equal to Python on every word</span>' : '<span class="bad">differs from Python (see the log)</span>';
+}
+
+$('load').onclick = () => loadModel().catch(e => { R.error = String(e); log('ERROR ' + e); });
+$('vec').onclick = () => compare().catch(e => { R.error = String(e); log('ERROR ' + e); });
+$('go').onclick = () => readText().catch(e => log('ERROR ' + e));
+if (Q.get('auto') === '1') loadModel().then(compare).catch(e => { R.error = String(e); log('ERROR ' + e); }).finally(() => { R.done = true; });
+</script>
+</body>
+</html>

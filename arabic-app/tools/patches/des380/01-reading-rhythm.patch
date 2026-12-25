@@ -1,0 +1,12 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3809,4 +3809,9 @@
+ @keyframes seg376 { from { transform: scaleX(.2); } }
+ /* ==== v376-GAM END ==== */
++
++/* ==== v380-DES BEGIN · DESIGN.md «v380» */
++section.sentence .ar-line { margin: 0; }
++@media (max-width: 860px) { section.sentence { margin-block: var(--s6); } }
++/* ==== v380-DES END ==== */
+ </style>
+ 
