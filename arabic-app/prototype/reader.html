@@ -4403,7 +4403,7 @@ const L = {
         ibaraAskAr:"Which ibare says this?",
         ibaraWhy:"Why it means that — amil and ma'mul",
         ibaraNote:"Every pair above is read off this sentence's own i'rab. Change the governor and you change the translation.",
-        scopeAll:"Playing from the whole library",
+        scopeAll:"Playing from the whole library", g491Few:"For now from a few stories. The whole library is loading.",
         scopeStory:"Playing from «{s}» — every round is drawn from this story",
         scopeEmpty:"This story has nothing to draw on for that game yet. Close it to play from the whole library.",
         nav_library:"Library", nav_deck:"Deck", nav_games:"Games",
@@ -4855,7 +4855,7 @@ const L = {
         ibaraAskAr:"Bunu hangi ibâre söylüyor?",
         ibaraWhy:"Mana neden böyle — âmil ve ma'mûl",
         ibaraNote:"Yukarıdaki her çift, bu cümlenin kendi i'râbından okunmuştur. Âmili değiştirin, tercüme değişir.",
-        scopeAll:"Bütün kütüphaneden oynanıyor",
+        scopeAll:"Bütün kütüphaneden oynanıyor", g491Few:"Şimdilik birkaç hikâyeden. Bütün kütüphane yükleniyor.",
         scopeStory:"«{s}» üzerinden oynanıyor — her soru bu hikâyeden çıkar",
         scopeEmpty:"Bu hikâyede o oyuna yetecek malzeme henüz yok. Kütüphaneden oynamak için hikâyeyi kapatın.",
         nav_library:"Kütüphane", nav_deck:"Deste", nav_games:"Oyunlar",
@@ -6516,10 +6516,10 @@ const Part491 = {
     const f = this.FEW[id]; if (!f) return true; try { return f().length >= this.ROUND; } catch (e) { return false; } },
   // a card tapped in the hub (the listener stands on the shelf of cards and is asked before the card)
   tap(e){ const b = e.target.closest && e.target.closest('button[id^="g"]'), P = Part491; if (!b || b.disabled || !P.on()) return; if (P.met(b.id)) { P.drop(); return; }
-    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = b.querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } BODY341.pump(); },
+    e.preventDefault(); e.stopImmediatePropagation(); if (P.pend && P.pend.b === b) return; P.drop(); const d = b.querySelector(".gd"); P.pend = { b, d, was: d ? d.innerHTML : "" }; b.setAttribute("aria-busy", "true"); if (d) { d.setAttribute("role", "status"); d.textContent = ui().g491Wait; } if (!e.isTrusted) try { showToast(ui().g491Wait); } catch (x) {} /* the recommended card taps the shelf's own, which may be out of sight */ BODY341.pump(); },
   drop(){ const p = this.pend; this.pend = null; if (!p) return; p.b.removeAttribute("aria-busy"); if (p.d) { p.d.removeAttribute("role"); p.d.innerHTML = p.was; } },
   later(it, ok){ this.chain = [it, ok]; return `<p class="ref-intro illa-w491" role="status">${ui().g491Chain}</p>`; },
-  settle(){ const w = this.chain && !this.on() ? document.querySelector(".illa-w491") : null; if (!this.on()) { if (w) w.outerHTML = Illa346.quizHtml(...this.chain); this.chain = null; } const p = this.pend; if (!p) return; if (!p.b.isConnected || !sheet.classList.contains("show")) { this.pend = null; return; } if (!this.met(p.b.id)) return; this.drop(); setTimeout(() => { if (p.b.isConnected && sheet.classList.contains("show")) p.b.click(); }, 0); },
+  settle(){ const w = this.chain && !this.on() ? document.querySelector(".illa-w491") : null; if (!this.on()) { if (w) w.outerHTML = Illa346.quizHtml(...this.chain); this.chain = null; const s = document.querySelector(".game-scope.all .gs-t"); if (s) s.textContent = ui().scopeAll; } const p = this.pend; if (!p) return; if (!p.b.isConnected || !sheet.classList.contains("show")) { this.pend = null; return; } if (!this.met(p.b.id)) return; this.drop(); setTimeout(() => { if (p.b.isConnected && sheet.classList.contains("show")) p.b.click(); }, 0); },
 };
 window.Part491 = Part491;
 /* (v491-FST) A DOOR WAITS FOR WHAT IT READS. Measured with every story held back (tools/smoke_test.js, «v491-FST»): the progress page reads the catalogue's
@@ -7462,7 +7462,7 @@ function gameScopeBanner(){
   const n = gameScopeName();
   return `<div class="game-scope ${n ? "story" : "all"}">
     <span class="gs-i">${n ? "📖" : "📚"}</span>
-    <span class="gs-t">${n ? ui().scopeStory.replace("{s}", escapeAttr(n)) : ui().scopeAll}</span>
+    <span class="gs-t">${n ? ui().scopeStory.replace("{s}", escapeAttr(n)) : Part491.on() ? ui().g491Few : ui().scopeAll}</span>
   </div>`;
 }
 function runQuiz(cfg){
