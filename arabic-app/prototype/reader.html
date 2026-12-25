@@ -65181,9 +65181,19 @@ const Zabt492 = {
       const e = y && y.src !== "none" && y.src !== "kept" ? y.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) : null, K = c => "\u064C\u064F".includes(c) ? 1 : "\u064B\u064E".includes(c) ? 2 : 3;
       if (!e) { if (x.ok !== true) v.left492.push(x); } else if ((y.rule === "nat" || y.rule === "badal") && /^ال/.test(S0(W[i])) && K(m[2]) < 3 && takes(i)) { if (K(m[2]) === 2) x.ok = true; else { x.ok = null; v.left492.push(x); } } else if (K(e[1]) === K(m[2])) { /* «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right */
         const alt = z && z.src !== "none" && z.src !== "kept" ? (z.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) || [])[1] : null;
-        if (alt && K(alt) !== 2) { x.ok = null; v.left492.push(x); } else x.ok = true; } else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
+        if (alt && K(alt) !== 2) { x.ok = null; v.left492.push(x); } else x.ok = true; } else if (x.ok === true && x.rule === "innaKhabar" && K(m[2]) === 1) { /* «إِنَّ الْمُسْلِمِينَ إِخْوَةٌ»: with its ending written it was read as the khabar of «إِنَّ» */ } else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
       else { x.ok = false; x.out = y.out; x.src = y.src; x.rule = y.rule; x.k = y.k; }
-      yield; } },
+      yield; }
+    for (let i = 0; i < W.length; i++) if (this.letters(v, R, W, i)) yield; },
+  /* «بِالْمُسْلِمُونَ», «رَأَيْتُ أَخُوكَ»: the case is written with a letter, which the engine keeps as it was typed. The letter's case is held against the case of the seat: after a
+     preposition or a sister of «إِنَّ» the other letter is asked for; elsewhere the word is named as not judged. Never green */
+  letters(v, R, W, i){ const x = v.words[i], b = Tutarli492.bare(W[i]); if (x.ok !== true || !/^noun/.test(R[i].kind || "") || !/(?:ون|ين|ان)$|[أا][بخ][وا](?:ك|كما|كم|كن|ه|هما|هم|ها|هن|نا)?$/.test(b)) return false; let ar = ""; try { ar = (Murib.line(R, i) || {}).ar || ""; } catch (e) {}
+    const how = /جمع مذكر سالم|مثنى/.test(Tutarli492.bare(ar)) ? 2 : /الأسماء الخمسة/.test(Tutarli492.bare(ar)) ? 5 : 0, k = how && Tutarli492.kase(ar); if (!k) return true; const p = i ? Tutarli492.bare(W[i - 1]) : "", jp = /^[وف]?(?:في|إلى|على|عن|مع|عند|أمام|خلف|فوق|تحت|بين)$/.test(p) || /^[وف]?من$/.test(p) && /مِن/.test(W[i - 1]);
+    const inna = /^[وف]?(?:إن|أن|كأن|لكن|ليت|لعل)$/, kana = /^[وف]?(?:كانت?|يكون|تكون|ليست?|صارت?|أصبحت?|أمسى|ظلت?|باتت?)$/, pp = i > 1 ? Tutarli492.bare(W[i - 2]) : ""; if (k === "raf" && (kana.test(p) || inna.test(pp) && /^noun/.test(R[i - 1].kind || ""))) return true;   /* «كَانَ الْمُعَلِّمُونَ», «إِنَّ الْمُعَلِّمِينَ حَاضِرُونَ» */
+    if (kana.test(p) && how === 2) { x.ok = null; v.left492.push(x); return true; }
+    const want = jp ? "jarr" : inna.test(p) ? "nasb" : /^(?:raf|nasb|jarr)$/.test(x.k || "") ? x.k : null; if (!want || (how === 2 ? (k === "raf") === (want === "raf") : k === want)) return true;
+    const sure = want === "jarr" && (jp || x.rule === "jarr") || want === "nasb" && inna.test(p); if (!sure) { x.ok = null; v.left492.push(x); return true; }
+    x.ok = false; x.k = want; x.out = how === 2 ? W[i].replace(/\u064F?ون(\u064E?)$/, "\u0650ين$1").replace(/\u064E?ان(\u0650?)$/, "\u064Eي\u0652ن$1") : W[i].replace(/([بخ])[\u064E\u064F]?[وا]/, want === "jarr" ? "$1\u0650ي" : "$1\u064Eا"); return true; },
   n: 0,
   run(out, v, text){ const g = this.ask(v, text), me = ++this.n, end = () => { const nd = v.words.filter(x => x.ok === false).length, d = out.querySelector(".dabt-verdict"); if (d) d.outerHTML = this.verdict(v, nd);
       out.querySelectorAll(".dabt-w").forEach((b, i) => { const x = v.words[i]; if (x.ok === false && !b.classList.contains("diff")) { b.classList.add("diff"); b.innerHTML = `${escapeAttr(Imla377.out(x))}<s>${escapeAttr(x.want || "")}</s>`; } }); };
