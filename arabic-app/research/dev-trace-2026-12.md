@@ -2974,3 +2974,18 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - Running (scratch folder = the name): gor491 6f8db5e8 (paintings, type sizes, wide screen; notes written) · acl491 63fb7be7 (opening and first minute; first story as early as before, core 228 KB) · oyn491 4175e7b2 (Games and Atölye as full pages) · drs491 45a02a6a (Dersler; 15 of 15 checks; the speed reds v341, v343, v350, v354 traced to the model not refitted) · ust491 7f9d81f9 (Kıssa Üstâdı, stage one; word card in plain words at levels 1–2). None merged yet. A dry merge shows 1–3 clashing places between any two of them.
 - On GitHub: the whole suite on 65ddf938 (branch v491), no result yet at 08:26.
 - Waiting on the owner: the look, the five lesson decisions, `edu2_sonuc.zip`, the hoca's answers; the deploy of v491 waits for green, the merge of the five and a refit.
+## 2026-12-25 10:26 UTC — v491: from 21 red checks to 3; an invisible bar found by eye
+
+**Since 08:27.** The five agents of the second wave have all ended; drs491, ust491 (with anl491), gor491, acl491 and oyn491 are merged into `v491`, and the models were fitted again on the merged engines (324 unit tests). Merge `ba005d9a`, pushed 09:30; mends `79622285`, merge with this trace `c7419bc0`, pushed 10:04. Nothing of v491 is on the development branch yet, because the suite is not green.
+
+**What failed.**
+- GitHub run 51763206519 on `ba005d9a`: RED, 21 checks. One fault made most of them: «← back to …» stood in the wide reader's one-line toolbar and pushed the way back to the library off the screen; a story left open then made the following checks red too. Other real faults: the pronoun map wider than a phone, card titles cut by 1 px at the top, the governor below the first screen of a word sheet, the split page 605,324 characters against its 600,000. All mended. Measures of the old look were renewed openly (first shelf card 640 → 760 px in v344 and v355-T; the four letter sizes; the chosen level first), listed in CLAUDE.md «v491 gate».
+- Run 51767518513 on `c7419bc0`: RED, 2 checks (wave 72: the Aa button on a wide screen, which is meant now; v367: the Jumla lab's first paint 153 ms against 75 ms of the base, ×2.15 for a limit of 1.5; not yet explained).
+- Found by looking at the photos, not by any check: on a wide screen the names in the top bar were drawn in the bar's own colour (contrast 1.00:1) whenever Lessons, Games, the Atölye or Progress was open. Mended, with a new check over five places, three themes and three widths. It was in both pushed commits.
+- «v491-GOR sizes» is shaky for two reasons: a random question can show Arabic at 16 px inside a Turkish option (a real small fault, being mended), and the test browser at times loses its whole storage on a reload of a page opened from disk (4 times in 13 traced runs; 0 in 8 on a served page, so the site is not touched by it).
+
+**Measured.** Hosted copy: every step of the launch test passes; 476 KB before the first card (limit 480) before the last mends. No sideways overflow on ten screens at 390, 1440 and 320 px; the back key goes one step at a time on all of them.
+
+**The owner** (07:12): «Brainstorm when this tasks ended. Do not apply just ideas, look what to do for levelling up. I will make v491 live». Decided: the brainstorm comes after v491 is green, ideas only, nothing built from it. He has not yet been given the word to deploy.
+
+**Waiting on people.** The look, the lesson decisions, the Colab result `edu2_sonuc.zip`, the hoca's sheets.
