@@ -56028,7 +56028,7 @@ function startCloze(){
     question: it => `${it.fading ? `<div class="fade-note">\u{1F9E0} ${ui().fadingCloze}</div>` : ""}
       ${easy ? Easy379.slot(it) : `<div class="game-q" lang="ar">${senWithSlot(it.sen, it.ti, () => "«ـــــ»")}</div>`}`,
     ...(easy ? { whyNot: (it, k) => Easy379.whyNot(it, k), why: it => Easy379.why(it) } : { why: it => `<span lang="ar" style="font-family:var(--ar-font);font-size:1.3em">${it.tok.s.full}</span>
-         — ${Mana492.say(it, T(it.entry.gloss))}
+         — ${Mana492.why(it, T(it.entry.gloss))}
          ${it.tok.irab ? "<br>" + irabWhy(it.tok.irab) : ""}` }),
     options: it => easy ? Easy379.opts(it) : shuffle([{ html: it.entry.lemma, ok: true, ar: true },
       ...shuffle(it.pool).slice(0, 3).map(g => ({ html: g.lemma, ok: false, ar: true }))]),
@@ -56735,7 +56735,7 @@ function startChapterCheck(st, ch){
           .map(o => ({ html: `<span lang="ar">${o.ar}</span> · ${tr ? o.tr : o.en}`, ok: o.k === it.key, k: o.k })),
     whyNot: (it, picked) => it.kind === "role" ? roleWhyNot(it, picked) : it.easy ? Easy379.whyNot(it, picked) : "",
     why: it => it.kind === "role" ? irabWhy(it.tok.irab)
-      : easy ? Easy379.why(it) : `<span lang="ar" style="font-family:var(--ar-font);font-size:1.3em">${it.tok.s.full}</span> — ${Mana492.say(it, T(it.entry.gloss))}${it.tok.irab ? "<br>" + irabWhy(it.tok.irab) : ""}`,
+      : easy ? Easy379.why(it) : `<span lang="ar" style="font-family:var(--ar-font);font-size:1.3em">${it.tok.s.full}</span> — ${Mana492.why(it, T(it.entry.gloss))}${it.tok.irab ? "<br>" + irabWhy(it.tok.irab) : ""}`,
     after: it => it.kind === "role" ? questionTestHtml(it.note) : "",
     onAnswer: (it, ok) => { got.push({ it, ok }); },
     restart: () => chapterCheckResult(st, ch, got, items.length),
@@ -64785,7 +64785,7 @@ const Easy379 = {
   slot(it){ return `<div class="game-q" lang="ar">${senWithSlot(it.sen, it.ti, () => "«ـــــ»")}</div>${this.tr(it.sen)}`; },
   tr(sen){ return `<p class="easy379">${escapeAttr(T(sen.translation))}</p>`; },
   opts(it){ return shuffle([{ html: it.tok.s.full, ok: true, ar: true }, ...it.easy.map(o => ({ html: o.w, ok: false, ar: true }))]); },
-  why(it){ return `<span lang="ar" dir="rtl" style="font-family:var(--ar-font);font-size:1.3em">${it.tok.s.full}</span> — ${Mana492.say(it, escapeAttr(this.gl(it.entry)))}${this.tr(it.sen)}`; },
+  why(it){ return `<span lang="ar" dir="rtl" style="font-family:var(--ar-font);font-size:1.3em">${it.tok.s.full}</span> — ${Mana492.why(it, escapeAttr(this.gl(it.entry)))}${this.tr(it.sen)}`; },
   whyNot(it, k){ const o = k && it.easy && it.easy.find(x => x.w === k.html); return o ? Ilk379.mix(ui().il379Is.replace("{w}", o.w).replace("{g}", this.gl(o.e))) : ""; },
   // the gap game's round: the same sentences the game would ask, the words about to be forgotten first
   round(n){ const fade = new Set(fadingWords(n).map(f => f.lex)), all = shuffle(clozeItems()), out = [], seen = new Set(), rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab", it => it.entry && it.entry.level);
@@ -65494,7 +65494,7 @@ const Mana492 = {
   // ---- the places that ask: {tr, en, …}; null = the engine is silent; undefined = the word stands in no sentence here
   card(tok, ctx, entry){ const t = ctx && ctx.sen && ctx.sen.tokens; if (!t || t[ctx.ti] !== tok || !entry || !this.data() || Lahn491.tok(tok)) return undefined; return this.of(tok, ctx.sen, ctx.ti, entry); },
   // a game's explanation, the interface's language: «yardım etti · yardım etmek»; "" where the engine is silent
-  say(it, gloss){ let r = null; try { r = this.card(it.tok, it, it.entry); } catch (e) {} const t = r && r[state.uiLang === "tr" ? "tr" : "en"]; return t ? escapeAttr(t) + " · " + gloss : gloss; },
+  why(it, gloss){ let r = null; try { r = this.card(it.tok, it, it.entry); } catch (e) {} const t = r && r[state.uiLang === "tr" ? "tr" : "en"]; return t ? escapeAttr(t) + " · " + gloss : gloss; },
 };
 /* ==== v492-FIL END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
