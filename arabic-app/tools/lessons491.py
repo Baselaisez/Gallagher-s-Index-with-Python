@@ -12,8 +12,9 @@
   4  nothing is asked that was not shown: a form stands in this sitting's tale, rule or worked lines, or in an earlier sitting; a new root may be asked only
      under a pattern already shown, with a form of it standing in the question as `base` (a `door` question gives the pair itself); the Arabic words inside our own sentences follow the same rule;
   5  at most 45 words stand before the learner acts (an action: a covered line, a gap, a question);
-     (v491-DRS) `second`: four more questions of the same rules, asked two days or more later. OTHER words: no root of them stands in this sitting's
-     rule, worked lines or six questions (the options of a `door` question are the known doors themselves, so there the asked verb counts);
+     (v492-ILK) `more`: verbs from which the page makes further questions of the same rules (a repeated round, a like question, the two later proofs):
+     every form the engine's, nine meanings in both languages, and for every sitting at least ten of them that stand nowhere in it; the lines about the
+     form that was chosen speak only of what that sitting has shown;
   6  every text is there in Turkish and in English;  7  the file says it waits for the hoca (pending-scholarly-review).
 What it cannot see: whether a rule is well put, and whether a meaning is right. That is the hoca's.
 """
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from qissa_core.core_grammar.sarf.tasrif import Conjugator
 ROWS = [(None, "mazi"), (None, "mudari"), (None, "masdar"), (None, "fail"), (None, "maful"), ("لَمْ", "majzum"), ("لَمَّا", "majzum"), ("مَا", "mudari"), ("لَا", "mudari"), ("لَنْ", "mansub")]
+KEYS = ("mazi", "mudari", "masdar", "fail", "maful", "lam", "lamma", "ma", "la", "lan"); ROWKEY = dict(zip(ROWS, KEYS))
 GOV = {p: c for p, c in ROWS if p}; SMALL = {"فَهُوَ", "وَذَاكَ"} | set(GOV)
 END = {"un": "\u064C", "an": "\u064B" + "ا"}; MARKS = {"\u064E": "a", "\u064F": "u", "\u0650": "i", "\u0652": "0"}
 AR = re.compile("[\u0621-\u0652\u0670]+"); LIMIT = 45
@@ -209,14 +211,50 @@ def check(D=None):
             bad.extend(f"{at} {k}.{e}" for k in ("rule", "worked") for e in texts(s[k]))
             if len(s["qs"]) < 6: bad.append(f"{at}: fewer than six questions")
             for i, q in enumerate(s["qs"]): question(q, f"{at} question {i + 1}"); asked += 1
-            sec = s.get("second", []); used = {x["root"] for _, x in walk([s["rule"], s["worked"], s["qs"]]) if isform(x)}
-            if len(sec) != 4: bad.append(f"{at}: the second proof has {len(sec)} questions, not four")
-            for i, q in enumerate(sec):
-                question(q, f"{at} second {i + 1}"); asked += 1
-                same = sorted({x["root"] for _, x in walk([q.get("ar", []), q.get("base", [])] + ([] if q["k"] == "door" else [q.get("opts", [])])) if isform(x)} & used)
-                if same: bad.append(f"{at} second {i + 1}: not another word: {', '.join(same)}")
             bad.extend(f"{at} {k}.{e}" for k in ("hook", "say") for e in texts(s[k]))
+    M = D.get("more") or {}; names = [s["id"] for u in D["units"] for s in u["sittings"]]; rows = []
+    if not M: bad.append("more: the verbs for further questions are missing"); return D, bad, asked
+    for v in M["verbs"]:
+        at = f"more {v['root']}"
+        if len(v["tr"]) != 9 or len(v["en"]) != 5 or not all(v["en"]) or not all(x for i, x in enumerate(v["tr"]) if i != 4): bad.append(f"{at}: a meaning is missing")
+        elif len(set(filter(None, v["tr"]))) != len([x for x in v["tr"] if x]): bad.append(f"{at}: two meanings read the same")
+        if any(f is None for i, f in enumerate(verb(v)["f"]) if KEYS[i] != "masdar" and (KEYS[i] != "maful" or v["tr"][4])): bad.append(f"{at}: the engine does not build it")
+    if len({v["root"] for v in M["verbs"]}) != len(M["verbs"]): bad.append("more: a root twice")
+    known = {v["root"] for v in M["verbs"]}; lost = {x["root"] for _, x in walk(D["units"]) if isform(x)} - known
+    if lost: bad.append(f"more: roots of the sittings without meanings: {sorted(lost)}")
+    if set(M["rows"]) != set(names) or set(M["focus"]) != set(names): bad.append("more: a sitting without its rows")
+    else:
+        for s in (s for u in D["units"] for s in u["sittings"]):
+            rows += M["rows"][s["id"]]; own = roots(s); at = f"more {s['id']}"
+            if not M["focus"][s["id"]] or not set(M["focus"][s["id"]]) <= set(rows): bad.append(f"{at}: a proof on a form that was not shown")
+            for k in M["focus"][s["id"]]:
+                n = [v for v in M["verbs"] if v["root"] not in own and (k != "maful" or v["tr"][4]) and (s["id"] != "b1" or v["bab"] < 4)]
+                if len(n) < 10: bad.append(f"{at}: only {len(n)} other verbs for «{k}»")
+    if set(KEYS) - set(M["why"]) or set(KEYS) - set(M["hint"]): bad.append("more: a form without its line")
+    forms = {f for v in M["verbs"] for f in verb(v)["f"] if f} - {"نَاصِرٌ", "مَنْصُورٌ", "فَتَحَ", "ضَرَبَ", "نَصَرَ"}
+    for k in ("why", "hint"):
+        for a, x in M[k].items():
+            for l in ("tr", "en"):
+                if not x.get(l): bad.append(f"more {k} {a}: a language is missing")
+                elif any(w in forms for w in AR.findall(x[l])): bad.append(f"more {k} {a}: it writes an answer")
+                elif words(x[l]) > 20: bad.append(f"more {k} {a}: long")
     return D, bad, asked
+
+
+def roots(s):
+    """the roots that stand in a sitting's rule, worked lines and questions: a later proof uses none of them"""
+    return {x["root"] for _, x in walk([s["rule"], s["worked"], s["qs"], s.get("recall", [])]) if isform(x)}
+
+
+def verb(v):
+    """a verb of `more`, its ten forms and their meanings in the order of KEYS (null: the engine or the dictionary gives none, or it is not asked)"""
+    t = v["tr"]; b, s, p, pp, ing = v["en"]; c = cells(v["root"], v["bab"]); m = written({"root": v["root"], "bab": v["bab"], "cell": "masdar", "end": "an"})
+    if m and re.search("\u0629", m): m = None          # a masdar in ة ends another way
+    un = lambda k: c[k] + END["un"] if c.get(k) else None
+    neg = lambda w, k: f"{w} {c[k]}" if c.get(k) else None
+    return {"r": v["root"], "b": v["bab"], "f": [c.get("mazi"), c.get("mudari"), m, un("fail"), un("maful") if t[4] else None, neg("لَمْ", "majzum"), neg("لَمَّا", "majzum"), neg("مَا", "mudari"), neg("لَا", "mudari"), neg("لَنْ", "mansub")],
+            "tr": [t[0], t[1], t[2], t[3], t[4] or None, t[5], "henüz " + t[5], t[6], f"{t[7]}, {t[8]}", "asla " + t[8]],
+            "en": [f"he {p}", f"he {s}", ing, f"one who {s}", (f"what is {pp}" if v.get("thing") else f"one who is {pp}") if t[4] else None, f"he did not {b}", f"he has not {pp} yet", f"he does not {b} now" if v.get("state") else f"he is not {ing}", f"he does not {b}, he will not {b}", f"he will never {b}"]}
 
 
 def index(D):
@@ -276,6 +314,30 @@ def resolved(D):
         else: o["opts"] = [text(x) if isinstance(x, dict) and "tr" in x else one(x) for x in q["opts"]]
         return o
 
+    late = [s["id"] for u in D["units"] for s in u["sittings"]]; late = set(late[late.index(next(i for i in late if "lan" in D["more"]["rows"][i])):])          # from here on لَنْ is known
+
+    def marked(q, sid):
+        """(v492-ILK) `row` and `v`, the form that is asked and its root; `w`, for every option the line about that very form: [line, root], or [line] alone"""
+        k = q["k"]; o = {}; key = lambda x: next((ROWKEY[a] for a, _ in reversed(line(x)) if a), None); root = lambda x: next((y["root"] for _, y in walk(x) if isform(y)), None)
+        if k == "order": return {"row": None}
+        mark = {"0": "e0", "u": "eu2" if sid in late else "eu", "a": "ea2" if sid in late else "ea"}; r = q["right"]; w = []
+        if k in ("g2f", "f2g", "fill"):
+            x = q["ar"] if k == "f2g" else q["opts"][r]; prev = line(q["ar"])[q["gap"] - 1][1] if k == "fill" and q["gap"] else None
+            o["v"] = root(x); o["row"] = ROWKEY[(prev, x["cell"])] if prev in GOV else key(x)
+        if k == "end": o["v"] = root(q["ar"]); o["row"] = key(q["ar"])
+        if k == "door": o["v"] = root(q["ar"]); o["row"] = "mudari"
+        for i, x in enumerate(q["opts"]):
+            if i == r: w.append(None)
+            elif k == "end": w.append([mark[x["mark"]]])
+            elif k == "door": w.append([f"d{x[0]['bab']}"])
+            elif k == "f2g": w.append([ROWKEY[(x.get("p"), x["cell"])], o["v"]])
+            elif k == "fill" and prev in GOV: w.append([mark[last(line(x)[-1][1])]])
+            elif k == "who":
+                a = q["ar"][0]; t = chapter(a["st"], a["ch"])[a["sen"]]; i2 = x["from"] if (x["st"], x["ch"], x["sen"]) == (a["st"], a["ch"], a["sen"]) and a["from"] <= x["from"] <= a["to"] else None
+                w.append(["out"] if i2 is None else ["says" if q["by"] == "told" else "doer"] if "fail" in t[i2]["grammar"] else ["out"])
+            else: w.append(["verb" if root(x) != o["v"] and k == "fill" else key(x), root(x)])
+        return dict(o, w=w)
+
     units = []
     for u in D["units"]:
         ss = []
@@ -286,10 +348,11 @@ def resolved(D):
             o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], k) for k in c[i]]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
             if s.get("table"): o["table"] = dict(text(s["table"]), rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
-            for k in ("recall", "qs", "second"): o[k] = [question(q) for q in s.get(k, [])]
+            for k in ("recall", "qs"): o[k] = [dict(question(q), **marked(q, s["id"])) for q in s.get(k, [])]
+            o["roots"] = sorted(roots(s))
             o["terms"] = s["terms"]; o["hook"] = text(s["hook"]); o["say"] = text(s["say"]); ss.append(o)
         units.append(dict(text(u), id=u["id"], sittings=ss))
-    return {"v": D["v"], "review": D["review"], "units": units}
+    M = D["more"]; return {"v": D["v"], "review": D["review"], "units": units, "more": {"verbs": [verb(v) for v in M["verbs"]], **{k: M[k] for k in ("rows", "focus", "why", "hint")}}}
 
 
 if __name__ == "__main__":
