@@ -2788,3 +2788,100 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - **Red now**: the whole run of v490 without the locked sets and the speed pass is still going; about forty checks have failed so far, most of them the older engine rules' own examples (v325–v381). Not read yet. v490 does not go out before they are.
 - **Correction to 12:31**: tmp/v490's lower figures came from its older v489 base (without the rare-verb rule), not from something merged there.
 - **Waiting on people**: the owner's Colab result (edu2_sonuc.zip) and his deploy once v489 is green; the lists named in the earlier entries.
+## 2026-12-24 16:29 UTC — v489 is green on GitHub; v490's red checks are being mended
+
+- v489: both GitHub runs of abd4fd16 were red. (1) v356 LOST «~فاما» from Closed368/T: the shelf's new «فَإِمَّا» made «فَأَمَّا» 82.6 % of its spelling, under the table's 85 %; recorded in inventory-accepted.jsonl. (2) v380-ID (one run): Slip378.ask shuffled a story's chapters and sentences in the page's own memory. A copy is shuffled now; a new check, «a game never moves a text», fails when the mend is taken back.
+- v489 whole suite: 797 of 798; the one red (v343, the covers' bitmaps) is a time limit under load and passed twice alone. GitHub's steps rehearsed on a clean checkout; pushed as b39ea481 at 15:36 UTC.
+- v490 (local, tmp/v490): first near-whole run 753 of 804, 51 red. 56 new wrong endings came from Kalima376/Rasm376 on words typed in part; mended, the shelf's contradictions are 404 (v489: 411). The red checks are being taken one by one.
+- GitHub: both runs of b39ea481 finished with success (51616159612 at 16:19, 51616143923 at 16:27 UTC). The owner was then given the deploy values; the site is still on v486 until he presses the button.
+- v490, commit cfa27c45 (local): fifth grammar book fed (Sharh al-Kafiya al-Shafiya: 9,413 statements, 4,243 records, 66 applied, 114 open, 3,842 left), COVERAGE rows 42-46. Mends: a noun with the article after a demonstrative is its badal again (Nahw376 had called 19 of them mudaf ilayh), «قفا نبك» is jussive, the name «أبو بكر» stays a name, a khabar after its jarr phrase.
+- Not yet committed: a word's own ba is no preposition («بالغوه», «بالهم»), «هؤلاء» beside the other demonstratives, the Python twin of the ruling rule (Jawab378 hukm was only on the page), «فهو» typed bare is shown as likely and not certain. Development roles typed bare: certain words wrong 1 of 829 (v489: 1 of 824), roles first choice 3,131 (3,052), right or offered 3,745 (3,708) of 4,426.
+- The 51 red checks: 27 passed in the second run, 24 were still red; a third run of eleven of them is going on, on a page that is already older than the last mends. Five test expectations were changed, each with its reason in the file (the new stories changed the word counts, or the older reading was wrong).
+- Found wrong: v352-A counts an Ibn Aqil entry (A987.1) as proved that was proved by an accident; to be set to open.
+- Waiting on the owner: the deploy, the Colab result (edu2_sonuc.zip). Dropped by his word: the fourth training round.
+## 2026-12-24 18:29 UTC — v490: the red checks closed, the closing chain runs
+
+**Running** (one session, no agents; worktree /home/user/q-bal379, branch tmp/v490, scratch `int377/v490`): ledgers → refit → fixtures → whole suite with the shelf's sharing OFF (`SMOKE_FRESH=1 SMOKE_SHELF_SUM=1`), to be compared later with a run with sharing on. Log: `chain90.sh`.
+
+**Landed on tmp/v490 since 16:22** (not pushed): the mends below, v489's last three commits merged, notes of v376-RUL in CLAUDE.md, the check `v376-RUL` (every door of the page against the twins' record).
+- v490 (q-bal379): shelf ending contradictions 403 (v489 411) of 111,575; clause answers against the lines 163 → 149, phrases 281 → 265.
+- mends after 16:30: a doer or a pronoun behind the word is heard first (رحم، هؤلاء، وبدونها، أمهاتهم، بنينا); the light nūn that fell («اضْرِبَ الرَّجُلَ», Ibn ʿAqīl 8446); a condition keeps its answer («وَإِنْ شَاءَ أَمْسَكَهَا», «حَفِظَهُ أَحَدُهُمَا»): a noun must have the word's own vowels, not only its letters.
+- the case twin on the whole shelf: 112,047 words, 0 differ. 22 new disagreements with the authored lines: 13 were faults of the new rules and are mended, 10 judged with a reason (3 authored lines wrong, for the hoca).
+- a check for the four books' rules stands in the suite now (v376-RUL); red checks of the first whole run mended one after another (v352-A, v356, v371-L/X, v372-ENG, v373-RULE, v374-QWD).
+- found by hand, not by any check: «قال أبو يوسف ومحمد» typed bare came out «وَمُحَمَّدٍ». A name joined to a kunya follows its first word now (وَمُحَمَّدٌ وَزُفَرُ; «عَنْ أَبِي بَكْرٍ وَعُمَرَ» stays). Page and Python twin: 0 differ at every door (1,412 compared).
+- retired role set, v489 → v490: bare first office right 3,179 → 3,228, certain wrong 1 → 1; vowelled 3,427 → 3,533, certain wrong 5 → 4. Typed-bare development set: first choice 3,052 → 3,128, right or offered 3,708 → 3,742 of 4,426.
+
+**Failed or found wrong:** the first refit was stopped by me at 18:25 to put the kunya rule in (about ten minutes lost); the mends cost three first choices on the development set (3,131 → 3,128). Still open: «لَا يَقْرَبُهُ أَحَدٌ» typed bare gives «يُقَرِّبُهُ»; «أَبُو بَكْرٍ الصِّدِّيقِ» gives the epithet jarr where rafʿ is meant.
+
+**Waiting on the owner:** the deploy of v489 (green since 16:28, site still v486); `edu2_sonuc.zip` from Colab; no new message since 16:22.
+## 2026-12-24 20:27 UTC — v490's whole run: 839 of 847, all eight read; v491 planned, its first wave at work
+
+**Running.** (a) v490's speed checks again, this time alone on the machine (`int377/v490/speedB.sh`), then the site bundle. (b) Workflow v491-wave1: five engineers, each in his own worktree, then a fresh reviewer each:
+- spd491 (9885cc04, scratch spd491/): 20:23 v489->v490 measured: 5,216,280 -> 328,995 bytes, 7 deltas
+- dsa491 (80513302, scratch dsa491/): 20:08 host.js, spec.js, look.js, p1.sh written; COPYRIGHT/LICENSE; smoke check v491-DSA font
+- sta491 (fb2dbdd0, scratch sta491/): 20:11 eight tales written, span guard ok; notes link next
+- mod491 (d9d4c51e, scratch mod491/): 20:05 B+C page code written, first look queued
+- eng491 (5c273c34, scratch eng491/): 20:18 class in reader.html, twin pair491.py: 0 differences on 12k recorded sentences (facts replay); asl/zarfJumla twins next
+
+**Landed on tmp/v490 since 18:29** (not pushed): 80513302 models and fixtures anew on the final page (303 unit tests OK); 9a2432b1 three checks no longer mistake a loaded machine for a fault; the note on the kunya.
+
+**Whole suite of v490** (nothing shared between checks, `SMOKE_FRESH=1`): 847 checks, 839 pass, 8 fail. Six of the eight are speed checks that ran while the five engineers were starting on the same four cores (my fault: the wave was started before the speed pass was over); they are run again now and count only then. The other two (v376-GAM the scrolled sheet, v369-T the «?» chip) pass alone and failed because the list was drawn again under the measuring hand.
+
+- the owner at 19:28: «go on and tell me when v490 is green. Also we can apply v491 I'll send you the Colab results tonight. Lets brainstorm … more stories optimisation speed design engines models oop's and further improvements in games and atölye … Just one or two waves is ok. Kind of 8-10 tasks are ok». A workflow of seven scouts and one judge (8 agents) read the tree and the web: 10 tasks in two waves (scratch r491/, one brief a task). Wave 1 (from 19:47, v490 at 80513302): spd491 GitHub check in ten jobs and updates by differences; dsa491 one Arabic font, underlines only for new words, contrast; sta491 eight tales about iʿrāb mistakes and the prayer of the sick; mod491 the model says how sure it is, intake of the Colab zip; eng491 object and mubtadaʾ/khabar rules. Wave 2: stb491 the Kalīla originals, gam491 Harekele and governor games, cet491 the iʿrāb table, klv491 Arabic keyboard, dsb491 the half-height word card.
+- GitHub run 51643933444 (trace commit 16b0c9cf, code of v489) is RED: only «v317 shelves», the browser lost the stored key at the reload twice; the same code was green twice before. A false alarm of the test, not of the app; the check is being made sturdier in v490.
+- five finished worktrees were renamed and moved to the wave's branches (des380, oop380, size380, ml489, sto376); nothing deleted.
+- the owner at ~20:10: «Ok, go on and tell me when v490 is green. Can I push v489 now?» → yes, with the table (protocol ftps, not the preset sftp).
+- 28 or so old worktrees stand on the disk (3.5 GB free).
+
+**Waiting on the owner:** the deploy of v489; `edu2_sonuc.zip` tonight; the earlier list stands.
+## 2026-12-24 22:40 UTC — v489 live, four faults found by the owner on the live site, v490 one real slowdown mended
+
+**Running**
+- v491 wave 1 (`w3flvddxi`; scratch `spd491`, `dsa491`, `sta491`, `mod491`, `eng491`): 6, 3, 6, 3 and 2 commits on tmp/ branches, in tests and reviews; the queue for the machine is long (about ten jobs for two places).
+- Plan of the live faults and the new look (`wvtmiyyoz`, scratch `live491`): two diagnoses under way, then three drawn designs and a judge.
+- Plan of easy first use, Dersler and Qissa Ustadh (`wu8tt0cjo`, scratch `r492`).
+- v490 (branch tmp/v490, not pushed): speed checks again, then the release gates.
+
+**Landed since the last entry**
+- 0cd0ec02 on this branch, GitHub green (both runs). The run of 16b0c9cf was red only for «v317 shelves» (lost browser storage at a reload); the check is sturdier in v490.
+- v490, bffef6c8: a typed sentence was decided three times over by a rule new in v490 (Taalluq378.named); now once more only. 11,946 sentences, 142,380 lines read before and after: none differs.
+
+**Failed or found wrong**
+- «v367 the typed sentence» was red in v490 in every run (skeleton 1095 against 522 ms, whole 3164 against 1360 ms at 4x) while v489 passes: a real slowdown, first taken for the machine's load. v341, v343 and v362 pass when run again.
+- At ~21:17 the main conversation stopped its own waiting job by name (`pkill -f`) instead of by its id; the engineers' waiting jobs were looked at afterwards and none was hit.
+
+**The owner, and what was found, in order**
+- the owner at ~20:35: «Keep developing brainstorm also how we can make this app more consumer friendşy in using by tutorials and so particularly for initial levels. Stories with amsila and bina lectures. Lecture and practices special section. I want deep brain storm for educational technologies and NEURAL NETWORK AND LLM AS QUSSA_USTADH. That has to be consumer friendly»  and at ~20:40 «Apply those above also to v491» → workflow v492-ustadh (five scouts, three designs, one judge), scratch r492/. Its first wave goes into v491.
+- **The owner's deploy of v489 failed** (run 51663616749, 20:42; nothing was uploaded, the site stays v486). The fault is ours: since v380-SIZE git keeps the page without its data, and the deploy workflow on main calls only `tools/web_release.py`, which then found no stories. Nobody had rehearsed the deploy on a fresh checkout; I had told him it was ready. Mended in 0cd0ec02 (pushed ~20:58; web_release.py builds the page first when it is empty): a fresh clone without the git filter gave the same 387 files as the tested bundle but for the app file (the game mend 24dbee30 came after that bundle); launch test all passed; deploy_test.sh all passed. Lesson: the deploy's own build step belongs into the rehearsal of every push.
+- v490's speed checks alone: 35 of 39; the four reds are being compared with v489 on the same machine. Disk was down to 0.65 GB; old comparison copies removed (web374/w, web375/w, gam376/t, one detached worktree).
+- the owner at 20:43: «Why push has failed?»
+- **v489 is live** (deploy run 51665066313, 20:57, `live sw.js: qissa-v489`). The owner at ~21:05: «Oyunlar atölye opens so slow. I can not see elevenlabs images in website v489. Opening screen of cities does not seem also. Punto readablity is low also. Brainstorm for better models engines designs games atölye consumer-friendly UI-UX Speed optimisation is crucial.» and ~21:14 «The screen can be broader and maybe the story cards can move horizontally brainstorm for all each kind of tasks do your best».
+- found on the built site: the doors of Games, Atölye tools, deck and word cards wait for the whole library (12.2 MB); the opening stands 0.4 s; the paintings are only at the head of 47 stories, never on the shelf. Nobody had walked the finished site as a new user on a slow line before the release: our fault.
+- The owner, ~21:25 UTC: «Colab will be tomorrow unfourtounately. You have Credits to 10.000 in elevenlabs if needed you can use. Just to tell you in memory». Read as: the Colab results (`edu2_sonuc.zip`) come on 25 Dec; ElevenLabs may be used again within the SAME ceiling of 10,000 for the whole task (counter 20,435 at the start, 27,078 now, never above 30,435: 3,357 left), not as 10,000 new ones, until he says so.
+- The owner, ~21:28 UTC: «You can stop at 06.00 morning İstanbul time. If tasks will be finished until that time its fine». So: work ends at 03:00 UTC on 25 Dec. From the 02:22 trace on, start nothing new: commit what stands, push only what is green, stop my own running agents, write the state and the open list, tell him in Turkish. Ultracode was switched off at the same time: no NEW workflow without his word; the three running ones go on.
+
+**Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.
+## 2026-12-25 00:28 UTC — v490: the launch test found the first screen's code over its budget; the whole suite on the merged tree
+
+**Running**
+- The whole suite (without the speed pass) on v490 as it will be pushed: branch tmp/v490, 7d88f343 (scratch `int377/v490/runG.sh`, logs `logsG`), with the shelf shared between checks, so it also gives the comparison owed since task 6.
+- `tools/split_measure.js` on v490: which code the door and the first story really run.
+- v491 wave 1 (`w3flvddxi`): spd491 544b03de (6 commits), dsa491 c7744632 (3), sta491 9f6a8456 (8), mod491 e16d0fa3 (4), eng491 f580d459 (2, a third part written, not committed); they wait for places on the machine.
+- Plan of the live faults and the new look (`wvtmiyyoz`, scratch `live491`): two of three drawings under way or done (`skf`, `vitrin`). Plan of Dersler and Qissa Ustadh (`wu8tt0cjo`, scratch `r492`): three designs written, the judge next.
+
+**Landed on tmp/v490 since the last entry** (not pushed): 7a0f563e the stamp qissa-v490 and the notes, 7d88f343 this trace merged in. Release gates without the suite: all green; inventory: nothing lost; Harekele page: 1,769 words, 0 forms differ.
+
+**Speed, measured instead of excused.** The same three checks on v490 and v489 in turn, twice, the machine to themselves:
+- v343 (root lab): each version failed once and passed once. v362 (the jump, budget 65 ms): both versions failed both times (v490 87 and 69 ms, v489 83 and 67), ratio to the base 0.86–1.02. These two are this machine.
+- v367 (typed sentence): v489 passed twice; v490 passed once and failed once (1473 ms against a ceiling of 1430, ratio 1.16, limit 1.5). The threefold decision is gone; v490 stands nearer its ceiling than v489.
+
+**Failed**
+- Launch test of the v490 bundle: 4 failures.
+  - REAL: the code before the first card grew: core 269 KB (budget 260), all before the first card 481 KB (480); v489 had 233 and 444. The classes of v490 are not in the list of late code, and what the list does not know goes into the core. The list is being measured again; the budget stays.
+  - Three about the update v489 → v490 are being checked as faults of the test: it opened the page eight times half a second apart, and the browser looks for a new worker about ten seconds after a start (found by spd491 in the server's log); and it waited for a message that only builds up to v487 need. The test is mended, not yet run again.
+- At 00:24 the main conversation told the owner that all package gates were green while the launch test was still running; corrected to him some minutes later.
+- The first start of this whole suite never ran (a stuck preparing command, the script was missing) though its task ended with code 0; started again at 00:26.
+
+**The owner:** nothing new since ~21:28 UTC («You can stop at 06.00 morning İstanbul time…»). Wind-down from 02:22, end at 03:00 UTC.
+
+**Waiting on people:** the Colab results (25 Dec); everything of the earlier lists.

@@ -24038,6 +24038,13 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
   is not touched. Why a look-up and not more training rows: as teachers the dictionaries gave no proven gain (+0.45 points, interval −1.24 to 2.12; `tools/ml/bab_mujam380.py`), as a look-up they answer 1,074 of the 1,433 roots
   that were guesses. Off: `Mujam490.off`. Check `v490-LEX`; `test_mujam380.py`.
 - What a dictionary says of a bāb is no word on the MEANING: «قَشَرَ» and «قَشِرَ» are two verbs. The line says so where there is more than one.
+### v490 gate (2026-12-24/25): a sentence decided three times over
+- `Taalluq378.named` asked `Murib.ruleOf` with a FRESH copy of the rows for every word, and a fresh array is a sentence the engine has never seen: each typed sentence was decided three times more («v367» at 4× CPU: skeleton 1095 against 522 ms,
+  whole 3164 against 1360 ms). `Taalluq378.copy(rows)` keeps one copy per array as long as no key of any row has changed. Proof: 11,946 sentences, 142,380 lines (the vowelled shelf and every fourth sentence bare) read before and after, none differs;
+  `DabtEngine.decide` 4 → 2 calls, analysis 44 → 22 ms. Rule: an engine that wants a safe copy keeps it by the array (`WeakMap`), it does not make one per question.
+- A red speed check is compared before it is believed or excused: the same check on the last release and on the new page in turn, twice, with the machine to itself. So done here: «v343» failed once and passed once on BOTH, «v362» (the jump, 65 ms) failed twice on BOTH
+  with ratios of 0.86–1.02 to the base, «v367» passed twice on v489 and once of two on v490 (typed 1473 against a ceiling of 1430 ms; ratio 1.16, limit 1.5). The first two are this machine; the third is no longer the fault above, but it stands near its ceiling.
+
 ## v376-RUL — four grammar books, and the rules taken from them (in v490, 2026-12-24)
 
 - **Books.** al-Mufaṣṣal, al-Mumtiʿ, Awḍaḥ al-masālik and al-Ājurrūmiyya are fed (`content/rules/coverage_*.json`, `python3 -m qissa_core.rule_extractor feed --book ID --write`): 5,807 rule records after the argument filter took out what is
@@ -24056,6 +24063,7 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
   (3) *the lexicon answers by letters, so compare the vowels too*: «حَفِظَ» is not «حِفْظ». Nouns that can be no verb by their letters («بِدُونِ», «أُمَّتِنَا», «عَيْنَانِ», «مَعَكَ») stand in one list at the head of the rule `fil`. No command takes «ك» for its object.
 - **The answer of a condition** (`Jumla378`, twin `shart.py`: 307 sentences, 0 differ): a command with fāʾ is one; a ḥāl, the second object of a verb of the heart and the khabar of the noun before «إِنْ» are none («هٰذَا إِنْ صَحَّتِ الرِّوَايَةُ لَا يَقُولُهُ عَاقِلٌ» has its answer left out).
 - **The light nūn that fell**: «اضْرِبَ الرَّجُلَ» is built on the fatḥa for the nūn before the still letter (Ibn ʿAqīl l. 8446); seen only in vowelled text.
+- **A name joined to a kunya** (`Dabt376.kunya`, al-Mufaṣṣal p. 53): typed bare, «قال أبو يوسف ومحمد وزفر» gave «وَمُحَمَّدٍ» after the second part of the kunya. The joined name follows the FIRST word now (وَمُحَمَّدٌ وَزُفَرُ; «عَنْ أَبِي بَكْرٍ وَعُمَرَ» stays). No check had seen it; it was found by typing the sentence of a fiqh book. The epithet behind a kunya («أَبُو بَكْرٍ الصِّدِّيقُ») still comes out in jarr.
 - **Two records, one list.** `Nahw376.RULES` stand in `Nahw374.RULES` on the page; `tools/nahw_page374.js` lets them rest, `tools/rul_page376.js` records them. The check `v376-RUL` asks the live page at every door against the record and each cited line in its book.
 - **Where new disagreements with the authored lines are judged**: `tools/case_page371.js OUT --ar` → `tools/case_agree.py OUT --hoca F`; every one needs a record in `research/story-audit-triage-delta-case371.json`. Of 22 this time 13 were faults of the rules; ten were judged, three of them authored lines for the hoca.
 

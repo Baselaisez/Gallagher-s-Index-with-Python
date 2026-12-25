@@ -290,9 +290,13 @@ async function midChecks(browser, server, base, prev) {
   if (prev) { // the same from a build whose worker stored the page ahead of its files (v487 and before): the page says so, and opens when the network is back
     const ru = fs.existsSync(prev + '.headers.json') ? JSON.parse(fs.readFileSync(prev + '.headers.json', 'utf8')) : Object.assign({}, RULES, { common: {} }), { c, p } = await settled(prev, ru);
     try { server.setRoot(next.dir, next.rules); server.setRefuse(newFile); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForTimeout(4000); await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }).catch(() => {});
+      // v488 and later keep the old page with its old files until the new ones are all in: there is nothing to tell, the old build opens whole without a network
+      if (+fs.readFileSync(path.join(prev, 'sw.js'), 'utf8').match(/const CACHE = 'qissa-v(\d+)'/)[1] >= 488) { await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p); ok('disturbed update from ' + path.basename(prev) + ': without the new files the old build stays whole, offline too', await p.evaluate(() => window.__qissaBuild372 !== 'next' && !document.getElementById('lost380')) && !p.errs.length, p.errs.slice(0, 3).join(' | ')); }
+      else {
       await p.waitForSelector('#lost380', { state: 'visible', timeout: 20000 }); const m = await p.evaluate(() => ({ t: [...document.querySelectorAll('#lost380 p')].map(x => x.lang + ': ' + x.textContent), b: document.querySelector('#lost380 button').getBoundingClientRect().height, over: document.documentElement.scrollWidth > innerWidth, csp: window.__csp372 })); console.log('  ' + JSON.stringify(m)); if (arg('--shot', null)) await p.screenshot({ path: arg('--shot') });
       server.setRefuse(null); p.errs.length = 0; await c.setOffline(false); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p);
       ok('disturbed update from ' + path.basename(prev) + ': without its files the page says that the update is not complete (EN, TR), and opens by itself when the network is back', m.t.length === 2 && /^en: .+/.test(m.t[0]) && /^tr: .+/.test(m.t[1]) && m.b >= 44 && !m.over && !m.csp.length && await p.evaluate(() => window.__qissaBuild372 === 'next' && !document.getElementById('lost380')) && !p.errs.length, JSON.stringify(m) + p.errs.slice(0, 3).join(' | '));
+      }
     } catch (e) { ok('disturbed update from ' + path.basename(prev), false, String(e).slice(0, 300) + ' ' + p.errs.slice(0, 3).join(' | ')); } finally { server.setRefuse(null); await c.close(); } }
   server.setRoot(SITE, RULES); fs.rmSync(next.dir, { recursive: true, force: true });
 }
