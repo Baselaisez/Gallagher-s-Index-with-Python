@@ -7240,7 +7240,7 @@ const Oyun492 = {
 };
 /* WHAT A QUESTION MAY SHOW. The texts keep every word; here only what is PRINTED WITH a question is cut: the author's note about his own restoring, the frame
    that names the answer («Zemde mübalağa için … dediği gibi»), the explaining tail after the quotation, and the capitals that point at the answer. */
-const Soru492 = {
+const Sual492 = {
   NOTE: /\s*\((?:Geri yaz|Restored|The source's own)[^()]*(?:\([^()]*\)[^()]*)*\)/g,
   clean(s){ return String(s == null ? "" : s).replace(this.NOTE, ""); },
   NAME: /^(LEYL|LAYLA|HARŞENE|KHARSHANA|RUMLAR|ROMANS|YAHUD|HRİST|JEW|CHRIST|MÜSLÜMAN|MUSLIM|YAHY|HÂRİS|AL-HARITH|ŞİHÂB|SHIHAB|UT[EA]Y|İBNÜ|IBN$|AL-HASHRAJ|SEBE|SABA$)/,
@@ -8124,14 +8124,14 @@ function runQuiz(cfg){
     }
     const it = cfg.items[G.i];
     // options are drawn ONCE per question — a resume must not reshuffle them
-    if (G.optsFor !== G.i) { G.opts = cfg.options(it); G.opts.forEach(o => { o.html = Soru492.clean(o.html); }); G.optsFor = G.i; G.answered = null; }
+    if (G.optsFor !== G.i) { G.opts = cfg.options(it); G.opts.forEach(o => { o.html = Sual492.clean(o.html); }); G.optsFor = G.i; G.answered = null; }
     const opts = G.opts;
     const done = G.answered != null;
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${cfg.backLabel || ui().back2}</button></div>
       <div class="q-head"><div class="tabs q-title"><span class="on">${cfg.title}<span class="q-count"> · ${G.i + 1}/${cfg.items.length}</span></span></div>
         <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cfg.items.length}" aria-valuenow="${G.i + (done ? 1 : 0)}" aria-label="${escapeAttr(ui().qProg340.replace("{i}", G.i + 1).replace("{n}", cfg.items.length))}"><i style="width:${Math.round(100 * (G.i + (done ? 1 : 0)) / Math.max(1, cfg.items.length))}%"></i></div></div>
       <p class="ref-intro">${cfg.ask}</p>
-      ${Soru492.clean(cfg.question(it))}
+      ${Sual492.clean(cfg.question(it))}
       <div class="opts">` + opts.map((o, oi) =>
         `<button data-o="${oi}"${o.ar ? ' lang="ar"' : ""}${done ? " disabled" : ""} class="${
           done && o.ok ? "right" : (done && oi === G.answered ? "wrongpick" : "")}"${
@@ -8179,7 +8179,7 @@ function runQuiz(cfg){
       `${picked.ok ? "" :
         `<div class="game-correct">${ui().correctWas} <b${right.ar ? ' lang="ar"' : ""}>${right.html}</b></div>` +
         (cfg.whyNot ? `<div class="game-wrongwhy">${cfg.whyNot(it, picked)}</div>` : "")}
-       <div class="game-why">${Soru492.clean(cfg.why(it))}</div>
+       <div class="game-why">${Sual492.clean(cfg.why(it))}</div>
        ${cfg.after ? cfg.after(it) : ""}
        ${cfg.illa && (typeof cfg.illa !== "function" || cfg.illa(it)) ? Illa346.quizHtml(it, picked.ok) : ""}
        <div class="sheet-actions">` +
@@ -8700,7 +8700,7 @@ function startWajh(){
   runQuiz({
     title: ui().wajhGame, ask: ui().wajhAsk, items, restart: startWajh,
     area: "balagha", lvl: () => 5, itemKey: it => "wajh:" + it.sen.id,
-    question: it => Soru492.q(it, null, 1),   /* (v492-DIZ) */
+    question: it => Sual492.q(it, null, 1),   /* (v492-DIZ) */
     options: it => shuffle([
       { html: `<span lang="ar">${it.doc.ar}</span>`, ok: true, k: it.key },
       ...shuffle(others(it)).slice(0, 3).map(o =>
@@ -54097,7 +54097,7 @@ function startBadi(){
   runQuiz({
     title: ui().badiGame, ask: ui().badiAsk, items, restart: startBadi,
     area: "balagha", lvl: () => 6, itemKey: it => "badi:" + it.sen.id,
-    question: it => Soru492.q(it),
+    question: it => Sual492.q(it),
     options: it => shuffle([{ html: `<span lang="ar">${BadiEngine.LBL[it.kind].ar}</span>`, ok: true, ar: true, k: it.kind }, ...shuffle(KINDS.filter(k => k !== it.kind)).slice(0, 3).map(k => ({ html: `<span lang="ar">${BadiEngine.LBL[k].ar}</span>`, ok: false, ar: true, k }))]),
     whyNot: (it, picked) => picked.k && BadiEngine.LBL[picked.k] ? (state.uiLang === "tr" ? BadiEngine.LBL[picked.k].tr : BadiEngine.LBL[picked.k].en) : "",
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${BadiEngine.LBL[it.kind].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? BadiEngine.LBL[it.kind].tr : BadiEngine.LBL[it.kind].en}</span></div>`,
@@ -54159,7 +54159,7 @@ function startTaqsim(){
   runQuiz({
     title: ui().taqsimGame, ask: ui().taqsimAsk, items, restart: startTaqsim,
     area: "balagha", lvl: () => 6, itemKey: it => "taqsim:" + it.sen.id + ":" + it.k,
-    question: it => `<div class="game-q" lang="ar">${Soru492.ar(it)}</div><div class="jn-pair" lang="ar" dir="rtl"><span class="bd-pole bd-a">${escapeAttr(tw(it.sen, it.a))}</span><span class="bd-vs">⇣</span><span class="bd-pole">؟</span></div><p class="ref-intro">${Soru492.tr(it)}</p>`,
+    question: it => `<div class="game-q" lang="ar">${Sual492.ar(it)}</div><div class="jn-pair" lang="ar" dir="rtl"><span class="bd-pole bd-a">${escapeAttr(tw(it.sen, it.a))}</span><span class="bd-vs">⇣</span><span class="bd-pole">؟</span></div><p class="ref-intro">${Sual492.tr(it)}</p>`,
     options: it => shuffle(it.h.second.map((b, k) => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, b))}</span>`, ok: k === it.k, ar: true, k }))),
     whyNot: () => ui().taqsimWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.a))} ⇣ ${escapeAttr(tw(it.sen, it.b))}</span><span class="fr-doc">${state.uiLang === "tr" ? BadiEngine.LBL.taqsim.tr : BadiEngine.LBL.taqsim.en}</span></div>`,
@@ -54183,9 +54183,9 @@ function startTafriq(){
   runQuiz({
     title: ui().tafriqGame, ask: ui().tafriqAsk, items, restart: startTafriq,
     area: "balagha", lvl: () => 6, itemKey: it => "tafriq:" + it.sen.id,
-    question: it => Soru492.q(it),
+    question: it => Sual492.q(it),
     options: it => { const right = { html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.first))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, it.h.second))}</span>`, ok: true, ar: true };
-      const wrong = Soru492.pairs(it).slice(0, 3).map(([a, b]) => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, a))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, b))}</span>`, ok: false, ar: true }));   /* (v492-DIZ) whole pairs of the quotation, never its frame */
+      const wrong = Sual492.pairs(it).slice(0, 3).map(([a, b]) => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, a))} <span class="bd-neq">≠</span> ${escapeAttr(tw(it.sen, b))}</span>`, ok: false, ar: true }));   /* (v492-DIZ) whole pairs of the quotation, never its frame */
       return shuffle([right, ...wrong]); },
     whyNot: () => ui().tafriqWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.h.first))} ≠ ${escapeAttr(tw(it.sen, it.h.second))}</span><span class="fr-doc">${state.uiLang === "tr" ? BadiEngine.LBL.tafriq.tr : BadiEngine.LBL.tafriq.en}</span></div>`,
@@ -54206,7 +54206,7 @@ function startMubalagha(){
   runQuiz({
     title: ui().mubalaghaGame, ask: ui().mubalaghaAsk, items, restart: startMubalagha,
     area: "balagha", lvl: () => 6, itemKey: it => "mubalagha:" + it.sen.id,
-    question: it => Soru492.q(it),
+    question: it => Sual492.q(it),
     options: it => shuffle(DEG.map(k => ({ html: `<span lang="ar">${L[k].ar}</span> <span class="learn-meta">${escapeAttr(String(L[k][state.uiLang === "tr" ? "tr" : "en"]).split(" — ")[1] || "")}</span>`, ok: k === it.h.sub, ar: true, k }))),
     whyNot: () => ui().mubalaghaWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.sub].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en}${it.h.receipt && it.h.receipt !== "none" && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
@@ -54386,7 +54386,7 @@ function startIdgham(){
   runQuiz({
     title: ui().idghamGame, ask: ui().idghamAsk, items, restart: startIdgham,
     area: "sarf", lvl: () => 5, itemKey: it => "idgham:" + it.lemma + ":" + it.r.tense + ":" + it.r.idx,
-    question: it => `<div class="game-q"><span lang="ar" style="font-family:var(--ar-font);font-size:1.6rem">${E(it.r.allowed[0])}</span><div class="sigha">${E(it.lemma)}${it.gloss ? " · " + E(T(it.gloss)) : ""}<br>${Soru492.form(it.r)}</div></div>`,
+    question: it => `<div class="game-q"><span lang="ar" style="font-family:var(--ar-font);font-size:1.6rem">${E(it.r.allowed[0])}</span><div class="sigha">${E(it.lemma)}${it.gloss ? " · " + E(T(it.gloss)) : ""}<br>${Sual492.form(it.r)}</div></div>`,
     options: it => shuffle(RUL.map(k => ({ html: lbl(k), ok: k === it.r.ruling, ar: true }))),
     whyNot: () => ui().idghamWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name">${lbl(it.r.ruling)}</span></div><p class="game-q"><span lang="ar" dir="rtl">${E(it.r.fakk)}</span> → <span lang="ar" dir="rtl">${E(it.r.allowed.join(" / "))}</span></p><p lang="ar" dir="rtl">${it.r.reasonLbl.ar}</p><p class="ref-intro">${E(it.r.reasonLbl[lg])}</p>`,
@@ -54411,7 +54411,7 @@ function startSaj(){
   runQuiz({
     title: ui().sajGame, ask: ui().sajAsk, items, restart: startSaj,
     area: "balagha", lvl: () => 6, itemKey: it => "saj:" + it.sen.id + ":" + it.h.pair.join("-"),
-    question: it => Soru492.q(it, k => k === it.h.pair[0] || k === it.h.pair[1]),
+    question: it => Sual492.q(it, k => k === it.h.pair[0] || k === it.h.pair[1]),
     options: it => shuffle(KINDS.map(k => ({ html: lbl(k), ok: k === it.h.sub, ar: true }))),
     whyNot: () => ui().sajWhyNot,
     why: it => { const wa = SajEngine.wazn(tw(it.sen, it.h.pair[0])), wb = SajEngine.wazn(tw(it.sen, it.h.pair[1]));
@@ -54436,8 +54436,8 @@ function startRadd(){
   runQuiz({
     title: ui().raddGame, ask: ui().raddAsk, items, restart: startRadd,
     area: "balagha", lvl: () => 6, itemKey: it => "radd:" + it.sen.id + ":" + it.h.pair[1],
-    question: it => Soru492.q(it, k => k === it.h.pair[1]),
-    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.pair[0]))}</span>`, ok: true, ar: true }, ...shuffle(Soru492.inside(it, it.others)).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
+    question: it => Sual492.q(it, k => k === it.h.pair[1]),
+    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.pair[0]))}</span>`, ok: true, ar: true }, ...shuffle(Sual492.inside(it, it.others)).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
     whyNot: () => ui().raddWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.h.pair[0]))} ↶ ${escapeAttr(tw(it.sen, it.h.pair[1]))}</span><span class="fr-doc">${it.h.kind2 && RL[it.h.kind2] ? `<span lang="ar">${RL[it.h.kind2].ar}</span> — ${RL[it.h.kind2][lg()]}` : ""}${it.h.at && RL[it.h.at] ? ` · <span lang="ar">${RL[it.h.at].ar}</span> — ${RL[it.h.at][lg()]}` : (it.h.at ? "" : ` · ${RL.nathr[lg()]}`)}</span></div>`,
     extras: [{ label: () => `📖 ${ui().wajhNote}`, run: () => openRef("radd-al-ajuz"), show: () => !!GRAMMAR["radd-al-ajuz"] }, { label: () => `${arSpan("إِعْرَاب")} ${ui().sheetTitle}`, run: it => openIrabSheet(it.sen) }]
@@ -54460,8 +54460,8 @@ function startTalil(){
   runQuiz({
     title: ui().talilGame, ask: ui().talilAsk, items, restart: startTalil,
     area: "balagha", lvl: () => 6, itemKey: it => "talil:" + it.sen.id,
-    question: it => Soru492.q(it, k => k === it.h.companion),
-    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.word))}</span>`, ok: true, ar: true }, ...shuffle(Soru492.inside(it, it.others)).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
+    question: it => Sual492.q(it, k => k === it.h.companion),
+    options: it => shuffle([{ html: `<span lang="ar">${escapeAttr(tw(it.sen, it.h.word))}</span>`, ok: true, ar: true }, ...shuffle(Sual492.inside(it, it.others)).slice(0, 3).map(i => ({ html: `<span lang="ar">${escapeAttr(tw(it.sen, i))}</span>`, ok: false, ar: true }))]),
     whyNot: () => ui().talilWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${escapeAttr(tw(it.sen, it.h.word))}</span><span class="fr-doc">${it.h.sub && L[it.h.sub] ? (state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en) : ""}${it.h.receipt && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
     extras: [{ label: () => `📖 ${ui().wajhNote}`, run: () => openRef("husn-al-talil"), show: () => !!GRAMMAR["husn-al-talil"] }, { label: () => `${arSpan("إِعْرَاب")} ${ui().sheetTitle}`, run: it => openIrabSheet(it.sen) }]
@@ -54482,7 +54482,7 @@ function startTakid(){
   runQuiz({
     title: ui().takidGame, ask: ui().takidAsk, items, restart: startTakid,
     area: "balagha", lvl: () => 6, itemKey: it => "takid:" + it.sen.id + ":" + it.h.word,
-    question: it => Soru492.q(it, k => k === it.h.word),
+    question: it => Sual492.q(it, k => k === it.h.word),
     options: it => shuffle([it.h.sub, ...shuffle(KINDS.filter(k => k !== it.h.sub)).slice(0, 3)].map(k => ({ html: `<span lang="ar">${L[polar(k)].ar}</span> <span class="learn-meta">${escapeAttr(String(L[k][state.uiLang === "tr" ? "tr" : "en"]).split(" — ")[0])}</span>`, ok: k === it.h.sub, ar: true, k }))),
     whyNot: (it, picked) => picked.k && L[picked.k] ? (state.uiLang === "tr" ? L[picked.k].tr : L[picked.k].en) : "",
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.kind].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en}${it.h.receipt && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
@@ -54503,7 +54503,7 @@ function startTajahul(){
   runQuiz({
     title: ui().tajahulGame, ask: ui().tajahulAsk, items, restart: startTajahul,
     area: "balagha", lvl: () => 6, itemKey: it => "tajahul:" + it.sen.id,
-    question: it => Soru492.q(it, k => k === it.h.word),
+    question: it => Sual492.q(it, k => k === it.h.word),
     options: it => shuffle(AIMS.map(k => ({ html: `<span lang="ar">${L[k].ar}</span> <span class="learn-meta">${escapeAttr(String(L[k][state.uiLang === "tr" ? "tr" : "en"]))}</span>`, ok: k === it.h.sub, ar: true, k }))),
     whyNot: () => ui().tajahulWhyNot,
     why: it => `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.sub].ar}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.sub].tr : L[it.h.sub].en}${it.h.receipt && it.h.receipt !== "none" && L[it.h.receipt] ? ` · <span lang="ar">${L[it.h.receipt].ar}</span>` : ""}</span></div>`,
@@ -54524,7 +54524,7 @@ function startKinaya(){
   runQuiz({
     title: ui().kinayaGame, ask: ui().kinayaAsk, items, restart: startKinaya,
     area: "balagha", lvl: () => 6, itemKey: it => "kinaya:" + it.sen.id + ":" + it.h.span.join("-"),
-    question: it => Soru492.q(it, k => k >= it.h.span[0] && k <= it.h.span[1]),
+    question: it => Sual492.q(it, k => k >= it.h.span[0] && k <= it.h.span[1]),
     options: it => shuffle([{ html: `<span lang="ar">${L[it.h.kind].ar}</span>`, ok: true, ar: true, k: it.h.kind }, ...KINDS.filter(k => k !== it.h.kind).map(k => ({ html: `<span lang="ar">${L[k].ar}</span>`, ok: false, ar: true, k })), { html: `<span lang="ar">${L.tashbih ? L.tashbih.ar : "تَشْبِيهٌ"}</span>`, ok: false, ar: true, k: "tashbih" }]),
     whyNot: (it, picked) => picked.k && L[picked.k] ? (state.uiLang === "tr" ? L[picked.k].tr : L[picked.k].en) : "",
     why: it => { const lad = KinayaEngine.ladder(it.h); return `<div class="frame-reveal"><span class="fr-name" lang="ar">${L[it.h.kind].ar}${lad ? " · " + (lad.near ? L.qariba.ar : L.baida.ar) : ""}</span><span class="fr-doc">${state.uiLang === "tr" ? L[it.h.kind].tr : L[it.h.kind].en}${it.h.lazim ? "<br>→ " + escapeAttr(state.uiLang === "tr" ? it.h.lazim.tr : it.h.lazim.en) : ""}</span></div>`; },
@@ -55620,7 +55620,7 @@ function startIbara(dir){
         : { html: escapeAttr(x.tr), ok: x === it, x };
       return shuffle([mk(it), ...others.map(mk)]);
     },
-    whyNot: (it, p) => p.x ? (toAr ? ui().dz492WhoseAr.replace("{s}", escapeAttr(Soru492.clean(p.x.tr))) : ui().dz492Whose.replace("{s}", `<span lang="ar" dir="rtl">${p.x.ar}</span>`)) + " " + tr_ibaraWhyNot(it) : tr_ibaraWhyNot(it),   /* (v492-DIZ) */
+    whyNot: (it, p) => p.x ? (toAr ? ui().dz492WhoseAr.replace("{s}", escapeAttr(Sual492.clean(p.x.tr))) : ui().dz492Whose.replace("{s}", `<span lang="ar" dir="rtl">${p.x.ar}</span>`)) + " " + tr_ibaraWhyNot(it) : tr_ibaraWhyNot(it),   /* (v492-DIZ) */
     why: it => `<div class="ib-answer"><span lang="ar">${it.ar}</span>
         <div class="ib-tr">${escapeAttr(it.tr)}</div></div>` + ibaraExplain(it),
   });
@@ -55828,7 +55828,7 @@ function startHarakat(){
       // Definite (ال-prefixed) nouns never take tanwin — keep distractors
       // plausible by excluding tanwin marks for those bases. The correct mark
       // is excluded from the pool, so a distractor can never equal the answer.
-      const candidates = Soru492.ends(it);   /* (v492-DIZ) nor a stillness where the voice may stop, nor a tanwin on a verb */
+      const candidates = Sual492.ends(it);   /* (v492-DIZ) nor a stillness where the voice may stop, nor a tanwin on a verb */
       return shuffle([{ html: it.full, ok: true, ar: true },
         ...shuffle(candidates).slice(0, 2).map(x => ({ html: it.base + x, ok: false, ar: true }))]);
     },
@@ -55879,7 +55879,7 @@ function startHizli(){
       : x.k === "ibara" ? `<div class="game-q"><div class="ib-src ar" lang="ar">${x.it.ar}</div></div>` : "",
     options: x => {
       if (x.k === "harakat") {
-        const it = x.it, candidates = Soru492.ends(it);
+        const it = x.it, candidates = Sual492.ends(it);
         return shuffle([{ html: it.full, ok: true, ar: true }, ...shuffle(candidates).slice(0, 2).map(c => ({ html: it.base + c, ok: false, ar: true }))]);
       }
       if (x.k === "spot") return shuffle([NoteText379.opt(x.it, "right"), NoteText379.opt(x.it, "wrong")]);

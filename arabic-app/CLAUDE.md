@@ -24842,7 +24842,7 @@ Endam does not ask a word again in a visit while others are left. `GamePool` rea
 
 **4 · The first nine steps.** Until they are done «Pekiştir» is `Bugun492.round()`: four to eight questions of today's words and of the ones missed. The rule of the day comes back afterwards; at level 1 it never picks the fourteen forms of لَمْ يَنْصُرْ.
 
-**5 · Questions** (`Soru492`). A gap does not print its own answer elsewhere in the sentence; the choices for an ending are endings that can stand there (no stillness before a comma); wrong answers are of the same kind as the right one; the figure games show a
+**5 · Questions** (`Sual492`). A gap does not print its own answer elsewhere in the sentence; the choices for an ending are endings that can stand there (no stillness before a comma); wrong answers are of the same kind as the right one; the figure games show a
 clean one-line note in place of the author's; a meaning is not followed by the grammarian's parenthesis.
 
 **Figures** (before = v491, after = this; 60 simulated days at each level, or every question of a pool):
