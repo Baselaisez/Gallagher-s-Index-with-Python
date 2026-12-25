@@ -234,7 +234,7 @@ def sample(s: Sentence, h: int) -> bool:
 def pair(s: Sentence, h: int, K: Dict[int, int]) -> Optional[Tuple[int, int]]:
     """The pair that word h opens: (h, k), k the place of its khabar, -1 where the khabar is a phrase or a word whose seat is not said; None where either seat is in doubt."""
     r, p = s[h], s[h - 1]
-    if not r.noun or r.fused or r.jarr or r.stop:
+    if not r.noun or r.fused or r.jarr or r.stop or "توكيد" in r.L:
         return None
     b, hasb = built(r), t("^[وف]?(?:حسب|ماوا?|مثوا?)(?:ه|ها|هم|ي|ك|كم|نا)$", r.b)
     mine, kull = r.enc == "ي" or t("ِيَ$", r.w), t("^[وف]?كل$", r.b)
@@ -436,7 +436,7 @@ class MafulThani(Qaida):
     def at(self, s, i):
         r, p = s[i], s[i - 1]
         m = t(MAWSUL, r.b)
-        if not obj(s, i) or built(r) or is_open(p) or "مفعول به" in lo(r) or "مجرور" in r.L or r.v == "jarr" and not t(AAT, r.w):
+        if not obj(s, i) or built(r) or is_open(p) or "مفعول به" in lo(r) or t("مجرور|نائب عن الظرف", r.L) or r.v == "jarr" and not t(AAT, r.w):
             return None
         if (p and p.verb and not p.stop and not p.enc and "للمجهول" in p.L and t("(?:التاء|و«?نا»?|الواو) ضمير", p.L) and doubled(p) and not m
                 and (r.v == "nasb" or r.guess and (r.al or r.enc)) and not r.act and not cognate(r, p)):      # «أوتوا الكتاب»
@@ -461,12 +461,13 @@ class MafulMuqaddam(Qaida):
 
     def at(self, s, i):
         r, v, p = s[i], s[i + 1], s[i - 1]
-        if (not r.noun or r.fused or r.jarr or r.stop or r.v != "nasb" or not v or not v.verb or t("ناقص|للمجهول", v.L) or r.act or t(KAYF, r.b) or built(r) or t(MAWSUL, r.b)):
+        if (not r.noun or r.fused or r.jarr or r.stop or r.v != "nasb" or not v or not v.verb or t("ناقص|للمجهول", v.L) or r.act or t(KAYF, r.b) or built(r) or t(MAWSUL, r.b) or "استفهام" in r.L):
             return None
         if p and not p.stop and (p.verb and "ناقص" in p.L and wears(p) or t("^[وف]?لكن$", p.b)) and r.enc and v.tr and not v.enc and wears(v):      # «كَانُوا أَنْفُسَهُمْ يَظْلِمُونَ»
             return self.say("mafulPlain", i + 1)
         if (r.guess or not empty(r) or t(_n().ZARF, re.sub("^ال", "", re.sub("^[وف]", "", r.b))) and not t("^[وف]?كلا$", r.b) or is_open(p)
-                or not (i == 0 or p.stop or r.joined or t("^(?:اما|بل)$", p.b)) or not wears(v) and not (v.tr and "فاعله «" not in v.L)):
+                or not (i == 0 or p.stop or r.joined or t("^(?:اما|بل)$", p.b)) or not wears(v) and not (v.tr and "فاعله «" not in v.L)
+                or not v.tr and not v.enc and s[i + 2] and (s[i + 2].fused or s[i + 2].pron or letter(s[i + 2]))):      # «زَيْدًا مَرَرْتُ بِهَا»
             return None
         return self.say("ishtighal" if v.enc else "mafulPlain", i + 1)
 
@@ -531,7 +532,7 @@ class ManIstifham(Qaida):
                 return "verb"
             open_ = (first or ask or r.joined) and n.pron and not n.stop and t("^ل(?:ي|ك|كم|نا|ه|ها|هم)$", n.b)
             return "jarr" if open_ and g and (g.verb or t("^(?:لا|الا|ان|كيف)$", g.b) or g.noun and g.v == "nasb") else ""
-        if not r.noun or r.v != "raf" or not t("^[وفا]?اي(?:هم|كم|نا|هما|كما)?$", r.b):
+        if not r.noun or r.v != "raf" or "موصول" in r.L or not t("^[وفا]?اي(?:هم|كم|نا|هما|كما)?$", r.b):
             return ""
         x, after = (n, s[i + 2]) if r.enc else (g, s[i + 3])
         if not x or (r if r.enc else n).stop:
