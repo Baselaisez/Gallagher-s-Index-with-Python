@@ -3092,3 +3092,37 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **Housekeeping:** the seven merged worktrees of v492 removed (branches stay). 4.7 GB of disk free.
 
 **The owner:** no message since 12:26 UTC. Waiting on him as before: the look, the lessons' decisions, `edu2_sonuc.zip`, a speaker, a hoca.
+
+## 2026-12-26 00:24 UTC — v492 green; the owner answers as the hoca; v493 near its end; v494 (stories, Ustadh) being made
+
+**Correction:** the entry titled 22:35 was written and pushed at 22:22 UTC; the time in its title was a guess.
+
+**Landed:** v492 (`4374366a`): GitHub's whole run 51856600934 ended green at about 22:36. The owner has the deploy steps; whether he has deployed is not known. No code has been pushed since.
+
+**The owner said:**
+- 22:28 «Ok, go on and tell me when v492 is green. Also brainstorm for improvements and imply. For model training and LLM, neural network for our educational technology of ustadh / Second is Abd al-Fattah Abu Ghuddas Safahat min sabr al-ulama and ar-rasul al-muallim has to be included as stories. Copyright is ok»; about 22:32 «Kıymetü'z-Zemen is ok», with links to the first two books.
+- about 22:38 «Send me the sentences hoca needs to read. I am the hoca». So the owner himself is the hoca.
+- 23:35 to 23:45, as the hoca, on ten «Neden» sentences: he asked for siyāq and sibāq first, then judged **ten of ten right**, with additions: «Eşkuruke is both magul al-qawl and i'rab mahki …», «It is emir and maqul al-qawl», and two readings for «مَعَ» in «مَعَ السَّاجِدِينَ» (hanging on the verb, or on a dropped ḥāl).
+- 23:53 «You can stop after all thoose tasks are done.» So: the running tasks are finished, no new round is started.
+- Colab: his third cell stopped because the first had not run in that session; then cell 4 said HAZIR (about 1,109 tokens a second, 36,583 rows = 18 % of ours, end expected 05:07 Istanbul time). Result file awaited.
+
+**Decided:** of Abū Ghudda's three books only the received reports are taken, from their classical sources; his own prose is not copied and the book files are not put into this repository. What the hoca has not answered is not entered as read.
+
+**Found wrong in v492 (live if he has deployed it), mended for v493:** the «Neden» cut 13 words at their own first letter («لَوْنُكَ» = «لَ» + «وْنُكَ», also «كَلْبَكَ», «تَوْبَتَكُمْ», «لَيْلَتَكَ»), because «وَالْكَافُ ضَمِيرٌ» in the line was read as the kāf of jarr; and once a far «قَالَ» was named as governor of «جِدًّا». Counted over 112,581 words. Commit `e671ebfe` (local, not pushed), with a new check.
+The collectors of the reading page report further faults of ours, NOT yet mended: 327 words where the whole word is called «cer harfi»; 38 demonstratives with the dagger alif called only «mebnî»; 47 built words told «no place» though the line gives one; 6 called khabar of a kāna that is not there; and smaller ones.
+
+**Running (worktrees /home/user/q-<tag>, scratch <tag>/), nothing merged or pushed:**
+- v493 second wave, all four in the hands of the second engineer:
+  - krt493 `b8dcd3ac`: 55,476 early cards compared, 86 shorter, none holding another story's text; 75 checks green; now a first tap after closing the card that does not register.
+  - ems493 `7c19ff37`: notes and checks in; hosted build and launch test queued.
+  - kit493 `853c31ce`: page 3's speaker and two notes mended.
+  - ses493 `52938ee0`: door CPU 153/148 ms new and 172/185 used, against 181/177 and 249 in v490, 176/173 and 253/273 in v492. No voice exists yet; the shipped page shows no button.
+- v494 stories: saf494 `40ec142c` (11 texts: the patience of the scholars), mua494 `9c783947` (10: the Prophet as teacher), zem494 `9f003471` (9: the worth of time); written, refitted, being checked.
+- v494 Ustadh: three views and a hostile judge are done; briefs cev494, cum494, sec494, sin494 lie in v494/; not built.
+- kav494 (in q-fst491): the hoca's additions, maqūl al-qawl on the heads of quoted sentences (about 2,270 colons after a verb of saying found), the second reading of «مَعَ», the ledger of what he has judged; building.
+
+**The reading page** for the hoca is made: 294 questions, 51 of them first, with the sentence before and after for 216; private to him. Compared by machine with the closed sets (ids only): exam 0, owner's test rows 0; one item touched a closed set and was taken out. Not tried on a real phone. No answers there yet.
+
+**Housekeeping:** 2.7 GB of disk free.
+
+**Waiting on people:** his answers on the page; `edu2_sonuc.zip`; the look; the lessons' decisions; a speaker.
