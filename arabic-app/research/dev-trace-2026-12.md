@@ -3306,3 +3306,20 @@ An earlier pairing the same evening: 79 against 80 ms, ×1.05. The other three f
 **Owner:** no new message since the last entry. His words in force: «You can stop after all thoose tasks are done.» No new round is started.
 
 **Waiting on the owner:** whether v494 goes to GitHub with this one check red here; the deploy of v493 (green) or v494; the 336 open questions; his 1000 sentences.
+## 2026-12-26 22:52 UTC — v494 still held back: v362's jump red three more times, on the restarted machine
+
+State: dev branch 6a417a53 (v493's code + trace). v494 is local, tmp/v494 at cf3442ce, clean, /home/user/q-m494. No agent is running.
+
+The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was repeated on it, paired with v493's own page (b9b72add), 11 pairs each:
+
+| UTC (end) | v494 jump | v493 jump | paired ratio (limit 1.5) | ceiling |
+|---|---|---|---|---|
+| 22:39 | 70 ms | 69 ms | ×1.03 | 65 ms, FAIL |
+| 22:46 | 71 ms | 70 ms | ×1.06 | 65 ms, FAIL |
+| 22:52 | 68 ms | 67 ms | ×0.99 | 65 ms, FAIL |
+
+- Three tries before these (22:24–22:32) were cut by a 170 s limit I had set too short (a run needs 6 to 7 minutes). They gave no figure and count for nothing.
+- With the five of the last entry: eight finished repeats, eight red on the ceiling, v493's page over it in all eight as well. A restart did not bring the figure back. Why the machine gives 67–74 ms now for v493's page, where it gave 59–64 earlier today, is not known.
+- No more repeats are planned: repeating until one passes would not be a proof. The ways on are the owner's word to push with this check red here, or real work on the jump (style and layout).
+
+**Reading page:** 67 of 403 answered, none new. **Owner:** no message since the last entry; the question whether to push v494 was put to him at about 20:30 UTC and is open.
