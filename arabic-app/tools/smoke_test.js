@@ -17087,7 +17087,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         amr: (SentenceAnalyzer.analyze('ضَرَبَ زَيْدٌ عَمْرًا')[2].gloss || {}).en || '', S: null };
     });
     const bad = [], has = (k, re) => { if (!re.test(r[k] || '')) bad.push(k + ': ' + r[k]); }, no = (k, re) => { if (re.test(r[k] || '')) bad.push(k + ' (must not): ' + r[k]); };
-    has('ahmad', /جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ/); has('abika', /جَرِّهِ الْيَاءُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ/);
+    has('ahmad', /جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ/); /* (v494) the hoca's word: six nouns, esmâ-i sitte */ has('abika', /جَرِّهِ الْيَاءُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ/);
     has('dual', /مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْأَلِفُ لِأَنَّهُ مُثَنًّى/); has('dualM', /رَفْعِهِ الْأَلِفُ/); has('qadi', /مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ/);
     has('laysa', /اسْمُ لَيْسَ/); has('laysaK', /خَبَرُ لَيْسَ/); has('asbaha', /^فِعْلٌ مَاضٍ نَاقِصٌ، مَبْنِيٌّ عَلَى الْفَتْحِ/); no('asbaha', /مَنْصُوبٌ/); has('asbahaK', /خَبَرُ أَصْبَحَ/); has('mazal', /اسْمُ مَا زَالَ/);
     has('laalla', /اسْمُ لَعَلَّ/); has('layta', /حَرْفُ تَمَنٍّ وَنَصْبٍ/); has('laytaI', /اسْمُ لَيْتَ/); has('kaanna', /خَبَرُ كَأَنَّ/); has('kana', /اسْمُ كَانَ/); has('inna', /اسْمُ إِنَّ/);
@@ -17208,7 +17208,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     /* (v494-ZEM, 2026-12-25) 3481/1325/1 → 3504/1348/1; with the nine texts on the worth of time (research/stories494-zem.json) taken out of the page's own list, its kept audit cleared first, it audits 3481/1325/1, unit for unit: they add 23 clauses, 23 reported lines and NO violation */
     /* (v493 merge) the three v494 series together: 3557/1365/1 = 3481+53+23 / 1325+17+23 / 1; hadith-muallim-* are not audited */
     /* (v493 gate, 26 December) counted apart: the 276 older stories 3483/1325/1 (v492: 3481/1325/1; two more agree in lines the hoca completed), sabr-* 53/17/0, zaman-* 23/23/0, hadith-muallim-* 10/6/0 (they ARE audited) */
-    if (r.audit !== '3569/1371/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v494, 26 December) 3569/1371/1 → 3569/1372/1: counted story by story on both pages, 291 of the 292 read alike; al-Kāfiya alone 59/114/0 → 59/115/0, in the lines the hoca gave back to the matn; NO violation more */
+    if (r.audit !== '3569/1372/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -23307,9 +23308,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     /* the arbiter on the Kāfiya's first 120 sentences: the analyzer alone 92 of 195, overruled where the model is sure 175 (measured 2026-12-02); held out by story over the shelf 54.15 → 88.96 % */
     /* (v368 merge, 2026-12-03) floors re-measured on the merged tree: the arbiter 176 of 195 (175 on the branch; the analyzer alone 92), learner mode Talkhīṣ full 386 (385) — the others as the branch measured them */
     if (r.arb.weights < 60 || r.arb.n < 195 || r.arb.mod < 176 || r.arb.mod < r.arb.eng + 60) throw new Error('the noun-or-verb arbiter (Kāfiya, first 120 sentences: 92 → 175 of 195 at v368): ' + J(r.arb));
-    if (r.arbAll[0] < 1100 || r.arbAll[1] < 1045) throw new Error('noun or verb over the whole Kāfiya passage (1,048 of 1,106 at v489): ' + J(r.arbAll));
+    /* (v494, 26 December) 1,055 of 1,106 (v493) → 1,035 of 1,092: 14 of the 120 sentences were given back to the matn's own wording by the hoca (14 content words fewer, terse lines without «وَالْقِسْمُ …»);
+       the 106 whose text did not move answer word for word as before. The floors are the measured figures. */
+    if (r.arbAll[0] < 1092 || r.arbAll[1] < 1035) throw new Error('noun or verb over the whole Kāfiya passage (1,035 of 1,092 at v494): ' + J(r.arbAll));
     /* learner mode (no author hints), measured 2026-12-02 — before this wave: jumal 204 / 216 full, 210 / 213 endings; the Kāfiya's first 60 sentences and the Talkhīṣ's are new pins */
-    const L = r.learner, FLOOR = { jumalF: 208, jumalE: 210, kafF: 518, kafE: 627, talF: 386, talE: 469 };
+    /* (v494, 26 December) kafE 628 of 679 (v493) → 621 of 669: 12 of the 60 sentences were given back to the matn's own wording by the hoca, ten words fewer; the other 48 answer word for word as before, and the share rose, 92.5 → 92.8 % (full marks 90.2 → 90.8) */
+    const L = r.learner, FLOOR = { jumalF: 208, jumalE: 210, kafF: 518, kafE: 621, talF: 386, talE: 469 };
     const low = Object.entries(FLOOR).filter(([k, v]) => L[k][0] < v); if (low.length) throw new Error('learner-mode words right fell below the v368 measurement: ' + J(low.map(([k, v]) => [k, L[k], v])));
     if (!r.cv.shipped || !r.cv.same || r.cv.ms > 50 || r.cv.folds < 117) throw new Error('the held-out score rides with the model (read, not refitted: 0 ms against 14.7 s for 117 folds; node tools/gen_irab_model.js writes it, --check re-validates): ' + J(r.cv));
     if (r.fig.tibaq[0] !== 'tibaq' || !r.fig.tibaq[1] || r.fig.plain[0] !== '' || r.fig.plain[1] || !(r.fig.base >= 0) || !r.fig.gateEn || !r.fig.gateTr) throw new Error('the figure shortlist is gated (a kind met in ≥ 5 framed sentences and given ≥ 0.5; nothing otherwise) and says so in both languages: ' + J(r.fig));
