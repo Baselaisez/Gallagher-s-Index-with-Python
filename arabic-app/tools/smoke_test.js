@@ -22191,7 +22191,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'kitab-al-wudu': [[2, 8, 64, 4], [['وغسل', 'غسل'], ['إدخالها', 'إدخالهما']], []], 'kitab-al-tayammum': [[3, 12, 104, 4], [], []], 'kitab-al-salat-al-mawaqit': [[3, 15, 159, 4], [['لت', 'لم'], ['تتطلع', 'تطلع'], ['فربت', 'غربت'], ['ف', 'في']], []],
       'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []],
       // stage three: the authority texts with their reasons — al-Marghīnānī's al-Hidāya, al-Mawṣilī's al-Ikhtiyār (matn: al-Mukhtār)
-      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 5, 112, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
+      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 6, 121, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
       'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']],
       // stage four: the bare matn al-Mukhtār, first authority texts for a student; the author's signs of who differs, «(ف)» …, stand in the source file and are told in the about note
       'fiqh-mukhtar-al-tarawih': [[2, 18, 111, 3], [], ['الْعِشَاءَ']], 'fiqh-mukhtar-al-sawm': [[2, 10, 71, 3], [], []], 'fiqh-mukhtar-al-akl': [[2, 8, 82, 4], [], []],
