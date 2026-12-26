@@ -8904,6 +8904,7 @@ let narrationTimer = null;
 function stopNarration(){
   if (narrationTimer) { clearTimeout(narrationTimer); narrationTimer = null; }
   if (!narration.paused) narration.pause();
+  if (Ses493.off) Ses493.off();   // (v493-SES) another voice begins: the teacher's recording, or the learner's own, stops
 }
 // Plays [a, b] ms of src, then onDone. The stop is belt-and-braces: a timer
 // scaled by the playback rate, plus a timeupdate guard for when the tab was
@@ -54316,7 +54317,7 @@ const Warm341 = {
     () => this.keep341(() => DabtEngine.vowel("ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ", "endings")),
     () => JinasEngine.readText("سَلَامٌ عَلَى قَوْمٍ سَالِمِينَ"),
     () => FahmEngine.index(),   /* (v343-S) its glossary index on its own task, before its first reading */
-    () => this.keep341(() => { FahmEngine._warm493 = true; try { FahmEngine.analyze("كَانَ الرَّجُلُ تَاجِرًا", "en"); } finally { FahmEngine._warm493 = false; } })]; },
+    () => this.keep341(() => { FahmEngine._warm493 = true; try { FahmEngine.analyze("كَانَ الرَّجُلُ تَاجِرًا", "en"); } finally { FahmEngine._warm493 = false; if (FahmEngine._memo144) FahmEngine._memo144.delete("en|كَانَ الرَّجُلُ تَاجِرًا"); /* it saw one story only: whoever types this very sentence gets the whole shelf */ } })]; },
   /* (v343-S) THE ROOT LAB'S ANSWER FIRST. RootFinder.lab reads the parsed bodies, the bare index and the shelf's lemma counts and
      nothing else of the warm-up (measured: the taggers, the ledger and the noun index stay unbuilt after a cold answer), so its
      first answer waits for those three; the taggers, the ledger and the rest follow (Early343, Quiet). The same answer. */
@@ -56307,8 +56308,8 @@ const Ses493 = {
   // in a story: the round button in the place of the sentence's own (which speaks with the phone's voice), and the whole story read aloud plays the recordings too
   sen(sen, tools, play){ const h = this.c && this.btn(sentenceText(sen).text); if (!h) return; play.style.display = "none"; tools.insertAdjacentHTML("beforeend", h); },
   aud(){ if (this.c) CHAPTERS.forEach(ch => ch.sentences.forEach(s => { const r = !SEN_AUDIO.has(s.id) && this.of(sentenceText(s).text); if (r) SEN_AUDIO.set(s.id, { src: this.url(r), span: [0, r[1]] }); })); },
-  bind(){ if (this._b) return; this._b = true; const st = document.createElement("style"); st.textContent = `.hoca493{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--panel);color:var(--accent)}.hoca493 svg{width:20px;height:20px}.hoca493.on{background:var(--accent);color:var(--accent-ink)}
-.ben493{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:var(--s2) auto 0;padding:0;max-width:34rem;font-family:var(--ui-font)}.sent-tools+.ben493{justify-content:flex-start;margin-inline:0;padding-bottom:6px}.ben493 .btn{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px}.ben493 .btn svg{width:18px;height:18px}.ben493 p{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-soft);text-align:center}.sent-tools+.ben493 p{text-align:start}.dr-tab .hoca493{margin:2px auto 2px 0;width:44px;height:44px}.h493{grid-auto-flow:column;justify-content:center;gap:10px;font-size:var(--t-sm);color:var(--ink-soft)}`;
+  bind(){ if (this._b) return; this._b = true; try { localStorage.setItem("qissa-hoca493", "1"); } catch (e) {} const st = document.createElement("style"); st.textContent = `.hoca493{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--panel);color:var(--accent)}.hoca493 svg{width:20px;height:20px}.hoca493.on{background:var(--accent);color:var(--accent-ink)}
+.ben493{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:var(--s2) auto 0;padding:0;max-width:34rem;font-family:var(--ui-font)}.sent-tools+.ben493{justify-content:flex-start;margin-inline:0;padding-bottom:6px}.ben493 .btn{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px}.ben493 .btn svg{width:18px;height:18px}.ben493 p{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-soft);text-align:center}.sent-tools+.ben493 p{text-align:start}.dr-tab+.ben493{scroll-margin-bottom:7rem}.dr-tab .hoca493{margin:2px auto 2px 0;width:44px;height:44px}.h493{grid-auto-flow:column;justify-content:center;gap:10px;font-size:var(--t-sm);color:var(--ink-soft)}`;
     document.head.appendChild(st); document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hoca]"); if (b) Late374.need(() => Hoca493.tap(b)); }); },
 };
 /* ==== v493-SES END (core) ==== */
@@ -61927,7 +61928,8 @@ const Front491 = {
   put(list){ const had = this.v493, key = state.uiLang + (state.myLevel || 0); this.v493 = null; let v = null;
     if (had && had.key === key && list !== CATALOG && this.pick(list).map(st => st.id).join() === had.ids) { this.days = this.pick(list); storyEl.appendChild(v = had.v); }
     else { storyEl.insertAdjacentHTML("beforeend", this.html(list)); v = document.getElementById("vit491"); if (v && list === CATALOG) this.v493 = { v, key, ids: this.days.map(st => st.id).join() }; }
-    if (!v) return; Pic491.watch(v); this.line(v.querySelector(".sl491")); },
+    if (!v) return; if (had && had.v === v) { const b0 = v.querySelector(".vt491"); if (b0 && !b0.classList.contains("on")) this.ends(v.querySelector(".vr491")); }   // he had turned the window to another day: taken out and put back it stands at the first day again, and its buttons say so
+    Pic491.watch(v); this.line(v.querySelector(".sl491")); },
   // the line: the story's own first short sentence, whole and as written; it comes with the story's body, its place is kept until then
   line(sl){ if (!sl || sl.dataset.done) return; const id = sl.dataset.id; let st = null; try { st = STORIES.find(s => s.id === id); } catch (e) {} if (!st) return;
     if (!BODY341.ready(id)) { if (!sl.dataset.asked) { sl.dataset.asked = "1"; BODY341.waiters.set("count:vit491:" + id, { id, once: true, fn: () => { const x = storyEl.querySelector(`.sl491[data-id="${CSS.escape(id)}"]`); if (x) { delete x.dataset.asked; this.line(x); } } }); BODY341.pump(); } return; }
@@ -65045,32 +65047,48 @@ const Ders491 = {
 Object.assign(L.en, { ses493Stop: "Stop", ses493Say: "Now you say it", ses493End: "I am done", ses493T: "The teacher", ses493You: "You", ses493Del: "Delete my recording", ses493Keep: "Your recording stays on this phone. Nobody hears it, no mark is given.", ses493NoMic: "The microphone did not open. You can go on listening without it.", ses493Off: "The recording cannot be reached now. Hear it once while online; after that it plays offline too.", ses493By: "Read by {n}" });
 Object.assign(L.tr, { ses493Stop: "Durdur", ses493Say: "Şimdi sen söyle", ses493End: "Bitirdim", ses493T: "Hoca", ses493You: "Sen", ses493Del: "Kaydımı sil", ses493Keep: "Kaydın bu telefonda kalır. Kimse duymaz, not verilmez.", ses493NoMic: "Mikrofon açılmadı. Onsuz da dinlemeye devam edebilirsin.", ses493Off: "Kayda şu an ulaşılamıyor. İnternet varken bir kere dinle; sonra internetsiz de çalar.", ses493By: "Okuyan: {n}" });
 const Hoca493 = {
-  a: null, now: "", mr: null, urls: {}, HOLD: 20000,
+  a: null, now: "", mr: null, ask: false, left: false, n: 0, urls: {}, HOLD: 20000,
   can(){ return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); },
   quiet(){ try { if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); } Voice347.stop(); } catch (e) {} },
-  stop(){ if (this.a) { this.a.onended = null; this.a.pause(); } this.now = ""; this.paint(); },
+  stop(){ this.n++; if (this.a) { this.a.onended = null; this.a.pause(); } this.now = ""; this.paint(); },
   paint(){ const U = ui(); document.querySelectorAll("[data-hoca]").forEach(b => { const on = this.now === "h" + b.dataset.hoca; if (b.classList.contains("on") === on) return; b.classList.toggle("on", on); const w = on ? U.ses493Stop : U.ses493Hear; b.setAttribute("aria-label", w); b.title = w; b.innerHTML = IconSet.svg(on ? "pause" : "play", true); }); },
-  // kept offline after the first listen, in the recordings' own cache; asked for only by a tap
+  end(){ if (this.mr && this.mr.state !== "inactive") this.mr.stop(); },
+  // the place was left (another page, the next step, a closed sheet; for the microphone also a locked phone): sound and microphone end
+  gone(b){ const s = b.closest(".sheet"); return !b.isConnected || !!s && !s.classList.contains("show"); },
+  watch(b){ Ses493.off = () => { if (this.now) this.stop(); this.end(); }; clearInterval(this.w); this.w = setInterval(() => { if (!this.now && !this.mr) return clearInterval(this.w); if (!this.gone(b) && !(this.mr && document.hidden)) return; if (this.mr) { this.left = true; this.end(); } this.stop(); }, 250); },
+  // kept offline after the first listen, in the recordings' own cache; asked for only by a tap. A phone that gives no store plays it all the same
   async src(k){ if (this.urls[k]) return this.urls[k]; const u = Ses493.url(Ses493.c[k]); if (!window.caches || !/^https?:$/.test(location.protocol)) return u;
-    const c = await caches.open("qissa-narration"); let r = await c.match(u); if (!r) { r = await fetch(u); if (!r.ok) throw new Error(r.status); await c.put(u, r.clone()); } return (this.urls[k] = URL.createObjectURL(await r.blob())); },
-  play(id, src){ this.quiet(); const a = this.a || (this.a = new Audio()); a.pause(); a.src = src; this.now = id; this.paint(); return new Promise((ok, no) => { a.onended = () => { this.now = ""; this.paint(); ok(); }; a.onerror = no; const p = a.play(); if (p) p.catch(e => e.name === "AbortError" ? 0 : no(e)); }); },
-  async tap(b){ const k = b.dataset.hoca; if (this.mr) return; const sec = b.closest(".sentence"), f = sec && SENTENCE_FLAT.find(x => x.sec === sec); if (f) markRead(f.sen, f.ch); if (this.now === "h" + k) return this.stop(); this.box(b, k); const t = await Studio347.get("takes", "hoca/" + k); if (t) this.draw(b, k, t);   // what he said before is there at once
-    try { await this.play("h" + k, await this.src(k)); } catch (e) { this.stop(); return this.draw(b, k, t, ui().ses493Off); } if (b.isConnected && !this.mr) this.draw(b, k, await Studio347.get("takes", "hoca/" + k), ""); },
+    let c = null, r = null; try { c = await caches.open("qissa-narration"); r = await c.match(u); } catch (e) {} if (!r) { r = await fetch(u); if (!r.ok) throw new Error(r.status); try { await c.put(u, r.clone()); } catch (e) {} } return (this.urls[k] = URL.createObjectURL(await r.blob())); },
+  // an iPhone lets a sound begin only inside the tap: the player is woken there with a silent moment, and the recording may then come a second later
+  wake(k){ const a = this.a || (this.a = new Audio()); if (this.urls[k]) return; try { a.src = this.hush || (this.hush = URL.createObjectURL(new Blob([Studio347.wav(new Float32Array(480), 24000)], { type: "audio/wav" }))); const p = a.play(); if (p) p.catch(() => 0); } catch (e) {} },
+  play(id, src, b){ if (this.now) this.stop(); this.quiet(); const a = this.a || (this.a = new Audio()); a.pause(); a.src = src; this.now = id; this.paint(); this.watch(b); return new Promise((ok, no) => { a.onended = () => { this.now = ""; this.paint(); ok(); }; a.onerror = no; const p = a.play(); if (p) p.catch(e => e.name === "AbortError" ? 0 : no(e)); }); },
+  // n: what is asked for last holds; a recording that comes in late, after another tap or while he speaks himself, stays silent
+  async hear(k, b){ this.quiet(); this.stop(); this.wake(k); const n = this.n; try { const u = await this.src(k); if (n !== this.n || this.gone(b)) return false; await this.play("h" + k, u, b); return n === this.n; } catch (e) { if (n !== this.n || this.gone(b)) return false; throw e; } },
+  async tap(b){ const k = b.dataset.hoca; if (this.mr || this.ask) return; const sec = b.closest(".sentence"), f = sec && SENTENCE_FLAT.find(x => x.sec === sec); if (f) markRead(f.sen, f.ch); if (this.now === "h" + k) return this.stop(); this.box(b, k);
+    const old = Studio347.get("takes", "hoca/" + k).then(t => { if (t && !this.mr && !this.ask) this.draw(b, k, t); return t; });   // what he said before is there at once
+    let ok = false; try { ok = await this.hear(k, b); } catch (e) { this.stop(); return this.draw(b, k, await old, e.name === "NotAllowedError" ? "" : ui().ses493Off); } if (ok && !this.mr && !this.ask) this.draw(b, k, await Studio347.get("takes", "hoca/" + k), ""); },
   box(b, k){ const at = b.closest(".sent-tools, .h493, .dr-tab") || b, n = at.nextElementSibling; if (n && n.classList.contains("ben493")) { if (n.dataset.k !== k) { n.dataset.k = k; n.innerHTML = ""; } return n; } at.insertAdjacentHTML("afterend", `<div class="ben493" data-k="${k}"></div>`); return at.nextElementSibling; },
   draw(b, k, take, msg){ if (!b.isConnected) return; const box = this.box(b, k), U = ui(), E = escapeAttr, by = Ses493.by ? `<p>${E(U.ses493By.replace("{n}", Ses493.by))}</p>` : "", B = (id, w, ic, cls) => `<button type="button" class="btn${cls || ""}" data-b="${id}">${ic ? IconSet.svg(ic, true) : ""}${E(w)}</button>`;
     box.innerHTML = (this.mr ? B("end", U.ses493End, "check", " primary") : take ? B("t", U.ses493T, "play") + B("you", U.ses493You, "play") + B("del", U.ses493Del) : this.can() && !msg ? B("say", U.ses493Say) : "") + (msg ? `<p role="status">${E(msg)}</p>` : this.mr || take || this.can() ? `<p>${E(U.ses493Keep)}</p>` : "") + by;
     const on = (id, f) => { const x = box.querySelector(`[data-b="${id}"]`); if (x) x.addEventListener("click", f); }, go = id => { const x = box.querySelector(`[data-b="${id}"]`); if (x) x.focus({ preventScroll: true }); };
-    on("say", () => this.rec(b, k).then(() => go("end"))); on("end", () => { if (this.mr) this.mr.stop(); });
-    on("t", async () => { try { await this.play("h" + k, await this.src(k)); } catch (e) { this.stop(); } });
-    on("you", () => { if (this.mine) URL.revokeObjectURL(this.mine); this.mine = URL.createObjectURL(take.blob); this.play("me", this.mine).catch(() => this.stop()); });
+    if (b.closest(".dr-tab")) box.scrollIntoView({ block: "nearest" });   // under a table the row stands below the fold, behind the lesson's foot
+    on("say", () => this.rec(b, k).then(() => go("end"))); on("end", () => this.end());
+    on("t", () => this.hear(k, b).catch(() => this.stop()));
+    on("you", () => { this.stop(); if (this.mine) URL.revokeObjectURL(this.mine); this.mine = URL.createObjectURL(take.blob); this.play("me", this.mine, b).catch(() => this.stop()); });
     on("del", async () => { this.stop(); await this.drop(k); this.draw(b, k, null); go("say"); }); },
   async drop(k){ const key = "hoca/" + k, d = await Studio347.db(); if (!d) { Studio347.mem.delete("takes:" + key); return; } await new Promise(r => { const t = d.transaction("takes", "readwrite"); t.objectStore("takes").delete(key); t.oncomplete = t.onerror = r; }); },
-  async rec(b, k){ this.stop(); this.quiet(); let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); } catch (e) { return this.draw(b, k, null, ui().ses493NoMic); }
-    const mime = Studio347.mime(), parts = [], mr = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 48000 }, mime ? { mimeType: mime } : {})), cut = setTimeout(() => { if (mr.state !== "inactive") mr.stop(); }, this.HOLD), gone = setInterval(() => { if (!b.isConnected && mr.state !== "inactive") mr.stop(); }, 500);   // the page was left: the microphone closes
-    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
-    mr.onstop = async () => { clearTimeout(cut); clearInterval(gone); st.getTracks().forEach(t => t.stop()); this.mr = null; if (!b.isConnected) return; const take = parts.length ? { blob: new Blob(parts, { type: mr.mimeType || mime || "audio/webm" }), at: Date.now() } : null; if (take) await Studio347.put("takes", "hoca/" + k, take); this.draw(b, k, take);
-      const y = this.box(b, k).querySelector('[data-b="t"]'); if (y) y.focus({ preventScroll: true }); };
-    mr.start(); this.mr = mr; this.draw(b, k, null); },
+  // one tap, one microphone: a second tap while the phone still asks for his leave opens nothing
+  async rec(b, k){ if (this.mr || this.ask) return; this.ask = true; this.quiet(); this.stop(); let st = null, mr = null; const free = () => { if (st) st.getTracks().forEach(t => t.stop()); }, parts = [], mime = Studio347.mime();
+    try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); if (this.gone(b)) return free(); mr = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 48000 }, mime ? { mimeType: mime } : {}));
+      const cut = setTimeout(() => { if (mr.state !== "inactive") mr.stop(); }, this.HOLD); mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+      mr.onstop = async () => { clearTimeout(cut); free(); this.mr = null; const left = this.left; this.left = false; const take = parts.length && !left ? { blob: new Blob(parts, { type: mr.mimeType || mime || "audio/webm" }), at: Date.now() } : null; if (take && b.isConnected) await Studio347.put("takes", "hoca/" + k, take); this.draw(b, k, take);
+        const y = take && b.isConnected && this.box(b, k).querySelector('[data-b="t"]'); if (y) y.focus({ preventScroll: true }); };
+      this.quiet(); mr.start(); } catch (e) { free(); return this.draw(b, k, null, ui().ses493NoMic); } finally { this.ask = false; }
+    this.mr = mr; this.watch(b); this.draw(b, k, null); },
+  // a recording that was withdrawn or replaced does not stay on this phone, nor a take of his own that no button shows any more
+  async sweep(){ try { if (!localStorage.getItem("qissa-hoca493")) return; const C = Ses493.c || {}, ok = new Set(Object.values(C).map(r => r[0])); if (window.caches && /^https?:$/.test(location.protocol)) { const c = await caches.open("qissa-narration"); for (const q of await c.keys()) { const m = /\/narration\/hoca\/([^/?]+)$/.exec(q.url); if (m && !ok.has(m[1])) await c.delete(q); } }
+    const d = await Studio347.db(); if (d) { const ks = await new Promise((r, x) => { const q = d.transaction("takes").objectStore("takes").getAllKeys(); q.onsuccess = () => r(q.result); q.onerror = x; }); for (const k of ks) if (String(k).startsWith("hoca/") && !C[String(k).slice(5)]) await this.drop(String(k).slice(5)); } if (!Ses493.c) localStorage.removeItem("qissa-hoca493"); } catch (e) {} },
+  _sw: setTimeout(() => Hoca493.sweep(), 4000),
 };
 /* ==== v493-SES END ==== */
 /* ==== v492-ILK BEGIN · letter tiles, questions made from verbs, what was answered rightly (CLAUDE.md «v492-ILK»; content/lessons491.json → more)

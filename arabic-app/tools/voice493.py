@@ -255,7 +255,7 @@ def cmd_import(folder, work, min_gap):
         if order.index(b) < order.index(a): bad.append(f"{p.name}: sayfada {b} numara {a} numaradan önce geliyor"); continue
         ns = order[order.index(a): order.index(b) + 1]
         try: s = NI.decode(p)
-        except ValueError as e: bad.append(str(e)); continue
+        except ValueError: bad.append(f"{p.name}: dosya açılamadı (bozuk ya da yarım gelmiş); yeniden gönderilmeli"); continue
         if len(s) < RATE // 5: bad.append(f"{p.name}: içinde ses yok"); continue
         lo, hi, gaps, info = NI.pauses(NI.envelope(s), min_gap)
         if "error" in info: bad.append(f"{p.name}: ses odanın gürültüsünden ayrılmıyor; daha yakından ve sessiz odada kaydedin"); continue
@@ -433,10 +433,10 @@ def cmd_selftest():
         T("a new text gets a new number, no old number moves", cmd_check() == 1 and cmd_sheet(None) == 0 and all({i["k"]: i["n"] for i in load()["items"]}[k] == n for k, n in n0.items()) and cmd_check() == 0)
         d = load(); o = today(d); new = max(i["n"] for i in d["items"]); i = o.index(new); a, b, gone = o[i - 1], o[i + 1], next(iter(set(by_no(d)) - set(o))); N = by_no(d); q = hush(800)
         for n in (a, new, b): q += tone(N[n]["t"], 150 + n % 90) + hush(1600)
-        (t / "in2").mkdir(); wav(t / f"in2/{a}-{b}.wav", q); wav(t / f"in2/{gone}.wav", hush(400) + tone("بَابٌ") + hush(400)); wav(t / "in2/50.wav", array.array("h")); wav(t / "in2/51.wav", array.array("h", bytes(RATE * 4))); (t / "in2/52.caf").write_bytes(b"caff")
+        (t / "in2").mkdir(); wav(t / f"in2/{a}-{b}.wav", q); wav(t / f"in2/{gone}.wav", hush(400) + tone("بَابٌ") + hush(400)); wav(t / "in2/50.wav", array.array("h")); wav(t / "in2/51.wav", array.array("h", bytes(RATE * 4))); (t / "in2/52.caf").write_bytes(b"caff"); (t / "in2/54.m4a").write_bytes(b"\0\0\0\x20ftypM4A ")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "64k", str(t / "in2/53.m4a")], input=(hush(500) + tone(N[53]["t"], hot=True) + hush(500)).tobytes(), check=True); cmd_import(t / "in2", t / "w2", 500); J = json.loads((t / "w2/import.json").read_text(encoding="utf-8")); no = " ".join(J["refused"])
         T("a long take follows today's sheet, where a new text stands in the middle with a high number", sorted(map(int, J["clips"])) == sorted((a, new, b, 53)) and J["clips"][str(new)]["t"] == N[new]["t"] and gone not in J["missing"] and f"{gone}.wav: bu metin" in no)
-        T("an empty file, silence and another kind of file are said", all(x in no for x in ("50.wav: içinde ses yok", "51.wav", "52.caf")))
+        T("an empty file, silence, a broken one and another kind of file are said", all(x in no for x in ("50.wav: içinde ses yok", "51.wav", "52.caf", "54.m4a: dosya açılamadı")))
         T("a clipped recording is known through a phone's m4a too, a clean one is not blamed", "çatlamış" in " ".join(J["clips"]["53"]["flags"]) and not J["clips"][str(new)]["flags"])
         S0 = (ROOT / "content/first_steps.json").read_text(encoding="utf-8"); bad = 0
         for v in ("لَا إِلَهَ إِلَّا اللَّهُ", "قَالَ اللَّهُ: اقْرَأْ", "﴿اقْرَأْ﴾"):
