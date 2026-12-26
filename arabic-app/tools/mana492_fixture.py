@@ -55,7 +55,7 @@ def main():
         else:
             count[low, "said"] += 1
             count[low, "said: " + r["kind"] + (" not" if r["neg"] else "") + (" passive" if r["f"]["v"] == "pas" else "")] += 1
-            key, n = (r["kind"], r["neg"], r["f"]["v"], mana492.GROUP[r["f"]["p"]]), 1
+            key, n = (r["kind"], r["neg"], r["f"]["v"], mana492.GROUP[r["f"]["p"]], bool(r.get("own")), bool(r.get("cant")), r["tr"] and "celâllen" in r["tr"], r["tr"] and "rahmet et" in r["tr"]), 1
         box[key].append((len(s["tokens"]), st, ch, s, i, e, r, n))
     if "--count" in sys.argv:
         for low in ("1-2", "3+"):
