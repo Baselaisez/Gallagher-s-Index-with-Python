@@ -46,6 +46,7 @@ _PLURAL_SPLIT = re.compile("[/،,]")
 _VERBAL = re.compile("masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl", re.I)
 _LETTER = re.compile("[ء-ي]")
 _LAST_VOWEL = re.compile("[\u064E-\u0650\u0652]\\Z")
+_PLACE493 = re.compile(r"(?:—|;|:) here\b")   # a gloss of one place («Yūsuf — here in «Abū Yūsuf», the judge») never stands before the word's own (v493)
 _VERBAL378 = re.compile("masdar|ism fa'il|ism maf'ul", re.I)
 _ENC = ("هما", "كما", "هم", "هن", "كم", "كن", "نا", "ها", "ه", "ك", "ي")
 _SHADDA = "\u0651"
@@ -244,7 +245,7 @@ class NounLexicon:
         for k, rec in self._recs:
             all_ = list(self._gloss[k].values())
             v = bool(_VERBAL378.search(js_str(all_[0][1].get("en") or "")))   # a gloss that calls the word a maṣdar where the oldest does not is no mere wording
-            rec.gloss = max((q for q in all_ if bool(_VERBAL378.search(js_str(q[1].get("en") or ""))) == v), key=lambda q: q[0])[1]
+            rec.gloss = max((q for q in all_ if bool(_VERBAL378.search(js_str(q[1].get("en") or ""))) == v), key=lambda q: (not _PLACE493.search(js_str(q[1].get("en") or "")), q[0]))[1]
 
     def order378(self) -> int:
         """The page's v378-FIX pass (``RootFinder.orderNouns378``): of the common nouns that share a key, the lemma — and of its senses, the

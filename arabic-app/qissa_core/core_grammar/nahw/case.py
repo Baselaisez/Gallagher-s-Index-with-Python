@@ -581,6 +581,8 @@ class NounEnding:
                 return Claim("nasb")
             if _t("[\u064b\u064e]$", w.replace("\u0651", "")):
                 return Claim("nasb")
+            if re.sub("[أإآ]", "ا", bare(w)) in ("ابا", "اخا", "حما"):   # (v493) يَا أَبَا مُحَمَّدٍ: annexed, manṣūb by the alif of the five nouns
+                return Claim("nasb")
             if r.enc and re.match("^(نا|ه|ها|هم|هما|هن|ك|كم|كما|كن|ي)$", str(r.enc)) and kind.startswith("noun"):
                 return Claim("nasb")
             if w.replace("\u0651", "").endswith("\u0650") and "\u064d" not in w:

@@ -25,7 +25,7 @@ from functools import cmp_to_key
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
-from .shelf_age import by_arrival
+from .shelf_age import by_arrival, told, vote
 
 #: the page's ``SJ_BAB1``: the bāb number → the ʿayn's vowel in the māḍī (v1) and in the muḍāriʿ (v2)
 BAB_VOWELS: Mapping[int, Tuple[str, str]] = {
@@ -146,16 +146,18 @@ class ShelfIndex:
     @classmethod
     def from_content(cls, content_dir: Path) -> "ShelfIndex":
         idx = cls()
-        seen: Dict[str, int] = {}
+        seen: Dict[str, float] = {}
         forms: Dict[str, str] = {}
         for pkg in cls.in_order_of_arrival(content_dir):
             mpath, gpath = pkg / "morphology.json", pkg / "glossary.json"
+            weight = vote(json.loads((pkg / "manifest.json").read_text(encoding="utf-8")))   # (v493) a later story hardly counts, as on the page
             if not mpath.is_file() or not gpath.is_file():
                 continue
             glossary = json.loads(gpath.read_text(encoding="utf-8")).get("entries", {})
             for lex, m in json.loads(mpath.read_text(encoding="utf-8")).get("verbs", {}).items():
-                seen[lex] = seen.get(lex, 0) + 1
-                if seen[lex] > 1:
+                known = lex in seen
+                seen[lex] = seen.get(lex, 0) + weight
+                if known:
                     continue
                 e = glossary.get(lex)
                 if not isinstance(e, dict) or not e.get("root"):
@@ -166,10 +168,10 @@ class ShelfIndex:
                     at = attested(m)
                     form = at.form if at else None
                 forms[lex] = str(form)
-        idx.order_senses(seen, forms)
+        idx.order_senses({lex: told(n) for lex, n in seen.items()}, forms)
         return idx
 
-    def order_senses(self, stories: Dict[str, int], forms: Dict[str, str]) -> None:
+    def order_senses(self, stories: Dict[str, float], forms: Dict[str, str]) -> None:
         """The twin of ``RootFinder.order378``: the senses of one verb (one lemma, root and form) stand by how many stories recite them,
         of equals the plain name before the one made from it (ada, ada-visit), the others in the shelf's order; every other entry keeps its place."""
         at: Dict[tuple, List[int]] = {}
@@ -182,9 +184,10 @@ class ShelfIndex:
 
 
     @staticmethod
-    def _sorted(vs: List[ShelfVerb], stories: Dict[str, int]) -> List[ShelfVerb]:
+    def _sorted(vs: List[ShelfVerb], stories: Dict[str, float]) -> List[ShelfVerb]:
         def cmp(p: ShelfVerb, q: ShelfVerb) -> int:
-            return stories[q.lex] - stories[p.lex] or (-1 if q.lex.startswith(p.lex + "-") else 1 if p.lex.startswith(q.lex + "-") else 0)
+            d = stories[q.lex] - stories[p.lex]
+            return (1 if d > 0 else -1) if d else (-1 if q.lex.startswith(p.lex + "-") else 1 if p.lex.startswith(q.lex + "-") else 0)
         return sorted(vs, key=cmp_to_key(cmp))
 
 
