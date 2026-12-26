@@ -844,9 +844,9 @@ def main():
         js("USTAD491", json.dumps({k: v for k, v in json.loads((ROOT / "content/ustad.json").read_text(encoding="utf-8")).items() if k not in ("note", "review")}, ensure_ascii=False, separators=(",", ":"))),
         js("HERE491", json.dumps({k: {x: v[x] for x in ("tr", "en", "at")} for k, v in gloss_here.table().items()}, ensure_ascii=False, separators=(",", ":"))),   # (v491-ANL)
         js("MANA492", (ROOT / "content/rules/mana492.json").read_text(encoding="utf-8").strip()),   # (v492-FIL)
-        js("HOCA494", json.dumps(hoca492.neden_page(), ensure_ascii=False, separators=(",", ":"))),   # (v494-KAV) the chains of «Neden» the hoca has judged
+        js("HOCA494", json.dumps({**hoca492.neden_page(), "irab": hoca492.cevap()["irab"]}, ensure_ascii=False, separators=(",", ":"))),   # (v494-KAV) the chains of «Neden» the hoca has judged
         js("NED494", json.dumps(neden494.page(), ensure_ascii=False, separators=(",", ":"))),   # (v494-HCV-N) singular or broken plural, and what governs a ẓarf: read word by word
-        js("PLAIN491", json.dumps([{"id": t["id"], "tr": t["tr"], "en": t["en"], "f_tr": t["forms_tr"], "f_en": t["forms_en"], "p_tr": t["plain_tr"], "p_en": t["plain_en"], "n": t["note"], **({"only": t["only"]} if "only" in t else {})}
+        js("PLAIN491", json.dumps([{"id": t["id"], "tr": t["tr"], "en": t["en"], "f_tr": t["forms_tr"], "f_en": t["forms_en"], "p_tr": t["plain_tr"], "p_en": t["plain_en"], "n": t["note"], **({"only": t["only"]} if "only" in t else {}), **({"read": 1} if t["id"] in hoca492.cevap()["terms"] else {})}
                                    for t in json.loads((ROOT / "content/i18n/plain_terms.json").read_text(encoding="utf-8"))["terms"]], ensure_ascii=False, separators=(",", ":"))),   # (v491-ANL)
         js("VOTES491", (ROOT / "content/rules/ustad_votes.json").read_text(encoding="utf-8").strip()),
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)

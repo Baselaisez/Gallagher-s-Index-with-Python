@@ -91,6 +91,31 @@ class Mana492(unittest.TestCase):
         self.assertEqual([], bad[:8])
         self.assertGreater(n, 19000)
 
+    def test_where_the_sentence_uses_the_verb_otherwise(self):
+        """(v494-HCV) «yok» only where the line says there is none; «ibadet» of God though «tap-» stands for the idols in the same line; and no «taşıdı» of a child borne or a man driven to something"""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+        import mana492_fixture
+        want = {("al-usul-al-munifa", "8", "s4", 8): "değil", ("al-usul-al-munifa", "8", "s4", 17): "değil", ("al-usul-al-munifa", "24", "s8", 24): "yok"}
+        got, bad, n, quiet = {}, [], 0, 0
+        for st, _, ch, s, i, t, e in mana492_fixture.shelf():
+            k = (st, ch, s["id"], i)
+            L = mana492.bare(e["lemma"]) if e else ""
+            if k not in want and L != "حمل":
+                continue
+            r = mana492.of(t, s, i, e)
+            say = (r or {}).get("tr") or ""
+            if k in want:
+                got[k] = say
+            if L == "حمل" and "ّ" not in e["lemma"]:
+                n += 1
+                tr = s["translation"]["tr"].lower()
+                if re.search(r"\b(?:hamile|sevk|sürükle|zorla)", tr) and not re.search("taşı|yükle|yüklü", tr):
+                    quiet += 1
+                    not re.search("taşı|yükle", say) or bad.append((k, say))
+        self.assertEqual(want, {k: got.get(k) for k in want})
+        self.assertEqual([], bad[:8])
+        self.assertTrue(n > 20 and quiet > 0, (n, quiet))
+
 
 if __name__ == "__main__":
     unittest.main()

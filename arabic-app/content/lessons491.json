@@ -1066,7 +1066,7 @@
        "k": "end",
        "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
        "ar": [{"p": "لَمْ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 0,
        "hint": {"tr": "Kelimenin sonuna bak: ses var mı?", "en": "Look at the end of the word: is there a vowel?"},
        "tell": {"tr": "Sükûn. لَمْ son harfi susturur.", "en": "A sukun. لَمْ silences the last letter."}
@@ -1160,7 +1160,7 @@
      "min": 4,
      "tale": {"st": "al-qird-wa-al-sunduq", "ch": 2, "from": "s1", "to": "s9"},
      "rule": {
-      "tr": "مَا يَفْتَحُ açmıyor. لَا يَفْتَحُ açmaz, açmayacak. İkisi son harfe dokunmaz: ötre kalır. لَنْ يَفْتَحَ asla açmayacak: لَنْ son harfe üstün verir.",
+      "tr": "مَا يَفْتَحُ açmıyor. لَا يَفْتَحُ açmaz, açmayacak. İkisi son harfe dokunmaz: ötre (damme) kalır. لَنْ يَفْتَحَ kesinlikle açmayacak: لَنْ son harfe üstün (fetha) verir.",
       "en": "مَا يَفْتَحُ he is not opening. لَا يَفْتَحُ he will not open. Both leave the last letter alone: its damma stays. لَنْ يَفْتَحَ he will never open: لَنْ gives it a fatha.",
       "ar": [
        {"p": "مَا"},
@@ -1188,7 +1188,7 @@
       {
        "ar": [{"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}, {"p": "لَنْ"}, {"root": "ق ط ع", "bab": 3, "cell": "mansub", "s": "يَقْطَعَ"}],
        "gap": 2,
-       "tr": "يَقْطَعُ keser. «Asla kesmeyecek» nasıl denir? Önce söyle, sonra aç.",
+       "tr": "يَقْطَعُ keser. «Kesinlikle kesmeyecek» nasıl denir? Önce söyle, sonra aç.",
        "en": "يَقْطَعُ he cuts. How do you say «he will never cut»? Say it first, then uncover it."
       }
      ],
@@ -1197,10 +1197,10 @@
        "k": "end",
        "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
        "ar": [{"p": "لَنْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 2,
        "hint": {"tr": "Önündeki küçük kelimeye bak.", "en": "Look at the small word in front."},
-       "tell": {"tr": "Üstün. Onu لَنْ verdi.", "en": "A fatha. لَنْ gave it."}
+       "tell": {"tr": "Üstün (fetha). Onu لَنْ verdi.", "en": "A fatha. لَنْ gave it."}
       },
       {
        "k": "fill",
@@ -1209,8 +1209,8 @@
        "gap": 3,
        "opts": [{"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}],
        "right": 2,
-       "hint": {"tr": "لَنْ son harfe üstün verir.", "en": "لَنْ gives the last letter a fatha."},
-       "tell": {"tr": "لَنْ يَفْتَحَ: asla açmayacak.", "en": "لَنْ يَفْتَحَ: he will never open."}
+       "hint": {"tr": "لَنْ son harfe üstün (fetha) verir.", "en": "لَنْ gives the last letter a fatha."},
+       "tell": {"tr": "لَنْ يَفْتَحَ: kesinlikle açmayacak.", "en": "لَنْ يَفْتَحَ: he will never open."}
       },
       {
        "k": "g2f",
@@ -1232,20 +1232,20 @@
        "opts": [
         {"tr": "yardım etmedi", "en": "he did not help", "cell": "majzum", "p": "لَمْ"},
         {"tr": "henüz yardım etmedi", "en": "he has not helped yet", "cell": "majzum", "p": "لَمَّا"},
-        {"tr": "asla yardım etmeyecek", "en": "he will never help", "cell": "mansub", "p": "لَنْ"}
+        {"tr": "kesinlikle yardım etmeyecek", "en": "he will never help", "cell": "mansub", "p": "لَنْ"}
        ],
        "right": 2,
        "hint": {"tr": "لَنْ gelecek için kesin konuşur.", "en": "لَنْ speaks firmly about the future."},
-       "tell": {"tr": "Asla yardım etmeyecek.", "en": "He will never help."}
+       "tell": {"tr": "Kesinlikle yardım etmeyecek.", "en": "He will never help."}
       },
       {
        "k": "end",
        "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
        "ar": [{"p": "مَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 1,
        "hint": {"tr": "مَا son harfe dokunur mu?", "en": "Does مَا touch the last letter?"},
-       "tell": {"tr": "Ötre. مَا son harfe dokunmaz.", "en": "A damma. مَا leaves the last letter alone."}
+       "tell": {"tr": "Ötre (damme). مَا son harfe dokunmaz.", "en": "A damma. مَا leaves the last letter alone."}
       },
       {
        "k": "who",
@@ -1275,7 +1275,7 @@
        "k": "end",
        "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
        "ar": [{"p": "لَمَّا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 0,
        "hint": {"tr": "لَمَّا ne yapıyordu?", "en": "What did لَمَّا do?"},
        "tell": {"tr": "Sükûn. لَمَّا da son harfi susturur.", "en": "A sukun. لَمَّا silences the last letter too."}
@@ -1430,10 +1430,10 @@
        "k": "end",
        "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
        "ar": [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 1,
        "hint": {"tr": "Önündeki küçük kelimeye bak.", "en": "Look at the small word in front."},
-       "tell": {"tr": "Ötre. لَا son harfe dokunmaz.", "en": "A damma. لَا leaves the last letter alone."}
+       "tell": {"tr": "Ötre (damme). لَا son harfe dokunmaz.", "en": "A damma. لَا leaves the last letter alone."}
       },
       {
        "k": "f2g",
@@ -1491,10 +1491,10 @@
        "k": "end",
        "ask": {"tr": "Son harfin üstünde ne var?", "en": "What stands on the last letter?"},
        "ar": [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 2,
        "hint": {"tr": "لَنْ ne veriyordu?", "en": "What did لَنْ give?"},
-       "tell": {"tr": "Üstün.", "en": "A fatha."}
+       "tell": {"tr": "Üstün (fetha).", "en": "A fatha."}
       }
      ],
      "terms": [
@@ -3415,7 +3415,7 @@
      "min": 4,
      "tale": {"st": "al-qird-wa-al-sunduq", "ch": 1, "from": "s1", "to": "s4"},
      "rule": {
-      "tr": "Ortadaki harfe bak. Geçmişte üçünde de üstün var. Sonra ayrılırlar: يَنْصُرُ ötre, يَضْرِبُ esre, يَفْتَحُ üstün. Her çift bir kapıdır; kitaplar ona bâb der.",
+      "tr": "Ortadaki harfe bak. Geçmişte üçünde de üstün (fetha) var. Sonra ayrılırlar: يَنْصُرُ ötre (damme), يَضْرِبُ esre (kesre), يَفْتَحُ üstün (fetha). Her çift bir kapıdır; kitaplar ona bâb der.",
       "en": "Look at the middle letter. In the past all three have a fatha. Then they part: يَنْصُرُ damma, يَضْرِبُ kasra, يَفْتَحُ fatha. Each pair is a door; the books call it a bab.",
       "ar": [
        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
@@ -3430,7 +3430,7 @@
       {
        "ar": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}, {"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}],
        "cover": true,
-       "tr": "قَطَعَ يَقْطَعُ: ortada üstün, yine üstün. فَتَحَ يَفْتَحُ kapısı.",
+       "tr": "قَطَعَ يَقْطَعُ: ortada üstün (fetha), yine üstün (fetha). فَتَحَ يَفْتَحُ kapısı.",
        "en": "قَطَعَ يَقْطَعُ: fatha, then fatha. The door of فَتَحَ يَفْتَحُ."
       },
       {
@@ -3452,7 +3452,7 @@
        ],
        "right": 2,
        "hint": {"tr": "يَقْطَعُ: orta harfin harekesini söyle.", "en": "يَقْطَعُ: say the vowel of the middle letter."},
-       "tell": {"tr": "فَتَحَ يَفْتَحُ kapısı: üstün, üstün.", "en": "The door of فَتَحَ يَفْتَحُ: fatha, fatha."}
+       "tell": {"tr": "فَتَحَ يَفْتَحُ kapısı: üstün (fetha), üstün (fetha).", "en": "The door of فَتَحَ يَفْتَحُ: fatha, fatha."}
       },
       {
        "k": "g2f",
@@ -3461,7 +3461,7 @@
        "opts": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
        "right": 1,
        "hint": {"tr": "Harfleri ض ر ب olanı ara, başında يَـ olsun.", "en": "Look for the letters ض ر ب, with يَـ in front."},
-       "tell": {"tr": "يَضْرِبُ: ortada esre.", "en": "يَضْرِبُ: a kasra in the middle."}
+       "tell": {"tr": "يَضْرِبُ: ortada esre (kesre).", "en": "يَضْرِبُ: a kasra in the middle."}
       },
       {
        "k": "fill",
@@ -3470,8 +3470,8 @@
        "gap": 1,
        "opts": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
        "right": 0,
-       "hint": {"tr": "Bu fiilin geniş zamanında orta harf ötrelidir.", "en": "In the present of this verb the middle letter has a damma."},
-       "tell": {"tr": "نَصَرَ يَنْصُرُ: üstün, sonra ötre.", "en": "نَصَرَ يَنْصُرُ: fatha, then damma."}
+       "hint": {"tr": "Bu fiilin geniş zamanında orta harf ötrelidir (dammeli).", "en": "In the present of this verb the middle letter has a damma."},
+       "tell": {"tr": "نَصَرَ يَنْصُرُ: üstün (fetha), sonra ötre (damme).", "en": "نَصَرَ يَنْصُرُ: fatha, then damma."}
       },
       {
        "k": "fill",
@@ -3480,8 +3480,8 @@
        "gap": 1,
        "opts": [{"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}, {"root": "ض ر ب", "bab": 2, "cell": "mudari", "s": "يَضْرِبُ"}],
        "right": 1,
-       "hint": {"tr": "Maymun sandığa ne yaptı? Orta harfte esre var.", "en": "What did the monkey do to the chest? The middle letter has a kasra."},
-       "tell": {"tr": "ضَرَبَ يَضْرِبُ: üstün, sonra esre.", "en": "ضَرَبَ يَضْرِبُ: fatha, then kasra."}
+       "hint": {"tr": "Maymun sandığa ne yaptı? Orta harfte esre (kesre) var.", "en": "What did the monkey do to the chest? The middle letter has a kasra."},
+       "tell": {"tr": "ضَرَبَ يَضْرِبُ: üstün (fetha), sonra esre (kesre).", "en": "ضَرَبَ يَضْرِبُ: fatha, then kasra."}
       },
       {
        "k": "door",
@@ -3494,7 +3494,7 @@
        ],
        "right": 0,
        "hint": {"tr": "يَنْظُرُ: orta harfi yüksek sesle söyle.", "en": "يَنْظُرُ: say the middle letter aloud."},
-       "tell": {"tr": "نَصَرَ يَنْصُرُ kapısı: üstün, ötre.", "en": "The door of نَصَرَ يَنْصُرُ: fatha, damma."}
+       "tell": {"tr": "نَصَرَ يَنْصُرُ kapısı: üstün (fetha), ötre (damme).", "en": "The door of نَصَرَ يَنْصُرُ: fatha, damma."}
       },
       {
        "k": "door",
@@ -3507,18 +3507,18 @@
        ],
        "right": 1,
        "hint": {"tr": "يَجْلِسُ: orta harfin harekesini söyle.", "en": "يَجْلِسُ: say the vowel of the middle letter."},
-       "tell": {"tr": "ضَرَبَ يَضْرِبُ kapısı: üstün, esre.", "en": "The door of ضَرَبَ يَضْرِبُ: fatha, kasra."}
+       "tell": {"tr": "ضَرَبَ يَضْرِبُ kapısı: üstün (fetha), esre (kesre).", "en": "The door of ضَرَبَ يَضْرِبُ: fatha, kasra."}
       }
      ],
      "recall": [
       {
        "k": "fill",
-       "ask": {"tr": "Boş yeri doldur: «asla yardım etmeyecek».", "en": "Fill the gap: «he will never help»."},
+       "ask": {"tr": "Boş yeri doldur: «kesinlikle yardım etmeyecek».", "en": "Fill the gap: «he will never help»."},
        "ar": [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
        "gap": 1,
        "opts": [{"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
        "right": 1,
-       "hint": {"tr": "Son harfe üstün gelir.", "en": "The last letter takes a fatha."},
+       "hint": {"tr": "Son harfe üstün (fetha) gelir.", "en": "The last letter takes a fatha."},
        "tell": {"tr": "لَنْ يَنْصُرَ.", "en": "لَنْ يَنْصُرَ."}
       },
       {
@@ -3675,7 +3675,7 @@
   },
   "why": {
    "mazi": {"tr": "{x} «{g}» demek: iş olmuş, bitmiş.", "en": "{x} means «{g}»: the act is over."},
-   "mudari": {"tr": "{x} «{g}» demek: başında يَـ var, sonu ötreli.", "en": "{x} means «{g}»: it has يَـ in front and ends in a damma."},
+   "mudari": {"tr": "{x} «{g}» demek: başında يَـ var, sonu ötreli (dammeli).", "en": "{x} means «{g}»: it has يَـ in front and ends in a damma."},
    "masdar": {"tr": "{x} işin adı: «{g}». Kimin yaptığını söylemez.", "en": "{x} is the name of the act: «{g}». It does not say who does it."},
    "fail": {"tr": "{x} «{g}» demek: ilk harften sonra uzun «â», işi yapan.", "en": "{x} means «{g}»: a long «ā» after the first letter, the one who does it."},
    "maful": {"tr": "{x} «{g}» demek: başında مَـ, iş ona yapılır.", "en": "{x} means «{g}»: مَـ in front, the act is done to it."},
@@ -3685,13 +3685,13 @@
    "la": {"tr": "{x} «{g}» demek: لَا bugünü de yarını da anlatır.", "en": "{x} means «{g}»: لَا speaks of today and of tomorrow."},
    "lan": {"tr": "{x} «{g}» demek: لَنْ gelecek için kesin konuşur.", "en": "{x} means «{g}»: لَنْ speaks firmly about the future."},
    "e0": {"tr": "Sükûn, önünde لَمْ ya da لَمَّا varken gelir.", "en": "A sukun comes when لَمْ or لَمَّا stands in front."},
-   "eu": {"tr": "Ötre, fiilin kendi sonudur: önünde لَمْ ya da لَمَّا yokken durur.", "en": "A damma is the verb’s own ending: it stands when there is no لَمْ or لَمَّا in front."},
-   "eu2": {"tr": "Ötre, fiilin kendi sonudur; مَا ve لَا ona dokunmaz.", "en": "A damma is the verb’s own ending; مَا and لَا leave it alone."},
-   "ea": {"tr": "Üstün, geçmişi anlatan kelimelerin sonundadır: فَتَحَ.", "en": "A fatha ends the words of the past: فَتَحَ."},
-   "ea2": {"tr": "Üstün, önünde لَنْ varken gelir.", "en": "A fatha comes when لَنْ stands in front."},
-   "d1": {"tr": "نَصَرَ kapısında orta harf sonra ötre alır.", "en": "At the door of نَصَرَ the middle letter then takes a damma."},
-   "d2": {"tr": "ضَرَبَ kapısında orta harf sonra esre alır.", "en": "At the door of ضَرَبَ the middle letter then takes a kasra."},
-   "d3": {"tr": "فَتَحَ kapısında orta harf yine üstünlüdür.", "en": "At the door of فَتَحَ the middle letter keeps its fatha."},
+   "eu": {"tr": "Ötre (damme), fiilin kendi sonudur: önünde لَمْ ya da لَمَّا yokken durur.", "en": "A damma is the verb’s own ending: it stands when there is no لَمْ or لَمَّا in front."},
+   "eu2": {"tr": "Ötre (damme), fiilin kendi sonudur; مَا ve لَا ona dokunmaz.", "en": "A damma is the verb’s own ending; مَا and لَا leave it alone."},
+   "ea": {"tr": "Üstün (fetha), geçmişi anlatan kelimelerin sonundadır: فَتَحَ.", "en": "A fatha ends the words of the past: فَتَحَ."},
+   "ea2": {"tr": "Üstün (fetha), önünde لَنْ varken gelir.", "en": "A fatha comes when لَنْ stands in front."},
+   "d1": {"tr": "نَصَرَ kapısında orta harf sonra ötre (damme) alır.", "en": "At the door of نَصَرَ the middle letter then takes a damma."},
+   "d2": {"tr": "ضَرَبَ kapısında orta harf sonra esre (kesre) alır.", "en": "At the door of ضَرَبَ the middle letter then takes a kasra."},
+   "d3": {"tr": "فَتَحَ kapısında orta harf yine üstünlüdür (fethalı).", "en": "At the door of فَتَحَ the middle letter keeps its fatha."},
    "verb": {"tr": "{x} başka bir fiil: «{g}».", "en": "{x} is another verb: «{g}»."},
    "doer": {"tr": "{x} burada işi yapan. Sorulan o değil.", "en": "{x} does the act here. The question is about the other one."},
    "says": {"tr": "{x} burada söyleyen. Sözü başkasına söylüyor.", "en": "{x} is the one who speaks here. It speaks to someone else."},
@@ -3742,7 +3742,7 @@
   },
   "hint": {
    "mazi": {"tr": "En kısa olanı ara: önünde ve ortasında ek harf yok.", "en": "Look for the shortest: no letter is added in front or in the middle."},
-   "mudari": {"tr": "Başında يَـ olur, son harfi ötreli.", "en": "It has يَـ in front and a damma at the end."},
+   "mudari": {"tr": "Başında يَـ olur, son harfi ötreli (dammeli).", "en": "It has يَـ in front and a damma at the end."},
    "masdar": {"tr": "Bu kelime kimin yaptığını söylemez.", "en": "This word does not say who does it."},
    "fail": {"tr": "نَاصِرٌ ile aynı kalıp: ilk harften sonra uzun «â».", "en": "The pattern of نَاصِرٌ: a long «ā» after the first letter."},
    "maful": {"tr": "مَنْصُورٌ ile aynı kalıp: başta مَـ, ortada uzun «û».", "en": "The pattern of مَنْصُورٌ: مَـ in front, a long «ū» in the middle."},
@@ -3750,7 +3750,7 @@
    "lamma": {"tr": "Hâlâ bekleniyor: «henüz»; son harf susar.", "en": "It is still expected: «not yet»; the last letter is silent."},
    "ma": {"tr": "Şu anı anlatan küçük kelimeyi ara; son harfe dokunmaz.", "en": "Look for the small word that speaks of now; it leaves the last letter alone."},
    "la": {"tr": "Bugünü de yarını da anlatan küçük kelimeyi ara; son harfe dokunmaz.", "en": "Look for the small word that speaks of today and tomorrow; it leaves the last letter alone."},
-   "lan": {"tr": "Gelecek için kesin konuşan küçük kelimeyi ara; son harfe üstün verir.", "en": "Look for the small word that speaks firmly about the future; it gives a fatha."},
+   "lan": {"tr": "Gelecek için kesin konuşan küçük kelimeyi ara; son harfe üstün (fetha) verir.", "en": "Look for the small word that speaks firmly about the future; it gives a fatha."},
    "end": {"tr": "Önündeki küçük kelime son harfe ne yapıyordu?", "en": "What did the small word in front do to the last letter?"},
    "door": {"tr": "Orta harfin harekesini söyle; hangi kapının sesi?", "en": "Say the vowel of the middle letter; which door has that sound?"},
    "liya": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},

@@ -92,7 +92,7 @@ T491["al-qird-wa-al-sunduq"] = dict(
  ], [
  ("The rabbit said: «He is sitting; he is not opening anything.»", "Tavşan dedi: «Oturuyor, bir şey açmıyor.»", [Q(), F("الْأَرْنَبُ:", "arnab"), P("هُوَ", "huwa", APE, note=MAQ()), K("جَالِسٌ،", "jalis-sitting", g=["ism-fail"]), MN(), FT("يَفْتَحُ", APE, "u"), O("شَيْئًا.", "shay")]),
  ("The elephant said: «Nor will he open it tomorrow.»", "Fil dedi: «Yarın da açmayacak.»", [Q(), F("الْفِيلُ:", "fil-elephant"), LA_NAFIYA(pre=("wa",)), FT("يَفْتَحُ", APE, "u"), Z("غَدًا.", "ghadan", H("يَفْتَحُ", "open"), mudaf=False)]),
- ("The rabbit said: «With the stone he will never open it!»", "Tavşan dedi: «Taşla asla açmayacak!»", [Q(), F("الْأَرْنَبُ:", "arnab"), LAN_(), FT("يَفْتَحَ", APE, "ulan"), JF("bi", "الْحَجَرِ!", "hajar", H("يَفْتَحَ", "open"))]),
+ ("The rabbit said: «With the stone he will never open it!»", "Tavşan dedi: «Taşla kesinlikle açmayacak!»", [Q(), F("الْأَرْنَبُ:", "arnab"), LAN_(), FT("يَفْتَحَ", APE, "ulan"), JF("bi", "الْحَجَرِ!", "hajar", H("يَفْتَحَ", "open"))]),
  ("A mouse came, with a key in his hand.", "Bir fare geldi, elinde bir anahtar vardı.", [V("جَاءَ", "jaa"), F("فَأْرٌ،", "far-mouse"), HAL_J(MOUSE), ML("مِفْتَاحٌ.", "miftah")]),
  ("The mouse opened the chest with the key.", "Fare sandığı anahtarla açtı.", [V("فَتَحَ", "fataha"), F("الْفَأْرُ", "far-mouse"), O("الصُّنْدُوقَ", "sunduq"), JF("bi", "الْمِفْتَاحِ.", "miftah", H("فَتَحَ", "opened"))]),
  ("What is in the chest?", "Sandıkta ne var?", [MA_Q(), J("فِي", "الصُّنْدُوقِ؟", "sunduq", HK)]),

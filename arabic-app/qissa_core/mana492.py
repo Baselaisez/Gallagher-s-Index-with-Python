@@ -305,7 +305,7 @@ def form(tok, toks, i, entry):
         nx = " ".join(bare((x.get("surface") or {}).get("full") or "") for x in toks[i + 1:i + 4])
         if dua:
             f["by"] = "dua"
-        elif root in ("صلى", "رضي", "رحم", "عز", "جل", "كرم") and p == 0 and re.match("الله(?: تعالى)?(?: |$)", nx) and (root in ("رحم", "كرم") or re.search("(?:^| )(?:علي|عن)", nx)) or root == "سلم" and "صلى" in [bare(re.sub("^و", "", x)) for x in prev[-6:]]:
+        elif root in ("صلى", "رضي", "رحم", "عز", "جل", "كرم") and p == 0 and re.match("الله(?: تعالى)?(?: |$)", nx) and (root in ("رحم", "كرم") or re.search("(?:^| )(?:علي|عن)", nx)) or root == "سلم" and _S in neat(lemma) and "صلى" in [bare(re.sub("^و", "", x)) for x in prev[-10:]]:
             f["by"] = "dua?"
         if w == "ما":
             if re.search("ناف|نفي", wa):
@@ -389,8 +389,18 @@ def form(tok, toks, i, entry):
         if ask and f["by"] in ("لم",):
             f["ask"] = True
     f["has"] = any(re.search("خبر", y) and re.search("مقدم|تقدم", y) and not re.search("المبتد", y) for y in [bare((x.get("irab") or {}).get("ar") or "") for x in toks[i + 1:i + 3]])
+    f["yok"] = 2 if f["has"] else _far(toks, i)
     f["ctx"] = _ctx(a, toks, i)
     return f
+
+
+def _far(toks, i):
+    """(ogr-076) laysa, then a preposition or a ẓarf, and only then its noun: «لَيْسَ عَلَيْكُمْ جُنَاحٌ» is «yok»; the bāʾ of «لَيْسَ بِكَافِرٍ» stands on the khabar and is only «değil»"""
+    y = [bare((x.get("irab") or {}).get("ar") or "") for x in toks[i + 1:i + 7]]
+    if not y or not re.match("^(?:«[^»]*» )?(?:(?:ال)?[ء-ي]+ )?حرف جر|^ظرف|^جار ومجرور", y[0]) or re.match("^الباء", y[0]):
+        return 0
+    end = next((n for n, x in enumerate(y) if n and re.match("^الواو|^فعل ماض (?:ناقص|جامد)", x)), len(y))      # its noun stands in its own clause: «لَيْسَ كَوُجُوهِ خَلْقِهِ وَهُوَ خَالِقُ …» has none
+    return 2 if any(re.search("اسم «?(?:كان|ليس)", x) for x in y[1:end]) else 0 if re.match("^الكاف", y[0]) else 1
 
 
 BI = {"أتى", "جاء", "ذهب", "رجع", "عاد", "مضى", "قام"}   # with bāʾ «to come» is «to bring»: said only where the line itself uses the sense shown
@@ -942,6 +952,9 @@ def _nasikh(f, sen, entry):
     sub = {0: "", 2: "they ", 3: "you ", 4: "you ", 5: "I ", 6: "we "}[n]
     lay = bare(entry.get("lemma")) == "ليس"
     if lay:
+        t = low((sen.get("translation") or {}).get("tr"))      # 1: our line names no noun for it, so the Turkish must leave no doubt
+        if f["p"] in (0, 3) and f.get("yok") and re.search("(?:^|[^a-zçğıöşü])yok(?:tur|tu|muş)?(?![a-zçğıöşü])", t) and (f["yok"] == 2 or "değil" not in t):
+            return {"tr": "yok", "en": "there is no", "kind": "aor", "neg": True}
         return {"tr": "değil" + {0: "", 2: "ler", 3: "sin", 4: "siniz", 5: "im", 6: "iz"}[n], "en": sub + {0: "is", 5: "am"}.get(n, "are") + " not", "kind": "aor", "neg": True}
     by, was = f["by"], "was" if n in (0, 5) else "were"
     if f["cited"]:
@@ -991,12 +1004,17 @@ def of(tok, sen, i=None, entry=None, why=False):
         return {"silent": "a passive lemma", "f": f} if why else None
     own = own and pas   # a verb the dictionary itself gives in the passive: its gloss is already what is suffered
     out, G = {}, {}
+    # (ogr-080) an idol is not served with «ibadet»: where the line says «tap-», so does the card; God's own name after the verb keeps «kulluk»
+    tap = lem == "عبد" and any(re.match("tap(?!ın[ağ]|u|taz)", x) for x in words(T.get("tr"))) and not (i + 1 < len(toks) and re.match("^(?:الله|لله|الرحمن|رب)", bare(toks[i + 1]["surface"]["full"]).replace("\u0671", "ا")) and any(
+        re.search("(?:^|[^a-zçğıöşüâîû])" + x["s"].split(" ")[0], low(T.get("tr"))) for x in senses(entry, "tr")))
     for lang in ("tr", "en"):
-        S = [x for x in senses(entry, lang) if x["pas"] <= pas and not (f["by"][:3] == "dua" and x["s"] in ("namaz kıl", "pray", "perform the prayer"))]
+        S = [x for x in senses(entry, lang) if x["pas"] <= pas and not (f["by"][:3] == "dua" and x["s"] in ("namaz kıl", "pray", "perform the prayer", "selâm ver", "greet"))]
         if lang == "tr" and len(S) > 1:
             S = [x for x in S if x["s"] != "et"]    # «-den etmek»: its first half was cut off with the bracket
         # «illet harfini değiştir», «alter its weak letter»: with an object of its own the gloss has no passive
         S = [x for x in S if not (pas and not x["pas"] and not own and re.search("[ıiuü]n[ıiuü] \\S+$" if lang == "tr" else "^(?!give )\\S+ (?:its|an?|the) ", x["s"]))]
+        if lang == "tr" and tap:
+            S = [{"g": -1, "s": "tap", "alt": False, "pas": False, "need": False, "nar": False}]
         for x in S:
             x["p"] = pas and not x["pas"] and not own
             x["W"] = seen_tr(x["s"], x["p"], T.get("tr")) if lang == "tr" else seen_en(x["s"], T.get("en"))
@@ -1026,6 +1044,12 @@ def of(tok, sen, i=None, entry=None, why=False):
     if lem == "صلى" and f["by"][:3] != "dua" and not re.search("namaz", str(((entry or {}).get("gloss") or {}).get("tr"))) and not any(re.match("^(?:الله|على|علي[هكن]?(?:م|ما|ا|نا)?)$", bare(x["surface"]["full"])) for x in toks[i + 1:i + 3]):
         return {"silent": "a prayer or a blessing", "f": f} if why else None
     after = [bare(x["surface"]["full"]) for x in toks[i + 1:i + 5]]
+    if not htr and lem in data()["oteki"] and _S not in neat(entry.get("lemma")) and re.search("(?:^|[^a-zçğıöşüâîû])(?:" + data()["oteki"][lem] + ")", low(T.get("tr"))):
+        return {"silent": "another use of the verb", "f": f} if why else None     # «he drove him to it» is no carrying, «she bore her» no putting: the line says which
+    if lem == "حمل" and any(re.match("^(?:على|علي[هكن]?(?:م|ما|ا|نا)?)$", x) for x in after[:3]):
+        z = {l: [x for x in G[l] if x["s"] == s] for l, s in (("tr", "bir lafzı ötekine hamlet"), ("en", "construe one wording by another"))}
+        if z["tr"] and z["en"] and not (htr and htr[0]["s"] != z["tr"][0]["s"]):      # ḥaml ʿalā, the grammarians' word
+            G = {"tr": [dict(z["tr"][0], s="hamlet")], "en": [dict(z["en"][0], s="construe")]}
     if lem == "قدر" and not htr and not any(re.search("güç|yapabil", x["s"]) for x in G["tr"]) and _S not in tok["surface"]["full"] and any(re.match("^(?:على|علي[هكن]?(?:م|ما|ا|نا)?|أن)$", x) for x in after):
         return {"silent": "to be able, or to decree", "f": f} if why else None
     if lem == "صرف" and not htr and not hen and any(re.match("^عن(?:ه|ها|هم|ك|ي|نا)?$", x) for x in after):
@@ -1047,6 +1071,9 @@ def of(tok, sen, i=None, entry=None, why=False):
     if re.search("الشروع|شروع", f["a"]) and not re.search("başla", " ".join(x["s"] for x in tr)):
         return {"silent": "an auxiliary", "f": f} if why else None
     kind = pick(f, W, WE)
+    if tap and not kind and not (f["by"] == "كان" and not any(not n for k, n, w in W)):
+        W = set()       # the «tap-» of the line is another one's: «taptıklarınıza tapmam»
+        kind = pick(f, W, WE)
     if kind and not person_ok(f["p"], W, kind) and not f["cited"] and kind not in ("inf", "kay"):
         return {"silent": "another person", "f": f, "W": sorted(W)} if why else None
     if kind and kind not in ("imp", "inf", "kay") and not f["cited"] and not pron_ok(f["p"], tok, T):
@@ -1064,6 +1091,10 @@ def of(tok, sen, i=None, entry=None, why=False):
     k2 = "opt" if kind == "dua" else kind
     bang = "!" if kind == "imp" else ""
     out["tr"] = join(((Tr(x["s"], x["p"]).say(k2, p, f["neg"]) or "") + bang) if Tr(x["s"], x["p"]).say(k2, p, f["neg"]) else None for x in tr)
+    if out["tr"] and f["by"] == "لن" and kind == "fut":
+        out["tr"] = "kesinlikle " + out["tr"]       # (ogr-031) لَنْ makes the «not» firm, it does not make it last for ever: no «asla»
+    if kind == "dua" and lem in ("صلى", "سلم") and _S in neat(entry.get("lemma")):
+        out["tr"] = Tr("salât eyle" if lem == "صلى" else "selâm eyle").say("opt", p, f["neg"])     # (ogr-074)
     ing = bool(en and "ing" in en[0]["W"] and "used" not in en[0]["W"])
     out["en"] = join(en_say(x["s"], "aor" if kind == "yor" and not ing else kind, p, f["neg"], x["p"], ing) for x in en)
     if not out["tr"] and not out["en"]:

@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from qissa_core.core_grammar.sarf.tasrif import Conjugator
 from qissa_core import mana492
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hoca492
 ROWS = [(None, "mazi"), (None, "mudari"), (None, "masdar"), (None, "fail"), (None, "maful"), ("لَمْ", "majzum"), ("لَمَّا", "majzum"), ("مَا", "mudari"), ("لَا", "mudari"), ("لَنْ", "mansub")]
 KEYS = ("mazi", "mudari", "masdar", "fail", "maful", "lam", "lamma", "ma", "la", "lan")
 # (v493-EMS) after the ten: the four commands, then the persons of the past (m) and of the present (z) in the engine's order: 0 he 1 they two 2 they 3 she 4 they two f. 5 they f. 6 you 7 you two 8 you pl. 9 you f. 11 you f. pl. 12 I 13 we (10, «you two» of women, is written and said as 7)
@@ -389,7 +391,7 @@ def verb(v):
     P = persons(v)
     return {"r": v["root"], "b": v["bab"], "f": [c.get("mazi"), c.get("mudari"), m, un("fail"), un("maful") if t[4] else None, neg("لَمْ", "majzum"), neg("لَمَّا", "majzum"), neg("مَا", "mudari"), neg("لَا", "mudari"), neg("لَنْ", "mansub"),
                   c.get("liya"), neg("لَا", "majzum"), c.get("amr"), neg("لَا", "majzum2")] + [c.get(k) for k in KEYS[14:]],
-            "tr": [t[0], t[1], t[2], t[3], t[4] or None, t[5], "henüz " + t[5], t[6], f"{t[7]}, {t[8]}", "asla " + t[8]] + P["tr"],
+            "tr": [t[0], t[1], t[2], t[3], t[4] or None, t[5], "henüz " + t[5], t[6], f"{t[7]}, {t[8]}", "kesinlikle " + t[8]] + P["tr"],
             "en": [f"he {p}", f"he {s}", ing, f"one who {s}", (f"what is {pp}" if v.get("thing") else f"one who is {pp}") if t[4] else None, f"he did not {b}", f"he has not {pp} yet", f"he does not {b} now" if v.get("state") else f"he is not {ing}", f"he does not {b}, he will not {b}", f"he will never {b}"] + P["en"]}
 
 
@@ -410,11 +412,11 @@ def persons(v):
 
 def index(D):
     """(v491-DRS) what the road and Today's card say of a sitting before its text is there: ids, names, minutes, the line that leads to it (the one the sitting before it ended with)"""
-    take(D); out = []; lead = None
+    take(D); out = []; lead = None; seen = hoca492.cevap()["lessons"]          # (v494-HCV-M) the sittings the hoca has read
     for u in D["units"]:
         ss = []
         for s in u["sittings"]:
-            ss.append(dict({k: s[k] for k in ("id", "tr", "en", "min")}, st=s["tale"]["st"], ch=s["tale"]["ch"], **({"day": s["day"]} if s.get("day") else {}), **({"t": {k: own_tales()[s["tale"]["st"][1:]][k] for k in ("tr", "en")}} if s["tale"]["st"][:1] == "@" else {}), **({"lead": lead} if lead else {}))); lead = {k: s["hook"][k] for k in ("tr", "en")}
+            ss.append(dict({k: s[k] for k in ("id", "tr", "en", "min")}, st=s["tale"]["st"], ch=s["tale"]["ch"], **({"day": s["day"]} if s.get("day") else {}), **({"t": {k: own_tales()[s["tale"]["st"][1:]][k] for k in ("tr", "en")}} if s["tale"]["st"][:1] == "@" else {}), **({"lead": lead} if lead else {}), **({"read": 1} if s["id"] in seen else {}))); lead = {k: s["hook"][k] for k in ("tr", "en")}
         out.append({"id": u["id"], "tr": u["tr"], "en": u["en"], "sittings": ss})
     return out
 
@@ -527,13 +529,13 @@ def resolved(D):
             else: w.append(["verb" if root(x) != o["v"] and k == "fill" else key(x), root(x)])
         return dict(o, w=w)
 
-    units = []
+    units = []; seen = hoca492.cevap()["lessons"]
     for u in D["units"]:
         ss = []
         for s in u["sittings"]:
             t = s["tale"]; c = chapter(t["st"], t["ch"]); ids = list(c); full = whole(t["st"], t["ch"])
             how = "mid" if u["id"] == "bina" else "last" if s["id"] in ("e3", "e4") else "end" if s["id"] == "e6" else "added"
-            o = {k: s[k] for k in ("id", "tr", "en", "min")}
+            o = {k: s[k] for k in ("id", "tr", "en", "min")}; o.update({"read": 1} if s["id"] in seen else {})
             o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], t["ch"], i, k) for k in range(len(c[i]))]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
             if s.get("table"): o["table"] = dict(text(s["table"]), base=cells(s["table"]["root"], s["table"]["bab"])["mazi"], rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]], say=[cue(D, s["table"], r) for r in s["table"]["rows"]])
@@ -580,7 +582,7 @@ def agree(D):
                             a = (run.split() or [""])[-1] + " " + a
                             for x in w.split(","):          # «açmaz, açmayacak»: either will do
                                 x = x.strip()
-                                if FINITE[l].search(x) and len(x.split()) <= 4: pairs.setdefault((a, l), set()).add(re.sub("asla ", "", re.sub("^(?:he|she|it) ", "", x.replace(" never ", " not "))))
+                                if FINITE[l].search(x) and len(x.split()) <= 4: pairs.setdefault((a, l), set()).add(re.sub("^(?:he|she|it) ", "", x.replace(" never ", " not ")))
             rows = [y["w"] for y in s["tale"]["sens"]] + [q["ar"] for k in ("recall", "qs") for q in s[k] if q["k"] == "who" and q.get("ar")]
             for x, y in ((x, row[i - 1][0] if i else "") for row in rows for i, x in enumerate(row)):
                 a = re.sub("[^\u0621-\u0652\u0670]+$", "", x[0]); y = re.sub("^[وف]\u064E", "", y); y = y if y in GOV else ""

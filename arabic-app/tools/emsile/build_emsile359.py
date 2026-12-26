@@ -57,7 +57,7 @@ FORMS = [
     ("lamma", "لَمَّا ", "الْجَحْدُ الْمُسْتَغْرَقُ", "Cahd-ı müstağrak", "Denial of the past up to now", "he has not helped, so far", "şimdiye dek yardım etmedi"),
     ("ma", "مَا ", "نَفْيُ الْحَالِ", "Nefy-i hâl", "Denial of the present", "he is not helping (now)", "şu an yardım etmiyor"),
     ("la", "لَا ", "نَفْيُ الِاسْتِقْبَالِ", "Nefy-i istikbâl", "Denial of the future", "he will not help", "yardım etmeyecek"),
-    ("lan", "لَنْ ", "تَأْكِيدُ نَفْيِ الِاسْتِقْبَالِ", "Te'kîd-i nefy-i istikbâl", "Emphatic denial of the future", "he will never help", "asla yardım etmeyecek"),
+    ("lan", "لَنْ ", "تَأْكِيدُ نَفْيِ الِاسْتِقْبَالِ", "Te'kîd-i nefy-i istikbâl", "Emphatic denial of the future", "he will never help", "kesinlikle yardım etmeyecek"),
     ("liAmr", "لِ", "أَمْرُ الْغَائِبِ", "Emr-i gâib", "Command to one absent", "let him help", "yardım etsin"),
     ("laNahy", "لَا ", "نَهْيُ الْغَائِبِ", "Nehy-i gâib", "Prohibition to one absent", "let him not help", "yardım etmesin"),
     ("amr", "", "أَمْرُ الْحَاضِرِ", "Emr-i hâzır", "Command to the one present", "help!", "yardım et!"),
@@ -364,7 +364,7 @@ def notes_spec():
                   "sakin olur (يَنْصُرْ), ef'âl-i hamse nûnu kaybeder (يَنْصُرَا، يَنْصُرُوا، تَنْصُرِي), nûn-ı nisve kalır (يَنْصُرْنَ — zamirdir). "
                   "(2) لَمَّا يَنْصُرْ — cahd-ı müstağrak: «şimdiye dek yardım etmedi» (hâlâ bekleniyor); aynı cezm. (3) مَا يَنْصُرُ — nefy-i hâl: "
                   "«şu an yardım etmiyor»; مَا amel etmez, son merfû kalır. (4) لَا يَنْصُرُ — nefy-i istikbâl: «yardım etmeyecek»; burada لَا da amel "
-                  "etmez. (5) لَنْ يَنْصُرَ — te'kîd-i nefy-i istikbâl: «asla yardım etmeyecek»; لَنْ nâsıbdır: müfredler fetha alır (يَنْصُرَ), ef'âl-i "
+                  "etmez. (5) لَنْ يَنْصُرَ — te'kîd-i nefy-i istikbâl: «kesinlikle yardım etmeyecek»; لَنْ nâsıbdır: müfredler fetha alır (يَنْصُرَ), ef'âl-i "
                   "hamse cezmdeki gibi nûnu kaybeder, nûn-ı nisve kalır (Tasrîfu'l-İzzî: «لَنْ يَنْصُرَ لَنْ يَنْصُرَا لَنْ يَنْصُرُوا …»). Demek ki "
                   "bakılacak işaret müfredin son harekesidir — sükûn, damme ya da fetha — ve tesniye ile cem'de nûnun bulunup bulunmadığıdır. Her "
                   "cetvelin «son» sütunu bunu gösterir. Buradaki لَا'yı (yalnız nefyeder) sonraki nottaki nehiy لَا'sından (yapma der ve sonu keser) ayır."},

@@ -1607,9 +1607,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": " بِالْفَتْحَةِ، مُضَافٌ.",
-      "en": "; the sign is the fatha; annexed (mudaf).",
-      "tr": "; alâmeti fetha ile; muzâf."
+      "ar": "مُنَادًى مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "Called (munada), in nasb; the sign is the fatha; annexed (mudaf).",
+      "tr": "Münâdâ, mansûb; alâmeti fetha ile; muzâf."
      }
     },
     {
@@ -2204,9 +2204,9 @@
       "maful-fih"
      ],
      "irab": {
-      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْيَاءِ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ.",
-      "en": "An adverb of time or place (zarf), in nasb; the sign is the ya — a sound masculine plural.",
-      "tr": "Zarf, mansûb; alâmeti yâ ile — cem'-i müzekker sâlim."
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "An adverb of time or place (zarf), in nasb; the sign is the fatha.",
+      "tr": "Zarf, mansûb; alâmeti fetha ile."
      }
     },
     {
@@ -2891,8 +2891,8 @@
       "smart": "مَالِكٍ",
       "bare": "مالك"
      },
-     "lex": "malik",
-     "pos": "noun",
+     "lex": "malik-name",
+     "pos": "propn",
      "grammar": [
       "idafa-definiteness"
      ],
@@ -3472,8 +3472,8 @@
       "smart": "مُعَاذًا",
       "bare": "معاذا"
      },
-     "lex": "maadh",
-     "pos": "noun",
+     "lex": "muadh",
+     "pos": "propn",
      "grammar": [
       "hal"
      ],
@@ -3735,7 +3735,7 @@
       "smart": "فَهَلْ",
       "bare": "فهل"
      },
-     "lex": "hal",
+     "lex": "hal-istifham",
      "pos": "part",
      "grammar": [
       "al-istifham"
@@ -3753,7 +3753,7 @@
       },
       {
        "form": "هَلْ",
-       "lex": "hal",
+       "lex": "hal-istifham",
        "pos": "part"
       }
      ]
@@ -5005,8 +5005,8 @@
       "smart": "مُعَاذًا",
       "bare": "معاذا"
      },
-     "lex": "maadh",
-     "pos": "noun",
+     "lex": "muadh",
+     "pos": "propn",
      "grammar": [
       "maful-bihi"
      ],
@@ -5469,9 +5469,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": " بِالْأَلِفِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مُضَافٌ.",
-      "en": "; the sign is the alif — one of the five nouns; annexed (mudaf).",
-      "tr": "; alâmeti elif ile — esmâ-i hamseden; muzâf."
+      "ar": "مُنَادًى مَنْصُوبٌ بِالْأَلِفِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مُضَافٌ.",
+      "en": "Called (munada), in nasb; the sign is the alif — one of the five nouns; annexed (mudaf).",
+      "tr": "Münâdâ, mansûb; alâmeti elif ile — esmâ-i hamseden; muzâf."
      }
     },
     {
@@ -9451,7 +9451,7 @@
       "smart": "فَقُلْ",
       "bare": "فقل"
      },
-     "lex": "qalla",
+     "lex": "qala",
      "pos": "verb",
      "grammar": [
       "al-amr-wa-wujuhuh"
@@ -9469,7 +9469,7 @@
       },
       {
        "form": "قُلْ",
-       "lex": "qalla",
+       "lex": "qala",
        "pos": "verb"
       }
      ],
@@ -9764,9 +9764,9 @@
      "lex": "amr-name",
      "pos": "propn",
      "irab": {
-      "ar": " بِالْكَسْرَةِ.",
-      "en": "; the sign is the kasra.",
-      "tr": "; alâmeti kesre ile."
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
      },
      "punctAfter": ":"
     },
@@ -9902,7 +9902,7 @@
       "smart": "فَقُلْ",
       "bare": "فقل"
      },
-     "lex": "qalla",
+     "lex": "qala",
      "pos": "verb",
      "grammar": [
       "al-amr-wa-wujuhuh"
@@ -9920,7 +9920,7 @@
       },
       {
        "form": "قُلْ",
-       "lex": "qalla",
+       "lex": "qala",
        "pos": "verb"
       }
      ],

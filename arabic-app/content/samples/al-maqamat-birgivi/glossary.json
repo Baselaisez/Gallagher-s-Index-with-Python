@@ -462,8 +462,8 @@
    "pos": "verb",
    "form": "I",
    "gloss": {
-    "en": "to know",
-    "tr": "bilmek"
+    "en": "to know; to realize",
+    "tr": "bilmek; anlamak"
    },
    "level": 1
   },
@@ -2931,7 +2931,7 @@
    "form": "I",
    "gloss": {
     "en": "to be (defective verb)",
-    "tr": "olmak (nâkıs fiil)"
+    "tr": "olmak (nâkıs fiil); yerine göre: idi, -dır, vardı"
    },
    "level": 2
   },
@@ -3361,7 +3361,7 @@
    "pos": "part",
    "gloss": {
     "en": "never (negates the future, governs nasb)",
-    "tr": "asla (istikbâli nefyeder, nasbeder)"
+    "tr": "kesinlikle … -meyecek (istikbâli nefyeder, nasbeder)"
    },
    "level": 2
   },
@@ -5430,8 +5430,8 @@
    "lemma": "صَلَّى",
    "pos": "verb",
    "gloss": {
-    "en": "to bless, pray upon",
-    "tr": "salât etmek"
+    "en": "to pray; (of God) to bless",
+    "tr": "namaz kılmak; (Allah için) salât etmek"
    },
    "level": 3,
    "root": "ص ل و"
@@ -5440,8 +5440,8 @@
    "lemma": "سَلَّمَ",
    "pos": "verb",
    "gloss": {
-    "en": "to grant peace",
-    "tr": "selâm etmek"
+    "en": "to greet; (of God) to grant peace",
+    "tr": "selâm vermek; (Allah için) esenlik vermek"
    },
    "level": 3,
    "root": "س ل م"
@@ -6760,6 +6760,36 @@
     "tr": "o ikisi (munfasıl tesniye zamiri)"
    },
    "level": 1
+  },
+  "hal-istifham": {
+   "lemma": "هَلْ",
+   "pos": "part",
+   "gloss": {
+    "en": "…? (yes/no question)",
+    "tr": "mı, mi? (soru edatı)"
+   },
+   "level": 1
+  },
+  "khala": {
+   "lemma": "خَلَا",
+   "root": "خ ل و",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to pass, to pass away",
+    "tr": "geçmek, gelip geçmek"
+   },
+   "level": 3
+  },
+  "munkar-evil": {
+   "lemma": "مُنْكَر",
+   "pos": "noun",
+   "gloss": {
+    "en": "evil, what the religion forbids (opposite of مَعْرُوف)",
+    "tr": "kötülük; dinin yasakladığı şey (مَعْرُوف'un zıddı)"
+   },
+   "level": 4,
+   "root": "ن ك ر"
   }
  }
 }

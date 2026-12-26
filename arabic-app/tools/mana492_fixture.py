@@ -66,8 +66,8 @@ def main():
         for _, st, ch, s, i, e, r, n in sorted(box[key], key=lambda x: x[:3] + (x[3]["id"], x[4]))[:box[key][0][7]]:
             T = s["translation"]
             a = max(0, i - 15)      # nothing further back is asked for in these cases
-            assert mana492.of(s["tokens"][i], dict(s, tokens=s["tokens"][a:i + 4]), i - a, e, why=True).get("silent", 0) == r.get("silent", 0)
-            out.append({"at": f"{st} {ch}:{s['id']}:{i}", "i": i - a, "tokens": [small(t) for t in s["tokens"][a:i + 4]], "translation": {"tr": T.get("tr"), "en": T.get("en")},
+            assert mana492.of(s["tokens"][i], dict(s, tokens=s["tokens"][a:i + 7]), i - a, e, why=True).get("silent", 0) == r.get("silent", 0)
+            out.append({"at": f"{st} {ch}:{s['id']}:{i}", "i": i - a, "tokens": [small(t) for t in s["tokens"][a:i + 7]], "translation": {"tr": T.get("tr"), "en": T.get("en")},
                         "entry": {k: e[k] for k in ("lemma", "root", "gloss") if e.get(k)}, **({"silent": r["silent"]} if "silent" in r else {"tr": r["tr"], "en": r["en"], "kind": r["kind"]})})
     OUT.write_text(json.dumps({"note": "written by tools/mana492_fixture.py; both twins answer these alike", "cases": out}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(len(out), "cases", OUT.stat().st_size, "bytes")
