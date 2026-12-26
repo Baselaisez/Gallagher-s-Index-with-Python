@@ -12,7 +12,7 @@ import hoca492
 
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "content" / "neden494.json"
-WHY = {"soylenmemis": "H", "cevap": "A"}   # an unspoken word · its unspoken answer
+WHY = {"soylenmemis": "H", "cevap": "A", "cevabi": "J", "belirsiz": "B"}   # an unspoken word · its unspoken answer · its answer, spoken, but no verb of this sentence · read two ways, so said in general words
 
 
 def _tokens():
