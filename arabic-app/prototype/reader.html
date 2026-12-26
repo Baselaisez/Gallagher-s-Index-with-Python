@@ -3396,7 +3396,8 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 .continue-card.cc340 { margin-bottom: var(--s3); }
   #story.rows368 .lib-filter { margin-top: var(--s3); }
 }
-@media (max-width: 480px) { .lib-mode header.app > .eyebrow { letter-spacing: .04em; white-space: nowrap; } }   /* (v493-SES) the date on one line at 390 px too: on most days it took two, and the whole door stood 20 px lower */
+@media (max-width: 480px) { .lib-mode header.app > .eyebrow { letter-spacing: .02em; white-space: nowrap; } :root[data-size="l"] .lib-mode header.app > .eyebrow span { display: none; } }   /* (v493-SES) the date on one line at 390 px too: on most days it took two, and the whole door stood 20 px lower; below 390 px the name of the day ran under the buttons */
+@media (max-width: 389px) { .lib-mode header.app > .eyebrow span { display: none; } }
 @media (max-width: 380px) { #story.rows368 .today-card:not(.x368) .tc-head .goal-card { display: none; } #story.rows368 .today-card:not(.x368) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "goal"; } }
 @media (min-width: 861px) {
   /* a wide screen keeps its sources row above the shelf (.src-shelf): the shelves' story rows are the phone's */
@@ -7569,10 +7570,11 @@ function shelf350(){ storyEl.classList.toggle("shelf350", !!storyEl.querySelecto
 const DAYS493 = { en: ["Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday", "January,February,March,April,May,June,July,August,September,October,November,December"], tr: ["Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi", "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık"] };
 function day493(d){ return DAYS493[state.uiLang === "tr" ? "tr" : "en"][0].split(",")[d.getDay()]; }
 function date493(d){ return d.getDate() + " " + DAYS493[state.uiLang === "tr" ? "tr" : "en"][1].split(",")[d.getMonth()]; }
+function eyebrow493(eb, d){ eb.innerHTML = `<span>${day493(d)} · </span>${date493(d)}`; }   // the narrowest phones show the date without the day's name
 function doorHeader340(){
   const U = ui(), app = document.querySelector("header.app");
   const eb = document.getElementById("eyebrow");
-  if (eb) eb.textContent = day493(new Date()) + " · " + date493(new Date());
+  if (eb) eyebrow493(eb, new Date());
   let acts = document.getElementById("doorActs");
   if (!acts) { acts = document.createElement("div"); acts.className = "door-acts"; acts.id = "doorActs"; app.appendChild(acts); }
   const days = state.streak.days || 0;

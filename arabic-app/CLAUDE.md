@@ -25055,3 +25055,18 @@ Seven branches on one tree (order hiz, diz, ilk, kay, ned, fil, thl), stamped `q
 
 **The door.** What was done twice was found with the profiler. The order of «what next» was worked out once a comparison and once a card (now once a drawing: `Next378.hold`); the browser's own date words cost 52 ms at 4x CPU (`day493`, `date493`, equal to them on 732 days); the shop window was drawn twice; the ids went through the collator; every cover asked the stylesheet for its colours. The warm-up's five big indexes are built a story a step (`Warm341.P493`), equal to the single walk.
 
+| median, thread CPU of the door up to 50 cards, twice | v490 | v492 | v493-SES |
+|---|---|---|---|
+| new device | 166 / 165 ms | 159 / 158 | **141 / 142** |
+| used device (`tools/used_device.json`) | 218 / 214 ms | 231 / 236 | **155 / 157** |
+| of it script, new · used | 49 · 92 ms | 51 · 113 | 40 · 44 |
+| first card on the screen, new · used | 399 · 467 ms | 248 · 340 | 233 · 258 |
+| layout shift, new · used | 0.35 · 0.34 | 0 · 0.036 | 0 · 0.036 |
+| longest task of a visit at 4x CPU, one story opened, new · used | | 218 · 401 ms | 185 · 209 |
+| the same, after boot | | 218 · 203 ms | 182 · 192 |
+
+- **The machine was quieter for this table than on the 25th** (then: new 176 → 153, used 253 → 172, longest used 557 → 257). Compare columns, not days.
+- **Open.** The longest single task of a used device is over 200 ms in half of the visits. What is left is the first call of `DabtEngine.decide` / `vowel` and of `SentenceAnalyzer.analyze`: one call through the whole chain of wrappers, 150 to 250 ms of compiling, and no slice cuts one call.
+- **Gave nothing**: moving `face491`, `lessonSteps` or `renderSourceShelf` later one by one (205 to 221 ms, noise).
+- **A fault of mine, mended before the end**: with the page's face asked for in the first frame, the browser's `load` event waited for all stories (365 → 1,370 ms on the unpacked copy; v350, v354 and v491-FST were red). The face is now asked for by its name, `f.load()`, in the script itself.
+- **The date over the title** took two lines at 390 px on most days and the whole door stood 20 px lower (v340 was green or red by the weekday, on v492 too); at 320 and 360 it ran under the buttons. One line now; below 390 px it shows the date without the day's name.
