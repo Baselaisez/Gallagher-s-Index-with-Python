@@ -18,6 +18,7 @@
    "note": "Kitabın sözüdür; ayrıldığımız yerler ayrıntılı notta yazılı.",
    "raw": "Metin henüz bir baskıyla karşılaştırılmadı.",
    "retold": "Olayı kendi sade kelimelerimizle anlattık; kitabın metni değildir.",
+   "retold2": "1. bölümde olayı kendi sade kelimelerimizle anlattık; 2. bölüm kitabın kendi sözüdür.",
    "ours": "Cümleleri biz yazdık.",
    "gather": "Bilinen tarifleri biz bir araya getirdik; bir kitabın sayfası değildir."
   },
@@ -46,6 +47,7 @@
    "note": "The words are the book's; where we differ, the long note says so.",
    "raw": "The text has not yet been compared with a print.",
    "retold": "We told the event in our own simple words; it is not the book's text.",
+   "retold2": "In chapter 1 we told the event in our own simple words; chapter 2 is the book's own text.",
    "ours": "We wrote the sentences.",
    "gather": "We gathered well-known definitions; it is not a page of one book."
   },
@@ -59,6 +61,10 @@
  }
 },
 "works": {
+  "camiravi": {"tr": "el-Câmi' li-ahlâki'r-râvî", "en": "al-Jāmiʿ li-akhlāq al-rāwī", "by_tr": "Hatîb el-Bağdâdî (ö. 463)", "by_en": "al-Khaṭīb al-Baghdādī (d. 463 AH)", "ed_tr": "thk. Mahmûd et-Tahhân, Mektebetü'l-Maârif, Riyad", "ed_en": "ed. Maḥmūd al-Ṭaḥḥān, Maktabat al-Maʿārif, Riyadh"},
+  "tebyin": {"tr": "Tebyînü kezibi'l-müfterî", "en": "Tabyīn kadhib al-muftarī", "by_tr": "İbn Asâkir (ö. 571)", "by_en": "Ibn ʿAsākir (d. 571 AH)", "ed_tr": "Dârü'l-Kitâbi'l-Arabî, Beyrut", "ed_en": "Dār al-Kitāb al-ʿArabī, Beirut"},
+  "semail": {"tr": "eş-Şemâilü'l-Muhammediyye", "en": "al-Shamāʾil al-Muḥammadiyya", "by_tr": "Tirmizî (ö. 279)", "by_en": "al-Tirmidhī (d. 279 AH)", "ed_tr": "thk. Seyyid el-Celîmî, Mekke, 1413", "ed_en": "ed. Sayyid al-Jalīmī, Mecca, 1413 AH"},
+  "bustan": {"tr": "Bustânü'l-ârifîn", "en": "Bustān al-ʿārifīn", "by_tr": "Nevevî (ö. 676)", "by_en": "al-Nawawī (d. 676 AH)", "ed_tr": "Dârü'r-Reyyân", "ed_en": "Dār al-Rayyān"},
   "ezkiya": {"tr": "Kitâbü'l-Ezkiyâ", "en": "Kitāb al-Adhkiyāʾ", "by_tr": "İbnü'l-Cevzî (ö. 597)", "by_en": "Ibn al-Jawzī (d. 597 AH)", "ed_tr": "Mektebetü'l-Gazâlî", "ed_en": "Maktabat al-Ghazālī"},
   "hamka": {"tr": "Ahbârü'l-Hamkâ", "en": "Akhbār al-Ḥamqā", "by_tr": "İbnü'l-Cevzî (ö. 597)", "by_en": "Ibn al-Jawzī (d. 597 AH)", "ed_tr": "Dârü'l-Fikri'l-Lübnânî, 1. bs., 1990", "ed_en": "Dār al-Fikr al-Lubnānī, 1st ed., 1990"},
   "sayd": {"tr": "Saydü'l-hâtır", "en": "Ṣayd al-khāṭir", "by_tr": "İbnü'l-Cevzî (ö. 597)", "by_en": "Ibn al-Jawzī (d. 597 AH)", "ed_tr": "haz. Hasan el-Mesâhî Süveydân, Dârü'l-Kalem, Dımaşk, 2004", "ed_en": "ed. Ḥasan al-Masāḥī Suwaydān, Dār al-Qalam, Damascus, 2004"},
@@ -420,6 +426,15 @@
   "sabr-al-ghazali-wa-al-lusus-sahl": {"k": "yeniden", "w": "tabsafii", "p_tr": "c. 6, s. 195", "p_en": "vol. 6, p. 195", "c": "retold", "v": "ours"},
   "sabr-al-ghazali-wa-al-lusus": {"k": "asil", "w": "tabsafii", "p_tr": "c. 6, s. 195", "p_en": "vol. 6, p. 195", "v": "part", "c": "note"},
   "sabr-ibn-tahir-wa-al-dirham-sahl": {"k": "yeniden", "w": "siyer", "p_tr": "c. 19, s. 367", "p_en": "vol. 19, p. 367", "c": "retold", "v": "ours"},
-  "sabr-ibn-tahir-wa-al-dirham": {"k": "asil", "w": "siyer", "p_tr": "c. 19, s. 367", "p_en": "vol. 19, p. 367", "v": "part", "c": "note"}
+  "sabr-ibn-tahir-wa-al-dirham": {"k": "asil", "w": "siyer", "p_tr": "c. 19, s. 367", "p_en": "vol. 19, p. 367", "v": "part", "c": "note"},
+  "zaman-qalam-bi-dinar": {"k": "yeniden", "w": "siyer", "p_tr": "c. 10, s. 629", "p_en": "vol. 10, p. 629", "c": "retold2", "v": "ours"},
+  "zaman-ubayd-wa-ukhtuhu": {"k": "yeniden", "w": "camiravi", "p_tr": "c. 2, s. 178", "p_en": "vol. 2, p. 178", "c": "retold2", "v": "ours"},
+  "zaman-sulaym-wa-al-qalam": {"k": "yeniden", "w": "tebyin", "p_tr": "s. 263", "p_en": "p. 263", "c": "retold2", "v": "ours"},
+  "zaman-amlihi-alayya": {"k": "yeniden", "w": "semail", "p_tr": "s. 70", "p_en": "p. 70", "c": "retold", "v": "ours"},
+  "zaman-nass-amlihi-alayya": {"k": "asil", "w": "semail", "p_tr": "s. 70", "p_en": "p. 70", "v": "given", "c": "none"},
+  "zaman-ibn-al-jawzi-wa-al-zuwwar": {"k": "yeniden", "w": "sayd", "p_tr": "s. 240–241", "p_en": "pp. 240–241", "c": "retold", "v": "ours"},
+  "zaman-nass-ibn-al-jawzi": {"k": "asil", "w": "sayd", "p_tr": "s. 13", "p_en": "p. 13", "v": "ours", "c": "none"},
+  "zaman-al-siraj-fi-al-layl": {"k": "yeniden", "w": "bustan", "p_tr": "s. 79–80", "p_en": "pp. 79–80", "c": "retold", "v": "ours"},
+  "zaman-nass-al-siraj": {"k": "asil", "w": "bustan", "p_tr": "s. 79–80", "p_en": "pp. 79–80", "v": "ours", "c": "note"}
 }
 }

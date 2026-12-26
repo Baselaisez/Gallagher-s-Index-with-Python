@@ -707,3 +707,11 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   - al-Bukhārī (d. 256), «الصحيح», the Sulṭāniyya, Bulaq 1311 (1681): `hadith-muallim-ma-adadta-laha-src.txt` no. 6171, 8:40; `hadith-muallim-al-nakhla-src.txt` no. 131, 1:38; `hadith-muallim-al-khatt-al-murabba-src.txt` no. 6417, 8:89.
   - Muslim (d. 261), «الصحيح», ed. ʿAbd al-Bāqī (1727): `hadith-muallim-abu-rifaa-wa-al-kursi-src.txt` no. 876, 2:597; `hadith-muallim-muawiya-al-sulami-src.txt` no. 537, 1:381–382 (its first part).
   - Abū Dāwūd (d. 275), «السنن», ed. al-Arnaʾūṭ, Dār al-Risāla al-ʿĀlamiyya (117359): `hadith-muallim-abu-umayr-src.txt` no. 4969, 7:325 (sound; its core in al-Bukhārī 6203 and Muslim 2150).
+
+- v494 (2026-12-25), «The worth of time»: six reports that ʿAbd al-Fattāḥ Abū Ghudda (d. 1417) gathers in «قيمة الزمن عند العلماء», each taken from its FIRST source, never from his book, and saved before the package was written, with its Shamela page (list: `research/stories494-zem.json`):
+  - al-Dhahabī (d. 748), «سير أعلام النبلاء», al-Risāla (3974): `zaman-qalam-bi-dinar-src.txt` 10:629.
+  - al-Khaṭīb (d. 463), «الجامع لأخلاق الراوي», ed. al-Ṭaḥḥān (4770): `zaman-ubayd-wa-ukhtuhu-src.txt` 2:178, no. 1542.
+  - Ibn ʿAsākir (d. 571), «تبيين كذب المفتري» (2286): `zaman-sulaym-wa-al-qalam-src.txt` p. 263.
+  - al-Tirmidhī (d. 279), «الشمائل المحمدية», Mecca 1413 (4793): `zaman-nass-amlihi-alayya-src.txt` p. 70, the report after no. 60; the ḥadīth itself is not copied.
+  - Ibn al-Jawzī (d. 597), «صيد الخاطر», Dār al-Qalam 1425 (4435): `zaman-nass-ibn-al-jawzi-src.txt` p. 13, with the differing wording of p. 241 named.
+  - al-Nawawī (d. 676), «بستان العارفين», Dār al-Rayyān (4620): `zaman-nass-al-siraj-src.txt` pp. 79–80.

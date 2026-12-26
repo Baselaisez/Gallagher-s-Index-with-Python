@@ -146,8 +146,8 @@ def check(D=None):
         if s.get("k") not in n: bad.append(f"{sid}: unknown kind {s.get('k')}"); continue
         n[s["k"]] += 1
         if s.get("w") and s["w"] not in D["works"]: bad.append(f"{sid}: unknown work {s['w']}"); continue
-        if s["k"] == "asil" and (s["c"] in ("retold", "ours", "gather") or not s.get("w")): bad.append(f"{sid}: a received text needs its work, and is not «{s['c']}»")
-        if s["k"] == "yeniden" and s["c"] != "retold" or s["k"] == "bizim" and s["c"] not in ("ours", "gather"): bad.append(f"{sid}: kind {s['k']} with change {s['c']}")
+        if s["k"] == "asil" and (s["c"] in ("retold", "retold2", "ours", "gather") or not s.get("w")): bad.append(f"{sid}: a received text needs its work, and is not «{s['c']}»")
+        if s["k"] == "yeniden" and s["c"] not in ("retold", "retold2") or s["k"] == "bizim" and s["c"] not in ("ours", "gather"): bad.append(f"{sid}: kind {s['k']} with change {s['c']}")
         # the note's own first words must not say another kind
         head = (m["attribution"].get("tr") or m["attribution"].get("en", ""))[:160]
         if re.search(r"LAFZIYLA AKTARILAN|MERVÎ", head) and s["k"] != "asil" or re.search(r"YENİDEN ANLATIM", head) and s["k"] != "yeniden": bad.append(f"{sid}: the note's first words do not say «{s['k']}»")
