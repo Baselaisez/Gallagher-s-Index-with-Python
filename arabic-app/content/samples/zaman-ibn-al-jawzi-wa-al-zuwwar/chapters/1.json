@@ -88,9 +88,9 @@
       "huruf-jarr"
      ],
      "irab": {
-      "ar": "اسْمٌ مَجْرُورٌ بِـ«مِنْ» وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ، مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعُجْمَةِ.",
-      "en": "A noun after «مِنْ», in jarr — barred from tanwin (a foreign proper name).",
-      "tr": "İsim, mecrûr — gayr-i munsarif (alemiyet ve ucmet)."
+      "ar": "اسْمٌ مَجْرُورٌ بِـ«مِنْ» وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ، مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ.",
+      "en": "A noun after «مِنْ», in jarr — barred from tanwin (a feminine proper name).",
+      "tr": "İsim, mecrûr — gayr-i munsarif (alemiyet ve te'nîs)."
      },
      "punctAfter": "،"
     },
@@ -352,8 +352,8 @@
   {
    "id": "s4",
    "translation": {
-    "en": "He does not want to turn them away, and he does not want time to be lost.",
-    "tr": "Onları geri çevirmek istemiyor, vaktin boşa gitmesini de istemiyor."
+    "en": "He does not want them to take offence, and he does not want time to be lost.",
+    "tr": "Onların kırılmasını istemiyor, vaktin boşa gitmesini de istemiyor."
    },
    "tokens": [
     {
@@ -410,33 +410,20 @@
     },
     {
      "surface": {
-      "full": "يَمْنَعَهُمْ",
-      "smart": "يَمْنَعَهُمْ",
-      "bare": "يمنعهم"
+      "full": "يَغْضَبُوا",
+      "smart": "يَغْضَبُوا",
+      "bare": "يغضبوا"
      },
-     "lex": "manaa",
+     "lex": "ghadiba",
      "pos": "verb",
      "grammar": [
-      "thulathi-mujarrad-babs",
-      "al-bariz-al-muttasil"
+      "thulathi-mujarrad-babs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَهُمْ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى الزُّوَّارِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى ابْنِ الْجَوْزِيِّ.",
-      "en": "A present verb in nasb after أَنْ, by the fatḥa; the attached pronoun is in the seat of nasb, the object (the visitors); its doer is the hidden «he» (Ibn al-Jawzī).",
-      "tr": "«En» ile mansûb muzâri, fetha ile; bitişik zamir mahallen mansûb mef'ûlün bih (ziyaretçiler); fâili gizli «hüve» (İbnü'l-Cevzî)."
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.",
+      "en": "A present verb in nasb after أَنْ, by the dropped nūn (one of the five verbs); the waw is its doer, in the seat of raf'.",
+      "tr": "«En» ile mansûb muzâri, nasbı nûnun hazfiyle (ef'âl-i hamse); vâv fâildir, mahallen merfû."
      },
-     "segments": [
-      {
-       "form": "يَمْنَعَ",
-       "lex": "manaa",
-       "pos": "verb"
-      },
-      {
-       "form": "هُمْ",
-       "lex": "pron-3mp",
-       "pos": "pron"
-      }
-     ],
      "punctAfter": "،"
     },
     {
@@ -544,7 +531,7 @@
   {
    "id": "s5",
    "translation": {
-    "en": "What does he do?",
+    "en": "What is he to do?",
     "tr": "Ne yapsın?"
    },
    "tokens": [
@@ -1076,8 +1063,8 @@
   {
    "id": "s10",
    "translation": {
-    "en": "He said: Nothing of my time is lost.",
-    "tr": "Dedi ki: «Vaktimden hiçbir şey boşa gitmez.»"
+    "en": "He said: «Lest any of my time be lost.»",
+    "tr": "Dedi ki: «Vaktimden bir şey boşa gitmesin diye.»"
    },
    "tokens": [
     {
@@ -1101,25 +1088,44 @@
     },
     {
      "surface": {
-      "full": "لَا",
-      "smart": "لَا",
-      "bare": "لا"
+      "full": "لِئَلَّا",
+      "smart": "لِئَلَّا",
+      "bare": "لئلا"
      },
-     "lex": "la-nafiya",
-     "pos": "part",
+     "lex": "li",
+     "pos": "prep",
      "grammar": [
+      "huruf-jarr",
+      "an-masdariyya",
       "la-nafiya"
      ],
      "irab": {
-      "ar": "حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
-      "en": "لَا negates the verb; it governs nothing.",
-      "tr": "«Lâ» nefy harfi, amel etmez."
-     }
+      "ar": "اللَّامُ حَرْفُ جَرٍّ لِلتَّعْلِيلِ، وَ«أَنْ» حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ أُدْغِمَتْ نُونُهُ فِي لَامِ «لَا»، وَ«لَا» نَافِيَةٌ — وَالْمَصْدَرُ الْمُؤَوَّلُ مَجْرُورٌ بِاللَّامِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِفِعْلٍ مَحْذُوفٍ: فَعَلْتُ ذَلِكَ، وَالْجُمْلَةُ مَقُولُ الْقَوْلِ.",
+      "en": "«so that … not»: the lam of purpose, a jarr letter; أَنْ, its nūn merged into the lām of لَا «not» — the maṣdar they make is in jarr after the lam; the phrase hangs on an omitted verb, «I did that», and the clause is what is said.",
+      "tr": "«-mesin diye»: ta'lîl lâmı (cer harfi), nûnu «lâ»nın lâmına idgam edilmiş «en» ve nefy «lâ»sı — müevvel masdar lâm ile mecrûr; câr-mecrûr mahzûf «bunu yaptım» fiiline müteallik."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "ئَ",
+       "lex": "an-masdariyya",
+       "pos": "part"
+      },
+      {
+       "form": "لَّا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
     },
     {
      "surface": {
-      "full": "يَضِيعُ",
-      "smart": "يَضِيعُ",
+      "full": "يَضِيعَ",
+      "smart": "يَضِيعَ",
       "bare": "يضيع"
      },
      "lex": "daa-lose",
@@ -1129,9 +1135,9 @@
       "hollow-verbs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ بَعْدَهُ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
-      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer follows; the clause is what is said, in the seat of nasb.",
-      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili sonra gelir; cümle mekūlü'l-kavl olarak mahallen mansûb."
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "A present verb in nasb after the أَنْ of لِئَلَّا, by the fatḥa; its doer follows.",
+      "tr": "«Li-ellâ»daki «en» ile mansûb muzâri, fetha ile; fâili sonra gelir."
      }
     },
     {

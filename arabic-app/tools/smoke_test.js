@@ -29414,7 +29414,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'zaman-sulaym-wa-al-qalam': [2, 14, 76, 2, 'penknife', 'yeniden', 'retold2', 'tebyin', 2, '50-51'],
       'zaman-amlihi-alayya': [1, 10, 61, 2, 'robebook', 'yeniden', 'retold', 'semail', 0, '33-34'],
       'zaman-ibn-al-jawzi-wa-al-zuwwar': [1, 10, 54, 2, 'tiedbooks', 'yeniden', 'retold', 'sayd', 0, '58'],
-      'zaman-al-siraj-fi-al-layl': [1, 10, 59, 2, 'twowindows', 'yeniden', 'retold', 'bustan', 0, '68-70'],
+      'zaman-al-siraj-fi-al-layl': [1, 10, 59, 2, 'twowindows', 'yeniden', 'retold', 'bustan', 0, '68-69'],
       'zaman-nass-amlihi-alayya': [1, 8, 52, 4, 'robebook', 'asil', 'none', 'semail', 1, '33-34'],
       'zaman-nass-ibn-al-jawzi': [1, 4, 43, 4, 'tiedbooks', 'asil', 'none', 'sayd', 1, '58'],
       'zaman-nass-al-siraj': [1, 5, 65, 4, 'twowindows', 'asil', 'note', 'bustan', 1, '68-69'],
@@ -29450,6 +29450,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const all = id => bare((r.out[id] ? r.out[id].ch.flat() : []).join(' '));
     if (/تطايرت|يملي|يمل /.test(all('zaman-qalam-bi-dinar'))) bad.push('the pen: a word of the later book, not of the source'); if (/ذكر|يسبح/.test(all('zaman-sulaym-wa-al-qalam'))) bad.push('Sulaym READS; the source has no dhikr');
     for (const id of ['zaman-amlihi-alayya', 'zaman-nass-amlihi-alayya']) if (/النبي|رسول|صلى|أنس|أسامة/.test(all(id))) bad.push(id + ': the ḥadīth itself is told');
+    // the checker's findings (2026-12-26): a gloss names THIS man and THIS sense, and a note says whose the vowels are
+    for (const [id, k, yes, no] of [['zaman-amlihi-alayya', 'yahya', 'Maʿīn', 'Tammam'], ['zaman-nass-amlihi-alayya', 'yahya', 'Maʿīn', 'Tammam'], ['zaman-nass-amlihi-alayya', 'hammad-name', 'Salama', 'Hanifa'], ['zaman-nass-amlihi-alayya', 'fadl-alam', 'Baṣra', 'Hamadhani'], ['zaman-nass-amlihi-alayya', 'humayd', 'ʿAbd ibn Ḥumayd', 'police'],
+      ['zaman-sulaym-wa-al-qalam', 'hasan-name', 'Muʾammal', 'Ziyād'], ['zaman-al-siraj-fi-al-layl', 'ibrahim', 'al-Murādī', 'the prophet'], ['zaman-qalam-bi-dinar', 'maksur', 'broken', 'kasra (ism'], ['zaman-ubayd-wa-ukhtuhu', 'wadaa', 'to put', 'assign'], ['zaman-nass-ibn-al-jawzi', 'jaala', 'to make', 'to begin']]) {
+      const g = ((rd('content/samples/' + id + '/glossary.json').entries[k] || {}).gloss || {}).en || ''; if (!g.includes(yes) || g.includes(no)) bad.push(id + ': the gloss of ' + k + ' is another place\'s: «' + g + '»'); }
+    for (const [id, x] of [['zaman-nass-amlihi-alayya', 'vowelled throughout'], ['zaman-nass-al-siraj', 'no vowel sign and no punctuation at all'], ['zaman-qalam-bi-dinar', "the vowels of chapter 2 are the book's own"], ['zaman-nass-ibn-al-jawzi', "the editor's introduction"], ['zaman-ibn-al-jawzi-wa-al-zuwwar', 'kept off meetings']]) if (!rd('content/samples/' + id + '/manifest.json').attribution.en.includes(x)) bad.push(id + ': the note no longer says «' + x + '»');
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      6 stories in 9 texts: ' + retold + ' words retold, ' + received + ' received (3 misprints put right, 1 printed vowel changed)');
   });

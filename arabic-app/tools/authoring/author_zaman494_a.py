@@ -4,6 +4,9 @@ import sys
 from zaman494_common import *
 only = sys.argv[1:]
 def go(slug): return not only or slug in only
+def NO_HOLLOW(t):
+    """KANA() marks its verb hollow, as كَانَ is; جَعَلَ is a sound verb"""
+    t["grammar"] = ["thulathi-mujarrad-babs" if x == "hollow-verbs" else x for x in t["grammar"]]; return t
 
 # ---- 1 · the pen for a dinar ----------------------------------------------------------------------------------------------
 MU = ("مُحَمَّدٍ", "Muḥammad", "Muhammed")
@@ -13,8 +16,8 @@ if go("zaman-qalam-bi-dinar"):
     retell("zaman-qalam-bi-dinar", 2, {"ar": "قَلَمٌ بِدِينَارٍ", "en": "A pen for a dinar", "tr": "Bir dinara bir kalem"},
       {"ar": "انْكَسَرَ الْقَلَمُ فِي الدَّرْسِ", "en": "The pen broke in the middle of the sitting", "tr": "Ders ortasında kalem kırıldı"},
       "siyar", ("ج ١٠ ص ٦٢٩", "vol. 10, p. 629", "c. 10, s. 629"),
-      ("the report tells the broken pen, the cry and the pens that flew to him; his wealth is al-Dhahabī's remark on the same page. The narrator's question, the line on gold and reed and the last two sentences are ours. The report does not say what the shaykh was teaching, who gave the pen or who took the dinar, and neither do we. Its chain (al-Samarqandī from al-Karmīnī) was not traced: it is told as «it is reported».",
-       "kırılan kalem, yapılan ilan ve ona uçan kalemler haberdendir; malının çokluğu aynı sayfada Zehebî'nin sözüdür. Anlatanın sorusu, altın ile kamış cümlesi ve son iki cümle bize aittir. Haber, hocanın ne okuttuğunu, kalemi kimin verdiğini, dinarı kimin aldığını söylemez; biz de söylemeyiz. Senedi (es-Semerkandî'den, o da el-Kermînî'den) araştırılıp bulunamadı: «rivayet edilir» diye anlatılır."),
+      ("the report tells the broken pen, the cry and the pens that flew to him; his wealth is al-Dhahabī's remark on the same page. The narrator's question, the line on time passing while the pen is broken, the line on gold and reed, the words «time is short» and the last two sentences are ours; so is calling him a seeker of knowledge. The report does not say what the shaykh was teaching, who gave the pen or who took the dinar, and neither do we. Its chain (al-Samarqandī from al-Karmīnī) was not traced, so we say nothing of its soundness.",
+       "kırılan kalem, yapılan ilan ve ona uçan kalemler haberdendir; malının çokluğu aynı sayfada Zehebî'nin sözüdür. Anlatanın sorusu, kalem kırıkken geçen vakit cümlesi, altın ile kamış cümlesi, «vakit azdır» sözü ve son iki cümle bize aittir; ona ilim talebesi diyen de biziz. Haber, hocanın ne okuttuğunu, kalemi kimin verdiğini, dinarı kimin aldığını söylemez; biz de söylemeyiz. Senedi (es-Semerkandî'den, o da el-Kermînî'den) araştırılıp bulunamadı; onun için sıhhati hakkında bir şey demiyoruz."),
       [("Muḥammad ibn Salām sat in the sitting of a shaykh.", "Muhammed b. Selâm bir hocanın meclisinde oturdu.",
         [V("جَلَسَ", "jalasa"), NM("مُحَمَّدُ", "muhammad", "fail", note=NT), BN_("raf", MU), NM("سَلَامٍ", "salam-name", "mi"), J("فِي", "مَجْلِسِ", "majlis", H("جَلَسَ", "sat"), mudaf=True), I("شَيْخٍ.", "shaykh")]),
        ("He was a seeker of knowledge, and in his hand was a pen.", "O bir ilim talebesiydi; elinde de bir kalem vardı.",
@@ -29,7 +32,7 @@ if go("zaman-qalam-bi-dinar"):
         [M("الدِّينَارُ", "dinar"), J("مِنْ", "ذَهَبٍ،", "dhahab-gold", HK), M("الْقَلَمُ", "qalam", pre="wa"), J("مِنْ", "قَصَبٍ!", "qasab-ant", HK)]),
        ("The people heard, and the pens flew to him!", "İnsanlar duydu; kalemler ona uçuverdi!",
         [V("سَمِعَ", "samia"), F("النَّاسُ،", "nas"), V("طَارَتْ", "tara", pre="fa"), JP("إِلَيْهِ", "هِ", H("طَارَ", "flew"), MU), F("الْأَقْلَامُ!", "qalam")]),
-       ("He had much wealth, but time is short.", "Malı çoktu; ama vakti azdı.",
+       ("He had much wealth, but time is short.", "Malı çoktu; ama vakit azdır.",
         [JP("لَهُ", "هُ", HKM, MU), ML("مَالٌ", "mal"), A("كَثِيرٌ،", "kathir", "raf", ("مَالٌ", "wealth", "mal")), LAN(), n_("الْوَقْتَ", "waqt", "ismlakinna", "nasb"), n_("قَلِيلٌ.", "qalil", "khlakinna", "raf")]),
        ("The worth of the pen is small, and the worth of time is great.", "Kalemin değeri azdır, vaktin değeri büyüktür.",
         [M("قِيمَةُ", "qima-value", mudaf=True), I("الْقَلَمِ", "qalam"), K("قَلِيلَةٌ،", "qalil"), M("قِيمَةُ", "qima-value", pre="wa", mudaf=True), I("الْوَقْتِ", "waqt"), K("كَبِيرَةٌ.", "kabir")]),
@@ -38,6 +41,7 @@ if go("zaman-qalam-bi-dinar"):
       page="32", new=BIKANDI,
       note=("وَالْفَصْلُ الثَّانِي لَفْظُ الْكِتَابِ نَفْسُهُ. ", "THE WORDS OF THE BOOK: chapter 2 is the book's own text, letter for letter; only a few marks of punctuation are ours. ", "KİTABIN SÖZÜ: 2. bölüm harfi harfine kitabın kendi metnidir; yalnız birkaç noktalama işareti bizdendir. "),
       more=("وَهُنَاكَ «كَانَ الشَّيْخُ يُمْلِي» وَ«تَطَايَرَتْ»، وَلَيْسَ ذَلِكَ فِي الْمَصْدَرِ. ", "(That book writes that the shaykh «was dictating» and the pens «تطايرت»; the source has neither.) ", "(O kitapta hocanın «imlâ ettirdiği» ve «تطايرت» sözü geçer; kaynakta ikisi de yoktur.) "),
+      vow2=("وَضَبْطُ الْفَصْلِ الثَّانِي ضَبْطُ الْكِتَابِ. ", "the vowels of chapter 2 are the book's own", "2. bölümün harekeleri kitabındır"),
       text_title=CH2, text=[
        ("The pen of Muḥammad ibn Salām al-Bīkandī broke in the sitting of a shaykh,", "Muhammed b. Selâm el-Bîkendî'nin kalemi bir hocanın meclisinde kırıldı;",
         [V("انْكَسَرَ", "inkasara"), F("قَلَمُ", "qalam", mudaf=True), NM("مُحَمَّدِ", "muhammad", "mi", note=NT), BN_("jarr", MU), NM("سَلَامٍ", "salam-name", "mi"), NAME("الْبِيكَنْدِيِّ", "bikandi", "naat", "jarr", of=MU), J("فِي", "مَجْلِسِ", "majlis", H("انْكَسَرَ", "broke"), mudaf=True), I("شَيْخٍ،", "shaykh")]),
@@ -57,8 +61,8 @@ if go("zaman-ubayd-wa-ukhtuhu"):
     retell("zaman-ubayd-wa-ukhtuhu", 2, {"ar": "عُبَيْدٌ وَأُخْتُهُ", "en": "ʿUbayd and his sister", "tr": "Ubeyd ile kız kardeşi"},
       {"ar": "ثَلَاثُونَ سَنَةً وَالْقَلَمُ فِي يَدِهِ", "en": "Thirty years with the pen in his hand", "tr": "Otuz yıl, kalem elinde"},
       "jami", ("ج ٢ ص ١٧٨، رَقْم ١٥٤٢", "vol. 2, p. 178, no. 1542", "c. 2, s. 178, no. 1542"),
-      ("the report is one sentence in ʿUbayd's own mouth: thirty years, at night, his sister put the food in his mouth while he wrote. The question, the order of the scene and the last sentence are ours. The report names neither the sister nor what he wrote. One man in its chain (Muḥammad ibn Ibrāhīm ibn Nāṣiḥ) was not traced.",
-       "haber, Ubeyd'in ağzından tek cümledir: otuz yıl boyunca geceleri o yazarken lokmayı ağzına kız kardeşi verirdi. Soru, sahnenin sırası ve son cümle bize aittir. Haber ne kız kardeşin adını ne de Ubeyd'in ne yazdığını söyler. Senedindeki bir râvi (Muhammed b. İbrâhîm b. Nâsıh) araştırılıp bulunamadı."),
+      ("the report is one sentence in ʿUbayd's own mouth: thirty years, at night, his sister put the food in his mouth while he wrote. That he was a scholar of Kufa is from the Siyar (11:458). The question, the coming of the food, the order of the scene and the last sentence are ours. The report names neither the sister nor what he wrote. One man in its chain (Muḥammad ibn Ibrāhīm ibn Nāṣiḥ) was not traced.",
+       "haber, Ubeyd'in ağzından tek cümledir: otuz yıl boyunca geceleri o yazarken lokmayı ağzına kız kardeşi verirdi. Kûfeli bir âlim olduğu Siyer'dendir (11:458). Soru, yemeğin gelmesi, sahnenin sırası ve son cümle bize aittir. Haber ne kız kardeşin adını ne de Ubeyd'in ne yazdığını söyler. Senedindeki bir râvi (Muhammed b. İbrâhîm b. Nâsıh) araştırılıp bulunamadı."),
       [("ʿUbayd ibn Yaʿīsh was a scholar from Kufa, and he had a sister.", "Ubeyd b. Yaîş, Kûfeli bir âlimdi; bir de kız kardeşi vardı.",
         [NM("عُبَيْدُ", "ubayd-name", "mubt", note=NT), BN_("raf", UB), NM("يَعِيشَ", "yaish-name", "mi", dipt="wazn"), K("عَالِمٌ", "alim-scholar"), J("مِنَ", "الْكُوفَةِ،", "kufa", HA("عَالِمٌ")), JP("لَهُ", "هُ", HKM, UB, pre="wa"), ML("أُخْتٌ.", "ukht")]),
        ("At night he sits and writes.", "Geceleyin oturur, yazar.",
@@ -83,6 +87,7 @@ if go("zaman-ubayd-wa-ukhtuhu"):
            "alqama-feed": NV("أَلْقَمَ", "ل ق م", 4, "to put a bite of food into someone's mouth (Form IV; from لُقْمَة «a bite»)", "ağzına lokma vermek (if'âl bâbı; لُقْمَة «lokma»dan)", 5)},
       note=("وَالْفَصْلُ الثَّانِي لَفْظُ الْكِتَابِ نَفْسُهُ، وَالسَّامِعُ عَمَّارُ بْنُ رَجَاءٍ. ", "THE WORDS OF THE BOOK: chapter 2 is the book's own text, the hearer being ʿAmmār ibn Rajāʾ; we write يَعِيشَ without the print's tanwīn (يَعِيشٍ), as al-Dhahabī vowels it (Siyar 11:459), for it is a name on the measure of a verb. ", "KİTABIN SÖZÜ: 2. bölüm kitabın kendi metnidir; işiten Ammâr b. Recâ'dır. Baskıdaki tenvinli «يَعِيشٍ» yerine «يَعِيشَ» yazdık: Zehebî böyle harekeler (Siyer 11:459), çünkü fiil vezninde bir addır. "),
       more=("وَفِيهِ «أَكْتُبُ الْحَدِيثَ»، وَفِي الْمَصْدَرِ «أَكْتُبُ» فَقَطْ. ", "(That book writes «I was writing the ḥadīth»; the source has only «I was writing».) ", "(O kitapta «hadis yazarken» denir; kaynakta yalnız «yazarken» vardır.) "),
+      vow2=("وَضَبْطُ الْفَصْلِ الثَّانِي ضَبْطُ الْكِتَابِ إِلَّا مَا ذُكِرَ. ", "the vowels of chapter 2 are the book's own, but for the one named above", "2. bölümün harekeleri, yukarıda anılan biri dışında, kitabındır"),
       chg=[("يَعِيشٍ", "يَعِيشَ")], text_title=CH2, text=[
        ("I heard ʿUbayd ibn Yaʿīsh say:", "Ubeyd b. Yaîş'in şöyle dediğini işittim:",
         [VERB("سَمِعْتُ", "samia", "mtu", note=(" — وَهُوَ عَمَّارُ بْنُ رَجَاءٍ", " — ʿAmmār ibn Rajāʾ", " — konuşan Ammâr b. Recâ")), NM("عُبَيْدَ", "ubayd-name", "maful", note=NT), BN_("nasb", UB), NM("يَعِيشَ", "yaish-name", "mi", dipt="wazn"), V("يَقُولُ:", "qala", UB, k="u", cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ", "; the clause is a ḥāl, in the seat of nasb", "; cümle hâl olarak mahallen mansûb"))]),
@@ -100,8 +105,8 @@ if go("zaman-sulaym-wa-al-qalam"):
     retell("zaman-sulaym-wa-al-qalam", 2, {"ar": "سُلَيْمٌ وَالْقَلَمُ", "en": "Sulaym and his pen", "tr": "Süleym ile kalemi"},
       {"ar": "مَاذَا يَقُولُ وَهُوَ يُصْلِحُ الْقَلَمَ؟", "en": "What is he saying while he mends the pen?", "tr": "Kalemi onarırken ne söylüyor?"},
       "tabyin", ("ص ٢٦٣", "p. 263", "s. 263"),
-      ("the report tells the worn pen, the mending, the moving lips and what they meant; that he read and copied much is said just before it on the same page. The knife, the questions and the two sentences on hand and tongue and on the short moment are ours.",
-       "körelen kalem, onarma, kıpırdayan dudaklar ve bunun ne demek olduğu haberdendir; çok okuyup çok yazdığı aynı sayfada hemen önce söylenir. Bıçak, sorular, el ile dil ve kısacık an üzerine olan iki cümle bize aittir."),
+      ("the report tells the worn pen, the mending, the moving lips and what they meant; that he read and copied much, and let no time pass without use, is said just before it on the same page. The knife, the questions and the two sentences on hand and tongue and on the short moment are ours.",
+       "körelen kalem, onarma, kıpırdayan dudaklar ve bunun ne demek olduğu haberdendir; çok okuyup çok yazdığı ve hiçbir vakti faydasız geçirmediği aynı sayfada hemen önce söylenir. Bıçak, sorular, el ile dil ve kısacık an üzerine olan iki cümle bize aittir."),
       [("Sulaym was a scholar; he wrote much and read much.", "Süleym bir âlimdi; çok yazar, çok okurdu.",
         [NM("سُلَيْمٌ", "sulaym-razi", "mubt"), K("عَالِمٌ،", "alim-scholar"), V("يَكْتُبُ", "kataba", SU, k="u"), KATHIRAN("كَثِيرًا"), V("يَقْرَأُ", "qaraa", SU, k="u", pre="wa"), KATHIRAN("كَثِيرًا.")]),
        ("One day he wrote until the pen was worn down.", "Bir gün yazdı, yazdı; kalemin ucu köreldi.",
@@ -114,7 +119,7 @@ if go("zaman-sulaym-wa-al-qalam"):
         [NM("سُلَيْمٌ", "sulaym-razi", "mubt"), V("يُصْلِحُ", "aslaha", SU, k="u", cl=KH_MUBT), O("الْقَلَمَ،", "qalam"), HALIYA(P("هُوَ", "huwa", SU, pre="wa")), V("يُحَرِّكُ", "harraka", SU, k="u", cl=KH_MUBT), n_("شَفَتَيْهِ!", "shafa-lip", "maful", "nasb", sign="du", enc="هِ", ref=SU)]),
        ("What is he saying? Is he talking?", "Ne diyor? Konuşuyor mu?",
         [MADHA(), V("يَقُولُ؟", "qala", SU, k="u"), HAL_(), V("يَتَكَلَّمُ؟", "takallama", SU, k="u")]),
-       ("The man knew: Sulaym is reading!", "Adam anladı: Süleym okuyor!",
+       ("The man understood: Sulaym is reading!", "Adam anladı: Süleym okuyor!",
         [V("عَلِمَ", "alima"), F("الرَّجُلُ:", "rajul"), NM("سُلَيْمٌ", "sulaym-razi", "mubt"), V("يَقْرَأُ!", "qaraa", SU, k="u", cl=KH_MUBT)]),
        ("The hand works, and the tongue reads.", "El çalışıyor, dil okuyor.",
         [M("الْيَدُ", "yad"), V("تَعْمَلُ،", "amila", ("الْيَدِ", "the hand", "el"), k="u", hid="هِيَ", cl=KH_MUBT), M("اللِّسَانُ", "lisan", pre="wa"), V("يَقْرَأُ.", "qaraa", ("اللِّسَانِ", "the tongue", "dil"), k="u", cl=KH_MUBT)]),
@@ -130,6 +135,7 @@ if go("zaman-sulaym-wa-al-qalam"):
            "farigh": NN("فَارِغ", "ف ر غ", "empty; free, with nothing to do (ism fāʿil of فَرَغَ)", "boş; işsiz, boşta (فَرَغَ'nin ism-i fâili)", 2)},
       note=("وَالْفَصْلُ الثَّانِي لَفْظُ الْكِتَابِ نَفْسُهُ، وَالرَّاوِي شَيْخُ ابْنِ عَسَاكِرَ أَبُو الْفَرَجِ الْإِسْفَرَايِينِيُّ. ", "THE WORDS OF THE BOOK: chapter 2 is the book's own text (the teller is Ibn ʿAsākir's shaykh Abū al-Faraj al-Isfarāyīnī); the e-text leaves many of its vowels out and those are ours, «فَعَلِمَ» read in the active among them. ", "KİTABIN SÖZÜ: 2. bölüm kitabın kendi metnidir (anlatan, İbn Asâkir'in hocası Ebü'l-Ferec el-İsferâyînî'dir). Dijital metin birçok harekeyi yazmaz; onları biz koyduk, ma'lûm okuduğumuz «فَعَلِمَ» de bunlardandır. "),
       more=("وَفِي ذَلِكَ الْكِتَابِ أَنَّهُ كَانَ يَذْكُرُ اللَّهَ، وَفِي الْمَصْدَرِ «يَقْرَأُ». ", "(That book explains the moving lips as remembrance of God; the source says that he was reading.) ", "(O kitap dudakların kıpırdamasını zikir diye açıklar; kaynak ise «okuyordu» der.) "),
+      vow2=("وَضَبْطُ الْفَصْلِ الثَّانِي ضَبْطُ الْكِتَابِ فِيمَا ضَبَطَهُ، وَسَائِرُهُ مِنَّا. ", "chapter 2 keeps the vowels the book prints, and the rest of them are ours", "2. bölümde kitabın yazdığı harekeler korunmuştur, kalanı bizdendir"),
       text_title=CH2, text=[
        ("And al-Muʾammal ibn al-Ḥasan told me that he saw Sulaym when his pen had worn down,", "El-Müemmel b. el-Hasan da bana anlattı: Süleym'i, kalemi körelmişken görmüş;",
         [HADDATHANI(pre=("wa",)), NM("الْمُؤَمَّلُ", "muammal-name", "fail"), BN_("raf", MM), NM("الْحَسَنِ", "hasan-name", "mi"), INNA_P("أَنَّهُ", "anna", "هُ", MM, cl=(" — وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ ثَانٍ لِـ«حَدَّثَ»", "; the maṣdar it makes is the second object of «told», in the seat of nasb", "; müevvel masdar «حَدَّثَ» fiilinin ikinci mef'ûlü olarak mahallen mansûb")), V("رَأَى", "raa", MM, cl=KH_ANNA), NM("سُلَيْمًا", "sulaym-razi", "maful"), V("حَفِيَ", "hafiya-pen", cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ عَلَى تَقْدِيرِ «قَدْ»", "; the clause is a ḥāl with قَدْ understood, in the seat of nasb", "; cümle, «قَدْ» takdiriyle hâl olarak mahallen mansûb")), JP("عَلَيْهِ", "هِ", H("حَفِيَ", "wore down"), SU), F("الْقَلَمُ،", "qalam")]),
@@ -137,8 +143,8 @@ if go("zaman-sulaym-wa-al-qalam"):
         [PART("فَإِلَى", "ila", "حَرْفُ جَرٍّ يُفِيدُ انْتِهَاءَ الْغَايَةِ، وَالْجَارُّ وَالْمَجْرُورُ بَعْدَهُ مُتَعَلِّقَانِ بِـ«يُحَرِّكُ».", "إِلَى «until» is a jarr letter for the end of a stretch; the phrase hangs on «moving».", "«İlâ» gâyenin sonunu bildiren cer harfi; câr-mecrûr «يُحَرِّكُ» fiiline müteallik.", ["huruf-jarr"], pre=("fa",), pos="prep"),
          tok("أَنْ", "an-masdariyya", "part", ["an-masdariyya"], "حَرْفٌ مَصْدَرِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ — وَالْمَصْدَرُ الْمُؤَوَّلُ مِنْهُ وَمِنَ الْفِعْلِ الْمَاضِي بَعْدَهُ فِي مَحَلِّ جَرٍّ بِـ«إِلَى».", "أَنْ, a particle that turns the verb into a maṣdar — the maṣdar it makes with the past verb after it is in the seat of jarr after إِلَى.", "«En» masdar harfi — sonrasındaki mâzî fiille yaptığı masdar «ilâ» ile mahallen mecrûrdur."),
          V("قَطَّهُ", "qatta-pen", SU, enc="هُ", encref=("الْقَلَمِ", "the pen", "kalem")),
-         KANA("جَعَلَ", "m", ("هُوَ", SU), lex="jaala"), V("يُحَرِّكُ", "harraka", SU, k="u", cl=KH_FIL), n_("شَفَتَيْهِ،", "shafa-lip", "maful", "nasb", sign="du", enc="هِ", ref=SU)]),
-       ("so he knew that he was reading over against his mending of the pen,", "bundan anlamış ki kalemi düzeltirken bir yandan okuyor,",
+         NO_HOLLOW(KANA("جَعَلَ", "m", ("هُوَ", SU), lex="jaala")), V("يُحَرِّكُ", "harraka", SU, k="u", cl=KH_FIL), n_("شَفَتَيْهِ،", "shafa-lip", "maful", "nasb", sign="du", enc="هِ", ref=SU)]),
+       ("so he understood that he was reading alongside his mending of the pen,", "bundan anlamış ki kalemi düzeltirken bir yandan okuyor,",
         [V("عَلِمَ", "alima", MM, pre="fa"), INNA_P("أَنَّهُ", "anna", "هُ", SU, cl=(" — وَالْمَصْدَرُ الْمُؤَوَّلُ سَدَّ مَسَدَّ مَفْعُولَيْ «عَلِمَ»", "; its clause fills the place of the two objects of «knew»", "; cümlesi «عَلِمَ» fiilinin iki mef'ûlünün yerini tutar")), V("يَقْرَأُ", "qaraa", SU, k="u", cl=KH_ANNA), JF("bi", "إِزَاءِ", "iza", H("يَقْرَأُ", "reading"), mudaf=True), I("إِصْلَاحِهِ", "islah", enc="هِ", ref=SU, note=(" — مِنْ إِضَافَةِ الْمَصْدَرِ إِلَى فَاعِلِهِ", " — a maṣdar annexed to its doer", " — masdar fâiline muzâftır")), n_("الْقَلَمَ،", "qalam", "maful", "nasb", note=(" — مَفْعُولُ الْمَصْدَرِ «إِصْلَاحِ»", " — of the maṣdar «mending»", " — «إِصْلَاح» masdarının mef'ûlü"), g=("imal-al-masdar",))]),
        ("lest any time should pass over him while he was idle — or as he said it.", "üzerinden boş bir vakit geçmesin diye. Yahut nasıl dediyse öyle.",
         [LILA(H("يَقْرَأُ", "reading")), V("يَمْضِيَ", "mada", k="usla"), JP("عَلَيْهِ", "هِ", H("يَمْضِيَ", "pass"), SU), F("زَمَانٌ", "zaman"), HALIYA(P("هُوَ", "huwa", SU, pre="wa")), K("فَارِغٌ،", "farigh"),

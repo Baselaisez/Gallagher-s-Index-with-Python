@@ -16,14 +16,14 @@ Hocam, dizi **Abdülfettâh Ebû Gudde'nin** «Kıymetü'z-zemen inde'l-ulemâ»
 
 | No | Hikâye | Mesele | A (yaptığımız) | B |
 |---|---|---|---|---|
-| 1 | Kalem | Senedi (es-Semerkandî, el-Kermînî'den) araştırılıp bulunamadı. | «rivayet edilir» notuyla kaldı | kaldırılsın |
+| 1 | Kalem | Senedi (es-Semerkandî, el-Kermînî'den) araştırılıp bulunamadı. | kaldı; notta «sıhhati hakkında bir şey demiyoruz» dendi | kaldırılsın |
 | 2 | Ubeyd | Senedinde Muhammed b. İbrâhim b. Nâsıh'ın hâlini bulamadık. Gerisi hâfızlardır. | notta söylendi, kaldı | kaldırılsın |
 | 3 | Süleym | Kaynak «**okuduğunu** anladı» der. Ebû Gudde bunu **zikir** diye açıklar. | kaynağa uyduk: «okuyor» | zikir de söylensin |
-| 4 | Cevzî | Boş ziyareti ve gıybeti kınaması alınmadı; yalnız ne yaptığı anlatıldı. | kısa anlatım | o cümleler de girsin |
+| 4 | Cevzî | Boş ziyareti ve gıybeti kınaması, ziyaretlerden hoşlanmayıp elinden geldiğince kaçınması alınmadı; yalnız ne yaptığı anlatıldı. «Araya soğukluk girerdi» sözü yerine «kırılmalarını istemiyor» dendi. | kısa anlatım | o cümleler de girsin |
 | 5 | Kandil | Gece uykusuz çalışmayı anlatır. Notta «çocuğun uykusuna ölçü değildir» dedik. | yalnız notta | ekranda da söylensin |
-| 6 | Kandil | Haberin anlatıldığı günü nüshalar farklı verir. | gün alınmadı | alınsın |
+| 6 | Kandil | Haberin anlatıldığı günü iki kitap farklı verir: kullandığımız baskıda Şevvâl'in yedisi, Ebû Gudde'de altısı. | gün alınmadı | alınsın |
 
-**Bize ait cümleler.** Anlatım bölümlerinde kaynakta olmayan şunlar vardır; her birini notta da söyledik. Kalem: «Şimdi ne yapacak?», dinar altından kalem kamıştan, «Kalemin değeri azdır, vaktin değeri büyüktür», «Dinar geri gelir, vakit geri gelmez». Ubeyd: «Kalem elinde; peki nasıl yiyecek?», «her satırda kız kardeşi de onunlaydı». Süleym: bıçak, «Ne diyor? Konuşuyor mu?», «El çalışıyor, dil okuyor», «Kısacık an da vakittir». Yazdır: «Kitaptan olması daha iyi; ama vakit beklemez». Cevzî: «Ne yapsın?», «Ziyaretçiler yanındayken eli çalışır», «Ziyaretten sonra kâğıt hazır, kalem hazır». Kandil: iki ayrı gece, «Bu âlim hiç uyur mu?». Uygun olmayanı çizmeniz yeter.
+**Bize ait cümleler.** Anlatım bölümlerinde kaynakta olmayan şunlar vardır; her birini notta da söyledik. Kalem: «ilim talebesi» demek, «Şimdi ne yapacak?», «vakit geçiyor, kalem kırık», «vakit azdır», dinar altından kalem kamıştan, «Kalemin değeri azdır, vaktin değeri büyüktür», «Dinar geri gelir, vakit geri gelmez». Ubeyd: yemeğin gelişi, «Kalem elinde; peki nasıl yiyecek?», «her satırda kız kardeşi de onunlaydı». Süleym: bıçak, «Ne diyor? Konuşuyor mu?», «El çalışıyor, dil okuyor», «Kısacık an da vakittir». Yazdır: «Kitaptan olması daha iyi; ama vakit beklemez», sondaki «vakit de kaybolmadı». Cevzî: «Ne yapsın?», «Ziyaretçiler yanındayken eli çalışır», «Ziyaretten sonra kâğıt hazır, kalem hazır». Kandil: iki ayrı gece, «Bu âlim hiç uyur mu?». Uygun olmayanı çizmeniz yeter.
 
 ## 2. Metin, hareke ve i'râb
 
