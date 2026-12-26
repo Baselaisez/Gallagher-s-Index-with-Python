@@ -42,6 +42,28 @@ class Lessons491(unittest.TestCase):
         def g(s, d): del self.of(d, "e1")["find"]
         self.refused(g, "no find")
 
+    def test_idhan_before_a_present_verb(self):   # it would be «إِذَنْ نَفْتَحَ»
+        def p(s, d): w = d["tales"]["kapi"]["parts"][4][4]["w"]; w[next(i for i, x in enumerate(w) if x["s"] == "نَفْتَحُ") - 1]["s"] = "إِذَنْ"
+        self.refused(p, "would be manṣūb")
+
+    def test_the_meanings_in_a_line_to_be_found(self):
+        def p(s, d): self.of(d, "z5")["find"]["ask"]["tr"] = "Muallim kendini anlatıyor: «ben». O kelimeye dokun."
+        self.refused(p, "the question asks for «ben»")
+        def g(s, d): self.of(d, "m1")["find"]["gl"]["ثَانِيَةً"]["en"] = "second (ordinal"
+        self.refused(g, "is no meaning of")
+        def n(s, d): self.of(d, "z2")["find"]["gl"]["رِيحٌ"] = {"tr": "rüzgâr", "en": "wind"}
+        self.refused(n, "which is not in the line")
+        w = {w[0]: w[1:] for w in L.line_words(self.of(self.D, "z2")["find"])}; self.assertEqual(w["الرِّيحُ"], ["rüzgâr", "the wind"])
+
+    def test_no_meaning_on_the_page_is_cut(self):   # «second (ordinal; the second)» was cut at the sign inside the brackets
+        R = L.resolved(L.take(self.D)); n = 0
+        for s in (s for u in R["units"] for s in u["sittings"]):
+            for w in [w for z in s["tale"]["sens"] for w in z["w"]] + s["find"]["w"]:
+                for g in w[1:]: n += 1; self.assertTrue(g and g.count("(") == g.count(")"), (s["id"], w))
+            t = s.get("table")
+            if t: self.assertEqual(len(t["say"]), len(t["rows"])); self.assertEqual(len({tuple(x) for x in t["say"]}), len(t["rows"]), s["id"]); self.assertTrue(all(all(x) for x in t["say"]))   # beside every empty place stands what to say, no two alike
+        self.assertGreater(n, 500)
+
     def test_the_whose_question(self):
         def p(s, d): q = next(q for q in self.of(d, "m1")["qs"] if q["k"] == "kim"); q["right"] = (q["right"] + 1) % 3
         self.refused(p, "`right` says")

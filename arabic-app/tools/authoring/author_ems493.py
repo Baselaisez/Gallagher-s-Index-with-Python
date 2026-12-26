@@ -81,7 +81,7 @@ HINT = {
     "z8": ("Karşındaki erkekler: başta تَـ, sonda ـُونَ.", "The men before you: تَـ in front, ـُونَ at the end."),
     "z9": ("Karşındaki kadın: başta تَـ, sonda ـِينَ.", "A woman before you: تَـ in front, ـِينَ at the end."),
     "z11": ("Karşındaki kadınlar: başta تَـ, sonda ـْنَ.", "The women before you: تَـ in front, ـْنَ at the end."),
-    "z12": ("«Ben»: baştaki harfe bak, elif olur.", "«I»: look at the letter in front; it is an alif."),
+    "z12": ("«Ben»: baştaki harf أَ olur.", "«I»: the letter in front is أَ."),
     "z13": ("«Biz»: baştaki harf نَـ olur.", "«We»: the letter in front is نَـ."),
 }
 for k, (tr, en) in WHY.items(): M["why"][k] = two("{x} «{g}» demek: " + tr + ".", "{x} means «{g}»: " + en + ".")
@@ -169,7 +169,7 @@ def end(r, k, marks, tr, en, hint, new=False):
 
 def order(r, ks, hint, tell_): return dict(k="order", ask=two("Okunuş sırasına koy.", "Put them in the order of the recitation."), items=[f(r, k) for k in ks], hint=hint, tell=tell_)
 def ref(st, ch, sen): return {"st": st, "ch": ch, "sen": sen, "from": 0, "to": len(L.chapter(st, ch)[sen]) - 1}
-def find(st, ch, sen, wants, ask, tell_): return dict(at=ref(st, ch, sen), want=wants, ask=two(*ask), tell=two(*tell_))
+def find(st, ch, sen, wants, ask, tell_, gl=None): return dict(at=ref(st, ch, sen), want=wants, ask=two(*ask), tell=two(*tell_), **({"gl": {w: two(*x) for w, x in gl.items()}} if gl else {}))          # gl: what a word means in THIS line, where the shelf's dictionary says another of its meanings («الرِّيح: koku») or only its parts
 def term(ar, tr, en): return dict(ar=ar, tr=tr, en=en)
 
 

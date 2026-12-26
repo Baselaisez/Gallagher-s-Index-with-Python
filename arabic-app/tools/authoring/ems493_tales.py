@@ -9,8 +9,8 @@ Yağmur geldi ve su, farenin evine girdi. | The rain came, and the water went in
 بَيْتَ | evine | the house of
 الْفَأْرِ. | farenin | the mouse
 
-Karga farenin sesini duydu ve file gitti. | The crow heard the mouse’s voice and went to the elephant.
-سَمِعَ | duydu | heard | سمع 4 m0
+Karga farenin sesini işitti ve file gitti. | The crow heard the mouse’s voice and went to the elephant.
+سَمِعَ | işitti | heard | سمع 4 m0
 الْغُرَابُ | karga | the crow
 صَوْتَ | sesini | the voice of
 الْفَأْرِ، | farenin | the mouse
@@ -160,11 +160,11 @@ Kız arkadaşları geldi, hep birlikte ormanda aradılar. | Their friends came, 
 فِي | içinde | in
 الْغَابَةِ. | ormanın | the forest
 
-Eve döndüler ve küçük bir ses duydular. | They went back home and heard a small sound.
+Eve döndüler ve küçük bir ses işittiler. | They went back home and heard a small sound.
 رَجَعْنَ | döndüler | they went back | رجع 2 m5
 إِلَى | -e doğru | to
 الْبَيْتِ، | ev | the house
-فَسَمِعْنَ | ve duydular | and they heard | سمع 4 m5 فَ
+فَسَمِعْنَ | ve işittiler | and they heard | سمع 4 m5 فَ
 صَوْتًا | bir ses | a sound
 صَغِيرًا. | küçük | small
 
@@ -202,26 +202,26 @@ Arkadaşlara da dedi: «Büyük bir taş ittiniz mi?» | And he said to the frie
 حَجَرًا | bir taş | a stone
 كَبِيرًا؟ | büyük | big
 """, """
-Dede kıza dedi: «Kuzunun sesini duydun mu?» | And he said to the girl: “Did you hear the lamb’s voice?”
+Dede kıza dedi: «Kuzunun sesini işittin mi?» | And he said to the girl: “Did you hear the lamb’s voice?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْبِنْتِ: | kıza | to the girl
 هَلْ | mi? | did
-سَمِعْتِ | duydun | you hear | سمع 4 m9
+سَمِعْتِ | işittin | you hear | سمع 4 m9
 صَوْتَ | sesini | the voice of
 الْخَرُوفِ؟ | kuzunun | the lamb
 
-İki kız kardeşe de dedi: «İkiniz onun sesini duydunuz mu?» | And he said to the two sisters: “Did the two of you hear its voice?”
+İki kız kardeşe de dedi: «İkiniz onun sesini işittiniz mi?» | And he said to the two sisters: “Did the two of you hear its voice?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْأُخْتَيْنِ: | iki kız kardeşe | to the two sisters
 هَلْ | mi? | did
-سَمِعْتُمَا | ikiniz duydunuz | the two of you hear | سمع 4 m7
+سَمِعْتُمَا | ikiniz işittiniz | the two of you hear | سمع 4 m7
 صَوْتَهُ؟ | onun sesini | its voice
 
-Kızlara da dedi: «Onun sesini duydunuz mu?» | And he said to the girls: “Did you hear its voice?”
+Kızlara da dedi: «Onun sesini işittiniz mi?» | And he said to the girls: “Did you hear its voice?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْبَنَاتِ: | kızlara | to the girls
 هَلْ | mi? | did
-سَمِعْتُنَّ | duydunuz | you hear | سمع 4 m11
+سَمِعْتُنَّ | işittiniz | you hear | سمع 4 m11
 صَوْتَهُ؟ | onun sesini | its voice
 
 Kuzu ise dedenin arkasındaydı! | And the lamb was behind the grandfather!
@@ -324,7 +324,7 @@ Kız arkadaşları da su taşıyor. | And her friends carry the water.
 يَفْتَحُ | açar | opens | فتح 3 z0
 الْبَابَ؟ | kapıyı | the door
 """, """
-Dede çocuğa dedi: «Bahçenin kapısını sen mi açıyorsun?» | The grandfather said to the boy: “Do you open the garden door?”
+Dede çocuğa dedi: «Bahçenin kapısını açıyor musun?» | The grandfather said to the boy: “Do you open the garden door?”
 قَالَ | dedi | said | قول 1 m0
 الْجَدُّ | dede | the grandfather
 لِلْوَلَدِ: | çocuğa | to the boy
@@ -333,7 +333,7 @@ Dede çocuğa dedi: «Bahçenin kapısını sen mi açıyorsun?» | The grandfat
 بَابَ | kapısını | the door of
 الْبُسْتَانِ؟ | bahçenin | the garden
 
-İki kardeşe de dedi: «Bahçenin kapısını ikiniz mi açıyorsunuz?» | And he said to the two brothers: “Do the two of you open the garden door?”
+İki kardeşe de dedi: «İkiniz bahçenin kapısını açıyor musunuz?» | And he said to the two brothers: “Do the two of you open the garden door?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْأَخَوَيْنِ: | iki kardeşe | to the two brothers
 هَلْ | mi? | do
@@ -341,7 +341,7 @@ Dede çocuğa dedi: «Bahçenin kapısını sen mi açıyorsun?» | The grandfat
 بَابَ | kapısını | the door of
 الْبُسْتَانِ؟ | bahçenin | the garden
 
-Arkadaşlara da dedi: «Bahçenin kapısını siz mi açıyorsunuz?» | And he said to the friends: “Do you open the garden door?”
+Arkadaşlara da dedi: «Bahçenin kapısını açıyor musunuz?» | And he said to the friends: “Do you open the garden door?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْأَصْحَابِ: | arkadaşlara | to the friends
 هَلْ | mi? | do
@@ -353,30 +353,30 @@ Arkadaşlara da dedi: «Bahçenin kapısını siz mi açıyorsunuz?» | And he s
 قَالُوا: | dediler | they said | قول 1 m2
 لَا! | hayır | no
 """, """
-Dede kıza dedi: «Kapıyı sen mi açıyorsun?» | And he said to the girl: “Do you open the door?”
+Dede kıza dedi: «Kapıyı açıyor musun?» | And he said to the girl: “Do you open the door?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْبِنْتِ: | kıza | to the girl
 هَلْ | mi? | do
 تَفْتَحِينَ | açarsın | you open | فتح 3 z9
 الْبَابَ؟ | kapıyı | the door
 
-İki kız kardeşe de dedi: «Kapıyı ikiniz mi açıyorsunuz?» | And he said to the two sisters: “Do the two of you open the door?”
+İki kız kardeşe de dedi: «İkiniz kapıyı açıyor musunuz?» | And he said to the two sisters: “Do the two of you open the door?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْأُخْتَيْنِ: | iki kız kardeşe | to the two sisters
 هَلْ | mi? | do
 تَفْتَحَانِ | ikiniz açarsınız | the two of you open | فتح 3 z7
 الْبَابَ؟ | kapıyı | the door
 
-Kızlara da dedi: «Kapıyı siz mi açıyorsunuz?» | And he said to the girls: “Do you open the door?”
+Kızlara da dedi: «Kapıyı açıyor musunuz?» | And he said to the girls: “Do you open the door?”
 وَقَالَ | ve dedi | and he said | قول 1 m0 وَ
 لِلْبَنَاتِ: | kızlara | to the girls
 هَلْ | mi? | do
 تَفْتَحْنَ | açarsınız | you open | فتح 3 z11
 الْبَابَ؟ | kapıyı | the door
 
-Sustular ve bir ses duydular. | They fell silent, and they heard a sound.
+Sustular ve bir ses işittiler. | They fell silent, and they heard a sound.
 فَسَكَتُوا، | ve sustular | so they fell silent | سكت 1 m2 فَ
-وَسَمِعُوا | ve duydular | and heard | سمع 4 m2 وَ
+وَسَمِعُوا | ve işittiler | and heard | سمع 4 m2 وَ
 صَوْتًا. | bir ses | a sound
 """, """
 Kapıya baktılar: Kuzu kapıyı başıyla itiyor! | They looked at the door: the lamb is pushing it with its head!
@@ -395,7 +395,7 @@ Dede güldü ve dedi: «Şimdi biliyorum. | The grandfather laughed and said: �
 الْآنَ | şimdi | now
 أَعْرِفُ. | bilirim | I know | عرف 2 z12
 
-Yarın burada ben oturur, bakarım.» | Tomorrow I will sit here and look.”
+Ben yarın burada oturur, bakarım.» | Tomorrow I will sit here and look.”
 أَنَا | ben | I
 أَجْلِسُ | otururum | sit | جلس 2 z12
 هُنَا | burada | here
@@ -408,10 +408,10 @@ Dediler: «Biz de seninle otururuz!» | They said: “And we will sit with you!�
 نَجْلِسُ | otururuz | sit | جلس 2 z13
 مَعَكَ! | seninle | with you
 
-Dede dedi: «Öyleyse kapıyı biz açarız, kuzu da bizimle girer.» | The grandfather said: “Then we open the door, and the lamb comes in with us.”
+Dede dedi: «Kapıyı biz açarız, kuzu da bizimle girer.» | The grandfather said: “We open the door, and the lamb comes in with us.”
 قَالَ | dedi | said | قول 1 m0
 الْجَدُّ: | dede | the grandfather
-إِذَنْ | öyleyse | then
+نَحْنُ | biz | we
 نَفْتَحُ | açarız | we open | فتح 3 z13
 الْبَابَ، | kapıyı | the door
 وَالْخَرُوفُ | kuzu da | and the lamb

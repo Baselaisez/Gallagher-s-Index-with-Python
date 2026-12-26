@@ -253,7 +253,13 @@ def check(D=None):
             if s.get("find"):
                 r = s["find"]["at"]
                 if r["st"][:1] == "@": bad.append(f"{at}: the line to find is no line of the shelf"); continue
-                hit = found(s["find"])
+                hit = found(s["find"]); toks = [t["surface"]["full"] for t in chapter(r["st"], r["ch"])[r["sen"]]]
+                bad.extend(f"{at}: a meaning for {w}, which is not in the line" for w in s["find"].get("gl") or {} if w not in toks)
+                for w in line_words(s["find"]):          # the meaning he sees when he touches a wrong word: whole, and never the very word of the question
+                    for n, l in ((1, "tr"), (2, "en")):
+                        if len(w) < 2: continue
+                        if w[n].count("(") != w[n].count(")") or not w[n].strip(): bad.append(f"{at}: «{w[n]}» is no meaning of {w[0]}")
+                        if w[n] in re.findall("«([^»]+)»", s["find"]["ask"][l]) and not re.search(ACT[l], s["find"]["ask"][l].split("».")[-1]): bad.append(f"{at}: the question asks for «{w[n]}», and that is {w[0]} too")
                 if not hit: bad.append(f"{at}: today's form does not stand in the line")
                 own = {w for t in chapter(r["st"], r["ch"])[r["sen"]] for w in bare(t)}
                 for l in ("tr", "en"):
@@ -288,6 +294,9 @@ def check(D=None):
     return D, bad, asked
 
 
+ACT = {"tr": "işe|fiile", "en": "act |verb|they do|it does"}          # «touch what he does»: then the pronoun beside it is no answer
+
+
 def own_check(D):
     """(v493-EMS) the small tales of our own: every verb the engine's, every word with its meaning in both languages, 60 to 90 words a tale over its parts at most five sentences more than one page"""
     bad = []
@@ -304,6 +313,8 @@ def own_check(D):
                         r, b, c = w["v"]; f = all_cells(r, b).get(c)
                         if f is None or w.get("pre", "") + f + w.get("suf", "") != w["s"]: bad.append(f"{at}: {w['s']} is not the {c} of {r}: {f}")
                     elif re.sub("^وَ", "", w["s"]) not in ("نَحْنُ", "تَحْتَ") and re.match("(?:وَ|فَ)?(?:[يتن]َ[\u0621-\u064A]ْ)", w["s"]): bad.append(f"{at}: {w['s']} looks like a verb and names no cell")
+                for a, b in zip(s["w"], s["w"][1:]):          # إِذَنْ at the head of an answer, straight before a verb of what is to come, makes it manṣūb: «إِذَنْ نَفْتَحَ». No sitting teaches that, so no tale says it
+                    if re.sub("^[وف]َ", "", a["s"]) in ("إِذَنْ", "إِذًا") and not a.get("p") and (b.get("v") or ["", 0, ""])[2][:1] == "z": bad.append(f"{at}: «{a['s']} {b['s']}»: the verb would be manṣūb")
     return bad
 
 
@@ -408,33 +419,55 @@ def index(D):
     return out
 
 
+GL = {}
+
+
+def meaning(st, lex):
+    if st not in GL: GL[st] = json.loads((ROOT / f"content/samples/{st}/glossary.json").read_text(encoding="utf-8"))["entries"]
+    return GL[st].get(lex) or {}
+
+
+def token(st, ch, sen, i):
+    """(v492-FIL) a verb says what it means where it stands: «yardım etti» under نَصَرَ, never «yardım etmek»; where the engine is silent, the dictionary's form"""
+    x = whole(st, ch)[sen]; t = x["tokens"][i]
+    if "own" in t: return [t["surface"]["full"] + t.get("punctAfter", ""), t["own"]["tr"], t["own"]["en"]]
+    verb = next((k for k in t.get("segments", []) if k.get("pos") == "verb"), t)["lex"]
+    m = mana492.of(t, x, i, meaning(st, verb)) or {}
+    parts = [meaning(st, x["lex"]) for x in t.get("segments", []) if x.get("lex")] or [meaning(st, t["lex"])]
+    now = meaning(st, verb)
+    # one meaning of a noun or a verb, all of a small word's («hayır; değil»), without the grammar in brackets: the full entry is the word card's
+    short = lambda p, l: re.sub(r"\s*\([^)]*\)", "", (lambda s: re.split(r";(?![^()]*\))", s)[0] if p.get("pos") in ("noun", "verb", "adj") else s)((p.get("gloss") or {}).get(l, ""))).strip(" ,;")
+    return [t["surface"]["full"] + t.get("punctAfter", "")] + [" + ".join(x for x in ((p is now and m.get(l)) or short(p, l) for p in parts) if x) for l in ("tr", "en")]
+
+
+def span(r): return [token(r["st"], r["ch"], r["sen"], i) for i in range(r["from"], r["to"] + 1)]
+
+
+def line_words(f):
+    """the words of a line to be found, each with what it means: `gl` says what it means in this line, else the dictionary"""
+    o = span(f["at"]); G = f.get("gl") or {}
+    for w in o:
+        g = G.get(AR.match(w[0]).group())
+        if g: w[1:] = [g["tr"], g["en"]]
+    return o
+
+
+def cue(D, t, r):
+    """what stands beside an empty place of a table: the meaning, for without it nobody can know which of the forms to say"""
+    r = r if isinstance(r, list) else [r]; p = r[0].get("p") if len(r) > 1 else None; m = verb(next(v for v in D["more"]["verbs"] if (v["root"], v["bab"]) == (t["root"], t["bab"])))
+    i = next(i for i, (q, c) in enumerate(ROWS) if c == r[-1]["cell"] and q == p); return [m["tr"][i], m["en"][i]]
+
+
 def resolved(D):
     """(v491-DRS) the sittings as the page draws them: every form and every reference written out, so a sitting needs no story's body. A word of a tale is
     [as written, meaning tr, meaning en]; in the rule and the worked lines the letters that carry the pattern stand between [ and ]."""
-    take(D); gl = {}
-
-    def meaning(st, lex):
-        if st not in gl: gl[st] = json.loads((ROOT / f"content/samples/{st}/glossary.json").read_text(encoding="utf-8"))["entries"]
-        return gl[st].get(lex) or {}
-
-    def token(st, ch, sen, i):
-        """(v492-FIL) a verb says what it means where it stands: «yardım etti» under نَصَرَ, never «yardım etmek»; where the engine is silent, the dictionary's form"""
-        x = whole(st, ch)[sen]; t = x["tokens"][i]
-        if "own" in t: return [t["surface"]["full"] + t.get("punctAfter", ""), t["own"]["tr"], t["own"]["en"]]
-        verb = next((k for k in t.get("segments", []) if k.get("pos") == "verb"), t)["lex"]
-        m = mana492.of(t, x, i, meaning(st, verb)) or {}
-        parts = [meaning(st, x["lex"]) for x in t.get("segments", []) if x.get("lex")] or [meaning(st, t["lex"])]
-        now = meaning(st, verb)
-        # one meaning of a noun or a verb, all of a small word's («hayır; değil»), without the grammar in brackets: the full entry is the word card's
-        short = lambda p, l: re.sub(r"\s*\([^)]*\)", "", (lambda s: s.split(";")[0] if p.get("pos") in ("noun", "verb", "adj") else s)((p.get("gloss") or {}).get(l, ""))).strip(" ,;")
-        return [t["surface"]["full"] + t.get("punctAfter", "")] + [" + ".join(x for x in ((p is now and m.get(l)) or short(p, l) for p in parts) if x) for l in ("tr", "en")]
-
-    def span(r): return [token(r["st"], r["ch"], r["sen"], i) for i in range(r["from"], r["to"] + 1)]
+    take(D)
 
     def shown(f, how):
         s = f["s"]
         if how == "last": return re.sub("([\u0621-\u064A][\u064B-\u0652]+)$", r"[\1]", s)
         if how == "mid": n = {"mazi": 1, "mudari": 2}[f["cell"]]; m = list(re.finditer("[\u0621-\u064A][\u064B-\u0652]*", s))[n]; return s[:m.start()] + "[" + m.group() + "]" + s[m.end():]
+        if how == "end": return ("[لِ]" + s[2:] if f["cell"] == "liya" else s)[:-2] + "[" + s[-2:] + "]"          # «let him, let him not»: the end is what he looks at, and the لِـ
         if f["cell"] not in ("mudari", "fail", "maful", "liya", "amr", "majzum2") and not new(f["cell"]): return s
         roots = list(f["root"].split()); out = ""                                        # the letters that are not of the three
         front = {"liya": 2, "amr": 1, "majzum2": 1}.get(f["cell"], 1 if f["cell"][0] == "z" else 0)          # (v493-EMS) what stands in front is never one of the three, not even the ن of نَنْصُرُ
@@ -499,12 +532,12 @@ def resolved(D):
         ss = []
         for s in u["sittings"]:
             t = s["tale"]; c = chapter(t["st"], t["ch"]); ids = list(c); full = whole(t["st"], t["ch"])
-            how = "mid" if u["id"] == "bina" else "last" if s["id"] in ("e3", "e4") else "added"
+            how = "mid" if u["id"] == "bina" else "last" if s["id"] in ("e3", "e4") else "end" if s["id"] == "e6" else "added"
             o = {k: s[k] for k in ("id", "tr", "en", "min")}
             o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], t["ch"], i, k) for k in range(len(c[i]))]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
-            if s.get("table"): o["table"] = dict(text(s["table"]), base=cells(s["table"]["root"], s["table"]["bab"])["mazi"], rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
-            f = s["find"]; r = f["at"]; o["find"] = dict(ask=text(f["ask"]), tell=text(f["tell"]), st=r["st"], ch=r["ch"], id=r["sen"], w=span(r), ok=taps(f), tr=full_line(r)["tr"], en=full_line(r)["en"])
+            if s.get("table"): o["table"] = dict(text(s["table"]), base=cells(s["table"]["root"], s["table"]["bab"])["mazi"], rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]], say=[cue(D, s["table"], r) for r in s["table"]["rows"]])
+            f = s["find"]; r = f["at"]; o["find"] = dict(ask=text(f["ask"]), tell=text(f["tell"]), st=r["st"], ch=r["ch"], id=r["sen"], w=line_words(f), ok=taps(f), tr=full_line(r)["tr"], en=full_line(r)["en"])
             for i in o["find"]["ok"]: o["find"]["w"][i] = o["find"]["w"][i][:1]   # the word to be found carries no gloss: the shelf's belongs to its sentence («سَمِعُوا: dinlemediler»); `tell` says what it means
             if s.get("day"): o["day"] = s["day"]
             if t["st"][:1] == "@": o["tale"]["t"] = {k: own_tales()[t["st"][1:]][k] for k in ("tr", "en")}

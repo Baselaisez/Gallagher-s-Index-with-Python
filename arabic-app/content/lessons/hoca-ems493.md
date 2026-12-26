@@ -22,7 +22,7 @@ Yeni ders: 13. 14 günlük yolun hazır günleri: 1, 2, 3, 8, 9, 10.
 - جَاءَ الْمَطَرُ، وَدَخَلَ الْمَاءُ بَيْتَ الْفَأْرِ.  
   Yağmur geldi ve su, farenin evine girdi.
 - سَمِعَ الْغُرَابُ صَوْتَ الْفَأْرِ، فَذَهَبَ إِلَى الْفِيلِ.  
-  Karga farenin sesini duydu ve file gitti.
+  Karga farenin sesini işitti ve file gitti.
 - قَالَ الْفِيلُ: الْقِرْدُ قَرِيبٌ، لِيَنْصُرْ جَارَهُ.  
   Fil dedi: «Maymun yakın; komşusuna yardım etsin.
 - وَالْقِطُّ جَائِعٌ، لَا يَخْرُجْ مَعَهُ.  
@@ -38,6 +38,14 @@ Yeni ders: 13. 14 günlük yolun hazır günleri: 1, 2, 3, 8, 9, 10.
   لَا · يَنْصُرُ · لَا · يَنْصُرْ
 - Şimdi جَلَسَ ile: oturdu. «Otursun, oturmasın.» Son kelimeyi önce söyle, sonra aç.  
   جَلَسَ · لِيَجْلِسْ · لَا · يَجْلِسْ
+
+**Baştaki tekrar soruları** (önceki derslerden):
+1. لَنْ يَنْصُرَ ne demek?  
+   Cevap: **asla yardım etmeyecek** · öteki seçenekler: yardım etmiyor / yardım etmedi  
+   Söylenen: لَنْ يَنْصُرَ «asla yardım etmeyecek» demek: لَنْ gelecek için kesin konuşur.
+2. Hangisi «açılan»?  
+   Cevap: **مَفْتُوحٌ** · öteki seçenekler: فَاتِحٌ / يَفْتَحُ  
+   Söylenen: مَفْتُوحٌ «açılan» demek: başında مَـ, iş ona yapılır.
 
 **Sorular**:
 1. Fil: «Maymun yakın; komşusuna yardım etsin.» Boş yere hangisi gelir?  
@@ -95,6 +103,14 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile: «aç, açma». Son kelimeyi önce söyle, sonra aç.  
   اِفْتَحْ · لَا · تَفْتَحْ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. لِيَجْلِسْ ne demek?  
+   Cevap: **otursun** · öteki seçenekler: oturdu / oturmaz, oturmayacak  
+   Söylenen: لِيَجْلِسْ «otursun» demek: başta لِـ, sonda sükûn; orada olmayana emir.
+2. Hangisi «açmasın»?  
+   Cevap: **لَا يَفْتَحْ** · öteki seçenekler: لَا يَفْتَحُ / لَنْ يَفْتَحَ  
+   Söylenen: لَا يَفْتَحْ «açmasın» demek: başta يَـ, sonda sükûn; orada olmayana yasak.
+
 **Sorular**:
 1. Karga maymunun karşısında: «Komşuna yardım et!» Boş yere hangisi gelir?  
    قَالَ الْغُرَابُ لِلْقِرْدِ: (……) جَارَكَ!  
@@ -151,7 +167,15 @@ Hocanın notu: ……………………………………………………
 - Şimdi ف ت ح ile. Son kelimeyi önce söyle, sonra aç.  
   لِيَفْتَحْ · لَا · يَفْتَحْ · اِفْتَحْ · لَا · تَفْتَحْ
 
-**Cetvel**: قَاطِعٌ · مَقْطُوعٌ · لَمْ يَقْطَعْ · لَنْ يَقْطَعَ · لِيَقْطَعْ · لَا يَقْطَعْ · اِقْطَعْ · لَا تَقْطَعْ
+**Cetvel**: قَاطِعٌ (kesen) · مَقْطُوعٌ (kesilen) · لَمْ يَقْطَعْ (kesmedi) · لَنْ يَقْطَعَ (asla kesmeyecek) · لِيَقْطَعْ (kessin) · لَا يَقْطَعْ (kesmesin) · اِقْطَعْ (kes) · لَا تَقْطَعْ (kesme)
+
+**Baştaki tekrar soruları** (önceki derslerden):
+1. لَا تَنْصُرْ ne demek?  
+   Cevap: **yardım etme** · öteki seçenekler: yardım etmesin / yardım etmez, yardım etmeyecek  
+   Söylenen: لَا تَنْصُرْ «yardım etme» demek: başında تَـ var, son harf susar; karşındakine yasak.
+2. Hangisi «henüz yardım etmedi»?  
+   Cevap: **لَمَّا يَنْصُرْ** · öteki seçenekler: لَمْ يَنْصُرْ / لَنْ يَنْصُرَ  
+   Söylenen: لَمَّا يَنْصُرْ «henüz yardım etmedi» demek: لَمَّا «henüz» der, iş hâlâ beklenir.
 
 **Sorular**:
 1. Okunuş sırasına koy.  
@@ -212,6 +236,14 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   فَتَحَ · فَتَحَا · فَتَحُوا
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. اِفْتَحْ ne demek?  
+   Cevap: **aç** · öteki seçenekler: açtı / açsın  
+   Söylenen: اِفْتَحْ «aç» demek: başında elif var, son harf susar; karşındakine emir.
+2. Hangisi «yardım etmesin»?  
+   Cevap: **لَا يَنْصُرْ** · öteki seçenekler: لَا تَنْصُرْ / لَا يَنْصُرُ  
+   Söylenen: لَا يَنْصُرْ «yardım etmesin» demek: başta يَـ, sonda sükûn; orada olmayana yasak.
+
 **Sorular**:
 1. Taş yerinden çıktı, bütün arkadaşlar oturdu. Boş yere hangisi gelir?  
    خَرَجَ الْحَجَرُ مِنْ مَكَانِهِ، فَـ (……) وَضَحِكُوا.  
@@ -254,7 +286,7 @@ Hocanın notu: ……………………………………………………
 - جَاءَتْ صَاحِبَاتُهُمَا، فَبَحَثْنَ فِي الْغَابَةِ.  
   Kız arkadaşları geldi, hep birlikte ormanda aradılar.
 - رَجَعْنَ إِلَى الْبَيْتِ، فَسَمِعْنَ صَوْتًا صَغِيرًا.  
-  Eve döndüler ve küçük bir ses duydular.
+  Eve döndüler ve küçük bir ses işittiler.
 - كَانَ الْخَرُوفُ نَائِمًا فِي الْبَيْتِ!  
   Kuzu evde uyuyordu!
 - فَجَلَسْنَ وَضَحِكْنَ.  
@@ -264,13 +296,21 @@ Hocanın notu: ……………………………………………………
 Örnek: هِيَ · نَصَرَتْ · هُمَا · نَصَرَتَا · هُنَّ · نَصَرْنَ
 
 **Söyletilen**:
-- سَمِعَ duydu. Üç kere oku. Sonra kapat ve söyle.  
+- سَمِعَ işitti. Üç kere oku. Sonra kapat ve söyle.  
   سَمِعَتْ · سَمِعَتَا · سَمِعْنَ
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   فَتَحَتْ · فَتَحَتَا · فَتَحْنَ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. جَلَسُوا ne demek?  
+   Cevap: **onlar (erkekler) oturdular** · öteki seçenekler: o (erkek) oturdu / o ikisi (erkek) oturdu  
+   Söylenen: جَلَسُوا «onlar (erkekler) oturdular» demek: sonda uzun «û» var; ikiden çok erkek.
+2. Hangisi «yardım et»?  
+   Cevap: **اُنْصُرْ** · öteki seçenekler: لِيَنْصُرْ / نَصَرَ  
+   Söylenen: اُنْصُرْ «yardım et» demek: başında elif var, son harf susar; karşındakine emir.
+
 **Sorular**:
-1. Kızlar eve döndü ve küçük bir ses duydular. Boş yere hangisi gelir?  
+1. Kızlar eve döndü ve küçük bir ses işittiler. Boş yere hangisi gelir?  
    رَجَعْنَ إِلَى الْبَيْتِ، فَـ (……) صَوْتًا صَغِيرًا.  
    Cevap: **سَمِعْنَ** · öteki seçenekler: سَمِعُوا / سَمِعَتْ  
    Söylenen: سَمِعْنَ «onlar (kadınlar) işittiler» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.
@@ -320,6 +360,14 @@ Hocanın notu: ……………………………………………………
 - Şimdi جَلَسَ ile. Son kelimeyi önce söyle, sonra aç.  
   جَلَسْتَ · جَلَسْتُمَا · جَلَسْتُمْ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. فَتَحْنَ ne demek?  
+   Cevap: **onlar (kadınlar) açtılar** · öteki seçenekler: onlar (erkekler) açtılar / o (kadın) açtı  
+   Söylenen: فَتَحْنَ «onlar (kadınlar) açtılar» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.
+2. Hangisi «o ikisi (kadın) işitti»?  
+   Cevap: **سَمِعَتَا** · öteki seçenekler: سَمِعَتْ / سَمِعْنَ  
+   Söylenen: سَمِعَتَا «o ikisi (kadın) işitti» demek: sonda ـتَا var; iki kadın.
+
 **Sorular**:
 1. Dede tek bir çocuğa soruyor: «Taşı ittin mi?» Boş yere hangisi gelir?  
    قَالَ الْجَدُّ لِلْوَلَدِ: هَلْ (……) الْحَجَرَ؟  
@@ -356,11 +404,11 @@ Hocanın notu: ……………………………………………………
 **Okunan parça**: Taş ile Kuzu (bizim)
 
 - وَقَالَ لِلْبِنْتِ: هَلْ سَمِعْتِ صَوْتَ الْخَرُوفِ؟  
-  Dede kıza dedi: «Kuzunun sesini duydun mu?»
+  Dede kıza dedi: «Kuzunun sesini işittin mi?»
 - وَقَالَ لِلْأُخْتَيْنِ: هَلْ سَمِعْتُمَا صَوْتَهُ؟  
-  İki kız kardeşe de dedi: «İkiniz onun sesini duydunuz mu?»
+  İki kız kardeşe de dedi: «İkiniz onun sesini işittiniz mi?»
 - وَقَالَ لِلْبَنَاتِ: هَلْ سَمِعْتُنَّ صَوْتَهُ؟  
-  Kızlara da dedi: «Onun sesini duydunuz mu?»
+  Kızlara da dedi: «Onun sesini işittiniz mi?»
 - وَكَانَ الْخَرُوفُ خَلْفَ الْجَدِّ!  
   Kuzu ise dedenin arkasındaydı!
 
@@ -373,8 +421,16 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   فَتَحْتِ · فَتَحْتُمَا · فَتَحْتُنَّ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. نَصَرْتُمْ ne demek?  
+   Cevap: **siz (erkekler) yardım ettiniz** · öteki seçenekler: onlar (erkekler) yardım ettiler / ikiniz yardım ettiniz  
+   Söylenen: نَصَرْتُمْ «siz (erkekler) yardım ettiniz» demek: sonda ـتُمْ var; karşındaki erkekler.
+2. Hangisi «sen (erkek) oturdun»?  
+   Cevap: **جَلَسْتَ** · öteki seçenekler: جَلَسَ / جَلَسْتُمَا  
+   Söylenen: جَلَسْتَ «sen (erkek) oturdun» demek: sonda üstünlü ـتَ var; karşındaki erkek.
+
 **Sorular**:
-1. Dede tek bir kıza soruyor: «Kuzunun sesini duydun mu?» Boş yere hangisi gelir?  
+1. Dede tek bir kıza soruyor: «Kuzunun sesini işittin mi?» Boş yere hangisi gelir?  
    وَقَالَ لِلْبِنْتِ: هَلْ (……) صَوْتَ الْخَرُوفِ؟  
    Cevap: **سَمِعْتِ** · öteki seçenekler: سَمِعْتَ / سَمِعْتُنَّ  
    Söylenen: سَمِعْتِ «sen (kadın) işittin» demek: sonda esreli ـتِ var; karşındaki kadın.
@@ -429,7 +485,15 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   فَتَحْتُ · فَتَحْنَا
 
-**Cetvel**: جَلَسَا · جَلَسُوا · جَلَسَتْ · جَلَسْنَ · جَلَسْتَ · جَلَسْتِ · جَلَسْتُ · جَلَسْنَا
+**Cetvel**: جَلَسَا (o ikisi (erkek) oturdu) · جَلَسُوا (onlar (erkekler) oturdular) · جَلَسَتْ (o (kadın) oturdu) · جَلَسْنَ (onlar (kadınlar) oturdular) · جَلَسْتَ (sen (erkek) oturdun) · جَلَسْتِ (sen (kadın) oturdun) · جَلَسْتُ (ben oturdum) · جَلَسْنَا (biz oturduk)
+
+**Baştaki tekrar soruları** (önceki derslerden):
+1. فَتَحْتِ ne demek?  
+   Cevap: **sen (kadın) açtın** · öteki seçenekler: sen (erkek) açtın / o (kadın) açtı  
+   Söylenen: فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.
+2. Hangisi «siz (kadınlar) yardım ettiniz»?  
+   Cevap: **نَصَرْتُنَّ** · öteki seçenekler: نَصَرْتُمْ / نَصَرْنَ  
+   Söylenen: نَصَرْتُنَّ «siz (kadınlar) yardım ettiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.
 
 **Sorular**:
 1. Dede kendini anlatıyor: «Kapıyı ben açtım!» Boş yere hangisi gelir?  
@@ -487,6 +551,14 @@ Hocanın notu: ……………………………………………………
 - Şimdi جَلَسَ ile. Son kelimeyi önce söyle, sonra aç.  
   يَجْلِسُ · يَجْلِسَانِ · يَجْلِسُونَ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. نَصَرْنَا ne demek?  
+   Cevap: **biz yardım ettik** · öteki seçenekler: onlar (kadınlar) yardım ettiler / ben yardım ettim  
+   Söylenen: نَصَرْنَا «biz yardım ettik» demek: sonda ـنَا var; «biz».
+2. Hangisi «ben açtım»?  
+   Cevap: **فَتَحْتُ** · öteki seçenekler: فَتَحْتَ / فَتَحْتِ  
+   Söylenen: فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».
+
 **Sorular**:
 1. Arkadaşlar okulda yazıyor; ikiden çoklar. Boş yere hangisi gelir?  
    وَأَصْحَابُهُمَا (……) فِي الْمَدْرَسَةِ.  
@@ -540,10 +612,18 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   تَفْتَحُ · تَفْتَحَانِ · يَفْتَحْنَ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. يَجْلِسَانِ ne demek?  
+   Cevap: **o ikisi (erkek) oturur** · öteki seçenekler: o (erkek) oturur / onlar (erkekler) otururlar  
+   Söylenen: يَجْلِسَانِ «o ikisi (erkek) oturur» demek: başında يَـ, sonda ـَانِ var; iki erkek.
+2. Hangisi «onlar (erkekler) açarlar»?  
+   Cevap: **يَفْتَحُونَ** · öteki seçenekler: يَفْتَحُ / يَفْتَحَانِ  
+   Söylenen: يَفْتَحُونَ «onlar (erkekler) açarlar» demek: başında يَـ, sonda ـُونَ var; ikiden çok erkek.
+
 **Sorular**:
 1. Kızlar suyu taşıyor; ikiden çoklar. Boş yere hangisi gelir?  
    وَصَاحِبَاتُهَا (……) الْمَاءَ.  
-   Cevap: **يَحْمِلْنَ** · öteki seçenekler: يَحْمِلُونَ / تَحْمِلُ  
+   Cevap: **يَحْمِلْنَ** · öteki seçenekler: يَحْمِلُونَ / تَحْمِلَانِ  
    Söylenen: يَحْمِلْنَ «onlar (kadınlar) taşırlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.
 2. هِيَ تَنْصُرُ ne demek?  
    Cevap: **o (kadın) yardım eder** · öteki seçenekler: o (erkek) yardım eder / onlar (kadınlar) yardım ederler  
@@ -576,11 +656,11 @@ Hocanın notu: ……………………………………………………
 **Okunan parça**: Açık Kapı (bizim)
 
 - قَالَ الْجَدُّ لِلْوَلَدِ: هَلْ تَفْتَحُ بَابَ الْبُسْتَانِ؟  
-  Dede çocuğa dedi: «Bahçenin kapısını sen mi açıyorsun?»
+  Dede çocuğa dedi: «Bahçenin kapısını açıyor musun?»
 - وَقَالَ لِلْأَخَوَيْنِ: هَلْ تَفْتَحَانِ بَابَ الْبُسْتَانِ؟  
-  İki kardeşe de dedi: «Bahçenin kapısını ikiniz mi açıyorsunuz?»
+  İki kardeşe de dedi: «İkiniz bahçenin kapısını açıyor musunuz?»
 - وَقَالَ لِلْأَصْحَابِ: هَلْ تَفْتَحُونَ بَابَ الْبُسْتَانِ؟  
-  Arkadaşlara da dedi: «Bahçenin kapısını siz mi açıyorsunuz?»
+  Arkadaşlara da dedi: «Bahçenin kapısını açıyor musunuz?»
 - قَالُوا: لَا!  
   «Hayır!» dediler.
 
@@ -593,8 +673,16 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   أَنْتَ · تَفْتَحُ · أَنْتُمَا · تَفْتَحَانِ · أَنْتُمْ · تَفْتَحُونَ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. يَفْتَحْنَ ne demek?  
+   Cevap: **onlar (kadınlar) açarlar** · öteki seçenekler: onlar (erkekler) açarlar / o (erkek) açar  
+   Söylenen: يَفْتَحْنَ «onlar (kadınlar) açarlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.
+2. Hangisi «o (kadın) yardım eder»?  
+   Cevap: **تَنْصُرُ** · öteki seçenekler: يَنْصُرُ / يَنْصُرْنَ  
+   Söylenen: تَنْصُرُ «o (kadın) yardım eder» demek: başında تَـ var, sona ek gelmemiş; هِيَ ile «o (kadın)».
+
 **Sorular**:
-1. Dede bütün arkadaşlara soruyor: «Kapıyı siz mi açıyorsunuz?» Boş yere hangisi gelir?  
+1. Dede bütün arkadaşlara soruyor: «Bahçenin kapısını açıyor musunuz?» Boş yere hangisi gelir?  
    وَقَالَ لِلْأَصْحَابِ: هَلْ (……) بَابَ الْبُسْتَانِ؟  
    Cevap: **تَفْتَحُونَ** · öteki seçenekler: تَفْتَحَانِ / تَفْتَحُ  
    Söylenen: تَفْتَحُونَ «siz (erkekler) açarsınız» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.
@@ -624,18 +712,18 @@ Cevap: تَتْرُكُونَ. أَنْتُمْ لَا تَتْرُكُونَ b�
 
 Hocanın notu: ……………………………………………………
 
-## z4 · Kapıyı sen mi açıyorsun, kızım? (10. gün)
+## z4 · Kapıyı açıyor musun, kızım? (10. gün)
 
 **Okunan parça**: Açık Kapı (bizim)
 
 - وَقَالَ لِلْبِنْتِ: هَلْ تَفْتَحِينَ الْبَابَ؟  
-  Dede kıza dedi: «Kapıyı sen mi açıyorsun?»
+  Dede kıza dedi: «Kapıyı açıyor musun?»
 - وَقَالَ لِلْأُخْتَيْنِ: هَلْ تَفْتَحَانِ الْبَابَ؟  
-  İki kız kardeşe de dedi: «Kapıyı ikiniz mi açıyorsunuz?»
+  İki kız kardeşe de dedi: «İkiniz kapıyı açıyor musunuz?»
 - وَقَالَ لِلْبَنَاتِ: هَلْ تَفْتَحْنَ الْبَابَ؟  
-  Kızlara da dedi: «Kapıyı siz mi açıyorsunuz?»
+  Kızlara da dedi: «Kapıyı açıyor musunuz?»
 - فَسَكَتُوا، وَسَمِعُوا صَوْتًا.  
-  Sustular ve bir ses duydular.
+  Sustular ve bir ses işittiler.
 
 **Kaide**: Karşındaki kadına: تَنْصُرِينَ. İki kadına yine تَنْصُرَانِ denir. Kadınlara: تَنْصُرْنَ. Üçünde de baş تَـ.  
 Örnek: أَنْتِ · تَنْصُرِينَ · أَنْتُمَا · تَنْصُرَانِ · أَنْتُنَّ · تَنْصُرْنَ
@@ -646,8 +734,16 @@ Hocanın notu: ……………………………………………………
 - Şimdi جَلَسَ ile. Son kelimeyi önce söyle, sonra aç.  
   أَنْتِ · تَجْلِسِينَ · أَنْتُمَا · تَجْلِسَانِ · أَنْتُنَّ · تَجْلِسْنَ
 
+**Baştaki tekrar soruları** (önceki derslerden):
+1. تَفْتَحُونَ ne demek?  
+   Cevap: **siz (erkekler) açarsınız** · öteki seçenekler: onlar (erkekler) açarlar / ikiniz açarsınız  
+   Söylenen: تَفْتَحُونَ «siz (erkekler) açarsınız» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.
+2. Hangisi «sen (erkek) oturursun»?  
+   Cevap: **تَجْلِسُ** · öteki seçenekler: يَجْلِسُ / تَجْلِسُونَ  
+   Söylenen: تَجْلِسُ «sen (erkek) oturursun» demek: başında تَـ var, sona ek gelmemiş; أَنْتَ ile «sen».
+
 **Sorular**:
-1. Dede tek bir kıza soruyor: «Kapıyı sen mi açıyorsun?» Boş yere hangisi gelir?  
+1. Dede tek bir kıza soruyor: «Kapıyı açıyor musun?» Boş yere hangisi gelir?  
    وَقَالَ لِلْبِنْتِ: هَلْ (……) الْبَابَ؟  
    Cevap: **تَفْتَحِينَ** · öteki seçenekler: تَفْتَحُ / تَفْتَحْنَ  
    Söylenen: تَفْتَحِينَ «sen (kadın) açarsın» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.
@@ -686,11 +782,11 @@ Hocanın notu: ……………………………………………………
 - ضَحِكَ الْجَدُّ وَقَالَ: الْآنَ أَعْرِفُ.  
   Dede güldü ve dedi: «Şimdi biliyorum.
 - أَنَا أَجْلِسُ هُنَا غَدًا وَأَنْظُرُ.  
-  Yarın burada ben oturur, bakarım.»
+  Ben yarın burada oturur, bakarım.»
 - قَالُوا: وَنَحْنُ نَجْلِسُ مَعَكَ!  
   Dediler: «Biz de seninle otururuz!»
-- قَالَ الْجَدُّ: إِذَنْ نَفْتَحُ الْبَابَ، وَالْخَرُوفُ يَدْخُلُ مَعَنَا.  
-  Dede dedi: «Öyleyse kapıyı biz açarız, kuzu da bizimle girer.»
+- قَالَ الْجَدُّ: نَحْنُ نَفْتَحُ الْبَابَ، وَالْخَرُوفُ يَدْخُلُ مَعَنَا.  
+  Dede dedi: «Kapıyı biz açarız, kuzu da bizimle girer.»
 
 **Kaide**: «Ben» derken baştaki harf أَ olur: أَنْصُرُ yardım ederim. «Biz» derken نَـ olur: نَنْصُرُ yardım ederiz. Sona ek gelmez.  
 Örnek: أَنَا · أَنْصُرُ · نَحْنُ · نَنْصُرُ
@@ -701,11 +797,19 @@ Hocanın notu: ……………………………………………………
 - Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.  
   أَفْتَحُ · نَفْتَحُ
 
-**Cetvel**: يَجْلِسَانِ · يَجْلِسُونَ · يَجْلِسْنَ · تَجْلِسُونَ · تَجْلِسِينَ · تَجْلِسْنَ · أَجْلِسُ · نَجْلِسُ
+**Cetvel**: يَجْلِسَانِ (o ikisi (erkek) oturur) · يَجْلِسُونَ (onlar (erkekler) otururlar) · يَجْلِسْنَ (onlar (kadınlar) otururlar) · تَجْلِسُونَ (siz (erkekler) oturursunuz) · تَجْلِسِينَ (sen (kadın) oturursun) · تَجْلِسْنَ (siz (kadınlar) oturursunuz) · أَجْلِسُ (ben otururum) · نَجْلِسُ (biz otururuz)
+
+**Baştaki tekrar soruları** (önceki derslerden):
+1. تَنْصُرِينَ ne demek?  
+   Cevap: **sen (kadın) yardım edersin** · öteki seçenekler: siz (erkekler) yardım edersiniz / siz (kadınlar) yardım edersiniz  
+   Söylenen: تَنْصُرِينَ «sen (kadın) yardım edersin» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.
+2. Hangisi «onlar (kadınlar) otururlar»?  
+   Cevap: **يَجْلِسْنَ** · öteki seçenekler: يَجْلِسُونَ / تَجْلِسْنَ  
+   Söylenen: يَجْلِسْنَ «onlar (kadınlar) otururlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.
 
 **Sorular**:
 1. Dede hepsi için söylüyor: «Kapıyı biz açarız.» Boş yere hangisi gelir?  
-   قَالَ الْجَدُّ: إِذَنْ (……) الْبَابَ، وَالْخَرُوفُ يَدْخُلُ مَعَنَا.  
+   قَالَ الْجَدُّ: نَحْنُ (……) الْبَابَ، وَالْخَرُوفُ يَدْخُلُ مَعَنَا.  
    Cevap: **نَفْتَحُ** · öteki seçenekler: أَفْتَحُ / تَفْتَحُ  
    Söylenen: نَفْتَحُ «biz açarız» demek: başında نَـ var; «biz».
 2. أَنْصُرُ ne demek?  
@@ -724,12 +828,12 @@ Hocanın notu: ……………………………………………………
    Cevap: **نَكْتُبُ** · öteki seçenekler: كَتَبْنَا / أَكْتُبُ  
    Söylenen: نَكْتُبُ «biz yazarız» demek: başında نَـ var; «biz».
 
-**Hikâyede bul** (sahl-al-ijl-wa-al-jarra, bölüm 1, s4): Muallim kendini anlatıyor: «ben». O kelimeye dokun.  
+**Hikâyede bul** (sahl-al-ijl-wa-al-jarra, bölüm 1, s4): Muallim «ben» diyor. Onun yaptığı işe dokun.  
 جَاءَ الْمُعَلِّمُ، وَقَالَ: أَنَا أَعْرِفُ!  
 Muallim geldi ve dedi ki: Ben bilirim!  
 Cevap: أَعْرِفُ. أَعْرِفُ bilirim: başta أَ.
 
-**Hocana söyle**: On dört şahsı يَنْصُرُ ile baştan sona söyle.  
+**Hocana söyle**: On dört şahsı يَنْصُرُ ile baştan sona söyle. تَنْصُرُ iki kere, تَنْصُرَانِ üç kere geçer.  
 **Kitaplardaki adları**: الْمُتَكَلِّمُ (mütekellim: konuşan; «ben» ve «biz»)
 
 Hocanın notu: ……………………………………………………
