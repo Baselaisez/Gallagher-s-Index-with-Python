@@ -84,3 +84,28 @@ her onaylı bölüm için bir **seslendirme paketi** (`qissa-narration-<hikâye>
 - Kayıt çalarken kelime kelime işaretleme olmaz; cümle bütün olarak işaretlenir (kelimenin kayıttaki yerini tahmin etmiyoruz).
 - Bir dakikalık okuyuş, yayımlandığında yaklaşık 0,4 MB yer tutar; kayıtlar ilk dinlemede indirilir, sonra çevrimdışı çalar.
 - Kayıtlarınız yalnızca geliştiriciye verdiğiniz klasörde ve ürettiği paketlerde durur; başka hiçbir yere yüklenmez.
+
+## 6. Kelile dizisi ve dersler: tek tek kayıt (v493)
+
+Kelile dizisinin on bölümü, derslerin satırları ve ilk adımların kelimeleri için ayrı bir yol var. Bir bölümü baştan sona
+okumak gerekmez; her metnin bir numarası var ve numara hiç değişmez.
+
+1. **Kayıt sayfası**: `docs/ses-kayit-sayfasi.html`. Yazdırın ve oradan okuyun. İlk sayfası okuyana yol gösterir, ikinci sayfası
+   yayın izninin taslağıdır. İzin imzalanmadan hiçbir kayıt uygulamaya girmez.
+2. **Dosyalar**: her metin bir dosya (`12.m4a`) ya da birkaç metin tek kayıtta (`1-10.m4a`, sayfadaki sırayla, aralarda iki saniye sessizlik).
+3. **Geliştirici** klasörü keser ve sesleri dengeler:
+
+       python3 tools/voice493.py --import KLASÖR --out İŞ
+
+4. **İkinci bir kişi** `İŞ/dinle.html` sayfasını açar, her kaydı metne bakarak dinler, «Doğru» ya da «Bir daha» der ve kararı kaydeder
+   (`karar.json`). Okuyan kişi kendi kaydını onaylayamaz.
+5. **Uygulamaya**: yalnız «Doğru» denenler girer.
+
+       python3 tools/voice493.py --pack İŞ --verdict karar.json --speaker "Ad Soyad" --signed 2026-01-31
+       python3 tools/build_prototype.py
+
+   Okuyan adının yazılmasını istediyse sonuna `--show-name` eklenir.
+6. **Geri almak**: `python3 tools/voice493.py --withdraw all` (ya da numaralar). Sonraki sürümde düğmeler ve dosyalar yoktur.
+
+Uygulamada düğme yalnız onaylı kaydın olduğu yerde görünür. Şu an onaylı kayıt yok, bu yüzden hiçbir yerde düğme yoktur.
+Yeni bir ders eklenince `python3 tools/voice493.py --sheet` yeni metinlere yeni numara verir; eski numaralar yerinde kalır.

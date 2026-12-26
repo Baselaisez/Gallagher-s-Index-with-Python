@@ -3396,7 +3396,9 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 .continue-card.cc340 { margin-bottom: var(--s3); }
   #story.rows368 .lib-filter { margin-top: var(--s3); }
 }
-@media (max-width: 380px) { .lib-mode header.app > .eyebrow { letter-spacing: .04em; white-space: nowrap; } #story.rows368 .today-card:not(.x368) .tc-head .goal-card { display: none; } #story.rows368 .today-card:not(.x368) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "goal"; } }
+@media (max-width: 480px) { .lib-mode header.app > .eyebrow { letter-spacing: .02em; white-space: nowrap; } :root[data-size="l"] .lib-mode header.app > .eyebrow span { display: none; } }   /* (v493-SES) the date on one line at 390 px too: on most days it took two, and the whole door stood 20 px lower; below 390 px the name of the day ran under the buttons */
+@media (max-width: 389px) { .lib-mode header.app > .eyebrow span { display: none; } }
+@media (max-width: 380px) { #story.rows368 .today-card:not(.x368) .tc-head .goal-card { display: none; } #story.rows368 .today-card:not(.x368) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "goal"; } }
 @media (min-width: 861px) {
   /* a wide screen keeps its sources row above the shelf (.src-shelf): the shelves' story rows are the phone's */
   #story.rows368 .sh368:not(.co368s), #story.rows368 .sh368h { display: none; }
@@ -6188,7 +6190,7 @@ function renderStory(open362){
       if (playAllActive) stopPlayAll(); // a manual tap always wins over continuous play
       markRead(sen, ch); speak(sen, sec);
     });
-    tools.appendChild(play);
+    tools.appendChild(play); Ses493.sen(sen, tools, play);   // (v493-SES)
     if (ReviewNotes.on()) tools.appendChild(ReviewNotes.button(sen, ch, sec));   // (wave 32) the reviewer's flag
     if (sen.tokens.some(t => t.irab)) {
       const irb = document.createElement("button");
@@ -6375,7 +6377,7 @@ function isNewStory(st){
 // not do. Undated stories sort last under "Newest": null is treated as older
 // than any real date rather than as the epoch, so it cannot outrank a story.
 const LIB_SORTS = {
-  level: (a, b) => a.level - b.level || a.id.localeCompare(b.id),
+  level: (a, b) => a.level - b.level || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),   // (v493-SES) ids are plain Latin letters: the same order as localeCompare gives, without waking the browser's collator (6 ms)
   new: (a, b) => {
     const x = publishedMs(a), y = publishedMs(b);
     if (x === null) return y === null ? a.id.localeCompare(b.id) : 1;
@@ -6447,7 +6449,7 @@ function openSourceSheet(){
   showSheet();
 }
 function storiesSorted(){
-  return STORIES.slice().sort(LIB_SORTS[state.libSort] || LIB_SORTS.level);
+  return Next378.hold(() => STORIES.slice().sort(LIB_SORTS[state.libSort] || LIB_SORTS.level));
 }
 function setLibSort(v){
   // "For you" before a level is stored is a question, not a sort.
@@ -7400,14 +7402,16 @@ function coverTheme340(){
   const t = document.documentElement.dataset.theme || "";
   return t || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "auto-dark" : "auto");
 }
+/* (v493-SES) the theme's four level colours and its ground, read once a theme: read when a story opened, they made the browser work out the half-built page's styles (60–130 ms at 4x CPU) */
+const COVER_TOK493 = {};
+function coverTok493(theme, b){ const k0 = theme + (document.documentElement.dataset.contrast || ""); let t = COVER_TOK493[k0]; if (!t) { const css = getComputedStyle(document.documentElement), v = k => (css.getPropertyValue(k) || "").trim(); t = [1, 2, 3, 4].map(k => v("--lvl" + k) || "currentColor"); t.pan = v("--panel") || "none"; if (theme === coverTheme340()) COVER_TOK493[k0] = t; } return [t[b - 1], t.pan]; }
 function coverArt(st, theme = coverTheme340()){
   const b = Math.min(4, Math.max(1, st.level || 1)), key = st.id + "|" + b + "|" + (st.level || 1) + "|" + theme;
   const hit = COVER_CACHE340.get(key); if (hit) return hit;
   let h = 2166136261;
   for (const c of st.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
   const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; return ((h ^= h >>> 16) >>> 0) / 4294967296; };
-  const css = getComputedStyle(document.documentElement);
-  const col = (css.getPropertyValue("--lvl" + b) || "").trim() || "currentColor", pan = (css.getPropertyValue("--panel") || "").trim() || "none";
+  const [col, pan] = coverTok493(theme, b);
   const fam = ({ qisas: "khatam", akhbar: "hex", tarikh: "hex", shir: "circles", mutun: "kufic", wasaya: "rosette", fiqh: "rosette",
     hikaya: "chevron", maqamat: "chevron", practice: "dots" })[sourceOf(st)] || "khatam";
   const S = Math.round(24 + rnd() * 16), rot = [0, 15, 30, 45][Math.floor(rnd() * 4)] + Math.round(rnd() * 6), sw = (0.8 + rnd() * 0.8).toFixed(2);
@@ -7588,10 +7592,15 @@ function renderLibrary(){
    #story (a sentence appended, a cover's bitmap) re-matched it. Called by the only code that adds or clears cards. */
 function shelf350(){ storyEl.classList.toggle("shelf350", !!storyEl.querySelector(".lib-card")); }
 // ---------- v340: the door's header, level pills, filter and settings sheets ----------
+/* (v493-SES) the names of the days and months by hand: the browser's date words cost about 13 ms of the door's CPU, more than the shelf's own drawing */
+const DAYS493 = { en: ["Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday", "January,February,March,April,May,June,July,August,September,October,November,December"], tr: ["Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi", "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık"] };
+function day493(d){ return DAYS493[state.uiLang === "tr" ? "tr" : "en"][0].split(",")[d.getDay()]; }
+function date493(d){ return d.getDate() + " " + DAYS493[state.uiLang === "tr" ? "tr" : "en"][1].split(",")[d.getMonth()]; }
+function eyebrow493(eb, d){ eb.innerHTML = `<span>${day493(d)} · </span>${date493(d)}`; }   // the narrowest phones show the date without the day's name
 function doorHeader340(){
   const U = ui(), app = document.querySelector("header.app");
   const eb = document.getElementById("eyebrow");
-  if (eb) { let d = ""; try { const lc = state.uiLang === "tr" ? "tr-TR" : "en-GB", now = new Date(); d = now.toLocaleDateString(lc, { weekday: "long" }) + " · " + now.toLocaleDateString(lc, { day: "numeric", month: "long" }); } catch (e) {} eb.textContent = d || U.tagline; }
+  if (eb) eyebrow493(eb, new Date());
   let acts = document.getElementById("doorActs");
   if (!acts) { acts = document.createElement("div"); acts.className = "door-acts"; acts.id = "doorActs"; app.appendChild(acts); }
   const days = state.streak.days || 0;
@@ -7827,6 +7836,7 @@ function buildSenAudio(){
       if (sen.audio) SEN_AUDIO.set(sen.id, { src, span: sen.audio });
     });
   });
+  Ses493.aud();   // (v493-SES)
 }
 // The story a returning reader is offered to pick back up: the last one they
 // opened, as long as it exists and is not finished.
@@ -8920,6 +8930,7 @@ let narrationTimer = null;
 function stopNarration(){
   if (narrationTimer) { clearTimeout(narrationTimer); narrationTimer = null; }
   if (!narration.paused) narration.pause();
+  if (Ses493.off) Ses493.off();   // (v493-SES) another voice begins: the teacher's recording, or the learner's own, stops
 }
 // Plays [a, b] ms of src, then onDone. The stop is belt-and-braces: a timer
 // scaled by the playback rate, plus a timeupdate guard for when the tab was
@@ -14728,7 +14739,8 @@ class RootFinder {
         M.set(w, n); }
       const no = sh ? n >= Math.max(20, 10 * k0) : n >= Math.max(3, 2 * k0); if (no && /[^ا]ا$/.test(w)) (this._nr489.a = this._nr489.a || new Set()).add(w); return no; } catch (e) { return false; } }
   /* how often the shelf meets the most frequent lemma of these letters beside the asking verb, whatever its class: when that is too little no noun of them can win, and the noun index (the dearest of the shelf's indexes: the root lab waited for it) is not built to learn it */
-  static lemLetters489(b, lex){ const F = this.lemFreq335(); if (!this._ll489 || this._ll489.f !== F) { const m = new Map(); for (const [l, n] of F) { const k = sjMarks(l).map(z => z.l).join(""), a = m.get(k); if (a) a.push([l, n]); else m.set(k, [[l, n]]); } this._ll489 = { f: F, m }; }
+  static *llGen493(){ const F = this.lemFreq335(), m = new Map(); let i = 0; for (const [l, n] of F) { const k = sjMarks(l).map(z => z.l).join(""), a = m.get(k); if (a) a.push([l, n]); else m.set(k, [[l, n]]); if (!(++i % 100)) yield; } this._ll489 = { f: F, m }; }   // (v493-SES) the lemmas by their letters, a hundred a step
+  static lemLetters489(b, lex){ const F = this.lemFreq335(); if (!this._ll489 || this._ll489.f !== F) Gen334.drain(this, "_llG493", () => this.llGen493());
     const x = String(lex || "").normalize("NFC"); let t = 0; for (const [l, n] of this._ll489.m.get(b) || []) if (n > t && l !== x) t = n; return t; }
   /* how often the shelf meets the noun that an unmarked word is with its pronoun («ربك» → رَبّ, «وربك» → رَبّ); 0 when it is none */
   static pronN378(word){
@@ -15012,8 +15024,11 @@ class RootFinder {
   }
   /* (wave 194) every non-verb glossary entry of the shelf by its head word's letters (the hamza seats folded) — the homographs the one-answer index cannot hold */
   static homographs194(b){
-    if (!this._homo194) { const m = new Map(); (typeof STORIES === "undefined" ? [] : STORIES).forEach(st => { const gl = st.glossary || {}; Object.keys(gl).forEach(lex => { const e = gl[lex]; if (!e || e.lahn || !e.gloss || !e.lemma || (e.pos && /verb/.test(e.pos))) return; const kb = stripAr(String(e.lemma).split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); if (!kb) return; const arr = m.get(kb) || []; if (!arr.some(x => String(x.lemma) === String(e.lemma))) { const gtxt = (e.gloss.en || "") + " " + (e.gloss.tr || ""); arr.push({ lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos, verbal: /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt), via: "corpus" }); m.set(kb, arr); } }); }); this._homo194 = m; }
+    if (!this._homo194) Gen334.drain(this, "_homoG493", () => this.homoGen493());
     return this._homo194.get(String(b || "").replace(/[أإآ]/g, "ا")) || [];
+  }
+  static *homoGen493(){   // (v493-SES) the same walk, a story a step
+    { const m = new Map(); for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) { const gl = st.glossary || {}; Object.keys(gl).forEach(lex => { const e = gl[lex]; if (!e || e.lahn || !e.gloss || !e.lemma || (e.pos && /verb/.test(e.pos))) return; const kb = stripAr(String(e.lemma).split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); if (!kb) return; const arr = m.get(kb) || []; if (!arr.some(x => String(x.lemma) === String(e.lemma))) { const gtxt = (e.gloss.en || "") + " " + (e.gloss.tr || ""); arr.push({ lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos, verbal: /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt), via: "corpus" }); m.set(kb, arr); } }); yield; } this._homo194 = m; }
   }
   /* (v333 · audit A58) the noun behind a joiner, a jarr letter and the article (وَلِلرَّجُلِ، فَبِالْقَلَمِ) is the noun behind the jarr letter and
      the article: the same strict shape RootFinder.find reads (the article's lām quiescent, or bare before a sun letter's shadda), asked
@@ -22972,16 +22987,16 @@ function dabtCompare(v, text){
 class FahmEngine {
   static _idx = null; static _root = null;
   static bare(t){ return String(t || "").normalize("NFC").replace(/[ً-ْٰ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة$/, "ه"); }
-  static index(){
-    if (this._idx) return this._idx;
+  static index(){ if (!this._idx) Gen334.drain(this, "_idxG493", () => this.indexGen493()); return this._idx; }
+  static *indexGen493(){   // (v493-SES) the same walk, a story a step
     const byKey = new Map(), byBare = new Map(), lemmaOf = new Map();
-    (typeof STORIES !== "undefined" ? STORIES : []).forEach(st => Object.entries(st.glossary || {}).forEach(([k, e]) => {
+    for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { Object.entries(st.glossary || {}).forEach(([k, e]) => {
       if (!e) return; if (!byKey.has(k)) byKey.set(k, e);
       const b = this.bare(e.lemma); if (!b) return;
       if (/^(part|prep|pron|conj|adv)$/.test(e.pos || "") && !byBare.has(b)) byBare.set(b, e);
       if (!lemmaOf.has(k)) lemmaOf.set(k, b);
-    }));
-    return this._idx = { byKey, byBare, lemmaOf };
+    }); yield; }
+    this._idx = { byKey, byBare, lemmaOf };
   }
   static byRoot(root, pos){
     if (!this._root) { const m = new Map(); (typeof STORIES !== "undefined" ? STORIES : []).forEach(st => Object.values(st.glossary || {}).forEach(e => { if (!e || !e.root) return; const l = m.get(e.root) || []; l.push(e); m.set(e.root, l); })); this._root = m; }
@@ -23204,12 +23219,13 @@ class FahmEngine {
     items.forEach(x => { const R = L[x.rule]; if (!R) return; const key = R.note || x.rule; if (!seen.has(key)) seen.set(key, { note: R.note && GRAMMAR[R.note] ? R.note : null, ar: R.ar, lbl: R[lang] || R.en, words: [] }); seen.get(key).words.push(x.out); });
     return Array.from(seen.values());
   }
-  static nearest(items, limit){
+  static *nearGen493(){ for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { this.nearest([{ lemma: "رَجُل", pos: "noun" }], 1, [st]); yield; } this._near493 = true; }   // (v493-SES) the first walk over every sentence, for the warm-up: a story a step
+  static nearest(items, limit, S493){
     const { byKey, lemmaOf } = this.index(); const want = new Map();
     items.forEach(x => { if (!x.lemma) return; const b = this.bare(x.lemma); if (!b) return; want.set(b, x.pos === "verb" ? 2 : /^(part|prep|conj|pron)$/.test(x.pos || "") ? 0.25 : 1); });
     if (!want.size) return [];
     const res = [];
-    (typeof STORIES !== "undefined" ? STORIES : []).forEach(st => (st.chapters || []).forEach(ch => (ch.sentences || []).forEach(sn => {
+    (S493 || (typeof STORIES === "undefined" ? [] : this._warm493 ? STORIES.slice(0, 1) : STORIES)).forEach(st => (st.chapters || []).forEach(ch => (ch.sentences || []).forEach(sn => {
       let score = 0; const shared = [], seen = new Set();
       (sn.tokens || []).forEach(t => { const b = lemmaOf.get(t.lex); if (b && want.has(b) && !seen.has(b)) { seen.add(b); score += want.get(b); shared.push(t.s.full); } });
       if (score >= 1) res.push({ st, ch, sn, score: score - Math.abs((sn.tokens || []).length - items.length) * 0.03, shared });
@@ -33176,15 +33192,15 @@ class DabtEngine {
       const c = RootFinder.fromCorpus(s); if (!c || !c.cell || c.cell.tense !== "mazi" || String(c.cell.form || "").normalize("NFC") !== m[1]) return false; const q = this.stripEnding(w); if (q === s) return false; const h = RootFinder.fromCorpus(q); return !(h && h.cell); } catch (e) { return false; } }
   static setEnding(host, mark){ return this.rawStrip(host) + (mark || ""); }
   // the lexicon, asked with a tanwin's seat-alif or a dual/plural tail tolerated
-  static plIndex(){
-    if (this._pl) return this._pl;
+  static plIndex(){ if (!this._pl) Gen334.drain(this, "_plG493", () => this.plGen493()); return this._pl; }
+  static *plGen493(){   // (v493-SES) the same walk, a story a step
     const m = new Map();
-    (typeof STORIES === "undefined" ? [] : STORIES).forEach(st => Object.values(st.glossary || {}).forEach(e => {
+    for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) { Object.values(st.glossary || {}).forEach(e => {
       if (!e || !e.plural || /verb|part|pron/.test(e.pos || "")) return;
       String(e.plural).split(/[\/،,]/).forEach(pl => { const b = this.bare(pl.trim()); if (b.length >= 3 && !m.has(b)) m.set(b, e);
         const lb = this.bare(String(e.lemma || "").split(/[()\s]/)[0]); if (lb) { if (!this._plByLemma.has(lb)) this._plByLemma.set(lb, new Set()); this._plByLemma.get(lb).add(pl.trim().normalize("NFC")); } });
-    }));
-    this._pl = m; return m;
+    }); yield; }
+    this._pl = m;
   }
   static _plByLemma = new Map();
   static plOf(lemmaBare){ this.plIndex(); return [...(this._plByLemma.get(lemmaBare) || [])]; }
@@ -46196,13 +46212,14 @@ class SarfTagger {
    taken once per model (each the same expression, so the same double) and the sums run label by label in the same order,
    so every lp is bit-identical; what is gone is the per-word Math.log and the dictionary lookups (SarfTagger.evalUnseen
    ran 24 s at 4× CPU in the Jumla lab). The table hangs off the model, non-enumerable: a fold's model carries its own. */
-function nbTable334(m){
-  let V = m._v334;
-  if (!V) { const L = m.L.length; V = { prior: new Float64Array(L), def: new Float64Array(L), feat: new Map() };
+const NBG493 = new WeakMap();   // (v493-SES) a table half built, a label a step
+function nbStep493(m, b){ if (m._v334) return true; let o = NBG493.get(m); if (!o) NBG493.set(m, o = {}); if (b === undefined) { Gen334.drain(o, "g", () => nbGen493(m)); return true; } return Gen334.step(o, "g", () => nbGen493(m), b); }
+function nbTable334(m){ if (!m._v334) nbStep493(m); return m._v334; }
+function *nbGen493(m){
+  { const L = m.L.length, V = { prior: new Float64Array(L), def: new Float64Array(L), feat: new Map() };
     for (let j = 0; j < L; j++) { const y = m.L[j]; V.prior[j] = Math.log((m.n[y] + 1) / (m.total + m.L.length)); V.def[j] = Math.log((0 + 1) / (m.n[y] + 2));
-      const fy = m.f[y]; for (const k of Object.keys(fy)) { let a = V.feat.get(k); if (!a) { a = []; V.feat.set(k, a); } a.push(j, Math.log((fy[k] + 1) / (m.n[y] + 2))); } }
+      const fy = m.f[y]; for (const k of Object.keys(fy)) { let a = V.feat.get(k); if (!a) { a = []; V.feat.set(k, a); } a.push(j, Math.log((fy[k] + 1) / (m.n[y] + 2))); } yield; }
     Object.defineProperty(m, "_v334", { value: V, enumerable: false, configurable: true, writable: true }); }
-  return V;
 }
 function nbScore334(m, fs, wt){
   const V = nbTable334(m);
@@ -54411,9 +54428,13 @@ const Warm341 = {
     if (!LazimEngine.ledgerStep(left())) return false; if (!RootFinder.nounIndexStep341(left())) return false; if (!RootFinder.lexFreqStep341(left())) return false;
     if (!GovView.indexStep350(left())) return false;   /* (v350-S) */
     if (this.k === this.W.length - 1 && this.k < NW && !(IshtiqaqEngine.lexStep(left()) && IshtiqaqEngine.inverseStep(left()))) return false;   /* (v379-WEB) the last reading's own tables, in slices (they were most of its one task) */
+    if (this.k < NW && this.P493[this.k] && !this.P493[this.k](left())) return false;   /* (v493-SES) */
     if (this.k < Math.min(NW, this.W.length)) { if (performance.now() - t0 > B / 2) return false; try { this.W[this.k++](); } catch (e) {} if (this.k < Math.min(NW, this.W.length)) return false; }
     if (this.k < this.W.length) return true;   /* what this caller needs is ready; Quiet finishes the rest */
     return (this.done = true); },
+  /* (v493-SES) what a reading of W would build whole in its own task, built before it in slices: the two taggers' tables, the homographs and the plurals, the lemmas by their letters, the glossary's index, the first walk over the sentences */
+  P493: { 0: b => nbStep493(SarfTagger._model, b) && nbStep493(IsmTagger._model, b), 2: b => (!!RootFinder._homo194 || Gen334.step(RootFinder, "_homoG493", () => RootFinder.homoGen493(), b)) && (!!DabtEngine._pl || Gen334.step(DabtEngine, "_plG493", () => DabtEngine.plGen493(), b)),
+    6: b => !!FahmEngine._idx || Gen334.step(FahmEngine, "_idxG493", () => FahmEngine.indexGen493(), b), 5: b => !!RootFinder._ll489 || Gen334.step(RootFinder, "_llG493", () => RootFinder.llGen493(), b), 7: b => !!FahmEngine._near493 || Gen334.step(FahmEngine, "_neG493", () => FahmEngine.nearGen493(), b) },
   /* (v379-WEB) THE SENTENCE'S SHEET waits for what its blocks read (measured: the bodies, the bare and the noun index, the word
      counts, the two taggers, the ledger) for the two lazy indexes
      of the reading and for the compile of the decision code; the government index and the labs' own readings follow in Quiet */
@@ -54436,7 +54457,7 @@ const Warm341 = {
     () => this.keep341(() => DabtEngine.vowel("ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ", "endings")),
     () => JinasEngine.readText("سَلَامٌ عَلَى قَوْمٍ سَالِمِينَ"),
     () => FahmEngine.index(),   /* (v343-S) its glossary index on its own task, before its first reading */
-    () => this.keep341(() => FahmEngine.analyze("كَانَ الرَّجُلُ تَاجِرًا", "en"))]; },
+    () => this.keep341(() => { FahmEngine._warm493 = true; try { FahmEngine.analyze("كَانَ الرَّجُلُ تَاجِرًا", "en"); } finally { FahmEngine._warm493 = false; if (FahmEngine._memo144) FahmEngine._memo144.delete("en|كَانَ الرَّجُلُ تَاجِرًا"); /* it saw one story only: whoever types this very sentence gets the whole shelf */ } })]; },
   /* (v343-S) THE ROOT LAB'S ANSWER FIRST. RootFinder.lab reads the parsed bodies, the bare index and the shelf's lemma counts and
      nothing else of the warm-up (measured: the taggers, the ledger and the noun index stay unbuilt after a cold answer), so its
      first answer waits for those three; the taggers, the ledger and the rest follow (Early343, Quiet). The same answer. */
@@ -56413,6 +56434,25 @@ const Seri492 = {
   open(k, at){ Late374.need(() => Kitap492.open(k, at)); },
 };
 /* ==== v492-DIZ END (core) ==== */
+/* ==== v493-SES BEGIN (core) · THE PLACE FOR ONE HUMAN VOICE (CLAUDE.md «v493-SES»; tools/voice493.py; content/voice493.json → SES493)
+   SES493 is null until a second person has heard a recording and passed it: then nothing here draws, binds or fetches anything. A recording is found by the letters and vowels of the
+   text it stands beside (key = the tool's key()), so a text that changes loses its button by itself. Never a made voice: these buttons know recordings only. */
+Object.assign(L.en, { ses493Hear: "Hear the teacher" }); Object.assign(L.tr, { ses493Hear: "Hocayı dinle" });
+const Ses493 = {
+  get c(){ return typeof SES493 !== "undefined" && SES493 ? SES493.c : null; }, get by(){ return typeof SES493 !== "undefined" && SES493 ? SES493.by : ""; },
+  key(t){ let h = 2166136261; for (const c of t.normalize("NFC").replace(/[^\u0621-\u063A\u0641-\u0652\u0670\u0671 ]/g, "").replace(/ +/g, " ").trim()) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(16).padStart(8, "0"); },
+  of(t){ const c = this.c; return (c && c[this.key(t)]) || null; },
+  url(r){ return "narration/hoca/" + r[0]; },
+  btn(t){ if (!this.of(t)) return ""; this.bind(); const w = ui().ses493Hear; return `<button type="button" class="hoca493" data-hoca="${this.key(t)}" aria-label="${w}" title="${w}">${IconSet.svg("play", true)}</button>`; },
+  row(t){ const b = this.btn(t); return b && `<div class="il-v h493">${b}<span aria-hidden="true">${ui().ses493Hear}</span></div>`; },   // under a line of a lesson
+  // in a story: the round button in the place of the sentence's own (which speaks with the phone's voice), and the whole story read aloud plays the recordings too
+  sen(sen, tools, play){ const h = this.c && this.btn(sentenceText(sen).text); if (!h) return; play.style.display = "none"; tools.insertAdjacentHTML("beforeend", h); },
+  aud(){ if (this.c) CHAPTERS.forEach(ch => ch.sentences.forEach(s => { const r = !SEN_AUDIO.has(s.id) && this.of(sentenceText(s).text); if (r) SEN_AUDIO.set(s.id, { src: this.url(r), span: [0, r[1]] }); })); },
+  bind(){ if (this._b) return; this._b = true; try { localStorage.setItem("qissa-hoca493", "1"); } catch (e) {} const st = document.createElement("style"); st.textContent = `.hoca493{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--panel);color:var(--accent)}.hoca493 svg{width:20px;height:20px}.hoca493.on{background:var(--accent);color:var(--accent-ink)}
+.ben493{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:var(--s2) auto 0;padding:0;max-width:34rem;font-family:var(--ui-font)}.sent-tools+.ben493{justify-content:flex-start;margin-inline:0;padding-bottom:6px}.ben493 .btn{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px}.ben493 .btn svg{width:18px;height:18px}.ben493 p{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-soft);text-align:center}.sent-tools+.ben493 p{text-align:start}.dr-tab+.ben493{scroll-margin-bottom:7rem}.dr-tab .hoca493{margin:2px auto 2px 0;width:44px;height:44px}.h493{grid-auto-flow:column;justify-content:center;gap:10px;font-size:var(--t-sm);color:var(--ink-soft)}`;
+    document.head.appendChild(st); document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hoca]"); if (b) Late374.need(() => Hoca493.tap(b)); }); },
+};
+/* ==== v493-SES END (core) ==== */
 Object.assign(L.en, { il379Door: "First steps", il379Straight: "Straight to a story" });
 Object.assign(L.tr, { il379Door: "İlk adımlar", il379Straight: "Doğrudan hikâyeye" });
 const Adim379 = {
@@ -59887,7 +59927,8 @@ const Door369 = {
         const s = document.getElementById("doorSearch"); if (s) try { s.focus({ preventScroll: true }); } catch (e) {} });
       new IntersectionObserver(es => { for (const e of es) b.classList.toggle("on", !e.isIntersecting); }).observe(document.querySelector("header.app")); } catch (e) {} },
 };
-Door369.face491();   // (v491-DSA)
+try { document.fonts.forEach(f => { if (/Noto Naskh/.test(f.family)) f.load().catch(() => 0); }); } catch (e) {}   // (v493-SES) the page's own face is asked for here, by its name, without a reading of the page's styles; asked with the first frame, it held the «load» event until every story was in
+requestAnimationFrame(() => { Door369.face491(); coverTok493(coverTheme340(), 1); });   // (v491-DSA; v493-SES: with the first frame, which works the styles out anyway)
 Object.assign(L.en, { top369: "Back to the top", cont369: "Continue" });
 Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
 // ── v369-D END
@@ -61881,7 +61922,8 @@ const Door368 = {
   headHtml(id, title, sub, all, extra){ const U = ui();
     return `<div class="lh368"><h2 class="lt368" id="${id}">${title}</h2>${extra || ""}<span class="lc368">${sub}</span>${all ? `<button type="button" class="all368" data-all368="${all}" aria-describedby="${id}">${U.lv368AllS}<span aria-hidden="true"> ›</span></button>` : ""}</div>`; },
   // the whole door under the filter row: the level sections, then (with the stories in) the shelves and the courses
-  build(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
+  build(have, skel){ return skel ? this.draw493(have, skel) : Next378.hold(() => this.draw493(have)); },   // (v493-SES)
+  draw493(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
     const all = Seri492.shelf(skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted()) /* (v492-DIZ) */, src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
     this.byId = new Map(all.map(st => [st.id, st]));
     const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
@@ -61894,7 +61936,7 @@ const Door368 = {
       const sub = skel ? `${xs.length} ${U.stories}` : U.lv368Count.replace("{n}", xs.length).replace("{m}", read);
       h += `<section class="lv368${lv === my ? " my" : ""}" data-lv="${lv}" data-lvb="${Math.min(4, lv)}" aria-labelledby="lv368h${lv}">` +
         this.headHtml("lv368h" + lv, `${ladder366(lv)}<span>${U.level} ${lv}</span><small>${E(nm)}</small>`, sub, skel ? "" : "lv:" + lv, lv === my ? `<span class="you368">${U.lv368Yours}</span>` : "") +
-        this.rowHtml(xs, n, false, skel ? "" : "lv:" + lv, `${U.level} ${lv} · ${nm}`) + `</section>`; });
+        this.rowHtml(skel && !sync ? xs.slice(0, Door369.first()) : xs, n, false, skel ? "" : "lv:" + lv, `${U.level} ${lv} · ${nm}`) + `</section>`; });   // (v493-SES) before the stories are in a row holds what the screen shows; the real shelf, a moment later, holds them all
     if (!skel && !src) { const by = new Map(); for (const st of all) { const s = sourceOf(st); if (s) { if (!by.has(s)) by.set(s, []); by.get(s).push(st); } }
       const order = ["mutun", "kutub", "shir", "amthal", "akhbar", "tabaqat", "tarikh", "qisas", "hikaya", "maqamat", "wasaya", "fiqh", "practice"], srcs = LIB_SOURCES.filter(s => by.has(s.id)).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
       if (srcs.length) h += `<h2 class="door-h sh368h" id="sh368H">${U.sh368Head}</h2>`;
@@ -62012,7 +62054,7 @@ const Front491 = {
     let pool = []; for (let d = 0; d < 6 && pool.length < 7; d++) pool = pool.concat(by(d)); if (!pool.length) return [];
     const at = day % pool.length, turned = pool.slice(at).concat(pool.slice(0, at)), begun = st => !!P[st.id] && Object.keys(P[st.id]).length > 0;
     return turned.filter(st => !begun(st)).concat(turned.filter(begun)).slice(0, this.N); },
-  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; /* by hand: the browser's date words cost 52 ms at 4x CPU on the first call */ return (state.uiLang === "tr" ? "Pazar,Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi" : "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday").split(",")[new Date(Date.now() + k * 864e5).getDay()]; },
+  dayName(k, s){ const U = ui(); if (!k) return s ? U.v491TodayS : U.v491Today; if (k === 1) return U.v491Tom; return day493(new Date(Date.now() + k * 864e5)); },
   arrows(end){ const U = ui(), b = (d, l, off) => `<button type="button" class="rb491" data-go491="${d}" aria-label="${this.E(l)}" title="${this.E(l)}" aria-disabled="${off}">${IconSet.svg("chev")}</button>`; return `<span class="ar491">${b(-1, U.v491Prev, true)}${b(1, U.v491Next, !!end)}</span>`; },
   slide(st, k){ const U = ui(), E = this.E, n = st.stats && st.stats.sentences || (typeof st.sentences === "number" ? st.sentences : 0), f = Scene377.file(SCENES377.s[st.id] || SCENES377.s[Seri492.twin(st.id)]), name = T(st.title) || st.title.ar;
     return `<article class="sl491" data-sl="${k}" data-id="${E(st.id)}" aria-label="${E(this.dayName(k, true) + " · " + name)}"><h2 class="sd491">${E(this.dayName(k, true))}</h2>
@@ -62022,7 +62064,12 @@ const Front491 = {
   html(list){ this.days = this.pick(list); if (!this.days.length) return ""; const U = ui();
     return `<section class="vit491" id="vit491" aria-label="${this.E(U.v491Win)}"><div class="vb491">${this.days.map((st, k) => `<button type="button" class="vt491${k ? "" : " on"}" data-day491="${k}" aria-pressed="${!k}">${this.E(this.dayName(k))}</button>`).join("")}${this.arrows()}</div>
       <div class="vr491" dir="ltr">${this.days.map((st, k) => this.slide(st, k)).join("")}</div></section>`; },
-  put(list){ storyEl.insertAdjacentHTML("beforeend", this.html(list)); const v = document.getElementById("vit491"); if (!v) return; Pic491.watch(v); this.line(v.querySelector(".sl491")); },
+  // (v493-SES) the window drawn from the titles alone is the shelf's own: the same stories in the same language are put back, not drawn again
+  put(list){ const had = this.v493, key = state.uiLang + (state.myLevel || 0); this.v493 = null; let v = null;
+    if (had && had.key === key && list !== CATALOG && this.pick(list).map(st => st.id).join() === had.ids) { this.days = this.pick(list); storyEl.appendChild(v = had.v); }
+    else { storyEl.insertAdjacentHTML("beforeend", this.html(list)); v = document.getElementById("vit491"); if (v && list === CATALOG) this.v493 = { v, key, ids: this.days.map(st => st.id).join() }; }
+    if (!v) return; if (had && had.v === v) { const b0 = v.querySelector(".vt491"); if (b0 && !b0.classList.contains("on")) this.ends(v.querySelector(".vr491")); }   // he had turned the window to another day: taken out and put back it stands at the first day again, and its buttons say so
+    Pic491.watch(v); this.line(v.querySelector(".sl491")); },
   // the line: the story's own first short sentence, whole and as written; it comes with the story's body, its place is kept until then
   line(sl){ if (!sl || sl.dataset.done) return; const id = sl.dataset.id; let st = null; try { st = STORIES.find(s => s.id === id); } catch (e) {} if (!st) return;
     if (!BODY341.ready(id)) { if (!sl.dataset.asked) { sl.dataset.asked = "1"; BODY341.waiters.set("count:vit491:" + id, { id, once: true, fn: () => { const x = storyEl.querySelector(`.sl491[data-id="${CSS.escape(id)}"]`); if (x) { delete x.dataset.asked; this.line(x); } } }); BODY341.pump(); } return; }
@@ -62064,7 +62111,7 @@ Door369.first = function () { return Math.max(4, Math.ceil(this.page491()[0] / (
 // the page's width and its rem are read once, here, before the shelf is built, and again only when the page's size or the reader's type size changes: read while the rows
 // were being drawn they made the browser lay out the half-built door each time (159 ms at 4x CPU)
 Door369.page491 = function () { const H = document.documentElement, k = H.dataset.size || ""; if (!this.pg491 || this.pg491[2] !== k) this.pg491 = [H.clientWidth || 390, this.rem491(), k]; return this.pg491; };
-Door369.page491(); new ResizeObserver(() => { Door369.pg491 = null; }).observe(document.documentElement);
+Door369.page491(); new ResizeObserver(() => { Door369.pg491 = null; Door369.page491(); }).observe(document.documentElement);   // (v493-SES) read again at once, where the layout is done, not later in the middle of a drawing
 Door369.width = function () { const [w, r] = this.page491(), pad = (w >= 1200 ? 2 : w >= 700 ? 1.75 : 1.1) * r, gut = Math.max(pad, (w - 80 * r) / 2 + pad), n = w >= 1500 ? 5 : w >= 861 ? 4 : 3;
   return w >= 700 ? (w - gut - n * 1.25 * r) / (n + .4) : Math.min(13 * r, Math.max(8.75 * r, (w - 3.4 * r) / 2.2)); };
 // the sources' own row stands after the levels: the stories come first
@@ -63807,9 +63854,11 @@ const Fx376 = {
 // story is parsed for it. The hosted copy gets those lists late: the shares are kept from one visit to the next, and nothing on the door moves for them.
 const MASALA_IDS378 = new Set(["kitab-al-wudu", "kitab-al-tayammum", "kitab-al-salat-al-mawaqit", "kitab-al-salat-al-shurut", "kitab-al-zakat", "kitab-al-sawm-al-udhr", "kitab-al-salat-al-marid"]);   // the chapters that have a map (the map itself comes late)
 const Next378 = {
-  KEY: "qissa-known378", _s: null, _k: "",
+  KEY: "qissa-known378", _s: null, _k: "", _h: null,
+  /* (v493-SES) while f runs the shares are read once: asked per comparison and per card, each time over the whole shelf, they were a third of a used device's door */
+  hold(f){ const h = this._h; if (!h) this._h = this.shares(); try { return f(); } finally { this._h = h; } },
   done(st){ const p = state.progress[st.id]; if (!p) return false; const { total, read } = storyStats(st); return total > 0 && read >= total; },
-  shares(){ const fin = STORIES.filter(st => this.done(st)), cards = state.deck.filter(d => d.type === "word" && d.srs && d.srs.seen), k = fin.map(s => s.id).join() + "|" + cards.map(d => d.lex + (d.srs.reps ? 1 : 0)).join() + "|" + STORIES.length;
+  shares(){ if (this._h) return this._h; const fin = STORIES.filter(st => this.done(st)), cards = state.deck.filter(d => d.type === "word" && d.srs && d.srs.seen), k = fin.map(s => s.id).join() + "|" + cards.map(d => d.lex + (d.srs.reps ? 1 : 0)).join() + "|" + STORIES.length;
     if (this._s && this._k === k) return this._s; const lists = STORIES.every(st => Array.isArray(st.lexNew));
     if (!lists) { let o = null; try { o = JSON.parse(localStorage.getItem(this.KEY) || "null"); } catch (e) {} return o && o.s && fin.length + cards.length ? o.s : {}; }
     const met = new Set(); for (const st of fin) for (const x of st.lexNew) met.add(x); for (const d of cards) if (d.srs.reps) met.add(d.lex); else met.delete(d.lex);
@@ -63818,7 +63867,7 @@ const Next378 = {
   share(st){ const v = this.shares()[st.id]; return typeof v === "number" ? v : null; },
   chip(st){ const v = this.share(st); return v === null ? "" : `<span class="chip kn378">${ui().kn378.replace("{p}", v)}</span>`; },
   // of stories the learner may open and has not finished: the most familiar first, the shelf's own order kept where nothing is known
-  best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
+  best(xs){ const S = this.shares(); let b = xs[0], v = -1; for (const st of xs) { const s = S[st.id]; if (typeof s === "number" && s > v) { b = st; v = s; } } return b || null; },
   sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
 };
 Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "Sentences this also marks as read: {n}.", nx380: "Next", bk380: "← Back to {s}", bk380Ch: ", chapter {n}" });
@@ -64784,7 +64833,7 @@ const Ilk379 = {
   // Arabic inside a Turkish or English line keeps its own face and direction
   mix(s){ return escapeAttr(s).replace(/[\u0621-\u065F\u0670\u0671]+(?: [\u0621-\u065F\u0670\u0671]+)*/g, m => `<span lang="ar" dir="rtl">${m}</span>`); },
   ar(s){ return `<span lang="ar" dir="rtl">${s}</span>`; },
-  voice(t){ return arVoice && typeof Say368 !== "undefined" ? Say368.btn(t) : ""; },   // the voice's place: nothing at all where the phone has no Arabic voice (v377-VOI's recordings go in here)
+  voice(t){ return Ses493.row(t) || (arVoice && typeof Say368 !== "undefined" ? Say368.btn(t) : ""); },   // the voice's place: nothing at all where the phone has no Arabic voice (v377-VOI's recordings go in here)
   next(after){ const D = this.data(), d = this.load(); return D ? D.steps.slice(after ? D.steps.findIndex(s => s.id === after) + 1 : 0).find(s => !d[s.id]) || null : null; },
   // all the steps are behind him: the story to open is the lesson's own pick (the one in hand, else the first of his level)
   // (v491-DRS) every step has told a part of ONE story: while that one is unread it is the one the last step opens, so what was promised is what comes
@@ -65072,11 +65121,11 @@ const Ders491 = {
   mark(t){ return t.replace(/\[/g, '<span class="il-new">').replace(/\]/g, "</span>"); },
   forms(ar, hide, fresh){ const g = this.groups(ar); return `<p class="dr-f${g.length > 5 ? " many" : ""}${this.G.s.unit === "bina" ? " pairs" : ""}" lang="ar" dir="rtl">${g.map(x => `<span>${x.map(i => hide && hide(i) ? `<span class="dr-cov" aria-hidden="true">${ar[i][0].replace(/[\[\]]/g, "")}</span>` : fresh === i ? `<span class="il-new">${ar[i][0].replace(/[\[\]]/g, "")}</span>` : this.mark(ar[i][0])).join(" ")}</span>`).join(" ")}</p>`; },
   // GÖR: the rule
-  drawRule(){ const G = this.G, U = ui(), R = G.s.rule; this.frame(U.dr491P2, U.dr491Rule, R.ar.some(x => /\[/.test(x[0])) ? U.dr491RuleTip : "", `${this.forms(R.ar)}<p class="il-n">${this.mix(R[this.lang()])}</p>`, this.foot(U.dr491Next)); this.on("drGo", () => this.next()); },
+  drawRule(){ const G = this.G, U = ui(), R = G.s.rule; this.frame(U.dr491P2, U.dr491Rule, R.ar.some(x => /\[/.test(x[0])) ? U.dr491RuleTip : "", `${this.forms(R.ar)}${Ses493.row(R.ar.map(x => x[0]).join(" "))}<p class="il-n">${this.mix(R[this.lang()])}</p>`, this.foot(U.dr491Next)); this.on("drGo", () => this.next()); },
   // BIRLIKTE: a line said, covered, said again, uncovered; then one whose last part is missing from the start
-  drawWork(x){ const G = this.G, U = ui(), w = x.w, v = G.v, gap = w.gap; if (v.s === undefined) v.s = gap === undefined ? 0 : 1; this.frame(U.dr491P3, U.dr491Say, v.s === 1 ? U.dr491SayNow : U.dr491SayTip, `${this.forms(w.ar, v.s === 1 ? i => gap === undefined || i === gap : null, v.s === 2 ? gap : undefined)}<p class="dr-t${v.s === 1 && gap === undefined ? " cov" : ""}">${this.mix(w[this.lang()])}</p>`, this.foot([U.dr491Cover, U.dr491Uncover, U.dr491Next][v.s]));
+  drawWork(x){ const G = this.G, U = ui(), w = x.w, v = G.v, gap = w.gap; if (v.s === undefined) v.s = gap === undefined ? 0 : 1; this.frame(U.dr491P3, U.dr491Say, v.s === 1 ? U.dr491SayNow : U.dr491SayTip, `${this.forms(w.ar, v.s === 1 ? i => gap === undefined || i === gap : null, v.s === 2 ? gap : undefined)}${v.s === 1 ? "" : Ses493.row(w.ar.map(x => x[0]).join(" "))}<p class="dr-t${v.s === 1 && gap === undefined ? " cov" : ""}">${this.mix(w[this.lang()])}</p>`, this.foot([U.dr491Cover, U.dr491Uncover, U.dr491Next][v.s]));
     this.on("drGo", () => { if (v.s === 2) return this.next(); v.s++; this.draw(true); this.$("drGo").focus({ preventScroll: true }); }); },
-  drawTable(){ const G = this.G, U = ui(), R = G.s.table.rows, v = G.v; v.n = v.n || 0; const all = v.n >= R.length; this.frame(U.dr491P3, U.dr491Table, U.dr491TableTip, `<p class="dr-f" lang="ar" dir="rtl">${G.s.worked[1].ar[0][0]}</p><ol class="dr-tab">${R.map((t, i) => `<li${i === v.n - 1 ? ' class="now"' : ""}><i>${i + 1}</i>${i < v.n ? `<span lang="ar" dir="rtl">${t}</span>` : '<span class="dr-line" aria-hidden="true"></span>'}</li>`).join("")}</ol>`, this.foot(all ? U.dr491Next : U.dr491Uncover));
+  drawTable(){ const G = this.G, U = ui(), R = G.s.table.rows, v = G.v; v.n = v.n || 0; const all = v.n >= R.length; this.frame(U.dr491P3, U.dr491Table, U.dr491TableTip, `<p class="dr-f" lang="ar" dir="rtl">${G.s.worked[1].ar[0][0]}</p><ol class="dr-tab">${R.map((t, i) => `<li${i === v.n - 1 ? ' class="now"' : ""}><i>${i + 1}</i>${i < v.n ? `<span lang="ar" dir="rtl">${t}</span>${Ses493.btn(t)}` : '<span class="dr-line" aria-hidden="true"></span>'}</li>`).join("")}</ol>`, this.foot(all ? U.dr491Next : U.dr491Uncover));
     this.on("drGo", () => { if (all) return this.next(); v.n++; this.draw(true); this.$("drGo").focus({ preventScroll: true }); }); },
   // ---- A QUESTION: the thing asked and its options, drawn alike on the screen, in the teacher's box and on a card of the deck. o: the options' order · bad: those tried · done: the right one shows
   text(q, i){ const o = q.opts[i]; return typeof o === "string" ? { ar: o } : Array.isArray(o) ? { ar: o.join(" ") } : o; },
@@ -65135,6 +65184,55 @@ const Ders491 = {
   cardBind(){ sheetInner.querySelectorAll(".dr-card [data-o]").forEach(b => b.addEventListener("click", () => { const q = this.Q; if (!q || q.pick >= 0) return; q.pick = +b.dataset.o; Joy376.feel(q.pick === q.q.right, null, 1); const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); })); },
 };
 /* ==== v491-DRS END ==== */
+/* ==== v493-SES BEGIN · after the teacher, the learner: he may say it once and hear the two one after the other. The take stays in this phone's own store (Studio347's), it is sent nowhere and
+   no mark is given; a phone without a microphone, or a «no» to it, loses nothing but this row. */
+Object.assign(L.en, { ses493Stop: "Stop", ses493Say: "Now you say it", ses493End: "I am done", ses493T: "The teacher", ses493You: "You", ses493Del: "Delete my recording", ses493Keep: "Your recording stays on this phone. Nobody hears it, no mark is given.", ses493NoMic: "The microphone did not open. You can go on listening without it.", ses493Off: "The recording cannot be reached now. Hear it once while online; after that it plays offline too.", ses493By: "Read by {n}" });
+Object.assign(L.tr, { ses493Stop: "Durdur", ses493Say: "Şimdi sen söyle", ses493End: "Bitirdim", ses493T: "Hoca", ses493You: "Sen", ses493Del: "Kaydımı sil", ses493Keep: "Kaydın bu telefonda kalır. Kimse duymaz, not verilmez.", ses493NoMic: "Mikrofon açılmadı. Onsuz da dinlemeye devam edebilirsin.", ses493Off: "Kayda şu an ulaşılamıyor. İnternet varken bir kere dinle; sonra internetsiz de çalar.", ses493By: "Okuyan: {n}" });
+const Hoca493 = {
+  a: null, now: "", mr: null, ask: false, left: false, n: 0, urls: {}, HOLD: 20000,
+  can(){ return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); },
+  quiet(){ try { if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); } Voice347.stop(); } catch (e) {} },
+  stop(){ this.n++; if (this.a) { this.a.onended = null; this.a.pause(); } this.now = ""; this.paint(); },
+  paint(){ const U = ui(); document.querySelectorAll("[data-hoca]").forEach(b => { const on = this.now === "h" + b.dataset.hoca; if (b.classList.contains("on") === on) return; b.classList.toggle("on", on); const w = on ? U.ses493Stop : U.ses493Hear; b.setAttribute("aria-label", w); b.title = w; b.innerHTML = IconSet.svg(on ? "pause" : "play", true); }); },
+  end(){ if (this.mr && this.mr.state !== "inactive") this.mr.stop(); },
+  // the place was left (another page, the next step, a closed sheet; for the microphone also a locked phone): sound and microphone end
+  gone(b){ const s = b.closest(".sheet"); return !b.isConnected || !!s && !s.classList.contains("show"); },
+  watch(b){ Ses493.off = () => { if (this.now) this.stop(); this.end(); }; clearInterval(this.w); this.w = setInterval(() => { if (!this.now && !this.mr) return clearInterval(this.w); if (!this.gone(b) && !(this.mr && document.hidden)) return; if (this.mr) { this.left = true; this.end(); } this.stop(); }, 250); },
+  // kept offline after the first listen, in the recordings' own cache; asked for only by a tap. A phone that gives no store plays it all the same
+  async src(k){ if (this.urls[k]) return this.urls[k]; const u = Ses493.url(Ses493.c[k]); if (!window.caches || !/^https?:$/.test(location.protocol)) return u;
+    let c = null, r = null; try { c = await caches.open("qissa-narration"); r = await c.match(u); } catch (e) {} if (!r) { r = await fetch(u); if (!r.ok) throw new Error(r.status); try { await c.put(u, r.clone()); } catch (e) {} } return (this.urls[k] = URL.createObjectURL(await r.blob())); },
+  // an iPhone lets a sound begin only inside the tap: the player is woken there with a silent moment, and the recording may then come a second later
+  wake(k){ const a = this.a || (this.a = new Audio()); if (this.urls[k]) return; try { a.src = this.hush || (this.hush = URL.createObjectURL(new Blob([Studio347.wav(new Float32Array(480), 24000)], { type: "audio/wav" }))); const p = a.play(); if (p) p.catch(() => 0); } catch (e) {} },
+  play(id, src, b){ if (this.now) this.stop(); this.quiet(); const a = this.a || (this.a = new Audio()); a.pause(); a.src = src; this.now = id; this.paint(); this.watch(b); return new Promise((ok, no) => { a.onended = () => { this.now = ""; this.paint(); ok(); }; a.onerror = no; const p = a.play(); if (p) p.catch(e => e.name === "AbortError" ? 0 : no(e)); }); },
+  // n: what is asked for last holds; a recording that comes in late, after another tap or while he speaks himself, stays silent
+  async hear(k, b){ this.quiet(); this.stop(); this.wake(k); const n = this.n; try { const u = await this.src(k); if (n !== this.n || this.gone(b)) return false; await this.play("h" + k, u, b); return n === this.n; } catch (e) { if (n !== this.n || this.gone(b)) return false; throw e; } },
+  async tap(b){ const k = b.dataset.hoca; if (this.mr || this.ask) return; const sec = b.closest(".sentence"), f = sec && SENTENCE_FLAT.find(x => x.sec === sec); if (f) markRead(f.sen, f.ch); if (this.now === "h" + k) return this.stop(); this.box(b, k);
+    const old = Studio347.get("takes", "hoca/" + k).then(t => { if (t && !this.mr && !this.ask) this.draw(b, k, t); return t; });   // what he said before is there at once
+    let ok = false; try { ok = await this.hear(k, b); } catch (e) { this.stop(); return this.draw(b, k, await old, e.name === "NotAllowedError" ? "" : ui().ses493Off); } if (ok && !this.mr && !this.ask) this.draw(b, k, await Studio347.get("takes", "hoca/" + k), ""); },
+  box(b, k){ const at = b.closest(".sent-tools, .h493, .dr-tab") || b, n = at.nextElementSibling; if (n && n.classList.contains("ben493")) { if (n.dataset.k !== k) { n.dataset.k = k; n.innerHTML = ""; } return n; } at.insertAdjacentHTML("afterend", `<div class="ben493" data-k="${k}"></div>`); return at.nextElementSibling; },
+  draw(b, k, take, msg){ if (!b.isConnected) return; const box = this.box(b, k), U = ui(), E = escapeAttr, by = Ses493.by ? `<p>${E(U.ses493By.replace("{n}", Ses493.by))}</p>` : "", B = (id, w, ic, cls) => `<button type="button" class="btn${cls || ""}" data-b="${id}">${ic ? IconSet.svg(ic, true) : ""}${E(w)}</button>`;
+    box.innerHTML = (this.mr ? B("end", U.ses493End, "check", " primary") : take ? B("t", U.ses493T, "play") + B("you", U.ses493You, "play") + B("del", U.ses493Del) : this.can() && !msg ? B("say", U.ses493Say) : "") + (msg ? `<p role="status">${E(msg)}</p>` : this.mr || take || this.can() ? `<p>${E(U.ses493Keep)}</p>` : "") + by;
+    const on = (id, f) => { const x = box.querySelector(`[data-b="${id}"]`); if (x) x.addEventListener("click", f); }, go = id => { const x = box.querySelector(`[data-b="${id}"]`); if (x) x.focus({ preventScroll: true }); };
+    if (b.closest(".dr-tab")) box.scrollIntoView({ block: "nearest" });   // under a table the row stands below the fold, behind the lesson's foot
+    on("say", () => this.rec(b, k).then(() => go("end"))); on("end", () => this.end());
+    on("t", () => this.hear(k, b).catch(() => this.stop()));
+    on("you", () => { this.stop(); if (this.mine) URL.revokeObjectURL(this.mine); this.mine = URL.createObjectURL(take.blob); this.play("me", this.mine, b).catch(() => this.stop()); });
+    on("del", async () => { this.stop(); await this.drop(k); this.draw(b, k, null); go("say"); }); },
+  async drop(k){ const key = "hoca/" + k, d = await Studio347.db(); if (!d) { Studio347.mem.delete("takes:" + key); return; } await new Promise(r => { const t = d.transaction("takes", "readwrite"); t.objectStore("takes").delete(key); t.oncomplete = t.onerror = r; }); },
+  // one tap, one microphone: a second tap while the phone still asks for his leave opens nothing
+  async rec(b, k){ if (this.mr || this.ask) return; this.ask = true; this.quiet(); this.stop(); let st = null, mr = null; const free = () => { if (st) st.getTracks().forEach(t => t.stop()); }, parts = [], mime = Studio347.mime();
+    try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); if (this.gone(b)) return free(); mr = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 48000 }, mime ? { mimeType: mime } : {}));
+      const cut = setTimeout(() => { if (mr.state !== "inactive") mr.stop(); }, this.HOLD); mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+      mr.onstop = async () => { clearTimeout(cut); free(); this.mr = null; const left = this.left; this.left = false; const take = parts.length && !left ? { blob: new Blob(parts, { type: mr.mimeType || mime || "audio/webm" }), at: Date.now() } : null; if (take && b.isConnected) await Studio347.put("takes", "hoca/" + k, take); this.draw(b, k, take);
+        const y = take && b.isConnected && this.box(b, k).querySelector('[data-b="t"]'); if (y) y.focus({ preventScroll: true }); };
+      this.quiet(); mr.start(); } catch (e) { free(); return this.draw(b, k, null, ui().ses493NoMic); } finally { this.ask = false; }
+    this.mr = mr; this.watch(b); this.draw(b, k, null); },
+  // a recording that was withdrawn or replaced does not stay on this phone, nor a take of his own that no button shows any more
+  async sweep(){ try { if (!localStorage.getItem("qissa-hoca493")) return; const C = Ses493.c || {}, ok = new Set(Object.values(C).map(r => r[0])); if (window.caches && /^https?:$/.test(location.protocol)) { const c = await caches.open("qissa-narration"); for (const q of await c.keys()) { const m = /\/narration\/hoca\/([^/?]+)$/.exec(q.url); if (m && !ok.has(m[1])) await c.delete(q); } }
+    const d = await Studio347.db(); if (d) { const ks = await new Promise((r, x) => { const q = d.transaction("takes").objectStore("takes").getAllKeys(); q.onsuccess = () => r(q.result); q.onerror = x; }); for (const k of ks) if (String(k).startsWith("hoca/") && !C[String(k).slice(5)]) await this.drop(String(k).slice(5)); } if (!Ses493.c) localStorage.removeItem("qissa-hoca493"); } catch (e) {} },
+  _sw: setTimeout(() => Hoca493.sweep(), 4000),
+};
+/* ==== v493-SES END ==== */
 /* ==== v492-ILK BEGIN · letter tiles, questions made from verbs, what was answered rightly (CLAUDE.md «v492-ILK»; content/lessons491.json → more)
    Harf492   a pad of letter tiles for any field: the word's own letters and a few that look like them, shuffled. What stands in the field is the one truth,
              so a tapped tile and the device's keyboard may be mixed. Harf492.attach(field, box, word) and nothing else.

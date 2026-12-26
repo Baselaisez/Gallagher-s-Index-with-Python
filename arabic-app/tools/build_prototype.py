@@ -622,6 +622,13 @@ def load_first379():
     return json.dumps({k: d[k] for k in ("v", "words", "dem", "forms", "steps")}, ensure_ascii=False, separators=(",", ":"))
 
 
+def load_voice493():
+    """(v493-SES) content/voice493.json: which texts a human voice has read AND a second person has passed (tools/voice493.py); nothing passed = null, and the page shows nothing."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("voice493", ROOT / "tools/voice493.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.for_page()
+
+
 def load_like379():
     """(v379-BAL) content/likeness_steps.json: the balāgha course's first ladder (likeness), ONE JSON string, parsed on its first opening."""
     p = ROOT / "content/likeness_steps.json"
@@ -818,6 +825,7 @@ def main():
         js("MASALA378", load_masala378()),
         # (v379-BEG) the beginners' first steps — one lazy string (the last body slice on the hosted copy), read by Ilk379
         js("FIRST379", load_first379()),
+        js("SES493", load_voice493()),   # (v493-SES) null until a person has heard and passed a recording
         js("VERSE379", (ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8")),   # (v379-BEG) sentences that hold a verse: ids
         js("LIKE379", load_like379()),   # (v379-BAL)
         js("LESSIDX491", load_lessons491(True)), js("LESSONS491", load_lessons491()),   # (v491-DRS) the road's index · the sittings
