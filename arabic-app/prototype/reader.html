@@ -5416,7 +5416,7 @@ Object.assign(L.en, {
   illaHead: "Why?", illaAuto: "Automatic", illaBecause: "because:", illaShowAll: "show all", illaEst: "estimated",
   illaRoleT: "{t}: {d}",
   illaFam: "{role} is among the {fam}; so it must be {state}.",
-  an491From: "Where does this come from?", an491Note: "Grammar note", an491Pend: "In plain words · awaiting the hoca's review",   /* (v491-ANL) */
+  an491From: "Where does this come from?", an491Note: "Grammar note", an491Pend: "In plain words · awaiting the hoca's review", an494Read: "In plain words · a hoca has read it", vm494: "A hoca has read the Arabic line",   /* (v491-ANL) */
   illaFamHarf: "A noun that comes after a jarr letter is among the {fam}; so it must be {state}.",   /* (v491-UST) */
   illaFamVerb: { raf: "A muḍāriʿ that no particle of naṣb or jazm governs is among the {fam}; so it must be {state}.", nasb: "A muḍāriʿ that a naṣb particle governs is among the {fam}; so it must be {state}.",
     jazm: "After a jazm particle the muḍāriʿ becomes {state}.", jazmX: "When something that gives jazm governs it, the muḍāriʿ becomes {state}." },
@@ -5451,7 +5451,7 @@ Object.assign(L.tr, {
   illaHead: "Neden?", illaAuto: "Otomatik", illaBecause: "çünkü", illaShowAll: "tamamını göster", illaEst: "takdirî",
   illaRoleT: "{t}: {d}",
   illaFam: "{role} {fam}; bu yüzden {state} olmalıdır.",
-  an491From: "Bu bilgi nereden?", an491Note: "Gramer notu", an491Pend: "Sade anlatım · hoca onayı bekliyor",   /* (v491-ANL) */
+  an491From: "Bu bilgi nereden?", an491Note: "Gramer notu", an491Pend: "Sade anlatım · hoca onayı bekliyor", an494Read: "Sade anlatım · hoca okudu", vm494: "Arapça satırı hoca okudu",   /* (v491-ANL) */
   illaFamHarf: "Cer harfinden sonra gelen isim {fam}; bu yüzden {state} olmalıdır.",   /* (v491-UST) */
   illaFamVerb: { raf: "Hiçbir nasb ya da cezm harfinin etkilemediği muzâri {fam}; bu yüzden {state} olmalıdır.", nasb: "Bir nasb harfinin etkilediği muzâri {fam}; bu yüzden {state} olmalıdır.",
     jazm: "Cezm harfinden sonra muzâri {state} olur.", jazmX: "Onu cezmeden bir âmil varsa muzâri {state} olur." },
@@ -28495,7 +28495,7 @@ class MansubEngine {
     else if (passive) why = two ? null : { k: "passive" };
     else if (objPron || obj >= 0) why = two ? null : { k: "obj", obj, objPron };
     else if (prep) why = { k: "prep", at: prepAt };
-    else if (!two) { /* the ledger's softer word: a verb the texts almost never give an object, or never yet — a signal, with the object kept beside it */
+    else if (!two && !LazimEngine.takes494(V.lemma || V.w)) { /* the ledger's softer word: a verb the texts almost never give an object, or never yet — a signal, with the object kept beside it */
       try { const lm0 = String(V.lemma || "").split(/[()\s]/)[0].normalize("NFC"), L = LazimEngine.of(V.lemma || "", S.key);
         if (lm0 && (this.TRI.test(lm0) || DabtEngine.intransShape(lm0))) {
           if (L.n >= 8 && L.obj >= 1 && L.obj * 20 <= L.n && L.doer >= 1) why = { k: "lazim", by: "mostly", soft: true };
@@ -32778,8 +32778,12 @@ class LazimEngine {
       if ((m = f.match(new RegExp("^[اٱإ]ِ?" + C + "ْ" + C + "َا" + C + SH + "$"))) && need() && eq(rt[0], m[1]) && eq(rt[1], m[2]) && eq(rt[2], m[3])) return { wazn: "اِفْعَالَّ", bab: "XI", ar: "اِفْعَالَّ", en: "ifʿālla", tr: "ifʿîlâl" };
       return null; } catch (e) { return null; }
   }
+  /* (hoca, hat-040) «رَبِحَ التَّاجِرُ مَالًا»: what is gained is the mafʿūl bihi. Verbs that take an object though our stories never seated one after them: their silence is no witness that the
+     verb is lāzim, so a manṣūb after them is not made a tamyīz. Only verbs the hoca has judged; «رَبِحَ فِي تِجَارَتِهِ» has no object and gets none. */
+  static OBJ494 = new Set(["ربح"]);
+  static takes494(lemma){ return this.OBJ494.has(this.key(lemma)); }
   /* why a verb is lāzim, or null: the pattern prior first (EXACT for the four patterns), then the ledger */
-  static lazimWhy(lemma, ex, root){ const p = this.patternOf(lemma, root); if (p) return { by: "pattern", ...p }; const o = this.of(lemma, ex); return (o.n >= 3 && o.obj === 0 && o.doer - (o.both || 0) >= 1) ? { by: "ledger", n: o.n, doer: o.doer } : null; }   /* (v333) a doer row whose verb WEARS its object pronoun (زَارَهُ عَضُدُ الدَّوْلَةِ) is no witness that the verb is lāzim */
+  static lazimWhy(lemma, ex, root){ const p = this.patternOf(lemma, root); if (p) return { by: "pattern", ...p }; if (this.takes494(lemma)) return null; const o = this.of(lemma, ex); return (o.n >= 3 && o.obj === 0 && o.doer - (o.both || 0) >= 1) ? { by: "ledger", n: o.n, doer: o.doer } : null; }   /* (v333) a doer row whose verb WEARS its object pronoun (زَارَهُ عَضُدُ الدَّوْلَةِ) is no witness that the verb is lāzim */
   /* lāzim by its pattern (v326), or by the ledger: three or more uses and never an object */
   static lazim(lemma, ex, root){ return !!this.lazimWhy(lemma, ex, root); }
 }
@@ -56618,7 +56622,9 @@ const Review344 = {
     if (v.verdict === "approved") return { k: "ok", t: U.rv344Approved.replace("{name}", v.by || "—") };
     if (v.verdict === "corrected") return { k: "fix", t: U.rv344Fixed };
     return { k: "doubt", t: U.rv344Doubt }; },
-  markHtml(st, tok){ const m = this.markOf(tok); if (!m) return verifyMarkHtml(st);
+  /* (v494-HCV-M) the hoca has read the Arabic line of this very word (content/hoca494_cevap.json); the mark stands only while line and word are what he read */
+  read494(tok){ const c = this.ctxOf(tok), L = c && !c.st.seal && typeof Kav494 !== "undefined" ? (Kav494.led() || {}).irab : null, h = L && L[this.keyOf(c.st, c.ch, c.sen, c.ti)]; return !!h && h === this.hash(tok); },
+  markHtml(st, tok){ const m = this.markOf(tok); if (!m) return this.read494(tok) ? `<span class="vmark ok" data-vm="ok" data-hc494="1">✓ ${ui().vm494}</span>` : verifyMarkHtml(st);
     return `<span class="vmark ${m.k}" data-vm="${m.k}" data-rv344="${m.changed ? "changed" : m.k}" title="${escapeAttr(ui().rv344Legend)}">${m.k === "ok" ? "✓ " : ""}${escapeAttr(m.t)}</span>`; },
   actionsHtml(tok){ if (!this.on() || !this.ctxOf(tok)) return ""; const U = ui(), E = escapeAttr, d = this.load();
     if (!d.by) return `<div class="rv344-acts rv344-name"><label>${E(U.rv344NameAsk)} <input type="text" id="rv344Name" autocomplete="name"></label><button class="btn" id="rv344NameOk">${E(U.rv344NameSave)}</button></div>`;
@@ -64863,13 +64869,13 @@ const Like379 = {
    locked. A SITTING is five to seven minutes: two questions from the day before, a page of a tale read sentence by sentence, one rule, two worked lines said aloud, six questions,
    and what to tell one's teacher. It stands on the first steps' frame and options (Ilk379). No points, no rank, no chain of days. The words and questions are our own, waiting for a hoca. */
 Object.assign(L.en, { dr491T: "Lessons", dr491Open: "Open the lesson: {s}", dr491OpenSit: "Open the lesson", dr491Four: "Open the four questions", dr491Min: "about {n} min", dr491StepLead: "Nine short lessons, and with each a part of one story. The first part is today.", dr491SitLead: "A page of a tale, one rule from it, six questions.",
-  dr491AgainK: "Two days later", dr491Again: "Four questions with other words: do you still know it?", dr491Done: "You have been through all the lessons here. The books go on, unit by unit.", dr491More: "The next {n} lessons", dr491Rest: "All {n} lessons", dr491Other: "The other {n} lessons", dr491One: "The next lesson", dr491Books: "Book courses", dr491Mine: "The texts and questions of these lessons are ours; they wait for a teacher’s check.",
+  dr491AgainK: "Two days later", dr491Again: "Four questions with other words: do you still know it?", dr491Done: "You have been through all the lessons here. The books go on, unit by unit.", dr491More: "The next {n} lessons", dr491Rest: "All {n} lessons", dr491Other: "The other {n} lessons", dr491One: "The next lesson", dr491Books: "Book courses", dr491Mine: "The texts and questions of these lessons are ours; they wait for a teacher’s check.", dr494Read: "The texts and questions of this lesson are ours. A hoca has read it in Turkish.", dr494Road: "A hoca has read «{s}» in Turkish.",
   dr491Worked: "worked through", dr491Learned: "learned", dr491Q2: "{d}: 4 questions with other words", dr491Now: "4 questions are waiting", dr491Try: "open for another round", dr491RoadBack: "Back to the lessons",
   dr491P0: "From the day before", dr491P1: "Read", dr491P2: "See", dr491P3: "Together", dr491P4: "Now you", dr491P5: "Other words", dr491ReadTip: "Read the sentence. Tap a word to see its meaning.", dr491Got: "I understood", dr491Mean: "Its meaning", dr491All: "Show the whole page", dr491Next: "Continue",
   dr491Rule: "Today’s rule", dr491RuleTip: "The coloured letters make the difference.", dr491Say: "Say it with me", dr491SayTip: "Aloud, if you can.", dr491Cover: "Cover it", dr491Uncover: "Uncover", dr491SayNow: "Say it now, then uncover.", dr491Table: "Eight in a row", dr491TableTip: "Say each one first, then uncover it.", dr491Hint: "Hint", dr491Tell: "Tell me the answer", dr491No: "Not this one.", dr491Like: "One more like it",
   dr491End: "«{s}» is finished", dr491Got1: "Right at the first try: {n} / {m}", dr491Ok1: "Worked through. In two days: four questions with other words.", dr491Low: "The first round is for getting used to it. Once more, today or tomorrow, does it good.", dr491Ok2: "Learned. The words were new and you knew the rule.", dr491Low2: "The rule is not settled yet. Read the sitting once more; in two days you are asked again.", dr491Names: "Their names in the books", dr491Teacher: "Tell your teacher", dr491Tom: "Next time", dr491Once: "Once more", dr491Enough: "That is enough for today", dr491Card: "One question of this sitting comes back tomorrow in your cards.", dr491Order: "Tap them in order.", dr491Prog: "a program, not a teacher", dr491Ustad: "Qissa Ustad" });
 Object.assign(L.tr, { dr491T: "Dersler", dr491Open: "Dersi aç: {s}", dr491OpenSit: "Dersi aç", dr491Four: "Dört soruyu aç", dr491Min: "yaklaşık {n} dk", dr491StepLead: "Dokuz kısa ders; her derste bir hikâyenin bir parçası. İlk parça bugün.", dr491SitLead: "Bir sayfa hikâye, içinden bir kaide, altı soru.",
-  dr491AgainK: "İki gün sonra", dr491Again: "Başka kelimelerle dört soru: hâlâ biliyor musun?", dr491Done: "Buradaki derslerin hepsinden geçtin. Kitaplar ünite ünite devam ediyor.", dr491More: "Sonraki {n} ders", dr491Rest: "{n} dersin hepsi", dr491Other: "Öteki {n} ders", dr491One: "Sonraki ders", dr491Books: "Kitap dersleri", dr491Mine: "Bu derslerin metinleri ve soruları bizimdir; hoca kontrolü bekliyor.",
+  dr491AgainK: "İki gün sonra", dr491Again: "Başka kelimelerle dört soru: hâlâ biliyor musun?", dr491Done: "Buradaki derslerin hepsinden geçtin. Kitaplar ünite ünite devam ediyor.", dr491More: "Sonraki {n} ders", dr491Rest: "{n} dersin hepsi", dr491Other: "Öteki {n} ders", dr491One: "Sonraki ders", dr491Books: "Kitap dersleri", dr491Mine: "Bu derslerin metinleri ve soruları bizimdir; hoca kontrolü bekliyor.", dr494Read: "Bu dersin metinleri ve soruları bizimdir; hoca okudu.", dr494Road: "«{s}» dersini hoca okudu.",
   dr491Worked: "çalışıldı", dr491Learned: "öğrenildi", dr491Q2: "{d}: başka kelimelerle 4 soru", dr491Now: "4 soru seni bekliyor", dr491Try: "bir tur daha açık", dr491RoadBack: "Derslere dön",
   dr491P0: "Dünden", dr491P1: "Oku", dr491P2: "Gör", dr491P3: "Birlikte", dr491P4: "Şimdi sen", dr491P5: "Başka kelimeler", dr491ReadTip: "Cümleyi oku. Kelimeye dokunursan mânâsı çıkar.", dr491Got: "Anladım", dr491Mean: "Mânâsı", dr491All: "Bütün sayfayı göster", dr491Next: "Devam",
   dr491Rule: "Bugünün kaidesi", dr491RuleTip: "Farkı renkli harfler yapıyor.", dr491Say: "Birlikte söyleyelim", dr491SayTip: "Yapabilirsen sesli.", dr491Cover: "Kapat", dr491Uncover: "Aç", dr491SayNow: "Şimdi söyle, sonra aç.", dr491Table: "Sekizi arka arkaya", dr491TableTip: "Her birini önce söyle, sonra aç.", dr491Hint: "İpucu", dr491Tell: "Cevabı söyle", dr491No: "Bu değil.", dr491Like: "Benzeri bir soru",
@@ -64901,7 +64907,7 @@ const Ders491 = {
       return part(u[l], `${n} / ${u.sittings.length}`, u.sittings.map((s, i) => { const r = d[s.id], w = Yol491.worked(r), k = Yol491.learned(r); return row(`data-ds="${s.id}"`, k ? "done" : w ? "half" : now && now.s && now.s.id === s.id ? "next" : "", k ? ok : i + 1, E(s[l]), w && !k ? (Yol491.again(r) ? U.dr491Now : U.dr491Q2.replace("{d}", this.day(Yol491.left(r)))) : E(tale(s.st)), k ? U.dr491Learned : w ? (r.p ? U.dr492Half : U.dr491Worked) : r ? U.dr491Try : U.dr491Min.replace("{n}", s.min)); }), nxt, u.id); });
     const books = Door368.courses().map(c => row(`data-bk="${c.id}"`, "", `<span lang="ar">${c.id === "izhar" ? "إ" : "أ"}</span>`, E(c.name), E(c.sub), IconSet.svg("chev", false)));
     sheetInner.innerHTML = `<div class="dr-road">${Yol491.tabs("lessons")}<section class="dr-now" aria-labelledby="drNow"><div class="dr-top">${card[0]}<div><h3 id="drNow">${E(card[1])}</h3>${card[2] ? `<p>${E(card[2])}</p>` : ""}</div></div><p class="dr-lead">${this.mix(card[3])}</p><button class="btn primary" type="button" id="drGo">${this.mix(card[4])}</button>${card[5] ? `<p class="dr-min">${E(card[5])}</p>` : ""}</section>
-      ${F ? part(U.il379T, `${nF} / ${F.steps.length}`, steps, nx ? F.steps.indexOf(nx) : -1, "first") : ""}${units.join("")}<section class="dr-part" aria-labelledby="drH-books"><h4 id="drH-books"><span>${U.dr491Books}</span></h4><ol class="il-path dr-path">${books.join("")}</ol></section><p class="dr-mine">${U.dr491Mine}</p></div>`;
+      ${F ? part(U.il379T, `${nF} / ${F.steps.length}`, steps, nx ? F.steps.indexOf(nx) : -1, "first") : ""}${units.join("")}<section class="dr-part" aria-labelledby="drH-books"><h4 id="drH-books"><span>${U.dr491Books}</span></h4><ol class="il-path dr-path">${books.join("")}</ol></section><p class="dr-mine">${U.dr491Mine}${LESSIDX491.flatMap(u => u.sittings).filter(s => s.read).map(s => " " + U.dr494Road.replace("{s}", s[l])).join("")}</p></div>`;
     Yol491.bind(); this.$("drGo").addEventListener("click", go); sheetInner.querySelectorAll("[data-il]").forEach(b => b.addEventListener("click", () => Ilk379.play(b.dataset.il))); sheetInner.querySelectorAll("[data-ds]").forEach(b => b.addEventListener("click", () => this.play(b.dataset.ds, Yol491.again(d[b.dataset.ds]) ? "second" : "first")));
     sheetInner.querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => this.book(b.dataset.bk))); showSheet(); sheet.scrollTop = 0; },
   before(id){ const S = Yol491.all(); return (S[S.findIndex(s => s.id === id) - 1] || {}).id; },
@@ -64982,7 +64988,7 @@ const Ders491 = {
     sheetInner.classList.remove("fx376"); sheetInner.innerHTML = `<section class="il379 dr491" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${E(U.dr491RoadBack)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.dr491End.replace("{s}", E(s[l]))}<small>${U.dr491Got1.replace("{n}", n).replace("{m}", R.length)}</small></h3>
       <p class="dr-res${ok ? " ok" : ""}" role="status">${ok ? IconSet.svg("check", true) : ""}<span>${two ? (ok ? (Yol491.learned(r) ? U.dr491Ok2 : U.dr492One.replace("{n}", Yol491.WAIT2)) : U.dr491Low2) : ok ? U.dr491Ok1 : U.dr491Low}</span></p>${this.forms(s.rule.ar)}
       <section class="dr-st"><h4>${U.dr491Teacher}</h4><p>${this.mix(s.say[l])}</p></section><section class="dr-st"><h4>${U.dr491Names}</h4><ul class="dr-names">${s.terms.map(t => `<li><span>${this.mix(t[l])}</span><b lang="ar" dir="rtl">${t.ar}</b></li>`).join("")}</ul></section>
-      ${two ? "" : `<section class="dr-st"><h4>${U.dr491Tom}</h4><p>${this.mix(s.hook[l])}</p>${card ? `<p class="dr-sm">${U.dr491Card}</p>` : ""}</section>`}<p class="dr-mine">${U.dr491Mine}</p>
+      ${two ? "" : `<section class="dr-st"><h4>${U.dr491Tom}</h4><p>${this.mix(s.hook[l])}</p>${card ? `<p class="dr-sm">${U.dr491Card}</p>` : ""}</section>`}<p class="dr-mine">${s.read ? U.dr494Read : U.dr491Mine}</p>
       <div class="dock-pad376"></div>${this.foot(more ? U.dr491Once : U.dr491Enough, more ? U.dr491Enough : nxS ? U.dr491One : U.dr491RoadBack)}</section>`;
     const out = () => { closeSheet(); if (!CUR) toDoor(); }; this.on("il379Back", () => openGames("lessons")); this.on("drGo", more ? () => this.play(s.id, "first") : out); this.on("drB", more ? out : nxS ? () => this.play(nxS.id, nx.k) : () => openGames("lessons")); this.top(); },
   // ---- THE DECK: one card a sitting, due after 1, 3 and 7 days, then as FSRS says (stepIvl379); one of the sitting's own questions each time
@@ -65285,7 +65291,7 @@ const Terim491 = {
   bind(root, tok, el, mode){ if (!this.mark(root, tok)) return; root.querySelectorAll(".tr491").forEach(b => b.addEventListener("click", e => { e.preventDefault(); this.open(b, tok, el, mode); })); },
   close(root){ const o = (root || sheetInner).querySelector("#" + this.ID); if (o) o.remove(); (root || sheetInner).querySelectorAll('.tr491[aria-expanded="true"]').forEach(b => { b.setAttribute("aria-expanded", "false"); b.removeAttribute("aria-controls"); }); },
   open(b, tok, el, mode){ const was = b.getAttribute("aria-expanded") === "true", box = b.closest(this.SEL); this.close(); if (was || !box) return; const t = this.terms().find(x => x.id === b.dataset.term), l = state.uiLang === "tr" ? "tr" : "en", u = ui();
-    const d = document.createElement("div"); d.className = "tr491-box"; d.id = this.ID; d.setAttribute("role", "note"); d.innerHTML = `<p><b>${escapeAttr(t[l])}</b> ${escapeAttr(t["p_" + l]).replace(/ـ?[\u064B-\u0652]/g, m => `<span class="tr491-h" lang="ar">${m}</span>`)}</p><p class="tr491-f"><small>${u.an491Pend}</small>${GRAMMAR[t.n] ? `<button type="button" class="tr491-n">${u.an491Note}</button>` : ""}</p>`;
+    const d = document.createElement("div"); d.className = "tr491-box"; d.id = this.ID; d.setAttribute("role", "note"); d.innerHTML = `<p><b>${escapeAttr(t[l])}</b> ${escapeAttr(t["p_" + l]).replace(/ـ?[\u064B-\u0652]/g, m => `<span class="tr491-h" lang="ar">${m}</span>`)}</p><p class="tr491-f"><small>${t.read && l === "tr" ? u.an494Read : u.an491Pend}</small>${GRAMMAR[t.n] ? `<button type="button" class="tr491-n">${u.an491Note}</button>` : ""}</p>`;
     if (box.matches("span, li")) box.append(d); else box.after(d); b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-controls", this.ID);
     const nb = d.querySelector(".tr491-n"); if (nb) nb.addEventListener("click", () => { openRef(t.n); const k = document.getElementById("refBack"); if (k) { const c = k.cloneNode(true); k.replaceWith(c); c.addEventListener("click", () => openWord(tok, el, mode)); c.focus(); } }); },
   fold(html){ return this.low() ? `<details class="nr491"><summary>${ui().an491From}</summary>${html}</details>` : html; },

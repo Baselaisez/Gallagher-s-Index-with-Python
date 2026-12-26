@@ -269,10 +269,19 @@ class TransitivityLedger:
         except Exception:   # the page's catch around the whole reading
             return None
 
+    # (hoca, hat-040; LazimEngine.OBJ494) «رَبِحَ التَّاجِرُ مَالًا»: the silence of our stories is no witness that this verb is lāzim. Only verbs the hoca has judged.
+    OBJ494 = frozenset({"ربح"})
+
+    @classmethod
+    def takes494(cls, lemma: Any) -> bool:
+        return key(lemma) in cls.OBJ494
+
     def lazim_why(self, lemma: Any, exclude: Optional[str] = None, root: Any = None) -> Optional[Mapping[str, Any]]:
         p = self.pattern_of(lemma, root)
         if p:
             return {"by": "pattern", **p}
+        if self.takes494(lemma):
+            return None
         o = self.of(lemma, exclude)
         # (v333) a doer row whose verb WEARS its object pronoun (زَارَهُ عَضُدُ الدَّوْلَةِ) is no witness that the verb is lāzim
         return {"by": "ledger", "n": o.n, "doer": o.doer} if (o.n >= 3 and o.obj == 0 and o.doer - (o.both or 0) >= 1) else None

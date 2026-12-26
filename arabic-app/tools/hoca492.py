@@ -5,6 +5,7 @@
     python3 tools/hoca492.py enter ID --hash H --name NAME --date YYYY-MM-DD [--hide-name]     his answer, from the signed sheet (H stands on it)
     python3 tools/hoca492.py check          every entry: does it still hold?
     python3 tools/hoca492.py neden          (v494-KAV) the chains of «Neden» he has judged one by one (content/hoca494_neden.json): is each entry in order?
+    python3 tools/hoca492.py cevap         (v494-HCV-M) his answers about texts, glosses, lines, lessons and terms (content/hoca494_cevap.json): is each entry in order?
 
 An entry says «read», never an ijāza. It holds the fingerprint of the chapters, the glossary, the verb tables and the title; `sealed()` gives an entry only while the
 fingerprint is still the same, so one letter changed takes the seal away until the hoca has read again. The build asks `sealed()`.
@@ -132,6 +133,73 @@ def neden_page():
     return {"st": sorted({k.split("|")[0] for k in [*read, *wajh]}), "read": read, "wajh": wajh}
 
 
+CEVAP = ROOT / "content" / "hoca494_cevap.json"
+CEVAP_N = 27          # hat- 10, met- 9, ogr- 8: every answer he gave outside «Neden»
+
+
+def fnv344(s):
+    """The page's Review344.hash of a line: FNV-1a over the UTF-16 units."""
+    a, raw = 0x811C9DC5, s.encode("utf-16-le")
+    for i in range(0, len(raw), 2): a = ((a ^ (raw[i] | raw[i + 1] << 8)) * 0x01000193) & 0xFFFFFFFF
+    return f"{a:08x}"
+
+
+_CH = {}
+
+
+def place_bad(q):
+    """«» when the place an answer names is there: story:chapter:sentence[:word], or a file with the entry in it"""
+    if "/" in q.split(":")[0]:
+        f, _, k = q.partition(":"); p = ROOT / f if (ROOT / f).is_file() else ROOT / "content/samples" / f
+        if not p.is_file(): return "no such file"
+        if f.endswith("glossary.json"): d = json.loads(p.read_text(encoding="utf-8")); return "" if k in d.get("entries", d) else "no such entry"
+        return "" if not k or k.split("/")[-1] in p.read_text(encoding="utf-8") else "no such entry"
+    a = q.split(":")
+    if len(a) not in (3, 4): return "no place"
+    if (a[0], a[1]) not in _CH: f = ROOT / "content/samples" / a[0] / "chapters" / f"{a[1]}.json"; _CH[a[0], a[1]] = {x["id"]: x["tokens"] for x in json.loads(f.read_text(encoding="utf-8"))["sentences"]} if f.is_file() else {}
+    t = _CH[a[0], a[1]].get(a[2]); return "no such sentence" if t is None else "" if len(a) == 3 or int(a[3]) < len(t) else "no such word"
+
+
+def sitting_hash(s):
+    return hashlib.sha256(json.dumps(s, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def cevap_bad(e):
+    try: day = datetime.date.fromisoformat(e.get("date", ""))
+    except ValueError: return "the date is not a date"
+    if day > datetime.date.today(): return "the date has not come yet"
+    if not re.fullmatch("(?:hat|met|ogr)-\\d{3}", e.get("id", "")): return "no answer of that name"
+    if e.get("verdict") not in ("a", "b", "c", "dogru", "yanlis"): return "no verdict"
+    if (e["verdict"] in "abc") != bool(e.get("chose")): return "what he chose is not written"
+    if not e.get("question") or "words" not in e or not e.get("how"): return "the question, his words or what was done is missing"
+    if e.get("state") not in ("applied", "partly", "not applied") or (e["state"] != "applied" and not e.get("why")): return "applied or not, and why not?"
+    if e.get("n") != len(e.get("places") or []) or len(set(e["places"])) != e["n"]: return "the places are not counted right"
+    b = next(((q, w) for q in e["places"] for w in [place_bad(q)] if w), None)
+    if b: return f"{b[0]}: {b[1]}"
+    r = e.get("read")
+    if r:
+        a = r["at"].split(":"); t = token_at({"story": a[0], "chapter": a[1], "sentence": a[2], "token": int(a[3])})
+        if not t or t["surface"]["full"] != r["word"] or t["irab"]["ar"] != r["ar"]: return "the line he read has changed since: his word no longer holds there"
+    if e.get("terms"):
+        T = {t["id"]: t["plain_tr"] for t in json.loads((ROOT / "content/i18n/plain_terms.json").read_text(encoding="utf-8"))["terms"]}
+        if any(T.get(k) != v for k, v in e["terms"].items()): return "a term he approved has changed since"
+    if e.get("lesson"):
+        s = next((s for u in json.loads((ROOT / "content/lessons491.json").read_text(encoding="utf-8"))["units"] for s in u["sittings"] if s["id"] == e["lesson"]["id"]), None)
+        if not s or sitting_hash(s) != e["lesson"]["sha256"]: return "the lesson he read has changed since"
+    return ""
+
+
+def cevap():
+    """What the page may call read by the hoca because of these answers: {irab: {place: the line's own hash}, terms: ids, lessons: ids}. A faulty entry stops the build."""
+    o = {"irab": {}, "terms": [], "lessons": []}
+    for e in json.loads(CEVAP.read_text(encoding="utf-8"))["entries"]:
+        why = cevap_bad(e)
+        if why: raise ValueError(f"content/hoca494_cevap.json, {e.get('id')}: {why}")
+        if e.get("read"): o["irab"][e["read"]["at"]] = fnv344(e["read"]["ar"] + "\x01" + e["read"]["word"])
+        o["terms"] += list(e.get("terms") or {}); o["lessons"] += [e["lesson"]["id"]] if e.get("lesson") else []
+    return o
+
+
 CSS = """@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:13px/1.45 system-ui,sans-serif;color:#111;margin:0 auto;max-width:182mm}
 h1{font-size:19px;margin:0}h1 b{font:700 26px/1.7 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;display:block;text-align:right}p{margin:.3em 0}.how{border:1px solid #888;padding:6px 10px;margin:8px 0}
 .s>p{break-after:avoid}.s{border-top:1.5px solid #333;margin-top:12px;padding-top:4px}.s>.ar{font:23px/1.9 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;text-align:right;margin:0}.s>.t{margin:0 0 4px;color:#333}
@@ -167,7 +235,7 @@ def main():
     a = sub.add_parser("sheet"); a.add_argument("id", nargs="+"); a.add_argument("--out", required=True)
     b = sub.add_parser("enter"); b.add_argument("id"); [b.add_argument(x, required=True) for x in ("--hash", "--name", "--date")]
     b.add_argument("--hide-name", action="store_true", help="he ticked «hayır» at «Uygulamada adım yazılsın»: the app says only that a hoca has read it")
-    sub.add_parser("check"); sub.add_parser("neden"); o = ap.parse_args()
+    sub.add_parser("check"); sub.add_parser("neden"); sub.add_parser("cevap"); o = ap.parse_args()
     if o.do == "sheet":
         for i in o.id: sheet(i, Path(o.out))
     elif o.do == "enter":
@@ -181,6 +249,11 @@ def main():
         for e in d["entries"]:
             why = neden_bad(e); bad += bool(why); print(f"{e['story']} {e['chapter']} {e['sentence']} {e['word']}: {why or ('FALLEN: the sentence has changed since; ' if sentence_at(e) != e['ar'] else '') + e['verdict'] + (', one sentence since at his word' if 'now' in e else '')}")
         print(f"{len(d['entries'])} judged chains, {len(d['wajh'])} second wajh, {bad} faults"); bad or neden_page(); sys.exit(1 if bad else 0)
+    elif o.do == "cevap":
+        L, bad = json.loads(CEVAP.read_text(encoding="utf-8"))["entries"], 0
+        for e in L: why = cevap_bad(e); bad += bool(why); print(f"{e.get('id')} {e.get('verdict')}: {why or e['state'] + ', ' + str(e['n']) + ' places'}")
+        if len({e["id"] for e in L}) != len(L) or len(L) != CEVAP_N: bad += 1; print(f"{len(L)} entries, {CEVAP_N} answers")
+        print(f"{len(L)} answers, {sum(e['n'] for e in L)} places, {bad} faults"); sys.exit(1 if bad else 0)
     else:
         bad = 0
         for e in entries():

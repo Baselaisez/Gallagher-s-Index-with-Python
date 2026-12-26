@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from qissa_core.core_grammar.sarf.tasrif import Conjugator
 from qissa_core import mana492
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hoca492
 ROWS = [(None, "mazi"), (None, "mudari"), (None, "masdar"), (None, "fail"), (None, "maful"), ("لَمْ", "majzum"), ("لَمَّا", "majzum"), ("مَا", "mudari"), ("لَا", "mudari"), ("لَنْ", "mansub")]
 KEYS = ("mazi", "mudari", "masdar", "fail", "maful", "lam", "lamma", "ma", "la", "lan"); ROWKEY = dict(zip(ROWS, KEYS))
 GOV = {p: c for p, c in ROWS if p}; SMALL = {"فَهُوَ", "وَذَاكَ"} | set(GOV)
@@ -264,11 +266,11 @@ def verb(v):
 
 def index(D):
     """(v491-DRS) what the road and Today's card say of a sitting before its text is there: ids, names, minutes, the line that leads to it (the one the sitting before it ended with)"""
-    out = []; lead = None
+    out = []; lead = None; seen = hoca492.cevap()["lessons"]          # (v494-HCV-M) the sittings the hoca has read
     for u in D["units"]:
         ss = []
         for s in u["sittings"]:
-            ss.append(dict({k: s[k] for k in ("id", "tr", "en", "min")}, st=s["tale"]["st"], ch=s["tale"]["ch"], **({"lead": lead} if lead else {}))); lead = {k: s["hook"][k] for k in ("tr", "en")}
+            ss.append(dict({k: s[k] for k in ("id", "tr", "en", "min")}, st=s["tale"]["st"], ch=s["tale"]["ch"], **({"lead": lead} if lead else {}), **({"read": 1} if s["id"] in seen else {}))); lead = {k: s["hook"][k] for k in ("tr", "en")}
         out.append({"id": u["id"], "tr": u["tr"], "en": u["en"], "sittings": ss})
     return out
 
@@ -348,13 +350,13 @@ def resolved(D):
             else: w.append(["verb" if root(x) != o["v"] and k == "fill" else key(x), root(x)])
         return dict(o, w=w)
 
-    units = []
+    units = []; seen = hoca492.cevap()["lessons"]
     for u in D["units"]:
         ss = []
         for s in u["sittings"]:
             t = s["tale"]; c = chapter(t["st"], t["ch"]); ids = list(c); full = {x["id"]: x for x in json.loads((ROOT / f"content/samples/{t['st']}/chapters/{t['ch']}.json").read_text(encoding="utf-8"))["sentences"]}
             how = "mid" if u["id"] == "bina" else "last" if s["id"] in ("e3", "e4") else "added"
-            o = {k: s[k] for k in ("id", "tr", "en", "min")}
+            o = {k: s[k] for k in ("id", "tr", "en", "min")}; o.update({"read": 1} if s["id"] in seen else {})
             o["tale"] = dict(st=t["st"], ch=t["ch"], sens=[dict(text(full[i]["translation"]), id=i, w=[token(t["st"], t["ch"], i, k) for k in range(len(c[i]))]) for i in ids[ids.index(t["from"]):ids.index(t["to"]) + 1]])
             o["rule"] = dict(text(s["rule"]), ar=parts(s["rule"]["ar"], how)); o["worked"] = [dict(text(w), ar=parts(w["ar"], how), **{k: w[k] for k in ("cover", "gap") if k in w}) for w in s["worked"]]
             if s.get("table"): o["table"] = dict(text(s["table"]), rows=[" ".join(p[0] for p in parts(r if isinstance(r, list) else [r])) for r in s["table"]["rows"]])
