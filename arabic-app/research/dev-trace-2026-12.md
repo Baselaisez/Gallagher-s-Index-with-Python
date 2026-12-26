@@ -3145,3 +3145,28 @@ The collectors of the reading page report further faults of ours, NOT yet mended
 
 **Disk:** 3.0 GB free.
 **Waiting on people:** `edu2_sonuc.zip`; the other 256 questions; the look; the lessons; a speaker.
+
+## 2026-12-26 04:23 UTC — the hoca's 38 answers are being put in; v493 at its last two second readings
+
+Nothing merged or pushed since v492 (4374366a) except this trace. The figures below are the engineers' own reports; the main conversation has not yet run the merged tree.
+
+**Started since the last entry (02:43): hcv494**, the hoca's 38 answers, two hands, each to be read afterwards by a second engineer who tries to refute (scratch hcv494/):
+- hand N, the «Neden» chains, in q-fst491 (tmp/v492), `b54b8924` + uncommitted: his eleven Neden answers in the ledger; 48,997 words of the shelf get another chain text; on the way false names of jarr and negation letters found and mended; older checks 40 of 40 green; one of its mutations (ned-009) did not hit and was made again; last build, dump and checks queued.
+- hand M, glosses, notes, lines, lessons, in q-hcv494 (tmp/hcv494), `1e603718`: 194 places from the answers, then 309 places after his «azami dikkat» on adab (wrong glosses and links on names of prophets, angels, companions; 232 of them in the Yūsuf and Yaʿqūb glosses of the Qiṣaṣ); a ledger of 27; six verbs; the first lessons name a vowel both ways. These change glosses of stories already published: only on his word, item by item, and his general word on adab for the sweep; two changed stories are told to the inventory. The second reader still has to judge the sweep.
+
+**v493 second wave (scratch <tag>/):**
+- krt493 `0e0975e1`: builder done. Hosted: full card 9.6–10.8 s on a fast line and 40.3 s on a slow one, against 24.1 and 73.3 in v492 the same day; the click itself at most 76 ms at 4x CPU. Second reading since 03:45, four suspects (a mode change under an open card, a wish kept after Escape, the word scrolled away while playing all, a jump when closing at the page's foot).
+- ems493 `dc87e8d2`: second reading finished, green. The one red hosted run came from the reader's own edit of the check.
+- kit493 `09855287`: finished (as in the last entry).
+- ses493 `58e4e9d0`: builder done; door mends (font asked by name; date on one line, the day's name hidden under 390 px, where it ran under the buttons). Second reading started 04:18.
+- Found red in v492 too, so not of this wave: the v340 door height with today's story, and the v491-DSA underline check, which comes and goes.
+
+**v494 stories:**
+- saf494 `578beafd` (11 texts): bare «ما» now 64 of 1,218 wrong, under its pin, by rules, pin not moved; the second reader found false meanings and one act the report does not have, mended.
+- mua494 `482efbbb` (10) + uncommitted: a doer the report does not name taken out; five headings of the book corrected; the name al-Ḥakam had made the engine read «الْحُكْم» as a name, mended. Its line-reading model was stale and is refitted; checks running.
+- zem494 `8492b80a` (9): second reading finished; about 19 faults mended, nine of them wrong men behind a name or wrong glosses of a person.
+
+**Owner:** no message since 23:53; on the reading page still 38 answers (read again at 04:22).
+**v494 Ustadh** (cev494, cum494, sin494): not begun, waits for v493 to be merged.
+**Disk:** 3.0 GB free.
+**Waiting on people:** `edu2_sonuc.zip`; 256 questions, and four new ones from kav494 not yet on the page; whether v492 is deployed; the look; the lessons; a speaker.
