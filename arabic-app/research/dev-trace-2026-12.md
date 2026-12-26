@@ -3251,3 +3251,17 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Owner:** no new message. Standing: «You can stop after all thoose tasks are done.»
 **Next:** merge cev494, then cum494; whole suite; push v494; GitHub; tell him; then stop.
 **Waiting on people:** 303 questions on the reading page (67 answered, none new); the 1,000 sentences; the deploy of v493; the look; the lessons; a speaker.
+
+## 2026-12-26 16:24 UTC — v494: the last Ustadh part merged; first whole run 958 of 961, the three reds mended; release gates running
+
+- v494, first whole run (before the last part): 961 checks, 958 pass, 3 fail; speed pass green. Causes and mends: (1) «jāra» (added with the hoca's words) had no table in al-usul-al-munifa/morphology.json: written; (2) the check «v346» still expected «five nouns / esmâ-i hamse»: now the hoca's «six nouns / esmâ-i sitte»; (3) «v365-A» pins older Shudhūr glosses: the two the hoca changed (hat-012, talaba and ajaba) are named in the check, all others stay pinned to the old hash. The three pass again.
+- «Cümleme bak» (v494-CUM) finished and merged: 40 of 50 planted slips named on the right word [68, 90 %], 0 of 50 right sentences blamed; before it, right sentences were blamed 54, 4, 4 and 2 times on the four older lists, now 0. Two targets MISSED: pair names 74.5 % (target 75), first tap 390 ms and 0.5–1.4 s on a long sentence at 4× slower CPU. No real screen reader was tried.
+- Three choices of «Cümleme bak» answered in the words of another question («Tenvin alabilir mi?» — «durabilir»): mended.
+- Found, not touched, asked of the hoca: marah-al-arwah 23:s6 «لَمْ يَنْتَقِلُ» (yen-012), al-maqamat-birgivi 1:s4 «أَرْبَعَةُ مَرَاتِبَ» (yen-013), al-usul-al-munifa 32:s6 «مَنْ جَارَ» read as an object (yen-014).
+- Reading page: 33 cards added (18 replies of the Ustadh, 60 objects ten to a card, 39 rules on 6 cards, 3 text questions): 403 questions, 67 answered, no new answer since 07:11 UTC. The 370 older questions are letter for letter the same.
+- The opened list of 50 + 50 sentences is now in the repository as a SEEN list, inside the wall that keeps it out of training.
+- One red more, from the mend itself: with «jāra» the page's verb index holds 2,326 verbs, the unit test's record said 2,325. The first try of the release gates stopped there (16:02). The three records of the page's answers were made again: page and twin agree on all 1,165,742 noun and 192,836 verb questions, 0 differences.
+- Running now: the release gates and the stamp «qissa-v494» on tmp/v494 (worktree q-m494, head e2eec76d with uncommitted records), log v494/rel.log. Not pushed, not merged into the dev branch. After it: the second whole suite, then the push, then GitHub.
+**Owner:** no new message. Standing: «You can stop after all thoose tasks are done.»
+**Next:** whole suite green, push v494, GitHub green, tell him, then stop.
+**Waiting on people:** 336 questions on the reading page (403, 67 answered); the 1,000 sentences; the deploy of v493 (none on record); the look; the lessons; a speaker.
