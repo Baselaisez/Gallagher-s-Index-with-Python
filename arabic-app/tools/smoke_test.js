@@ -10564,7 +10564,10 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       const guarded174 = (w, a, c) => (c === null || (c !== undefined && J(c) === J(joined337(w)))) && !!a && /\u0651[\u064B-\u0652\u0670]*$/.test(String(w).normalize("NFC").replace(/[«»،:.!؟\s]/g, ""));
       /* (v337) the third: a name and a common noun of one spelling in ة — the written ending chooses (a bare fatḥa the diptote name, tanwīn the common noun) */
       const guarded337 = (w, a, c) => !!a && !!a.twin337 && (J(c) === J(a.twin337) || J(c) === J(a));
-      let nm = 0; for (const w of sample.slice(0, 150)) { const a = RootFinder._nounFromCorpus0(w); RootFinder._nfcMemo136.delete(w); const c = RootFinder.nounFromCorpus(w), d = RootFinder.nounFromCorpus(w); if ((J(a) !== J(c) && !guarded174(w, a, c) && !guarded193(w, a, c) && !guarded337(w, a, c)) || J(c) !== J(d)) nm++; }
+      /* (v494) the fourth and the fifth, each held to its one exact answer: the manqūṣ rule of v489 («لَاهِيًا», «سَاقِيًا» are of لَاهٍ, سَاقٍ — manqus489 itself says which), and the article before «مثل» (v378: «وَالْمُثُلِ» is of مَثَل, for مِثْل takes none). Ten new stories re-drew the sample and it met such a word; over the whole shelf there are seven, all in older stories */
+      const guarded489 = (w, a, c) => { const m = a && RootFinder.manqus489(String(w), a); return !!m && m !== a && J(m) === J(c); };
+      const guarded378 = (w, a, c) => !!a && !!c && String(a.lemma || "").normalize("NFC") === "مِثْل" && /^[وفبك]?ال/.test(stripAr(String(w))) && J(c) === J((a.alts || []).find(x => String(x.lemma || "").normalize("NFC") === "مَثَل"));
+      let nm = 0; for (const w of sample.slice(0, 150)) { const a = RootFinder._nounFromCorpus0(w); RootFinder._nfcMemo136.delete(w); const c = RootFinder.nounFromCorpus(w), d = RootFinder.nounFromCorpus(w); if ((J(a) !== J(c) && !guarded174(w, a, c) && !guarded193(w, a, c) && !guarded337(w, a, c) && !guarded489(w, a, c) && !guarded378(w, a, c)) || J(c) !== J(d)) nm++; }
       out.nounMismatch = nm;
       // the shipped model
       out.shippedSig = (typeof IRAB_MODEL !== "undefined" && IRAB_MODEL && IRAB_MODEL.corpus) ? IRAB_MODEL.corpus.sig : null; out.sig = IrabModel.corpusSig();
