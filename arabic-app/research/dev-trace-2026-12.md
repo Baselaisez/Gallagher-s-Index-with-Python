@@ -3170,3 +3170,27 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **v494 Ustadh** (cev494, cum494, sin494): not begun, waits for v493 to be merged.
 **Disk:** 3.0 GB free.
 **Waiting on people:** `edu2_sonuc.zip`; 256 questions, and four new ones from kav494 not yet on the page; whether v492 is deployed; the look; the lessons; a speaker.
+
+## 2026-12-26 06:44 UTC — all parts of v493 merged on one tree (not pushed); refit under way
+
+**Correction to the 04:2x entry:** zem494's second reader found SEVEN names given to the wrong man (al-Ḥasan, Yaḥyā, Ḥumayd, al-Faḍl, Ḥammād, Salama, Ibrāhīm), not nine.
+
+**Finished since then:**
+- The three story series, 30 texts, each read by a second reader: saf494 `2d6af25d` (11), mua494 `d1164a35` (10), zem494 `8492b80a` (9). Found by the readers and mended: an act the report does not have («he ate»), a doer the report does not name, headings given as Abū Ghudda's that were ours, wrong statements about whose the vowels are.
+- The second wave, all four second readings: krt493 `4d6ceead` (eight faults mended; full card 9.6–9.7 s on a fast line against 19.0–19.2 in v492 measured the same day: about half, less than the builder's 24.1 said), ses493 `bb516fd6` (fifteen faults mended, eleven of them in the recording tool and the page's recorder; door CPU new device 140–149 ms, used 154–161, against v492 160–166 and 231–235), ems493 `dc87e8d2` (ten faults, one a grammar fault in our own tale: «إِذَنْ» before a raised verb), kit493 `09855287`.
+
+**Decided:** the stories and the hoca's 38 answers go into v493 with the wave: one whole suite, one upload for the owner. The Ustadh build stays v494.
+
+**Merged** on `tmp/v493` (worktree q-m493, scratch m493/), head `5d5bdf42`: all four of the wave, tmp/v492 (Neden), the three series, tmp/hcv494: 306 stories, 114,857 words, page syntax clean. Conflicts were read, not taken blindly; generated files are made again.
+- Found in the merge: the lesson he read and approved (ogr-043, the fourth) had got a last screen he has not read. What he read is unchanged; the seal now covers only that, and the page says the last screen came later.
+- One unit test red before the refit (a recorded count of «ذَكَرَ»), as expected; the refit runs since 06:34 (i'rab model held out 66.5 / 81.6 over 306 texts).
+- mua494 widened the check «wave 136» by two named differences of the noun lookup, each held to one exact answer (seven words of the shelf): read by the main conversation and kept.
+
+**Running:** the two readers who try to refute hcv494. N in q-fst491: found ned-004's old wording on two more surfaces, 60 plurals, about 200 letters named against their own line, 34 ẓarfs; mending. M in q-hcv494 `30dcfdc8`: 62 more places where a person's name said nothing or the wrong man, «ötre/üstün/esre» left outside the first lessons; mending. Both will be merged once more.
+
+**Red or unsteady, known before the suite:** v340 (door height; 748 against 730 with today's story, on v492 too; to be measured again on the merged tree with ses493's date line), v355-T (765 px, on v492 too), v492-DIZ «a round of his level» (now and then, cause not proved).
+
+**Owner:** no message since 23:53; 38 answers, none new.
+**Next:** records, unit tests, checks, whole suite, launch test, stamp, push only when green; then the Ustadh build (cev494, cum494, sin494), then stop, as he asked.
+**Disk:** 6.3 GB free (seven finished worktrees removed; their branches stay).
+**Waiting on people:** `edu2_sonuc.zip`; 256 questions; the story sheets (saf494 19 questions, mua494 14, zem494 14), 13 new lesson sittings, the small book; the look; the lessons; a speaker (198 texts, 248 after the merge).
