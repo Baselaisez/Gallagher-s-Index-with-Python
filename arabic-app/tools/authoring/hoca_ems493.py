@@ -12,7 +12,7 @@ OPEN = """1. **Sıra.** Şahıslar mutarrıfa cetvelinin sırasıyla verildi (ö
 2. **Tekrar dersi.** «On dört kelime bir arada» dersi ilk üç günün kelimelerini tek sırada söyletir. Sıra: نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ لَمْ يَنْصُرْ لَمَّا يَنْصُرْ مَا يَنْصُرُ لَا يَنْصُرُ لَنْ يَنْصُرَ لِيَنْصُرْ لَا يَنْصُرْ اُنْصُرْ لَا تَنْصُرْ. Eksik ya da yeri yanlış olan var mı?
 3. **Müşterek şekiller.** تَنْصُرُ (هِيَ / أَنْتَ) ve تَنْصُرَانِ (هُمَا / أَنْتُمَا) her zaman zamiriyle yazıldı. نَصَرْتُمَا ve تَنْصُرَانِ için «karşındaki iki kişi» dendi; erkek-kadın ayrımı yapılmadı.
 4. **Emrin baş harfi.** Kaide şöyle verildi: muzârinin orta harfi ötreyse elif ötreli, değilse esreli okunur. Vasıl halinde düştüğü bu derste söylenmedi.
-5. **Türkçe karşılıklar.** Emr-i gâib için «yardım etsin», nehy-i gâib için «yardım etmesin», nehy-i hâzır için «yardım etme» dendi. Muzâri geniş zamanla çevrildi («açarlar»); şimdiki zaman ayrıca söylenmedi.
+5. **Türkçe karşılıklar.** Emr-i gâib için «yardım etsin», nehy-i gâib için «yardım etmesin», nehy-i hâzır için «yardım etme» dendi. Muzâri kaidelerde ve sorularda geniş zamanla çevrildi («açarlar»); küçük hikâyelerde yerine göre şimdiki zamanla («açıyor»). Bir şeklin ikisini de anlattığı derste ayrıca söylenmedi: söylenmeli mi?
 6. **Adlar.** Kitaplardaki adlar yalnız ders sonunda, «Kitaplardaki adları» altında duruyor. Yanlış ya da eksik ad var mı?
 7. **Hikâyeler.** «Yağmur Günü», «Taş ile Kuzu», «Kapı» bizim yazdığımız küçük metinlerdir; hiçbir kitaptan alınmadı. Arapçası tabiî mi?
 8. **«Hikâyede bul» satırları** raftaki metinlerden alındı; âyet ya da hadis seçilmedi.
