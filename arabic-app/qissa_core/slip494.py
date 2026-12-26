@@ -277,7 +277,7 @@ def ending(F, i):
     f = F[i]; st = state(f)
     if not st: return None
     p, nx, g, a, tn = at(F, i - 1), at(F, i + 1), at(F, i - 2), asks(F, i), tan(f)
-    if a and "j" not in st and not f.e and not (tn and st == "a" and has("^(?:غالب|مثل|ايض|دائم|ابد|جد|كثير|قليل)$", f.c)) and (f.al or tn) and not (a == "letter" and (f.po == "propn" and not f.al or has("^[وف]?ك.*ون$", f.c))): return "jarr", a
+    if a and "j" not in st and not f.e and not (tn and st == "a" and has("^(?:غالب|مثل|ايض|دائم|ابد|جد|كثير|قليل)$", f.c)) and (f.al or tn) and not (a == "letter" and (f.po == "propn" and not f.al or has("^[وف]?ك.*ون$", key(f.w)))): return "jarr", a
     if NEAR.search(f.c) and "إ" not in f.w and not f.al and not tn and st == "r" and nx and not nx.bd and nx.k == "n" and not nx.j and (nx.al or nx.e) and "j" in state(nx): return "nasb", "zarf"
     if not p or f.bd: return None
     D = data()
@@ -396,7 +396,7 @@ def find(F, ask=False):
         # 1, 2: the verb before its doer
         if V(f) and f.s and w and not f.e and nb and N(n) and not n.jp and not n.j and not (p and p.k == "p" and p.pk == "nida"):
             y = sex(n); sn = S(n); sure = sn == "r" and (n.al or name(n) or y.h or tan(n)) or not sn and not n.e and (n.al or name(n)) and f.lz or not sn and n.e and y.h and (f.lz or f.l == "جاء" or n2 and N(n2) and S(n2) == "a" and n2.al and not f.dt)
-            if y.g and sure and not (n2 and has("^(?:الدين|الدولة|الاسلام)$", n2.c)):  # «نُورُ الدِّينِ»: a man
+            if y.g and sure and not (n2 and n2.al and has("^(?:دين|دولة|اسلام)$", n2.c)):  # «نُورُ الدِّينِ»: a man
                 if w == [0] and y.g == "f" and y.h and y.n == "s" and not has("^(?:نعم|بئس|حب|ليس)", f.l): put("verbSex", i, i + 1, {"to": 3})
                 elif all(x in (3, 6, 9) for x in w) and y.g == "m" and y.n == "s" and not (f.b and not y.h) and not (n2 and N(n2) and not n.al and not n.e and not tan(n) and not name(n)) and not (f.kn and not y.h): put("verbSex", i, i + 1, {"to": 0})
                 elif w in ([2], [5]) and y.n == "p" and (n.al or n.e or name(n)): put("verbMany", i, i + 1, {"to": 0 if y.g == "m" else 3})

@@ -90,10 +90,25 @@ const TALKS = [
   ["a lesson with two choices and no like question", LT, ["b", "done"], "ask tell+close endAsk"],
   ["a word of a story in a lesson, after its wrong answer", J + "1/s6/2", ["!fail", "maful", "done"], "hint:سَمِعَ yes:likely end"],
   ["a word of a story in a lesson, after its right answer", J + "1/s6/1", ["!fail", "done"], "yes:certain end"],
+  // ── «Cümleme bak» (v494-CUM): the first matter of a sentence the learner typed
+  ["a typed sentence: the verb and its feminine doer, right at once", { slip: "شَرِبَ الْقِطَّةُ الْحَلِيبَ" }, ["f", "done"], "ask yes end"],
+  ["a typed sentence: the noun after a jarr letter, wrong then right", { slip: "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةُ" }, ["raf", "jarr", "done"], "ask hint yes end"],
+  ["a typed sentence: «لَمْ» and a raised verb, wrong twice", { slip: "لَمْ يَكْتُبُ أَحْمَدُ الدَّرْسَ" }, ["u", "a", "done"], "ask hint tell+close endAsk"],
+  ["a typed sentence: «لَنْ» and a past verb, told at once", { slip: "لَنْ نَجَحَ الْكَسُولُ" }, ["tell", "done"], "ask tell+close endAsk"],
+  ["a typed sentence: a plural verb before its plural doer", { slip: "ذَهَبُوا الْأَوْلَادُ إِلَى الْحَدِيقَةِ" }, ["p", "s", "done"], "ask hint yes end"],
+  ["a typed sentence: a singular verb after its plural subject", { slip: "النَّاسُ يَعْمَلُ كُلَّ يَوْمٍ" }, ["y", "done"], "ask yes end"],
+  ["a typed sentence: the adjective and its feminine noun, without vowels", { slip: "رأيت البنت الصغير" }, ["f", "done"], "ask yes end"],
+  ["a typed sentence: the khabar and a plural of things", { slip: "الْكُتُبُ جَدِيدٌ" }, ["f", "done"], "ask yes end"],
+  ["a typed sentence: the pointing word", { slip: "هٰذَا سَيَّارَةٌ جَدِيدَةٌ" }, ["m", "f", "done"], "ask hint yes end"],
+  ["a typed sentence: the pronoun and the verb", { slip: "نَحْنُ أَسْكُنُ فِي إِسْطَنْبُولَ" }, ["n", "done"], "ask yes end"],
+  ["a typed sentence: a verb that needs its letter", { slip: "يَذْهَبُ أَحْمَدُ الْجَامِعَةَ" }, ["l", "done"], "ask yes end"],
+  ["a typed sentence: «أُحِبُّ» wants «أَنْ»", { slip: "أُحِبُّ أَقْرَأُ الْقِصَصَ" }, ["tell", "done"], "ask tell+close endAsk"],
+  ["a typed sentence: the order of the words is no mistake", { slip: "أَنَا الْكِتَابَ قَرَأْتُ" }, ["w", "done"], "ask yes end"],
+  ["a typed sentence: an ending the vowelling rules read otherwise", { slip: "كَتَبَ الْوَلَدَ الدَّرْسَ" }, ["raf", "done"], "ask yes end"],
 ];
 // plays every talk in the page; run by the suite too (tools/smoke_test.js, «v491-UST talks»)
 function play(TALKS) {
-  const find = (at, how) => { if (typeof at !== "string") return at; const [a, b, c, d] = at.split("/"); if (!how) return { st: a, ch: +b, sen: c, ti: +d }; const all = function* (only) { for (const st of STORIES) if (st.level <= 3 && (!only || st.id === a)) for (const ch of st.chapters) for (const sen of ch.sentences) for (let ti = 0; ti < sen.tokens.length; ti++) yield { st, ch, sen, ti, tok: sen.tokens[ti] }; }, r = x => ({ st: x.st.id, ch: chN(x.ch), sen: x.sen.id, ti: x.ti }), S = x => Olgu491.S(x);
+  const find = (at, how) => { if (at && at.slip) return Cumle494.first(at.slip); if (typeof at !== "string") return at; const [a, b, c, d] = at.split("/"); if (!how) return { st: a, ch: +b, sen: c, ti: +d }; const all = function* (only) { for (const st of STORIES) if (st.level <= 3 && (!only || st.id === a)) for (const ch of st.chapters) for (const sen of ch.sentences) for (let ti = 0; ti < sen.tokens.length; ti++) yield { st, ch, sen, ti, tok: sen.tokens[ti] }; }, r = x => ({ st: x.st.id, ch: chN(x.ch), sen: x.sen.id, ti: x.ti }), S = x => Olgu491.S(x);
     if (how === "verse" || how === "verse2") { for (const x of all()) { const V = Verse379.ids(x.st, x.ch); if (V && V.has(x.sen.id) && x.sen.tokens.length > 4 && /مرفوع|مجرور|منصوب/.test(S((x.tok.irab || {}).ar)) && (how === "verse" || x.ti === x.sen.tokens.length - 1)) return r(x); } return null; }
     if (how === "any") { const st = STORIES.find(s => s.id === a), ch = st.chapters[0], sen = ch.sentences[0]; return { st: a, ch: chN(ch), sen: sen.id, ti: 1 }; }
     if (how === "unseen") { for (const x of all()) if (/[اى]$/.test(S(x.tok.s.full)) && /^فاعل/.test(S((x.tok.irab || {}).ar))) return r(x); return null; }
