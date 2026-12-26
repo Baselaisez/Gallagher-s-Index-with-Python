@@ -1,8 +1,744 @@
 {
  "v": 1,
  "review": "pending-scholarly-review",
- "note": "Our own sittings and our own words (v491-EMB): the ORDER of the rows and their names follow our notes content/grammar/emsile-00 to -07 and -18. Nothing here is the text of the Emsile or of the Binâ. Every sentence is a reference {st, ch, sen, from, to} (token places, both ends in); every verb form is {root, bab, cell} with `s`, the form as it is written, and `end` for the tanwin the engine leaves open («un» ٌ, «an» ًا); {p} is one of the small words before or between. tools/lessons491.py --check reads all of it; tests in qissa_core/tests/test_lessons491.py.",
+ "note": "Our own sittings and our own words (v491-EMB): the ORDER of the rows and their names follow our notes content/grammar/emsile-00 to -07 and -18. Nothing here is the text of the Emsile or of the Binâ. Every sentence is a reference {st, ch, sen, from, to} (token places, both ends in); every verb form is {root, bab, cell} with `s`, the form as it is written, and `end` for the tanwin the engine leaves open («un» ٌ, «an» ًا); {p} is one of the small words before or between. tools/lessons491.py --check reads all of it; tests in qissa_core/tests/test_lessons491.py. (v493-EMS) `day`: the day of the 14-day plan (task-ems492) a sitting belongs to; `tales`: small tales of our own for the sittings, st «@id»; `find`: one line of a shelf story in which a form of `want` stands.",
  "before": ["al-asad-wa-al-far"],
+ "tales": {
+  "yagmur": {
+   "tr": "Yağmur Günü",
+   "en": "The Rainy Day",
+   "ar": "يَوْمُ الْمَطَرِ",
+   "parts": [
+    [
+     {
+      "id": "s1",
+      "tr": "Yağmur geldi ve su, farenin evine girdi.",
+      "en": "The rain came, and the water went into the mouse’s house.",
+      "w": [
+       {"s": "جَاءَ", "tr": "geldi", "en": "came", "v": ["ج ي ء", 2, "m0"]},
+       {"s": "الْمَطَرُ", "tr": "yağmur", "en": "the rain", "p": "،"},
+       {"s": "وَدَخَلَ", "tr": "ve girdi", "en": "and went into", "v": ["د خ ل", 1, "m0"], "pre": "وَ"},
+       {"s": "الْمَاءُ", "tr": "su", "en": "the water"},
+       {"s": "بَيْتَ", "tr": "evine", "en": "the house of"},
+       {"s": "الْفَأْرِ", "tr": "farenin", "en": "the mouse", "p": "."}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Karga farenin sesini işitti ve file gitti.",
+      "en": "The crow heard the mouse’s voice and went to the elephant.",
+      "w": [
+       {"s": "سَمِعَ", "tr": "işitti", "en": "heard", "v": ["س م ع", 4, "m0"]},
+       {"s": "الْغُرَابُ", "tr": "karga", "en": "the crow"},
+       {"s": "صَوْتَ", "tr": "sesini", "en": "the voice of"},
+       {"s": "الْفَأْرِ", "tr": "farenin", "en": "the mouse", "p": "،"},
+       {"s": "فَذَهَبَ", "tr": "ve gitti", "en": "and he went", "v": ["ذ ه ب", 3, "m0"], "pre": "فَ"},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "to"},
+       {"s": "الْفِيلِ", "tr": "fil", "en": "the elephant", "p": "."}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Fil dedi: «Maymun yakın; komşusuna yardım etsin.",
+      "en": "The elephant said: “The monkey is near; let him help his neighbour.",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْفِيلُ", "tr": "fil", "en": "the elephant", "p": ":"},
+       {"s": "الْقِرْدُ", "tr": "maymun", "en": "the monkey"},
+       {"s": "قَرِيبٌ", "tr": "yakın", "en": "is near", "p": "،"},
+       {"s": "لِيَنْصُرْ", "tr": "yardım etsin", "en": "let him help", "v": ["ن ص ر", 1, "liya"]},
+       {"s": "جَارَهُ", "tr": "komşusuna", "en": "his neighbour", "p": "."}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Kedi ise aç; o, onunla çıkmasın.»",
+      "en": "But the cat is hungry; let him not go out with him.”",
+      "w": [
+       {"s": "وَالْقِطُّ", "tr": "kedi ise", "en": "and the cat"},
+       {"s": "جَائِعٌ", "tr": "aç", "en": "is hungry", "p": "،"},
+       {"s": "لَا", "tr": "-mesin", "en": "let … not"},
+       {"s": "يَخْرُجْ", "tr": "çıkmasın", "en": "go out", "v": ["خ ر ج", 1, "majzum"]},
+       {"s": "مَعَهُ", "tr": "onunla", "en": "with him", "p": "."}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Karga maymuna döndü.",
+      "en": "So the crow went back to the monkey.",
+      "w": [
+       {"s": "فَرَجَعَ", "tr": "bunun üzerine döndü", "en": "so he went back", "v": ["ر ج ع", 2, "m0"], "pre": "فَ"},
+       {"s": "الْغُرَابُ", "tr": "karga", "en": "the crow"},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "to"},
+       {"s": "الْقِرْدِ", "tr": "maymun", "en": "the monkey", "p": "."}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Karga maymuna dedi: «Komşuna yardım et!»",
+      "en": "The crow said to the monkey: “Help your neighbour!”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْغُرَابُ", "tr": "karga", "en": "the crow"},
+       {"s": "لِلْقِرْدِ", "tr": "maymuna", "en": "to the monkey", "p": ":"},
+       {"s": "اُنْصُرْ", "tr": "yardım et", "en": "help", "v": ["ن ص ر", 1, "amr"]},
+       {"s": "جَارَكَ", "tr": "komşuna", "en": "your neighbour", "p": "!"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Kediye de dedi: «Onunla çıkma, burada otur.»",
+      "en": "And he said to the cat: “Do not go out with him; sit here.”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْقِطِّ", "tr": "kediye", "en": "to the cat", "p": ":"},
+       {"s": "لَا", "tr": "-me", "en": "do not"},
+       {"s": "تَخْرُجْ", "tr": "çıkma", "en": "go out", "v": ["خ ر ج", 1, "majzum2"]},
+       {"s": "مَعَهُ", "tr": "onunla", "en": "with him", "p": "،"},
+       {"s": "اِجْلِسْ", "tr": "otur", "en": "sit", "v": ["ج ل س", 2, "amr"]},
+       {"s": "هُنَا", "tr": "burada", "en": "here", "p": "."}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Maymun fareyi büyük bir ağaca taşıdı.",
+      "en": "The monkey carried the mouse to a big tree.",
+      "w": [
+       {"s": "حَمَلَ", "tr": "taşıdı", "en": "carried", "v": ["ح م ل", 2, "m0"]},
+       {"s": "الْقِرْدُ", "tr": "maymun", "en": "the monkey"},
+       {"s": "الْفَأْرَ", "tr": "fareyi", "en": "the mouse"},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "to"},
+       {"s": "شَجَرَةٍ", "tr": "bir ağaç", "en": "a tree"},
+       {"s": "كَبِيرَةٍ", "tr": "büyük", "en": "big", "p": "."}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Fare güldü ve dedi: «Su benim evimde, ben de karganın evinin üstündeyim!»",
+      "en": "The mouse laughed and said: “The water is in my house, and I am above the crow’s house!”",
+      "w": [
+       {"s": "ضَحِكَ", "tr": "güldü", "en": "laughed", "v": ["ض ح ك", 4, "m0"]},
+       {"s": "الْفَأْرُ", "tr": "fare", "en": "the mouse"},
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and said", "p": ":", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "الْمَاءُ", "tr": "su", "en": "the water"},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "بَيْتِي", "tr": "evimin", "en": "my house", "p": "،"},
+       {"s": "وَأَنَا", "tr": "ben de", "en": "and I"},
+       {"s": "فَوْقَ", "tr": "üstünde", "en": "above"},
+       {"s": "بَيْتِ", "tr": "evinin", "en": "the house of"},
+       {"s": "الْغُرَابِ", "tr": "karganın", "en": "the crow", "p": "!"}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Karga dedi: «Otur komşum, gülme.»",
+      "en": "The crow said: “Sit, my neighbour, and do not laugh.”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْغُرَابُ", "tr": "karga", "en": "the crow", "p": ":"},
+       {"s": "اِجْلِسْ", "tr": "otur", "en": "sit", "v": ["ج ل س", 2, "amr"]},
+       {"s": "يَا", "tr": "ey", "en": "O"},
+       {"s": "جَارِي", "tr": "komşum", "en": "my neighbour", "p": "،"},
+       {"s": "وَلَا", "tr": "ve -me", "en": "and do not"},
+       {"s": "تَضْحَكْ", "tr": "gülme", "en": "laugh", "p": ".", "v": ["ض ح ك", 4, "majzum2"]}
+      ]
+     }
+    ]
+   ]
+  },
+  "tas": {
+   "tr": "Taş ile Kuzu",
+   "en": "The Stone and the Lamb",
+   "ar": "الْحَجَرُ وَالْخَرُوفُ",
+   "parts": [
+    [
+     {
+      "id": "s1",
+      "tr": "Bir çocuk yolda büyük bir taş buldu.",
+      "en": "A boy found a big stone on the road.",
+      "w": [
+       {"s": "وَجَدَ", "tr": "buldu", "en": "found", "v": ["و ج د", 2, "m0"]},
+       {"s": "وَلَدٌ", "tr": "bir çocuk", "en": "a boy"},
+       {"s": "حَجَرًا", "tr": "bir taş", "en": "a stone"},
+       {"s": "كَبِيرًا", "tr": "büyük", "en": "big"},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الطَّرِيقِ", "tr": "yolun", "en": "the road", "p": "."}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Taşı tek başına itti; taş yerinden çıkmadı.",
+      "en": "He pushed the stone alone, and the stone did not leave its place.",
+      "w": [
+       {"s": "دَفَعَ", "tr": "itti", "en": "he pushed", "v": ["د ف ع", 3, "m0"]},
+       {"s": "الْحَجَرَ", "tr": "taşı", "en": "the stone"},
+       {"s": "وَحْدَهُ", "tr": "tek başına", "en": "alone", "p": "،"},
+       {"s": "وَالْحَجَرُ", "tr": "taş ise", "en": "and the stone"},
+       {"s": "لَمْ", "tr": "-medi", "en": "did not"},
+       {"s": "يَخْرُجْ", "tr": "çıkmadı", "en": "leave", "v": ["خ ر ج", 1, "majzum"]},
+       {"s": "مِنْ", "tr": "-den", "en": "from"},
+       {"s": "مَكَانِهِ", "tr": "yerinden", "en": "its place", "p": "."}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Kardeşi geldi, ikisi taşı itti.",
+      "en": "His brother came, and the two of them pushed the stone.",
+      "w": [
+       {"s": "جَاءَ", "tr": "geldi", "en": "came", "v": ["ج ي ء", 2, "m0"]},
+       {"s": "أَخُوهُ", "tr": "kardeşi", "en": "his brother", "p": "،"},
+       {"s": "فَدَفَعَا", "tr": "ve ikisi itti", "en": "so the two pushed", "v": ["د ف ع", 3, "m1"], "pre": "فَ"},
+       {"s": "الْحَجَرَ", "tr": "taşı", "en": "the stone", "p": "."}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Taş yerinden henüz çıkmadı.",
+      "en": "The stone has not left its place yet.",
+      "w": [
+       {"s": "وَالْحَجَرُ", "tr": "taş ise", "en": "and the stone"},
+       {"s": "لَمَّا", "tr": "henüz -medi", "en": "not yet"},
+       {"s": "يَخْرُجْ", "tr": "henüz çıkmadı", "en": "has not left", "v": ["خ ر ج", 1, "majzum"]},
+       {"s": "مِنْ", "tr": "-den", "en": "from"},
+       {"s": "مَكَانِهِ", "tr": "yerinden", "en": "its place", "p": "."}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Arkadaşları geldi, hep birlikte taşı ittiler.",
+      "en": "Their friends came, and they all pushed the stone.",
+      "w": [
+       {"s": "جَاءَ", "tr": "geldi", "en": "came", "v": ["ج ي ء", 2, "m0"]},
+       {"s": "أَصْحَابُهُمَا", "tr": "ikisinin arkadaşları", "en": "the two boys’ friends", "p": "،"},
+       {"s": "فَدَفَعُوا", "tr": "ve ittiler", "en": "so they pushed", "v": ["د ف ع", 3, "m2"], "pre": "فَ"},
+       {"s": "الْحَجَرَ", "tr": "taşı", "en": "the stone", "p": "."}
+      ]
+     },
+     {
+      "id": "s6",
+      "tr": "Taş yerinden çıktı; oturdular ve güldüler.",
+      "en": "The stone left its place, and they sat down and laughed.",
+      "w": [
+       {"s": "خَرَجَ", "tr": "çıktı", "en": "left", "v": ["خ ر ج", 1, "m0"]},
+       {"s": "الْحَجَرُ", "tr": "taş", "en": "the stone"},
+       {"s": "مِنْ", "tr": "-den", "en": "from"},
+       {"s": "مَكَانِهِ", "tr": "yerinden", "en": "its place", "p": "،"},
+       {"s": "فَجَلَسُوا", "tr": "ve oturdular", "en": "so they sat down", "v": ["ج ل س", 2, "m2"], "pre": "فَ"},
+       {"s": "وَضَحِكُوا", "tr": "ve güldüler", "en": "and laughed", "p": ".", "v": ["ض ح ك", 4, "m2"], "pre": "وَ"}
+      ]
+     },
+     {
+      "id": "s7",
+      "tr": "Taşın yerinde küçük bir çiçek vardı!",
+      "en": "In the stone’s place there was a small flower!",
+      "w": [
+       {"s": "وَفِي", "tr": "-de ise", "en": "and in"},
+       {"s": "مَكَانِ", "tr": "yerinde", "en": "the place of"},
+       {"s": "الْحَجَرِ", "tr": "taşın", "en": "the stone"},
+       {"s": "زَهْرَةٌ", "tr": "bir çiçek", "en": "a flower"},
+       {"s": "صَغِيرَةٌ", "tr": "küçük", "en": "small", "p": "!"}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Bir kız dağa çıktı ve kuzusunu aradı.",
+      "en": "A girl went out to the mountain and looked for her lamb.",
+      "w": [
+       {"s": "خَرَجَتْ", "tr": "çıktı", "en": "went out", "v": ["خ ر ج", 1, "m3"]},
+       {"s": "بِنْتٌ", "tr": "bir kız", "en": "a girl"},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "to"},
+       {"s": "الْجَبَلِ", "tr": "dağ", "en": "the mountain", "p": "،"},
+       {"s": "وَبَحَثَتْ", "tr": "ve aradı", "en": "and she looked", "v": ["ب ح ث", 3, "m3"], "pre": "وَ"},
+       {"s": "عَنْ", "tr": "-i", "en": "for"},
+       {"s": "خَرُوفِهَا", "tr": "kuzusunu", "en": "her lamb", "p": "."}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Kız kardeşi geldi, ikisi vadide aradı.",
+      "en": "Her sister came, and the two of them looked in the valley.",
+      "w": [
+       {"s": "جَاءَتْ", "tr": "geldi", "en": "came", "v": ["ج ي ء", 2, "m3"]},
+       {"s": "أُخْتُهَا", "tr": "kız kardeşi", "en": "her sister", "p": "،"},
+       {"s": "فَبَحَثَتَا", "tr": "ve ikisi aradı", "en": "so the two looked", "v": ["ب ح ث", 3, "m4"], "pre": "فَ"},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْوَادِي", "tr": "vadinin", "en": "the valley", "p": "."}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Kız arkadaşları geldi, hep birlikte ormanda aradılar.",
+      "en": "Their friends came, and they all looked in the forest.",
+      "w": [
+       {"s": "جَاءَتْ", "tr": "geldi", "en": "came", "v": ["ج ي ء", 2, "m3"]},
+       {"s": "صَاحِبَاتُهُمَا", "tr": "ikisinin kız arkadaşları", "en": "the two girls’ friends", "p": "،"},
+       {"s": "فَبَحَثْنَ", "tr": "ve aradılar", "en": "so they looked", "v": ["ب ح ث", 3, "m5"], "pre": "فَ"},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْغَابَةِ", "tr": "ormanın", "en": "the forest", "p": "."}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Eve döndüler ve küçük bir ses işittiler.",
+      "en": "They went back home and heard a small sound.",
+      "w": [
+       {"s": "رَجَعْنَ", "tr": "döndüler", "en": "they went back", "v": ["ر ج ع", 2, "m5"]},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "to"},
+       {"s": "الْبَيْتِ", "tr": "ev", "en": "the house", "p": "،"},
+       {"s": "فَسَمِعْنَ", "tr": "ve işittiler", "en": "and they heard", "v": ["س م ع", 4, "m5"], "pre": "فَ"},
+       {"s": "صَوْتًا", "tr": "bir ses", "en": "a sound"},
+       {"s": "صَغِيرًا", "tr": "küçük", "en": "small", "p": "."}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Kuzu evde uyuyordu!",
+      "en": "The lamb was asleep in the house!",
+      "w": [
+       {"s": "كَانَ", "tr": "idi", "en": "was", "v": ["ك و ن", 1, "m0"]},
+       {"s": "الْخَرُوفُ", "tr": "kuzu", "en": "the lamb"},
+       {"s": "نَائِمًا", "tr": "uyuyan", "en": "asleep"},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْبَيْتِ", "tr": "evin", "en": "the house", "p": "!"}
+      ]
+     },
+     {
+      "id": "s6",
+      "tr": "Oturdular ve güldüler.",
+      "en": "So they sat down and laughed.",
+      "w": [
+       {"s": "فَجَلَسْنَ", "tr": "ve oturdular", "en": "so they sat down", "v": ["ج ل س", 2, "m5"], "pre": "فَ"},
+       {"s": "وَضَحِكْنَ", "tr": "ve güldüler", "en": "and laughed", "p": ".", "v": ["ض ح ك", 4, "m5"], "pre": "وَ"}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Dede çocuğa dedi: «Taşı ittin mi?»",
+      "en": "The grandfather said to the boy: “Did you push the stone?”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْجَدُّ", "tr": "dede", "en": "the grandfather"},
+       {"s": "لِلْوَلَدِ", "tr": "çocuğa", "en": "to the boy", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "did"},
+       {"s": "دَفَعْتَ", "tr": "ittin", "en": "you push", "v": ["د ف ع", 3, "m6"]},
+       {"s": "الْحَجَرَ", "tr": "taşı", "en": "the stone", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "İki kardeşe de dedi: «İkiniz taşı ittiniz mi?»",
+      "en": "And he said to the two brothers: “Did the two of you push the stone?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْأَخَوَيْنِ", "tr": "iki kardeşe", "en": "to the two brothers", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "did"},
+       {"s": "دَفَعْتُمَا", "tr": "ikiniz ittiniz", "en": "the two of you push", "v": ["د ف ع", 3, "m7"]},
+       {"s": "الْحَجَرَ", "tr": "taşı", "en": "the stone", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Arkadaşlara da dedi: «Büyük bir taş ittiniz mi?»",
+      "en": "And he said to the friends: “Did you push a big stone?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْأَصْحَابِ", "tr": "arkadaşlara", "en": "to the friends", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "did"},
+       {"s": "دَفَعْتُمْ", "tr": "ittiniz", "en": "you push", "v": ["د ف ع", 3, "m8"]},
+       {"s": "حَجَرًا", "tr": "bir taş", "en": "a stone"},
+       {"s": "كَبِيرًا", "tr": "büyük", "en": "big", "p": "؟"}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Dede kıza dedi: «Kuzunun sesini işittin mi?»",
+      "en": "And he said to the girl: “Did you hear the lamb’s voice?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْبِنْتِ", "tr": "kıza", "en": "to the girl", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "did"},
+       {"s": "سَمِعْتِ", "tr": "işittin", "en": "you hear", "v": ["س م ع", 4, "m9"]},
+       {"s": "صَوْتَ", "tr": "sesini", "en": "the voice of"},
+       {"s": "الْخَرُوفِ", "tr": "kuzunun", "en": "the lamb", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "İki kız kardeşe de dedi: «İkiniz onun sesini işittiniz mi?»",
+      "en": "And he said to the two sisters: “Did the two of you hear its voice?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْأُخْتَيْنِ", "tr": "iki kız kardeşe", "en": "to the two sisters", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "did"},
+       {"s": "سَمِعْتُمَا", "tr": "ikiniz işittiniz", "en": "the two of you hear", "v": ["س م ع", 4, "m7"]},
+       {"s": "صَوْتَهُ", "tr": "onun sesini", "en": "its voice", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Kızlara da dedi: «Onun sesini işittiniz mi?»",
+      "en": "And he said to the girls: “Did you hear its voice?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْبَنَاتِ", "tr": "kızlara", "en": "to the girls", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "did"},
+       {"s": "سَمِعْتُنَّ", "tr": "işittiniz", "en": "you hear", "v": ["س م ع", 4, "m11"]},
+       {"s": "صَوْتَهُ", "tr": "onun sesini", "en": "its voice", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Kuzu ise dedenin arkasındaydı!",
+      "en": "And the lamb was behind the grandfather!",
+      "w": [
+       {"s": "وَكَانَ", "tr": "ve idi", "en": "and was", "v": ["ك و ن", 1, "m0"], "pre": "وَ"},
+       {"s": "الْخَرُوفُ", "tr": "kuzu", "en": "the lamb"},
+       {"s": "خَلْفَ", "tr": "arkasında", "en": "behind"},
+       {"s": "الْجَدِّ", "tr": "dedenin", "en": "the grandfather", "p": "!"}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Çocuk dedi: «Taşı ben tek başıma ittim.»",
+      "en": "The boy said: “I pushed the stone alone.”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْوَلَدُ", "tr": "çocuk", "en": "the boy", "p": ":"},
+       {"s": "أَنَا", "tr": "ben", "en": "I"},
+       {"s": "دَفَعْتُ", "tr": "ittim", "en": "pushed", "v": ["د ف ع", 3, "m12"]},
+       {"s": "الْحَجَرَ", "tr": "taşı", "en": "the stone"},
+       {"s": "وَحْدِي", "tr": "tek başıma", "en": "alone", "p": "."}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Arkadaşları dedi: «Seninle birlikte biz ittik!»",
+      "en": "His friends said: “We pushed with you!”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "أَصْحَابُهُ", "tr": "arkadaşları", "en": "his friends", "p": ":"},
+       {"s": "نَحْنُ", "tr": "biz", "en": "we"},
+       {"s": "دَفَعْنَا", "tr": "ittik", "en": "pushed", "v": ["د ف ع", 3, "m13"]},
+       {"s": "مَعَكَ", "tr": "seninle", "en": "with you", "p": "!"}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Bir kız güldü ve dedi: «Ben dağda aradım.»",
+      "en": "A girl laughed and said: “I looked on the mountain.”",
+      "w": [
+       {"s": "وَضَحِكَتْ", "tr": "ve güldü", "en": "and laughed", "v": ["ض ح ك", 4, "m3"], "pre": "وَ"},
+       {"s": "بِنْتٌ", "tr": "bir kız", "en": "a girl"},
+       {"s": "وَقَالَتْ", "tr": "ve dedi", "en": "and said", "p": ":", "v": ["ق و ل", 1, "m3"], "pre": "وَ"},
+       {"s": "أَنَا", "tr": "ben", "en": "I"},
+       {"s": "بَحَثْتُ", "tr": "aradım", "en": "looked", "v": ["ب ح ث", 3, "m12"]},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْجَبَلِ", "tr": "dağın", "en": "the mountain", "p": "."}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Dede dedi: «Kapıyı da kuzuya ben açtım!»",
+      "en": "The grandfather said: “And I opened the door for the lamb!”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْجَدُّ", "tr": "dede", "en": "the grandfather", "p": ":"},
+       {"s": "وَأَنَا", "tr": "ben de", "en": "and I"},
+       {"s": "فَتَحْتُ", "tr": "açtım", "en": "opened", "v": ["ف ت ح", 3, "m12"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door"},
+       {"s": "لِلْخَرُوفِ", "tr": "kuzuya", "en": "for the lamb", "p": "!"}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Dediler: «Biz yorulduk, kuzu ise uyuyor!»",
+      "en": "They said: “We are tired, and the lamb is asleep!”",
+      "w": [
+       {"s": "قَالُوا", "tr": "dediler", "en": "they said", "p": ":", "v": ["ق و ل", 1, "m2"]},
+       {"s": "نَحْنُ", "tr": "biz", "en": "we"},
+       {"s": "تَعِبْنَا", "tr": "yorulduk", "en": "got tired", "p": "،", "v": ["ت ع ب", 4, "m13"]},
+       {"s": "وَالْخَرُوفُ", "tr": "kuzu ise", "en": "and the lamb"},
+       {"s": "نَائِمٌ", "tr": "uyuyor", "en": "is asleep", "p": "!"}
+      ]
+     }
+    ]
+   ]
+  },
+  "kapi": {
+   "tr": "Açık Kapı",
+   "en": "The Open Door",
+   "ar": "الْبَابُ الْمَفْتُوحُ",
+   "parts": [
+    [
+     {
+      "id": "s1",
+      "tr": "Dede her sabah bahçeye gider.",
+      "en": "Every morning the grandfather goes to the garden.",
+      "w": [
+       {"s": "كُلَّ", "tr": "her", "en": "every"},
+       {"s": "صَبَاحٍ", "tr": "sabah", "en": "morning"},
+       {"s": "يَذْهَبُ", "tr": "gider", "en": "goes", "v": ["ذ ه ب", 3, "z0"]},
+       {"s": "الْجَدُّ", "tr": "dede", "en": "the grandfather"},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "to"},
+       {"s": "الْبُسْتَانِ", "tr": "bahçe", "en": "the garden", "p": "."}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Kapıyı açık bulur!",
+      "en": "He finds the door open!",
+      "w": [{"s": "يَجِدُ", "tr": "bulur", "en": "he finds", "v": ["و ج د", 2, "z0"]}, {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door"}, {"s": "مَفْتُوحًا", "tr": "açık", "en": "open", "p": "!"}]
+     },
+     {
+      "id": "s3",
+      "tr": "Kapıyı kim açıyor?",
+      "en": "Who opens the door?",
+      "w": [{"s": "مَنْ", "tr": "kim", "en": "who"}, {"s": "يَفْتَحُ", "tr": "açar", "en": "opens", "v": ["ف ت ح", 3, "z0"]}, {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door", "p": "؟"}]
+     },
+     {
+      "id": "s4",
+      "tr": "Çocuk ve kardeşi evde oynuyor.",
+      "en": "The boy and his brother play in the house.",
+      "w": [
+       {"s": "الْوَلَدُ", "tr": "çocuk", "en": "the boy"},
+       {"s": "وَأَخُوهُ", "tr": "ve kardeşi", "en": "and his brother"},
+       {"s": "يَلْعَبَانِ", "tr": "ikisi oynar", "en": "the two play", "v": ["ل ع ب", 4, "z1"]},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْبَيْتِ", "tr": "evin", "en": "the house", "p": "."}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Arkadaşları da okulda yazıyor.",
+      "en": "And their friends write at school.",
+      "w": [
+       {"s": "وَأَصْحَابُهُمَا", "tr": "ikisinin arkadaşları da", "en": "and the two boys’ friends"},
+       {"s": "يَكْتُبُونَ", "tr": "yazarlar", "en": "write", "v": ["ك ت ب", 1, "z2"]},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْمَدْرَسَةِ", "tr": "okulun", "en": "the school", "p": "."}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Kız evde oturuyor ve yazıyor.",
+      "en": "The girl sits in the house and writes.",
+      "w": [
+       {"s": "الْبِنْتُ", "tr": "kız", "en": "the girl"},
+       {"s": "تَجْلِسُ", "tr": "oturur", "en": "sits", "v": ["ج ل س", 2, "z3"]},
+       {"s": "فِي", "tr": "içinde", "en": "in"},
+       {"s": "الْبَيْتِ", "tr": "evin", "en": "the house"},
+       {"s": "وَتَكْتُبُ", "tr": "ve yazar", "en": "and writes", "p": ".", "v": ["ك ت ب", 1, "z3"], "pre": "وَ"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "İki kız kardeşi yemek pişiriyor.",
+      "en": "And her two sisters cook the food.",
+      "w": [
+       {"s": "وَأُخْتَاهَا", "tr": "iki kız kardeşi de", "en": "and her two sisters"},
+       {"s": "تَطْبُخَانِ", "tr": "ikisi pişirir", "en": "the two cook", "v": ["ط ب خ", 1, "z4"]},
+       {"s": "الطَّعَامَ", "tr": "yemeği", "en": "the food", "p": "."}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Kız arkadaşları da su taşıyor.",
+      "en": "And her friends carry the water.",
+      "w": [
+       {"s": "وَصَاحِبَاتُهَا", "tr": "kız arkadaşları da", "en": "and her friends"},
+       {"s": "يَحْمِلْنَ", "tr": "taşırlar", "en": "carry", "v": ["ح م ل", 2, "z5"]},
+       {"s": "الْمَاءَ", "tr": "suyu", "en": "the water", "p": "."}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Öyleyse kapıyı kim açıyor?",
+      "en": "Then who opens the door?",
+      "w": [
+       {"s": "إِذَنْ", "tr": "öyleyse", "en": "then"},
+       {"s": "مَنْ", "tr": "kim", "en": "who"},
+       {"s": "يَفْتَحُ", "tr": "açar", "en": "opens", "v": ["ف ت ح", 3, "z0"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door", "p": "؟"}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Dede çocuğa dedi: «Bahçenin kapısını açıyor musun?»",
+      "en": "The grandfather said to the boy: “Do you open the garden door?”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْجَدُّ", "tr": "dede", "en": "the grandfather"},
+       {"s": "لِلْوَلَدِ", "tr": "çocuğa", "en": "to the boy", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "do"},
+       {"s": "تَفْتَحُ", "tr": "açarsın", "en": "you open", "v": ["ف ت ح", 3, "z6"]},
+       {"s": "بَابَ", "tr": "kapısını", "en": "the door of"},
+       {"s": "الْبُسْتَانِ", "tr": "bahçenin", "en": "the garden", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "İki kardeşe de dedi: «İkiniz bahçenin kapısını açıyor musunuz?»",
+      "en": "And he said to the two brothers: “Do the two of you open the garden door?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْأَخَوَيْنِ", "tr": "iki kardeşe", "en": "to the two brothers", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "do"},
+       {"s": "تَفْتَحَانِ", "tr": "ikiniz açarsınız", "en": "the two of you open", "v": ["ف ت ح", 3, "z7"]},
+       {"s": "بَابَ", "tr": "kapısını", "en": "the door of"},
+       {"s": "الْبُسْتَانِ", "tr": "bahçenin", "en": "the garden", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Arkadaşlara da dedi: «Bahçenin kapısını açıyor musunuz?»",
+      "en": "And he said to the friends: “Do you open the garden door?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْأَصْحَابِ", "tr": "arkadaşlara", "en": "to the friends", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "do"},
+       {"s": "تَفْتَحُونَ", "tr": "açarsınız", "en": "you open", "v": ["ف ت ح", 3, "z8"]},
+       {"s": "بَابَ", "tr": "kapısını", "en": "the door of"},
+       {"s": "الْبُسْتَانِ", "tr": "bahçenin", "en": "the garden", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "«Hayır!» dediler.",
+      "en": "They said: “No!”",
+      "w": [{"s": "قَالُوا", "tr": "dediler", "en": "they said", "p": ":", "v": ["ق و ل", 1, "m2"]}, {"s": "لَا", "tr": "hayır", "en": "no", "p": "!"}]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Dede kıza dedi: «Kapıyı açıyor musun?»",
+      "en": "And he said to the girl: “Do you open the door?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْبِنْتِ", "tr": "kıza", "en": "to the girl", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "do"},
+       {"s": "تَفْتَحِينَ", "tr": "açarsın", "en": "you open", "v": ["ف ت ح", 3, "z9"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "İki kız kardeşe de dedi: «İkiniz kapıyı açıyor musunuz?»",
+      "en": "And he said to the two sisters: “Do the two of you open the door?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْأُخْتَيْنِ", "tr": "iki kız kardeşe", "en": "to the two sisters", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "do"},
+       {"s": "تَفْتَحَانِ", "tr": "ikiniz açarsınız", "en": "the two of you open", "v": ["ف ت ح", 3, "z7"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Kızlara da dedi: «Kapıyı açıyor musunuz?»",
+      "en": "And he said to the girls: “Do you open the door?”",
+      "w": [
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and he said", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "لِلْبَنَاتِ", "tr": "kızlara", "en": "to the girls", "p": ":"},
+       {"s": "هَلْ", "tr": "mi?", "en": "do"},
+       {"s": "تَفْتَحْنَ", "tr": "açarsınız", "en": "you open", "v": ["ف ت ح", 3, "z11"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door", "p": "؟"}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Sustular ve bir ses işittiler.",
+      "en": "They fell silent, and they heard a sound.",
+      "w": [
+       {"s": "فَسَكَتُوا", "tr": "ve sustular", "en": "so they fell silent", "p": "،", "v": ["س ك ت", 1, "m2"], "pre": "فَ"},
+       {"s": "وَسَمِعُوا", "tr": "ve işittiler", "en": "and heard", "v": ["س م ع", 4, "m2"], "pre": "وَ"},
+       {"s": "صَوْتًا", "tr": "bir ses", "en": "a sound", "p": "."}
+      ]
+     }
+    ],
+    [
+     {
+      "id": "s1",
+      "tr": "Kapıya baktılar: Kuzu kapıyı başıyla itiyor!",
+      "en": "They looked at the door: the lamb is pushing it with its head!",
+      "w": [
+       {"s": "نَظَرُوا", "tr": "baktılar", "en": "they looked", "v": ["ن ظ ر", 1, "m2"]},
+       {"s": "إِلَى", "tr": "-e doğru", "en": "at"},
+       {"s": "الْبَابِ", "tr": "kapı", "en": "the door", "p": ":"},
+       {"s": "الْخَرُوفُ", "tr": "kuzu", "en": "the lamb"},
+       {"s": "يَدْفَعُ", "tr": "iter", "en": "pushes", "v": ["د ف ع", 3, "z0"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door"},
+       {"s": "بِرَأْسِهِ", "tr": "başıyla", "en": "with its head", "p": "!"}
+      ]
+     },
+     {
+      "id": "s2",
+      "tr": "Dede güldü ve dedi: «Şimdi biliyorum.",
+      "en": "The grandfather laughed and said: “Now I know.",
+      "w": [
+       {"s": "ضَحِكَ", "tr": "güldü", "en": "laughed", "v": ["ض ح ك", 4, "m0"]},
+       {"s": "الْجَدُّ", "tr": "dede", "en": "the grandfather"},
+       {"s": "وَقَالَ", "tr": "ve dedi", "en": "and said", "p": ":", "v": ["ق و ل", 1, "m0"], "pre": "وَ"},
+       {"s": "الْآنَ", "tr": "şimdi", "en": "now"},
+       {"s": "أَعْرِفُ", "tr": "bilirim", "en": "I know", "p": ".", "v": ["ع ر ف", 2, "z12"]}
+      ]
+     },
+     {
+      "id": "s3",
+      "tr": "Ben yarın burada oturur, bakarım.»",
+      "en": "Tomorrow I will sit here and look.”",
+      "w": [
+       {"s": "أَنَا", "tr": "ben", "en": "I"},
+       {"s": "أَجْلِسُ", "tr": "otururum", "en": "sit", "v": ["ج ل س", 2, "z12"]},
+       {"s": "هُنَا", "tr": "burada", "en": "here"},
+       {"s": "غَدًا", "tr": "yarın", "en": "tomorrow"},
+       {"s": "وَأَنْظُرُ", "tr": "ve bakarım", "en": "and look", "p": ".", "v": ["ن ظ ر", 1, "z12"], "pre": "وَ"}
+      ]
+     },
+     {
+      "id": "s4",
+      "tr": "Dediler: «Biz de seninle otururuz!»",
+      "en": "They said: “And we will sit with you!”",
+      "w": [
+       {"s": "قَالُوا", "tr": "dediler", "en": "they said", "p": ":", "v": ["ق و ل", 1, "m2"]},
+       {"s": "وَنَحْنُ", "tr": "biz de", "en": "and we"},
+       {"s": "نَجْلِسُ", "tr": "otururuz", "en": "sit", "v": ["ج ل س", 2, "z13"]},
+       {"s": "مَعَكَ", "tr": "seninle", "en": "with you", "p": "!"}
+      ]
+     },
+     {
+      "id": "s5",
+      "tr": "Dede dedi: «Kapıyı biz açarız, kuzu da bizimle girer.»",
+      "en": "The grandfather said: “We open the door, and the lamb comes in with us.”",
+      "w": [
+       {"s": "قَالَ", "tr": "dedi", "en": "said", "v": ["ق و ل", 1, "m0"]},
+       {"s": "الْجَدُّ", "tr": "dede", "en": "the grandfather", "p": ":"},
+       {"s": "نَحْنُ", "tr": "biz", "en": "we"},
+       {"s": "نَفْتَحُ", "tr": "açarız", "en": "we open", "v": ["ف ت ح", 3, "z13"]},
+       {"s": "الْبَابَ", "tr": "kapıyı", "en": "the door", "p": "،"},
+       {"s": "وَالْخَرُوفُ", "tr": "kuzu da", "en": "and the lamb"},
+       {"s": "يَدْخُلُ", "tr": "girer", "en": "comes in", "v": ["د خ ل", 1, "z0"]},
+       {"s": "مَعَنَا", "tr": "bizimle", "en": "with us", "p": "."}
+      ]
+     }
+    ]
+   ]
+  }
+ },
  "units": [
   {
    "id": "emsile",
@@ -97,10 +833,7 @@
        "ask": {"tr": "Aslan ile Fare’den: ipi kim kesti? İşte o, aslana نَاصِرٌ oldu.", "en": "From The Lion and the Mouse: who cut the rope? That one was نَاصِرٌ to the lion."},
        "ar": [{"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 0, "to": 2}],
        "by": "doer",
-       "opts": [
-        {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 1, "to": 1, "tr": "fare", "en": "the mouse"},
-        {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 5, "to": 5, "tr": "aslan", "en": "the lion"}
-       ],
+       "opts": [{"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 1, "to": 1, "tr": "fare", "en": "the mouse"}, {"st": "al-asad-wa-al-far", "ch": 3, "sen": "s4", "from": 5, "to": 5, "tr": "aslan", "en": "the lion"}],
        "right": 0,
        "hint": {"tr": "Fiilden hemen sonra gelen kelimeye bak.", "en": "Look at the word right after the verb."},
        "tell": {"tr": "Fare. İpi o kesti, aslana o yardım etti.", "en": "The mouse. It cut the rope, so it helped the lion."}
@@ -117,12 +850,16 @@
       }
      ],
      "recall": [],
-     "terms": [
-      {"ar": "اسْمُ الْفَاعِلِ", "tr": "ism-i fâil: yapan", "en": "the doer noun (ism al-fāʿil)"},
-      {"ar": "اسْمُ الْمَفْعُولِ", "tr": "ism-i mef’ûl: yapılan", "en": "the done-to noun (ism al-mafʿūl)"}
-     ],
+     "terms": [{"ar": "اسْمُ الْفَاعِلِ", "tr": "ism-i fâil: yapan", "en": "the doer noun (ism al-fāʿil)"}, {"ar": "اسْمُ الْمَفْعُولِ", "tr": "ism-i mef’ûl: yapılan", "en": "the done-to noun (ism al-mafʿūl)"}],
      "hook": {"tr": "Yarın karga bir ağa düşer. Bu defa kim yardım edecek?", "en": "Tomorrow the crow falls into a net. Who will help this time?"},
-     "say": {"tr": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Sonra her birinin mânâsını söyle.", "en": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Then say what each one means."}
+     "say": {"tr": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Sonra her birinin mânâsını söyle.", "en": "نَصَرَ، نَاصِرٌ، مَنْصُورٌ. Then say what each one means."},
+     "day": 1,
+     "find": {
+      "at": {"st": "sahl-al-dhib-wa-al-qaws", "ch": 1, "sen": "s1", "from": 0, "to": 5},
+      "want": ["mazi"],
+      "ask": {"tr": "Bu satırda olup bitmiş bir iş var. Ona dokun.", "en": "In this line one act is over and done. Tap it."},
+      "tell": {"tr": "خَرَجَ çıktı: نَصَرَ ile aynı kalıp.", "en": "خَرَجَ he went out: the pattern of نَصَرَ."}
+     }
     },
     {
      "id": "e2",
@@ -184,11 +921,7 @@
        "k": "g2f",
        "ask": {"tr": "Hangisi «yardım eder»?", "en": "Which one is «he helps»?"},
        "want": {"cell": "mudari"},
-       "opts": [
-        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
-        {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
-        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}
-       ],
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}, {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
        "right": 2,
        "hint": {"tr": "Başında يَـ olanı ara.", "en": "Look for the one with يَـ in front."},
        "tell": {"tr": "يَنْصُرُ yardım eder. نَصَرَ yardım etti: iş bitmiş.", "en": "يَنْصُرُ he helps. نَصَرَ he helped: it is over."}
@@ -197,17 +930,10 @@
        "k": "f2g",
        "ask": {"tr": "نَصْرًا ne demek?", "en": "What does نَصْرًا mean?"},
        "ar": [{"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"}],
-       "opts": [
-        {"tr": "yardım etmek", "en": "helping", "cell": "masdar"},
-        {"tr": "yardım etti", "en": "he helped", "cell": "mazi"},
-        {"tr": "yardım eden", "en": "one who helps", "cell": "fail"}
-       ],
+       "opts": [{"tr": "yardım etmek", "en": "helping", "cell": "masdar"}, {"tr": "yardım etti", "en": "he helped", "cell": "mazi"}, {"tr": "yardım eden", "en": "one who helps", "cell": "fail"}],
        "right": 0,
        "hint": {"tr": "Bu kelime kimin yaptığını söylemez.", "en": "This word does not say who does it."},
-       "tell": {
-        "tr": "Yardım etmek. Bu kelime kuralla kurulmaz; her fiilde işitilir ve öğrenilir.",
-        "en": "Helping. This word is not built by rule; you hear it and learn it with each verb."
-       }
+       "tell": {"tr": "Yardım etmek. Bu kelime kuralla kurulmaz; her fiilde işitilir ve öğrenilir.", "en": "Helping. This word is not built by rule; you hear it and learn it with each verb."}
       },
       {
        "k": "order",
@@ -282,7 +1008,14 @@
       {"ar": "الْمَصْدَرُ", "tr": "masdar: işin adı", "en": "the verbal noun (al-maṣdar)"}
      ],
      "hook": {"tr": "Yarın bir maymun kilitli bir sandık bulur. Açabilecek mi?", "en": "Tomorrow a monkey finds a locked chest. Can he open it?"},
-     "say": {"tr": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. Bir nefeste.", "en": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. In one breath."}
+     "say": {"tr": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. Bir nefeste.", "en": "نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ. In one breath."},
+     "day": 1,
+     "find": {
+      "at": {"st": "rihla-06-al-dalil", "ch": 1, "sen": "s4", "from": 0, "to": 4},
+      "want": ["mudari"],
+      "ask": {"tr": "Başında يَـ olan, şimdi yapılan işe dokun.", "en": "Tap the act of the present, with يَـ in front."},
+      "tell": {"tr": "يَعْرِفُ bilir: başında يَـ, sonunda ötre.", "en": "يَعْرِفُ he knows: يَـ in front, a damma at the end."}
+     }
     },
     {
      "id": "e3",
@@ -390,11 +1123,7 @@
        "k": "g2f",
        "ask": {"tr": "Hangisi «yardım etmek»?", "en": "Which one is «helping»?"},
        "want": {"cell": "masdar"},
-       "opts": [
-        {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
-        {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
-        {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}
-       ],
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}, {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
        "right": 1,
        "hint": {"tr": "Bu kelime kimin yaptığını söylemez.", "en": "This word does not say who does it."},
        "tell": {"tr": "نَصْرًا: işin adı.", "en": "نَصْرًا: the name of the act."}
@@ -415,7 +1144,14 @@
       {"ar": "الْجَزْمُ", "tr": "cezm: son harfin susması", "en": "jazm: the silent last letter"}
      ],
      "hook": {"tr": "Maymun sandığın üstünde oturuyor. Yarın bir fare gelir; elinde ne var?", "en": "The monkey sits on the chest. Tomorrow a mouse comes; what is in its hand?"},
-     "say": {"tr": "لَمْ يَفْتَحْ، لَمَّا يَفْتَحْ. Sonra ikisinin mânâsını söyle.", "en": "لَمْ يَفْتَحْ، لَمَّا يَفْتَحْ. Then say what each one means."}
+     "say": {"tr": "لَمْ يَفْتَحْ، لَمَّا يَفْتَحْ. Sonra ikisinin mânâsını söyle.", "en": "لَمْ يَفْتَحْ، لَمَّا يَفْتَحْ. Then say what each one means."},
+     "day": 2,
+     "find": {
+      "at": {"st": "jumal-al-tadrib", "ch": 1, "sen": "s7", "from": 0, "to": 3},
+      "want": ["lam"],
+      "ask": {"tr": "Yapılmamış bir iş var. O kelimeye dokun.", "en": "One act did not happen. Tap that word."},
+      "tell": {"tr": "لَمْ يَكْتُبْ yazmadı: son harf sustu.", "en": "لَمْ يَكْتُبْ he did not write: the last letter is silent."}
+     }
     },
     {
      "id": "e4",
@@ -471,11 +1207,7 @@
        "ask": {"tr": "Tavşan ne dedi? Boş yeri doldur.", "en": "What did the rabbit say? Fill the gap."},
        "ar": [{"st": "al-qird-wa-al-sunduq", "ch": 2, "sen": "s3", "from": 0, "to": 4}],
        "gap": 3,
-       "opts": [
-        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"},
-        {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"},
-        {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}
-       ],
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}],
        "right": 2,
        "hint": {"tr": "لَنْ son harfe üstün verir.", "en": "لَنْ gives the last letter a fatha."},
        "tell": {"tr": "لَنْ يَفْتَحَ: asla açmayacak.", "en": "لَنْ يَفْتَحَ: he will never open."}
@@ -555,7 +1287,14 @@
       {"ar": "تَأْكِيدُ نَفْيِ الِاسْتِقْبَالِ", "tr": "te’kîd-i nefy-i istikbâl: لَنْ ile, kesin", "en": "denying the future firmly, with لَنْ"}
      ],
      "hook": {"tr": "Yarın on kelimenin hepsi bir arada.", "en": "Tomorrow all ten words stand together."},
-     "say": {"tr": "مَا يَفْتَحُ، لَا يَفْتَحُ، لَنْ يَفْتَحَ. Her birinde son harfi göster.", "en": "مَا يَفْتَحُ، لَا يَفْتَحُ، لَنْ يَفْتَحَ. Point to the last letter in each."}
+     "say": {"tr": "مَا يَفْتَحُ، لَا يَفْتَحُ، لَنْ يَفْتَحَ. Her birinde son harfi göster.", "en": "مَا يَفْتَحُ، لَا يَفْتَحُ، لَنْ يَفْتَحَ. Point to the last letter in each."},
+     "day": 2,
+     "find": {
+      "at": {"st": "kalila-08-al-asad-wa-al-thawr", "ch": 1, "sen": "s9", "from": 0, "to": 2},
+      "want": ["la"],
+      "ask": {"tr": "Aslan bir şeyi yapmıyor. O işe dokun.", "en": "The lion does not do something. Tap that act."},
+      "tell": {"tr": "لَا يَعْرِفُ bilmiyor: لَا son harfe dokunmadı.", "en": "لَا يَعْرِفُ he does not know: لَا left the last letter alone."}
+     }
     },
     {
      "id": "e5",
@@ -759,14 +1498,1908 @@
       }
      ],
      "terms": [
+      {"ar": "الْأَمْثِلَةُ الْمُخْتَلِفَةُ", "tr": "Emsile-i Muhtelife: bir fiilin ayrı ayrı şekilleri. Bu on kelime onun ilk on satırının sırasıdır.", "en": "the varied examples: one verb in its different forms. These ten follow the order of its first ten rows."}
+     ],
+     "hook": {"tr": "Yarın bir farenin evine su girer. Fil uzaktaki maymun için ne söyler?", "en": "Tomorrow water runs into a mouse’s house. What does the elephant say about the monkey, who is not there?"},
+     "say": {"tr": "On kelimeyi نَصَرَ ile baştan sona söyle.", "en": "Say the ten words with نَصَرَ from start to end."},
+     "day": 2,
+     "find": {
+      "at": {"st": "dawud-wa-jalut", "ch": 3, "sen": "s6", "from": 0, "to": 5},
+      "want": ["mazi", "lam"],
+      "ask": {"tr": "Burada bildiğin iki şekil var. Birine dokun.", "en": "Two forms that you know stand here. Tap one of them."},
+      "tell": {"tr": "فَخَافَ korktu: olmuş. لَمْ يَخْرُجْ çıkmadı: olmamış.", "en": "فَخَافَ he was afraid: it happened. لَمْ يَخْرُجْ he did not go out: it did not."},
+      "gl": {"إِلَيْهِ": {"tr": "ona karşı", "en": "to him"}, "أَحَدٌ": {"tr": "hiç kimse", "en": "anyone"}}
+     }
+    },
+    {
+     "id": "e6",
+     "tr": "Yardım etsin, yardım etmesin",
+     "en": "Let him help, let him not help",
+     "min": 4,
+     "day": 3,
+     "tale": {"st": "@yagmur", "ch": 1, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "لِيَنْصُرْ yardım etsin. لَا يَنْصُرْ yardım etmesin. İkisi de orada olmayan biri için söylenir. Son harf susar.",
+      "en": "لِيَنْصُرْ let him help. لَا يَنْصُرْ let him not help. Both speak of someone who is not here. The last letter is silent.",
+      "ar": [{"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"}, {"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}]
+     },
+     "worked": [
       {
-       "ar": "الْأَمْثِلَةُ الْمُخْتَلِفَةُ",
-       "tr": "Emsile-i Muhtelife: bir fiilin ayrı ayrı şekilleri. Bu on kelime onun ilk on satırının sırasıdır.",
-       "en": "the varied examples: one verb in its different forms. These ten follow the order of its first ten rows."
+       "ar": [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+       "cover": true,
+       "tr": "Yalnız son harf değişir: لَا يَنْصُرُ yardım etmez. لَا يَنْصُرْ yardım etmesin. Üç kere oku, sonra kapat ve söyle.",
+       "en": "Only the end changes: لَا يَنْصُرُ he does not help, لَا يَنْصُرْ let him not help. Read, cover, say."
+      },
+      {
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "mazi", "s": "جَلَسَ"}, {"root": "ج ل س", "bab": 2, "cell": "liya", "s": "لِيَجْلِسْ"}, {"p": "لَا"}, {"root": "ج ل س", "bab": 2, "cell": "majzum", "s": "يَجْلِسْ"}],
+       "gap": 3,
+       "tr": "Şimdi جَلَسَ ile: oturdu. «Otursun, oturmasın.» Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with جَلَسَ, he sat: «let him sit, let him not sit». Say the last word first, then uncover it."
       }
      ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Fil: «Maymun yakın; komşusuna yardım etsin.» Boş yere hangisi gelir?", "en": "The elephant: «The monkey is near; let him help his neighbour.» Which one goes in the gap?"},
+       "base": [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}],
+       "ar": [{"st": "@yagmur", "ch": 1, "sen": "s3", "from": 0, "to": 5}],
+       "gap": 4,
+       "want": {"cell": "liya"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}],
+       "right": 0,
+       "hint": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},
+       "tell": {"tr": "لِيَنْصُرْ «yardım etsin» demek: başta لِـ, sonda sükûn; orada olmayana emir.", "en": "لِيَنْصُرْ means «let him help»: لِـ in front, a silent end; a command for someone not here."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım etmesin»?", "en": "Which one is «let him not help»?"},
+       "want": {"cell": "majzum", "p": "لَا"},
+       "opts": [
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        [{"p": "لَمْ"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}]
+       ],
+       "right": 1,
+       "hint": {"tr": "Orada olmayan biri için yasak: başta يَـ, son harf susar.", "en": "A ban for someone who is not here: يَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا يَنْصُرْ «yardım etmesin» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "لَا يَنْصُرْ means «let him not help»: يَـ in front, a silent end; a ban for someone not here."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "فَتَحَ «açtı» demek. لِيَفْتَحْ ne demek?", "en": "فَتَحَ means «he opened». What does لِيَفْتَحْ mean?"},
+       "base": [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}],
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "liya", "s": "لِيَفْتَحْ"}],
+       "opts": [{"tr": "açtı", "en": "he opened", "cell": "mazi"}, {"tr": "açmadı", "en": "he did not open", "cell": "majzum", "p": "لَمْ"}, {"tr": "açsın", "en": "let him open", "cell": "liya"}],
+       "right": 2,
+       "hint": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},
+       "tell": {"tr": "لِيَفْتَحْ «açsın» demek: başta لِـ, sonda sükûn; orada olmayana emir.", "en": "لِيَفْتَحْ means «let him open»: لِـ in front, a silent end; a command for someone not here."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Fil «oturmasın» diyor. Son harfin üstünde ne var?", "en": "The elephant says «let him not sit». What stands on the last letter?"},
+       "ar": [{"p": "لَا"}, {"root": "ج ل س", "bab": 2, "cell": "majzum", "s": "يَجْلِسْ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 0,
+       "hint": {"tr": "Bu bir yasak, haber değil.", "en": "This is a ban, not news."},
+       "tell": {"tr": "لَا يَجْلِسْ «oturmasın» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "لَا يَجْلِسْ means «let him not sit»: يَـ in front, a silent end; a ban for someone not here."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "قَطَعَ «kesti» demek. لَا يَقْطَعْ ne demek?", "en": "قَطَعَ means «he cut». What does لَا يَقْطَعْ mean?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "ar": [{"p": "لَا"}, {"root": "ق ط ع", "bab": 3, "cell": "majzum", "s": "يَقْطَعْ"}],
+       "opts": [
+        {"tr": "kesmesin", "en": "let him not cut", "cell": "majzum", "p": "لَا"},
+        {"tr": "kesmez, kesmeyecek", "en": "he does not cut, he will not cut", "cell": "mudari", "p": "لَا"},
+        {"tr": "kesmedi", "en": "he did not cut", "cell": "majzum", "p": "لَمْ"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Orada olmayan biri için yasak: başta يَـ, son harf susar.", "en": "A ban for someone who is not here: يَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا يَقْطَعْ «kesmesin» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "لَا يَقْطَعْ means «let him not cut»: يَـ in front, a silent end; a ban for someone not here."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «yazsın»?", "en": "كَتَبَ means «he wrote». Which one is «let him write»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "liya"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "mudari", "s": "يَكْتُبُ"}, {"root": "ك ت ب", "bab": 1, "cell": "liya", "s": "لِيَكْتُبْ"}, [{"p": "لَمْ"}, {"root": "ك ت ب", "bab": 1, "cell": "majzum", "s": "يَكْتُبْ"}]],
+       "right": 1,
+       "hint": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},
+       "tell": {"tr": "لِيَكْتُبْ «yazsın» demek: başta لِـ, sonda sükûn; orada olmayana emir.", "en": "لِيَكْتُبْ means «let him write»: لِـ in front, a silent end; a command for someone not here."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "لَنْ يَنْصُرَ ne demek?", "en": "What does لَنْ يَنْصُرَ mean?"},
+       "ar": [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
+       "opts": [
+        {"tr": "yardım etmiyor", "en": "he is not helping", "cell": "mudari", "p": "مَا"},
+        {"tr": "yardım etmedi", "en": "he did not help", "cell": "majzum", "p": "لَمْ"},
+        {"tr": "asla yardım etmeyecek", "en": "he will never help", "cell": "mansub", "p": "لَنْ"}
+       ],
+       "right": 2,
+       "hint": {"tr": "Gelecek için kesin konuşan küçük kelimeyi ara; son harfe üstün verir.", "en": "Look for the small word that speaks firmly about the future; it gives a fatha."},
+       "tell": {"tr": "لَنْ يَنْصُرَ «asla yardım etmeyecek» demek: لَنْ gelecek için kesin konuşur.", "en": "لَنْ يَنْصُرَ means «he will never help»: لَنْ speaks firmly about the future."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «açılan»?", "en": "Which one is «what is opened»?"},
+       "want": {"cell": "maful"},
+       "opts": [
+        {"root": "ف ت ح", "bab": 3, "cell": "maful", "end": "un", "s": "مَفْتُوحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "fail", "end": "un", "s": "فَاتِحٌ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}
+       ],
+       "right": 0,
+       "hint": {"tr": "مَنْصُورٌ ile aynı kalıp: başta مَـ, ortada uzun «û».", "en": "The pattern of مَنْصُورٌ: مَـ in front, a long «ū» in the middle."},
+       "tell": {"tr": "مَفْتُوحٌ «açılan» demek: başında مَـ, iş ona yapılır.", "en": "مَفْتُوحٌ means «what is opened»: مَـ in front, the act is done to it."}
+      }
+     ],
+     "terms": [
+      {"ar": "أَمْرُ الْغَائِبِ", "tr": "emr-i gâib: orada olmayana emir", "en": "a command for someone who is not here (amr al-ghāʾib)"},
+      {"ar": "نَهْيُ الْغَائِبِ", "tr": "nehy-i gâib: orada olmayana yasak", "en": "a ban for someone who is not here (nahy al-ghāʾib)"}
+     ],
+     "hook": {"tr": "Yarın karga, maymunun ve kedinin karşısına geçer ve onlara söyler.", "en": "Tomorrow the crow stands before the monkey and the cat and tells them."},
+     "say": {"tr": "لِيَنْصُرْ، لَا يَنْصُرْ. Sonra: لِيَجْلِسْ، لَا يَجْلِسْ.", "en": "لِيَنْصُرْ، لَا يَنْصُرْ. Then: لِيَجْلِسْ، لَا يَجْلِسْ."},
+     "find": {
+      "at": {"st": "jumal-al-tadrib", "ch": 5, "sen": "s7", "from": 0, "to": 4},
+      "want": ["liya"],
+      "ask": {"tr": "Öğrenciler için bir emir var. Ona dokun.", "en": "There is a command about the students. Tap it."},
+      "tell": {"tr": "لِيَجْلِسْ otursun: başta لِـ, sonda sükûn.", "en": "لِيَجْلِسْ let him sit: لِـ in front, a sukun at the end."},
+      "gl": {"مَكَانِهِ": {"tr": "kendi yeri", "en": "his place"}}
+     }
+    },
+    {
+     "id": "e7",
+     "tr": "Yardım et, yardım etme",
+     "en": "Help, do not help",
+     "min": 4,
+     "day": 3,
+     "tale": {"st": "@yagmur", "ch": 2, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "Bu ikisi karşındakine söylenir. اُنْصُرْ yardım et. لَا تَنْصُرْ yardım etme. Son harf yine susar.",
+      "en": "You say these to the one before you. اُنْصُرْ help. لَا تَنْصُرْ do not help. The end is silent again.",
+      "ar": [{"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"}, {"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"}, {"root": "ج ل س", "bab": 2, "cell": "amr", "s": "اِجْلِسْ"}, {"root": "ف ت ح", "bab": 3, "cell": "amr", "s": "اِفْتَحْ"}],
+       "cover": true,
+       "tr": "Emrin ilk sesi orta harfe bakar. Orta harf ötreliyse «u»: اُنْصُرْ. Değilse «i»: اِجْلِسْ، اِفْتَحْ. Oku, kapat, söyle.",
+       "en": "If the middle letter has a damma, the command begins with «u»: اُنْصُرْ. If not, with «i»: اِجْلِسْ، اِفْتَحْ. Read, cover, say."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "amr", "s": "اِفْتَحْ"}, {"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum2", "s": "تَفْتَحْ"}],
+       "gap": 2,
+       "tr": "Şimdi فَتَحَ ile: «aç, açma». Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ: «open, do not open». Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Karga maymunun karşısında: «Komşuna yardım et!» Boş yere hangisi gelir?", "en": "The crow stands before the monkey: «Help your neighbour!» Which one goes in the gap?"},
+       "base": [{"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}],
+       "ar": [{"st": "@yagmur", "ch": 2, "sen": "s1", "from": 0, "to": 4}],
+       "gap": 3,
+       "want": {"cell": "amr"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"}, {"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındakine emir: başta elif, son harf susar.", "en": "A command to the one before you: an alif in front, and the last letter is silent."},
+       "tell": {"tr": "اُنْصُرْ «yardım et» demek: başında elif var, son harf susar; karşındakine emir.", "en": "اُنْصُرْ means «help!»: an alif in front, a silent end; a command to the one before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım etme»?", "en": "Which one is «do not help!»?"},
+       "want": {"cell": "majzum2", "p": "لَا"},
+       "opts": [
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}]
+       ],
+       "right": 2,
+       "hint": {"tr": "Karşındakine yasak: başta تَـ, son harf susar.", "en": "A ban to the one before you: تَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا تَنْصُرْ «yardım etme» demek: başında تَـ var, son harf susar; karşındakine yasak.", "en": "لَا تَنْصُرْ means «do not help!»: تَـ in front, a silent end; a ban to the one before you."}
+      },
+      {
+       "k": "bas",
+       "ask": {"tr": "كَتَبَ yazdı, يَكْتُبُ yazar. «Yaz!» derken ilk ses ne?", "en": "كَتَبَ he wrote, يَكْتُبُ he writes. What is the first sound of «write!»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}, {"root": "ك ت ب", "bab": 1, "cell": "mudari", "s": "يَكْتُبُ"}],
+       "ar": [{"root": "ك ت ب", "bab": 1, "cell": "amr", "s": "اُكْتُبْ"}],
+       "opts": [
+        {"tr": "«i» sesi (esre)", "en": "the sound «i» (kasra)", "mark": "i"},
+        {"tr": "«u» sesi (ötre)", "en": "the sound «u» (damma)", "mark": "u"},
+        {"tr": "«a» sesi (üstün)", "en": "the sound «a» (fatha)", "mark": "a"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Orta harfin harekesine bak: ötreyse «u», değilse «i».", "en": "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i»."},
+       "tell": {"tr": "Orta harf ötreli; emir de «u» ile başlar: اُكْتُبْ yaz.", "en": "The middle letter has a damma, so the command begins with «u»: اُكْتُبْ write."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "جَلَسَ «oturdu» demek. لَا تَجْلِسْ ne demek?", "en": "جَلَسَ means «he sat». What does لَا تَجْلِسْ mean?"},
+       "base": [{"root": "ج ل س", "bab": 2, "cell": "mazi", "s": "جَلَسَ"}],
+       "ar": [{"p": "لَا"}, {"root": "ج ل س", "bab": 2, "cell": "majzum2", "s": "تَجْلِسْ"}],
+       "opts": [
+        {"tr": "oturma", "en": "do not sit!", "cell": "majzum2", "p": "لَا"},
+        {"tr": "oturmasın", "en": "let him not sit", "cell": "majzum", "p": "لَا"},
+        {"tr": "oturmadı", "en": "he did not sit", "cell": "majzum", "p": "لَمْ"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Karşındakine yasak: başta تَـ, son harf susar.", "en": "A ban to the one before you: تَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا تَجْلِسْ «oturma» demek: başında تَـ var, son harf susar; karşındakine yasak.", "en": "لَا تَجْلِسْ means «do not sit!»: تَـ in front, a silent end; a ban to the one before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "سَمِعَ «işitti» demek. Hangisi «işit»?", "en": "سَمِعَ means «he heard». Which one is «hear!»?"},
+       "base": [{"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"}],
+       "want": {"cell": "amr"},
+       "opts": [{"root": "س م ع", "bab": 4, "cell": "liya", "s": "لِيَسْمَعْ"}, {"root": "س م ع", "bab": 4, "cell": "amr", "s": "اِسْمَعْ"}, {"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındakine emir: başta elif, son harf susar.", "en": "A command to the one before you: an alif in front, and the last letter is silent."},
+       "tell": {"tr": "اِسْمَعْ «işit» demek: başında elif var, son harf susar; karşındakine emir.", "en": "اِسْمَعْ means «hear!»: an alif in front, a silent end; a command to the one before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "شَرِبَ «içti» demek. Hangisi «içme»?", "en": "شَرِبَ means «he drank». Which one is «do not drink!»?"},
+       "base": [{"root": "ش ر ب", "bab": 4, "cell": "mazi", "s": "شَرِبَ"}],
+       "want": {"cell": "majzum2", "p": "لَا"},
+       "opts": [
+        [{"p": "لَا"}, {"root": "ش ر ب", "bab": 4, "cell": "majzum", "s": "يَشْرَبْ"}],
+        {"root": "ش ر ب", "bab": 4, "cell": "amr", "s": "اِشْرَبْ"},
+        [{"p": "لَا"}, {"root": "ش ر ب", "bab": 4, "cell": "majzum2", "s": "تَشْرَبْ"}]
+       ],
+       "right": 2,
+       "hint": {"tr": "Karşındakine yasak: başta تَـ, son harf susar.", "en": "A ban to the one before you: تَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا تَشْرَبْ «içme» demek: başında تَـ var, son harf susar; karşındakine yasak.", "en": "لَا تَشْرَبْ means «do not drink!»: تَـ in front, a silent end; a ban to the one before you."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "لِيَجْلِسْ ne demek?", "en": "What does لِيَجْلِسْ mean?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "liya", "s": "لِيَجْلِسْ"}],
+       "opts": [{"tr": "otursun", "en": "let him sit", "cell": "liya"}, {"tr": "oturdu", "en": "he sat", "cell": "mazi"}, {"tr": "oturmaz, oturmayacak", "en": "he does not sit, he will not sit", "cell": "mudari", "p": "لَا"}],
+       "right": 0,
+       "hint": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},
+       "tell": {"tr": "لِيَجْلِسْ «otursun» demek: başta لِـ, sonda sükûn; orada olmayana emir.", "en": "لِيَجْلِسْ means «let him sit»: لِـ in front, a silent end; a command for someone not here."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «açmasın»?", "en": "Which one is «let him not open»?"},
+       "want": {"cell": "majzum", "p": "لَا"},
+       "opts": [
+        [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "mudari", "s": "يَفْتَحُ"}],
+        [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"}],
+        [{"p": "لَنْ"}, {"root": "ف ت ح", "bab": 3, "cell": "mansub", "s": "يَفْتَحَ"}]
+       ],
+       "right": 1,
+       "hint": {"tr": "Orada olmayan biri için yasak: başta يَـ, son harf susar.", "en": "A ban for someone who is not here: يَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا يَفْتَحْ «açmasın» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "لَا يَفْتَحْ means «let him not open»: يَـ in front, a silent end; a ban for someone not here."}
+      }
+     ],
+     "terms": [
+      {"ar": "أَمْرُ الْحَاضِرِ", "tr": "emr-i hâzır: karşındakine emir", "en": "a command to the one before you (al-amr al-ḥāḍir)"},
+      {"ar": "نَهْيُ الْحَاضِرِ", "tr": "nehy-i hâzır: karşındakine yasak", "en": "a ban to the one before you (al-nahy al-ḥāḍir)"}
+     ],
+     "hook": {"tr": "Yarın üç günün on dört kelimesi bir arada.", "en": "Tomorrow the fourteen words of three days stand together."},
+     "say": {"tr": "اُنْصُرْ، لَا تَنْصُرْ. Sonra: اِفْتَحْ، لَا تَفْتَحْ.", "en": "اُنْصُرْ، لَا تَنْصُرْ. Then: اِفْتَحْ، لَا تَفْتَحْ."},
+     "find": {
+      "at": {"st": "kalila-01-al-sawt", "ch": 1, "sen": "s9", "from": 0, "to": 5},
+      "want": ["nahy"],
+      "ask": {"tr": "Kelîle kardeşine bir şeyi yasaklıyor. O kelimeye dokun.", "en": "Kalila forbids his brother something. Tap that word."},
+      "tell": {"tr": "لَا تَدْخُلْ girme: başta تَـ, sonda sükûn.", "en": "لَا تَدْخُلْ do not go in: تَـ in front, a sukun at the end."},
+      "gl": {"أَخِي": {"tr": "kardeşim", "en": "my brother"}}
+     }
+    },
+    {
+     "id": "e8",
+     "tr": "On dört kelime bir arada",
+     "en": "The fourteen words together",
+     "min": 4,
+     "day": 3,
+     "tale": {"st": "kalila-03-al-thawr-al-sadiq", "ch": 1, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "Bugün yeni kelime yok. On kelimenin arkasından dört söz gelir: iki tanesi orada olmayana, iki tanesi karşındakine.",
+      "en": "Nothing new today. After the ten words come four more: two for someone who is not here, two for the one before you.",
+      "ar": [
+       {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "masdar", "end": "an", "s": "نَصْرًا"},
+       {"p": "فَهُوَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "fail", "end": "un", "s": "نَاصِرٌ"},
+       {"p": "وَذَاكَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "maful", "end": "un", "s": "مَنْصُورٌ"},
+       {"p": "لَمْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+       {"p": "لَمَّا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+       {"p": "مَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"p": "لَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"},
+       {"p": "لَنْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"},
+       {"p": "لَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"},
+       {"p": "لَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"},
+        {"p": "لَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"},
+        {"p": "لَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}
+       ],
+       "cover": true,
+       "tr": "Yalnız son dördü üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read only the last four three times. Then cover and say them."
+      },
+      {
+       "ar": [
+        {"root": "ف ت ح", "bab": 3, "cell": "liya", "s": "لِيَفْتَحْ"},
+        {"p": "لَا"},
+        {"root": "ف ت ح", "bab": 3, "cell": "majzum", "s": "يَفْتَحْ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "amr", "s": "اِفْتَحْ"},
+        {"p": "لَا"},
+        {"root": "ف ت ح", "bab": 3, "cell": "majzum2", "s": "تَفْتَحْ"}
+       ],
+       "gap": 5,
+       "tr": "Şimdi ف ت ح ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with ف ت ح. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}],
+        {"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"},
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        {"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"},
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}]
+       ],
+       "hint": {"tr": "Önce haber, sonra orada olmayan, en sonda karşındaki.", "en": "First the news, then the one who is not here, last the one before you."},
+       "tell": {"tr": "Sıra: asla etmeyecek, etsin, etmesin, et, etme.", "en": "The order: he will never, let him, let him not, do, do not."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "قَطَعَ «kesti» demek. Hangisi «kessin»?", "en": "قَطَعَ means «he cut». Which one is «let him cut»?"},
+       "base": [{"root": "ق ط ع", "bab": 3, "cell": "mazi", "s": "قَطَعَ"}],
+       "want": {"cell": "liya"},
+       "opts": [{"root": "ق ط ع", "bab": 3, "cell": "mudari", "s": "يَقْطَعُ"}, {"root": "ق ط ع", "bab": 3, "cell": "amr", "s": "اِقْطَعْ"}, {"root": "ق ط ع", "bab": 3, "cell": "liya", "s": "لِيَقْطَعْ"}],
+       "right": 2,
+       "hint": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},
+       "tell": {"tr": "لِيَقْطَعْ «kessin» demek: başta لِـ, sonda sükûn; orada olmayana emir.", "en": "لِيَقْطَعْ means «let him cut»: لِـ in front, a silent end; a command for someone not here."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "لَا تَفْتَحْ ne demek?", "en": "What does لَا تَفْتَحْ mean?"},
+       "ar": [{"p": "لَا"}, {"root": "ف ت ح", "bab": 3, "cell": "majzum2", "s": "تَفْتَحْ"}],
+       "opts": [
+        {"tr": "açma", "en": "do not open!", "cell": "majzum2", "p": "لَا"},
+        {"tr": "açmaz, açmayacak", "en": "he does not open, he will not open", "cell": "mudari", "p": "لَا"},
+        {"tr": "açmadı", "en": "he did not open", "cell": "majzum", "p": "لَمْ"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Karşındakine yasak: başta تَـ, son harf susar.", "en": "A ban to the one before you: تَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا تَفْتَحْ «açma» demek: başında تَـ var, son harf susar; karşındakine yasak.", "en": "لَا تَفْتَحْ means «do not open!»: تَـ in front, a silent end; a ban to the one before you."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "جَلَسَ «oturdu» demek. Fil «oturmaz» diyor: bu bir haber. Son harfin üstünde ne var?", "en": "جَلَسَ means «he sat». The elephant says «he does not sit»: this is news. What stands on the last letter?"},
+       "base": [{"root": "ج ل س", "bab": 2, "cell": "mazi", "s": "جَلَسَ"}],
+       "ar": [{"p": "لَا"}, {"root": "ج ل س", "bab": 2, "cell": "mudari", "s": "يَجْلِسُ"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "right": 1,
+       "hint": {"tr": "Haberde son harf kendi harekesini tutar.", "en": "In news the last letter keeps its own vowel."},
+       "tell": {"tr": "لَا يَجْلِسُ «oturmaz, oturmayacak» demek: لَا bugünü de yarını da anlatır.", "en": "لَا يَجْلِسُ means «he does not sit, he will not sit»: لَا speaks of today and of tomorrow."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "حَمَلَ «taşıdı» demek. Hangisi «taşı»?", "en": "حَمَلَ means «he carried». Which one is «carry!»?"},
+       "base": [{"root": "ح م ل", "bab": 2, "cell": "mazi", "s": "حَمَلَ"}],
+       "want": {"cell": "amr"},
+       "opts": [{"root": "ح م ل", "bab": 2, "cell": "liya", "s": "لِيَحْمِلْ"}, {"root": "ح م ل", "bab": 2, "cell": "amr", "s": "اِحْمِلْ"}, [{"p": "لَا"}, {"root": "ح م ل", "bab": 2, "cell": "majzum2", "s": "تَحْمِلْ"}]],
+       "right": 1,
+       "hint": {"tr": "Karşındakine emir: başta elif, son harf susar.", "en": "A command to the one before you: an alif in front, and the last letter is silent."},
+       "tell": {"tr": "اِحْمِلْ «taşı» demek: başında elif var, son harf susar; karşındakine emir.", "en": "اِحْمِلْ means «carry!»: an alif in front, a silent end; a command to the one before you."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "ضَرَبَ «vurdu» demek. مَضْرُوبٌ ne demek?", "en": "ضَرَبَ means «he struck». What does مَضْرُوبٌ mean?"},
+       "base": [{"root": "ض ر ب", "bab": 2, "cell": "mazi", "s": "ضَرَبَ"}],
+       "ar": [{"root": "ض ر ب", "bab": 2, "cell": "maful", "end": "un", "s": "مَضْرُوبٌ"}],
+       "opts": [{"tr": "vuran", "en": "one who strikes", "cell": "fail"}, {"tr": "vurur", "en": "he strikes", "cell": "mudari"}, {"tr": "vurulan", "en": "one who is struck", "cell": "maful"}],
+       "right": 2,
+       "hint": {"tr": "مَنْصُورٌ ile aynı kalıp: başta مَـ, ortada uzun «û».", "en": "The pattern of مَنْصُورٌ: مَـ in front, a long «ū» in the middle."},
+       "tell": {"tr": "مَضْرُوبٌ «vurulan» demek: başında مَـ, iş ona yapılır.", "en": "مَضْرُوبٌ means «one who is struck»: مَـ in front, the act is done to it."}
+      }
+     ],
+     "table": {
+      "root": "ق ط ع",
+      "bab": 3,
+      "rows": [
+       {"root": "ق ط ع", "bab": 3, "cell": "fail", "end": "un", "s": "قَاطِعٌ"},
+       {"root": "ق ط ع", "bab": 3, "cell": "maful", "end": "un", "s": "مَقْطُوعٌ"},
+       [{"p": "لَمْ"}, {"root": "ق ط ع", "bab": 3, "cell": "majzum", "s": "يَقْطَعْ"}],
+       [{"p": "لَنْ"}, {"root": "ق ط ع", "bab": 3, "cell": "mansub", "s": "يَقْطَعَ"}],
+       {"root": "ق ط ع", "bab": 3, "cell": "liya", "s": "لِيَقْطَعْ"},
+       [{"p": "لَا"}, {"root": "ق ط ع", "bab": 3, "cell": "majzum", "s": "يَقْطَعْ"}],
+       {"root": "ق ط ع", "bab": 3, "cell": "amr", "s": "اِقْطَعْ"},
+       [{"p": "لَا"}, {"root": "ق ط ع", "bab": 3, "cell": "majzum2", "s": "تَقْطَعْ"}]
+      ],
+      "stage": 1,
+      "tr": "Sekiz yeri doldur.",
+      "en": "Fill the eight places."
+     },
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "لَا تَنْصُرْ ne demek?", "en": "What does لَا تَنْصُرْ mean?"},
+       "ar": [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}],
+       "opts": [
+        {"tr": "yardım etme", "en": "do not help!", "cell": "majzum2", "p": "لَا"},
+        {"tr": "yardım etmesin", "en": "let him not help", "cell": "majzum", "p": "لَا"},
+        {"tr": "yardım etmez, yardım etmeyecek", "en": "he does not help, he will not help", "cell": "mudari", "p": "لَا"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Karşındakine yasak: başta تَـ, son harf susar.", "en": "A ban to the one before you: تَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا تَنْصُرْ «yardım etme» demek: başında تَـ var, son harf susar; karşındakine yasak.", "en": "لَا تَنْصُرْ means «do not help!»: تَـ in front, a silent end; a ban to the one before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «henüz yardım etmedi»?", "en": "Which one is «he has not helped yet»?"},
+       "want": {"cell": "majzum", "p": "لَمَّا"},
+       "opts": [
+        [{"p": "لَمْ"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        [{"p": "لَمَّا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}],
+        [{"p": "لَنْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mansub", "s": "يَنْصُرَ"}]
+       ],
+       "right": 1,
+       "hint": {"tr": "Hâlâ bekleniyor: «henüz»; son harf susar.", "en": "It is still expected: «not yet»; the last letter is silent."},
+       "tell": {"tr": "لَمَّا يَنْصُرْ «henüz yardım etmedi» demek: لَمَّا «henüz» der, iş hâlâ beklenir.", "en": "لَمَّا يَنْصُرْ means «he has not helped yet»: لَمَّا says «not yet», it is still expected."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْأَمْثِلَةُ الْمُخْتَلِفَةُ", "tr": "Emsile-i Muhtelife: bir fiilin ayrı ayrı şekilleri. Bu on dört söz onun ilk satırlarının sırasıdır.", "en": "the varied examples: one verb in its different forms. These fourteen follow the order of its first rows."}
+     ],
+     "hook": {"tr": "Şimdiye kadar işi hep tek kişi yaptı. Yarın yolda büyük bir taş var; tek kişi yetmez.", "en": "So far one person did everything. Tomorrow a big stone lies on the road, and one is not enough."},
+     "say": {"tr": "On dört sözü نَصَرَ ile baştan sona söyle.", "en": "Say the fourteen with نَصَرَ from start to end."},
+     "find": {
+      "at": {"st": "jumal-al-tadrib", "ch": 5, "sen": "s6", "from": 0, "to": 3},
+      "want": ["nahy"],
+      "ask": {"tr": "Karşındakine bir yasak. O kelimeye dokun.", "en": "A ban to the one before you. Tap that word."},
+      "tell": {"tr": "لَا تَكْتُبْ yazma.", "en": "لَا تَكْتُبْ do not write."}
+     }
+    }
+   ]
+  },
+  {
+   "id": "sahis",
+   "tr": "Emsile sırasına göre: şahıslar",
+   "en": "In the order of the Emsile: the persons",
+   "sittings": [
+    {
+     "id": "m1",
+     "tr": "Bir kişi, iki kişi, çok kişi",
+     "en": "One, two, many",
+     "min": 4,
+     "day": 8,
+     "tale": {"st": "@tas", "ch": 1, "from": "s1", "to": "s7"},
+     "rule": {
+      "tr": "نَصَرَ tek kişi içindir. İki kişi yapınca sona uzun «â» gelir: نَصَرَا. İkiden çok kişi yapınca uzun «û»: نَصَرُوا; bunun sonundaki elif okunmaz.",
+      "en": "نَصَرَ is for one. When two do it, a long «ā» comes at the end: نَصَرَا. When more than two do it, a long «ū»: نَصَرُوا; its last alif is not read.",
+      "ar": [
+       {"p": "هُوَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m0", "s": "نَصَرَ"},
+       {"p": "هُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m1", "s": "نَصَرَا"},
+       {"p": "هُمْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m2", "s": "نَصَرُوا"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "m0", "s": "جَلَسَ"}, {"root": "ج ل س", "bab": 2, "cell": "m1", "s": "جَلَسَا"}, {"root": "ج ل س", "bab": 2, "cell": "m2", "s": "جَلَسُوا"}],
+       "cover": true,
+       "tr": "جَلَسَ oturdu. Üç kere oku. Sonra kapat ve söyle.",
+       "en": "جَلَسَ he sat. Read it three times. Then cover and say it."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m0", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m1", "s": "فَتَحَا"}, {"root": "ف ت ح", "bab": 3, "cell": "m2", "s": "فَتَحُوا"}],
+       "gap": 2,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Taş yerinden çıktı, bütün arkadaşlar oturdu. Boş yere hangisi gelir?", "en": "The stone left its place, and all the friends sat down. Which one goes in the gap?"},
+       "base": [{"root": "ج ل س", "bab": 2, "cell": "mazi", "s": "جَلَسَ"}],
+       "ar": [{"st": "@tas", "ch": 1, "sen": "s6", "from": 0, "to": 5}],
+       "gap": 4,
+       "want": {"cell": "m2"},
+       "opts": [{"root": "ج ل س", "bab": 2, "cell": "m0", "s": "جَلَسَ"}, {"root": "ج ل س", "bab": 2, "cell": "m1", "s": "جَلَسَا"}, {"root": "ج ل س", "bab": 2, "cell": "m2", "s": "جَلَسُوا"}],
+       "right": 2,
+       "hint": {"tr": "İkiden çok erkek: sonda uzun «û» sesini ara.", "en": "More than two men: look for the long «ū» at the end."},
+       "tell": {"tr": "جَلَسُوا «onlar (erkekler) oturdular» demek: sonda uzun «û» var; ikiden çok erkek.", "en": "جَلَسُوا means «they (men) sat»: a long «ū» at the end; more than two men."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصَرَا ne demek?", "en": "What does نَصَرَا mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m1", "s": "نَصَرَا"}],
+       "opts": [
+        {"tr": "o ikisi (erkek) yardım etti", "en": "the two of them (men) helped", "cell": "m1"},
+        {"tr": "o (erkek) yardım etti", "en": "he helped", "cell": "m0"},
+        {"tr": "onlar (erkekler) yardım ettiler", "en": "they (men) helped", "cell": "m2"}
+       ],
+       "right": 0,
+       "hint": {"tr": "İki kişi: sonda uzun «â» sesini ara.", "en": "Two people: look for the long «ā» at the end."},
+       "tell": {"tr": "نَصَرَا «o ikisi (erkek) yardım etti» demek: sonda uzun «â» var; iki kişi.", "en": "نَصَرَا means «the two of them (men) helped»: a long «ā» at the end; two people."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "فَتَحُوا derken işi yapan kim?", "en": "In فَتَحُوا, who does the action?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m2", "s": "فَتَحُوا"}],
+       "opts": [{"tr": "o (erkek)", "en": "he", "cell": "m0"}, {"tr": "onlar (erkekler)", "en": "they (men)", "cell": "m2"}, {"tr": "o ikisi (erkek)", "en": "the two of them (men)", "cell": "m1"}],
+       "right": 1,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "فَتَحُوا «onlar (erkekler) açtılar» demek: sonda uzun «û» var; ikiden çok erkek.", "en": "فَتَحُوا means «they (men) opened»: a long «ū» at the end; more than two men."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [{"root": "ف ت ح", "bab": 3, "cell": "m0", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m1", "s": "فَتَحَا"}, {"root": "ف ت ح", "bab": 3, "cell": "m2", "s": "فَتَحُوا"}],
+       "hint": {"tr": "Önce tek, sonra iki, sonra çok.", "en": "First one, then two, then many."},
+       "tell": {"tr": "Sıra: هُوَ، هُمَا، هُمْ.", "en": "The order: هُوَ، هُمَا، هُمْ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «o ikisi (erkek) yazdı»?", "en": "كَتَبَ means «he wrote». Which one is «the two of them (men) wrote»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "m1"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "m0", "s": "كَتَبَ"}, {"root": "ك ت ب", "bab": 1, "cell": "m2", "s": "كَتَبُوا"}, {"root": "ك ت ب", "bab": 1, "cell": "m1", "s": "كَتَبَا"}],
+       "right": 2,
+       "hint": {"tr": "İki kişi: sonda uzun «â» sesini ara.", "en": "Two people: look for the long «ā» at the end."},
+       "tell": {"tr": "كَتَبَا «o ikisi (erkek) yazdı» demek: sonda uzun «â» var; iki kişi.", "en": "كَتَبَا means «the two of them (men) wrote»: a long «ā» at the end; two people."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "شَرِبَ «içti» demek. شَرِبُوا ne demek?", "en": "شَرِبَ means «he drank». What does شَرِبُوا mean?"},
+       "base": [{"root": "ش ر ب", "bab": 4, "cell": "mazi", "s": "شَرِبَ"}],
+       "ar": [{"root": "ش ر ب", "bab": 4, "cell": "m2", "s": "شَرِبُوا"}],
+       "opts": [
+        {"tr": "onlar (erkekler) içtiler", "en": "they (men) drank", "cell": "m2"},
+        {"tr": "o (erkek) içti", "en": "he drank", "cell": "m0"},
+        {"tr": "o ikisi (erkek) içti", "en": "the two of them (men) drank", "cell": "m1"}
+       ],
+       "right": 0,
+       "hint": {"tr": "İkiden çok erkek: sonda uzun «û» sesini ara.", "en": "More than two men: look for the long «ū» at the end."},
+       "tell": {"tr": "شَرِبُوا «onlar (erkekler) içtiler» demek: sonda uzun «û» var; ikiden çok erkek.", "en": "شَرِبُوا means «they (men) drank»: a long «ū» at the end; more than two men."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "اِفْتَحْ ne demek?", "en": "What does اِفْتَحْ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "amr", "s": "اِفْتَحْ"}],
+       "opts": [{"tr": "açtı", "en": "he opened", "cell": "mazi"}, {"tr": "aç", "en": "open!", "cell": "amr"}, {"tr": "açsın", "en": "let him open", "cell": "liya"}],
+       "right": 1,
+       "hint": {"tr": "Karşındakine emir: başta elif, son harf susar.", "en": "A command to the one before you: an alif in front, and the last letter is silent."},
+       "tell": {"tr": "اِفْتَحْ «aç» demek: başında elif var, son harf susar; karşındakine emir.", "en": "اِفْتَحْ means «open!»: an alif in front, a silent end; a command to the one before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım etmesin»?", "en": "Which one is «let him not help»?"},
+       "want": {"cell": "majzum", "p": "لَا"},
+       "opts": [
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}],
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "mudari", "s": "يَنْصُرُ"}],
+        [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum", "s": "يَنْصُرْ"}]
+       ],
+       "right": 2,
+       "hint": {"tr": "Orada olmayan biri için yasak: başta يَـ, son harf susar.", "en": "A ban for someone who is not here: يَـ in front, and the last letter is silent."},
+       "tell": {"tr": "لَا يَنْصُرْ «yardım etmesin» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "لَا يَنْصُرْ means «let him not help»: يَـ in front, a silent end; a ban for someone not here."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْغَائِبُ", "tr": "gâib: orada olmayan; «o» ve «onlar»", "en": "the absent: he and they (al-ghāʾib)"},
+      {"ar": "الْمُثَنَّى", "tr": "tesniye: iki kişi", "en": "the dual: two (al-muthannā)"},
+      {"ar": "الْجَمْعُ", "tr": "cemi: ikiden çok", "en": "the plural: more than two (al-jamʿ)"}
+     ],
+     "hook": {"tr": "Yarın bir kız kuzusunu arar. Fiilin sonu yine değişir.", "en": "Tomorrow a girl looks for her lamb. The end of the verb changes again."},
+     "say": {"tr": "هُوَ نَصَرَ، هُمَا نَصَرَا، هُمْ نَصَرُوا.", "en": "هُوَ نَصَرَ، هُمَا نَصَرَا، هُمْ نَصَرُوا."},
+     "find": {
+      "at": {"st": "kalila-09-al-qurud-wa-al-nur", "ch": 1, "sen": "s7", "from": 0, "to": 5},
+      "want": ["m1", "m2"],
+      "ask": {"tr": "Bunu maymunlar yaptı; ikiden çoklar. Kelimeye dokun.", "en": "The monkeys did it; they are more than two. Tap the word."},
+      "tell": {"tr": "سَمِعُوا işittiler, نَفَخُوا üflediler: sonda uzun «û».", "en": "سَمِعُوا they heard, نَفَخُوا they blew: a long «ū» at the end."},
+      "gl": {"ثَانِيَةً": {"tr": "ikinci", "en": "second"}}
+     }
+    },
+    {
+     "id": "m2",
+     "tr": "O kadın, iki kadın, kadınlar",
+     "en": "She, two women, many women",
+     "min": 4,
+     "day": 8,
+     "tale": {"st": "@tas", "ch": 2, "from": "s1", "to": "s6"},
+     "rule": {
+      "tr": "İşi kadın yapınca sona sükûnlu تْ gelir: نَصَرَتْ. İki kadın: نَصَرَتَا. İkiden çok kadın: نَصَرْنَ; burada ر harfi susar.",
+      "en": "When a woman does it, a silent تْ comes at the end: نَصَرَتْ. Two women: نَصَرَتَا. More than two: نَصَرْنَ; here the letter ر is silent.",
+      "ar": [
+       {"p": "هِيَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m3", "s": "نَصَرَتْ"},
+       {"p": "هُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m4", "s": "نَصَرَتَا"},
+       {"p": "هُنَّ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m5", "s": "نَصَرْنَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "س م ع", "bab": 4, "cell": "m3", "s": "سَمِعَتْ"}, {"root": "س م ع", "bab": 4, "cell": "m4", "s": "سَمِعَتَا"}, {"root": "س م ع", "bab": 4, "cell": "m5", "s": "سَمِعْنَ"}],
+       "cover": true,
+       "tr": "سَمِعَ işitti. Üç kere oku. Sonra kapat ve söyle.",
+       "en": "سَمِعَ he heard. Read it three times. Then cover and say it."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m3", "s": "فَتَحَتْ"}, {"root": "ف ت ح", "bab": 3, "cell": "m4", "s": "فَتَحَتَا"}, {"root": "ف ت ح", "bab": 3, "cell": "m5", "s": "فَتَحْنَ"}],
+       "gap": 2,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Kızlar eve döndü ve küçük bir ses işittiler. Boş yere hangisi gelir?", "en": "The girls went back home and heard a small sound. Which one goes in the gap?"},
+       "base": [{"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"}],
+       "ar": [{"st": "@tas", "ch": 2, "sen": "s4", "from": 0, "to": 5}],
+       "gap": 3,
+       "want": {"cell": "m5"},
+       "opts": [{"root": "س م ع", "bab": 4, "cell": "m5", "s": "سَمِعْنَ"}, {"root": "س م ع", "bab": 4, "cell": "m2", "s": "سَمِعُوا"}, {"root": "س م ع", "bab": 4, "cell": "m3", "s": "سَمِعَتْ"}],
+       "right": 0,
+       "hint": {"tr": "İkiden çok kadın: sonda ـنَ olur, önündeki harf susar.", "en": "More than two women: ـنَ at the end, and the letter before it is silent."},
+       "tell": {"tr": "سَمِعْنَ «onlar (kadınlar) işittiler» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.", "en": "سَمِعْنَ means «they (women) heard»: ـنَ at the end and a silent letter before it; more than two women."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصَرَتْ ne demek?", "en": "What does نَصَرَتْ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m3", "s": "نَصَرَتْ"}],
+       "opts": [
+        {"tr": "o (erkek) yardım etti", "en": "he helped", "cell": "m0"},
+        {"tr": "o (kadın) yardım etti", "en": "she helped", "cell": "m3"},
+        {"tr": "onlar (kadınlar) yardım ettiler", "en": "they (women) helped", "cell": "m5"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Tek kadın: sonda sükûnlu bir تْ olur.", "en": "One woman: a silent تْ stands at the end."},
+       "tell": {"tr": "نَصَرَتْ «o (kadın) yardım etti» demek: sonda sükûnlu تْ var; tek kadın.", "en": "نَصَرَتْ means «she helped»: a silent تْ at the end; one woman."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "فَتَحَتَا derken işi yapan kim?", "en": "In فَتَحَتَا, who does the action?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m4", "s": "فَتَحَتَا"}],
+       "opts": [{"tr": "o (kadın)", "en": "she", "cell": "m3"}, {"tr": "onlar (kadınlar)", "en": "they (women)", "cell": "m5"}, {"tr": "o ikisi (kadın)", "en": "the two of them (women)", "cell": "m4"}],
+       "right": 2,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "فَتَحَتَا «o ikisi (kadın) açtı» demek: sonda ـتَا var; iki kadın.", "en": "فَتَحَتَا means «the two of them (women) opened»: ـتَا at the end; two women."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «onlar (kadınlar) açtılar»?", "en": "Which one is «they (women) opened»?"},
+       "want": {"cell": "m5"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m5", "s": "فَتَحْنَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m2", "s": "فَتَحُوا"}, {"root": "ف ت ح", "bab": 3, "cell": "m3", "s": "فَتَحَتْ"}],
+       "right": 0,
+       "hint": {"tr": "İkiden çok kadın: sonda ـنَ olur, önündeki harf susar.", "en": "More than two women: ـنَ at the end, and the letter before it is silent."},
+       "tell": {"tr": "فَتَحْنَ «onlar (kadınlar) açtılar» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.", "en": "فَتَحْنَ means «they (women) opened»: ـنَ at the end and a silent letter before it; more than two women."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "m1", "s": "نَصَرَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m2", "s": "نَصَرُوا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m3", "s": "نَصَرَتْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m4", "s": "نَصَرَتَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m5", "s": "نَصَرْنَ"}
+       ],
+       "hint": {"tr": "Önce erkekler, sonra kadınlar; hep tek, iki, çok.", "en": "First the men, then the women; always one, two, many."},
+       "tell": {"tr": "Sıra: هُمَا، هُمْ، هِيَ، هُمَا، هُنَّ.", "en": "The order: هُمَا، هُمْ، هِيَ، هُمَا، هُنَّ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "شَرِبَ «içti» demek. Hangisi «o ikisi (kadın) içti»?", "en": "شَرِبَ means «he drank». Which one is «the two of them (women) drank»?"},
+       "base": [{"root": "ش ر ب", "bab": 4, "cell": "mazi", "s": "شَرِبَ"}],
+       "want": {"cell": "m4"},
+       "opts": [{"root": "ش ر ب", "bab": 4, "cell": "m1", "s": "شَرِبَا"}, {"root": "ش ر ب", "bab": 4, "cell": "m4", "s": "شَرِبَتَا"}, {"root": "ش ر ب", "bab": 4, "cell": "m5", "s": "شَرِبْنَ"}],
+       "right": 1,
+       "hint": {"tr": "İki kadın: önce ت, sonra uzun «â».", "en": "Two women: first ت, then a long «ā»."},
+       "tell": {"tr": "شَرِبَتَا «o ikisi (kadın) içti» demek: sonda ـتَا var; iki kadın.", "en": "شَرِبَتَا means «the two of them (women) drank»: ـتَا at the end; two women."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "جَلَسُوا ne demek?", "en": "What does جَلَسُوا mean?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "m2", "s": "جَلَسُوا"}],
+       "opts": [
+        {"tr": "o (erkek) oturdu", "en": "he sat", "cell": "m0"},
+        {"tr": "o ikisi (erkek) oturdu", "en": "the two of them (men) sat", "cell": "m1"},
+        {"tr": "onlar (erkekler) oturdular", "en": "they (men) sat", "cell": "m2"}
+       ],
+       "right": 2,
+       "hint": {"tr": "İkiden çok erkek: sonda uzun «û» sesini ara.", "en": "More than two men: look for the long «ū» at the end."},
+       "tell": {"tr": "جَلَسُوا «onlar (erkekler) oturdular» demek: sonda uzun «û» var; ikiden çok erkek.", "en": "جَلَسُوا means «they (men) sat»: a long «ū» at the end; more than two men."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «yardım et»?", "en": "Which one is «help!»?"},
+       "want": {"cell": "amr"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"}, {"root": "ن ص ر", "bab": 1, "cell": "liya", "s": "لِيَنْصُرْ"}, {"root": "ن ص ر", "bab": 1, "cell": "mazi", "s": "نَصَرَ"}],
+       "right": 0,
+       "hint": {"tr": "Karşındakine emir: başta elif, son harf susar.", "en": "A command to the one before you: an alif in front, and the last letter is silent."},
+       "tell": {"tr": "اُنْصُرْ «yardım et» demek: başında elif var, son harf susar; karşındakine emir.", "en": "اُنْصُرْ means «help!»: an alif in front, a silent end; a command to the one before you."}
+      }
+     ],
+     "terms": [{"ar": "الْمُذَكَّرُ", "tr": "müzekker: erkek", "en": "masculine (al-mudhakkar)"}, {"ar": "الْمُؤَنَّثُ", "tr": "müennes: kadın", "en": "feminine (al-muʾannath)"}],
+     "hook": {"tr": "Yarın dede çocuklara tek tek sorar: «İttin mi?»", "en": "Tomorrow the grandfather asks the children one by one: «Did you push?»"},
+     "say": {"tr": "هِيَ نَصَرَتْ، هُمَا نَصَرَتَا، هُنَّ نَصَرْنَ.", "en": "هِيَ نَصَرَتْ، هُمَا نَصَرَتَا، هُنَّ نَصَرْنَ."},
+     "find": {
+      "at": {"st": "sahl-al-qird-wa-al-adas", "ch": 1, "sen": "s6", "from": 0, "to": 3},
+      "want": ["m3"],
+      "ask": {"tr": "Sonunda sükûnlu تْ olan kelimeye dokun.", "en": "Tap the word with a silent تْ at the end."},
+      "tell": {"tr": "سَقَطَتْ düştü. حَبَّةٌ (tane) müennestir; Arapçada eşyalar da müzekker ya da müennes olur.", "en": "سَقَطَتْ fell. حَبَّةٌ (a grain) is feminine; in Arabic things are masculine or feminine too."},
+      "gl": {"يَدِهِ": {"tr": "onun eli", "en": "his hand"}}
+     }
+    },
+    {
+     "id": "m3",
+     "tr": "Sen, ikiniz, siz",
+     "en": "You, you two, you all",
+     "min": 4,
+     "day": 9,
+     "tale": {"st": "@tas", "ch": 3, "from": "s1", "to": "s3"},
+     "rule": {
+      "tr": "Karşındaki erkeğe söylerken sona ـتَ gelir: نَصَرْتَ yardım ettin. İki kişiye: نَصَرْتُمَا. Erkeklere: نَصَرْتُمْ. Üçünde de ر harfi susar.",
+      "en": "To a man before you, ـتَ comes at the end: نَصَرْتَ you helped. To two people: نَصَرْتُمَا. To men: نَصَرْتُمْ. In all three the letter ر is silent.",
+      "ar": [
+       {"p": "أَنْتَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m6", "s": "نَصَرْتَ"},
+       {"p": "أَنْتُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m7", "s": "نَصَرْتُمَا"},
+       {"p": "أَنْتُمْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m8", "s": "نَصَرْتُمْ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m7", "s": "فَتَحْتُمَا"}, {"root": "ف ت ح", "bab": 3, "cell": "m8", "s": "فَتَحْتُمْ"}],
+       "cover": true,
+       "tr": "فَتَحَ ile üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times with فَتَحَ. Then cover and say it."
+      },
+      {
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "m6", "s": "جَلَسْتَ"}, {"root": "ج ل س", "bab": 2, "cell": "m7", "s": "جَلَسْتُمَا"}, {"root": "ج ل س", "bab": 2, "cell": "m8", "s": "جَلَسْتُمْ"}],
+       "gap": 2,
+       "tr": "Şimdi جَلَسَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with جَلَسَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Dede tek bir çocuğa soruyor: «Taşı ittin mi?» Boş yere hangisi gelir?", "en": "The grandfather asks one boy: «Did you push the stone?» Which one goes in the gap?"},
+       "base": [{"root": "د ف ع", "bab": 3, "cell": "mazi", "s": "دَفَعَ"}],
+       "ar": [{"st": "@tas", "ch": 3, "sen": "s1", "from": 0, "to": 5}],
+       "gap": 4,
+       "want": {"cell": "m6"},
+       "opts": [{"root": "د ف ع", "bab": 3, "cell": "m7", "s": "دَفَعْتُمَا"}, {"root": "د ف ع", "bab": 3, "cell": "m6", "s": "دَفَعْتَ"}, {"root": "د ف ع", "bab": 3, "cell": "m8", "s": "دَفَعْتُمْ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
+       "tell": {"tr": "دَفَعْتَ «sen (erkek) ittin» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "دَفَعْتَ means «you (a man) pushed»: ـتَ with a fatha at the end; a man before you."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصَرْتُمَا ne demek?", "en": "What does نَصَرْتُمَا mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m7", "s": "نَصَرْتُمَا"}],
+       "opts": [
+        {"tr": "o ikisi (erkek) yardım etti", "en": "the two of them (men) helped", "cell": "m1"},
+        {"tr": "siz (erkekler) yardım ettiniz", "en": "you all (men) helped", "cell": "m8"},
+        {"tr": "ikiniz yardım ettiniz", "en": "the two of you helped", "cell": "m7"}
+       ],
+       "right": 2,
+       "hint": {"tr": "Karşındaki iki kişi: sonda ـتُمَا olur.", "en": "Two people before you: ـتُمَا at the end."},
+       "tell": {"tr": "نَصَرْتُمَا «ikiniz yardım ettiniz» demek: sonda ـتُمَا var; karşındaki iki kişi.", "en": "نَصَرْتُمَا means «the two of you helped»: ـتُمَا at the end; two people before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «sen (erkek) açtın»?", "en": "Which one is «you (a man) opened»?"},
+       "want": {"cell": "m6"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m0", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m3", "s": "فَتَحَتْ"}],
+       "right": 0,
+       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
+       "tell": {"tr": "فَتَحْتَ «sen (erkek) açtın» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "فَتَحْتَ means «you (a man) opened»: ـتَ with a fatha at the end; a man before you."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "جَلَسْتُمْ derken işi yapan kim?", "en": "In جَلَسْتُمْ, who does the action?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "m8", "s": "جَلَسْتُمْ"}],
+       "opts": [{"tr": "onlar (erkekler)", "en": "they (men)", "cell": "m2"}, {"tr": "siz (erkekler)", "en": "you all (men)", "cell": "m8"}, {"tr": "ikiniz", "en": "the two of you", "cell": "m7"}],
+       "right": 1,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "جَلَسْتُمْ «siz (erkekler) oturdunuz» demek: sonda ـتُمْ var; karşındaki erkekler.", "en": "جَلَسْتُمْ means «you all (men) sat»: ـتُمْ at the end; the men before you."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "m0", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m3", "s": "نَصَرَتْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m6", "s": "نَصَرْتَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m7", "s": "نَصَرْتُمَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m8", "s": "نَصَرْتُمْ"}
+       ],
+       "hint": {"tr": "Önce orada olmayanlar, sonra karşındakiler.", "en": "First those who are not here, then those before you."},
+       "tell": {"tr": "Sıra: هُوَ، هِيَ، أَنْتَ، أَنْتُمَا، أَنْتُمْ.", "en": "The order: هُوَ، هِيَ، أَنْتَ، أَنْتُمَا، أَنْتُمْ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «siz (erkekler) yazdınız»?", "en": "كَتَبَ means «he wrote». Which one is «you all (men) wrote»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "m8"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "m2", "s": "كَتَبُوا"}, {"root": "ك ت ب", "bab": 1, "cell": "m7", "s": "كَتَبْتُمَا"}, {"root": "ك ت ب", "bab": 1, "cell": "m8", "s": "كَتَبْتُمْ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki erkekler: sonda ـتُمْ olur.", "en": "The men before you: ـتُمْ at the end."},
+       "tell": {"tr": "كَتَبْتُمْ «siz (erkekler) yazdınız» demek: sonda ـتُمْ var; karşındaki erkekler.", "en": "كَتَبْتُمْ means «you all (men) wrote»: ـتُمْ at the end; the men before you."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "فَتَحْنَ ne demek?", "en": "What does فَتَحْنَ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m5", "s": "فَتَحْنَ"}],
+       "opts": [
+        {"tr": "onlar (kadınlar) açtılar", "en": "they (women) opened", "cell": "m5"},
+        {"tr": "onlar (erkekler) açtılar", "en": "they (men) opened", "cell": "m2"},
+        {"tr": "o (kadın) açtı", "en": "she opened", "cell": "m3"}
+       ],
+       "right": 0,
+       "hint": {"tr": "İkiden çok kadın: sonda ـنَ olur, önündeki harf susar.", "en": "More than two women: ـنَ at the end, and the letter before it is silent."},
+       "tell": {"tr": "فَتَحْنَ «onlar (kadınlar) açtılar» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.", "en": "فَتَحْنَ means «they (women) opened»: ـنَ at the end and a silent letter before it; more than two women."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «o ikisi (kadın) işitti»?", "en": "Which one is «the two of them (women) heard»?"},
+       "want": {"cell": "m4"},
+       "opts": [{"root": "س م ع", "bab": 4, "cell": "m3", "s": "سَمِعَتْ"}, {"root": "س م ع", "bab": 4, "cell": "m4", "s": "سَمِعَتَا"}, {"root": "س م ع", "bab": 4, "cell": "m5", "s": "سَمِعْنَ"}],
+       "right": 1,
+       "hint": {"tr": "İki kadın: önce ت, sonra uzun «â».", "en": "Two women: first ت, then a long «ā»."},
+       "tell": {"tr": "سَمِعَتَا «o ikisi (kadın) işitti» demek: sonda ـتَا var; iki kadın.", "en": "سَمِعَتَا means «the two of them (women) heard»: ـتَا at the end; two women."}
+      }
+     ],
+     "terms": [{"ar": "الْمُخَاطَبُ", "tr": "muhâtab: karşındaki; «sen» ve «siz»", "en": "the one spoken to: you (al-mukhāṭab)"}],
+     "hook": {"tr": "Yarın dede kıza döner. Bir hareke her şeyi değiştirir.", "en": "Tomorrow the grandfather turns to the girl. One vowel changes everything."},
+     "say": {"tr": "أَنْتَ نَصَرْتَ، أَنْتُمَا نَصَرْتُمَا، أَنْتُمْ نَصَرْتُمْ.", "en": "أَنْتَ نَصَرْتَ، أَنْتُمَا نَصَرْتُمَا، أَنْتُمْ نَصَرْتُمْ."},
+     "find": {
+      "at": {"st": "jumal-al-tadrib", "ch": 5, "sen": "s4", "from": 0, "to": 3},
+      "want": ["m6"],
+      "ask": {"tr": "Birine «sen» diye soruluyor. O kelimeye dokun.", "en": "Someone is asked «did you». Tap that word."},
+      "tell": {"tr": "سَمِعْتَ işittin: sondaki ت üstünlü.", "en": "سَمِعْتَ you heard: the ت at the end has a fatha."}
+     }
+    },
+    {
+     "id": "m4",
+     "tr": "Kadına ve kadınlara söylerken",
+     "en": "Speaking to a woman, to women",
+     "min": 4,
+     "day": 9,
+     "tale": {"st": "@tas", "ch": 4, "from": "s1", "to": "s4"},
+     "rule": {
+      "tr": "Karşındaki kadına söylerken sondaki ت esre alır: نَصَرْتِ. İki kadına yine نَصَرْتُمَا denir. Kadınlara: نَصَرْتُنَّ.",
+      "en": "To a woman before you, the ت at the end takes a kasra: نَصَرْتِ. To two women you say نَصَرْتُمَا again. To women: نَصَرْتُنَّ.",
+      "ar": [
+       {"p": "أَنْتِ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m9", "s": "نَصَرْتِ"},
+       {"p": "أَنْتُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m7", "s": "نَصَرْتُمَا"},
+       {"p": "أَنْتُنَّ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "m11", "s": "نَصَرْتُنَّ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "س م ع", "bab": 4, "cell": "m9", "s": "سَمِعْتِ"}, {"root": "س م ع", "bab": 4, "cell": "m7", "s": "سَمِعْتُمَا"}, {"root": "س م ع", "bab": 4, "cell": "m11", "s": "سَمِعْتُنَّ"}],
+       "cover": true,
+       "tr": "سَمِعَ ile üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times with سَمِعَ. Then cover and say it."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}, {"root": "ف ت ح", "bab": 3, "cell": "m7", "s": "فَتَحْتُمَا"}, {"root": "ف ت ح", "bab": 3, "cell": "m11", "s": "فَتَحْتُنَّ"}],
+       "gap": 2,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Dede tek bir kıza soruyor: «Kuzunun sesini işittin mi?» Boş yere hangisi gelir?", "en": "The grandfather asks one girl: «Did you hear the lamb’s voice?» Which one goes in the gap?"},
+       "base": [{"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"}],
+       "ar": [{"st": "@tas", "ch": 4, "sen": "s1", "from": 0, "to": 5}],
+       "gap": 3,
+       "want": {"cell": "m9"},
+       "opts": [{"root": "س م ع", "bab": 4, "cell": "m6", "s": "سَمِعْتَ"}, {"root": "س م ع", "bab": 4, "cell": "m11", "s": "سَمِعْتُنَّ"}, {"root": "س م ع", "bab": 4, "cell": "m9", "s": "سَمِعْتِ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
+       "tell": {"tr": "سَمِعْتِ «sen (kadın) işittin» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "سَمِعْتِ means «you (a woman) heard»: ـتِ with a kasra at the end; a woman before you."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "Bir kadına «yardım ettin» diyorsun. Son harfin harekesi ne?", "en": "You say «you helped» to a woman. Which vowel has the last letter?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m9", "s": "نَصَرْتِ"}],
+       "opts": [{"tr": "üstün", "en": "fatha", "mark": "a"}, {"tr": "esre", "en": "kasra", "mark": "i"}, {"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}],
+       "right": 1,
+       "hint": {"tr": "Erkeğe üstün, kadına …", "en": "A fatha for a man; for a woman …"},
+       "tell": {"tr": "نَصَرْتِ «sen (kadın) yardım ettin» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "نَصَرْتِ means «you (a woman) helped»: ـتِ with a kasra at the end; a woman before you."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "فَتَحْتُنَّ derken işi yapan kim?", "en": "In فَتَحْتُنَّ, who does the action?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m11", "s": "فَتَحْتُنَّ"}],
+       "opts": [{"tr": "siz (kadınlar)", "en": "you all (women)", "cell": "m11"}, {"tr": "onlar (kadınlar)", "en": "they (women)", "cell": "m5"}, {"tr": "siz (erkekler)", "en": "you all (men)", "cell": "m8"}],
+       "right": 0,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "فَتَحْتُنَّ «siz (kadınlar) açtınız» demek: sonda ـتُنَّ var; karşındaki kadınlar.", "en": "فَتَحْتُنَّ means «you all (women) opened»: ـتُنَّ at the end; the women before you."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "سَمِعْتُنَّ ne demek?", "en": "What does سَمِعْتُنَّ mean?"},
+       "ar": [{"root": "س م ع", "bab": 4, "cell": "m11", "s": "سَمِعْتُنَّ"}],
+       "opts": [
+        {"tr": "siz (erkekler) işittiniz", "en": "you all (men) heard", "cell": "m8"},
+        {"tr": "siz (kadınlar) işittiniz", "en": "you all (women) heard", "cell": "m11"},
+        {"tr": "onlar (kadınlar) işittiler", "en": "they (women) heard", "cell": "m5"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Karşındaki kadınlar: sonda ـتُنَّ olur.", "en": "The women before you: ـتُنَّ at the end."},
+       "tell": {"tr": "سَمِعْتُنَّ «siz (kadınlar) işittiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.", "en": "سَمِعْتُنَّ means «you all (women) heard»: ـتُنَّ at the end; the women before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «sen (kadın) açtın»?", "en": "Which one is «you (a woman) opened»?"},
+       "want": {"cell": "m9"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m3", "s": "فَتَحَتْ"}, {"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
+       "tell": {"tr": "فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "فَتَحْتِ means «you (a woman) opened»: ـتِ with a kasra at the end; a woman before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "شَرِبَ «içti» demek. Hangisi «siz (kadınlar) içtiniz»?", "en": "شَرِبَ means «he drank». Which one is «you all (women) drank»?"},
+       "base": [{"root": "ش ر ب", "bab": 4, "cell": "mazi", "s": "شَرِبَ"}],
+       "want": {"cell": "m11"},
+       "opts": [{"root": "ش ر ب", "bab": 4, "cell": "m11", "s": "شَرِبْتُنَّ"}, {"root": "ش ر ب", "bab": 4, "cell": "m8", "s": "شَرِبْتُمْ"}, {"root": "ش ر ب", "bab": 4, "cell": "m5", "s": "شَرِبْنَ"}],
+       "right": 0,
+       "hint": {"tr": "Karşındaki kadınlar: sonda ـتُنَّ olur.", "en": "The women before you: ـتُنَّ at the end."},
+       "tell": {"tr": "شَرِبْتُنَّ «siz (kadınlar) içtiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.", "en": "شَرِبْتُنَّ means «you all (women) drank»: ـتُنَّ at the end; the women before you."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصَرْتُمْ ne demek?", "en": "What does نَصَرْتُمْ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m8", "s": "نَصَرْتُمْ"}],
+       "opts": [
+        {"tr": "onlar (erkekler) yardım ettiler", "en": "they (men) helped", "cell": "m2"},
+        {"tr": "siz (erkekler) yardım ettiniz", "en": "you all (men) helped", "cell": "m8"},
+        {"tr": "ikiniz yardım ettiniz", "en": "the two of you helped", "cell": "m7"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Karşındaki erkekler: sonda ـتُمْ olur.", "en": "The men before you: ـتُمْ at the end."},
+       "tell": {"tr": "نَصَرْتُمْ «siz (erkekler) yardım ettiniz» demek: sonda ـتُمْ var; karşındaki erkekler.", "en": "نَصَرْتُمْ means «you all (men) helped»: ـتُمْ at the end; the men before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «sen (erkek) oturdun»?", "en": "Which one is «you (a man) sat»?"},
+       "want": {"cell": "m6"},
+       "opts": [{"root": "ج ل س", "bab": 2, "cell": "m0", "s": "جَلَسَ"}, {"root": "ج ل س", "bab": 2, "cell": "m7", "s": "جَلَسْتُمَا"}, {"root": "ج ل س", "bab": 2, "cell": "m6", "s": "جَلَسْتَ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
+       "tell": {"tr": "جَلَسْتَ «sen (erkek) oturdun» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "جَلَسْتَ means «you (a man) sat»: ـتَ with a fatha at the end; a man before you."}
+      }
+     ],
+     "terms": [{"ar": "الْمُخَاطَبَةُ", "tr": "muhâtaba: karşındaki kadın", "en": "the woman spoken to (al-mukhāṭaba)"}],
+     "hook": {"tr": "Yarın herkes kendini anlatır: «Ben ittim, biz ittik.»", "en": "Tomorrow everyone speaks of himself: «I pushed, we pushed.»"},
+     "say": {"tr": "أَنْتِ نَصَرْتِ، أَنْتُمَا نَصَرْتُمَا، أَنْتُنَّ نَصَرْتُنَّ.", "en": "أَنْتِ نَصَرْتِ، أَنْتُمَا نَصَرْتُمَا، أَنْتُنَّ نَصَرْتُنَّ."},
+     "find": {
+      "at": {"st": "sahl-al-arnab-wa-al-dabb", "ch": 1, "sen": "s8", "from": 0, "to": 4},
+      "want": ["m9"],
+      "ask": {"tr": "Tavşana «sen» deniyor; kelime müennestir. Sonu esreli ت olan kelimeye dokun.", "en": "The hare is told «you», in the feminine. Tap the word that ends in ت with a kasra."},
+      "tell": {"tr": "أَخَذْتِ aldın: sondaki ت esreli.", "en": "أَخَذْتِ you took: the ت at the end has a kasra."},
+      "gl": {"ضَرَبْتُهُ": {"tr": "ona vurdum", "en": "I struck him"}, "حَقَّكِ": {"tr": "senin hakkın", "en": "your right"}}
+     }
+    },
+    {
+     "id": "m5",
+     "tr": "Ben, biz; sonra on dördü birden",
+     "en": "I, we; then all fourteen",
+     "min": 4,
+     "day": 9,
+     "tale": {"st": "@tas", "ch": 5, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "«Ben» derken sondaki ت ötre alır: نَصَرْتُ yardım ettim. «Biz» derken ـنَا gelir: نَصَرْنَا yardım ettik. Burada kadın erkek ayrılmaz.",
+      "en": "For «I» the last ت takes a damma: نَصَرْتُ I helped. «We» is ـنَا: نَصَرْنَا we helped. Men and women say the same.",
+      "ar": [{"p": "أَنَا"}, {"root": "ن ص ر", "bab": 1, "cell": "m12", "s": "نَصَرْتُ"}, {"p": "نَحْنُ"}, {"root": "ن ص ر", "bab": 1, "cell": "m13", "s": "نَصَرْنَا"}]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ن ص ر", "bab": 1, "cell": "m0", "s": "نَصَرَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m1", "s": "نَصَرَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m2", "s": "نَصَرُوا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m3", "s": "نَصَرَتْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m4", "s": "نَصَرَتَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m5", "s": "نَصَرْنَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m6", "s": "نَصَرْتَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m7", "s": "نَصَرْتُمَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m8", "s": "نَصَرْتُمْ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m9", "s": "نَصَرْتِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m7", "s": "نَصَرْتُمَا"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m11", "s": "نَصَرْتُنَّ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m12", "s": "نَصَرْتُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m13", "s": "نَصَرْنَا"}
+       ],
+       "cover": true,
+       "tr": "On dördü birden: altı «o» ve «onlar», altı «sen» ve «siz», sonra «ben» ve «biz». Yavaşça oku, sonra kapat ve söyle.",
+       "en": "All fourteen: he, she and they; then you; then I and we. Read, cover, say."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "m13", "s": "فَتَحْنَا"}],
+       "gap": 1,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Dede kendini anlatıyor: «Kapıyı ben açtım!» Boş yere hangisi gelir?", "en": "The grandfather speaks of himself: «I opened the door!» Which one goes in the gap?"},
+       "base": [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}],
+       "ar": [{"st": "@tas", "ch": 5, "sen": "s4", "from": 0, "to": 5}],
+       "gap": 3,
+       "want": {"cell": "m12"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m13", "s": "فَتَحْنَا"}],
+       "right": 0,
+       "hint": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
+       "tell": {"tr": "فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».", "en": "فَتَحْتُ means «I opened»: ـتُ with a damma at the end; «I»."}
+      },
+      {
+       "k": "end",
+       "ask": {"tr": "«Ben yardım ettim» diyorsun. Son harfin harekesi ne?", "en": "You say «I helped». Which vowel has the last letter?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m12", "s": "نَصَرْتُ"}],
+       "opts": [{"tr": "üstün", "en": "fatha", "mark": "a"}, {"tr": "esre", "en": "kasra", "mark": "i"}, {"tr": "ötre", "en": "damma", "mark": "u"}],
+       "right": 2,
+       "hint": {"tr": "Üstün erkeğe, esre kadına söylenirdi.", "en": "The fatha was for a man before you, the kasra for a woman."},
+       "tell": {"tr": "نَصَرْتُ «ben yardım ettim» demek: sonda ötreli ـتُ var; «ben».", "en": "نَصَرْتُ means «I helped»: ـتُ with a damma at the end; «I»."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "نَصَرْنَا derken işi yapan kim?", "en": "In نَصَرْنَا, who does the action?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m13", "s": "نَصَرْنَا"}],
+       "opts": [{"tr": "onlar (kadınlar)", "en": "they (women)", "cell": "m5"}, {"tr": "biz", "en": "we", "cell": "m13"}, {"tr": "ben", "en": "I", "cell": "m12"}],
+       "right": 1,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "نَصَرْنَا «biz yardım ettik» demek: sonda ـنَا var; «biz».", "en": "نَصَرْنَا means «we helped»: ـنَا at the end; «we»."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "m5", "s": "نَصَرْنَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m6", "s": "نَصَرْتَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m9", "s": "نَصَرْتِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m12", "s": "نَصَرْتُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "m13", "s": "نَصَرْنَا"}
+       ],
+       "hint": {"tr": "Önce orada olmayan, sonra karşındaki, en sonda kendin.", "en": "First those who are not here, then those before you, last yourself."},
+       "tell": {"tr": "Sıra: هُنَّ، أَنْتَ، أَنْتِ، أَنَا، نَحْنُ.", "en": "The order: هُنَّ، أَنْتَ، أَنْتِ، أَنَا، نَحْنُ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «biz açtık»?", "en": "Which one is «we opened»?"},
+       "want": {"cell": "m13"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m5", "s": "فَتَحْنَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "m13", "s": "فَتَحْنَا"}],
+       "right": 2,
+       "hint": {"tr": "«Biz»: sonda ـنَا olur.", "en": "«We»: ـنَا at the end."},
+       "tell": {"tr": "فَتَحْنَا «biz açtık» demek: sonda ـنَا var; «biz».", "en": "فَتَحْنَا means «we opened»: ـنَا at the end; «we»."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «ben yazdım»?", "en": "كَتَبَ means «he wrote». Which one is «I wrote»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "m12"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "m12", "s": "كَتَبْتُ"}, {"root": "ك ت ب", "bab": 1, "cell": "m6", "s": "كَتَبْتَ"}, {"root": "ك ت ب", "bab": 1, "cell": "m9", "s": "كَتَبْتِ"}],
+       "right": 0,
+       "hint": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
+       "tell": {"tr": "كَتَبْتُ «ben yazdım» demek: sonda ötreli ـتُ var; «ben».", "en": "كَتَبْتُ means «I wrote»: ـتُ with a damma at the end; «I»."}
+      }
+     ],
+     "table": {
+      "root": "ج ل س",
+      "bab": 2,
+      "rows": [
+       {"root": "ج ل س", "bab": 2, "cell": "m1", "s": "جَلَسَا"},
+       {"root": "ج ل س", "bab": 2, "cell": "m2", "s": "جَلَسُوا"},
+       {"root": "ج ل س", "bab": 2, "cell": "m3", "s": "جَلَسَتْ"},
+       {"root": "ج ل س", "bab": 2, "cell": "m5", "s": "جَلَسْنَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "m6", "s": "جَلَسْتَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "m9", "s": "جَلَسْتِ"},
+       {"root": "ج ل س", "bab": 2, "cell": "m12", "s": "جَلَسْتُ"},
+       {"root": "ج ل س", "bab": 2, "cell": "m13", "s": "جَلَسْنَا"}
+      ],
+      "stage": 1,
+      "tr": "Sekiz yeri doldur.",
+      "en": "Fill the eight places."
+     },
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "فَتَحْتِ ne demek?", "en": "What does فَتَحْتِ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}],
+       "opts": [{"tr": "sen (erkek) açtın", "en": "you (a man) opened", "cell": "m6"}, {"tr": "sen (kadın) açtın", "en": "you (a woman) opened", "cell": "m9"}, {"tr": "o (kadın) açtı", "en": "she opened", "cell": "m3"}],
+       "right": 1,
+       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
+       "tell": {"tr": "فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "فَتَحْتِ means «you (a woman) opened»: ـتِ with a kasra at the end; a woman before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «siz (kadınlar) yardım ettiniz»?", "en": "Which one is «you all (women) helped»?"},
+       "want": {"cell": "m11"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "m8", "s": "نَصَرْتُمْ"}, {"root": "ن ص ر", "bab": 1, "cell": "m5", "s": "نَصَرْنَ"}, {"root": "ن ص ر", "bab": 1, "cell": "m11", "s": "نَصَرْتُنَّ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki kadınlar: sonda ـتُنَّ olur.", "en": "The women before you: ـتُنَّ at the end."},
+       "tell": {"tr": "نَصَرْتُنَّ «siz (kadınlar) yardım ettiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.", "en": "نَصَرْتُنَّ means «you all (women) helped»: ـتُنَّ at the end; the women before you."}
+      }
+     ],
+     "terms": [
+      {"ar": "الْمُتَكَلِّمُ", "tr": "mütekellim: konuşan; «ben» ve «biz»", "en": "the one who speaks: I and we (al-mutakallim)"},
+      {"ar": "الْأَمْثِلَةُ الْمُطَّرِدَةُ", "tr": "Emsile-i Muttaride: bir şeklin bütün şahısları sırayla", "en": "the regular examples: one form through all its persons"}
+     ],
+     "hook": {"tr": "Yarın yeni bir iş: Bahçenin kapısı her sabah açık. Kim açıyor?", "en": "Tomorrow a new matter: every morning the garden door is open. Who opens it?"},
+     "say": {"tr": "On dört şahsı نَصَرَ ile baştan sona söyle. نَصَرْتُمَا iki kere geçer.", "en": "Say the fourteen persons with نَصَرَ from start to end. نَصَرْتُمَا comes twice."},
+     "find": {
+      "at": {"st": "kalila-05-al-samakat-al-thalath", "ch": 1, "sen": "s9", "from": 0, "to": 4},
+      "want": ["m12"],
+      "ask": {"tr": "Aslan kendini anlatıyor: «ben». O kelimeye dokun.", "en": "The lion speaks of himself: «I». Tap that word."},
+      "tell": {"tr": "فَهِمْتُ anladım: sondaki ت ötreli.", "en": "فَهِمْتُ I understood: the ت at the end has a damma."},
+      "gl": {"الثَّوْرُ": {"tr": "öküz", "en": "the bull"}, "صَدِيقِي": {"tr": "dostum", "en": "my friend"}}
+     }
+    },
+    {
+     "id": "z1",
+     "tr": "Şimdi olan iş: bir, iki, çok",
+     "en": "The present: one, two, many",
+     "min": 4,
+     "day": 10,
+     "tale": {"st": "@kapi", "ch": 1, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "يَنْصُرُ tek kişi içindir. İki kişi: يَنْصُرَانِ. İkiden çok: يَنْصُرُونَ. Baştaki يَـ üçünde de durur; kişi sondan anlaşılır.",
+      "en": "يَنْصُرُ is for one. Two: يَنْصُرَانِ. More than two: يَنْصُرُونَ. The يَـ in front stays in all three; the end tells how many.",
+      "ar": [
+       {"p": "هُوَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z0", "s": "يَنْصُرُ"},
+       {"p": "هُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z1", "s": "يَنْصُرَانِ"},
+       {"p": "هُمْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z2", "s": "يَنْصُرُونَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z0", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z1", "s": "يَفْتَحَانِ"}, {"root": "ف ت ح", "bab": 3, "cell": "z2", "s": "يَفْتَحُونَ"}],
+       "cover": true,
+       "tr": "فَتَحَ ile üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times with فَتَحَ. Then cover and say it."
+      },
+      {
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "z0", "s": "يَجْلِسُ"}, {"root": "ج ل س", "bab": 2, "cell": "z1", "s": "يَجْلِسَانِ"}, {"root": "ج ل س", "bab": 2, "cell": "z2", "s": "يَجْلِسُونَ"}],
+       "gap": 2,
+       "tr": "Şimdi جَلَسَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with جَلَسَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Arkadaşlar okulda yazıyor; ikiden çoklar. Boş yere hangisi gelir?", "en": "The friends write at school; they are more than two. Which one goes in the gap?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "ar": [{"st": "@kapi", "ch": 1, "sen": "s5", "from": 0, "to": 3}],
+       "gap": 1,
+       "want": {"cell": "z2"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "z2", "s": "يَكْتُبُونَ"}, {"root": "ك ت ب", "bab": 1, "cell": "z1", "s": "يَكْتُبَانِ"}, {"root": "ك ت ب", "bab": 1, "cell": "z0", "s": "يَكْتُبُ"}],
+       "right": 0,
+       "hint": {"tr": "İkiden çok erkek: başta يَـ, sonda ـُونَ.", "en": "More than two men: يَـ in front, ـُونَ at the end."},
+       "tell": {"tr": "يَكْتُبُونَ «onlar (erkekler) yazarlar» demek: başında يَـ, sonda ـُونَ var; ikiden çok erkek.", "en": "يَكْتُبُونَ means «they (men) write»: يَـ in front, ـُونَ at the end; more than two men."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "يَنْصُرَانِ ne demek?", "en": "What does يَنْصُرَانِ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "z1", "s": "يَنْصُرَانِ"}],
+       "opts": [
+        {"tr": "o (erkek) yardım eder", "en": "he helps", "cell": "z0"},
+        {"tr": "o ikisi (erkek) yardım eder", "en": "the two of them (men) help", "cell": "z1"},
+        {"tr": "onlar (erkekler) yardım ederler", "en": "they (men) help", "cell": "z2"}
+       ],
+       "right": 1,
+       "hint": {"tr": "İki erkek: başta يَـ, sonda ـَانِ.", "en": "Two men: يَـ in front, ـَانِ at the end."},
+       "tell": {"tr": "يَنْصُرَانِ «o ikisi (erkek) yardım eder» demek: başında يَـ, sonda ـَانِ var; iki erkek.", "en": "يَنْصُرَانِ means «the two of them (men) help»: يَـ in front, ـَانِ at the end; two men."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "يَفْتَحُونَ derken işi yapan kim?", "en": "In يَفْتَحُونَ, who does the action?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z2", "s": "يَفْتَحُونَ"}],
+       "opts": [{"tr": "o (erkek)", "en": "he", "cell": "z0"}, {"tr": "o ikisi (erkek)", "en": "the two of them (men)", "cell": "z1"}, {"tr": "onlar (erkekler)", "en": "they (men)", "cell": "z2"}],
+       "right": 2,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "يَفْتَحُونَ «onlar (erkekler) açarlar» demek: başında يَـ, sonda ـُونَ var; ikiden çok erkek.", "en": "يَفْتَحُونَ means «they (men) open»: يَـ in front, ـُونَ at the end; more than two men."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [{"root": "ف ت ح", "bab": 3, "cell": "z0", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z1", "s": "يَفْتَحَانِ"}, {"root": "ف ت ح", "bab": 3, "cell": "z2", "s": "يَفْتَحُونَ"}],
+       "hint": {"tr": "Önce tek, sonra iki, sonra çok.", "en": "First one, then two, then many."},
+       "tell": {"tr": "Sıra: هُوَ، هُمَا، هُمْ.", "en": "The order: هُوَ، هُمَا، هُمْ."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "يَجْلِسُونَ ne demek?", "en": "What does يَجْلِسُونَ mean?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "z2", "s": "يَجْلِسُونَ"}],
+       "opts": [
+        {"tr": "onlar (erkekler) otururlar", "en": "they (men) sit", "cell": "z2"},
+        {"tr": "onlar (erkekler) oturdular", "en": "they (men) sat", "cell": "m2"},
+        {"tr": "o ikisi (erkek) oturur", "en": "the two of them (men) sit", "cell": "z1"}
+       ],
+       "right": 0,
+       "hint": {"tr": "İkiden çok erkek: başta يَـ, sonda ـُونَ.", "en": "More than two men: يَـ in front, ـُونَ at the end."},
+       "tell": {"tr": "يَجْلِسُونَ «onlar (erkekler) otururlar» demek: başında يَـ, sonda ـُونَ var; ikiden çok erkek.", "en": "يَجْلِسُونَ means «they (men) sit»: يَـ in front, ـُونَ at the end; more than two men."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "شَرِبَ «içti» demek. Hangisi «o ikisi (erkek) içer»?", "en": "شَرِبَ means «he drank». Which one is «the two of them (men) drink»?"},
+       "base": [{"root": "ش ر ب", "bab": 4, "cell": "mazi", "s": "شَرِبَ"}],
+       "want": {"cell": "z1"},
+       "opts": [{"root": "ش ر ب", "bab": 4, "cell": "z2", "s": "يَشْرَبُونَ"}, {"root": "ش ر ب", "bab": 4, "cell": "z1", "s": "يَشْرَبَانِ"}, {"root": "ش ر ب", "bab": 4, "cell": "m1", "s": "شَرِبَا"}],
+       "right": 1,
+       "hint": {"tr": "İki erkek: başta يَـ, sonda ـَانِ.", "en": "Two men: يَـ in front, ـَانِ at the end."},
+       "tell": {"tr": "يَشْرَبَانِ «o ikisi (erkek) içer» demek: başında يَـ, sonda ـَانِ var; iki erkek.", "en": "يَشْرَبَانِ means «the two of them (men) drink»: يَـ in front, ـَانِ at the end; two men."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "نَصَرْنَا ne demek?", "en": "What does نَصَرْنَا mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m13", "s": "نَصَرْنَا"}],
+       "opts": [{"tr": "onlar (kadınlar) yardım ettiler", "en": "they (women) helped", "cell": "m5"}, {"tr": "ben yardım ettim", "en": "I helped", "cell": "m12"}, {"tr": "biz yardım ettik", "en": "we helped", "cell": "m13"}],
+       "right": 2,
+       "hint": {"tr": "«Biz»: sonda ـنَا olur.", "en": "«We»: ـنَا at the end."},
+       "tell": {"tr": "نَصَرْنَا «biz yardım ettik» demek: sonda ـنَا var; «biz».", "en": "نَصَرْنَا means «we helped»: ـنَا at the end; «we»."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «ben açtım»?", "en": "Which one is «I opened»?"},
+       "want": {"cell": "m12"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}],
+       "right": 0,
+       "hint": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
+       "tell": {"tr": "فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».", "en": "فَتَحْتُ means «I opened»: ـتُ with a damma at the end; «I»."}
+      }
+     ],
+     "terms": [{"ar": "الْمُضَارِعُ", "tr": "fiil-i muzâri: şimdi ya da sonra", "en": "the present or future (al-muḍāriʿ)"}],
+     "hook": {"tr": "Kapıyı onlar açmıyor. Yarın kızlara bakacağız; bu sefer baştaki harf de değişir.", "en": "They do not open the door. Tomorrow we look at the girls; this time the letter in front changes too."},
+     "say": {"tr": "هُوَ يَنْصُرُ، هُمَا يَنْصُرَانِ، هُمْ يَنْصُرُونَ.", "en": "هُوَ يَنْصُرُ، هُمَا يَنْصُرَانِ، هُمْ يَنْصُرُونَ."},
+     "find": {
+      "at": {"st": "salih-wa-al-naqa", "ch": 2, "sen": "s9", "from": 0, "to": 4},
+      "want": ["z2"],
+      "ask": {"tr": "İnsanlar ikiden çok. Başı يَـ, sonu ـُونَ olan bir kelimeye dokun.", "en": "The people are more than two. Tap a word with يَـ in front and ـُونَ at the end."},
+      "tell": {"tr": "يَنْظُرُونَ bakarlar, يَعْجَبُونَ şaşarlar. İkisi de olur.", "en": "يَنْظُرُونَ they look, يَعْجَبُونَ they wonder. Both are right."},
+      "gl": {"إِلَيْهَا": {"tr": "ona", "en": "at it"}}
+     }
+    },
+    {
+     "id": "z2",
+     "tr": "Baştaki harf değişir: kadınlar",
+     "en": "The letter in front changes: women",
+     "min": 4,
+     "day": 10,
+     "tale": {"st": "@kapi", "ch": 2, "from": "s1", "to": "s4"},
+     "rule": {
+      "tr": "Tek kadın için baştaki harf تَـ olur: تَنْصُرُ. İki kadın: تَنْصُرَانِ. İkiden çok kadın için baş yine يَـ olur: يَنْصُرْنَ.",
+      "en": "For one woman the letter in front is تَـ: تَنْصُرُ. Two women: تَنْصُرَانِ. For more than two women it is يَـ again: يَنْصُرْنَ.",
+      "ar": [
+       {"p": "هِيَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z3", "s": "تَنْصُرُ"},
+       {"p": "هُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z4", "s": "تَنْصُرَانِ"},
+       {"p": "هُنَّ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z5", "s": "يَنْصُرْنَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "z3", "s": "تَجْلِسُ"}, {"root": "ج ل س", "bab": 2, "cell": "z4", "s": "تَجْلِسَانِ"}, {"root": "ج ل س", "bab": 2, "cell": "z5", "s": "يَجْلِسْنَ"}],
+       "cover": true,
+       "tr": "جَلَسَ ile üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times with جَلَسَ. Then cover and say it."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z3", "s": "تَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z4", "s": "تَفْتَحَانِ"}, {"root": "ف ت ح", "bab": 3, "cell": "z5", "s": "يَفْتَحْنَ"}],
+       "gap": 2,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Kızlar suyu taşıyor; ikiden çoklar. Boş yere hangisi gelir?", "en": "The girls carry the water; they are more than two. Which one goes in the gap?"},
+       "base": [{"root": "ح م ل", "bab": 2, "cell": "mazi", "s": "حَمَلَ"}],
+       "ar": [{"st": "@kapi", "ch": 2, "sen": "s3", "from": 0, "to": 2}],
+       "gap": 1,
+       "want": {"cell": "z5"},
+       "opts": [{"root": "ح م ل", "bab": 2, "cell": "z2", "s": "يَحْمِلُونَ"}, {"root": "ح م ل", "bab": 2, "cell": "z5", "s": "يَحْمِلْنَ"}, {"root": "ح م ل", "bab": 2, "cell": "z4", "s": "تَحْمِلَانِ"}],
+       "right": 1,
+       "hint": {"tr": "İkiden çok kadın: başta yine يَـ, sonda ـْنَ.", "en": "More than two women: يَـ in front again, ـْنَ at the end."},
+       "tell": {"tr": "يَحْمِلْنَ «onlar (kadınlar) taşırlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.", "en": "يَحْمِلْنَ means «they (women) carry»: يَـ in front, ـْنَ at the end; more than two women."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "هِيَ تَنْصُرُ ne demek?", "en": "What does هِيَ تَنْصُرُ mean?"},
+       "ar": [{"p": "هِيَ"}, {"root": "ن ص ر", "bab": 1, "cell": "z3", "s": "تَنْصُرُ"}],
+       "opts": [
+        {"tr": "o (erkek) yardım eder", "en": "he helps", "cell": "z0"},
+        {"tr": "onlar (kadınlar) yardım ederler", "en": "they (women) help", "cell": "z5"},
+        {"tr": "o (kadın) yardım eder", "en": "she helps", "cell": "z3"}
+       ],
+       "right": 2,
+       "hint": {"tr": "Tek kadın: baştaki harf تَـ olur.", "en": "One woman: the letter in front is تَـ."},
+       "tell": {"tr": "تَنْصُرُ «o (kadın) yardım eder» demek: başında تَـ var, sona ek gelmemiş; هِيَ ile «o (kadın)».", "en": "تَنْصُرُ means «she helps»: تَـ in front, nothing at the end; with هِيَ it is «she»."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "يَفْتَحْنَ derken işi yapan kim?", "en": "In يَفْتَحْنَ, who does the action?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z5", "s": "يَفْتَحْنَ"}],
+       "opts": [{"tr": "onlar (kadınlar)", "en": "they (women)", "cell": "z5"}, {"tr": "onlar (erkekler)", "en": "they (men)", "cell": "z2"}, {"tr": "o (kadın)", "en": "she", "cell": "z3"}],
+       "right": 0,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "يَفْتَحْنَ «onlar (kadınlar) açarlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.", "en": "يَفْتَحْنَ means «they (women) open»: يَـ in front, ـْنَ at the end; more than two women."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «onlar (kadınlar) yazarlar»?", "en": "كَتَبَ means «he wrote». Which one is «they (women) write»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "z5"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "z2", "s": "يَكْتُبُونَ"}, {"root": "ك ت ب", "bab": 1, "cell": "z5", "s": "يَكْتُبْنَ"}, {"root": "ك ت ب", "bab": 1, "cell": "z4", "s": "تَكْتُبَانِ"}],
+       "right": 1,
+       "hint": {"tr": "İkiden çok kadın: başta yine يَـ, sonda ـْنَ.", "en": "More than two women: يَـ in front again, ـْنَ at the end."},
+       "tell": {"tr": "يَكْتُبْنَ «onlar (kadınlar) yazarlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.", "en": "يَكْتُبْنَ means «they (women) write»: يَـ in front, ـْنَ at the end; more than two women."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "z1", "s": "يَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z2", "s": "يَنْصُرُونَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z3", "s": "تَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z4", "s": "تَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z5", "s": "يَنْصُرْنَ"}
+       ],
+       "hint": {"tr": "Önce erkekler, sonra kadınlar; hep tek, iki, çok.", "en": "First the men, then the women; always one, two, many."},
+       "tell": {"tr": "Sıra: هُمَا، هُمْ، هِيَ، هُمَا، هُنَّ.", "en": "The order: هُمَا، هُمْ، هِيَ، هُمَا، هُنَّ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "سَمِعَ «işitti» demek. Hangisi «o ikisi (kadın) işitir»?", "en": "سَمِعَ means «he heard». Which one is «the two of them (women) hear»?"},
+       "base": [{"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"}],
+       "want": {"cell": "z4"},
+       "opts": [{"root": "س م ع", "bab": 4, "cell": "z1", "s": "يَسْمَعَانِ"}, {"root": "س م ع", "bab": 4, "cell": "z5", "s": "يَسْمَعْنَ"}, {"root": "س م ع", "bab": 4, "cell": "z4", "s": "تَسْمَعَانِ"}],
+       "right": 2,
+       "hint": {"tr": "İki kadın: başta تَـ, sonda ـَانِ.", "en": "Two women: تَـ in front, ـَانِ at the end."},
+       "tell": {"tr": "تَسْمَعَانِ «o ikisi (kadın) işitir» demek: başında تَـ, sonda ـَانِ var; هُمَا ile iki kadın.", "en": "تَسْمَعَانِ means «the two of them (women) hear»: تَـ, then ـَانِ at the end; two women, with هُمَا."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "يَجْلِسَانِ ne demek?", "en": "What does يَجْلِسَانِ mean?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "z1", "s": "يَجْلِسَانِ"}],
+       "opts": [
+        {"tr": "o ikisi (erkek) oturur", "en": "the two of them (men) sit", "cell": "z1"},
+        {"tr": "o (erkek) oturur", "en": "he sits", "cell": "z0"},
+        {"tr": "onlar (erkekler) otururlar", "en": "they (men) sit", "cell": "z2"}
+       ],
+       "right": 0,
+       "hint": {"tr": "İki erkek: başta يَـ, sonda ـَانِ.", "en": "Two men: يَـ in front, ـَانِ at the end."},
+       "tell": {"tr": "يَجْلِسَانِ «o ikisi (erkek) oturur» demek: başında يَـ, sonda ـَانِ var; iki erkek.", "en": "يَجْلِسَانِ means «the two of them (men) sit»: يَـ in front, ـَانِ at the end; two men."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «onlar (erkekler) açarlar»?", "en": "Which one is «they (men) open»?"},
+       "want": {"cell": "z2"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "z0", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z2", "s": "يَفْتَحُونَ"}, {"root": "ف ت ح", "bab": 3, "cell": "z1", "s": "يَفْتَحَانِ"}],
+       "right": 1,
+       "hint": {"tr": "İkiden çok erkek: başta يَـ, sonda ـُونَ.", "en": "More than two men: يَـ in front, ـُونَ at the end."},
+       "tell": {"tr": "يَفْتَحُونَ «onlar (erkekler) açarlar» demek: başında يَـ, sonda ـُونَ var; ikiden çok erkek.", "en": "يَفْتَحُونَ means «they (men) open»: يَـ in front, ـُونَ at the end; more than two men."}
+      }
+     ],
+     "terms": [{"ar": "الْغَائِبَةُ", "tr": "gâibe: orada olmayan kadın", "en": "the absent woman: she (al-ghāʾiba)"}],
+     "hook": {"tr": "Kızlar da açmıyor. Yarın dede çocuklara sorar.", "en": "The girls do not open it either. Tomorrow the grandfather asks the children."},
+     "say": {"tr": "هِيَ تَنْصُرُ، هُمَا تَنْصُرَانِ، هُنَّ يَنْصُرْنَ.", "en": "هِيَ تَنْصُرُ، هُمَا تَنْصُرَانِ، هُنَّ يَنْصُرْنَ."},
+     "find": {
+      "at": {"st": "hud-wa-aad", "ch": 3, "sen": "s9", "from": 0, "to": 4},
+      "want": ["z3"],
+      "ask": {"tr": "Rüzgâr müennestir. Onun yaptığı işe dokun.", "en": "The wind is feminine. Tap what it does."},
+      "tell": {"tr": "تَحْمِلُ taşır: başta تَـ.", "en": "تَحْمِلُ it carries: تَـ in front."},
+      "gl": {"الرِّيحُ": {"tr": "rüzgâr", "en": "the wind"}}
+     }
+    },
+    {
+     "id": "z3",
+     "tr": "Sen açıyor musun?",
+     "en": "Do you open it?",
+     "min": 4,
+     "day": 10,
+     "tale": {"st": "@kapi", "ch": 3, "from": "s1", "to": "s4"},
+     "rule": {
+      "tr": "Karşındaki erkeğe تَنْصُرُ denir. «O (kadın)» ile aynıdır; kim olduğunu önündeki أَنْتَ ya da هِيَ söyler. İki kişiye تَنْصُرَانِ, erkeklere تَنْصُرُونَ.",
+      "en": "To a man before you: تَنْصُرُ. It is the same as «she»; the أَنْتَ or هِيَ in front tells who. To two people تَنْصُرَانِ, to men تَنْصُرُونَ.",
+      "ar": [
+       {"p": "أَنْتَ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z6", "s": "تَنْصُرُ"},
+       {"p": "أَنْتُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z7", "s": "تَنْصُرَانِ"},
+       {"p": "أَنْتُمْ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z8", "s": "تَنْصُرُونَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"p": "أَنْتَ"},
+        {"root": "ج ل س", "bab": 2, "cell": "z6", "s": "تَجْلِسُ"},
+        {"p": "أَنْتُمَا"},
+        {"root": "ج ل س", "bab": 2, "cell": "z7", "s": "تَجْلِسَانِ"},
+        {"p": "أَنْتُمْ"},
+        {"root": "ج ل س", "bab": 2, "cell": "z8", "s": "تَجْلِسُونَ"}
+       ],
+       "cover": true,
+       "tr": "جَلَسَ ile üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times with جَلَسَ. Then cover and say it."
+      },
+      {
+       "ar": [
+        {"p": "أَنْتَ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "z6", "s": "تَفْتَحُ"},
+        {"p": "أَنْتُمَا"},
+        {"root": "ف ت ح", "bab": 3, "cell": "z7", "s": "تَفْتَحَانِ"},
+        {"p": "أَنْتُمْ"},
+        {"root": "ف ت ح", "bab": 3, "cell": "z8", "s": "تَفْتَحُونَ"}
+       ],
+       "gap": 5,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Dede bütün arkadaşlara soruyor: «Bahçenin kapısını açıyor musunuz?» Boş yere hangisi gelir?", "en": "The grandfather asks all the friends: «Do you open the garden door?» Which one goes in the gap?"},
+       "base": [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}],
+       "ar": [{"st": "@kapi", "ch": 3, "sen": "s3", "from": 0, "to": 5}],
+       "gap": 3,
+       "want": {"cell": "z8"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "z7", "s": "تَفْتَحَانِ"}, {"root": "ف ت ح", "bab": 3, "cell": "z6", "s": "تَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z8", "s": "تَفْتَحُونَ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki erkekler: başta تَـ, sonda ـُونَ.", "en": "The men before you: تَـ in front, ـُونَ at the end."},
+       "tell": {"tr": "تَفْتَحُونَ «siz (erkekler) açarsınız» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.", "en": "تَفْتَحُونَ means «you all (men) open»: تَـ in front, ـُونَ at the end; the men before you."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "أَنْتَ تَنْصُرُ ne demek?", "en": "What does أَنْتَ تَنْصُرُ mean?"},
+       "ar": [{"p": "أَنْتَ"}, {"root": "ن ص ر", "bab": 1, "cell": "z6", "s": "تَنْصُرُ"}],
+       "opts": [{"tr": "sen (erkek) yardım edersin", "en": "you (a man) help", "cell": "z6"}, {"tr": "o (kadın) yardım eder", "en": "she helps", "cell": "z3"}, {"tr": "o (erkek) yardım eder", "en": "he helps", "cell": "z0"}],
+       "right": 0,
+       "hint": {"tr": "Karşındaki erkek: başta تَـ, sonda ek yok.", "en": "A man before you: تَـ in front, nothing added at the end."},
+       "tell": {"tr": "تَنْصُرُ «sen (erkek) yardım edersin» demek: başında تَـ var, sona ek gelmemiş; أَنْتَ ile «sen».", "en": "تَنْصُرُ means «you (a man) help»: تَـ in front, nothing at the end; with أَنْتَ it is «you»."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "هِيَ تَنْصُرُ ne demek?", "en": "What does هِيَ تَنْصُرُ mean?"},
+       "ar": [{"p": "هِيَ"}, {"root": "ن ص ر", "bab": 1, "cell": "z3", "s": "تَنْصُرُ"}],
+       "opts": [
+        {"tr": "sen (erkek) yardım edersin", "en": "you (a man) help", "cell": "z6"},
+        {"tr": "o (kadın) yardım eder", "en": "she helps", "cell": "z3"},
+        {"tr": "onlar (kadınlar) yardım ederler", "en": "they (women) help", "cell": "z5"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Tek kadın: baştaki harf تَـ olur.", "en": "One woman: the letter in front is تَـ."},
+       "tell": {"tr": "تَنْصُرُ «o (kadın) yardım eder» demek: başında تَـ var, sona ek gelmemiş; هِيَ ile «o (kadın)».", "en": "تَنْصُرُ means «she helps»: تَـ in front, nothing at the end; with هِيَ it is «she»."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "تَجْلِسُونَ derken işi yapan kim?", "en": "In تَجْلِسُونَ, who does the action?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "z8", "s": "تَجْلِسُونَ"}],
+       "opts": [{"tr": "onlar (erkekler)", "en": "they (men)", "cell": "z2"}, {"tr": "sen (erkek)", "en": "you (a man)", "cell": "z6"}, {"tr": "siz (erkekler)", "en": "you all (men)", "cell": "z8"}],
+       "right": 2,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "تَجْلِسُونَ «siz (erkekler) oturursunuz» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.", "en": "تَجْلِسُونَ means «you all (men) sit»: تَـ in front, ـُونَ at the end; the men before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «sen (erkek) açarsın»?", "en": "Which one is «you (a man) open»?"},
+       "want": {"cell": "z6"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "z6", "s": "تَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z0", "s": "يَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z8", "s": "تَفْتَحُونَ"}],
+       "right": 0,
+       "hint": {"tr": "Karşındaki erkek: başta تَـ, sonda ek yok.", "en": "A man before you: تَـ in front, nothing added at the end."},
+       "tell": {"tr": "تَفْتَحُ «sen (erkek) açarsın» demek: başında تَـ var, sona ek gelmemiş; أَنْتَ ile «sen».", "en": "تَفْتَحُ means «you (a man) open»: تَـ in front, nothing at the end; with أَنْتَ it is «you»."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «siz (erkekler) yazarsınız»?", "en": "كَتَبَ means «he wrote». Which one is «you all (men) write»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "z8"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "z2", "s": "يَكْتُبُونَ"}, {"root": "ك ت ب", "bab": 1, "cell": "z8", "s": "تَكْتُبُونَ"}, {"root": "ك ت ب", "bab": 1, "cell": "z7", "s": "تَكْتُبَانِ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındaki erkekler: başta تَـ, sonda ـُونَ.", "en": "The men before you: تَـ in front, ـُونَ at the end."},
+       "tell": {"tr": "تَكْتُبُونَ «siz (erkekler) yazarsınız» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.", "en": "تَكْتُبُونَ means «you all (men) write»: تَـ in front, ـُونَ at the end; the men before you."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "يَفْتَحْنَ ne demek?", "en": "What does يَفْتَحْنَ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z5", "s": "يَفْتَحْنَ"}],
+       "opts": [{"tr": "onlar (erkekler) açarlar", "en": "they (men) open", "cell": "z2"}, {"tr": "o (erkek) açar", "en": "he opens", "cell": "z0"}, {"tr": "onlar (kadınlar) açarlar", "en": "they (women) open", "cell": "z5"}],
+       "right": 2,
+       "hint": {"tr": "İkiden çok kadın: başta yine يَـ, sonda ـْنَ.", "en": "More than two women: يَـ in front again, ـْنَ at the end."},
+       "tell": {"tr": "يَفْتَحْنَ «onlar (kadınlar) açarlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.", "en": "يَفْتَحْنَ means «they (women) open»: يَـ in front, ـْنَ at the end; more than two women."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «o (kadın) yardım eder»?", "en": "Which one is «she helps»?"},
+       "want": {"cell": "z3"},
+       "opts": [{"root": "ن ص ر", "bab": 1, "cell": "z3", "s": "تَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "z0", "s": "يَنْصُرُ"}, {"root": "ن ص ر", "bab": 1, "cell": "z5", "s": "يَنْصُرْنَ"}],
+       "right": 0,
+       "hint": {"tr": "Tek kadın: baştaki harf تَـ olur.", "en": "One woman: the letter in front is تَـ."},
+       "tell": {"tr": "تَنْصُرُ «o (kadın) yardım eder» demek: başında تَـ var, sona ek gelmemiş; هِيَ ile «o (kadın)».", "en": "تَنْصُرُ means «she helps»: تَـ in front, nothing at the end; with هِيَ it is «she»."}
+      }
+     ],
+     "terms": [{"ar": "الْمُخَاطَبُ", "tr": "muhâtab: karşındaki; «sen» ve «siz»", "en": "the one spoken to: you (al-mukhāṭab)"}],
+     "hook": {"tr": "«Hayır!» dediler. Yarın dede kızlara sorar; sonra bir ses gelir.", "en": "«No!» they said. Tomorrow the grandfather asks the girls; then a sound comes."},
+     "say": {"tr": "أَنْتَ تَنْصُرُ، أَنْتُمَا تَنْصُرَانِ، أَنْتُمْ تَنْصُرُونَ.", "en": "أَنْتَ تَنْصُرُ، أَنْتُمَا تَنْصُرَانِ، أَنْتُمْ تَنْصُرُونَ."},
+     "find": {
+      "at": {"st": "sahl-al-sabi-wa-al-taam", "ch": 1, "sen": "s6", "from": 0, "to": 5},
+      "want": ["z8"],
+      "ask": {"tr": "Çocuk karşısındakilere «siz» diyor. O işe dokun.", "en": "The boy says «you» to those before him. Tap what they do."},
+      "tell": {"tr": "أَنْتُمْ لَا تَتْرُكُونَ bırakmazsınız: başta تَـ, sonda ـُونَ.", "en": "أَنْتُمْ لَا تَتْرُكُونَ you do not leave: تَـ in front, ـُونَ at the end."}
+     }
+    },
+    {
+     "id": "z4",
+     "tr": "Kapıyı açıyor musun, kızım?",
+     "en": "Do you open it, girl?",
+     "min": 4,
+     "day": 10,
+     "tale": {"st": "@kapi", "ch": 4, "from": "s1", "to": "s4"},
+     "rule": {
+      "tr": "Karşındaki kadına: تَنْصُرِينَ. İki kadına yine تَنْصُرَانِ denir. Kadınlara: تَنْصُرْنَ. Üçünde de baş تَـ.",
+      "en": "To a woman before you: تَنْصُرِينَ. To two women you say تَنْصُرَانِ again. To women: تَنْصُرْنَ. All three have تَـ in front.",
+      "ar": [
+       {"p": "أَنْتِ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z9", "s": "تَنْصُرِينَ"},
+       {"p": "أَنْتُمَا"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z7", "s": "تَنْصُرَانِ"},
+       {"p": "أَنْتُنَّ"},
+       {"root": "ن ص ر", "bab": 1, "cell": "z11", "s": "تَنْصُرْنَ"}
+      ]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"p": "أَنْتِ"},
+        {"root": "س م ع", "bab": 4, "cell": "z9", "s": "تَسْمَعِينَ"},
+        {"p": "أَنْتُمَا"},
+        {"root": "س م ع", "bab": 4, "cell": "z7", "s": "تَسْمَعَانِ"},
+        {"p": "أَنْتُنَّ"},
+        {"root": "س م ع", "bab": 4, "cell": "z11", "s": "تَسْمَعْنَ"}
+       ],
+       "cover": true,
+       "tr": "سَمِعَ ile üç kere oku. Sonra kapat ve söyle.",
+       "en": "Read it three times with سَمِعَ. Then cover and say it."
+      },
+      {
+       "ar": [
+        {"p": "أَنْتِ"},
+        {"root": "ج ل س", "bab": 2, "cell": "z9", "s": "تَجْلِسِينَ"},
+        {"p": "أَنْتُمَا"},
+        {"root": "ج ل س", "bab": 2, "cell": "z7", "s": "تَجْلِسَانِ"},
+        {"p": "أَنْتُنَّ"},
+        {"root": "ج ل س", "bab": 2, "cell": "z11", "s": "تَجْلِسْنَ"}
+       ],
+       "gap": 5,
+       "tr": "Şimdi جَلَسَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with جَلَسَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Dede tek bir kıza soruyor: «Kapıyı açıyor musun?» Boş yere hangisi gelir?", "en": "The grandfather asks one girl: «Do you open the door?» Which one goes in the gap?"},
+       "base": [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}],
+       "ar": [{"st": "@kapi", "ch": 4, "sen": "s1", "from": 0, "to": 4}],
+       "gap": 3,
+       "want": {"cell": "z9"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "z6", "s": "تَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z9", "s": "تَفْتَحِينَ"}, {"root": "ف ت ح", "bab": 3, "cell": "z11", "s": "تَفْتَحْنَ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındaki kadın: başta تَـ, sonda ـِينَ.", "en": "A woman before you: تَـ in front, ـِينَ at the end."},
+       "tell": {"tr": "تَفْتَحِينَ «sen (kadın) açarsın» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.", "en": "تَفْتَحِينَ means «you (a woman) open»: تَـ in front, ـِينَ at the end; a woman before you."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "تَنْصُرْنَ ne demek?", "en": "What does تَنْصُرْنَ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "z11", "s": "تَنْصُرْنَ"}],
+       "opts": [
+        {"tr": "onlar (kadınlar) yardım ederler", "en": "they (women) help", "cell": "z5"},
+        {"tr": "siz (erkekler) yardım edersiniz", "en": "you all (men) help", "cell": "z8"},
+        {"tr": "siz (kadınlar) yardım edersiniz", "en": "you all (women) help", "cell": "z11"}
+       ],
+       "right": 2,
+       "hint": {"tr": "Karşındaki kadınlar: başta تَـ, sonda ـْنَ.", "en": "The women before you: تَـ in front, ـْنَ at the end."},
+       "tell": {"tr": "تَنْصُرْنَ «siz (kadınlar) yardım edersiniz» demek: başında تَـ, sonda ـْنَ var; karşındaki kadınlar.", "en": "تَنْصُرْنَ means «you all (women) help»: تَـ in front, ـْنَ at the end; the women before you."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "تَجْلِسِينَ derken işi yapan kim?", "en": "In تَجْلِسِينَ, who does the action?"},
+       "ar": [{"root": "ج ل س", "bab": 2, "cell": "z9", "s": "تَجْلِسِينَ"}],
+       "opts": [{"tr": "sen (kadın)", "en": "you (a woman)", "cell": "z9"}, {"tr": "siz (erkekler)", "en": "you all (men)", "cell": "z8"}, {"tr": "siz (kadınlar)", "en": "you all (women)", "cell": "z11"}],
+       "right": 0,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "تَجْلِسِينَ «sen (kadın) oturursun» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.", "en": "تَجْلِسِينَ means «you (a woman) sit»: تَـ in front, ـِينَ at the end; a woman before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "سَمِعَ «işitti» demek. Hangisi «siz (kadınlar) işitirsiniz»?", "en": "سَمِعَ means «he heard». Which one is «you all (women) hear»?"},
+       "base": [{"root": "س م ع", "bab": 4, "cell": "mazi", "s": "سَمِعَ"}],
+       "want": {"cell": "z11"},
+       "opts": [{"root": "س م ع", "bab": 4, "cell": "z5", "s": "يَسْمَعْنَ"}, {"root": "س م ع", "bab": 4, "cell": "z11", "s": "تَسْمَعْنَ"}, {"root": "س م ع", "bab": 4, "cell": "z8", "s": "تَسْمَعُونَ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındaki kadınlar: başta تَـ, sonda ـْنَ.", "en": "The women before you: تَـ in front, ـْنَ at the end."},
+       "tell": {"tr": "تَسْمَعْنَ «siz (kadınlar) işitirsiniz» demek: başında تَـ, sonda ـْنَ var; karşındaki kadınlar.", "en": "تَسْمَعْنَ means «you all (women) hear»: تَـ in front, ـْنَ at the end; the women before you."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "z5", "s": "يَنْصُرْنَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z7", "s": "تَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z8", "s": "تَنْصُرُونَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z9", "s": "تَنْصُرِينَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z11", "s": "تَنْصُرْنَ"}
+       ],
+       "hint": {"tr": "Önce orada olmayanlar; sonra iki kişi, erkekler, kadın, kadınlar.", "en": "First those who are not here; then two people, men, a woman, women."},
+       "tell": {"tr": "Sıra: هُنَّ، أَنْتُمَا، أَنْتُمْ، أَنْتِ، أَنْتُنَّ.", "en": "The order: هُنَّ، أَنْتُمَا، أَنْتُمْ، أَنْتِ، أَنْتُنَّ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "شَرِبَ «içti» demek. Hangisi «sen (kadın) içersin»?", "en": "شَرِبَ means «he drank». Which one is «you (a woman) drink»?"},
+       "base": [{"root": "ش ر ب", "bab": 4, "cell": "mazi", "s": "شَرِبَ"}],
+       "want": {"cell": "z9"},
+       "opts": [{"root": "ش ر ب", "bab": 4, "cell": "z6", "s": "تَشْرَبُ"}, {"root": "ش ر ب", "bab": 4, "cell": "z11", "s": "تَشْرَبْنَ"}, {"root": "ش ر ب", "bab": 4, "cell": "z9", "s": "تَشْرَبِينَ"}],
+       "right": 2,
+       "hint": {"tr": "Karşındaki kadın: başta تَـ, sonda ـِينَ.", "en": "A woman before you: تَـ in front, ـِينَ at the end."},
+       "tell": {"tr": "تَشْرَبِينَ «sen (kadın) içersin» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.", "en": "تَشْرَبِينَ means «you (a woman) drink»: تَـ in front, ـِينَ at the end; a woman before you."}
+      }
+     ],
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "تَفْتَحُونَ ne demek?", "en": "What does تَفْتَحُونَ mean?"},
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z8", "s": "تَفْتَحُونَ"}],
+       "opts": [
+        {"tr": "siz (erkekler) açarsınız", "en": "you all (men) open", "cell": "z8"},
+        {"tr": "onlar (erkekler) açarlar", "en": "they (men) open", "cell": "z2"},
+        {"tr": "ikiniz açarsınız", "en": "the two of you open", "cell": "z7"}
+       ],
+       "right": 0,
+       "hint": {"tr": "Karşındaki erkekler: başta تَـ, sonda ـُونَ.", "en": "The men before you: تَـ in front, ـُونَ at the end."},
+       "tell": {"tr": "تَفْتَحُونَ «siz (erkekler) açarsınız» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.", "en": "تَفْتَحُونَ means «you all (men) open»: تَـ in front, ـُونَ at the end; the men before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «sen (erkek) oturursun»?", "en": "Which one is «you (a man) sit»?"},
+       "want": {"cell": "z6"},
+       "opts": [{"root": "ج ل س", "bab": 2, "cell": "z0", "s": "يَجْلِسُ"}, {"root": "ج ل س", "bab": 2, "cell": "z6", "s": "تَجْلِسُ"}, {"root": "ج ل س", "bab": 2, "cell": "z8", "s": "تَجْلِسُونَ"}],
+       "right": 1,
+       "hint": {"tr": "Karşındaki erkek: başta تَـ, sonda ek yok.", "en": "A man before you: تَـ in front, nothing added at the end."},
+       "tell": {"tr": "تَجْلِسُ «sen (erkek) oturursun» demek: başında تَـ var, sona ek gelmemiş; أَنْتَ ile «sen».", "en": "تَجْلِسُ means «you (a man) sit»: تَـ in front, nothing at the end; with أَنْتَ it is «you»."}
+      }
+     ],
+     "terms": [{"ar": "الْمُخَاطَبَةُ", "tr": "muhâtaba: karşındaki kadın", "en": "the woman spoken to (al-mukhāṭaba)"}],
+     "hook": {"tr": "Bir ses geldi. Yarın kapıyı kimin açtığını göreceğiz.", "en": "There was a sound. Tomorrow we shall see who opens the door."},
+     "say": {"tr": "أَنْتِ تَنْصُرِينَ، أَنْتُمَا تَنْصُرَانِ، أَنْتُنَّ تَنْصُرْنَ.", "en": "أَنْتِ تَنْصُرِينَ، أَنْتُمَا تَنْصُرَانِ، أَنْتُنَّ تَنْصُرْنَ."},
+     "find": {
+      "at": {"st": "musa-fi-madyan", "ch": 2, "sen": "s5", "from": 0, "to": 5},
+      "want": ["z7"],
+      "ask": {"tr": "Soru iki kadına soruluyor. «İkiniz» diyen fiile dokun.", "en": "The question is put to two women. Tap the verb that says «the two of you»."},
+      "tell": {"tr": "تَسْقِيَانِ sularsınız: başta تَـ, sonda ـَانِ.", "en": "تَسْقِيَانِ you two give water: تَـ in front, ـَانِ at the end."},
+      "gl": {"فَسَأَلَهُمَا": {"tr": "o ikisine sordu", "en": "so he asked the two of them"}, "غَنَمَكُمَا": {"tr": "ikinizin koyunları", "en": "the sheep of you two"}}
+     }
+    },
+    {
+     "id": "z5",
+     "tr": "Ben, biz; kapıyı kim açıyor?",
+     "en": "I, we; who opens the door?",
+     "min": 4,
+     "day": 10,
+     "tale": {"st": "@kapi", "ch": 5, "from": "s1", "to": "s5"},
+     "rule": {
+      "tr": "«Ben» derken baştaki harf أَ olur: أَنْصُرُ yardım ederim. «Biz» derken نَـ olur: نَنْصُرُ yardım ederiz. Sona ek gelmez.",
+      "en": "For «I» the letter in front is أَ: أَنْصُرُ I help. For «we» it is نَـ: نَنْصُرُ we help. Nothing is added at the end.",
+      "ar": [{"p": "أَنَا"}, {"root": "ن ص ر", "bab": 1, "cell": "z12", "s": "أَنْصُرُ"}, {"p": "نَحْنُ"}, {"root": "ن ص ر", "bab": 1, "cell": "z13", "s": "نَنْصُرُ"}]
+     },
+     "worked": [
+      {
+       "ar": [
+        {"root": "ن ص ر", "bab": 1, "cell": "z0", "s": "يَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z1", "s": "يَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z2", "s": "يَنْصُرُونَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z3", "s": "تَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z4", "s": "تَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z5", "s": "يَنْصُرْنَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z6", "s": "تَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z7", "s": "تَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z8", "s": "تَنْصُرُونَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z9", "s": "تَنْصُرِينَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z7", "s": "تَنْصُرَانِ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z11", "s": "تَنْصُرْنَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z12", "s": "أَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z13", "s": "نَنْصُرُ"}
+       ],
+       "cover": true,
+       "tr": "On dördü birden: altı «o» ve «onlar», altı «sen» ve «siz», sonra «ben» ve «biz». Yavaşça oku, sonra kapat ve söyle.",
+       "en": "All fourteen: he, she and they; then you; then I and we. Read, cover, say."
+      },
+      {
+       "ar": [{"root": "ف ت ح", "bab": 3, "cell": "z12", "s": "أَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z13", "s": "نَفْتَحُ"}],
+       "gap": 1,
+       "tr": "Şimdi فَتَحَ ile. Son kelimeyi önce söyle, sonra aç.",
+       "en": "Now with فَتَحَ. Say the last word first, then uncover it."
+      }
+     ],
+     "qs": [
+      {
+       "k": "fill",
+       "ask": {"tr": "Dede hepsi için söylüyor: «Kapıyı biz açarız.» Boş yere hangisi gelir?", "en": "The grandfather speaks for all of them: «We open the door.» Which one goes in the gap?"},
+       "base": [{"root": "ف ت ح", "bab": 3, "cell": "mazi", "s": "فَتَحَ"}],
+       "ar": [{"st": "@kapi", "ch": 5, "sen": "s5", "from": 0, "to": 7}],
+       "gap": 3,
+       "want": {"cell": "z13"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "z12", "s": "أَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z6", "s": "تَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z13", "s": "نَفْتَحُ"}],
+       "right": 2,
+       "hint": {"tr": "«Biz»: baştaki harf نَـ olur.", "en": "«We»: the letter in front is نَـ."},
+       "tell": {"tr": "نَفْتَحُ «biz açarız» demek: başında نَـ var; «biz».", "en": "نَفْتَحُ means «we open»: نَـ in front; «we»."}
+      },
+      {
+       "k": "f2g",
+       "ask": {"tr": "أَنْصُرُ ne demek?", "en": "What does أَنْصُرُ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "z12", "s": "أَنْصُرُ"}],
+       "opts": [{"tr": "ben yardım ederim", "en": "I help", "cell": "z12"}, {"tr": "biz yardım ederiz", "en": "we help", "cell": "z13"}, {"tr": "o (erkek) yardım eder", "en": "he helps", "cell": "z0"}],
+       "right": 0,
+       "hint": {"tr": "«Ben»: baştaki harf أَ olur.", "en": "«I»: the letter in front is أَ."},
+       "tell": {"tr": "أَنْصُرُ «ben yardım ederim» demek: başında أَ var; «ben».", "en": "أَنْصُرُ means «I help»: أَ in front; «I»."}
+      },
+      {
+       "k": "kim",
+       "ask": {"tr": "نَنْصُرُ derken işi yapan kim?", "en": "In نَنْصُرُ, who does the action?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "z13", "s": "نَنْصُرُ"}],
+       "opts": [{"tr": "ben", "en": "I", "cell": "z12"}, {"tr": "biz", "en": "we", "cell": "z13"}, {"tr": "onlar (kadınlar)", "en": "they (women)", "cell": "z5"}],
+       "right": 1,
+       "hint": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+       "tell": {"tr": "نَنْصُرُ «biz yardım ederiz» demek: başında نَـ var; «biz».", "en": "نَنْصُرُ means «we help»: نَـ in front; «we»."}
+      },
+      {
+       "k": "order",
+       "ask": {"tr": "Okunuş sırasına koy.", "en": "Put them in the order of the recitation."},
+       "items": [
+        {"root": "ن ص ر", "bab": 1, "cell": "z5", "s": "يَنْصُرْنَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z8", "s": "تَنْصُرُونَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z9", "s": "تَنْصُرِينَ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z12", "s": "أَنْصُرُ"},
+        {"root": "ن ص ر", "bab": 1, "cell": "z13", "s": "نَنْصُرُ"}
+       ],
+       "hint": {"tr": "Önce orada olmayan, sonra karşındaki, en sonda kendin.", "en": "First those who are not here, then those before you, last yourself."},
+       "tell": {"tr": "Sıra: هُنَّ، أَنْتُمْ، أَنْتِ، أَنَا، نَحْنُ.", "en": "The order: هُنَّ، أَنْتُمْ، أَنْتِ، أَنَا، نَحْنُ."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «ben açarım»?", "en": "Which one is «I open»?"},
+       "want": {"cell": "z12"},
+       "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z13", "s": "نَفْتَحُ"}, {"root": "ف ت ح", "bab": 3, "cell": "z12", "s": "أَفْتَحُ"}],
+       "right": 2,
+       "hint": {"tr": "«Ben»: baştaki harf أَ olur.", "en": "«I»: the letter in front is أَ."},
+       "tell": {"tr": "أَفْتَحُ «ben açarım» demek: başında أَ var; «ben».", "en": "أَفْتَحُ means «I open»: أَ in front; «I»."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "كَتَبَ «yazdı» demek. Hangisi «biz yazarız»?", "en": "كَتَبَ means «he wrote». Which one is «we write»?"},
+       "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}],
+       "want": {"cell": "z13"},
+       "opts": [{"root": "ك ت ب", "bab": 1, "cell": "z13", "s": "نَكْتُبُ"}, {"root": "ك ت ب", "bab": 1, "cell": "m13", "s": "كَتَبْنَا"}, {"root": "ك ت ب", "bab": 1, "cell": "z12", "s": "أَكْتُبُ"}],
+       "right": 0,
+       "hint": {"tr": "«Biz»: baştaki harf نَـ olur.", "en": "«We»: the letter in front is نَـ."},
+       "tell": {"tr": "نَكْتُبُ «biz yazarız» demek: başında نَـ var; «biz».", "en": "نَكْتُبُ means «we write»: نَـ in front; «we»."}
+      }
+     ],
+     "table": {
+      "root": "ج ل س",
+      "bab": 2,
+      "rows": [
+       {"root": "ج ل س", "bab": 2, "cell": "z1", "s": "يَجْلِسَانِ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z2", "s": "يَجْلِسُونَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z5", "s": "يَجْلِسْنَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z8", "s": "تَجْلِسُونَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z9", "s": "تَجْلِسِينَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z11", "s": "تَجْلِسْنَ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z12", "s": "أَجْلِسُ"},
+       {"root": "ج ل س", "bab": 2, "cell": "z13", "s": "نَجْلِسُ"}
+      ],
+      "stage": 1,
+      "tr": "Sekiz yeri doldur.",
+      "en": "Fill the eight places."
+     },
+     "recall": [
+      {
+       "k": "f2g",
+       "ask": {"tr": "تَنْصُرِينَ ne demek?", "en": "What does تَنْصُرِينَ mean?"},
+       "ar": [{"root": "ن ص ر", "bab": 1, "cell": "z9", "s": "تَنْصُرِينَ"}],
+       "opts": [
+        {"tr": "siz (erkekler) yardım edersiniz", "en": "you all (men) help", "cell": "z8"},
+        {"tr": "sen (kadın) yardım edersin", "en": "you (a woman) help", "cell": "z9"},
+        {"tr": "siz (kadınlar) yardım edersiniz", "en": "you all (women) help", "cell": "z11"}
+       ],
+       "right": 1,
+       "hint": {"tr": "Karşındaki kadın: başta تَـ, sonda ـِينَ.", "en": "A woman before you: تَـ in front, ـِينَ at the end."},
+       "tell": {"tr": "تَنْصُرِينَ «sen (kadın) yardım edersin» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.", "en": "تَنْصُرِينَ means «you (a woman) help»: تَـ in front, ـِينَ at the end; a woman before you."}
+      },
+      {
+       "k": "g2f",
+       "ask": {"tr": "Hangisi «onlar (kadınlar) otururlar»?", "en": "Which one is «they (women) sit»?"},
+       "want": {"cell": "z5"},
+       "opts": [{"root": "ج ل س", "bab": 2, "cell": "z2", "s": "يَجْلِسُونَ"}, {"root": "ج ل س", "bab": 2, "cell": "z11", "s": "تَجْلِسْنَ"}, {"root": "ج ل س", "bab": 2, "cell": "z5", "s": "يَجْلِسْنَ"}],
+       "right": 2,
+       "hint": {"tr": "İkiden çok kadın: başta yine يَـ, sonda ـْنَ.", "en": "More than two women: يَـ in front again, ـْنَ at the end."},
+       "tell": {"tr": "يَجْلِسْنَ «onlar (kadınlar) otururlar» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.", "en": "يَجْلِسْنَ means «they (women) sit»: يَـ in front, ـْنَ at the end; more than two women."}
+      }
+     ],
+     "terms": [{"ar": "الْمُتَكَلِّمُ", "tr": "mütekellim: konuşan; «ben» ve «biz»", "en": "the one who speaks: I and we (al-mutakallim)"}],
      "hook": {"tr": "Sırada başka bir soru var: neden يَنْصُرُ, ama يَفْتَحُ?", "en": "Next comes another question: why يَنْصُرُ, but يَفْتَحُ?"},
-     "say": {"tr": "On kelimeyi نَصَرَ ile baştan sona söyle.", "en": "Say the ten words with نَصَرَ from start to end."}
+     "say": {"tr": "On dört şahsı يَنْصُرُ ile baştan sona söyle. تَنْصُرُ iki kere, تَنْصُرَانِ üç kere geçer.", "en": "Say the fourteen persons with يَنْصُرُ from start to end. تَنْصُرُ comes twice, تَنْصُرَانِ three times."},
+     "find": {
+      "at": {"st": "sahl-al-ijl-wa-al-jarra", "ch": 1, "sen": "s4", "from": 0, "to": 4},
+      "want": ["z12"],
+      "ask": {"tr": "Muallim «ben» diyor. Onun yaptığı işe dokun.", "en": "The teacher says «I». Tap the act he speaks of."},
+      "tell": {"tr": "أَعْرِفُ bilirim: başta أَ.", "en": "أَعْرِفُ I know: أَ in front."}
+     }
     }
    ]
   },
@@ -903,13 +3536,13 @@
       {"ar": "الْبَابُ الثَّانِي", "tr": "ikinci bâb: ضَرَبَ يَضْرِبُ", "en": "the second bab: ضَرَبَ يَضْرِبُ"},
       {"ar": "الْبَابُ الثَّالِثُ", "tr": "üçüncü bâb: فَتَحَ يَفْتَحُ", "en": "the third bab: فَتَحَ يَفْتَحُ"}
      ],
-     "hook": {
-      "tr": "Bir fiilin kapısı kuralla bilinmez, işitilir. Yarın bir masalda yeni bir fiil duyarsan kapısını sor.",
-      "en": "A verb’s door is not known by rule; it is heard. If you meet a new verb in a tale tomorrow, ask for its door."
-     },
-     "say": {
-      "tr": "نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ. Sonra orta harfleri söyle.",
-      "en": "نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ. Then say the middle letters."
+     "hook": {"tr": "Bir fiilin kapısı kuralla bilinmez, işitilir. Yarın bir masalda yeni bir fiil duyarsan kapısını sor.", "en": "A verb’s door is not known by rule; it is heard. If you meet a new verb in a tale tomorrow, ask for its door."},
+     "say": {"tr": "نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ. Sonra orta harfleri söyle.", "en": "نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ. Then say the middle letters."},
+     "find": {
+      "at": {"st": "rihla-03-al-ghanam", "ch": 1, "sen": "s3", "from": 0, "to": 6},
+      "want": ["mudari"],
+      "ask": {"tr": "Şimdi yapılan işe dokun. Orta harfi hangi kapının sesi?", "en": "Tap the act of the present. Which door has the sound of its middle letter?"},
+      "tell": {"tr": "يَحْمِلُ taşır: orta harf esreli, ضَرَبَ يَضْرِبُ kapısı.", "en": "يَحْمِلُ he carries: the middle letter has a kasra, the door of ضَرَبَ يَضْرِبُ."}
      }
     }
    ]
@@ -918,32 +3551,128 @@
  "more": {
   "note": "(v492-ILK) Verbs and lines from which the page makes further questions of the same rules: a repeated round, a like question after a miss, the two later proofs. A verb gives its root and door; the forms are the engine's (tools/lessons491.py). `tr` holds nine meanings: past, present, the act, the doer, the done-to (empty: not asked), did not, is not, does not, will not. `en`: base, he …s, past, participle, …ing; `state`: a verb English does not use with «is …ing». `why` is one line about the very form that was chosen, `hint` one about the form that is asked; {x} the form, {g} its meaning. Our own words, waiting for a hoca.",
   "verbs": [
-   {"root": "ن ص ر", "bab": 1, "tr": ["yardım etti", "yardım eder", "yardım etmek", "yardım eden", "yardım edilen", "yardım etmedi", "yardım etmiyor", "yardım etmez", "yardım etmeyecek"], "en": ["help", "helps", "helped", "helped", "helping"]},
+   {
+    "root": "ن ص ر",
+    "bab": 1,
+    "tr": ["yardım etti", "yardım eder", "yardım etmek", "yardım eden", "yardım edilen", "yardım etmedi", "yardım etmiyor", "yardım etmez", "yardım etmeyecek"],
+    "en": ["help", "helps", "helped", "helped", "helping"]
+   },
    {"root": "ف ت ح", "bab": 3, "tr": ["açtı", "açar", "açmak", "açan", "açılan", "açmadı", "açmıyor", "açmaz", "açmayacak"], "en": ["open", "opens", "opened", "opened", "opening"], "thing": 1},
    {"root": "ق ط ع", "bab": 3, "tr": ["kesti", "keser", "kesmek", "kesen", "kesilen", "kesmedi", "kesmiyor", "kesmez", "kesmeyecek"], "en": ["cut", "cuts", "cut", "cut", "cutting"], "thing": 1},
-   {"root": "س م ع", "bab": 4, "tr": ["işitti", "işitir", "işitmek", "işiten", "işitilen", "işitmedi", "işitmiyor", "işitmez", "işitmeyecek"], "en": ["hear", "hears", "heard", "heard", "hearing"], "thing": 1, "state": 1},
+   {
+    "root": "س م ع",
+    "bab": 4,
+    "tr": ["işitti", "işitir", "işitmek", "işiten", "işitilen", "işitmedi", "işitmiyor", "işitmez", "işitmeyecek"],
+    "en": ["hear", "hears", "heard", "heard", "hearing"],
+    "thing": 1,
+    "state": 1
+   },
    {"root": "ض ر ب", "bab": 2, "tr": ["vurdu", "vurur", "vurmak", "vuran", "vurulan", "vurmadı", "vurmuyor", "vurmaz", "vurmayacak"], "en": ["strike", "strikes", "struck", "struck", "striking"]},
    {"root": "ك ت ب", "bab": 1, "tr": ["yazdı", "yazar", "yazmak", "yazan", "yazılan", "yazmadı", "yazmıyor", "yazmaz", "yazmayacak"], "en": ["write", "writes", "wrote", "written", "writing"], "thing": 1},
    {"root": "ش ر ب", "bab": 4, "tr": ["içti", "içer", "içmek", "içen", "içilen", "içmedi", "içmiyor", "içmez", "içmeyecek"], "en": ["drink", "drinks", "drank", "drunk", "drinking"], "thing": 1},
-   {"root": "ح م ل", "bab": 2, "tr": ["taşıdı", "taşır", "taşımak", "taşıyan", "taşınan", "taşımadı", "taşımıyor", "taşımaz", "taşımayacak"], "en": ["carry", "carries", "carried", "carried", "carrying"], "thing": 1},
+   {
+    "root": "ح م ل",
+    "bab": 2,
+    "tr": ["taşıdı", "taşır", "taşımak", "taşıyan", "taşınan", "taşımadı", "taşımıyor", "taşımaz", "taşımayacak"],
+    "en": ["carry", "carries", "carried", "carried", "carrying"],
+    "thing": 1
+   },
    {"root": "ج ل س", "bab": 2, "tr": ["oturdu", "oturur", "oturmak", "oturan", "", "oturmadı", "oturmuyor", "oturmaz", "oturmayacak"], "en": ["sit", "sits", "sat", "sat", "sitting"], "thing": 1},
    {"root": "ن ظ ر", "bab": 1, "tr": ["baktı", "bakar", "bakmak", "bakan", "", "bakmadı", "bakmıyor", "bakmaz", "bakmayacak"], "en": ["look", "looks", "looked", "looked", "looking"], "thing": 1},
    {"root": "ذ ه ب", "bab": 3, "tr": ["gitti", "gider", "gitmek", "giden", "", "gitmedi", "gitmiyor", "gitmez", "gitmeyecek"], "en": ["go", "goes", "went", "gone", "going"], "thing": 1},
-   {"root": "ت ر ك", "bab": 1, "tr": ["bıraktı", "bırakır", "bırakmak", "bırakan", "bırakılan", "bırakmadı", "bırakmıyor", "bırakmaz", "bırakmayacak"], "en": ["leave", "leaves", "left", "left", "leaving"], "thing": 1},
+   {
+    "root": "ت ر ك",
+    "bab": 1,
+    "tr": ["bıraktı", "bırakır", "bırakmak", "bırakan", "bırakılan", "bırakmadı", "bırakmıyor", "bırakmaz", "bırakmayacak"],
+    "en": ["leave", "leaves", "left", "left", "leaving"],
+    "thing": 1
+   },
    {"root": "غ س ل", "bab": 2, "tr": ["yıkadı", "yıkar", "yıkamak", "yıkayan", "yıkanan", "yıkamadı", "yıkamıyor", "yıkamaz", "yıkamayacak"], "en": ["wash", "washes", "washed", "washed", "washing"], "thing": 1},
    {"root": "ك س ر", "bab": 2, "tr": ["kırdı", "kırar", "kırmak", "kıran", "kırılan", "kırmadı", "kırmıyor", "kırmaz", "kırmayacak"], "en": ["break", "breaks", "broke", "broken", "breaking"], "thing": 1},
    {"root": "ز ر ع", "bab": 3, "tr": ["ekti", "eker", "ekmek (tohum)", "eken", "ekilen", "ekmedi", "ekmiyor", "ekmez", "ekmeyecek"], "en": ["sow", "sows", "sowed", "sown", "sowing"], "thing": 1},
-   {"root": "ج م ع", "bab": 3, "tr": ["topladı", "toplar", "toplamak", "toplayan", "toplanan", "toplamadı", "toplamıyor", "toplamaz", "toplamayacak"], "en": ["gather", "gathers", "gathered", "gathered", "gathering"], "thing": 1},
-   {"root": "ف ه م", "bab": 4, "tr": ["anladı", "anlar", "anlamak", "anlayan", "anlaşılan", "anlamadı", "anlamıyor", "anlamaz", "anlamayacak"], "en": ["understand", "understands", "understood", "understood", "understanding"], "thing": 1, "state": 1},
+   {
+    "root": "ج م ع",
+    "bab": 3,
+    "tr": ["topladı", "toplar", "toplamak", "toplayan", "toplanan", "toplamadı", "toplamıyor", "toplamaz", "toplamayacak"],
+    "en": ["gather", "gathers", "gathered", "gathered", "gathering"],
+    "thing": 1
+   },
+   {
+    "root": "ف ه م",
+    "bab": 4,
+    "tr": ["anladı", "anlar", "anlamak", "anlayan", "anlaşılan", "anlamadı", "anlamıyor", "anlamaz", "anlamayacak"],
+    "en": ["understand", "understands", "understood", "understood", "understanding"],
+    "thing": 1,
+    "state": 1
+   },
    {"root": "ح ف ظ", "bab": 4, "tr": ["korudu", "korur", "korumak", "koruyan", "korunan", "korumadı", "korumuyor", "korumaz", "korumayacak"], "en": ["keep", "keeps", "kept", "kept", "keeping"], "thing": 1},
-   {"root": "ط ل ب", "bab": 1, "tr": ["istedi", "ister", "istemek", "isteyen", "istenen", "istemedi", "istemiyor", "istemez", "istemeyecek"], "en": ["ask for", "asks for", "asked for", "asked for", "asking for"], "thing": 1},
-   {"root": "ط ب خ", "bab": 1, "tr": ["pişirdi", "pişirir", "pişirmek", "pişiren", "pişirilen", "pişirmedi", "pişirmiyor", "pişirmez", "pişirmeyecek"], "en": ["cook", "cooks", "cooked", "cooked", "cooking"], "thing": 1},
-   {"root": "ر ف ع", "bab": 3, "tr": ["kaldırdı", "kaldırır", "kaldırmak", "kaldıran", "kaldırılan", "kaldırmadı", "kaldırmıyor", "kaldırmaz", "kaldırmayacak"], "en": ["lift", "lifts", "lifted", "lifted", "lifting"], "thing": 1},
+   {
+    "root": "ط ل ب",
+    "bab": 1,
+    "tr": ["istedi", "ister", "istemek", "isteyen", "istenen", "istemedi", "istemiyor", "istemez", "istemeyecek"],
+    "en": ["ask for", "asks for", "asked for", "asked for", "asking for"],
+    "thing": 1
+   },
+   {
+    "root": "ط ب خ",
+    "bab": 1,
+    "tr": ["pişirdi", "pişirir", "pişirmek", "pişiren", "pişirilen", "pişirmedi", "pişirmiyor", "pişirmez", "pişirmeyecek"],
+    "en": ["cook", "cooks", "cooked", "cooked", "cooking"],
+    "thing": 1
+   },
+   {
+    "root": "ر ف ع",
+    "bab": 3,
+    "tr": ["kaldırdı", "kaldırır", "kaldırmak", "kaldıran", "kaldırılan", "kaldırmadı", "kaldırmıyor", "kaldırmaz", "kaldırmayacak"],
+    "en": ["lift", "lifts", "lifted", "lifted", "lifting"],
+    "thing": 1
+   },
    {"root": "ل ب س", "bab": 4, "tr": ["giydi", "giyer", "giymek", "giyen", "giyilen", "giymedi", "giymiyor", "giymez", "giymeyecek"], "en": ["wear", "wears", "wore", "worn", "wearing"], "thing": 1},
-   {"root": "ع ر ف", "bab": 2, "tr": ["bildi", "bilir", "bilmek", "bilen", "bilinen", "bilmedi", "bilmiyor", "bilmez", "bilmeyecek"], "en": ["know", "knows", "knew", "known", "knowing"], "thing": 1, "state": 1}
+   {"root": "ع ر ف", "bab": 2, "tr": ["bildi", "bilir", "bilmek", "bilen", "bilinen", "bilmedi", "bilmiyor", "bilmez", "bilmeyecek"], "en": ["know", "knows", "knew", "known", "knowing"], "thing": 1, "state": 1},
+   {"root": "د ف ع", "bab": 3, "tr": ["itti", "iter", "itmek", "iten", "itilen", "itmedi", "itmiyor", "itmez", "itmeyecek"], "en": ["push", "pushes", "pushed", "pushed", "pushing"], "thing": 1}
   ],
-  "rows": {"e1": ["mazi", "fail", "maful"], "e2": ["mudari", "masdar"], "e3": ["lam", "lamma"], "e4": ["ma", "la", "lan"], "e5": [], "b1": []},
-  "focus": {"e1": ["fail", "maful"], "e2": ["mudari", "maful", "fail"], "e3": ["lam", "lamma"], "e4": ["lan", "ma", "la"], "e5": ["maful", "lan", "lam", "fail", "ma"], "b1": ["mudari"]},
+  "rows": {
+   "e1": ["mazi", "fail", "maful"],
+   "e2": ["mudari", "masdar"],
+   "e3": ["lam", "lamma"],
+   "e4": ["ma", "la", "lan"],
+   "e5": [],
+   "e6": ["liya", "laya"],
+   "e7": ["emr", "nahy"],
+   "e8": [],
+   "m1": ["m0", "m1", "m2"],
+   "m2": ["m3", "m4", "m5"],
+   "m3": ["m6", "m7", "m8"],
+   "m4": ["m9", "m11"],
+   "m5": ["m12", "m13"],
+   "z1": ["z0", "z1", "z2"],
+   "z2": ["z3", "z4", "z5"],
+   "z3": ["z6", "z7", "z8"],
+   "z4": ["z9", "z11"],
+   "z5": ["z12", "z13"],
+   "b1": []
+  },
+  "focus": {
+   "e1": ["fail", "maful"],
+   "e2": ["mudari", "maful", "fail"],
+   "e3": ["lam", "lamma"],
+   "e4": ["lan", "ma", "la"],
+   "e5": ["maful", "lan", "lam", "fail", "ma"],
+   "e6": ["liya", "laya"],
+   "e7": ["emr", "nahy"],
+   "e8": ["nahy", "liya", "emr", "laya", "maful"],
+   "m1": ["m2", "m1"],
+   "m2": ["m5", "m3", "m4"],
+   "m3": ["m6", "m8", "m7"],
+   "m4": ["m9", "m11"],
+   "m5": ["m12", "m13", "m2", "m5", "m8"],
+   "z1": ["z2", "z1"],
+   "z2": ["z5", "z3", "z4"],
+   "z3": ["z8", "z6", "z7"],
+   "z4": ["z9", "z11"],
+   "z5": ["z12", "z13", "z2", "z5", "z9"],
+   "b1": ["mudari"]
+  },
   "why": {
    "mazi": {"tr": "{x} «{g}» demek: iş olmuş, bitmiş.", "en": "{x} means «{g}»: the act is over."},
    "mudari": {"tr": "{x} «{g}» demek: başında يَـ var, sonu ötreli.", "en": "{x} means «{g}»: it has يَـ in front and ends in a damma."},
@@ -966,7 +3695,50 @@
    "verb": {"tr": "{x} başka bir fiil: «{g}».", "en": "{x} is another verb: «{g}»."},
    "doer": {"tr": "{x} burada işi yapan. Sorulan o değil.", "en": "{x} does the act here. The question is about the other one."},
    "says": {"tr": "{x} burada söyleyen. Sözü başkasına söylüyor.", "en": "{x} is the one who speaks here. It speaks to someone else."},
-   "out": {"tr": "{x} bu cümlede yok.", "en": "{x} is not in this sentence."}
+   "out": {"tr": "{x} bu cümlede yok.", "en": "{x} is not in this sentence."},
+   "liya": {"tr": "{x} «{g}» demek: başta لِـ, sonda sükûn; orada olmayana emir.", "en": "{x} means «{g}»: لِـ in front, a silent end; a command for someone not here."},
+   "laya": {"tr": "{x} «{g}» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "{x} means «{g}»: يَـ in front, a silent end; a ban for someone not here."},
+   "emr": {"tr": "{x} «{g}» demek: başında elif var, son harf susar; karşındakine emir.", "en": "{x} means «{g}»: an alif in front, a silent end; a command to the one before you."},
+   "nahy": {"tr": "{x} «{g}» demek: başında تَـ var, son harf susar; karşındakine yasak.", "en": "{x} means «{g}»: تَـ in front, a silent end; a ban to the one before you."},
+   "m0": {"tr": "{x} «{g}» demek: sona hiçbir ek gelmemiş; tek erkek.", "en": "{x} means «{g}»: nothing is added at the end; one man."},
+   "m1": {"tr": "{x} «{g}» demek: sonda uzun «â» var; iki kişi.", "en": "{x} means «{g}»: a long «ā» at the end; two people."},
+   "m2": {"tr": "{x} «{g}» demek: sonda uzun «û» var; ikiden çok erkek.", "en": "{x} means «{g}»: a long «ū» at the end; more than two men."},
+   "m3": {"tr": "{x} «{g}» demek: sonda sükûnlu تْ var; tek kadın.", "en": "{x} means «{g}»: a silent تْ at the end; one woman."},
+   "m4": {"tr": "{x} «{g}» demek: sonda ـتَا var; iki kadın.", "en": "{x} means «{g}»: ـتَا at the end; two women."},
+   "m5": {"tr": "{x} «{g}» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.", "en": "{x} means «{g}»: ـنَ at the end and a silent letter before it; more than two women."},
+   "m6": {"tr": "{x} «{g}» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "{x} means «{g}»: ـتَ with a fatha at the end; a man before you."},
+   "m7": {"tr": "{x} «{g}» demek: sonda ـتُمَا var; karşındaki iki kişi.", "en": "{x} means «{g}»: ـتُمَا at the end; two people before you."},
+   "m8": {"tr": "{x} «{g}» demek: sonda ـتُمْ var; karşındaki erkekler.", "en": "{x} means «{g}»: ـتُمْ at the end; the men before you."},
+   "m9": {"tr": "{x} «{g}» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "{x} means «{g}»: ـتِ with a kasra at the end; a woman before you."},
+   "m11": {"tr": "{x} «{g}» demek: sonda ـتُنَّ var; karşındaki kadınlar.", "en": "{x} means «{g}»: ـتُنَّ at the end; the women before you."},
+   "m12": {"tr": "{x} «{g}» demek: sonda ötreli ـتُ var; «ben».", "en": "{x} means «{g}»: ـتُ with a damma at the end; «I»."},
+   "m13": {"tr": "{x} «{g}» demek: sonda ـنَا var; «biz».", "en": "{x} means «{g}»: ـنَا at the end; «we»."},
+   "z0": {"tr": "{x} «{g}» demek: başında يَـ var, sona ek gelmemiş; tek erkek.", "en": "{x} means «{g}»: يَـ in front and nothing added at the end; one man."},
+   "z1": {"tr": "{x} «{g}» demek: başında يَـ, sonda ـَانِ var; iki erkek.", "en": "{x} means «{g}»: يَـ in front, ـَانِ at the end; two men."},
+   "z2": {"tr": "{x} «{g}» demek: başında يَـ, sonda ـُونَ var; ikiden çok erkek.", "en": "{x} means «{g}»: يَـ in front, ـُونَ at the end; more than two men."},
+   "z3": {"tr": "{x} «{g}» demek: başında تَـ var, sona ek gelmemiş; هِيَ ile «o (kadın)».", "en": "{x} means «{g}»: تَـ in front, nothing at the end; with هِيَ it is «she»."},
+   "z4": {"tr": "{x} «{g}» demek: başında تَـ, sonda ـَانِ var; هُمَا ile iki kadın.", "en": "{x} means «{g}»: تَـ, then ـَانِ at the end; two women, with هُمَا."},
+   "z5": {"tr": "{x} «{g}» demek: başında يَـ, sonda ـْنَ var; ikiden çok kadın.", "en": "{x} means «{g}»: يَـ in front, ـْنَ at the end; more than two women."},
+   "z6": {"tr": "{x} «{g}» demek: başında تَـ var, sona ek gelmemiş; أَنْتَ ile «sen».", "en": "{x} means «{g}»: تَـ in front, nothing at the end; with أَنْتَ it is «you»."},
+   "z7": {"tr": "{x} «{g}» demek: başında تَـ, sonda ـَانِ var; أَنْتُمَا ile «ikiniz».", "en": "{x} means «{g}»: تَـ in front, ـَانِ at the end; with أَنْتُمَا, you two."},
+   "z8": {"tr": "{x} «{g}» demek: başında تَـ, sonda ـُونَ var; karşındaki erkekler.", "en": "{x} means «{g}»: تَـ in front, ـُونَ at the end; the men before you."},
+   "z9": {"tr": "{x} «{g}» demek: başında تَـ, sonda ـِينَ var; karşındaki kadın.", "en": "{x} means «{g}»: تَـ in front, ـِينَ at the end; a woman before you."},
+   "z11": {"tr": "{x} «{g}» demek: başında تَـ, sonda ـْنَ var; karşındaki kadınlar.", "en": "{x} means «{g}»: تَـ in front, ـْنَ at the end; the women before you."},
+   "z12": {"tr": "{x} «{g}» demek: başında أَ var; «ben».", "en": "{x} means «{g}»: أَ in front; «I»."},
+   "z13": {"tr": "{x} «{g}» demek: başında نَـ var; «biz».", "en": "{x} means «{g}»: نَـ in front; «we»."},
+   "cu": {"tr": "Ötre kalırsa bu bir haber olur, emir ya da yasak olmaz.", "en": "If the damma stays it is news, not a command and not a ban."},
+   "pa": {"tr": "Üstün olursa karşındaki erkek olur.", "en": "With a fatha it would be a man before you."},
+   "pi": {"tr": "Esre olursa karşındaki kadın olur.", "en": "With a kasra it would be a woman before you."},
+   "pu": {"tr": "Ötre olursa «ben» demiş olursun.", "en": "With a damma you would say «I»."},
+   "p0": {"tr": "Sükûn olursa «o (kadın)» demiş olursun.", "en": "With a sukun you would say «she»."},
+   "bu": {"tr": "«U» sesi, orta harf ötreliyse gelir.", "en": "The sound «u» comes when the middle letter has a damma."},
+   "bi": {"tr": "«İ» sesi, orta harf ötreli değilse gelir.", "en": "The sound «i» comes when the middle letter has no damma."},
+   "ba": {"tr": "Bu kelimelerde emrin ilk sesi «a» olmaz.", "en": "In these words a command does not begin with «a»."},
+   "c0": {"tr": "Sükûn emirde ve yasakta gelir.", "en": "A sukun comes in a command and in a ban."},
+   "ca": {"tr": "Üstün burada gelmez: emirde ve yasakta son harf susar.", "en": "There is no fatha here: in a command and in a ban the last letter is silent."},
+   "ct": {"tr": "Baştaki harfe bak: يَـ orada olmayana, تَـ karşındakine söylenir.", "en": "Look at the first letter: يَـ is for someone absent, تَـ for the one before you."},
+   "cl": {"tr": "لَمْ geçmişi anlatır; onunla emir ya da yasak olmaz.", "en": "لَمْ speaks of the past; it makes no command and no ban."},
+   "cn": {"tr": "Böyle bir kelime yok: ya ت susar ya önündeki harf, ikisi birden değil.", "en": "There is no such word: either the ت is silent or the letter before it, never both and never neither."}
   },
   "hint": {
    "mazi": {"tr": "En kısa olanı ara: önünde ve ortasında ek harf yok.", "en": "Look for the shortest: no letter is added in front or in the middle."},
@@ -980,7 +3752,41 @@
    "la": {"tr": "Bugünü de yarını da anlatan küçük kelimeyi ara; son harfe dokunmaz.", "en": "Look for the small word that speaks of today and tomorrow; it leaves the last letter alone."},
    "lan": {"tr": "Gelecek için kesin konuşan küçük kelimeyi ara; son harfe üstün verir.", "en": "Look for the small word that speaks firmly about the future; it gives a fatha."},
    "end": {"tr": "Önündeki küçük kelime son harfe ne yapıyordu?", "en": "What did the small word in front do to the last letter?"},
-   "door": {"tr": "Orta harfin harekesini söyle; hangi kapının sesi?", "en": "Say the vowel of the middle letter; which door has that sound?"}
+   "door": {"tr": "Orta harfin harekesini söyle; hangi kapının sesi?", "en": "Say the vowel of the middle letter; which door has that sound?"},
+   "liya": {"tr": "Orada olmayan biri için emir: başta küçük bir لِـ olur.", "en": "A command for someone who is not here: a small لِـ stands in front."},
+   "laya": {"tr": "Orada olmayan biri için yasak: başta يَـ, son harf susar.", "en": "A ban for someone who is not here: يَـ in front, and the last letter is silent."},
+   "emr": {"tr": "Karşındakine emir: başta elif, son harf susar.", "en": "A command to the one before you: an alif in front, and the last letter is silent."},
+   "nahy": {"tr": "Karşındakine yasak: başta تَـ, son harf susar.", "en": "A ban to the one before you: تَـ in front, and the last letter is silent."},
+   "m0": {"tr": "Tek erkek: sona hiçbir ek gelmez.", "en": "One man: nothing is added at the end."},
+   "m1": {"tr": "İki kişi: sonda uzun «â» sesini ara.", "en": "Two people: look for the long «ā» at the end."},
+   "m2": {"tr": "İkiden çok erkek: sonda uzun «û» sesini ara.", "en": "More than two men: look for the long «ū» at the end."},
+   "m3": {"tr": "Tek kadın: sonda sükûnlu bir تْ olur.", "en": "One woman: a silent تْ stands at the end."},
+   "m4": {"tr": "İki kadın: önce ت, sonra uzun «â».", "en": "Two women: first ت, then a long «ā»."},
+   "m5": {"tr": "İkiden çok kadın: sonda ـنَ olur, önündeki harf susar.", "en": "More than two women: ـنَ at the end, and the letter before it is silent."},
+   "m6": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
+   "m7": {"tr": "Karşındaki iki kişi: sonda ـتُمَا olur.", "en": "Two people before you: ـتُمَا at the end."},
+   "m8": {"tr": "Karşındaki erkekler: sonda ـتُمْ olur.", "en": "The men before you: ـتُمْ at the end."},
+   "m9": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
+   "m11": {"tr": "Karşındaki kadınlar: sonda ـتُنَّ olur.", "en": "The women before you: ـتُنَّ at the end."},
+   "m12": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
+   "m13": {"tr": "«Biz»: sonda ـنَا olur.", "en": "«We»: ـنَا at the end."},
+   "z0": {"tr": "Tek erkek: başta يَـ, sonda ek yok.", "en": "One man: يَـ in front, nothing added at the end."},
+   "z1": {"tr": "İki erkek: başta يَـ, sonda ـَانِ.", "en": "Two men: يَـ in front, ـَانِ at the end."},
+   "z2": {"tr": "İkiden çok erkek: başta يَـ, sonda ـُونَ.", "en": "More than two men: يَـ in front, ـُونَ at the end."},
+   "z3": {"tr": "Tek kadın: baştaki harf تَـ olur.", "en": "One woman: the letter in front is تَـ."},
+   "z4": {"tr": "İki kadın: başta تَـ, sonda ـَانِ.", "en": "Two women: تَـ in front, ـَانِ at the end."},
+   "z5": {"tr": "İkiden çok kadın: başta yine يَـ, sonda ـْنَ.", "en": "More than two women: يَـ in front again, ـْنَ at the end."},
+   "z6": {"tr": "Karşındaki erkek: başta تَـ, sonda ek yok.", "en": "A man before you: تَـ in front, nothing added at the end."},
+   "z7": {"tr": "Karşındaki iki kişi: başta تَـ, sonda ـَانِ.", "en": "Two people before you: تَـ in front, ـَانِ at the end."},
+   "z8": {"tr": "Karşındaki erkekler: başta تَـ, sonda ـُونَ.", "en": "The men before you: تَـ in front, ـُونَ at the end."},
+   "z9": {"tr": "Karşındaki kadın: başta تَـ, sonda ـِينَ.", "en": "A woman before you: تَـ in front, ـِينَ at the end."},
+   "z11": {"tr": "Karşındaki kadınlar: başta تَـ, sonda ـْنَ.", "en": "The women before you: تَـ in front, ـْنَ at the end."},
+   "z12": {"tr": "«Ben»: baştaki harf أَ olur.", "en": "«I»: the letter in front is أَ."},
+   "z13": {"tr": "«Biz»: baştaki harf نَـ olur.", "en": "«We»: the letter in front is نَـ."},
+   "kim": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
+   "bas": {"tr": "Orta harfin harekesine bak: ötreyse «u», değilse «i».", "en": "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i»."},
+   "endp": {"tr": "Karşındaki erkeğe üstün, kadına esre, «ben» için ötre.", "en": "A fatha to a man before you, a kasra to a woman, a damma for «I»."},
+   "endc": {"tr": "Haberde ötre kalır; emirde ve yasakta son harf susar.", "en": "In news the damma stays; in a command and in a ban the last letter is silent."}
   }
  }
 }
