@@ -3194,3 +3194,36 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Next:** records, unit tests, checks, whole suite, launch test, stamp, push only when green; then the Ustadh build (cev494, cum494, sin494), then stop, as he asked.
 **Disk:** 6.3 GB free (seven finished worktrees removed; their branches stay).
 **Waiting on people:** `edu2_sonuc.zip`; 256 questions; the story sheets (saf494 19 questions, mua494 14, zem494 14), 13 new lesson sittings, the small book; the look; the lessons; a speaker (198 texts, 248 after the merge).
+
+## 2026-12-26 08:23 UTC — v493 being stamped for its whole suite; the Sarf room changed at the owner's word; 29 new answers of the hoca
+
+- CORRECTION to the 06:44 entry: of ses493's fifteen faults thirteen (not eleven) were in the recording tool (6) and the page's recorder (7), two in the door.
+- 07:0x: both second readers of hcv494 finished: N df08717e (eleven Neden answers; about 359 word explanations were still wrong and are mended; ned-008 stays partly open, 432 of 3,103 ẓarfs), M 6eeb76fc (27 answers, 1,524 places; two were half done, one wrong at three places). Merged into tmp/v493. First refit stopped by me after 26 min (content had changed), second one runs since 07:03.
+- Owner sent edu2_sonuc.zip (07:03). KALDI: 1 of 4 conditions. iʿrāb 63.0 % right (3.5 before), engine 55.0, copy 58.5 in the exam's count; office+state+sign: model 82.0, engine 91.0 (p = 0.0009), copy 84.0; right sentences called wrong 31 of 40; loss flat. Not in the app, no second evening on the same data. Report research/llm/result-edu2-2026-12-26.md; copy of the zip in /home/user/qissa-keep/edu2-sonuc-20261226.
+- Owner (07:1x), as hoca: will give 1000 more sentences; and asked for the Sarf room: first the muhtelife with only the sîga names, bāb names on the buttons, no warning on mezîd bābs, a warning only on a wrong sülâsî bāb, muttaride kept below. Built on tmp/srf493 (9fb7187d): 2,344 roots by twelve bābs, no warning; 800 own bābs, none called wrong. Found on the way: the first visit's hint pushed every Atölye tool a screen down on wide screens (live v492 too), mended. Two level-2 stories had one cover: changed. Cover set stood 1,720 bytes over its budget in the page: brought under it (230,559 of 233,000), budget not moved.
+- Refit finished 07:58: i'rab model 2,832 weights over 97,331 rows, held out 66.5 / 81.6; the engine votes and the closed spellings (nouns 1,165,561, verbs 192,723 questions) differ in 0. Committed 7f300d1c.
+- Merged Sarf room (04887448). 361 unit tests green at 08:02.
+- Faults the merge showed, all mended: 65 lines of the new sittings against the hoca's own rulings (names of the vowels, «asla» after lan), one gloss (hamala), twenty zarfs of the new stories without a named governor (14.2 % against the limit of 14; read sentence by sentence, not the limit moved; four that can be read two ways keep the general words, 9e27ca7b), two checks that still expected an older picture and an older first word.
+- Running: `finish93.sh` (stamp, inventory, hosted launch test) since 08:12 on tmp/v493 26efd3fd (scratch v493/); then the whole suite. Nothing of v493 is pushed.
+- The hoca answered 29 more questions 06:56-07:11 (67 of 294). 08:14 a hand began to put them in on tmp/hcv495 (worktree q-hcv495, scratch hcv495/), base tmp/v493; they go into v494 so that v493 is not held up. So far: 79 words in 72 glossaries corrected as he said. Open with him: on whose view the fatwa on waqf rests (his note and our note, from al-Ikhtiyar 3:40, say different things): nothing built.
+**Owner:** wishes to be told when v493 is green; will send 1,000 sentences.
+**Next:** whole suite, push only when green, GitHub, tell him; then the Ustadh build (v494) with these answers; then stop, as he asked.
+**Waiting on people:** 227 questions; three story sheets, 13 sittings, the small book; the look; the lessons; a speaker; whether v492 is deployed.
+
+## 2026-12-26 10:34 UTC — v493's first whole suite had sixteen reds; all mended or judged, the second suite runs
+
+- finish93 ended 08:36, every gate green (inventory, hosted bundle, launch test).
+- v493, whole suite on the merged tree (08:36–09:34): 952 checks, 936 green, 16 red. Bundle and launch test green. No limit was lowered; each red was traced to its cause:
+  - engine faults mended: the question «مَا» inside a sentence and «أَوَّلَ مَا» (WujuhEngine); «يَا أَبَا …» called built instead of naṣb (CaseEngine and its Python twin); «أَوْحَى اللهُ إِلَى نُوحٍ: أَنَّهُ» (InnaEngine); a gloss of one place («here in Abū Yūsuf») shown for the prophet Yūsuf's name in an older story (both twins).
+  - Python only: the shelf index did not weigh later stories as the page does (ص ل ح order).
+  - layout: a style of the new Sarf room moved the lab's summary line by 7 px; scoped to that room.
+  - judged by reading: 16 contradictions of the two new series and 4 of the case engine, all the engine's (delta files mua494, case371).
+  - pins taken again with a count or field-by-field proof: v334, wave 208, Shudhūr hashes, sila ref, one Emsile example.
+- One of the hoca's applied lines (إِحْدَى, tasrif-al-izzi 6:s1) was put back to its old text: it contradicts the line of كَانَ in the same sentence, which he has not been asked about. The question was put to him; both go in together.
+- Each of the sixteen was run again alone and is green. The mend of the glosses made one unit test red (its record of the page was old); the record was taken again from the page (1,165,561 questions, 0 differ between the twins) and its file passes. All other unit tests were green (351 of 352 in that run); the whole set was not run again after that.
+- CORRECTION within these notes: of the case engine's disagreements 21 were judged, not 4 (the first list showed only eight at a time), and of the two series 17, not 16. One of the 21 («idha» of surprise) is right on both views; the others are the engine's. A gap left open: the first person of Form IV after «an» read as a passive past.
+- Committed a2fedfe4 on tmp/v493 (worktree q-m493, not pushed). Since 10:33: bundle, launch test, second whole suite (scratch v493/last93.log, suiteC/).
+- hcv495 (worktree q-hcv495, scratch hcv495/), the 29 answers for v494: all entered as far as they can be, head 82360ac7; of the 118 Kafiya sentences (met-147) 31 replaced, 7 were right already; its own checks run, no report yet.
+**Owner:** no message since the last entry. Asked of him now: may the line of kana in tasrif-al-izzi 6:s1 drop «its noun is a hidden huwa», so that his answer on ihda can stand.
+**Next:** if the suite is green: merge the trace, push, GitHub, tell him; then the Ustadh build with hcv495 (v494); then stop, as he asked.
+**Waiting on people:** the kana line; 227 questions and the new sheets; the 1,000 sentences; the look; the lessons; a speaker; whether v492 is deployed.
