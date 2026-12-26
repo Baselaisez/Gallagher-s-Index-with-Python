@@ -1,7 +1,7 @@
 {
  "v": 1,
  "review": "pending-scholarly-review",
- "note": "(v491-UST) the frames of the small teacher (Ustad491 in prototype/reader.html). Slots: {W} the word, {ENDING} the ending seen on it, {GOVERNOR} the word that governs it, {SOURCE} a book and its page (never our own lines). No suffix may hang on a slot. Plain word first, the term in brackets after it.",
+ "note": "(v491-UST) the frames of the small teacher (Ustad491 in prototype/reader.html). Slots: {W} the word, {ENDING} the ending seen on it, {GOVERNOR} the word that governs it, {SOURCE} a book and its page (never our own lines), {V} the second word of a pair. No suffix may hang on a slot. Plain word first, the term in brackets after it. (v494-CEV) cells: right office → chosen office → the reply to that very choice. It speaks of the choice («… dersen»), never of the learner's thought; the reason goes from the office to its governor, never from the ending to the office; one statement and one question. A cell under «fused» is for a jarr letter joined to the word. A cell with an empty slot is not said: the office's hint stands in its place. pair: two words after a telling, «which one».",
  "fixed": {
   "first": { "tr": "Ben bir programım. Kaideyi gösterir, birlikte düşünürüm; hocanın yerini tutmam.", "en": "I am a program. I show the rule and think with you; I do not take a teacher's place." },
   "rule": { "tr": "Kaide bunu gösteriyor.", "en": "The rule shows this." },
@@ -14,12 +14,14 @@
  "say": {
   "ask": { "tr": "{W}: sonu neden {ENDING}?", "en": "{W}: why does it end in {ENDING}?" },
   "like": { "tr": "Bir benzeri. {W}: sonu neden {ENDING}?", "en": "One like it. {W}: why does it end in {ENDING}?" },
+  "next": { "tr": "Bir soru daha. {W}: sonu neden {ENDING}?", "en": "One more. {W}: why does it end in {ENDING}?" },
   "yes": { "tr": "Evet.", "en": "Yes." },
   "no": { "tr": "Bu değil.", "en": "Not this one." },
   "source": { "tr": "Bu bahsin yeri: {SOURCE}", "en": "Where this is treated: {SOURCE}" }
  },
  "button": {
   "open": { "tr": "Neden böyle bitiyor?", "en": "Why does it end this way?" },
+  "short": { "tr": "Neden?", "en": "Why?" },
   "tell": { "tr": "Cevabı söyle", "en": "Tell me the answer" },
   "done": { "tr": "Tamam", "en": "All right" },
   "name": { "tr": "Kıssa Üstâdı", "en": "Qissa Ustadh" }
@@ -32,6 +34,55 @@
   "jarr": { "tr": "kesre (ـِ)", "en": "kasra (ـِ)" },
   "jarr2": { "tr": "iki kesre (ـٍ)", "en": "double kasra (ـٍ)" },
   "jazm": { "tr": "sükûn (ـْ)", "en": "sukūn (ـْ)" }
+ },
+ "cells": {
+  "fail": {
+   "maful": { "tr": "Mef'ûlün bih dersen, {GOVERNOR} fiili kimin ya da neyin hakkında söylenmiş olur?", "en": "If you say object (mafʿūl bihi), of whom or of what is the verb {GOVERNOR} said?" },
+   "majrur": { "tr": "Mecrûr dersen, onu mecrûr kılan bir cer harfi ararız. {GOVERNOR} ise bir fiil: kimin ya da neyin hakkında söylenmiş?", "en": "If you say majrūr, we look for a jarr letter that makes it so. But {GOVERNOR} is a verb: of whom or of what is it said?" }
+  },
+  "maful": {
+   "fail": { "tr": "Fâil dersen, {GOVERNOR} fiili bunun hakkında söylenmiş olur. Bu kelime işi yapan mı, işin yöneldiği mi?", "en": "If you say doer (fāʿil), the verb {GOVERNOR} is said of this word. Is it the one who does it, or the one at which it is aimed?" },
+   "majrur": { "tr": "Mecrûr dersen, onu mecrûr kılan bir cer harfi ararız. {GOVERNOR} ise bir fiil: bu iş kime ya da neye yönelik?", "en": "If you say majrūr, we look for a jarr letter that makes it so. But {GOVERNOR} is a verb: at whom or at what is it aimed?" }
+  },
+  "majrur": {
+   "fail": { "tr": "Fâil dersen, bir fiil bunun hakkında söylenmiş olur. Hemen önünde {GOVERNOR} var: bu bir fiil mi, harf mi?", "en": "If you say doer (fāʿil), a verb is said of this word. Right before it stands {GOVERNOR}: is that a verb or a letter?" },
+   "mudafIlayh": { "tr": "Ama cer hâli doğru. Bu cerri ne getirdi: hemen önündeki {GOVERNOR} bir harf mi, isim mi?", "en": "But the case is right: jarr. What brought it: is {GOVERNOR}, right before it, a letter or a noun?" }
+  },
+  "fused": {
+   "fail": { "tr": "Fâil dersen, bir fiil bunun hakkında söylenmiş olur. Kelimenin başında {GOVERNOR} var: bu bir fiil mi, harf mi?", "en": "If you say doer (fāʿil), a verb is said of this word. At its front stands {GOVERNOR}: is that a verb or a letter?" },
+   "mudafIlayh": { "tr": "Ama cer hâli doğru. Bu cerri ne getirdi: kelimenin başındaki {GOVERNOR} bir harf mi, isim mi?", "en": "But the case is right: jarr. What brought it: is {GOVERNOR}, joined to its front, a letter or a noun?" }
+  },
+  "mudafIlayh": {
+   "majrur": { "tr": "Ama cer hâli doğru. Bu cerri ne getirdi: hemen önündeki {GOVERNOR} bir harf mi, isim mi?", "en": "But the case is right: jarr. What brought it: is {GOVERNOR}, right before it, a letter or a noun?" },
+   "maful": { "tr": "Mef'ûlün bih dersen, bir fiilin işi ona yönelik olur. Hemen önünde {GOVERNOR} var: bu bir fiil mi, isim mi?", "en": "If you say object (mafʿūl bihi), a verb is aimed at it. Right before it stands {GOVERNOR}: is that a verb or a noun?" }
+  },
+  "mubtada": {
+   "maful": { "tr": "Mef'ûlün bih dersen, onu mansûb kılan bir fiil ararız. Bu cümlede böyle bir fiil var mı?", "en": "If you say object (mafʿūl bihi), we look for a verb that makes it manṣūb. Is there such a verb in this sentence?" },
+   "majrur": { "tr": "Mecrûr dersen, onu mecrûr kılan bir cer harfi ararız. Kelimenin hemen önünde böyle bir harf var mı?", "en": "If you say majrūr, we look for a jarr letter that makes it so. Does such a letter stand right before the word?" }
+  },
+  "khabar": {
+   "maful": { "tr": "Mef'ûlün bih dersen, onu mansûb kılan bir fiil ararız. Cümle, söz ettiği şey hakkında ne söylüyor?", "en": "If you say object (mafʿūl bihi), we look for a verb that makes it manṣūb. What does the sentence say about the thing it speaks of?" },
+   "mudafIlayh": { "tr": "Muzâfun ileyh dersen, hemen önündeki isme bağlanır ve mecrûr olur. Cümle, söz ettiği şey hakkında ne söylüyor?", "en": "If you say muḍāf ilayh, it is joined to the noun right before it and is majrūr. What does the sentence say about the thing it speaks of?" }
+  },
+  "jazm": {
+   "nasb": { "tr": "Nasb dersen, fiilin önünde لَنْ gibi bir harf ararız. Hemen önünde {GOVERNOR} var: muzâri fiili nasb mı eder, cezm mi?", "en": "If you say naṣb, we look for a letter like لَنْ before the verb. Right before it stands {GOVERNOR}: does it make a muḍāriʿ verb manṣūb or majzūm?" },
+   "bare": { "tr": "Ref' dersen, fiilin önünde onu nasb ya da cezm eden bir harf bulunmaz. Fiilin hemen önünde {GOVERNOR} var: muzâri fiili hangi hâle sokar?", "en": "If you say rafʿ, no letter of naṣb or jazm stands before the verb. Right before it stands {GOVERNOR}: into which state does it put a muḍāriʿ verb?" }
+  },
+  "nasb": {
+   "jazm": { "tr": "Cezm dersen, fiilin önünde لَمْ gibi bir harf ararız. Hemen önünde {GOVERNOR} var: muzâri fiili nasb mı eder, cezm mi?", "en": "If you say jazm, we look for a letter like لَمْ before the verb. Right before it stands {GOVERNOR}: does it make a muḍāriʿ verb manṣūb or majzūm?" },
+   "bare": { "tr": "Ref' dersen, fiilin önünde onu nasb ya da cezm eden bir harf bulunmaz. Fiilin hemen önünde {GOVERNOR} var: muzâri fiili hangi hâle sokar?", "en": "If you say rafʿ, no letter of naṣb or jazm stands before the verb. Right before it stands {GOVERNOR}: into which state does it put a muḍāriʿ verb?" }
+  }
+ },
+ "pair": {
+  "jarr": { "tr": "{W} ve {V}: ikisi de mecrûr.", "en": "{W} and {V}: both are majrūr." },
+  "verb": { "tr": "{W} ve {V}: ikisi de {GOVERNOR} fiiline bağlı.", "en": "{W} and {V}: both belong to the verb {GOVERNOR}." },
+  "word": { "tr": "{W} ve {V}: aynı kelime, iki ayrı son.", "en": "{W} and {V}: one word, two endings." },
+  "which": {
+   "fail": { "tr": "Yapan ya da o hâlde olan (fâil) hangisi?", "en": "Which one does it, or is in that state (fāʿil)?" },
+   "maful": { "tr": "Fiilin nesnesi (mef'ûlün bih) hangisi?", "en": "Which one is the object of the verb (mafʿūl bihi)?" },
+   "majrur": { "tr": "Hangisini, cümlede duran bir cer harfi mecrûr kıldı?", "en": "Which one is made majrūr by a jarr letter that stands in the sentence?" },
+   "mudafIlayh": { "tr": "Önündeki isme bağlandığı için mecrûr olan (muzâfun ileyh) hangisi?", "en": "Which one is majrūr because it is joined to the noun before it (muḍāf ilayh)?" }
+  }
  },
  "office": {
   "fail": {
