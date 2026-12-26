@@ -1,0 +1,477 @@
+{
+ "note": "What the hoca has judged in the «Neden» chains (v494-KAV), one entry a chain. `read` is the Turkish text shown to him; there the closing sentence stood without the word repeated in «…» at its end, since that word was the heading. `ar` is the sentence the word stands in, as he was then given it, with the one before and after. `words` are his own. An entry counts only while the page shows that very text in that very sentence. `now` stands where sentences were added or reworded afterwards at his word: the page then says that he has not seen those sentences. `item` is the number of his answer on the reading page of 26 December. `wajh` holds a second reading he allowed at ONE place. tools/hoca492.py neden checks it. Nothing is written here that has not happened; no name is shown. `answers` holds his eleven answers of 26 December 2026 on the chains (v494-HCV-N): what was asked, his choice and his words, what the page does since, at how many words. `kalip` holds the sentences of the patterns he approved.",
+ "entries": [
+  {
+   "story": "adam-wa-iblis",
+   "chapter": 2,
+   "sentence": "s1",
+   "token": 1,
+   "word": "اللهُ",
+   "ar": "فَسَأَلَهُ اللهُ لِمَاذَا لَمْ تَسْجُدْ مَعَ السَّاجِدِينَ",
+   "verdict": "dogru",
+   "words": "Yes Se'ele is verb hu is mef'ul and zamir-i mansub-i muttasil Allah is fail",
+   "date": "2026-12-25",
+   "read": [
+    "«اللهُ», «سَأَلَهُ» fiilinin fâilidir.",
+    "Fâil, merfû olan ma'mûllerdendir. Onu ref' eden âmil: «سَأَلَهُ».",
+    "«اللهُ» müfred bir isimdir; başında «ال» vardır. Böyle isimlerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «اللهُ»."
+   ],
+   "sha256": "f145e972afd269406cb1b3c3290692ec349cddac3f61734f55408fb26f4a2b71",
+   "now": [
+    "«اللهُ», «سَأَلَهُ» fiilinin fâilidir.",
+    "Fâil, merfû olan ma'mûllerdendir. Onu ref' eden âmil: «سَأَلَهُ».",
+    "«اللهُ» lafza-i celâldir; ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «اللهُ»."
+   ]
+  },
+  {
+   "story": "adam-wa-iblis",
+   "chapter": 2,
+   "sentence": "s1",
+   "token": 4,
+   "word": "تَسْجُدْ",
+   "ar": "فَسَأَلَهُ اللهُ لِمَاذَا لَمْ تَسْجُدْ مَعَ السَّاجِدِينَ",
+   "verdict": "dogru",
+   "words": "Yes, tescüd is majzum with lam, fail is mustatir anta",
+   "date": "2026-12-25",
+   "read": [
+    "«تَسْجُدْ» muzâri fiildir.",
+    "Cezm edatından sonra gelen muzâri meczûm olur. Onu cezmeden âmil: «لَمْ».",
+    "Son harfi sahihtir ve ona fâil zamiri bitişmemiştir. Böyle fiillerin cezm alâmeti sükûndur.",
+    "Bu yüzden sonu sükûn ile okunur: «تَسْجُدْ».",
+    "Fâili, fiilin içindeki gizli zamirdir: «أَنْتَ»."
+   ],
+   "sha256": "84e43cc82624bfdfc490358f2296b037108b1e24df043328b5c52941db5c8b5a"
+  },
+  {
+   "story": "adam-wa-iblis",
+   "chapter": 2,
+   "sentence": "s1",
+   "token": 6,
+   "word": "السَّاجِدِينَ",
+   "ar": "فَسَأَلَهُ اللهُ لِمَاذَا لَمْ تَسْجُدْ مَعَ السَّاجِدِينَ",
+   "verdict": "dogru",
+   "words": "Yes it was my intention.",
+   "date": "2026-12-25",
+   "read": [
+    "«السَّاجِدِينَ» muzâfun ileyhtir: önündeki «مَعَ» kelimesi ona bağlanmıştır (tamlama).",
+    "Muzâfun ileyh, mecrûr olan ma'mûllerdendir. Onu cerreden âmil: «مَعَ».",
+    "«السَّاجِدِينَ» cem-i müzekker sâlimdir. Böyle isimlerin cer alâmeti yâdır.",
+    "Bu yüzden sonunda yâ vardır: «السَّاجِدِينَ»."
+   ],
+   "sha256": "dcf761880c207ee6d214a2efe3728479a35383e225e7123e584f8c408737c9c5"
+  },
+  {
+   "story": "adam-wa-iblis",
+   "chapter": 4,
+   "sentence": "s2",
+   "token": 6,
+   "word": "تَوْبَتَنَا",
+   "ar": "وَقَالَا يَا رَبَّنَا أَخْطَأْنَا وَنَدِمْنَا فَاقْبَلْ تَوْبَتَنَا",
+   "verdict": "dogru",
+   "words": "Tavwabatana is mef'ulün bih and mansub",
+   "date": "2026-12-25",
+   "read": [
+    "«تَوْبَتَنَا» mef'ûlün bihtir (nesne): «اقْبَلْ» fiilinin işi ona yönelir.",
+    "Mef'ûlün bih, mansûb olan ma'mûllerdendir. Onu nasbeden âmil: «اقْبَلْ».",
+    "«تَوْبَتَنَا» müfred bir isimdir; burada muzâftır. Böyle isimlerin nasb alâmeti fethadır.",
+    "Bu yüzden sonu fetha ile okunur: «تَوْبَتَنَا».",
+    "Sondaki «نَا» zamirdir ve mebnîdir; yeri cer yeridir (muzâfun ileyh)."
+   ],
+   "sha256": "1af2dd9660c701b7018660a7dc0364c8309c41cc49398c8731fe12153a93c6b6",
+   "now": [
+    "«تَوْبَتَنَا» mef'ûlün bihtir (nesne): «اقْبَلْ» fiilinin işi ona yönelir.",
+    "Mef'ûlün bih, mansûb olan ma'mûllerdendir. Onu nasbeden âmil: «اقْبَلْ».",
+    "«تَوْبَتَنَا» müfred bir isimdir; burada muzâftır. Müfred isim ya da cem-i mükesser isimlerin nasb alâmeti fethadır.",
+    "Bu yüzden sonu fetha ile okunur: «تَوْبَتَنَا».",
+    "Sondaki «نَا» zamirdir ve mebnîdir; yeri cer yeridir (muzâfun ileyh)."
+   ]
+  },
+  {
+   "story": "al-asad-wa-al-far",
+   "chapter": 3,
+   "sentence": "s3",
+   "token": 4,
+   "word": "سَرِيعًا",
+   "ar": "سَمِعَ الْفَأْرُ صَوْتَهُ فَجَاءَ سَرِيعًا",
+   "verdict": "dogru",
+   "words": "Yes it is hâl.",
+   "date": "2026-12-25",
+   "read": [
+    "«سَرِيعًا» hâldir: iş olurken sahibinin nasıl olduğunu bildirir.",
+    "Hâl, mansûb olan ma'mûllerdendir. Onu nasbeden âmil, cümlede işi bildiren kelimedir (fiil ya da fiil gibi amel eden bir kelime). Böyle bir kelime yoksa söylenmemiş sayılır (takdir edilir).",
+    "«سَرِيعًا» müfred, munsarif bir isimdir. Böyle isimlerin nasb alâmeti fethadır.",
+    "Bu yüzden sonu fetha ile okunur: «سَرِيعًا»."
+   ],
+   "sha256": "6667971a592609e47119cf428eb8b3e52de9bce424e6c928368ddfb751ce9d10",
+   "now": [
+    "«سَرِيعًا» hâldir: iş olurken sahibinin nasıl olduğunu bildirir.",
+    "Hâl, mansûb olan ma'mûllerdendir. Onu nasbeden âmil, cümlede işi bildiren kelimedir (fiil ya da fiil gibi amel eden bir kelime). Böyle bir kelime yoksa söylenmemiş sayılır (takdir edilir).",
+    "«سَرِيعًا» müfred, munsarif bir isimdir. Müfred isim ya da cem-i mükesser isimlerin nasb alâmeti fethadır.",
+    "Bu yüzden sonu fetha ile okunur: «سَرِيعًا»."
+   ]
+  },
+  {
+   "story": "al-asad-wa-al-far",
+   "chapter": 4,
+   "sentence": "s1",
+   "token": 2,
+   "word": "أَشْكُرُكَ",
+   "ar": "قَالَ الْأَسَدُ أَشْكُرُكَ يَا صَدِيقِي الصَّغِيرَ",
+   "verdict": "dogru",
+   "words": "Eşkuruke is both magul al-qawl and i'rab mahki (quoted i'rab) and both mef'ulün bih makamında fiil.",
+   "date": "2026-12-25",
+   "read": [
+    "«أَشْكُرُكَ» muzâri fiildir.",
+    "Önünde onu nasbeden ya da cezmeden bir âmil yoktur; böyle muzâri merfûdur. Âmili mânevîdir: bu âmillerden uzak olması.",
+    "Son harfi sahihtir ve ona fâil zamiri bitişmemiştir. Böyle fiillerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «أَشْكُرُكَ».",
+    "Fâili, fiilin içindeki gizli zamirdir: «أَنَا».",
+    "Sondaki «كَ» zamirdir ve mebnîdir; yeri nasb yeridir (mef'ûlün bih)."
+   ],
+   "sha256": "4c283d117e8446f8a47c9935a69cdc7ddf191d5565abb4768cc2d58ad35ff761",
+   "now": [
+    "«أَشْكُرُكَ» muzâri fiildir.",
+    "Önünde onu nasbeden ya da cezmeden bir âmil yoktur; böyle muzâri merfûdur. Âmili mânevîdir; o da isim yerine kullanılabilmesi ve isme müşâbehetidir (benzemesidir).",
+    "Son harfi sahihtir ve ona fâil zamiri bitişmemiştir. Böyle fiillerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «أَشْكُرُكَ».",
+    "Bu fiilin cümlesi, «قَالَ» fiiliyle söylenen sözdür (makûlü'l-kavl). Bu söz bir bütün olarak o fiilin mef'ûlün bihidir ve mahallen mansûbdur; içindeki kelimeler kendi i'rabını korur (hikâye).",
+    "Fâili, fiilin içindeki gizli zamirdir: «أَنَا».",
+    "Sondaki «كَ» zamirdir ve mebnîdir; yeri nasb yeridir (mef'ûlün bih)."
+   ]
+  },
+  {
+   "story": "al-asad-wa-al-far",
+   "chapter": 4,
+   "sentence": "s1",
+   "token": 5,
+   "word": "الصَّغِيرَ",
+   "ar": "قَالَ الْأَسَدُ أَشْكُرُكَ يَا صَدِيقِي الصَّغِيرَ",
+   "verdict": "dogru",
+   "words": "First saghir is sifat of munada sadiqî",
+   "date": "2026-12-25",
+   "read": [
+    "«الصَّغِيرَ» na'ttır (sıfat): önceki bir ismi niteler.",
+    "Na't tâbi'dir: ayrı bir âmili yoktur, uyduğu kelimenin i'rabını alır. O kelime burada mansûbdur; öyleyse bu da mansûbdur.",
+    "«الصَّغِيرَ» müfred bir isimdir; başında «ال» vardır. Böyle isimlerin nasb alâmeti fethadır.",
+    "Bu yüzden sonu fetha ile okunur: «الصَّغِيرَ»."
+   ],
+   "sha256": "f00887ca3b5b08e9a889ba11b1aa08ae97405d8617b6b43787c54e7fc077db01",
+   "now": [
+    "«الصَّغِيرَ» na'ttır (sıfat): önceki bir ismi niteler.",
+    "Na't tâbi'dir: ayrı bir âmili yoktur, uyduğu kelimenin i'rabını alır. O kelime burada mansûbdur; öyleyse bu da mansûbdur.",
+    "«الصَّغِيرَ» müfred bir isimdir; başındaki «ال» isim olduğuna delildir. Müfred isim ya da cem-i mükesser isimlerin nasb alâmeti fethadır.",
+    "Bu yüzden sonu fetha ile okunur: «الصَّغِيرَ»."
+   ]
+  },
+  {
+   "story": "al-asad-wa-al-far",
+   "chapter": 4,
+   "sentence": "s2",
+   "token": 1,
+   "word": "صَغِيرٌ",
+   "ar": "أَنْتَ صَغِيرٌ وَلٰكِنَّكَ نَفَعْتَنِي",
+   "verdict": "dogru",
+   "words": "second is khabar.",
+   "date": "2026-12-25",
+   "read": [
+    "«صَغِيرٌ» haberdir: mübtedâ hakkında verilen bilgi odur.",
+    "Haber, merfû olan ma'mûllerdendir. Onu ref' eden, söylenen bir kelime değildir; âmili mânevîdir: ibtidâ.",
+    "«صَغِيرٌ» müfred, munsarif bir isimdir. Böyle isimlerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «صَغِيرٌ»."
+   ],
+   "sha256": "4fc9e879bec6a2037123d9f4859067c37c0cf77ae63fe509a5caaa549d118e34",
+   "now": [
+    "«صَغِيرٌ» haberdir: mübtedâ hakkında verilen bilgi odur.",
+    "Haber, merfû olan ma'mûllerdendir. Onu ref' eden, söylenen bir kelime değildir; âmili mânevîdir: ibtidâ.",
+    "«صَغِيرٌ» müfred, munsarif bir isimdir. Müfred isim ya da cem-i mükesser isimlerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «صَغِيرٌ»."
+   ]
+  },
+  {
+   "story": "ashab-al-kahf",
+   "chapter": 3,
+   "sentence": "s2",
+   "token": 2,
+   "word": "مُؤْمِنِينَ",
+   "ar": "وَصَارَ أَهْلُهَا مُؤْمِنِينَ يَعْبُدُونَ اللهَ وَحْدَهُ",
+   "verdict": "dogru",
+   "words": "Yes sare's khabar",
+   "date": "2026-12-25",
+   "read": [
+    "«مُؤْمِنِينَ», «صَارَ» fiilinin haberidir: ismi hakkında verilen bilgi odur.",
+    "Kâne'nin haberi, mansûb olan ma'mûllerdendir. Onu nasbeden âmil: «صَارَ».",
+    "«مُؤْمِنِينَ» cem-i müzekker sâlimdir. Böyle isimlerin nasb alâmeti yâdır.",
+    "Bu yüzden sonunda yâ vardır: «مُؤْمِنِينَ»."
+   ],
+   "sha256": "bb76311818469f07227ebf98ff88b90e8a209a29e7c34dc50b8aea6dfa0936f4",
+   "now": [
+    "«مُؤْمِنِينَ», «صَارَ» fiilinin haberidir: ismi hakkında verilen bilgi odur.",
+    "«صَارَ», kâne'nin kardeşlerindendir. Onun haberi, mansûb olan ma'mûllerdendir. Onu nasbeden âmil: «صَارَ».",
+    "«مُؤْمِنِينَ» cem-i müzekker sâlimdir. Böyle isimlerin nasb alâmeti yâdır.",
+    "Bu yüzden sonunda yâ vardır: «مُؤْمِنِينَ»."
+   ]
+  },
+  {
+   "story": "al-ghurab-wa-jaruh",
+   "chapter": 1,
+   "sentence": "s3",
+   "token": 4,
+   "word": "طِرْ",
+   "ar": "رَأَى الْغُرَابُ الْقِطَّ فَصَاحَ طِرْ يَا عُصْفُورُ",
+   "verdict": "dogru",
+   "words": "It is emir and maqul al-qawl",
+   "date": "2026-12-25",
+   "read": [
+    "«طِرْ» emir fiilidir.",
+    "Emir, muzârinin cezm alâmeti üzere mebnîdir; burada sükûn üzere.",
+    "Bu yüzden «طِرْ» diye okunur; i'rabda yeri yoktur.",
+    "Fâili, fiilin içindeki gizli zamirdir: «أَنْتَ»."
+   ],
+   "sha256": "d52cec3eb4a0efeac0c24d33f50d3d2574903d740c835dc9fc2d8670e4ff4c13",
+   "now": [
+    "«طِرْ» emir fiilidir.",
+    "Emir, muzârinin cezm alâmeti üzere mebnîdir; burada sükûn üzere.",
+    "Bu yüzden «طِرْ» diye okunur; i'rabda yeri yoktur.",
+    "Bu fiilin cümlesi, «صَاحَ» fiiliyle söylenen sözdür (makûlü'l-kavl); bu fiilde söylemek anlamı vardır. Bu söz bir bütün olarak mef'ûlün bih yerindedir ve mahallen mansûbdur; içindeki kelimeler kendi i'rabını korur (hikâye).",
+    "Fâili, fiilin içindeki gizli zamirdir: «أَنْتَ»."
+   ]
+  },
+  {
+   "story": "al-ghurab-wa-jaruh",
+   "chapter": 1,
+   "sentence": "s2",
+   "token": 1,
+   "word": "قِطٌّ",
+   "ar": "جَاءَ قِطٌّ وَنَظَرَ إِلَى الْعُصْفُورِ",
+   "verdict": "dogru",
+   "words": "Doğru.",
+   "date": "2026-12-26",
+   "item": "ned-001",
+   "read": [
+    "«قِطٌّ» fâildir: «جَاءَ» fiilini yapan odur.",
+    "Fâil, merfû olan ma'mûllerdendir. Onu ref' eden âmil: «جَاءَ».",
+    "«قِطٌّ» müfred, munsarif bir isimdir. Böyle isimlerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «قِطٌّ»."
+   ],
+   "sha256": "212408c2859ff45d98a3de345d2ad829849e87ed3197ea43d00b8970b67b6a8a",
+   "now": [
+    "«قِطٌّ» fâildir: «جَاءَ» fiilini yapan odur.",
+    "Fâil, merfû olan ma'mûllerdendir. Onu ref' eden âmil: «جَاءَ».",
+    "«قِطٌّ» müfred, munsarif bir isimdir. Müfred isim ya da cem-i mükesser isimlerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «قِطٌّ»."
+   ]
+  },
+  {
+   "story": "al-ghurab-wa-al-thalab",
+   "chapter": 1,
+   "sentence": "s3",
+   "token": 2,
+   "word": "الشَّجَرَةِ",
+   "ar": "وَكَانَ تَحْتَ الشَّجَرَةِ ثَعْلَبٌ جَائِعٌ",
+   "verdict": "dogru",
+   "words": "Başındaki \"ال\" takısı buna delil.",
+   "date": "2026-12-26",
+   "item": "ned-002",
+   "read": [
+    "«الشَّجَرَةِ» muzâfun ileyhtir: önündeki «تَحْتَ» kelimesi ona bağlanmıştır (tamlama).",
+    "Muzâfun ileyh, mecrûr olan ma'mûllerdendir. Onu cerreden âmil: «تَحْتَ».",
+    "«الشَّجَرَةِ» müfred bir isimdir; başında «ال» vardır. Böyle isimlerin cer alâmeti kesredir.",
+    "Bu yüzden sonu kesre ile okunur: «الشَّجَرَةِ»."
+   ],
+   "sha256": "0c774525de6344a547d201f865fb0f9876e7abd6f4a6a916740079a6e803dcc2",
+   "now": [
+    "«الشَّجَرَةِ» muzâfun ileyhtir: önündeki «تَحْتَ» kelimesi ona bağlanmıştır (tamlama).",
+    "Muzâfun ileyh, mecrûr olan ma'mûllerdendir. Onu cerreden âmil: «تَحْتَ».",
+    "«الشَّجَرَةِ» müfred bir isimdir; başındaki «ال» isim olduğuna delildir. Böyle isimlerin cer alâmeti kesredir.",
+    "Bu yüzden sonu kesre ile okunur: «الشَّجَرَةِ»."
+   ]
+  },
+  {
+   "story": "al-ghurab-wa-jaruh",
+   "chapter": 1,
+   "sentence": "s2",
+   "token": 3,
+   "word": "إِلَى",
+   "ar": "جَاءَ قِطٌّ وَنَظَرَ إِلَى الْعُصْفُورِ",
+   "verdict": "dogru",
+   "words": "Doğru.",
+   "date": "2026-12-26",
+   "item": "ned-003",
+   "read": [
+    "«إِلَى» harftir: cer harfi. Kendinden sonraki ismi cerreder.",
+    "Harfler mebnîdir: sonları hiç değişmez.",
+    "Harf hiçbir âmilin ma'mûlü olmaz; bu yüzden i'rabda yeri yoktur."
+   ],
+   "sha256": "10bde73072acc4f03c3cee6d4c7a2930e2564ea3bc1f790dcdff861de83b917f"
+  }
+ ],
+ "wajh": [
+  {
+   "story": "adam-wa-iblis",
+   "chapter": 2,
+   "sentence": "s1",
+   "token": 5,
+   "word": "مَعَ",
+   "ar": "فَسَأَلَهُ اللهُ لِمَاذَا لَمْ تَسْجُدْ مَعَ السَّاجِدِينَ",
+   "on": "تَسْجُدْ",
+   "date": "2026-12-25",
+   "tr": "İkinci bir vecih de câizdir: «<bdi lang=\"ar\">مَعَ</bdi>», söylenmeyen bir hâle bağlanır; sanki «<bdi lang=\"ar\">كَائِنًا مَعَ السَّاجِدِينَ</bdi>» denmiştir.",
+   "en": "A second reading is allowed too: «<bdi lang=\"ar\">مَعَ</bdi>» hangs on an unspoken ḥāl, as if one had said «<bdi lang=\"ar\">كَائِنًا مَعَ السَّاجِدِينَ</bdi>».",
+   "words": "Yes it was my intention.",
+   "note": "His answer to the question whether the two wajhs he had allowed are those of «مَعَ» itself (hanging on the verb, or on a dropped ḥāl), the noun after it staying muḍāf ilayh. The sentence is ours; he has not read it."
+  }
+ ],
+ "answers": [
+  {
+   "id": "ned-001",
+   "word": "قِطٌّ",
+   "asked": "Is a doer told rightly so? (3,272 words then)",
+   "verdict": "dogru",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "The chain is an approved pattern (`kalip`). Its rule sentence has since been worded as in his own answer ned-011.",
+   "state": "applied",
+   "at": "3,000 doers in 263 stories stand in the pattern; no other word changed"
+  },
+  {
+   "id": "ned-002",
+   "word": "الشَّجَرَةِ",
+   "asked": "Is a muḍāf ilayh told rightly so? (9,824 words then)",
+   "verdict": "dogru",
+   "words": "Başındaki \"ال\" takısı buna delil.",
+   "date": "2026-12-26",
+   "done": "The chain is an approved pattern. «ال» is now said to show that the word is a noun.",
+   "state": "applied",
+   "at": "16,985 words with «ال» in 273 stories say it in his way"
+  },
+  {
+   "id": "ned-003",
+   "word": "إِلَى",
+   "asked": "Are the particles told rightly so? (18,676 words then)",
+   "verdict": "dogru",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "Nothing changed in the text; the chain of a jarr letter is an approved pattern. The first sentence of another kind of particle was not shown to him, and waits.",
+   "state": "applied",
+   "at": "7,794 jarr letters in 272 stories; their text did not change"
+  },
+  {
+   "id": "ned-004",
+   "word": "أَشْكُرُكَ",
+   "asked": "How shall we say what puts the muḍāriʿ in rafʿ? (no box ticked, only his words)",
+   "verdict": "not",
+   "words": "Muzari'yi ref eden âmil amil-i ma'nevidir. O da isim yerine kullanılabilmesi ve isme müşâbehetidir.",
+   "date": "2026-12-26",
+   "done": "The governor sentence of every marfūʿ muḍāriʿ is his. The older ladder in the books' words still gives the books' own views (al-Kāfiya, Shudhūr, Iẓhār), for they are quotations.",
+   "state": "applied",
+   "at": "6,060 muḍāriʿ verbs in 246 stories"
+  },
+  {
+   "id": "ned-005",
+   "word": "الْفَأْرُ",
+   "asked": "Where we do not know singular from broken plural, shall we say both? He chose: say the one we know, and both only where we do not.",
+   "verdict": "b",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "The number is read from the line, the dictionary and two lists (content/neden494.json).",
+   "state": "applied",
+   "at": "18,354 words in 272 stories now say which of the two; 1,531 words in 171 stories still say both"
+  },
+  {
+   "id": "ned-006",
+   "word": "اللَّهُ",
+   "asked": "Shall the Name be called «a singular noun»? He chose: «lafza-i celâldir; ref' alâmeti dammedir», likewise in naṣb and jarr.",
+   "verdict": "b",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "Its own shape sentence, its own sentence over the table of signs, and its own name in the older ladder.",
+   "state": "applied",
+   "at": "1,780 words in 143 stories"
+  },
+  {
+   "id": "ned-007",
+   "word": "نَعَمْ",
+   "asked": "Shall a particle be named by its kind? He chose: yes, as «cevap harfi», «tahkîk harfi», «gâye harfi», «tefsir harfi».",
+   "verdict": "b",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "The kind is read from the iʿrāb line; a word the line itself calls a noun is not called a particle any more.",
+   "state": "applied",
+   "at": "1,976 particles in 185 stories have a new name; 9 of 18,347 still have the general one; 296 words behind a letter are not called a letter any more"
+  },
+  {
+   "id": "ned-008",
+   "word": "فَوْقَ",
+   "asked": "Shall the governor of a ẓarf be named? He chose: yes where it is known; where there is no verb, «an unspoken word (bulunan)».",
+   "verdict": "b",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "From the line, then from a table read sentence by sentence (content/neden494.json). A ẓarf that can be read two ways keeps the general words. The table goes before the engine: 79 lines say only «by its answer», and at about 120 ẓarfs the engine had named a far verb. The ḥāl was not asked about and keeps them too.",
+   "state": "applied",
+   "at": "3,103 ẓarfs in 243 stories: 1,945 name the governor, 707 say that it is an unspoken word or its unspoken answer, 15 «its answer»; 436 ẓarfs keep the general words; the card «Cümlede âmili» follows the reasons"
+  },
+  {
+   "id": "ned-009",
+   "word": "الثَّوْرُ",
+   "asked": "How shall the doer be told with a verb that tells of a state?",
+   "verdict": "b",
+   "words": "Fiilin isnad edildiği yerdir. Diye ekleyelim.",
+   "date": "2026-12-26",
+   "done": "«… fiilinin fâilidir», with his addition.",
+   "state": "applied",
+   "at": "1,152 doers in 189 stories"
+  },
+  {
+   "id": "ned-010",
+   "word": "يَصِحْنَ",
+   "asked": "Has the muḍāriʿ with the nūn of the women a place when nothing governs it? He chose: yes, rafʿ.",
+   "verdict": "a",
+   "words": "",
+   "date": "2026-12-26",
+   "done": "The chain says «yeri ref' yeridir (mahallen merfû)» as the table does.",
+   "state": "applied",
+   "at": "46 verbs in 13 stories"
+  },
+  {
+   "id": "ned-011",
+   "word": "زَيْدٌ",
+   "asked": "Is the chain of «زَيْدٌ» in his own example «نَصَرَ زَيْدٌ عَمْرًا» right?",
+   "verdict": "dogru",
+   "words": "Zeydün müfred isimdir. Müfred isim ya da cem-i mükesser isimlerin raf' alameti dammedir.",
+   "date": "2026-12-26",
+   "done": "The rule sentence names singular nouns and broken plurals, in rafʿ and in naṣb; in jarr the sentence he approved in ned-002 stands. The example is no sentence of the shelf, so no word carries his mark for it.",
+   "state": "applied",
+   "at": "23,717 words in 276 stories carry the rule in his words",
+   "ar": "نَصَرَ زَيْدٌ عَمْرًا",
+   "read": [
+    "«زَيْدٌ» fâildir: «نَصَرَ» fiilini yapan odur.",
+    "Fâil, merfû olan ma'mûllerdendir. Onu ref' eden âmil: «نَصَرَ».",
+    "«زَيْدٌ» müfred ya da cem-i mükesser, munsarif bir isimdir. Böyle isimlerin ref' alâmeti dammedir.",
+    "Bu yüzden sonu damme ile okunur: «زَيْدٌ»."
+   ]
+  }
+ ],
+ "kalip": {
+  "note": "The sentences of the three chains he called right as patterns (ned-001, ned-002, ned-003), with his own additions in ned-002 and ned-011; the Arabic words are set aside as «». A chain whose every sentence is one of these is written on a pattern he approved, and its foot says so; any other sentence in it, and it waits for him.",
+  "tr": [
+   "«» fâildir: «» fiilini yapan odur",
+   "Fâil, merfû olan ma'mûllerdendir",
+   "Onu ref' eden âmil: «»",
+   "«» müfred, munsarif bir isimdir",
+   "Müfred isim ya da cem-i mükesser isimlerin ref' alâmeti dammedir",
+   "Bu yüzden sonu damme ile okunur: «»",
+   "«» muzâfun ileyhtir: önündeki «» kelimesi ona bağlanmıştır (tamlama)",
+   "Muzâfun ileyh, mecrûr olan ma'mûllerdendir",
+   "Onu cerreden âmil: «»",
+   "«» müfred bir isimdir; başındaki «» isim olduğuna delildir",
+   "Böyle isimlerin cer alâmeti kesredir",
+   "Bu yüzden sonu kesre ile okunur: «»",
+   "«» harftir: cer harfi",
+   "Kendinden sonraki ismi cerreder",
+   "Harfler mebnîdir: sonları hiç değişmez",
+   "Harf hiçbir âmilin ma'mûlü olmaz; bu yüzden i'rabda yeri yoktur"
+  ]
+ }
+}
