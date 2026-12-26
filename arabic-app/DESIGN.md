@@ -130,6 +130,9 @@ border, not a shadow.
 --ease cubic-bezier(.2, .8, .3, 1)
 ```
 
+The word card between half and whole is moved by `transform` alone and cut to
+its half only when it stands still (v493); under a finger it has no easing.
+
 One easing curve for everything. Every transform-based effect sits inside
 `@media (prefers-reduced-motion: no-preference)` — nothing that moves is
 load-bearing.
@@ -186,6 +189,18 @@ scrolls inside the sheet; a `--dur-base` slide that reduced motion turns off;
 focus moves into the sheet when it opens (unless the content placed it, or the
 reader types in a field outside it) and returns to the opener when it closes;
 Escape, the scrim and the close button all close it.
+
+**Word card (v493)** — the one sheet that does not cover what it speaks of.
+A word tapped in a story opens it in one of three states, a class each beside
+`.show`: **`.half493`** (a phone) as high as its three things, the meaning in
+this sentence, «Dinle», «Desteye ekle», and never above 46 dvh; no scrim, not
+modal, the text scrolls and the next word answers a tap; the bottom bar steps
+out of its way. **`.whole493`** (pulled up, the bar pressed, or a tab asked
+for): the sheet above, modal, with its scrim. **`.side493`** (from 1000 px): a
+column of 22 to 26 rem in the margin beside the text, no scrim; the text
+stands to the end side from the start, so that a tap moves no word. The bar
+is a button (44 px, «Tamamını aç» / «Küçült») and follows a finger. No other
+sheet has these states; a new one does not take them.
 
 **Verdict block** — an engine's answer: the form large and centred, then
 labelled rows underneath (`.nida-verdict`, `.ilal-flow`). Arabic first at

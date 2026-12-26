@@ -4098,6 +4098,31 @@ body.lib-mode.rows369.all491 header.app { padding-bottom: 1rem; }
 body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-size: var(--t-md); }
 @media (max-width: 480px) { #story.rows368 .today-card:not(.x368) .tc-hl { white-space: normal; line-height: 1.25; } }
 .ln491:empty + .gl491 { visibility: hidden; }   /* no words yet (a metered line asks for no story by itself): nothing to tap */
+/* ==== v493-KRT BEGIN — THE WORD CARD LEAVES THE SENTENCE IN SIGHT. Only the card of a word tapped in a story. Three states, a class each beside «show»: half493 (a phone: as high as its three
+   things, at most 46dvh; no veil), whole493 (pulled up: the sheet as it was), side493 (from 1000 px: a column in the margin beside the text). body[data-k493] says half or side. */
+.sheet-top .grab493 { display: none; } #sheet.half493 .grab, #sheet.whole493 .grab, #sheet.side493 .grab { display: none; }
+.half493 .grab493, .whole493 .grab493 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: absolute; left: 50%; top: 0; transform: translateX(-50%); min-width: 7.5rem; height: var(--tap); padding: 0 var(--s2); border: 0; background: none; color: var(--ink-soft); font: 600 var(--t-xs)/1.15 var(--ui-font); cursor: pointer; white-space: nowrap; }
+.grab493::before { content: ""; width: 2.6rem; height: 4px; border-radius: 2px; background: var(--ink-soft); opacity: .55; } .grab493:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+.half493 .sheet-top, .whole493 .sheet-top { height: var(--tap); padding: 0; touch-action: none; user-select: none; -webkit-user-select: none; } .half493 .sheet-x, .whole493 .sheet-x { top: 4px; }
+.half493 .sheet-inner, .whole493 .sheet-inner { padding-top: 0; } .half493 .ws-top, .whole493 .ws-top { position: relative; z-index: 4; margin-top: calc(-1 * var(--tap)); pointer-events: none; } .half493 .ws-top .chip, .whole493 .ws-top .chip { max-width: calc(50% - 1.2rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.whole493 .sheet-top::after { height: 6px; }
+#sheet:is(.half493, .whole493):focus-visible { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } #sheet.side493:focus-visible { border-radius: var(--radius-lg); }   /* the ring's 4px corners are for buttons */
+.half493 { touch-action: none; overscroll-behavior: auto; box-shadow: 0 -6px 24px rgba(10,16,20,.16); } .half493:not(.pull493) { height: min(46dvh, max(var(--h493, 12.5rem), 12.5rem)); overflow: hidden; }
+.half493 .ws-head { min-height: calc(min(46dvh, max(var(--h493, 12.5rem), 12.5rem)) - var(--tap) - var(--s4) - env(safe-area-inset-bottom, 0px)); grid-template-rows: auto 1fr auto; margin-bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); } .half493 .ws-main { align-self: start; }
+.half493 :is(.gl491, .w-g2) { display: none; }   /* three things: the other language comes with the whole card */
+.half493.over493:not(.pull493) { overflow-y: auto; touch-action: pan-y; } .half493.over493:not(.pull493) .ws-acts { position: sticky; bottom: 0; background: var(--panel); padding-block: var(--s2); }
+body[data-k493="half"] .tabbar { visibility: hidden; } body[data-k493="half"] { padding-bottom: 46dvh; }
+@media (max-height: 460px) { .half493 .ws-dict { display: none; } }   /* a phone on its side: 46 % is 180 px, the meaning and the two buttons; the dictionary's form was cut through the middle */
+@media (min-width: 1000px) {
+  body:not(.lib-mode) { --k493: clamp(22rem, 50vw - 24.5rem, 26rem); --col493: 24.25rem; --txt493: min(44rem, 100vw - var(--col493) - 1.5rem); --x493: max((100vw - var(--txt493)) / 2, var(--col493)); }
+  body:not(.lib-mode) :is(#story, .legend, footer.note) { max-width: var(--txt493); margin-inline: auto; position: relative; left: calc(var(--x493) - (100vw - var(--txt493)) / 2); }   /* the text stands where it stands with a card open: a tap moves no word */
+  .side493 { left: calc(var(--x493) - 1.25rem - var(--k493)); bottom: auto; top: var(--top493, 8.5rem); width: var(--k493); max-height: calc(100dvh - var(--top493, 8.5rem) - 1rem); border-bottom: 1px solid var(--line); border-radius: var(--radius-lg); transform: translate(-14px, 0); opacity: 0; visibility: hidden; transition: transform var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease); }
+  .side493.show { transform: none; opacity: 1; visibility: visible; } .side493 .sheet-top { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  body[data-k493="side"] .player-pill:not([hidden]) { display: flex; left: calc(var(--x493) + var(--txt493) / 2); }
+}
+@media (prefers-reduced-motion: reduce) { .side493 { transition: none; } }
+@media (forced-colors: active) { .half493, .side493 { border: 2px solid CanvasText; } }
+/* ==== v493-KRT END ==== */
 /* D · the story page on a wide screen: a wide painting, the text in a column of 44rem, one row of reading controls; everything else is in the Aa sheet, the settings and the navigation above */
 @media (min-width: 861px) {
   body:not(.lib-mode) { --measure: 44rem; --desk491: min(62rem, 100vw - 3.5rem); }
@@ -4313,7 +4338,7 @@ if (get("qissa-welcomed") !== "1" && !get("qissa-mylevel") && !L.hash) window.__
 <button class="scrim" id="scrim" aria-label="Close panel"></button>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1">
-  <div class="sheet-top"><div class="grab"></div><h2 class="pg-t491" id="pageT491"></h2><button class="sheet-x" id="sheetClose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6 6 18"/></svg></button></div>
+  <div class="sheet-top"><div class="grab"></div><button class="grab493" id="grab493" type="button" aria-controls="sheetInner"></button><h2 class="pg-t491" id="pageT491"></h2><button class="sheet-x" id="sheetClose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6 6 18"/></svg></button></div>
   <div class="sheet-inner" id="sheetInner"></div>
 </div>
 
@@ -6572,7 +6597,7 @@ const BODY341 = {
     try { addEventListener("online", () => this.pump()); if (this.one && navigator.connection) navigator.connection.addEventListener("change", () => this.pump()); } catch (e) {}
     const go = () => { if (!this.one || !window.caches) return this.pump(); caches.open("qissa-data").then(c => c.keys()).then(ks => { this.have = new Set(ks.map(r => r.url.split("/").pop())); }).catch(() => {}).then(() => this.pump()); };   // (v375-WEB) which packs a returning reader has
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 300 }); else setTimeout(go, 0); },
-  ready(id){ if (Late374.on) { if (!id && Late374.code()) return false; if (this.g350 && !id) return false; } else if (this.g350) return false; if (this.tab375 && !id) return false;   /* (v374-WEB) a story needs its own body only: the core code draws it without the grammar tables */
+  ready(id){ if (this.part493) return true; /* (v493-KRT) one word card is being built from its own story */ if (Late374.on) { if (!id && Late374.code()) return false; if (this.g350 && !id) return false; } else if (this.g350) return false; if (this.tab375 && !id) return false;   /* (v374-WEB) a story needs its own body only: the core code draws it without the grammar tables */
     return !this.missing || (id ? !this.missing.has(id) : this.missing.size === 0); },
   stub(st){ for (const k of this.KEYS) Object.defineProperty(st, k, { configurable: true, enumerable: true,
     get(){ (window.__bodyMiss341 = window.__bodyMiss341 || []).push(st.id + ":" + k); return k === "chapters" ? [] : {}; },
@@ -6714,7 +6739,8 @@ const Late374 = {
     for (const f of this.after.splice(0)) { try { f(); } catch (e) {} }
     for (const m of this.marks.splice(0)) this.mark492(m);
     BODY341.settle350(); BODY341.pump(); },
-  settle(){ const w = this.want; if (w && w.word && !this.code() && BODY341.ready() && !this.warm492(0)) this.slices492(); else if (w && (w.hub ? this.hub492() : !this.code()) && (!(w.word || w.shelf) || BODY341.ready())) { this.want = null; if (w.fn) { try { w.fn(); } catch (e) {} } else { const el = w.el.isConnected ? w.el : w.sel && document.querySelector(w.sel); if (el && (!w.word || sheetInner.querySelector(".qw374"))) { this.pass = true; try { el.click(); if (/^(INPUT|SELECT)$/.test(el.tagName)) el.focus(); } finally { this.pass = false; } } } }
+  early493(w){ if (!w || !w.word || w.fn || w.tried || this.code() || !Part493.can(w.el)) return; w.tried = true; next367(() => { if (this.want !== w || !sheetInner.querySelector(".qw374") || !Part493.can(w.el)) return; this.pass = true; try { w.el.click(); } finally { this.pass = false; } if (Part493.card && this.want === w) { this.want = null; this.paint(); } }); },   /* (v493-KRT) the full card on its own story */
+  settle(){ const w = this.want; this.early493(w); if (w && w.word && !this.code() && BODY341.ready() && !this.warm492(0)) this.slices492(); else if (w && (w.hub ? this.hub492() : !this.code()) && (!(w.word || w.shelf) || BODY341.ready())) { this.want = null; if (w.fn) { try { w.fn(); } catch (e) {} } else { const el = w.el.isConnected ? w.el : w.sel && document.querySelector(w.sel); if (el && (!w.word || sheetInner.querySelector(".qw374"))) { this.pass = true; try { el.click(); if (/^(INPUT|SELECT)$/.test(el.tagName)) el.focus(); } finally { this.pass = false; } } } }
     setTimeout(() => this.paint(), 0); },
   // the taps
   gate(e){ if (!Late374.on || Late374.pass || (Late374.ran && BODY341.ready() && Late374.hot492)) return; const k = e.type === "keydown"; if (k && e.key !== "Enter" && e.key !== " ") return;
@@ -6728,18 +6754,18 @@ const Late374 = {
     stop(); L.want = { el: t, sel: L.sel(t), hub }; L.show(); BODY341.pump(); },
   sel(el){ if (el.id) return "#" + CSS.escape(el.id); for (const a of el.attributes) if (/^data-/.test(a.name) && a.value) return `[${a.name}="${CSS.escape(a.value)}"]`; return ""; },
   quick(el){ const f = SENTENCE_FLAT.find(x => x.sec === el.closest(".sentence")), tok = f && f.sen.tokens[+el.dataset.ti]; if (!tok) return; const { sen, ch } = f, ti = +el.dataset.ti, U = ui();
-    const g1 = state.uiLang === "tr" ? "tr" : "en", g2 = g1 === "tr" ? "en" : "tr", en = GLOSSARY[tok.lex] || { lemma: tok.s.full, gloss: { en: "—", tr: "—" }, pos: "" }, ph = phraseAt(sen, ti), pe = ph && GLOSSARY[ph.lex];
+    const g1 = state.uiLang === "tr" ? "tr" : "en", g2 = g1 === "tr" ? "en" : "tr", en = GLOSSARY[tok.lex] || { lemma: tok.s.full, gloss: { en: "—", tr: "—" }, pos: "" }, ph = phraseAt(sen, ti), pe = ph && GLOSSARY[ph.lex], had = state.deck.some(d => d.type === "word" && d.lex === tok.lex);
     if (this.ran) markRead(sen, ch); else { const m = { id: CUR.id, sen, ch, key: progKey(sen, ch, CUR) }; if (this.dead) this.mark492(m); else this.marks.push(m); }
     if (activeWordEl) activeWordEl.classList.remove("active"); activeWordEl = el; el.classList.add("active");
     sheetInner.innerHTML = `<header class="ws-head qw374"><div class="ws-top">${en.pos ? `<span class="chip ws-pos">${posLabel(en.pos)}</span>` : ""}</div>
-      <div class="ws-main"><div class="w-head ws-gl"><div class="w-gl">${Gloss380.html(en.gloss[g1] || en.gloss[g2])}<p class="gloss w-g2"><small>${g2.toUpperCase()}</small>${en.gloss[g2] || ""}</p>
-        ${en.lemma && en.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${en.lemma}</span></p>` : ""}</div></div><p class="lemma ws-ar" lang="ar">${tok.s.full}</p></div></header>
+      <div class="ws-main"><div class="w-head ws-gl"><div class="w-gl">${Gloss380.html(en.gloss[g1] || en.gloss[g2])}${Dil491.html(en.gloss, en.gloss[g1] ? g2 : "")}
+        ${en.lemma && en.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${en.lemma}</span></p>` : ""}</div></div><p class="lemma ws-ar" lang="ar">${tok.s.full}</p></div>${Kart493.acts(`<button class="btn ${had ? "saved" : "primary"}" id="saveBtn"${had ? " disabled" : ""}>${had ? U.saved : U.wsAdd340}</button>`)}</header>
+      <p class="sarf-note" id="qwait374" role="status"></p>
       ${pe ? `<div class="phrase-banner"><div class="pb-ar" lang="ar">${phraseText(sen, ph)}</div><div class="pb-gloss">${T(pe.gloss)}</div></div>` : ""}
       <div class="facts">${en.form ? chip(U.formChip + " " + en.form) : ""}${en.root ? chip(U.rootChip + " " + arSpan(en.root)) : ""}${en.plural ? chip(U.pluralChip + " " + arSpan(en.plural)) : ""}${en.level > 0 ? chip(U.level + " " + en.level, "level") : ""}</div>
       ${tok.segments ? `<div class="segrow">${tok.segments.map(g => { const e = GLOSSARY[g.lex]; return `<span class="seg-item">${g.form}<small>${e ? T(e.gloss) : ""}</small></span>`; }).join("")}</div>` : ""}
-      ${tok.irab ? `<div class="irab-ar" lang="ar">${tok.irab.ar}</div><p class="irab-en">${tok.irab[g1] || tok.irab.en}</p><div class="vm-row">${Review344.markHtml(CUR, tok)}</div>` : ""}
-      <p class="sarf-note" id="qwait374" role="status"></p>`;
-    this.want = { word: true, el }; this.paint(); showSheet(); BODY341.pump(); if (this.ran && BODY341.ready()) this.slices492(); },
+      ${tok.irab ? `<div class="irab-ar" lang="ar">${tok.irab.ar}</div><p class="irab-en">${tok.irab[g1] || tok.irab.en}</p><div class="vm-row">${Review344.markHtml(CUR, tok)}</div>` : ""}`;
+    Kart493.add(tok, sen, ti, el); this.want = { word: true, el }; this.paint(); Kart493.ask(el); showSheet(); BODY341.pump(); if (this.ran && BODY341.ready()) this.slices492(); else this.early493(this.want); },
   lexIn(n){ const re = this.lexN; for (const st of STORIES) if (n[st.id]) st.lexNew = n[st.id]; Next378.shares() /* (v376-GAM) kept for the next visit */; if (!re) return; this.lexN = false;   // the cards' «new words» against a deck: counted now
     const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex)); storyEl.querySelectorAll(".lib-card:not(.skel):not(.ph368)").forEach(c => { const b = c.querySelector(".newwords"), st = b && STORIES.find(x => x.id === c.dataset.storyId); if (!st) return; const k = storyNewWords(st, have); if (k) b.textContent = ui().newWordsChip.replace("{n}", k); else b.remove(); }); },
   // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
@@ -7418,7 +7444,7 @@ function coverArt(st, theme = coverTheme340()){
 }
 
 function renderLibrary(){
-  stopPlayAll();
+  if (Kart493.at) closeSheet(); stopPlayAll(); const from493 = CUR;   /* (v493-KRT) */
   const fresh368 = !!CUR || !Door368.booted || Door368.lv !== (state.myLevel || 0); Door368.booted = true; Door368.lv = state.myLevel || 0;   // (v368-D) a door opened anew — the boot, back from a story, a new level — lands on the student's level
   RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null; Visit380.end();
   CUR = null; GLOSSARY = {}; MORPH = {}; CHAPTERS = [];
@@ -7555,7 +7581,7 @@ function renderLibrary(){
   });
   shelf350();
   closeSheet();
-  if (rows368 && fresh368) { try { window.scrollTo(0, 0); } catch (e) {} Door368.land(); }
+  if (Yer493.back(from493)) Door368.in491 = true; else if (rows368 && fresh368) { try { window.scrollTo(0, 0); } catch (e) {} Door368.land(); }   /* (v493-KRT) */
 }
 /* (v350-S) #story carries .shelf350 exactly while it holds a .lib-card (the shelf's grid and the reading column's measure key on it).
    It was «#story:has(.lib-card)» — the same family as the page-wide :has() that cost 1.7 s at the door (v347): every change inside
@@ -7836,7 +7862,7 @@ const Visit380 = { at: null, from: null,
 };
 function openStory(st, resume){
   if (st && bodyGate341(() => openStory(st, resume), st.id)) return;   /* (v341-S) its body first */
-  stopPlayAll(); Bare380.id = null; Tip491.before();   /* (v491-ACL) */
+  if (Kart493.at) closeSheet(); stopPlayAll(); Bare380.id = null; Tip491.before();   /* (v491-ACL) */
   CUR = st; GLOSSARY = st.glossary; MORPH = st.morph; CHAPTERS = st.chapters;
   if (Visit380.at && Visit380.at !== st.id) Visit380.end(); else Visit380.bar();   // (v380-ID)
   if (STORIES.length > 1 && !Visit380.at) {
@@ -10076,21 +10102,112 @@ class Studio347 {
 const boot347 = () => { if (boot347.done) return; boot347.done = true; Voice347.boot(); try { Studio347.restore(); } catch (e) {} };
 if (window.requestIdleCallback) requestIdleCallback(() => boot347(), { timeout: 4000 }); else setTimeout(boot347, 1500);
 
+/* ==== v493-KRT BEGIN — THE WORD CARD LEAVES THE SENTENCE IN SIGHT (CLAUDE.md «v493-KRT»; in the CORE: Late374.quick() opens its short card through it).
+   openWord and quick() say «this is a story's word» (ask) just before showSheet(); every other sheet finds nothing asked and is the sheet it was.
+   at: "half" (a phone, no veil, the next word answers a tap) · "whole" (pulled up: modal, as before) · "side" (from 1000 px, a column) · "" no word card.
+   One layer for the back key in every state: the sheet keeps «show» from the first word to the close. */
+Object.assign(L.en, { k493T: "Word card", k493Up: "Open all", k493Down: "Make smaller", k493Add: "Adding …" }); Object.assign(L.tr, { k493T: "Kelime kartı", k493Up: "Tamamını aç", k493Down: "Küçült", k493Add: "Ekleniyor …" });
+const Kart493 = {
+  at: "", next: null, el: null, h: 0, tm: 0, d: null, was: new WeakSet(), hush: false, wide: window.matchMedia("(min-width: 1000px)"),
+  free(){ return this.at === "half" || this.at === "side"; },
+  btn(){ return document.getElementById("grab493"); },
+  // the story was drawn again under the open card (mode, size: the bar above it answers now): the card's buttons hold the word that stood there, the word that stands there now is meant
+  live(el){ if (!el || el.isConnected || !this.at) return el; if (el === this.el) this.light(); return this.was.has(el) && this.el && this.el.isConnected ? this.el : el; },
+  // while a sentence's card is open the listening goes on but does not pull the text away from the word; closed, the text follows the voice again, unless a hand moved it meanwhile
+  still(on){ if (on) { if (playAllActive && Listen347.follow) { Listen347.follow = false; this.hush = true; Listen347.render(); } } else if (this.hush) { this.hush = false; if (playAllActive) { Listen347.follow = true; Listen347.render(); } } },
+  ask(el, tab){ const on = sheet.classList.contains("show"), t = tab === "word" && this.at === "half" ? "" : tab; this.next = null;
+    if (!el || !el.isConnected || !el.closest("#story .sentence") || document.body.classList.contains("lib-mode") || document.getElementById("tour351") || (on && !this.at && QUIZ_RESUME)) return;
+    this.next = { el, at: this.wide.matches ? "side" : t || (on && this.at === "whole") ? "whole" : "half" }; },
+  // the frame of the sheet that is about to be shown
+  frame(){ const n = this.next, was = this.at, on = sheet.classList.contains("show"); this.next = null; clearTimeout(this.tm);
+    if (!n) { if (was || /(half|whole|side)493/.test(sheet.className)) this.set(""); this.el = null; return; }   // a sheet opened while the card still goes down is not half a sheet
+    const other = n.el !== this.el; this.el = n.el; if (other) { this.h = 0; this.was = new WeakSet(); } if (other || !on) sheet.scrollTop = 0;
+    if (!on || was !== n.at) this.set(n.at); },
+  set(at){ const c = sheet.classList, jump = at === "side" || c.contains("side493"); this.at = at; if (jump) { sheet.style.transition = "none"; if (at === "side") this.top(); } sheet.style.transform = "";
+    for (const k of ["half", "whole", "side"]) c.toggle(k + "493", k === at); c.remove("pull493"); if (at !== "half") c.remove("over493"); this.mark(); if (jump) { void sheet.offsetWidth; sheet.style.transition = ""; } },   // the column does not come from below, nor go there
+  mark(){ const f = this.free(), B = document.body; if (f) B.dataset.k493 = this.at; else delete B.dataset.k493; this.pad(); if (f) this.still(true); if (f) sheet.removeAttribute("aria-modal"); else sheet.setAttribute("aria-modal", "true"); if (sheet.classList.contains("show")) scrim.classList.toggle("show", !f); scrim.tabIndex = f ? -1 : 0;   /* no veil, no stop of the keyboard on it */
+    const b = this.btn(), t = this.at === "half" ? ui().k493Up : ui().k493Down; if (b.textContent !== t) b.textContent = t; b.setAttribute("aria-expanded", String(this.at === "whole")); },
+  // what the browser itself brings into sight (the keyboard's next word, the sentence that is being read) stops above the half card, not under it
+  pad(){ document.documentElement.style.scrollPaddingBottom = this.at === "half" ? "46dvh" : ""; },
+  // the card is on the page: its name, its height, its line in sight
+  shown(){ if (!this.at) return; SHEET_OPENER = this.el; const g = sheetInner.querySelector(".w-g1"), w = sheetInner.querySelector(".ws-ar"); sheet.setAttribute("aria-label", ui().k493T + ": " + (w ? w.textContent : "") + (g ? ", " + g.textContent : ""));
+    if (this.at === "half") this.fit(); if (this.free()) { this.still(true); this.see(); } },
+  // the height of the three things; the same word's full card never makes it lower, so its buttons stay under the thumb
+  need(){ const H = sheetInner.querySelector(".ws-head"); if (!H) return 0; const a = H.children, px = e => e ? e.offsetHeight : 0; return px(H.querySelector(".ws-main")) + px(H.querySelector(".ws-acts")) + 44 + 24 + 16; },
+  fit(){ const n = this.need(); if (!n) return; this.h = Math.max(this.h, n); sheet.style.setProperty("--h493", `calc(${this.h}px + env(safe-area-inset-bottom, 0px))`); sheet.classList.toggle("over493", this.h > innerHeight * .46 + 1); },
+  half(){ return Math.min(innerHeight * .46, Math.max(this.h || this.need(), 200)); },
+  bar(){ const n = document.querySelector("nav.controls"); if (!n || !n.offsetParent) return [0, 0]; return [(parseFloat(getComputedStyle(n).top) || 0) + n.offsetHeight, n.getBoundingClientRect().bottom]; },
+  top(){ const [stuck, now] = this.bar(), y = Math.round(Math.max(stuck, Math.min(now, innerHeight * .5)) + 10) + "px"; if (this.y !== y) sheet.style.setProperty("--top493", this.y = y); },
+  // the smallest move that shows the sentence, or its line, or the word, between the bar and the card
+  see(){ const el = this.el, s = el && el.isConnected && el.closest(".sentence"); if (!s) return; const top = this.bar()[0] + 6, bot = (this.at === "half" ? innerHeight - sheet.offsetHeight : innerHeight) - 10; let r = null;
+    for (const e of [s, el.closest(".ar-line"), el]) { r = e && e.getBoundingClientRect(); if (r && r.height <= bot - top) break; } if (!r) return;
+    const y = r.bottom > bot ? r.bottom - bot : r.top < top ? r.top - top : 0; if (Math.abs(y) > 1) window.scrollBy({ top: y, behavior: reducedMotion() ? "auto" : "smooth" }); },
+  // half ↔ whole: the sheet is laid out whole and MOVED (transform alone); it is cut to its half only when it stands still
+  off(y, move){ if (!move) sheet.style.transition = "none"; else sheet.style.transition = ""; sheet.style.transform = y === null ? "" : `translate(-50%, ${Math.round(y)}px)`; },
+  go(at, from){ clearTimeout(this.tm); const c = sheet.classList, calm = reducedMotion(); if (at === "") { this.off(null, true); return closeSheet(); }
+    const h = this.half(); if (at === "whole") { if (from == null) from = -h; this.at = "whole"; c.remove("half493", "pull493", "over493"); c.add("whole493"); this.mark(); if (from < 0) from += sheet.offsetHeight; if (!calm) { this.off(from); void sheet.offsetWidth; } this.off(null, !calm); }
+    else { if (!sheetInner.querySelector(".ws-head")) return; sheet.scrollTop = 0; this.at = "half"; c.remove("whole493"); c.add("half493", "pull493"); this.fit(); this.mark(); const end = () => { c.remove("pull493"); this.off(null); void sheet.offsetWidth; sheet.style.transition = ""; if (this.at === "half") this.see(); }; if (calm) end(); else { const H = sheet.offsetHeight; if (from != null) this.off(from); void sheet.offsetWidth; this.off(H - this.half(), true); this.tm = setTimeout(end, 210); } } },
+  pull: { down(e){ const K = Kart493; if (!(K.at === "half" || K.at === "whole") || (e.pointerType === "mouse" && e.button) || K.d) return; const top = e.target.closest(".sheet-top"); if (!top && (K.at === "whole" || sheet.classList.contains("over493"))) return; K.d = { id: e.pointerId, x: e.clientX, y: e.clientY, py: e.clientY, t: e.timeStamp, v: 0, on: false }; },
+    move(e){ const K = Kart493, d = K.d; if (!d || e.pointerId !== d.id) return; const y = e.clientY - d.y; if (!d.on) { if (Math.abs(y) < 8) return; if (Math.abs(e.clientX - d.x) > Math.abs(y)) { K.d = null; return; }
+        d.on = true; try { sheet.setPointerCapture(d.id); } catch (x) {} clearTimeout(K.tm); d.h = K.half(); if (K.at === "half") sheet.classList.add("pull493"); d.H = sheet.offsetHeight; d.b = K.at === "half" ? d.H - d.h : 0; }
+      const dt = e.timeStamp - d.t; if (dt > 0) { d.v = .6 * (e.clientY - d.py) / dt + .4 * d.v; d.t = e.timeStamp; d.py = e.clientY; } d.o = Math.max(0, d.b + y); K.off(d.o); },
+    up(e){ const K = Kart493, d = K.d; if (!d || e.pointerId !== d.id) return; K.d = null; if (!d.on) return; K.dragged = Date.now(); const half = d.H - d.h, stop = e.type === "pointercancel"; if (e.timeStamp - d.t > 80) d.v = 0;
+      let to = K.at; if (!stop) to = d.o > half + d.h * .3 || (K.at === "half" && d.v > .5 && d.o > half + 12) ? "" : d.v < -.4 ? "whole" : d.v > .4 ? "half" : d.o < half * (K.at === "half" ? .8 : .35) ? "whole" : "half"; K.go(to, d.o); } },
+  closed(){ const q = Late374.want; if (q && q.word) { Late374.want = null; Late374.paint(); }   /* a card shut by a pull, Escape or the back key does not come back by itself when its full text is ready */
+    this.still(false); if (!this.at && !sheet.classList.contains("side493")) return; this.at = ""; this.pad(); scrim.tabIndex = 0; this.d = null; this.el = null; this.next = null; delete document.body.dataset.k493; clearTimeout(this.tm); this.tm = setTimeout(() => { if (!this.at && !sheet.classList.contains("show")) this.set(""); }, 260); },   // it goes down as it stood
+  // «Listen» and «Add to deck», one row for the short card and the full one
+  acts(btn){ const U = ui(); return `<div class="ws-acts"><button class="btn" id="sayWord" title="${U.sayWord}">${IconSet.svg("volume")} ${U.wsListen340}</button>${btn}</div>`; },
+  say(entry){ if (!entry) return;
+    // Pronouncing a word interrupts whatever is playing — including a recorded sentence, which speechSynthesis.cancel() alone would leave running underneath the TTS lemma.
+    if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); }
+    document.querySelectorAll(".sentence.playing").forEach(x => x.classList.remove("playing")); clearSpokenWord();
+    // (v347) no Arabic voice: say so here, in the sheet, with the fix — never a silent button
+    if (!arVoice && Voice347.status !== "pending") { const box = sheetInner.querySelector(".ws-acts"); if (box && !sheetInner.querySelector(".nv347")) { box.insertAdjacentHTML("afterend", Voice347.noneHtml()); if (this.at === "half") this.go("whole"); } return; }
+    Voice347.say(Voice347.clean(entry.lemma), { rate: state.rate }); },
+  // the short card's «Add»: the deck is late code, so the word goes in when that code runs, whatever story is open by then
+  add(tok, sen, ti, el){ const b = document.getElementById("saveBtn"), st = CUR; document.getElementById("sayWord").addEventListener("click", () => this.say(st.glossary[tok.lex])); if (b) b.addEventListener("click", () => { b.disabled = true; b.textContent = ui().k493Add;
+      Late374.when(() => { const c = CUR, g = GLOSSARY; CUR = st; GLOSSARY = st.glossary; try { if (!cardSaved("word:" + tok.lex)) toggleSave(tok, { sen, ti }); if (b.isConnected) b.textContent = ui().saved; if (el.isConnected) el.classList.add("in-deck"); } finally { CUR = c; GLOSSARY = g; } }); }); },
+  start(){ this.btn().addEventListener("click", () => { if (Date.now() - (this.dragged || 0) < 350) return; this.go(this.at === "half" ? "whole" : "half"); });
+    sheet.addEventListener("pointerdown", this.pull.down); sheet.addEventListener("pointermove", this.pull.move); sheet.addEventListener("pointerup", this.pull.up); sheet.addEventListener("pointercancel", this.pull.up);
+    // what lies below the three things is reached by the keyboard, a screen reader or a script: the card opens for it
+    const below = e => this.at === "half" && !sheet.classList.contains("pull493") && sheetInner.contains(e.target) && !e.target.closest(".ws-head"); sheetInner.addEventListener("click", e => { if (below(e)) this.go("whole"); }, true); sheetInner.addEventListener("focusin", e => { if (below(e) && e.target.matches(":focus-visible")) this.go("whole"); });
+    // a page drawn again (mode, size) keeps the word in hand lit; a story or shelf that takes its place closes the card (openStory, renderLibrary)
+    document.addEventListener("click", () => { if (this.free()) setTimeout(() => this.light(), 60); }); let q = 0; addEventListener("scroll", () => { if (this.at === "side" && !q) q = requestAnimationFrame(() => { q = 0; this.top(); }); }, { passive: true });
+    ["wheel", "touchmove"].forEach(ev => addEventListener(ev, e => { if (this.hush && !sheet.contains(e.target)) this.hush = false; }, { passive: true }));
+    // the phone turned: another width, another place for the line and another height for the card (a browser's bar that comes and goes changes the height alone and moves nothing)
+    let w0 = innerWidth, rz = 0; addEventListener("resize", () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (!this.free()) return; this.h = 0; if (this.at === "half") this.fit(); else this.top(); this.see(); }, 120); });
+    const turn = () => { if (!this.at) return; this.set(this.wide.matches ? "side" : "half"); this.shown(); }; if (this.wide.addEventListener) this.wide.addEventListener("change", turn); },
+  light(){ const w = wordCtx; if (!this.at || !this.el || this.el.isConnected || !w || !w.sen) return; const f = SENTENCE_FLAT.find(x => x.sen === w.sen), el = f && f.sec.querySelectorAll(".word")[w.ti]; if (el) { this.was.add(this.el); const q = Late374.want; if (q && q.el === this.el) q.el = el; this.el = SHEET_OPENER = activeWordEl = el; el.classList.add("active"); if (this.free()) this.see(); } },
+};
+Kart493.start();
+/* BACK TO THE CARD HE LEFT. A card of the shelf that opened a story keeps its place on the screen; leaving that story brings the shelf back there, its row slid as it was, the focus on
+   the card. Another story in hand, another level or a card that is gone: the door opens as it did (v368-D: on the student's level). */
+const Yer493 = {
+  c: null, did: false,
+  start(){ storyEl.addEventListener("click", e => { const b = document.body.classList.contains("lib-mode") && e.target.closest(".lib-card,.bk368"); if (!b) return; const id = b.dataset.storyId || b.dataset.sid368, sh = b.closest(".sh368"), row = b.closest(".row368"); if (!id) return;
+      this.c = { id, ser: b.dataset.ser492 || "", lv: state.myLevel || 0, top: b.getBoundingClientRect().top, x: row ? row.scrollLeft : 0, at: (sh && sh.dataset.src ? `.sh368[data-src="${CSS.escape(sh.dataset.src)}"] ` : "") + (b.dataset.storyId ? ".lib-card[data-story-id" : ".bk368[data-sid368") + `="${CSS.escape(id)}"]` }; }, true); },
+  back(st){ this.did = false; const c = this.c; if (!st || !c || c.lv !== (state.myLevel || 0) || !(st.id === c.id || (c.ser && st.ser && String(st.ser.k) === c.ser))) return false; const b = storyEl.querySelector(c.at); if (!b || !b.offsetParent) return false;
+    const row = b.closest(".row368"); if (row) { row.style.scrollBehavior = "auto"; row.scrollLeft = c.x; row.style.scrollBehavior = ""; } for (let i = 0; i < 3; i++) { const d = b.getBoundingClientRect().top - c.top; if (Math.abs(d) < 1) break; window.scrollTo({ top: window.scrollY + d, behavior: "instant" }); }
+    try { b.focus({ preventScroll: true }); } catch (e) {} return this.did = true; },
+};
+Yer493.start();
+/* ==== v493-KRT END ==== */
+
 function showSheet(){
-  const ae = document.activeElement;
+  const ae = document.activeElement; Kart493.frame();   /* (v493-KRT) */
   if (!sheet.classList.contains("show")) SHEET_OPENER = ae && ae !== document.body && !sheet.contains(ae) ? ae : null;
   /* (v366-D) a sheet opened from closed starts at its top: it kept the last sheet's scroll, so a new sheet's head (and the Atölye's rail)
      opened under the close bar. Only when nothing scrolled it since it closed (a caller that places it first keeps its place). */
   if (!sheet.classList.contains("show") && sheet.dataset.y366 != null) { const y = +sheet.dataset.y366; if (sheet.scrollTop === y || sheet.scrollTop === sheet.scrollHeight - sheet.clientHeight) sheet.scrollTop = 0; delete sheet.dataset.y366; }
   if (!sheet.classList.contains("show")) { sheet.setAttribute("aria-label", ui().sheet491); if (sheet.classList.contains("page491")) { sheet.style.transition = "none"; sheet.classList.remove("page491"); void sheet.offsetWidth; sheet.style.transition = ""; } }   /* (v491-OYN) the last place's page: put below without a move, or the sheet would slide in from the side */
-  sheet.classList.add("show"); scrim.classList.add("show"); document.body.classList.add("sheet-open347");
+  sheet.classList.add("show"); scrim.classList.toggle("show", !Kart493.free()); document.body.classList.add("sheet-open347"); Kart493.shown();
   const x = document.getElementById("sheetClose"); if (x) { const c = ui().close340 || "Close"; x.setAttribute("aria-label", c); x.title = c; }
   if (!sheet.contains(ae) && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { try { sheet.focus({ preventScroll: true }); } catch (e) {} }
 }
 function closeSheet(){
   const wasOpen = sheet.classList.contains("show"), ae = document.activeElement;
   if (wasOpen && sheet.scrollTop) sheet.dataset.y366 = sheet.scrollTop;   /* (v366-D) read by showSheet */
-  sheet.classList.remove("show"); scrim.classList.remove("show"); document.body.classList.remove("sheet-open347");
+  sheet.classList.remove("show"); scrim.classList.remove("show"); document.body.classList.remove("sheet-open347"); Kart493.closed();
   if (wasOpen && SHEET_OPENER && SHEET_OPENER.isConnected && (sheet.contains(ae) || ae === document.body || !ae)) { try { SHEET_OPENER.focus({ preventScroll: true }); } catch (e) {} }
   if (wasOpen) SHEET_OPENER = null;
   if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
@@ -25484,8 +25601,43 @@ const Usul352 = {
 };
 
 let wordCtx = null;
+/* ==== v493-KRT BEGIN — THE FULL CARD BEFORE THE SHELF IS IN (hosted copy; late code). Measured over every word of levels 1 and 2, all tabs (55,476 cards): built from its own story
+   alone a card is the same, or leaves lines out, but for the blocks below, which look the word up in every story's glossary. So the card opens when the code, the tables and its story
+   are in; STORIES holds that one story for the length of the build and says when it is read. A block that read it is NOT shown (hold), a card that read it outside a block stays the
+   short one, and whatever index was built then is thrown away at once: no index of a part of the shelf outlives the call. When the shelf is whole the held blocks join BELOW, and
+   nothing on the card moves; the next tab stands in its usual order. */
+const Part493 = {
+  on: false, asked: false, tail: null, held: new Set(), card: null,
+  can(el){ return Late374.on && Lab375.tables() && !BODY341.ready() && CUR && BODY341.ready(CUR.id) && el && !!el.closest("#story .sentence"); },
+  // a call that waits is dropped when its card was closed, or gave its place to another sheet or word, meanwhile
+  kept(f){ const a = activeWordEl, up = !!Kart493.at; return () => { if (!up || (Kart493.at && activeWordEl === Kart493.live(a))) f(); }; },
+  /* true: the call is dealt with here */
+  turn(tok, el, tab, ctx){ if (this.on || this.tail) return false; const c = this.card, slot = "count493";
+    if (BODY341.ready()) { if (Late374.on && !Late374.warm492(8)) { Late374.want = { word: true, fn: this.kept(() => openWord(tok, el, tab, ctx)) }; Late374.slices492(); return true; } this.card = null; BODY341.waiters.delete(slot); return false; }
+    if (!this.can(el)) return false; const w0 = [wordCtx, activeWordEl]; let ok = false; this.held.clear(); this.card = null;
+    this.begin(); try { openWord(tok, el, tab, ctx); ok = !this.asked; } finally { this.end(); }
+    if (!ok) { [wordCtx, activeWordEl] = w0; return false; }
+    if (ctx) { Down378.tap(tok, ctx); Bugun492.tap(tok, ctx); Down378.word(); } this.card = { tok, el, tab: tab || "word" }; if (this.held.size) BODY341.waiters.set(slot, { fn: () => this.join() }); setTimeout(() => Late374.paint(), 0); return true; },
+  ENG: () => [RootFinder, IshtiqaqEngine, SarfTagger, IsmTagger, LazimEngine, GovView, DabtEngine, FahmEngine, MamnuEngine, SignEngine, IrabModel, AmilEngine, RoleEngine, Bab35Engine, IlalEngine, Naw357, Illa346, Neden492, Mana492, Ustad491, Sila365],
+  snap(){ this.S = this.ENG().map(o => { const q = {}; for (const k of Object.getOwnPropertyNames(o)) { if (k[0] !== "_") continue; const d = Object.getOwnPropertyDescriptor(o, k); if ("value" in d && d.writable && typeof d.value !== "function") q[k] = d.value; } return [o, q]; }); this.fresh(); },
+  copy(v){ return v instanceof Map ? new Map(v) : v instanceof Set ? new Set(v) : v; },
+  fresh(){ for (const [o, q] of this.S) for (const k in q) { const v = q[k]; if (v instanceof Map || v instanceof Set) o[k] = this.copy(v); } },
+  back(copies){ for (const [o, q] of this.S) { for (const k of Object.getOwnPropertyNames(o)) if (k[0] === "_" && !(k in q)) { const d = Object.getOwnPropertyDescriptor(o, k); if (d.configurable && "value" in d && typeof d.value !== "function") delete o[k]; } for (const k in q) if (o[k] !== q[k]) o[k] = q[k]; } if (copies) this.fresh(); this.asked = false; },
+  begin(){ const me = this, st = CUR; this.snap(); this.all = STORIES.slice(); STORIES.length = 0; Object.defineProperty(STORIES, 0, { configurable: true, enumerable: true, get(){ me.asked = true; return st; } }); this.asked = false; this.on = BODY341.part493 = true; },
+  end(){ this.on = BODY341.part493 = false; delete STORIES[0]; STORIES.length = 0; for (const x of this.all) STORIES.push(x); this.all = null; const a = this.asked; if (a) this.back(false); this.S = null; this.asked = a; },
+  // a block of the card that may read the shelf. sure: it always does
+  hold(k, fn, sure){ if (this.tail) { if (!this.held.has(k)) return fn(); this.tail.push(fn()); return ""; } if (!this.on) return fn(); let h = ""; const a = this.asked; if (!sure) { this.asked = false; h = fn(); if (!this.asked) { this.asked = a; return h; } this.back(true); this.asked = a; } this.held.add(k); return ""; },
+  // the end of the card's text; false: not to be shown
+  foot(html){ if (this.tail) return html + this.tail.join(""); if (!this.on) return html; if (this.asked) return null; return html + (this.held.size ? `<p class="sarf-note" id="qwait374" role="status">${Late374.line(true)}</p>` : ""); },
+  join(){ const c = this.card; if (!c) return; if (!Late374.warm492(14)) { next367(() => this.join()); return; } this.card = null; c.el = Kart493.live(c.el); if (!c.el.isConnected || c.el !== activeWordEl || !Kart493.at || !sheet.classList.contains("show") || sheetInner.querySelector(".rev-form")) { const q = document.getElementById("qwait374"); if (q && !q.dataset.lab) q.remove(); return; }
+    const y = sheet.scrollTop, F = "button,a,summary,[tabindex]", i = [...sheetInner.querySelectorAll(F)].indexOf(document.activeElement), open = [...sheetInner.querySelectorAll("details")].map(d => d.open), dn = sheetInner.querySelector("[data-down378]"); this.tail = Kart493.at === "half" ? null : [];   // half: only the head is in sight
+    try { openWord(c.tok, c.el, c.tab); } finally { this.tail = null; }
+    [...sheetInner.querySelectorAll("details")].slice(0, open.length).forEach((d, j) => { if (open[j]) d.open = true; }); if (dn) { sheetInner.insertAdjacentHTML("beforeend", Down378.line()); Down378.bind(); } sheet.scrollTop = y; if (i >= 0) { const f = sheetInner.querySelectorAll(F)[i]; if (f) f.focus({ preventScroll: true }); } },
+};
+/* ==== v493-KRT END ==== */
 function openWord(tok, el, tab, ctx){
-  if (bodyGate341(() => openWord(tok, el, tab, ctx))) return;   /* (v341-S) the engines read the whole shelf */
+  el = Kart493.live(el); if (Part493.turn(tok, el, tab, ctx)) return;   /* (v493-KRT) */
+  if (bodyGate341(Part493.kept(() => openWord(tok, el, tab, ctx)))) return;   /* (v341-S) the engines read the whole shelf */
   if (ctx) wordCtx = ctx;
   if (tab !== "sarf") sarfUserPick = false;
   if (activeWordEl) activeWordEl.classList.remove("active");
@@ -25494,7 +25646,7 @@ function openWord(tok, el, tab, ctx){
   const morph = MORPH[tok.lex];
   const hasGrammar = tok.grammar && tok.grammar.length;
   const mode = tab || "word";
-  let html = ""; if (ctx) { Down378.tap(tok, ctx); Bugun492.tap(tok, ctx); }   /* (v376-GAM) (v492-DIZ) */
+  let html = ""; if (ctx && !Part493.on) { Down378.tap(tok, ctx); Bugun492.tap(tok, ctx); }   /* (v376-GAM) (v492-DIZ) */
   const here = Mana492.card(tok, wordCtx, entry);   /* (v492-FIL) what the verb means in this sentence; the dictionary's form stands small below */
   // (v340) one header for every tab, as the design draws it: the part of speech, the meaning large at the start and the word
   // large at the end, the dictionary form under the meaning, then Listen · Add to deck in one row; the tabs below are ONE
@@ -25511,8 +25663,7 @@ function openWord(tok, el, tab, ctx){
           ${here && here[g1] ? `<p class="ws-dict w-d492">${U.wsDict340} <span lang="ar">${entry.lemma}</span> · <span>${entry.gloss[g1]}</span></p>` : entry.lemma && entry.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${entry.lemma}</span></p>` : ""}</div></div>
         <p class="lemma ws-ar" lang="ar">${tok.s.full}</p>
       </div>
-      <div class="ws-acts"><button class="btn" id="sayWord" title="${U.sayWord}">${IconSet.svg("volume")} ${U.wsListen340}</button>
-        <button class="btn ${saved ? "saved" : "primary"}" id="saveBtn" ${full ? "disabled" : ""}>${saved ? U.saved : full ? U.deckFull : U.wsAdd340}</button></div>
+      ${Kart493.acts(`<button class="btn ${saved ? "saved" : "primary"}" id="saveBtn" ${full ? "disabled" : ""}>${saved ? U.saved : full ? U.deckFull : U.wsAdd340}</button>`)}
     </header>
     <div class="tabs ws-tabs" role="tablist">
       ${tabB("word", U.wsMeaning340, "كَلِمَة", U.word)}
@@ -25562,7 +25713,7 @@ function openWord(tok, el, tab, ctx){
     if (entry.level > 0) html += chip(ui().level + " " + entry.level, "level");
     html += `</div>`;
     // (wave 158) a derived noun shows how it was built: wazn, root, each rule, the deduced meaning
-    if (!morph && !tok.segments && entry.root && !/prop|name/i.test(entry.pos || "")) { try { const dv = IshtiqaqEngine.read(tok.s.full); if (dv && dv.conf === "verb" && dv.full && IshtiqaqEngine.rootKey(entry.root) === dv.rootKey) html += ishtiqaqHtml(dv, true); } catch (e) {} }   // only where the glossary's own root agrees; the entry's gloss leads, the wazn's literal sense follows
+    if (!morph && !tok.segments && entry.root && !/prop|name/i.test(entry.pos || "")) html += Part493.hold("isht", () => { try { const dv = IshtiqaqEngine.read(tok.s.full); if (dv && dv.conf === "verb" && dv.full && IshtiqaqEngine.rootKey(entry.root) === dv.rootKey) return ishtiqaqHtml(dv, true); } catch (e) {} return ""; }, true);   // only where the glossary's own root agrees; the entry's gloss leads, the wazn's literal sense follows
     if (tok.segments) {
       html += `<div class="segrow">` + tok.segments.map(sg => {
         const e = GLOSSARY[sg.lex];
@@ -25588,7 +25739,7 @@ function openWord(tok, el, tab, ctx){
         && morph[cellS.tense]) tense = cellS.tense;
     html += `<p class="lemma">${entry.lemma}</p>
       <p class="bab-line">${morph.bab} — ${morph.wazn}</p>`;
-    { let at = null; try { at = morph.jamid ? null : sjAttested(morph); } catch (e) {} if (at && at.form && at.form !== "I") html += babMeaningsHtml(at.form, String(entry.root || "").split(/\s+/), (morph.mazi || [])[0]); }   /* (v334-N4 · F3) */
+    { let at = null; try { at = morph.jamid ? null : sjAttested(morph); } catch (e) {} if (at && at.form && at.form !== "I") html += Part493.hold("bab", () => babMeaningsHtml(at.form, String(entry.root || "").split(/\s+/), (morph.mazi || [])[0])); }   /* (v334-N4 · F3) */
     const chain = ilalChain(entry, morph);
     if (chain) html += ilalHtml(chain);
     if (!morph.jamid) html += `<div class="facts">
@@ -25662,15 +25813,16 @@ function openWord(tok, el, tab, ctx){
     html += `<div class="irab-ar" lang="ar">${tok.irab.ar}</div>
       <p class="irab-en">${tok.irab[state.uiLang] || tok.irab.en}</p>
       <div class="vm-row">${Review344.markHtml(CUR, tok)}${CUR && wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? `<button class="vm-report" id="irabReport">⚑ ${ui().vmReport}</button>` : ""}</div>
-      ${(() => { const on = wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok; const c4 = on ? { sen: wordCtx.sen, ti: wordCtx.ti, st: CUR } : { st: CUR }; return Neden492.sheetHtml(tok, c4) + Illa346.ladderHtml(tok, c4, Review344.markHtml(CUR, tok)); })()}
+      ${(() => { const on = wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok; const c4 = on ? { sen: wordCtx.sen, ti: wordCtx.ti, st: CUR } : { st: CUR }; return Part493.hold("neden", () => Neden492.sheetHtml(tok, c4) + Illa346.ladderHtml(tok, c4, Review344.markHtml(CUR, tok))); })()}
       ${Review344.actionsHtml(tok)}${""/* (v350-S) below: a cold noun tagger (a tap right after the bodies trained it in the tap, 1.15 s at 4×) — the tab paints, the tagger trains in slices, the decision chain lands where it stands */}
-      ${wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? GovView.blockHtml(wordCtx.sen, wordCtx.ti) : ""}
-      ${(tok.pos === "noun" || tok.pos === "propn") && wordCtx && wordCtx.sen && typeof IsmTagger !== "undefined" && !IsmTagger._model ? Late350.mark(() => decisionChainHtml(tok), b => parseStep343(b) && IsmTagger.trainStep(b)) : decisionChainHtml(tok)}
+      ${wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? Part493.hold("gov", () => GovView.blockHtml(wordCtx.sen, wordCtx.ti)) : ""}
+      ${Part493.hold("dc", () => (tok.pos === "noun" || tok.pos === "propn") && wordCtx && wordCtx.sen && typeof IsmTagger !== "undefined" && !IsmTagger._model ? Late350.mark(() => decisionChainHtml(tok), b => parseStep343(b) && IsmTagger.trainStep(b)) : decisionChainHtml(tok), true)}
       ${Khilaf344.rowsHtml(tok.grammar)}${Jana365.tokHtml(tok)/* v365-N */}
       <p class="sarf-note">${ui().irabNote}</p>`;
   } else {
     Ilal348.compact = true; try { NotePoint379.of(tok, wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? wordCtx.sen.tokens[wordCtx.ti - 1] : null).forEach(gid => { html += renderNote(gid); }); } finally { Ilal348.compact = false; }   // (v348-F)
   }
+  if ((html = Part493.foot(html)) === null) return;   /* (v493-KRT) */
   sheetInner.innerHTML = html;
   sheetInner.querySelectorAll("[data-tab]").forEach(b =>
     b.addEventListener("click", () => openWord(tok, el, b.dataset.tab)));
@@ -25722,26 +25874,14 @@ function openWord(tok, el, tab, ctx){
   if (mode === "irab") Terim491.bind(sheetInner, tok, el, mode);   /* (v491-ANL) */
   const tg = document.getElementById("toGrammar");
   if (tg) tg.addEventListener("click", () => openWord(tok, el, "grammar"));
-  if (ctx) Down378.word();   /* (v376-GAM) */
+  if (ctx && !Part493.on) Down378.word();   /* (v376-GAM) */
   sheetInner.querySelectorAll(".root-btn").forEach(b =>
     b.addEventListener("click", () => openRoot(b.dataset.root)));
   const sc = document.getElementById("saveConjBtn");
   if (sc) sc.addEventListener("click", () => { toggleSaveVerb(tok.lex); openWord(tok, el, "sarf"); });
   const say = document.getElementById("sayWord");
-  if (say) say.addEventListener("click", () => {
-    const entry = GLOSSARY[tok.lex];
-    if (!entry) return;
-    // Pronouncing a word interrupts whatever is playing — including a recorded
-    // sentence, which speechSynthesis.cancel() alone would leave running
-    // underneath the TTS lemma.
-    if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); }
-    document.querySelectorAll(".sentence.playing").forEach(x => x.classList.remove("playing"));
-    clearSpokenWord();
-    // (v347) no Arabic voice: say so here, in the sheet, with the fix — never a silent button
-    if (!arVoice && Voice347.status !== "pending") { const box = sheetInner.querySelector(".ws-acts"); if (box && !sheetInner.querySelector(".nv347")) box.insertAdjacentHTML("afterend", Voice347.noneHtml()); return; }
-    Voice347.say(Voice347.clean(entry.lemma), { rate: state.rate });
-  });
-  showSheet();
+  if (say) say.addEventListener("click", () => Kart493.say(GLOSSARY[tok.lex]));   /* (v493-KRT) */
+  Kart493.ask(el, tab); showSheet();   /* (v493-KRT) */
 }
 
 // The madrasah's own answer to "how do I know which i'rab this is?": each role
@@ -25838,7 +25978,7 @@ function renderNote(gid){
     g.mistakes.forEach(m => html += `<div class="mistake">${NoteText379.sideHtml(m, "wrong")}${NoteText379.sideHtml(m, "right")}<div class="why">${NoteText379.inline(T(m.why))}</div></div>`);
   }
   /* (v491-STA) the tale whose point is this very rule: its words open this note, and the note opens it */
-  { const ts = (g.tales || []).map(id => STORIES.find(s => s.id === id)).filter(s => s && s !== CUR); if (ts.length) html += `<p class="mlabel">${ui().tale491}</p><div class="tales491">${ts.map(s => `<button type="button" class="btn" data-tale491="${s.id}"><bdi lang="ar" dir="rtl">${s.title.ar}</bdi> · <bdi>${escapeAttr(T(s.title))}</bdi></button>`).join("")}</div>`; }
+  if ((g.tales || []).length) html += Part493.hold("tale:" + gid, () => { let html = ""; const ts = (g.tales || []).map(id => STORIES.find(s => s.id === id)).filter(s => s && s !== CUR); if (ts.length) html += `<p class="mlabel">${ui().tale491}</p><div class="tales491">${ts.map(s => `<button type="button" class="btn" data-tale491="${s.id}"><bdi lang="ar" dir="rtl">${s.title.ar}</bdi> · <bdi>${escapeAttr(T(s.title))}</bdi></button>`).join("")}</div>`; return html; });
   // Words and verb paradigms were already reviewable; the topics themselves
   // were not. Bound by delegation on sheetInner, because renderNote's output is
   // inlined in three different views.
@@ -57310,7 +57450,7 @@ function onNativeBack(){
   if (Open491.back()) return "welcome";   // (v491-ACL)
   if (Page491.on() && Page491.back()) { Page491.up(); return "step"; }   // (v491-OYN) inside a place: one step up first
   if (sheet && sheet.classList.contains("show")) { closeSheet(); return "sheet"; }
-  if (!document.body.classList.contains("lib-mode")) { renderLibrary(); window.scrollTo(0, 0); return "library"; }
+  if (!document.body.classList.contains("lib-mode")) { renderLibrary(); if (!Yer493.did) window.scrollTo(0, 0); return "library"; }
   return "exit";
 }
 if (NATIVE_SHELL) {
@@ -64267,6 +64407,8 @@ const Down378 = {
   start(lv){ this.put(lv === 2 || lv === 3 ? { lv, id: "", w: [], n: 0, seen: 0 } : null); },
   tap(tok, ctx){ const s = this.get(); if (!s || !CUR || !tok || !ctx || !ctx.sen) return; if (!s.id && CUR.level === s.lv) s.id = CUR.id; if (s.id !== CUR.id) return;
     let n = 0, hit = false; for (const ch of CUR.chapters || []) { for (const x of ch.sentences) { n += x.tokens.length; if (x === ctx.sen) { hit = true; break; } } if (hit) break; } if (!hit) return;
+    /* (v493-KRT) the next word answers a tap without a close now: a word left for another within 1.2 s was not looked up and does not count */
+    const q = this.q493, t = Date.now(); if (q && Kart493.free() && q.id === s.id && t - q.t < 1200 && q.lex !== tok.lex) { s.w = q.w; s.n = q.n; } this.q493 = { id: s.id, lex: tok.lex, t, w: s.w.slice(), n: s.n };
     if (!s.w.includes(tok.lex)) s.w.push(tok.lex); s.n = Math.max(s.n, n); this.put(s); },
   hard(st){ const s = this.get(); return !!(s && st && s.id === st.id && s.n >= this.FAR && s.w.length >= this.MIN && s.w.length >= this.PART * s.n); },
   line(){ return `<button class="btn down378" type="button" data-down378>${ui().dn378}</button>`; },
