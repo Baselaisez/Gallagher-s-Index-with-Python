@@ -389,7 +389,7 @@ def form(tok, toks, i, entry):
         if ask and f["by"] in ("لم",):
             f["ask"] = True
     f["has"] = any(re.search("خبر", y) and re.search("مقدم|تقدم", y) and not re.search("المبتد", y) for y in [bare((x.get("irab") or {}).get("ar") or "") for x in toks[i + 1:i + 3]])
-    f["yok"] = f["has"] or _far(toks, i)
+    f["yok"] = 2 if f["has"] else _far(toks, i)
     f["ctx"] = _ctx(a, toks, i)
     return f
 
@@ -397,7 +397,10 @@ def form(tok, toks, i, entry):
 def _far(toks, i):
     """(ogr-076) laysa, then a preposition or a ẓarf, and only then its noun: «لَيْسَ عَلَيْكُمْ جُنَاحٌ» is «yok»; the bāʾ of «لَيْسَ بِكَافِرٍ» stands on the khabar and is only «değil»"""
     y = [bare((x.get("irab") or {}).get("ar") or "") for x in toks[i + 1:i + 7]]
-    return bool(y) and bool(re.match("^(?:«[^»]*» )?(?:(?:ال)?[ء-ي]+ )?حرف جر|^ظرف|^جار ومجرور", y[0])) and not re.match("^الباء", y[0]) and any(re.search("اسم «?(?:كان|ليس)", x) for x in y[1:])
+    if not y or not re.match("^(?:«[^»]*» )?(?:(?:ال)?[ء-ي]+ )?حرف جر|^ظرف|^جار ومجرور", y[0]) or re.match("^الباء", y[0]):
+        return 0
+    end = next((n for n, x in enumerate(y) if n and re.match("^الواو|^فعل ماض (?:ناقص|جامد)", x)), len(y))      # its noun stands in its own clause: «لَيْسَ كَوُجُوهِ خَلْقِهِ وَهُوَ خَالِقُ …» has none
+    return 2 if any(re.search("اسم «?(?:كان|ليس)", x) for x in y[1:end]) else 0 if re.match("^الكاف", y[0]) else 1
 
 
 BI = {"أتى", "جاء", "ذهب", "رجع", "عاد", "مضى", "قام"}   # with bāʾ «to come» is «to bring»: said only where the line itself uses the sense shown
@@ -949,7 +952,8 @@ def _nasikh(f, sen, entry):
     sub = {0: "", 2: "they ", 3: "you ", 4: "you ", 5: "I ", 6: "we "}[n]
     lay = bare(entry.get("lemma")) == "ليس"
     if lay:
-        if f["p"] in (0, 3) and f.get("yok") and re.search("(?:^|[^a-zçğıöşü])yok(?:tur|tu|muş)?(?![a-zçğıöşü])", low((sen.get("translation") or {}).get("tr"))):
+        t = low((sen.get("translation") or {}).get("tr"))      # 1: our line names no noun for it, so the Turkish must leave no doubt
+        if f["p"] in (0, 3) and f.get("yok") and re.search("(?:^|[^a-zçğıöşü])yok(?:tur|tu|muş)?(?![a-zçğıöşü])", t) and (f["yok"] == 2 or "değil" not in t):
             return {"tr": "yok", "en": "there is no", "kind": "aor", "neg": True}
         return {"tr": "değil" + {0: "", 2: "ler", 3: "sin", 4: "siniz", 5: "im", 6: "iz"}[n], "en": sub + {0: "is", 5: "am"}.get(n, "are") + " not", "kind": "aor", "neg": True}
     by, was = f["by"], "was" if n in (0, 5) else "were"
@@ -1002,7 +1006,7 @@ def of(tok, sen, i=None, entry=None, why=False):
     out, G = {}, {}
     # (ogr-080) an idol is not served with «ibadet»: where the line says «tap-», so does the card; God's own name after the verb keeps «kulluk»
     tap = lem == "عبد" and any(re.match("tap(?!ın[ağ]|u|taz)", x) for x in words(T.get("tr"))) and not (i + 1 < len(toks) and re.match("^(?:الله|لله|الرحمن|رب)", bare(toks[i + 1]["surface"]["full"]).replace("\u0671", "ا")) and any(
-        seen_tr(x["s"], pas, T.get("tr")) for x in senses(entry, "tr")))
+        re.search("(?:^|[^a-zçğıöşüâîû])" + x["s"].split(" ")[0], low(T.get("tr"))) for x in senses(entry, "tr")))
     for lang in ("tr", "en"):
         S = [x for x in senses(entry, lang) if x["pas"] <= pas and not (f["by"][:3] == "dua" and x["s"] in ("namaz kıl", "pray", "perform the prayer", "selâm ver", "greet"))]
         if lang == "tr" and len(S) > 1:
@@ -1040,8 +1044,8 @@ def of(tok, sen, i=None, entry=None, why=False):
     if lem == "صلى" and f["by"][:3] != "dua" and not re.search("namaz", str(((entry or {}).get("gloss") or {}).get("tr"))) and not any(re.match("^(?:الله|على|علي[هكن]?(?:م|ما|ا|نا)?)$", bare(x["surface"]["full"])) for x in toks[i + 1:i + 3]):
         return {"silent": "a prayer or a blessing", "f": f} if why else None
     after = [bare(x["surface"]["full"]) for x in toks[i + 1:i + 5]]
-    if lem == "حمل" and not htr and re.search("(?:^| )(?:sevk|sürükle|zorla|atıl|habersiz bırak)", low(T.get("tr"))):
-        return {"silent": "ḥamala ʿalā", "f": f} if why else None     # «he drove him to it» is no carrying
+    if not htr and lem in data()["oteki"] and _S not in neat(entry.get("lemma")) and re.search("(?:^|[^a-zçğıöşüâîû])(?:" + data()["oteki"][lem] + ")", low(T.get("tr"))):
+        return {"silent": "another use of the verb", "f": f} if why else None     # «he drove him to it» is no carrying, «she bore her» no putting: the line says which
     if lem == "حمل" and any(re.match("^(?:على|علي[هكن]?(?:م|ما|ا|نا)?)$", x) for x in after[:3]):
         z = {l: [x for x in G[l] if x["s"] == s] for l, s in (("tr", "bir lafzı ötekine hamlet"), ("en", "construe one wording by another"))}
         if z["tr"] and z["en"] and not (htr and htr[0]["s"] != z["tr"][0]["s"]):      # ḥaml ʿalā, the grammarians' word

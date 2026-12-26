@@ -320,7 +320,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     await page.locator('.sheet .tabs button', { hasText: 'Gramer' }).click();
     await page.waitForSelector('.mistake', { timeout: 10000 });
     const why = await page.locator('.mistake .why').first().textContent();
-    if (!/[çğışüö]|mansub|merfu|ötre/i.test(why)) throw new Error('why not Turkish: ' + why.slice(0, 60));
+    if (!/[çğışüö]|mansub|merfu|damme|fetha|kesre/i.test(why)) throw new Error('why not Turkish: ' + why.slice(0, 60));
   });
 
   await check('deck gloss follows TR UI language (bilingual deck cards)', async () => {
@@ -29838,6 +29838,8 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
         if (/^[وف]?أ?لن$/.test(p) && /[ae]c[ae][kğ]/.test(x.tr)) { if (/^kesinlikle /.test(x.tr)) n.lan++; else bad.push('لَنْ ' + at); } else if (/^kesinlikle /.test(x.tr) && !/kesinlikle|muhakkak|elbette|mutlaka|yakîn/i.test(sen.translation.tr + (e ? e.gloss.tr : ''))) bad.push('kesinlikle without لَنْ ' + at);
         if (/^(?:salât|selâm) (?:etsin|versin|eylesin)$/.test(x.tr)) { if (/eylesin$/.test(x.tr)) n.dua++; else bad.push(at); }
         if (L === 'ليس') { if (x.tr === 'yok') { n.yok++; if (!/yok/i.test(sen.translation.tr)) bad.push('yok ' + at); } else n.degil++; if (x.tr === 'yok' && i + 1 < sen.tokens.length && /^ب/.test(B(sen.tokens[i + 1].s.full)) && !/^ب(?:ه|ها|هم|ك|كم|ي|نا|ين)/.test(B(sen.tokens[i + 1].s.full))) bad.push('the bāʾ ' + at); }
+        if (at.startsWith('al-usul-al-munifa 8 s4 8:') && x.tr !== 'değil' || at.startsWith('al-usul-al-munifa 24 s8 24:') && x.tr !== 'yok') bad.push('laysa of its own clause ' + at);
+        if (L === 'حمل' && !/ّ/.test(e.lemma) && /hamile|sevk|sürükle|zorla/i.test(sen.translation.tr) && !/taşı|yükl/i.test(sen.translation.tr) && /taşı|yükl/.test(x.tr)) bad.push('the verb in another use ' + at);
         if (L === 'عبد') { if (/\btap/.test(x.tr)) { n.tap++; if (/^(?:الله|لله)$/.test(B((sen.tokens[i + 1] || { s: {} }).s.full)) && /ibadet|kulluk/i.test(sen.translation.tr)) bad.push('«kulluk» of God is the line\'s own word ' + at); } else n.god++; } });
       return { n, bad }; });
     console.log('      ' + JSON.stringify(r.n)); if (r.bad.length) throw new Error(r.bad.length + ': ' + r.bad.slice(0, 6).join(' | ')); if (r.n.lan < 36 || r.n.dua < 300 || r.n.yok < 24 || r.n.degil < 40 || r.n.tap < 50 || r.n.god < 20) throw new Error('too few: ' + JSON.stringify(r.n));
