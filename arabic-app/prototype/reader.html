@@ -65759,7 +65759,7 @@ const Neden492 = {
     else if (R && T.tr.role[R]) { const head = ch.steps.find(s => s.kind === "follow"), hw = head ? { w: this.B(this.gw({ s: { full: head.ar } })) } : null, tabi = !!T.tr.name[R] && /^(naat|atf|badal|atfBayan|tawkid)$/.test(R);
       let G = tabi ? (f.x && f.x.kind === "tabi" && f.x.amil != null && ctx.sen ? this.B(this.gw(ctx.sen.tokens[f.x.amil])) : hw ? hw.w : "") : g, key = R, n = 0; if (R === "majrur" && !G) { const j = P.pre.find(p => p.k === "jarr" || p.k === "qasam"); if (j) G = this.B(j.ar); }
       if (R === "tamyiz") { const pv = ctx.sen && ctx.sen.tokens[ctx.ti - 1], b = pv && this.S(pv.s.full).replace(/[^ء-ي]/g, ""); G = b && /^[وف]?(عشر|عشرة|(عشر|ثلاث|أربع|خمس|ست|سبع|ثمان|تسع)(ون|ين))$/.test(b) ? this.B(this.gw(pv)) : ""; if (G) f.numG = G; }
-      if (/^(ism|khabar)(Inna|Kana|La|Ma)$/.test(R) && G && !this.fits(R, f.g.w)) G = ""; if (/Inna$/.test(R)) { const s = G ? this.inna(f.g.w) : (this.INNA[((f.r.own || "").match(/^(?:و\s?)?(?:اسم|خبر) (?:لـ?)?«?(إن|أن|كأن|لكن|لعل|ليت)»?(?=\s|[،.]|$)/) || [])[1]] || ""); if (s) G = f.gi = this.B(s); } f.G = G;
+      if (/^(ism|khabar)(Inna|Kana|La|Ma)$/.test(R) && G && (!this.fits(R, f.g.w) || Kav494.far(R, f, ctx))) G = ""; if (/Inna$/.test(R)) { const s = G ? this.inna(f.g.w) : (this.INNA[((f.r.own || "").match(/^(?:و\s?)?(?:اسم|خبر) (?:لـ?)?«?(إن|أن|كأن|لكن|لعل|ليت)»?(?=\s|[،.]|$)/) || [])[1]] || ""); if (s) G = f.gi = this.B(s); } f.G = G;
       if (/^(fail|naibFail|mafulBih)$/.test(R)) { n = !G ? 1 : gv === false ? 2 : 0; if (god) key = R + "G"; if (R === "fail") { const gl = f.g && f.g.t && this.lem(f.g.t, ctx); if (god) {}  else if (n === 0 && gl && this.STATE.test(gl)) key = "failS"; } } else { n = G ? 0 : 1; if (R === "munada" && god) key = "munadaG"; }
       say("role", t => fill((t.role[key][n] || t.role[key][1] || t.role[R][n] || t.role[R][1]), { w: W, g: G })); }
     else f.open.push("role");
@@ -65916,8 +65916,8 @@ const Kav494 = {
   // «صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ» and its kind: verbs that stand beside a name and say nothing in the sentence
   FORM: /^(?:صلى|وسلم|رضي|رحمه|رحم|رحمها|رحمهم|رحمهما|تعالى|عز|وجل|جل|سبحانه|وعلا|كرم)$/,
   SAY: /^[وفأس]?(?:قال|قالت|قالوا|قالا|قالتا|قلت|قلنا|قلتم|يقول|تقول|يقولون|تقولون|يقولان|نقول|أقول|قل|قولوا|قولي|قولا|قيل|يقال|قلن|تقولي|يقولوا|تقل|يقل|أقل)$/, PASS: /^[وف]?(?:قيل|يقال)$/,
-  // verbs that carry the meaning of saying; reviewed one by one over the shelf (سأل، نادى، صاح، كتب، أوحى، ردّ، حلف)
-  MEAN: /^(?:saala|nada|kataba|saha-shout|awha|radda|halafa)$/,
+  // verbs that carry the meaning of saying; reviewed one by one over the shelf (سأل، نادى، صاح، كتب، أوحى، ردّ). Not «حَلَفَ»: what follows an oath is its answer and has no place
+  MEAN: /^(?:saala|nada|kataba|saha-shout|awha|radda)$/,
   STOP: /[؟!.؛•۝]/, COLON: /[:：]/,
   NO: /^[وف]?(?:قول|قوله|قولها|قولهم|قولك|قولي|كقوله|كقول|كقولك|كقولهم|لقوله|لقول|بقوله|بقول|بقولهم|ولقوله|نحو|مثل|كمثل|أي|يعني|أعني|قائل|قائلا|أو|أن|أنه|إن|إذا|لما|الذي|التي|الذين)$/,
   LAHU: /^(?:له|لها|لهم|لهما|لهن|لك|لكم|لكما|لي|لنا|عنه|عنها|عنهم|فيه|فيها|منه|عليه|عليها|عليهم|إليه|إليها|إليهم|به|بها|بهم|بهما|إلي|إلينا|علي|يوما|حينئذ|عندئذ|الآن)$/,
@@ -65931,21 +65931,24 @@ const Kav494 = {
     if (seq[v].lex === "radda" && !(v < j && /^علي/.test(this.W(seq[v + 1])))) return null;
     return { v, k }; },
   kind(t){ const w = this.W(t); return this.SAY.test(w) && !/^(?:qalla|naqala)/.test(t.lex || "") ? (this.cited(t) ? "" : this.PASS.test(w) ? "pass" : "say") : this.MEAN.test(t.lex || "") ? "mean" : ""; },
-  cited(t){ return /لفظ محكي|قصد لفظ|محكي قصد/.test(this.A(t)); },
+  cited(t){ return /لفظ محكي|قصد لفظ|محكي قصد|محكيان/.test(this.A(t)); },
   // what may not head a quote: the doer of the verb itself («قَالَ: صَالِحٌ: …»), a word that hangs on one before it, the «أَنْ» that explains
   head(o, seq, i, kind){ const l = this.F(o), w = this.W(o), a = this.A(o), rest = seq.slice(i, i + 9);
-    if (this.cited(o)) return false; if (/^[وف]?أن/.test(w) && /^(?:«?أن»? |الواو [^،]*، و)?(?:«?أن»? )?(?:حرف (?:مصدري|توكيد|تفسير|مشبه)|تفسيرية|مصدرية)/.test(l) || /^يعني$/.test(w) || w === "أي" && /حرف تفسير/.test(l)) return false;
+    if (this.cited(o) || /^[وف]?إلا$/.test(w)) return false; if (/^[وف]?أن/.test(w) && /^(?:«?أن»? |الواو [^،]*، و)?(?:«?أن»? )?(?:حرف (?:مصدري|توكيد|تفسير|مشبه)|تفسيرية|مصدرية)/.test(l) || /^يعني$/.test(w) || w === "أي" && /حرف تفسير/.test(l)) return false;
     if (/^(?:«[^»]*» )?(?:(?:الواو|الفاء) عاطفة، و)?(?:لفظ الجلالة )?(?:نائب فاعل|فاعل|نعت|صفة|معطوف|بدل|مجرور|مفعول به|مضاف إليه|توكيد|عطف بيان|تمييز)/.test(l) && !/محذوف|مقدم|مقول/.test(a)) return false;
     if (/بدل من/.test(a) && kind === "mean") return false; if (kind === "mean" && o.pos === "verb" && this.kind(o) === "say") return false;
-    if (o.pos === "prep") { const c = rest.findIndex(t => this.colon(t)), v = rest.findIndex(t => t.pos === "verb" || this.STOP.test(t.punctAfter || "")); if (c >= 0 && (v < 0 || c < v)) return false; }
+    // «قَالَ: فِي رِوَايَةِ فُلَانٍ رَحِمَهُ اللهُ: …»: the phrase hangs on «قَالَ», the quote begins at the second colon; the «رَحِمَهُ» of a name is no verb of the quote
+    if (o.pos === "prep" || w === "في") { const c = rest.findIndex(t => this.colon(t)), v = rest.findIndex(t => (t.pos === "verb" && !this.FORM.test(this.W(t))) || this.STOP.test(t.punctAfter || "")); if (c >= 0 && (v < 0 || c < v)) return false; }
     // the opener's own line gives its own sentence another place, or none
     const m = a.match(/(?:^|[—؛،.] ?)و?(?:هذه )?الجملة(?: (?:الفعلية|الاسمية|الشرطية|كلها|هنا))? (?!بعد)([^—؛.]*)/); if (m && !/مقول|محكي|حكاية/.test(m[1])) { if (/^(?:لا محل|مستأنفة|استئناف|ابتدائية|صلة|جواب|معطوفة|معترضة|تفسير)/.test(m[1])) return false; const p = m[1].match(/^في محل (رفع|نصب|جر|جزم)(?: (نائب|مفعول))?/); if (p && o.pos === "verb" && !(p[1] === (kind === "pass" ? "رفع" : "نصب") && p[2])) return false; }
     if (kind !== "pass" && /في محل رفع نائب فاعل/.test(a.split(/والجملة/)[1] || "")) return false;
     return true; },
-  // the verb's own line names another nāʾib («مُسْتَتِرٌ …»): then the quote is not given that office
-  passOk(v){ const a = this.A(v); return !(/نائب (?:ال)?فاعل/.test(a) || /مستتر/.test(a)) || /(?:الجملة|جملة|القول|المقول|الكلام|ما بعده)/.test((a.match(/نائب (?:ال)?فاعل(.*)/) || ["", ""])[1]) && !/^ه? ?(?:ضمير )?مستتر/.test((a.match(/نائب (?:ال)?فاعل(.*)/) || ["", ""])[1].trim()); },
+  // the verb's own line names another nāʾib («مُسْتَتِرٌ …», «يَعُودُ عَلَى الْقَوْلِ الْمَفْهُومِ …», «الْجَارُّ وَالْمَجْرُورُ بَعْدَهُ»): then the quote is not given that office
+  passOk(v){ const a = this.A(v), n = (a.match(/نائب (?:ال)?فاعل(.*)/) || ["", ""])[1].trim(); return !(/نائب (?:ال)?فاعل/.test(a) || /مستتر/.test(a)) || (/(?:الجملة|جملة|القول|المقول|الكلام|ما بعده)/.test(n) && !/^ه? ?(?:ضمير )?مستتر/.test(n) && !/^[^—؛.]*(?:يعود|الجار|الظرف)/.test(n)); },
   // without a colon: the verb straight before the opener, or only its «لَهُ» and its doer between
-  near(seq, i){ const o = seq[i], l = this.F(o), w = this.W(o), a = this.A(o), full = o.s.full.normalize("NFC"); if (this.colon(o) || this.FORM.test(w)) return null; let v = i - 1; for (let n = 0; v >= 0 && n < 9; v--, n++) { const t = seq[v], tl = this.F(t); if (this.STOP.test(t.punctAfter || "") || this.colon(t)) return null; if (t.pos === "verb" && !this.FORM.test(this.W(t))) break; if (t.pos === "verb" || this.LAHU.test(this.W(t)) || /^(?:و?فاعل|نعت|صفة|مضاف إليه|بدل|عطف بيان|لفظ الجلالة فاعل)/.test(tl) || (/^(?:الله|لله|عليه|عنه|عنها|عنهم|سيدنا)$/.test(this.W(t)) && v > 0 && /^(?:صلى|رضي|رحمه|عليه)$/.test(this.W(seq[v - 1])))) continue; if (/^(?:مضاف إليه|مجرور|اسم مجرور)/.test(tl) && v > 0 && seq[v - 1].pos === "prep") { if (/^(?:من|في)$/.test(this.W(seq[v - 1]))) { v--; continue; } } return null; }
+  // between a verb of saying and its quote; a word of time with no colon after it may already be the quote's own («وَقَالُوا الْآنَ يُصَدِّقُ أَبُونَا»): then no step
+  WAQT: /^(?:يوما|حينئذ|عندئذ|الآن)$/,
+  near(seq, i){ const o = seq[i], l = this.F(o), w = this.W(o), a = this.A(o), full = o.s.full.normalize("NFC"); if (this.colon(o) || this.FORM.test(w)) return null; let v = i - 1; for (let n = 0; v >= 0 && n < 9; v--, n++) { const t = seq[v], tl = this.F(t); if (this.STOP.test(t.punctAfter || "") || this.colon(t) || this.WAQT.test(this.W(t))) return null; if (t.pos === "verb" && !this.FORM.test(this.W(t))) break; if (t.pos === "verb" || this.LAHU.test(this.W(t)) || /^(?:و?فاعل|نعت|صفة|مضاف إليه|بدل|عطف بيان|لفظ الجلالة فاعل)/.test(tl) || (/^(?:الله|لله|عليه|عنه|عنها|عنهم|سيدنا)$/.test(this.W(t)) && v > 0 && /^(?:صلى|رضي|رحمه|عليه)$/.test(this.W(seq[v - 1])))) continue; if (/^(?:مضاف إليه|مجرور|اسم مجرور)/.test(tl) && v > 0 && seq[v - 1].pos === "prep") { if (/^(?:من|في)$/.test(this.W(seq[v - 1]))) { v--; continue; } } return null; }
     if (v < 0) return null; const k = this.kind(seq[v]); if (!k || k === "mean") return null; const near = v === i - 1, p = v ? this.W(seq[v - 1]) : ""; if (/^[وفبك]?(?:ما|الذي|التي|كما|مما|الذين)$/.test(p) && !/نافية|نفي/.test(this.A(seq[v - 1]))) return null;
     if (/^نائب فاعل|كناية|حالية|جواب (?:ال)?(?:طلب|أمر)/.test(l) || (w === "لا" && /حرف جواب/.test(l))) return null; const own = /مقول/.test(a) && !/ومقول القول|مقول القول بعد|بعده.*مقول/.test(a), only = /^(?:مفعول به|خبر إن|اسم موصول|فاعل)/.test(l) || /في محل نصب مفعول به/.test(l);
     if (!own && /^[وف]?\s?الواو/.test(l)) return null; if (own && !/^(?:اسم إشارة|مقول القول في محل نصب — لفظ)/.test(l)) return { v, k }; if (only) return null;
@@ -65968,6 +65971,9 @@ const Kav494 = {
   SIS: /^[وفلأس]{0,3}(?:صار(?:ت|ا|تا|وا)?|صر(?:ت|تم|تما|نا?)|[يتنأ]صير(?:ان|ون|ا|وا|ن)?|[يتنأ]صر|ليس(?:ت|ا|تا|وا)?|لس(?:ت|تم|تما|تن|نا?)|أصبح(?:ت|ا|تا|وا|تم|تما|نا?)?|[يتن]صبح(?:ان|ون|ين|ا|وا|ن)?|أمس(?:ى|ت|ي|يت|ينا|وا)|[يتن]مسي|أضح(?:ى|ت|وا)|[يتن]ضحي|ظل(?:ت|ا|وا|لت|لنا)?|[يتنأ]ظل(?:ون|وا)?|بات(?:ت|ا|وا)?|بت(?:نا|م)?|[يتنأ]بيت(?:ون)?|(?:ما |لا )?زال(?:ت|ا|وا)?|زل(?:ت|نا|تم)|[يتنأ]زال(?:ون|ان|ين|وا)?|[يتنأ]زل|برحت?|[يتنأ]برح|بارح|فتئ|[يت]فتأ|انفكت?|[يت]نفك|دام(?:ت|وا)?|دم(?:ت|نا|تم)|غدا|غدت|راح|راحت|آض|عاد|عادت)$/,
   LIKE: /^[وفلأس]{0,3}(?:كاد(?:ت|وا|ا)?|كد(?:ت|نا)|[يتنأ]كاد(?:ون|ان)?|أوشكت?|[يت]وشك|عس(?:ى|يت|يتم)|جعل(?:ت|وا|ا|نا)?|أخذ(?:ت|وا|ا|نا)?|طفقت?|طفقا|أنشأ|شرع|بقيت?|[يت]بقى|تم|كمل|تحول)$/,
   kin(w){ const b = this.S(w).replace(/[^ء-ي ]/g, "").trim(); return this.SIS.test(b) ? "sis" : this.LIKE.test(b) ? "like" : ""; },
+  // the named sister stands too far back to own this word: a form of «كَانَ» between them, «أَنْ» with its verb before a khabar, a «وَهُوَ» before an ism. Then no governor is named
+  far(R, f, ctx){ const T = ctx.sen && ctx.sen.tokens, j = T && f.g && f.g.t ? T.indexOf(f.g.t) : -1; if (j < 0 || !/Kana$/.test(R) || !this.kin(f.g.w)) return false; const m = T.slice(j + 1, ctx.ti).map(t => this.W(t));
+    return m.some(w => /^[وفلأ]?(?:كان(?:ت|ا|تا|وا)?|كن(?:ت|تم|ا)|[يتنأ]كون(?:ان|ون|وا|ا)?|[يتنأ]كن)$/.test(w)) || (R === "khabarKana" ? m.some((w, i) => /^[وف]?أن$/.test(w) && T[j + i + 2].pos === "verb") : /^[وف]?(?:هو|هي|هم|هما)$/.test(m[m.length - 1] || "")); },
   // the governor by its written form; where it is not found, the word the iʿrāb line itself names after «خَبَرُ / اسْمُ»
   sisOf(f){ if (f.G && f.g && f.g.w) { const k = this.kin(f.g.w); return k ? { k, w: f.g.w } : null; } const m = String(f.r.orig || f.r.full || "").normalize("NFC").match(/^(?:[^—؛.]*? )?(?:خ[\u064B-\u0652]*ب[\u064B-\u0652]*ر|اس[\u064B-\u0652]*م)[\u064B-\u0652]*(?: ثَانٍ لِ?ـ?)? ?[«]?((?:مَا )?[ء-ي\u064B-\u0652\u0670]+)/), k = m && this.kin(m[1]); return k ? { k, w: m[1].replace(/^مَا /, "") } : null; },
   // ── the ledger of the hoca (content/hoca494_neden.json): what he judged, by the letters he saw; a changed text falls out of it by itself
@@ -65976,14 +65982,17 @@ const Kav494 = {
   at(tok, ctx){ const L = this.led(), st = ctx && ctx.st, sen = ctx && ctx.sen; if (!L || !st || !sen || !L.st.includes(st.id) || sen.tokens[ctx.ti] !== tok) return ""; const c = (st.chapters || []).find(c => (c.sentences || []).includes(sen)); return c ? [st.id, c.n, sen.id, ctx.ti].join("|") : ""; },
   plain(s){ return s.replace(/<[^>]+>/g, ""); },
   hash(s){ let a = 2166136261, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = (Math.imul(b, 33) + c) >>> 0; } return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0"); },
+  // the sentence he judged the word in: one letter or vowel changed anywhere in it, and his word no longer covers it
+  same(e, ctx){ return e.s === this.hash(ctx.sen.tokens.map(t => t.s.full).join(" ").normalize("NFC")); },
   // "" · "read" the very text he read · the first words of the sentence written since at his word
-  state(o, tok, ctx){ const at = this.at(tok, ctx), e = at && this.led().read[at]; if (!e) return ""; const L = o.steps.map(s => this.plain(s.tr)), h = this.hash(L.join("\n")); return h === e.h ? "read" : h === e.now ? "+" + e.n : ""; },
+  state(o, tok, ctx){ const at = this.at(tok, ctx), e = at && this.led().read[at]; if (!e || !this.same(e, ctx)) return ""; const L = o.steps.map(s => this.plain(s.tr)), h = this.hash(L.join("\n")); return h === e.h ? "read" : h === e.now ? "+" + e.n : ""; },
   pend(o, tok, ctx, lang, pend){ const s = this.state(o, tok, ctx), t = this.T[lang]; if (!s) return pend; const i = pend.lastIndexOf(t.cut), head = i < 0 ? pend : pend.slice(0, i); if (s === "read") return head + t.read; const x = o.steps[+s.slice(1)]; return head + t.wide.replace("{a}", () => this.plain(x[lang]).replace(/[«»]/g, "").split(" ").slice(0, 3).join(" ").replace(/[,:]$/, "")); },
   // ── what is added to a chain: the maqūl al-qawl at the word that heads a quote; a second wajh the hoca has allowed at one place
   widen(o, tok, ctx){ const at = this.at(tok, ctx), w = at && this.led().wajh[at], f = o.f, seat = () => { const i = o.steps.findIndex(s => s.k === "pron"); return i < 0 ? o.steps.length : i; };
-    if (w && w.w === tok.s.full.normalize("NFC") && w.on === (f.g && f.g.w)) o.steps.splice(seat(), 0, { k: "clause", x: "wajh", tr: w.tr, en: w.en });
+    if (w && this.same(w, ctx) && w.w === tok.s.full.normalize("NFC") && w.on === (f.g && f.g.w)) o.steps.splice(seat(), 0, { k: "clause", x: "wajh", tr: w.tr, en: w.en });
     if (!ctx || !ctx.sen || o.cls === "cited" || o.cls === "named" || !o.steps.length) return; const q = this.find(ctx.sen, ctx.ti, ctx.st); if (!q) return;
-    const own = tok.pos === "verb", N = Neden492, one = l => { const t = this.T[l]; return t[q.k].replace("{x}", () => own ? t.v : t.w.replace("{w}", () => N.B(SignEngine.nfc(tok.s.full).replace(/[«»"]/g, "")))).replace("{g}", () => N.B(N.gw(q.g))); };
+    // after the lām of purpose the verb's own sentence belongs to the hidden «أَنْ» and has no place: there the speech is named by its first word
+    const own = tok.pos === "verb" && !/ب«?أن»? مضمرة/.test(this.A(tok)), N = Neden492, one = l => { const t = this.T[l]; return t[q.k].replace("{x}", () => own ? t.v : t.w.replace("{w}", () => N.B(SignEngine.nfc(tok.s.full).replace(/[«»"]/g, "")))).replace("{g}", () => N.B(N.gw(q.g))); };
     // the line already gives the verb's own sentence this place: said once, in the fuller words
     const c = own ? o.steps.findIndex(s => s.k === "clause" && s.tr.startsWith(this.T.tr.v)) : -1; if (c >= 0) o.steps.splice(c, 1); o.steps.splice(seat(), 0, { k: "clause", x: "maqul", q: q.k, tr: one("tr"), en: one("en") }); },
 };

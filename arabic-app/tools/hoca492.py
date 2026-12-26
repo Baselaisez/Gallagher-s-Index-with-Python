@@ -9,7 +9,7 @@
 An entry says «read», never an ijāza. It holds the fingerprint of the chapters, the glossary, the verb tables and the title; `sealed()` gives an entry only while the
 fingerprint is still the same, so one letter changed takes the seal away until the hoca has read again. The build asks `sealed()`.
 """
-import argparse, datetime, hashlib, html, json, re, sys
+import argparse, datetime, hashlib, html, json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,7 +102,15 @@ def neden_bad(e):
     if not str(e.get("words", "")).strip(): return "his words are missing"
     if hashlib.sha256("\n".join(e.get("read", [])).encode()).hexdigest() != e.get("sha256"): return "the text he read was changed after the entry was made"
     if "now" in e and len([x for x in e["now"] if x not in e["read"]]) != 1: return "«now» must hold exactly one sentence he has not read"
+    if not e.get("ar"): return "the sentence he judged it in is missing"
     toks = token_at(e); return "" if toks and toks["surface"]["full"] == e["word"] else "that word does not stand there"
+
+
+def sentence_at(e):
+    """The Arabic sentence of an entry as it stands today, word by word, without its stops, as it was shown to him: what the page fingerprints too (Kav494.same)."""
+    f = folder(e["story"]) / "chapters" / f"{e['chapter']}.json"
+    s = next((x for x in json.loads(f.read_text(encoding="utf-8"))["sentences"] if x["id"] == e["sentence"]), None) if f.is_file() else None
+    return unicodedata.normalize("NFC", " ".join(t["surface"]["full"] for t in s["tokens"])) if s else ""
 
 
 def token_at(e):
@@ -117,10 +125,10 @@ def neden_page():
     for e in d["entries"]:
         why = neden_bad(e)
         if why: raise ValueError(f"content/hoca494_neden.json, {key(e)}: {why}")
-        if e["verdict"] != "yanlis": read[key(e)] = {"h": fp494(e["read"]), **({"now": fp494(e["now"]), "n": next(i for i, x in enumerate(e["now"]) if x not in e["read"])} if "now" in e else {})}
+        if e["verdict"] != "yanlis": read[key(e)] = {"s": fp494([e["ar"]]), "h": fp494(e["read"]), **({"now": fp494(e["now"]), "n": next(i for i, x in enumerate(e["now"]) if x not in e["read"])} if "now" in e else {})}
     for w in d["wajh"]:
         if (token_at(w) or {"surface": {"full": ""}})["surface"]["full"] != w["word"]: raise ValueError(f"content/hoca494_neden.json, wajh {key(w)}: that word does not stand there")
-        wajh[key(w)] = {"w": w["word"], "on": w["on"], "tr": w["tr"], "en": w["en"]}
+        wajh[key(w)] = {"s": fp494([w["ar"]]), "w": w["word"], "on": w["on"], "tr": w["tr"], "en": w["en"]}
     return {"st": sorted({k.split("|")[0] for k in [*read, *wajh]}), "read": read, "wajh": wajh}
 
 
@@ -171,7 +179,7 @@ def main():
     elif o.do == "neden":
         d, bad = json.loads(NEDEN.read_text(encoding="utf-8")), 0
         for e in d["entries"]:
-            why = neden_bad(e); bad += bool(why); print(f"{e['story']} {e['chapter']} {e['sentence']} {e['word']}: {why or e['verdict'] + (', one sentence since at his word' if 'now' in e else '')}")
+            why = neden_bad(e); bad += bool(why); print(f"{e['story']} {e['chapter']} {e['sentence']} {e['word']}: {why or ('FALLEN: the sentence has changed since; ' if sentence_at(e) != e['ar'] else '') + e['verdict'] + (', one sentence since at his word' if 'now' in e else '')}")
         print(f"{len(d['entries'])} judged chains, {len(d['wajh'])} second wajh, {bad} faults"); bad or neden_page(); sys.exit(1 if bad else 0)
     else:
         bad = 0
