@@ -41,8 +41,8 @@ Yeni ders: 13. 14 günlük yolun hazır günleri: 1, 2, 3, 8, 9, 10.
 
 **Baştaki tekrar soruları** (önceki derslerden):
 1. لَنْ يَنْصُرَ ne demek?  
-   Cevap: **asla yardım etmeyecek** · öteki seçenekler: yardım etmiyor / yardım etmedi  
-   Söylenen: لَنْ يَنْصُرَ «asla yardım etmeyecek» demek: لَنْ gelecek için kesin konuşur.
+   Cevap: **kesinlikle yardım etmeyecek** · öteki seçenekler: yardım etmiyor / yardım etmedi  
+   Söylenen: لَنْ يَنْصُرَ «kesinlikle yardım etmeyecek» demek: لَنْ gelecek için kesin konuşur.
 2. Hangisi «açılan»?  
    Cevap: **مَفْتُوحٌ** · öteki seçenekler: فَاتِحٌ / يَفْتَحُ  
    Söylenen: مَفْتُوحٌ «açılan» demek: başında مَـ, iş ona yapılır.
@@ -60,7 +60,7 @@ Yeni ders: 13. 14 günlük yolun hazır günleri: 1, 2, 3, 8, 9, 10.
    Söylenen: لِيَفْتَحْ «açsın» demek: başta لِـ, sonda sükûn; orada olmayana emir.
 4. Fil «oturmasın» diyor. Son harfin üstünde ne var?  
    لَا يَجْلِسْ  
-   Cevap: **sükûn (harekesiz)** · öteki seçenekler: ötre / üstün  
+   Cevap: **sükûn (harekesiz)** · öteki seçenekler: ötre (damme) / üstün (fetha)  
    Söylenen: لَا يَجْلِسْ «oturmasın» demek: başta يَـ, sonda sükûn; orada olmayana yasak.
 5. قَطَعَ «kesti» demek. لَا يَقْطَعْ ne demek?  
    Cevap: **kesmesin** · öteki seçenekler: kesmez, kesmeyecek / kesmedi  
@@ -98,7 +98,7 @@ Hocanın notu: ……………………………………………………
 Örnek: اُنْصُرْ · لَا · تَنْصُرْ
 
 **Söyletilen**:
-- Emrin ilk sesi orta harfe bakar. Orta harf ötreliyse «u»: اُنْصُرْ. Değilse «i»: اِجْلِسْ، اِفْتَحْ. Oku, kapat, söyle.  
+- Emrin ilk sesi orta harfe bakar. Orta harf ötreli (dammeli) ise «u»: اُنْصُرْ. Değilse «i»: اِجْلِسْ، اِفْتَحْ. Oku, kapat, söyle.  
   اُنْصُرْ · اِجْلِسْ · اِفْتَحْ
 - Şimdi فَتَحَ ile: «aç, açma». Son kelimeyi önce söyle, sonra aç.  
   اِفْتَحْ · لَا · تَفْتَحْ
@@ -121,8 +121,8 @@ Hocanın notu: ……………………………………………………
    Söylenen: لَا تَنْصُرْ «yardım etme» demek: başında تَـ var, son harf susar; karşındakine yasak.
 3. كَتَبَ yazdı, يَكْتُبُ yazar. «Yaz!» derken ilk ses ne?  
    اُكْتُبْ  
-   Cevap: **«u» sesi (ötre)** · öteki seçenekler: «i» sesi (esre) / «a» sesi (üstün)  
-   Söylenen: Orta harf ötreli; emir de «u» ile başlar: اُكْتُبْ yaz.
+   Cevap: **«u» sesi: ötre (damme)** · öteki seçenekler: «i» sesi: esre (kesre) / «a» sesi: üstün (fetha)  
+   Söylenen: Orta harf ötreli (dammeli); emir de «u» ile başlar: اُكْتُبْ yaz.
 4. جَلَسَ «oturdu» demek. لَا تَجْلِسْ ne demek?  
    Cevap: **oturma** · öteki seçenekler: oturmasın / oturmadı  
    Söylenen: لَا تَجْلِسْ «oturma» demek: başında تَـ var, son harf susar; karşındakine yasak.
@@ -167,7 +167,7 @@ Hocanın notu: ……………………………………………………
 - Şimdi ف ت ح ile. Son kelimeyi önce söyle, sonra aç.  
   لِيَفْتَحْ · لَا · يَفْتَحْ · اِفْتَحْ · لَا · تَفْتَحْ
 
-**Cetvel**: قَاطِعٌ (kesen) · مَقْطُوعٌ (kesilen) · لَمْ يَقْطَعْ (kesmedi) · لَنْ يَقْطَعَ (asla kesmeyecek) · لِيَقْطَعْ (kessin) · لَا يَقْطَعْ (kesmesin) · اِقْطَعْ (kes) · لَا تَقْطَعْ (kesme)
+**Cetvel**: قَاطِعٌ (kesen) · مَقْطُوعٌ (kesilen) · لَمْ يَقْطَعْ (kesmedi) · لَنْ يَقْطَعَ (kesinlikle kesmeyecek) · لِيَقْطَعْ (kessin) · لَا يَقْطَعْ (kesmesin) · اِقْطَعْ (kes) · لَا تَقْطَعْ (kesme)
 
 **Baştaki tekrar soruları** (önceki derslerden):
 1. لَا تَنْصُرْ ne demek?  
@@ -180,7 +180,7 @@ Hocanın notu: ……………………………………………………
 **Sorular**:
 1. Okunuş sırasına koy.  
    Cevap: لَنْ يَنْصُرَ ← لِيَنْصُرْ ← لَا يَنْصُرْ ← اُنْصُرْ ← لَا تَنْصُرْ  
-   Söylenen: Sıra: asla etmeyecek, etsin, etmesin, et, etme.
+   Söylenen: Sıra: kesinlikle etmeyecek, etsin, etmesin, et, etme.
 2. قَطَعَ «kesti» demek. Hangisi «kessin»?  
    Cevap: **لِيَقْطَعْ** · öteki seçenekler: يَقْطَعُ / اِقْطَعْ  
    Söylenen: لِيَقْطَعْ «kessin» demek: başta لِـ, sonda sükûn; orada olmayana emir.
@@ -189,7 +189,7 @@ Hocanın notu: ……………………………………………………
    Söylenen: لَا تَفْتَحْ «açma» demek: başında تَـ var, son harf susar; karşındakine yasak.
 4. جَلَسَ «oturdu» demek. Fil «oturmaz» diyor: bu bir haber. Son harfin üstünde ne var?  
    لَا يَجْلِسُ  
-   Cevap: **ötre** · öteki seçenekler: sükûn (harekesiz) / üstün  
+   Cevap: **ötre (damme)** · öteki seçenekler: sükûn (harekesiz) / üstün (fetha)  
    Söylenen: لَا يَجْلِسُ «oturmaz, oturmayacak» demek: لَا bugünü de yarını da anlatır.
 5. حَمَلَ «taşıdı» demek. Hangisi «taşı»?  
    Cevap: **اِحْمِلْ** · öteki seçenekler: لِيَحْمِلْ / لَا تَحْمِلْ  
@@ -372,13 +372,13 @@ Hocanın notu: ……………………………………………………
 1. Dede tek bir çocuğa soruyor: «Taşı ittin mi?» Boş yere hangisi gelir?  
    قَالَ الْجَدُّ لِلْوَلَدِ: هَلْ (……) الْحَجَرَ؟  
    Cevap: **دَفَعْتَ** · öteki seçenekler: دَفَعْتُمَا / دَفَعْتُمْ  
-   Söylenen: دَفَعْتَ «sen (erkek) ittin» demek: sonda üstünlü ـتَ var; karşındaki erkek.
+   Söylenen: دَفَعْتَ «sen (erkek) ittin» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.
 2. نَصَرْتُمَا ne demek?  
    Cevap: **ikiniz yardım ettiniz** · öteki seçenekler: o ikisi (erkek) yardım etti / siz (erkekler) yardım ettiniz  
    Söylenen: نَصَرْتُمَا «ikiniz yardım ettiniz» demek: sonda ـتُمَا var; karşındaki iki kişi.
 3. Hangisi «sen (erkek) açtın»?  
    Cevap: **فَتَحْتَ** · öteki seçenekler: فَتَحَ / فَتَحَتْ  
-   Söylenen: فَتَحْتَ «sen (erkek) açtın» demek: sonda üstünlü ـتَ var; karşındaki erkek.
+   Söylenen: فَتَحْتَ «sen (erkek) açtın» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.
 4. جَلَسْتُمْ derken işi yapan kim?  
    Cevap: **أَنْتُمْ siz (erkekler)** · öteki seçenekler: هُمْ onlar (erkekler) / أَنْتُمَا ikiniz  
    Söylenen: جَلَسْتُمْ «siz (erkekler) oturdunuz» demek: sonda ـتُمْ var; karşındaki erkekler.
@@ -392,7 +392,7 @@ Hocanın notu: ……………………………………………………
 **Hikâyede bul** (jumal-al-tadrib, bölüm 5, s4): Birine «sen» diye soruluyor. O kelimeye dokun.  
 مَاذَا سَمِعْتَ فِي الدَّرْسِ؟  
 Derste ne işittin?  
-Cevap: سَمِعْتَ. سَمِعْتَ işittin: sondaki ت üstünlü.
+Cevap: سَمِعْتَ. سَمِعْتَ işittin: sondaki ت üstünlü (fethalı).
 
 **Hocana söyle**: أَنْتَ نَصَرْتَ، أَنْتُمَا نَصَرْتُمَا، أَنْتُمْ نَصَرْتُمْ.  
 **Kitaplardaki adları**: الْمُخَاطَبُ (muhâtab: karşındaki; «sen» ve «siz»)
@@ -412,7 +412,7 @@ Hocanın notu: ……………………………………………………
 - وَكَانَ الْخَرُوفُ خَلْفَ الْجَدِّ!  
   Kuzu ise dedenin arkasındaydı!
 
-**Kaide**: Karşındaki kadına söylerken sondaki ت esre alır: نَصَرْتِ. İki kadına yine نَصَرْتُمَا denir. Kadınlara: نَصَرْتُنَّ.  
+**Kaide**: Karşındaki kadına söylerken sondaki ت esre (kesre) alır: نَصَرْتِ. İki kadına yine نَصَرْتُمَا denir. Kadınlara: نَصَرْتُنَّ.  
 Örnek: أَنْتِ · نَصَرْتِ · أَنْتُمَا · نَصَرْتُمَا · أَنْتُنَّ · نَصَرْتُنَّ
 
 **Söyletilen**:
@@ -427,17 +427,17 @@ Hocanın notu: ……………………………………………………
    Söylenen: نَصَرْتُمْ «siz (erkekler) yardım ettiniz» demek: sonda ـتُمْ var; karşındaki erkekler.
 2. Hangisi «sen (erkek) oturdun»?  
    Cevap: **جَلَسْتَ** · öteki seçenekler: جَلَسَ / جَلَسْتُمَا  
-   Söylenen: جَلَسْتَ «sen (erkek) oturdun» demek: sonda üstünlü ـتَ var; karşındaki erkek.
+   Söylenen: جَلَسْتَ «sen (erkek) oturdun» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.
 
 **Sorular**:
 1. Dede tek bir kıza soruyor: «Kuzunun sesini işittin mi?» Boş yere hangisi gelir?  
    وَقَالَ لِلْبِنْتِ: هَلْ (……) صَوْتَ الْخَرُوفِ؟  
    Cevap: **سَمِعْتِ** · öteki seçenekler: سَمِعْتَ / سَمِعْتُنَّ  
-   Söylenen: سَمِعْتِ «sen (kadın) işittin» demek: sonda esreli ـتِ var; karşındaki kadın.
+   Söylenen: سَمِعْتِ «sen (kadın) işittin» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.
 2. Bir kadına «yardım ettin» diyorsun. Son harfin harekesi ne?  
    نَصَرْتِ  
-   Cevap: **esre** · öteki seçenekler: üstün / sükûn (harekesiz)  
-   Söylenen: نَصَرْتِ «sen (kadın) yardım ettin» demek: sonda esreli ـتِ var; karşındaki kadın.
+   Cevap: **esre (kesre)** · öteki seçenekler: üstün (fetha) / sükûn (harekesiz)  
+   Söylenen: نَصَرْتِ «sen (kadın) yardım ettin» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.
 3. فَتَحْتُنَّ derken işi yapan kim?  
    Cevap: **أَنْتُنَّ siz (kadınlar)** · öteki seçenekler: هُنَّ onlar (kadınlar) / أَنْتُمْ siz (erkekler)  
    Söylenen: فَتَحْتُنَّ «siz (kadınlar) açtınız» demek: sonda ـتُنَّ var; karşındaki kadınlar.
@@ -446,15 +446,15 @@ Hocanın notu: ……………………………………………………
    Söylenen: سَمِعْتُنَّ «siz (kadınlar) işittiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.
 5. Hangisi «sen (kadın) açtın»?  
    Cevap: **فَتَحْتِ** · öteki seçenekler: فَتَحْتَ / فَتَحَتْ  
-   Söylenen: فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.
+   Söylenen: فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.
 6. شَرِبَ «içti» demek. Hangisi «siz (kadınlar) içtiniz»?  
    Cevap: **شَرِبْتُنَّ** · öteki seçenekler: شَرِبْتُمْ / شَرِبْنَ  
    Söylenen: شَرِبْتُنَّ «siz (kadınlar) içtiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.
 
-**Hikâyede bul** (sahl-al-arnab-wa-al-dabb, bölüm 1, s8): Tavşana «sen» deniyor; kelime müennestir. Sonu esreli ت olan kelimeye dokun.  
+**Hikâyede bul** (sahl-al-arnab-wa-al-dabb, bölüm 1, s8): Tavşana «sen» deniyor; kelime müennestir. Sonu esreli (kesreli) ت olan kelimeye dokun.  
 قَالَتْ: ضَرَبْتُهُ! قَالَ: أَخَذْتِ حَقَّكِ.  
 Tavşan dedi ki: Ona vurdum! O dedi ki: Hakkını aldın.  
-Cevap: أَخَذْتِ. أَخَذْتِ aldın: sondaki ت esreli.
+Cevap: أَخَذْتِ. أَخَذْتِ aldın: sondaki ت esreli (kesreli).
 
 **Hocana söyle**: أَنْتِ نَصَرْتِ، أَنْتُمَا نَصَرْتُمَا، أَنْتُنَّ نَصَرْتُنَّ.  
 **Kitaplardaki adları**: الْمُخَاطَبَةُ (muhâtaba: karşındaki kadın)
@@ -476,7 +476,7 @@ Hocanın notu: ……………………………………………………
 - قَالُوا: نَحْنُ تَعِبْنَا، وَالْخَرُوفُ نَائِمٌ!  
   Dediler: «Biz yorulduk, kuzu ise uyuyor!»
 
-**Kaide**: «Ben» derken sondaki ت ötre alır: نَصَرْتُ yardım ettim. «Biz» derken ـنَا gelir: نَصَرْنَا yardım ettik. Burada kadın erkek ayrılmaz.  
+**Kaide**: «Ben» derken sondaki ت ötre (damme) alır: نَصَرْتُ yardım ettim. «Biz» derken ـنَا gelir: نَصَرْنَا yardım ettik. Burada kadın erkek ayrılmaz.  
 Örnek: أَنَا · نَصَرْتُ · نَحْنُ · نَصَرْنَا
 
 **Söyletilen**:
@@ -490,7 +490,7 @@ Hocanın notu: ……………………………………………………
 **Baştaki tekrar soruları** (önceki derslerden):
 1. فَتَحْتِ ne demek?  
    Cevap: **sen (kadın) açtın** · öteki seçenekler: sen (erkek) açtın / o (kadın) açtı  
-   Söylenen: فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.
+   Söylenen: فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.
 2. Hangisi «siz (kadınlar) yardım ettiniz»?  
    Cevap: **نَصَرْتُنَّ** · öteki seçenekler: نَصَرْتُمْ / نَصَرْنَ  
    Söylenen: نَصَرْتُنَّ «siz (kadınlar) yardım ettiniz» demek: sonda ـتُنَّ var; karşındaki kadınlar.
@@ -499,11 +499,11 @@ Hocanın notu: ……………………………………………………
 1. Dede kendini anlatıyor: «Kapıyı ben açtım!» Boş yere hangisi gelir?  
    قَالَ الْجَدُّ: وَأَنَا (……) الْبَابَ لِلْخَرُوفِ!  
    Cevap: **فَتَحْتُ** · öteki seçenekler: فَتَحْتَ / فَتَحْنَا  
-   Söylenen: فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».
+   Söylenen: فَتَحْتُ «ben açtım» demek: sonda ötreli (dammeli) ـتُ var; «ben».
 2. «Ben yardım ettim» diyorsun. Son harfin harekesi ne?  
    نَصَرْتُ  
-   Cevap: **ötre** · öteki seçenekler: üstün / esre  
-   Söylenen: نَصَرْتُ «ben yardım ettim» demek: sonda ötreli ـتُ var; «ben».
+   Cevap: **ötre (damme)** · öteki seçenekler: üstün (fetha) / esre (kesre)  
+   Söylenen: نَصَرْتُ «ben yardım ettim» demek: sonda ötreli (dammeli) ـتُ var; «ben».
 3. نَصَرْنَا derken işi yapan kim?  
    Cevap: **نَحْنُ biz** · öteki seçenekler: هُنَّ onlar (kadınlar) / أَنَا ben  
    Söylenen: نَصَرْنَا «biz yardım ettik» demek: sonda ـنَا var; «biz».
@@ -515,12 +515,12 @@ Hocanın notu: ……………………………………………………
    Söylenen: فَتَحْنَا «biz açtık» demek: sonda ـنَا var; «biz».
 6. كَتَبَ «yazdı» demek. Hangisi «ben yazdım»?  
    Cevap: **كَتَبْتُ** · öteki seçenekler: كَتَبْتَ / كَتَبْتِ  
-   Söylenen: كَتَبْتُ «ben yazdım» demek: sonda ötreli ـتُ var; «ben».
+   Söylenen: كَتَبْتُ «ben yazdım» demek: sonda ötreli (dammeli) ـتُ var; «ben».
 
 **Hikâyede bul** (kalila-05-al-samakat-al-thalath, bölüm 1, s9): Aslan kendini anlatıyor: «ben». O kelimeye dokun.  
 قَالَ الْأَسَدُ: فَهِمْتُ. الثَّوْرُ صَدِيقِي!  
 Aslan dedi ki: Anladım. Öküz benim dostumdur!  
-Cevap: فَهِمْتُ. فَهِمْتُ anladım: sondaki ت ötreli.
+Cevap: فَهِمْتُ. فَهِمْتُ anladım: sondaki ت ötreli (dammeli).
 
 **Hocana söyle**: On dört şahsı نَصَرَ ile baştan sona söyle. نَصَرْتُمَا iki kere geçer.  
 **Kitaplardaki adları**: الْمُتَكَلِّمُ (mütekellim: konuşan; «ben» ve «biz») · الْأَمْثِلَةُ الْمُطَّرِدَةُ (Emsile-i Muttaride: bir şeklin bütün şahısları sırayla)
@@ -557,7 +557,7 @@ Hocanın notu: ……………………………………………………
    Söylenen: نَصَرْنَا «biz yardım ettik» demek: sonda ـنَا var; «biz».
 2. Hangisi «ben açtım»?  
    Cevap: **فَتَحْتُ** · öteki seçenekler: فَتَحْتَ / فَتَحْتِ  
-   Söylenen: فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».
+   Söylenen: فَتَحْتُ «ben açtım» demek: sonda ötreli (dammeli) ـتُ var; «ben».
 
 **Sorular**:
 1. Arkadaşlar okulda yazıyor; ikiden çoklar. Boş yere hangisi gelir?  

@@ -202,7 +202,7 @@ def grams(words, n=6):
 
 class Wall:
     """the exclusion sets of the firewall: 6-grams, whole short items (4–5 words) and whole bare texts, each with the side it protects"""
-    def __init__(self): self.g6 = {}; self.short = {}; self.whole = {}
+    def __init__(self): self.g6 = {}; self.short = {}; self.whole = {}; self.hashed = None   # hashed: (the hash function, hashes, lengths) of sentences whose file is closed (v494-SIN)
     def add(self, words, side, own=None):
         g, f = grams(words)
         if not f: return
@@ -215,6 +215,9 @@ class Wall:
         if not f: return None
         s = self.whole.get(" ".join(f))
         if s and s[1] != own: return s[0] + " · same text"
+        if self.hashed:
+            H, L, lens = self.hashed
+            if H(" ".join(f)) in L or any(n >= 4 and H(" ".join(f[i:i + n])) in L for n in lens for i in range(len(f) - n + 1)): return "OWNER exam (v494, hashed)" + " · whole sentence"
         for x in g:
             s = self.g6.get(x)
             if s and (own is None or s[1] != own): return s[0] + " · six words"
@@ -308,6 +311,14 @@ def build_wall(work, with_owner_all=True):
     else: n["!! quran_bare.jsonl missing — the sūra wall is NOT up"] += 1
     for i, ws in I372.wall_items(): W.add(ws, "DEV (iarab372_hadith_dev)", i); n["DEV ḥadīth iʿrāb items (v372)"] += 1
     n["LOCKED ḥadīth test: hashed five-word windows (hadith372_wall.json; the file is not opened)"] = len(I372.locked_grams())
+    # (v494-SIN) the owner's sentences for the Ustadh's exam: both halves by hash, the closed file is not opened; our own exam lists as they stand
+    for p in sorted((ROOT / "content/eval/ustad494").glob("*.jsonl")):
+        if p.name.startswith(("owner-", "RUNS", "shelf12")): continue
+        for r in read_jsonl(p): W.add(r["words"], "DEV (ustad494 %s)" % p.stem, r["id"]); n["DEV sentences of the Ustadh's exam (v494)"] += 1
+    p = ROOT / "content/eval/ustad494/split.json"
+    if p.exists():
+        import importlib.util as U
+        sp = U.spec_from_file_location("ustad_intake", ROOT / "tools/ustad_intake.py"); m = U.module_from_spec(sp); sp.loader.exec_module(m); d = json.loads(p.read_text(encoding="utf-8")); W.hashed = (m.wall_hash, set(d["wall"]), d["lens"]); n["the owner's exam sentences: hashed (v494; the closed file is not opened)"] = len(d["wall"])
     if with_owner_all:
         for r in R:
             if r.get("split") == "train" and r["id"] not in devids: W.add([x["typed"] for x in r["expect"]["words"]], "OWNER (train record)", r["id"]); n["owner train records (wall for outside corpora)"] += 1
