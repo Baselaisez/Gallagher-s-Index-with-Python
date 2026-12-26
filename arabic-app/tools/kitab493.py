@@ -151,12 +151,13 @@ def pages(rows): return "\n".join(f"  page {n}  {sid:<11} {k:>3} words, {d} new 
 
 
 OPEN = """1. «بَيْتٌ» için temiz tek ev resmimiz yok; adımlarda iki evli bir sokak resmi duruyor. Yeter mi?
-2. «إِنْ خَرَجْتَ سَرِيعًا، تَرَكْتُكَ» (7. sayfa): şart cümlesini, ilk hikâyenin «إِنْ تَرَكْتَنِي، خَدَمْتُكَ يَوْمًا» cümlesine hazırlık diye koyduk. Bu kadar erken mi?
-3. «وَضَحِكَتِ النَّاقَةُ» (9. sayfa): sondaki تْ, ال önünde تِ oldu. Sayfada açıklaması yok.
+2. «إِنْ خَرَجْتَ سَرِيعًا، تَرَكْتُكَ» (7. sayfa): şart cümlesini, ilk hikâyenin «إِنْ تَرَكْتَنِي، خَدَمْتُكَ يَوْمًا» cümlesine hazırlık diye koyduk. Bu kadar erken mi? Sayfanın notu yeter mi?
+3. «وَضَحِكَتِ النَّاقَةُ» (9. sayfa): sondaki تْ, ال önünde تِ oldu. Sayfanın notu bunu söylüyor: doğru ve yeterli mi?
 4. «يَا مَلِكَ الْغَابَةِ», «يَا بَابُ», «يَا فَأْرُ»: seslenmenin iki hâli var, sayfada kaidesi söylenmiyor.
 5. «وَأَنَا صَغِيرٌ جِدًّا» sözünü Türkçede «ben ise çok küçüğüm» diye çevirdik.
 6. Adımlardan çıkan kelimeler: كِتَابٌ, حِمَارٌ, كَتَبَ, فَتَحَ. Yerlerine فَأْرٌ, بَيْتٌ, فَمٌ, خَرَجَ geldi. Eskileri öğrenmiş olan kartlarını olduğu gibi tutuyor.
 7. Kitapta iʿrab satırı yok, yalnız anlam var. İmzalanırsa eklenebilir.
+8. «رَأَى الْفَأْرُ الْأَسَدَ، وَرَأَى الْأَسَدُ الْفَأْرَ» (7. sayfa): fare o sırada hâlâ aslanın ağzında. Adımın cümlesini tekrar etsin diye böyle; masal içinde tabii mi?
 """
 
 

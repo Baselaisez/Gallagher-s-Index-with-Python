@@ -58,8 +58,8 @@
      { "ar": "تِلْكَ نَاقَةٌ كَبِيرَةٌ.", "en": "That is a big she-camel.", "tr": "O, büyük bir dişi deve." },
      { "ar": "وَتِلْكَ سَفِينَةٌ كَبِيرَةٌ.", "en": "And that is a big ship.", "tr": "O da büyük bir gemi." },
      { "ar": "وَهَذِهِ شَجَرَةٌ كَبِيرَةٌ، وَهَذَا بَابٌ كَبِيرٌ!", "en": "And this is a big tree, and this is a big door!", "tr": "Bu büyük bir ağaç, bu da büyük bir kapı!" },
-     { "ar": "يَا بَابُ، هَلْ هَذَا بَيْتٌ صَغِيرٌ؟", "en": "«O door, is this a little house?»", "tr": "«Ey kapı, bu küçük bir ev mi?»" },
-     { "ar": "لَا، هَذَا بَيْتٌ كَبِيرٌ!", "en": "«No, this is a big house!»", "tr": "«Hayır, bu büyük bir ev!»" } ] },
+     { "ar": "قَالَ: يَا بَابُ، هَلْ هَذَا بَيْتٌ صَغِيرٌ؟", "en": "He said: «O door, is this a little house?»", "tr": "«Ey kapı, bu küçük bir ev mi?» dedi." },
+     { "ar": "وَمَشَى وَقَالَ: لَا، هَذَا بَيْتٌ كَبِيرٌ!", "en": "And he walked and said: «No, this is a big house!»", "tr": "Yürüdü ve dedi: «Hayır, bu büyük bir ev!»" } ] },
   { "step": "al", "new": ["ana", "saha"],
     "lines": [
      { "ar": "قَالَ الْفَأْرُ: الْبَابُ كَبِيرٌ جِدًّا، وَالْبَيْتُ كَبِيرٌ جِدًّا.", "en": "The mouse said: «The door is very big, and the house is very big.»", "tr": "Fare dedi: «Kapı çok büyük, ev de çok büyük.»" },
@@ -83,6 +83,7 @@
      { "ar": "قَالَ الصَّوْتُ: بَيْتُكَ؟", "en": "The voice said: «Your house?»", "tr": "Ses dedi: «Senin evin mi?»" },
      { "ar": "هَذَا فَمِي!", "en": "«This is my mouth!»", "tr": "«Bu benim ağzım!»" } ] },
   { "step": "kim-kimi", "new": ["khafa", "daif"],
+    "note": { "en": "إِنْ is «if». A past verb after it can speak of what has not happened yet: here خَرَجْتَ is «you go out», not «you went out».", "tr": "إِنْ «eğer» demek. Ondan sonra gelen geçmiş zaman fiili, daha olmamış bir işi anlatabilir: خَرَجْتَ burada «çıktın» değil, «çıkarsan»." },
     "lines": [
      { "ar": "رَأَى الْفَأْرُ الْأَسَدَ، وَرَأَى الْأَسَدُ الْفَأْرَ.", "en": "The mouse saw the lion, and the lion saw the mouse.", "tr": "Fare aslanı gördü, aslan da fareyi gördü." },
      { "ar": "خَافَ الْفَأْرُ وَقَالَ:", "en": "The mouse was afraid and said:", "tr": "Fare korktu ve dedi:" },
@@ -96,6 +97,7 @@
      { "ar": "وَكَانَ فِي الشَّجَرَةِ بَابٌ صَغِيرٌ.", "en": "And in the tree there was a little door.", "tr": "Ağaçta küçük bir kapı vardı." },
      { "ar": "قَالَ: هَذَا الْبَابُ صَغِيرٌ، وَأَنَا صَغِيرٌ!", "en": "He said: «This door is small, and I am small!»", "tr": "«Bu kapı küçük, ben de küçüğüm!» dedi." } ] },
   { "step": "son-hareke", "new": ["sadiq", "nama"],
+    "note": { "en": "ضَحِكَتْ is «she laughed». Before ال its last تْ is read تِ, so that the two words join: ضَحِكَتِ النَّاقَةُ.", "tr": "ضَحِكَتْ «dişi güldü» demek. Ardından ال gelince sondaki تْ, iki kelime bağlansın diye تِ okunur: ضَحِكَتِ النَّاقَةُ." },
     "lines": [
      { "ar": "ذَهَبَ الْفَأْرُ إِلَى الْبَابِ الصَّغِيرِ، وَقَالَ:", "en": "The mouse went to the little door and said:", "tr": "Fare küçük kapıya gitti ve dedi:" },
      { "ar": "يَا بَابُ، هَلْ أَنْتَ فَمٌ؟", "en": "«O door, are you a mouth?»", "tr": "«Ey kapı, sen bir ağız mısın?»" },

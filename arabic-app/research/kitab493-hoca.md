@@ -31,15 +31,15 @@ Yeni kelimeler: قَالَ (dedi), أَرَادَ (istedi).
 
 Sayfanın notu: وَ «ve» demek. Kendisinden sonraki kelimeye bitişik yazılır.
 
-## 3. sayfa (adım: Eril ve dişil; 22 kelime, %90.9 önceden öğretilmiş)
+## 3. sayfa (adım: Eril ve dişil; 25 kelime, %92.0 önceden öğretilmiş)
 
 | | Arapça | Türkçe | İngilizce | Doğru / düzeltme |
 |---|---|---|---|---|
 | 3.1 | تِلْكَ نَاقَةٌ كَبِيرَةٌ. | O, büyük bir dişi deve. | That is a big she-camel. | |
 | 3.2 | وَتِلْكَ سَفِينَةٌ كَبِيرَةٌ. | O da büyük bir gemi. | And that is a big ship. | |
 | 3.3 | وَهَذِهِ شَجَرَةٌ كَبِيرَةٌ، وَهَذَا بَابٌ كَبِيرٌ! | Bu büyük bir ağaç, bu da büyük bir kapı! | And this is a big tree, and this is a big door! | |
-| 3.4 | يَا بَابُ، هَلْ هَذَا بَيْتٌ صَغِيرٌ؟ | «Ey kapı, bu küçük bir ev mi?» | «O door, is this a little house?» | |
-| 3.5 | لَا، هَذَا بَيْتٌ كَبِيرٌ! | «Hayır, bu büyük bir ev!» | «No, this is a big house!» | |
+| 3.4 | قَالَ: يَا بَابُ، هَلْ هَذَا بَيْتٌ صَغِيرٌ؟ | «Ey kapı, bu küçük bir ev mi?» dedi. | He said: «O door, is this a little house?» | |
+| 3.5 | وَمَشَى وَقَالَ: لَا، هَذَا بَيْتٌ كَبِيرٌ! | Yürüdü ve dedi: «Hayır, bu büyük bir ev!» | And he walked and said: «No, this is a big house!» | |
 
 Yeni kelimeler: هَلْ («mi?» diye sorar), لَا (hayır).
 
@@ -93,6 +93,8 @@ Yeni kelimeler: شَدِيدٌ (güçlü), مَنْ (kim).
 
 Yeni kelimeler: خَافَ (korktu), ضَعِيفٌ (zayıf).
 
+Sayfanın notu: إِنْ «eğer» demek. Ondan sonra gelen geçmiş zaman fiili, daha olmamış bir işi anlatabilir: خَرَجْتَ burada «çıktın» değil, «çıkarsan».
+
 ## 8. sayfa (adım: Nerede, nereye?; 21 kelime, %90.5 önceden öğretilmiş)
 
 | | Arapça | Türkçe | İngilizce | Doğru / düzeltme |
@@ -115,6 +117,8 @@ Yeni kelimeler: ثُمَّ (sonra), كَانَ (idi, vardı).
 | 9.5 | وَدَخَلَ الْفَأْرُ بَيْتَهُ الصَّغِيرَ، وَنَامَ. | Fare küçük evine girdi ve uyudu. | And the mouse went into his little house and slept. | |
 
 Yeni kelimeler: صَدِيقٌ (arkadaş, dost), نَامَ (uyudu).
+
+Sayfanın notu: ضَحِكَتْ «dişi güldü» demek. Ardından ال gelince sondaki تْ, iki kelime bağlansın diye تِ okunur: ضَحِكَتِ النَّاقَةُ.
 
 ## Kelimeler ve sayfadaki hâlleri
 
@@ -175,9 +179,10 @@ Yeni kelimeler: صَدِيقٌ (arkadaş, dost), نَامَ (uyudu).
 ## Hocaya sorular
 
 1. «بَيْتٌ» için temiz tek ev resmimiz yok; adımlarda iki evli bir sokak resmi duruyor. Yeter mi?
-2. «إِنْ خَرَجْتَ سَرِيعًا، تَرَكْتُكَ» (7. sayfa): şart cümlesini, ilk hikâyenin «إِنْ تَرَكْتَنِي، خَدَمْتُكَ يَوْمًا» cümlesine hazırlık diye koyduk. Bu kadar erken mi?
-3. «وَضَحِكَتِ النَّاقَةُ» (9. sayfa): sondaki تْ, ال önünde تِ oldu. Sayfada açıklaması yok.
+2. «إِنْ خَرَجْتَ سَرِيعًا، تَرَكْتُكَ» (7. sayfa): şart cümlesini, ilk hikâyenin «إِنْ تَرَكْتَنِي، خَدَمْتُكَ يَوْمًا» cümlesine hazırlık diye koyduk. Bu kadar erken mi? Sayfanın notu yeter mi?
+3. «وَضَحِكَتِ النَّاقَةُ» (9. sayfa): sondaki تْ, ال önünde تِ oldu. Sayfanın notu bunu söylüyor: doğru ve yeterli mi?
 4. «يَا مَلِكَ الْغَابَةِ», «يَا بَابُ», «يَا فَأْرُ»: seslenmenin iki hâli var, sayfada kaidesi söylenmiyor.
 5. «وَأَنَا صَغِيرٌ جِدًّا» sözünü Türkçede «ben ise çok küçüğüm» diye çevirdik.
 6. Adımlardan çıkan kelimeler: كِتَابٌ, حِمَارٌ, كَتَبَ, فَتَحَ. Yerlerine فَأْرٌ, بَيْتٌ, فَمٌ, خَرَجَ geldi. Eskileri öğrenmiş olan kartlarını olduğu gibi tutuyor.
 7. Kitapta iʿrab satırı yok, yalnız anlam var. İmzalanırsa eklenebilir.
+8. «رَأَى الْفَأْرُ الْأَسَدَ، وَرَأَى الْأَسَدُ الْفَأْرَ» (7. sayfa): fare o sırada hâlâ aslanın ağzında. Adımın cümlesini tekrar etsin diye böyle; masal içinde tabii mi?
