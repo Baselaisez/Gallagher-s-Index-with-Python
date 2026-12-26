@@ -1,0 +1,89 @@
+{
+ "tag": "hcv495",
+ "wave": "v495-HCV",
+ "date": "2026-12-26",
+ "note": "The places whose words or word links the hoca's answers of 26 December 2026 changed (met-147 al-Kāfiya, met-003, met-004).",
+ "records": [
+  {
+   "engine": "case",
+   "key": "al-kafiya:6:s2:1",
+   "pkg": "al-kafiya",
+   "ch": "6",
+   "sen": "s2",
+   "word": "مِثْلُ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«مِثْلُ رُوَيْدَ زَيْدًا»: annexed to the cited phrase, so no tanwīn; the engine sees no muḍāf ilayh in a verb-noun and writes «مِثْلٌ»."
+  },
+  {
+   "engine": "case",
+   "key": "al-kafiya:13:s6:8",
+   "pkg": "al-kafiya",
+   "ch": "13",
+   "sen": "s6",
+   "word": "مِثْلُ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«حُذِفَتْ مِثْلُ قَاضُونَ»: the khabar of a dropped mubtadaʾ, annexed to the cited word; the engine makes it the deputy of «حُذِفَتْ», whose deputy is hidden (the yāʾ), and gives it tanwīn."
+  },
+  {
+   "engine": "case",
+   "key": "al-kafiya:10:s7:9",
+   "pkg": "al-kafiya",
+   "ch": "10",
+   "sen": "s7",
+   "word": "مَعْنًى",
+   "verdict": "E",
+   "cite": null,
+   "why": "«لَفْظًا أَوْ مَعْنًى»: the indefinite maqṣūr keeps its tanwīn on the fatḥa; the engine drops it."
+  },
+  {
+   "engine": "case",
+   "key": "al-kafiya:10:s7:19",
+   "pkg": "al-kafiya",
+   "ch": "10",
+   "sen": "s7",
+   "word": "مِئِينَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«مِئَاتٍ أَوْ مِئِينَ»: joined to the khabar of «كَانَ», the plural with the yāʾ; the engine declines the nūn with a fatḥa and tanwīn, as a broken plural."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-hidaya-khata-al-zakat:2:s4:2",
+   "pkg": "fiqh-hidaya-khata-al-zakat",
+   "ch": "2",
+   "sen": "s4",
+   "word": "إِذَا",
+   "verdict": "E",
+   "cite": null,
+   "why": "«وَهَذَا إِذَا تَحَرَّى فَدَفَعَ»: the time is what is said of «هَذَا», so the ẓarf hangs on the dropped khabar; the engine takes the joined verb «فَدَفَعَ», inside the clause the ẓarf is annexed to, for its governor."
+  },
+  {
+   "engine": "taalluq",
+   "key": "kitab-al-buyu:2:s5:11",
+   "pkg": "kitab-al-buyu",
+   "ch": "2",
+   "sen": "s5",
+   "word": "فِي",
+   "verdict": "E",
+   "cite": null,
+   "why": "«مَشْرُوطٌ لِأَحَدِ الْمُتَعَاقِدَيْنِ فِي الْمُعَاوَضَةِ»: what is in the exchange is the surplus stipulated; the engine takes the nearest derived word, «الْمُتَعَاقِدَيْنِ»."
+  },
+  {
+   "engine": "adab",
+   "key": "al-kafiya:16:s13:17",
+   "pkg": "al-kafiya",
+   "ch": "16",
+   "sen": "s13",
+   "word": "مَا",
+   "verdict": "L",
+   "cite": {
+    "file": "research/sources/qawaid-al-irab-turkish.txt",
+    "line": 76,
+    "ar": "(bāb 4) «Ayıplananlar: failden bahsetmeden fiili, haberi araştırmadan mübtedayı zikretmek; sıla ve âid zamiri söylemeden ismi mevsûl demek»"
+   },
+   "why": "The same word and line as al-kafiya:16:s13:15 of 2026-11-27 (T-A03): two words of the printed book now stand before it, so its place is 17."
+  }
+ ]
+}

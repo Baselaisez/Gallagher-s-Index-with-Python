@@ -22953,7 +22953,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       '09eaa2d4670466401d6ae9fe53482ad6734bea69',   // chapter 30: measured before the chapter-31 append (v368-Sh)
       '34d65e8a6dfacfc390fcb1dae134b108d9d11970',   // chapter 31: measured before the chapter-32 append (v368-Sh)
       'a79bce05de5cba55d1fc7372b88299bd7f12d06c',   // chapter 32: measured before the chapter-33 append (v368-Sh)
-      'c5a5f2587671e6fa5babdffd4e2b77e7bdf17f1d',   // chapter 33: measured before the chapter-34 append (v368-Sh)
+      '700b1d83e75adac018ebf6ff15d7f928cc654cb4',   // chapter 33: (v495-HCV) one word link, «أَقْرَى» is «the most hospitable» (the hoca, 2026-12-26); was c5a5f258…
       'd22eb446321924897666f729d544120a230ab366',   // chapter 34: measured before the chapter-35 append (v368-Sh)
       'bcb48e34e649a310527d3ea271d12a5f04650479',   // chapter 35: measured before the chapter-36 append (v368-Sh)
       'f088d08c823765de1e9b4095de52e2d1ae19be72',   // chapter 36: measured before the chapter-37 append (v368-Sh)
