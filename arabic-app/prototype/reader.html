@@ -7442,7 +7442,7 @@ function coverArt(st, theme = coverTheme340()){
 }
 
 function renderLibrary(){
-  if (Kart493.at) closeSheet(); stopPlayAll();
+  if (Kart493.at) closeSheet(); stopPlayAll(); const from493 = CUR;   /* (v493-KRT) */
   const fresh368 = !!CUR || !Door368.booted || Door368.lv !== (state.myLevel || 0); Door368.booted = true; Door368.lv = state.myLevel || 0;   // (v368-D) a door opened anew — the boot, back from a story, a new level — lands on the student's level
   RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null; Visit380.end();
   CUR = null; GLOSSARY = {}; MORPH = {}; CHAPTERS = [];
@@ -7579,7 +7579,7 @@ function renderLibrary(){
   });
   shelf350();
   closeSheet();
-  if (rows368 && fresh368) { try { window.scrollTo(0, 0); } catch (e) {} Door368.land(); }
+  if (Yer493.back(from493)) Door368.in491 = true; else if (rows368 && fresh368) { try { window.scrollTo(0, 0); } catch (e) {} Door368.land(); }   /* (v493-KRT) */
 }
 /* (v350-S) #story carries .shelf350 exactly while it holds a .lib-card (the shelf's grid and the reading column's measure key on it).
    It was «#story:has(.lib-card)» — the same family as the page-wide :has() that cost 1.7 s at the door (v347): every change inside
@@ -10114,7 +10114,7 @@ const Kart493 = {
     this.next = { el, at: this.wide.matches ? "side" : t || (on && this.at === "whole") ? "whole" : "half" }; },
   // the frame of the sheet that is about to be shown
   frame(){ const n = this.next, was = this.at, on = sheet.classList.contains("show"); this.next = null; clearTimeout(this.tm);
-    if (!n) { if (was || sheet.classList.contains("side493")) this.set(""); this.el = null; return; }
+    if (!n) { if (was || /(half|whole|side)493/.test(sheet.className)) this.set(""); this.el = null; return; }   // a sheet opened while the card still goes down is not half a sheet
     const other = n.el !== this.el; this.el = n.el; if (other) this.h = 0; if (other || !on) sheet.scrollTop = 0;
     if (!on || was !== n.at) this.set(n.at); },
   set(at){ const c = sheet.classList, jump = at === "side" || c.contains("side493"); this.at = at; if (jump) { sheet.style.transition = "none"; if (at === "side") this.top(); } sheet.style.transform = "";
@@ -10168,6 +10168,17 @@ const Kart493 = {
   light(){ const w = wordCtx; if (!this.free() || !this.el || this.el.isConnected || !w || !w.sen) return; const f = SENTENCE_FLAT.find(x => x.sen === w.sen), el = f && f.sec.querySelectorAll(".word")[w.ti]; if (el) { this.el = SHEET_OPENER = activeWordEl = el; el.classList.add("active"); this.see(); } },
 };
 Kart493.start();
+/* BACK TO THE CARD HE LEFT. A card of the shelf that opened a story keeps its place on the screen; leaving that story brings the shelf back there, its row slid as it was, the focus on
+   the card. Another story in hand, another level or a card that is gone: the door opens as it did (v368-D: on the student's level). */
+const Yer493 = {
+  c: null, did: false,
+  start(){ storyEl.addEventListener("click", e => { const b = document.body.classList.contains("lib-mode") && e.target.closest(".lib-card,.bk368"); if (!b) return; const id = b.dataset.storyId || b.dataset.sid368, sh = b.closest(".sh368"), row = b.closest(".row368"); if (!id) return;
+      this.c = { id, ser: b.dataset.ser492 || "", lv: state.myLevel || 0, top: b.getBoundingClientRect().top, x: row ? row.scrollLeft : 0, at: (sh && sh.dataset.src ? `.sh368[data-src="${CSS.escape(sh.dataset.src)}"] ` : "") + (b.dataset.storyId ? ".lib-card[data-story-id" : ".bk368[data-sid368") + `="${CSS.escape(id)}"]` }; }, true); },
+  back(st){ this.did = false; const c = this.c; if (!st || !c || c.lv !== (state.myLevel || 0) || !(st.id === c.id || (c.ser && st.ser && String(st.ser.k) === c.ser))) return false; const b = storyEl.querySelector(c.at); if (!b || !b.offsetParent) return false;
+    const row = b.closest(".row368"); if (row) { row.style.scrollBehavior = "auto"; row.scrollLeft = c.x; row.style.scrollBehavior = ""; } for (let i = 0; i < 3; i++) { const d = b.getBoundingClientRect().top - c.top; if (Math.abs(d) < 1) break; window.scrollTo({ top: window.scrollY + d, behavior: "instant" }); }
+    try { b.focus({ preventScroll: true }); } catch (e) {} return this.did = true; },
+};
+Yer493.start();
 /* ==== v493-KRT END ==== */
 
 function showSheet(){
@@ -57425,7 +57436,7 @@ function onNativeBack(){
   if (Open491.back()) return "welcome";   // (v491-ACL)
   if (Page491.on() && Page491.back()) { Page491.up(); return "step"; }   // (v491-OYN) inside a place: one step up first
   if (sheet && sheet.classList.contains("show")) { closeSheet(); return "sheet"; }
-  if (!document.body.classList.contains("lib-mode")) { renderLibrary(); window.scrollTo(0, 0); return "library"; }
+  if (!document.body.classList.contains("lib-mode")) { renderLibrary(); if (!Yer493.did) window.scrollTo(0, 0); return "library"; }
   return "exit";
 }
 if (NATIVE_SHELL) {
@@ -64383,7 +64394,7 @@ const Down378 = {
   tap(tok, ctx){ const s = this.get(); if (!s || !CUR || !tok || !ctx || !ctx.sen) return; if (!s.id && CUR.level === s.lv) s.id = CUR.id; if (s.id !== CUR.id) return;
     let n = 0, hit = false; for (const ch of CUR.chapters || []) { for (const x of ch.sentences) { n += x.tokens.length; if (x === ctx.sen) { hit = true; break; } } if (hit) break; } if (!hit) return;
     /* (v493-KRT) the next word answers a tap without a close now: a word left for another within 1.2 s was not looked up and does not count */
-    const q = this.q493, t = Date.now(); if (q && q.id === s.id && t - q.t < 1200 && q.lex !== tok.lex) { s.w = q.w; s.n = q.n; } this.q493 = { id: s.id, lex: tok.lex, t, w: s.w.slice(), n: s.n };
+    const q = this.q493, t = Date.now(); if (q && Kart493.free() && q.id === s.id && t - q.t < 1200 && q.lex !== tok.lex) { s.w = q.w; s.n = q.n; } this.q493 = { id: s.id, lex: tok.lex, t, w: s.w.slice(), n: s.n };
     if (!s.w.includes(tok.lex)) s.w.push(tok.lex); s.n = Math.max(s.n, n); this.put(s); },
   hard(st){ const s = this.get(); return !!(s && st && s.id === st.id && s.n >= this.FAR && s.w.length >= this.MIN && s.w.length >= this.PART * s.n); },
   line(){ return `<button class="btn down378" type="button" data-down378>${ui().dn378}</button>`; },
