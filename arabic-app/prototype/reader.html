@@ -3396,7 +3396,8 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 .continue-card.cc340 { margin-bottom: var(--s3); }
   #story.rows368 .lib-filter { margin-top: var(--s3); }
 }
-@media (max-width: 380px) { .lib-mode header.app > .eyebrow { letter-spacing: .04em; white-space: nowrap; } #story.rows368 .today-card:not(.x368) .tc-head .goal-card { display: none; } #story.rows368 .today-card:not(.x368) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "goal"; } }
+@media (max-width: 480px) { .lib-mode header.app > .eyebrow { letter-spacing: .04em; white-space: nowrap; } }   /* (v493-SES) the date on one line at 390 px too: on most days it took two, and the whole door stood 20 px lower */
+@media (max-width: 380px) { #story.rows368 .today-card:not(.x368) .tc-head .goal-card { display: none; } #story.rows368 .today-card:not(.x368) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "goal"; } }
 @media (min-width: 861px) {
   /* a wide screen keeps its sources row above the shelf (.src-shelf): the shelves' story rows are the phone's */
   #story.rows368 .sh368:not(.co368s), #story.rows368 .sh368h { display: none; }
@@ -59783,6 +59784,7 @@ const Door369 = {
         const s = document.getElementById("doorSearch"); if (s) try { s.focus({ preventScroll: true }); } catch (e) {} });
       new IntersectionObserver(es => { for (const e of es) b.classList.toggle("on", !e.isIntersecting); }).observe(document.querySelector("header.app")); } catch (e) {} },
 };
+try { document.fonts.forEach(f => { if (/Noto Naskh/.test(f.family)) f.load().catch(() => 0); }); } catch (e) {}   // (v493-SES) the page's own face is asked for here, by its name, without a reading of the page's styles; asked with the first frame, it held the «load» event until every story was in
 requestAnimationFrame(() => { Door369.face491(); coverTok493(coverTheme340(), 1); });   // (v491-DSA; v493-SES: with the first frame, which works the styles out anyway)
 Object.assign(L.en, { top369: "Back to the top", cont369: "Continue" });
 Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
