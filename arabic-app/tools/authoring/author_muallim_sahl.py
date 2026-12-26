@@ -67,8 +67,8 @@ E["hadith-muallim-sahl-abu-rifaa"] = dict(snd=("رَوَاهُ مُسْلِمٌ 
  book=U._k.BOOK["muslim"], where=("رَقْمِ ٨٧٦، ج ٢ ص ٥٩٧", "no. 876, 2:597", "no. 876, 2:597"),
  title={"ar": "أَبُو رِفَاعَةَ وَالْكُرْسِيُّ", "en": "Abū Rifāʿa and the Chair", "tr": "Ebû Rifâa ve Kürsü"},
  sub={"ar": "تَرَكَ النَّبِيُّ ﷺ خُطْبَتَهُ لِيُعَلِّمَ رَجُلًا وَاحِدًا", "en": "The Prophet ﷺ left his sermon to teach one man", "tr": "Peygamber ﷺ tek bir adama öğretmek için hutbesini bıraktı"},
- changed=("Abū Rifāʿa says «I» where the report has him say «a man»; the words are easier. What he was taught is not told, because the report does not tell it.",
-          "Ebû Rifâa, haberde kendinden «bir adam» diye söz eder; burada «ben» der; kelimeler kolaylaştırıldı. Ona ne öğretildiği söylenmedi, çünkü haber de söylemez."),
+ changed=("Abū Rifāʿa says «I» where the report has him say «a man»; where it says «a chair was brought» we say «the people brought a chair»; the words are easier. What he was taught is not told, because the report does not tell it.",
+          "Ebû Rifâa, haberde kendinden «bir adam» diye söz eder; burada «ben» der; haberde «bir kürsü getirildi» denir, burada «insanlar bir kürsü getirdi»; kelimeler kolaylaştırıldı. Ona ne öğretildiği söylenmedi, çünkü haber de söylemez."),
  S=[
  ("Abū Rifāʿa said: I came to the Prophet (peace and blessings be upon him) while he was giving the sermon.", "Ebû Rifâa dedi ki: Peygamber'e (sallallâhu aleyhi ve sellem) geldim; hutbe okuyordu.",
   [Q(), n_("أَبُو", "ab", "fail", sign="5", mudaf=True, g=["five-nouns"]), n_("رِفَاعَةَ:", "abu-rifaa", "mi", pos="propn", dipt="tanith"), V("جِئْتُ", "jaa", "-", k="mtu", cl=MAQUL), PREPT("إِلَى", "ila", H("جِئْتُ", "came")), N("majr"),
@@ -116,8 +116,8 @@ E["hadith-muallim-sahl-muawiya"] = dict(snd=("رَوَاهُ مُسْلِمٌ ف
  book=U._k.BOOK["muslim"], where=("رَقْمِ ٥٣٧، ج ١ ص ٣٨١–٣٨٢", "no. 537, 1:381–382", "no. 537, 1:381–382"),
  title={"ar": "مُعَلِّمٌ لَا يَنْهَرُ", "en": "A Teacher Who Does Not Scold", "tr": "Azarlamayan Öğretmen"},
  sub={"ar": "تَكَلَّمَ مُعَاوِيَةُ فِي الصَّلَاةِ، فَعَلَّمَهُ النَّبِيُّ ﷺ", "en": "Muʿāwiya spoke in the prayer, and the Prophet ﷺ taught him", "tr": "Muâviye namazda konuştu, Peygamber ﷺ ona öğretti"},
- changed=("the narrator's sentences are simpler; his cry «واثكل أمياه» is left out, and his praise of his teacher stands at the end, after the teaching.",
-          "anlatanın cümleleri sadeleştirildi; «واثكل أمياه» nidâsı çıkarıldı; öğretmenini övdüğü söz, öğretilenden sonraya, sona alındı."),
+ changed=("the narrator's sentences are simpler; his cry «واثكل أمياه» is left out, and so are his closing words «or as God's Messenger said it», by which he says that he may not have kept every word; his praise of his teacher stands at the end, after the teaching.",
+          "anlatanın cümleleri sadeleştirildi; «واثكل أمياه» nidâsı çıkarıldı; sözün sonundaki «yahut Allah'ın Elçisi nasıl dediyse öyle» kaydı da alınmadı (râvi bununla, her kelimeyi aynen aktaramamış olabileceğini söyler); öğretmenini övdüğü söz, öğretilenden sonraya, sona alındı."),
  S=[
  ("Muʿāwiya ibn al-Ḥakam said:", "Muâviye b. el-Hakem dedi ki:", [Q(), F("مُعَاوِيَةُ", "muawiya-al-sulami", pos="propn", dipt="tanith"), U.BN("raf", MU), I("الْحَكَمِ:", "al-hakam-name", pos="propn")]),
  ("I was praying with the Prophet (peace and blessings be upon him).", "Peygamber (sallallâhu aleyhi ve sellem) ile namaz kılıyordum.", [KN("كُنْتُ", "mtu", cl=MAQUL), V("أُصَلِّي", "salla", MU, k="uy", hid="أَنَا", cl=U.KH_KANA), Z("مَعَ", "maa", H("أُصَلِّي", "praying")), N("mi", ".")]),

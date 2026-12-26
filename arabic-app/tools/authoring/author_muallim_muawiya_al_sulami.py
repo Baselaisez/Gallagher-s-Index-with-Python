@@ -76,7 +76,7 @@ S1 = [
 ]
 NEW = {
  "muawiya-al-sulami": NP("مُعَاوِيَة", "Muʿāwiya ibn al-Ḥakam al-Sulamī, a Companion (not the caliph)", "Muâviye b. el-Hakem es-Sülemî, sahâbî (halife olan Muâviye değil)", level=3),
- "al-hakam-name": NP("الْحَكَم", "al-Ḥakam — a man's name; here the father of Muʿāwiya al-Sulamī", "el-Hakem — erkek adı; burada Muâviye es-Sülemî'nin babası", level=3),
+ "al-hakam-name": NP("حَكَم", "al-Ḥakam — a man's name, said with its article (الْحَكَم); here the father of Muʿāwiya al-Sulamī", "el-Hakem — erkek adı, harf-i ta'rifle söylenir (الْحَكَم); burada Muâviye es-Sülemî'nin babası", level=3),   # the lemma without «ال»: an entry «الْحَكَم» took every «الْحُكْم» (the ruling) for the name
  "sulami-nisba": NP("السُّلَمِيّ", "al-Sulamī — of the tribe of Sulaym", "es-Sülemî — Süleym kabilesinden", level=4),
  "atasa": NV("عَطَسَ", "ع ط س", "I", "to sneeze", "aksırmak, hapşırmak", level=4),
  "thukl": NN("ثُكْل", "ث ك ل", "a mother's loss of her child; «وَاثُكْلَ أُمِّيَاهْ»: woe is me!", "annenin evladını kaybetmesi; «وَاثُكْلَ أُمِّيَاهْ»: vay başıma!", level=5),
