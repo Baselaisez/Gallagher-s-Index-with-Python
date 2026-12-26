@@ -2226,7 +2226,7 @@
       "smart": "وَأُمِرَ",
       "bare": "وأمر"
      },
-     "lex": "marra",
+     "lex": "amara-command",
      "pos": "verb",
      "irab": {
       "ar": "الْوَاوُ عَاطِفَةٌ، وَفِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ.",
@@ -2241,7 +2241,7 @@
       },
       {
        "form": "أُمِرَ",
-       "lex": "marra",
+       "lex": "amara-command",
        "pos": "verb"
       }
      ]
@@ -2353,9 +2353,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْيَاءِ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ، مُضَافٌ.",
-      "en": "An adverb of time or place (zarf), in nasb; the sign is the ya — a sound masculine plural; annexed (mudaf).",
-      "tr": "Zarf, mansûb; alâmeti yâ ile — cem'-i müzekker sâlim; muzâf."
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "An adverb of time or place (zarf), in nasb; the sign is the fatha; annexed (mudaf).",
+      "tr": "Zarf, mansûb; alâmeti fetha ile; muzâf."
      }
     },
     {
@@ -15124,9 +15124,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": " بِالْفَتْحَةِ، مُضَافٌ.",
-      "en": "; the sign is the fatha; annexed (mudaf).",
-      "tr": "; alâmeti fetha ile; muzâf."
+      "ar": "مُنَادًى مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "Called (munada), in nasb; the sign is the fatha; annexed (mudaf).",
+      "tr": "Münâdâ, mansûb; alâmeti fetha ile; muzâf."
      }
     },
     {
@@ -16938,9 +16938,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": " بِالْفَتْحَةِ، مُضَافٌ.",
-      "en": "; the sign is the fatha; annexed (mudaf).",
-      "tr": "; alâmeti fetha ile; muzâf."
+      "ar": "مُنَادًى مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "Called (munada), in nasb; the sign is the fatha; annexed (mudaf).",
+      "tr": "Münâdâ, mansûb; alâmeti fetha ile; muzâf."
      }
     },
     {
@@ -18258,16 +18258,29 @@
       "smart": "أَلَّا",
       "bare": "ألا"
      },
-     "lex": "illa",
+     "lex": "an-masdariyya",
      "pos": "part",
      "grammar": [
-      "istithna"
+      "an-masdariyya",
+      "la-nafiya"
      ],
      "irab": {
-      "ar": "«إِلَّا» أَدَاةُ اسْتِثْنَاءٍ مَبْنِيَّةٌ عَلَى السُّكُونِ.",
-      "en": "«except» — illa.",
-      "tr": "«-den başka» — istisnâ edatı."
-     }
+      "ar": "«أَنْ» حَرْفُ مَصْدَرٍ وَنَصْبٍ، وَ«لَا» نَافِيَةٌ.",
+      "en": "«that … not» — «أَنْ», which makes a maṣdar and puts the verb in nasb, written together with the negating «لَا».",
+      "tr": "«… -memesi» — masdar yapan ve nasb eden «en» ile nefiy «lâ»sı; bitişik yazılmıştır."
+     },
+     "segments": [
+      {
+       "form": "أَ",
+       "lex": "an-masdariyya",
+       "pos": "part"
+      },
+      {
+       "form": "لَّا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
     },
     {
      "surface": {
@@ -20347,16 +20360,29 @@
       "smart": "أَلَّا",
       "bare": "ألا"
      },
-     "lex": "illa",
+     "lex": "an-masdariyya",
      "pos": "part",
      "grammar": [
-      "istithna"
+      "an-masdariyya",
+      "la-nafiya"
      ],
      "irab": {
-      "ar": "«إِلَّا» أَدَاةُ اسْتِثْنَاءٍ مَبْنِيَّةٌ عَلَى السُّكُونِ.",
-      "en": "«except» — illa.",
-      "tr": "«-den başka» — istisnâ edatı."
-     }
+      "ar": "«أَنْ» حَرْفُ مَصْدَرٍ وَنَصْبٍ، وَ«لَا» نَافِيَةٌ.",
+      "en": "«that … not» — «أَنْ», which makes a maṣdar and puts the verb in nasb, written together with the negating «لَا».",
+      "tr": "«… -memesi» — masdar yapan ve nasb eden «en» ile nefiy «lâ»sı; bitişik yazılmıştır."
+     },
+     "segments": [
+      {
+       "form": "أَ",
+       "lex": "an-masdariyya",
+       "pos": "part"
+      },
+      {
+       "form": "لَّا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
     },
     {
      "surface": {
@@ -20727,7 +20753,7 @@
       "smart": "هَلْ",
       "bare": "هل"
      },
-     "lex": "hal",
+     "lex": "hal-istifham",
      "pos": "part",
      "grammar": [
       "al-istifham"
@@ -21146,7 +21172,7 @@
       "smart": "هَلْ",
       "bare": "هل"
      },
-     "lex": "hal",
+     "lex": "hal-istifham",
      "pos": "part",
      "grammar": [
       "al-istifham"
@@ -21473,7 +21499,7 @@
       "smart": "قُلْ",
       "bare": "قل"
      },
-     "lex": "qalla",
+     "lex": "qala",
      "pos": "verb",
      "grammar": [
       "al-amr-wa-wujuhuh"
@@ -24243,7 +24269,7 @@
       "smart": "هَلْ",
       "bare": "هل"
      },
-     "lex": "hal",
+     "lex": "hal-istifham",
      "pos": "part",
      "grammar": [
       "al-istifham"
@@ -24571,7 +24597,7 @@
       "smart": "هَلْ",
       "bare": "هل"
      },
-     "lex": "hal",
+     "lex": "hal-istifham",
      "pos": "part",
      "grammar": [
       "al-istifham"
@@ -24679,9 +24705,9 @@
       "nawasib-wa-jawazim-al-mudari"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«لَا»، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ.",
-      "en": "A present verb, in nasb after «لَا»; its doer is a hidden pronoun «هُوَ».",
-      "tr": "Muzâri fiil, mansûb; fâili gizli zamir «هُوَ»."
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ»، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ.",
+      "en": "A present verb, in nasb after «أَنْ»; its doer is a hidden pronoun «هُوَ».",
+      "tr": "Muzâri fiil, «en» ile mansûb; fâili gizli zamir «هُوَ»."
      }
     },
     {
@@ -24796,9 +24822,9 @@
       "nawasib-wa-jawazim-al-mudari"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«لَا»، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
-      "en": "A present verb, in nasb after «لَا».",
-      "tr": "Muzâri fiil, mansûb."
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ»، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+      "en": "A present verb, in nasb after «أَنْ».",
+      "tr": "Muzâri fiil, «en» ile mansûb."
      }
     },
     {
@@ -25553,7 +25579,7 @@
       "smart": "وَيَنْهَاهُمْ",
       "bare": "وينهاهم"
      },
-     "lex": "wana",
+     "lex": "naha",
      "pos": "verb",
      "grammar": [
       "maful-bihi"
@@ -25571,7 +25597,7 @@
       },
       {
        "form": "يَنْهَا",
-       "lex": "wana",
+       "lex": "naha",
        "pos": "verb"
       },
       {
@@ -25758,9 +25784,9 @@
      "lex": "amr-name",
      "pos": "propn",
      "irab": {
-      "ar": " بِالْكَسْرَةِ.",
-      "en": "; the sign is the kasra.",
-      "tr": "; alâmeti kesre ile."
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
      },
      "punctAfter": ":"
     },
@@ -25833,7 +25859,7 @@
       "smart": "هَلْ",
       "bare": "هل"
      },
-     "lex": "hal",
+     "lex": "hal-istifham",
      "pos": "part",
      "grammar": [
       "al-istifham"
@@ -27156,9 +27182,9 @@
       "kana-wa-akhawatuha"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ نَاقِصٌ مِنْ أَخَوَاتِ كَانَ مَنْصُوبٌ بِـ«لَا»، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَاسْمُهَا ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ.",
-      "en": "A present verb, in nasb after «لَا»; its doer is a hidden pronoun «هُوَ» — one of kāna's sisters: it raises its noun and puts its predicate in naṣb.",
-      "tr": "Muzâri fiil, mansûb; fâili gizli zamir «هُوَ» — kâne'nin kardeşlerinden: ismini ref, haberini nasb eder."
+      "ar": "فِعْلٌ مُضَارِعٌ نَاقِصٌ مِنْ أَخَوَاتِ كَانَ مَنْصُوبٌ بِـ«أَنْ»، وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَاسْمُهَا ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ.",
+      "en": "A present verb, in nasb after «أَنْ»; its doer is a hidden pronoun «هُوَ» — one of kāna's sisters: it raises its noun and puts its predicate in naṣb.",
+      "tr": "Muzâri fiil, «en» ile mansûb; fâili gizli zamir «هُوَ» — kâne'nin kardeşlerinden: ismini ref, haberini nasb eder."
      }
     },
     {
