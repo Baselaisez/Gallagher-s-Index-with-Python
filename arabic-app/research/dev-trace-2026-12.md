@@ -3126,3 +3126,22 @@ The collectors of the reading page report further faults of ours, NOT yet mended
 **Housekeeping:** 2.7 GB of disk free.
 
 **Waiting on people:** his answers on the page; `edu2_sonuc.zip`; the look; the lessons' decisions; a speaker.
+
+## 2026-12-26 02:26 UTC — the hoca has answered 38 questions; a restart; v493 and v494 still under the second engineers
+
+**The owner, as the hoca,** answered **38 of 294** questions on the reading page between 23:57 and 00:18 UTC: 6 «doğru», 31 choices, 1 with a note only; 9 with notes. In 35 he took what we had proposed or said it was right; two choices go against our proposal (hat-020: a line that names two signs stays as it is; ned-009: a doer that does nothing is called only «… fiilinin fâilidir», with «fiilin isnad edildiği yerdir»); ned-004 has only a note: the governor of the raised muḍāriʿ is maʿnawī, «isim yerine kullanılabilmesi ve isme müşâbehetidir» (the İzhâr's view, not the one we had written). On hat-003: «Böyle adâba dair şeylere azami dikkat edelim.» The answers are saved in hoca494/cevap/; **none is applied yet**.
+
+**Finished:** the Ustadh brainstorm (three views, a hostile judge). To be built after v493 is merged: cev494 (sixteen replies to the mistake that was made, then a pair instead of an echo), cum494 («Cümleme bak»), sin494 (the Ustadh's own exam). A second Colab kit is NOT sent: a perfect chooser would add 4.5 points [3.6, 5.5] on bare text, below the bar of 5. Measured on 127 stories the net has not seen: open nouns in bare text, engine right 62.9 %, net 86.5 %; where both agree with p >= .8, 98.7 % [97.9, 99.5].
+
+**Broken:** at 01:31 the machine was restarted. Five queued or running checks were lost, no file. The three workflows went on by themselves; engineers that were in the middle read their own notes and went on.
+
+**Running (nothing merged or pushed since v492):**
+- krt493 `998adf72`: first tap of the page 743/898 ms at 4x CPU against 1,271 before; now profiling it. Hosted test still to come.
+- ems493 `95dab0f7`: second engineer mended «iẕan» + present verb, glosses, cues; own count of the paradigms equals the engine's, 840 of 840; one hosted run red by his own edit, mended.
+- kit493 `09855287`: second reading DONE.
+- ses493 `52938ee0` + uncommitted: found his own fault: the font request held the page's «load» event until every story was in (six checks red); mended, being measured again.
+- saf494 `40ec142c` + uncommitted, mua494 `62ed1460`, zem494 `4a351219`: under second reading. Found there: 4 men named wrongly in zem494 (al-Ṭūsī, Badīʿ al-Zamān, Ibn Abī Ḥanīfa, Ibn Kuhayl), a gloss that called an unrelated Ibrāhīm the prophet; all mended in the kit. The reading of a bare «ما» fell over its pin with the new texts (68 to 72 of about 1,217), mended by rules, the pin not moved.
+- kav494 `70b22c92`: the hoca's first ten answers built; the second engineer mended eleven quote heads.
+
+**Disk:** 3.0 GB free.
+**Waiting on people:** `edu2_sonuc.zip`; the other 256 questions; the look; the lessons; a speaker.
