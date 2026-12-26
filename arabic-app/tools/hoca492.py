@@ -101,9 +101,21 @@ def neden_bad(e):
     if e.get("verdict") not in ("dogru", "yanlis", "iki-vecih"): return "no verdict"
     if not str(e.get("words", "")).strip(): return "his words are missing"
     if hashlib.sha256("\n".join(e.get("read", [])).encode()).hexdigest() != e.get("sha256"): return "the text he read was changed after the entry was made"
-    if "now" in e and len([x for x in e["now"] if x not in e["read"]]) != 1: return "«now» must hold exactly one sentence he has not read"
+    if "now" in e and not [x for x in e["now"] if x not in e["read"]]: return "«now» holds no sentence that he has not read"
     if not e.get("ar"): return "the sentence he judged it in is missing"
     toks = token_at(e); return "" if toks and toks["surface"]["full"] == e["word"] else "that word does not stand there"
+
+
+def answer_bad(a):
+    """(v494-HCV-N) What is wrong with one of his answers in the ledger; «» when it is in order."""
+    if not re.fullmatch(r"ned-\d{3}", a.get("id", "")): return "no number"
+    try: day = datetime.date.fromisoformat(a.get("date", ""))
+    except ValueError: return "the date is not a date"
+    if day > datetime.date.today(): return "the date has not come yet"
+    if a.get("verdict") not in ("dogru", "yanlis", "a", "b", "c", "not"): return "no verdict"
+    if a["verdict"] == "not" and not a.get("words"): return "only a note, and the note is missing"
+    if a.get("state") not in ("applied", "partly", "not applied"): return "it does not say whether it was applied"
+    return "" if a.get("asked") and a.get("done") and a.get("at") else "what was asked, what was done or where is missing"
 
 
 def sentence_at(e):
@@ -125,11 +137,14 @@ def neden_page():
     for e in d["entries"]:
         why = neden_bad(e)
         if why: raise ValueError(f"content/hoca494_neden.json, {key(e)}: {why}")
-        if e["verdict"] != "yanlis": read[key(e)] = {"s": fp494([e["ar"]]), "h": fp494(e["read"]), **({"now": fp494(e["now"]), "n": next(i for i, x in enumerate(e["now"]) if x not in e["read"])} if "now" in e else {})}
+        if e["verdict"] != "yanlis": read[key(e)] = {"s": fp494([e["ar"]]), "h": fp494(e["read"]), **({"now": fp494(e["now"]), "n": [i for i, x in enumerate(e["now"]) if x not in e["read"]]} if "now" in e else {})}
     for w in d["wajh"]:
         if (token_at(w) or {"surface": {"full": ""}})["surface"]["full"] != w["word"]: raise ValueError(f"content/hoca494_neden.json, wajh {key(w)}: that word does not stand there")
         wajh[key(w)] = {"s": fp494([w["ar"]]), "w": w["word"], "on": w["on"], "tr": w["tr"], "en": w["en"]}
-    return {"st": sorted({k.split("|")[0] for k in [*read, *wajh]}), "read": read, "wajh": wajh}
+    for a in d["answers"]:
+        why = answer_bad(a)
+        if why: raise ValueError(f"content/hoca494_neden.json, {a.get('id')}: {why}")
+    return {"st": sorted({k.split("|")[0] for k in [*read, *wajh]}), "read": read, "wajh": wajh, "ok": [fp494([x]) for x in d["kalip"]["tr"]]}
 
 
 CSS = """@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:13px/1.45 system-ui,sans-serif;color:#111;margin:0 auto;max-width:182mm}
@@ -179,8 +194,9 @@ def main():
     elif o.do == "neden":
         d, bad = json.loads(NEDEN.read_text(encoding="utf-8")), 0
         for e in d["entries"]:
-            why = neden_bad(e); bad += bool(why); print(f"{e['story']} {e['chapter']} {e['sentence']} {e['word']}: {why or ('FALLEN: the sentence has changed since; ' if sentence_at(e) != e['ar'] else '') + e['verdict'] + (', one sentence since at his word' if 'now' in e else '')}")
-        print(f"{len(d['entries'])} judged chains, {len(d['wajh'])} second wajh, {bad} faults"); bad or neden_page(); sys.exit(1 if bad else 0)
+            why = neden_bad(e); bad += bool(why); print(f"{e['story']} {e['chapter']} {e['sentence']} {e['word']}: {why or ('FALLEN: the sentence has changed since; ' if sentence_at(e) != e['ar'] else '') + e['verdict'] + (f", {len([x for x in e['now'] if x not in e['read']])} written since at his word" if 'now' in e else '')}")
+        for a in d["answers"]: why = answer_bad(a); bad += bool(why); print(f"{a.get('id')} {a.get('word')}: {why or a['verdict'] + ', ' + a['state'] + ', ' + a['at']}")
+        print(f"{len(d['answers'])} answers, {len(d['entries'])} judged chains, {len(d['wajh'])} second wajh, {bad} faults"); bad or neden_page(); sys.exit(1 if bad else 0)
     else:
         bad = 0
         for e in entries():
