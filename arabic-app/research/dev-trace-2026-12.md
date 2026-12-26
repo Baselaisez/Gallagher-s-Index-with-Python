@@ -3265,3 +3265,15 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Owner:** no new message. Standing: «You can stop after all thoose tasks are done.»
 **Next:** whole suite green, push v494, GitHub green, tell him, then stop.
 **Waiting on people:** 336 questions on the reading page (403, 67 answered); the 1,000 sentences; the deploy of v493 (none on record); the look; the lessons; a speaker.
+
+## 2026-12-26 18:23 UTC — v494 stamped, hosted copy tried; the third whole run shows two reds
+
+- v494, second whole run (17:20): 966 checks, 965 pass, 1 fail. The hosted copy's core slice was 731,774 bytes gzip over the budget of 728,000: the word lists of «Cümleme bak» (8 KB). They now ride in the last body slice, as the Ustadh's other tables do; the core is 723,094. The budget did not move.
+- One more red found outside the browser suite: the source file of the page's model lines (tools/ml/second_page377.js) had stayed behind the page after v494-CUM; brought level, the unit tests pass.
+- Stamped «qissa-v494» (16:24, release gates green; Dart not run here, GitHub runs it). Hosted bundle 62.7 MB; launch test 69 of 69, with the update from v491 (the live version); «Cümleme bak» tried in the hosted reader: the planted slip found, the right sentence left alone.
+- Third whole run started 17:36 on the tree to be pushed.
+- The third run, still in its speed pass, shows 2 fails, both about the «rule of the day» (v344, and v350's comparison of the hosted copy's rule with the repository reader's). Both passed in the run before (17:20), and only the place of one table changed since. Cause not known at the time of this entry.
+- Not pushed: tmp/v494 (worktree q-m494) stands on the merge of 16:24's trace; the dev branch holds v493.
+**Owner:** no new message, no new answer on the reading page (67 of 403).
+**Next:** the cause of the two reds, a green whole run, push v494, GitHub, tell him, then stop.
+**Waiting on people:** as at 16:24.
