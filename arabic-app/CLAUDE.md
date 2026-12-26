@@ -25067,6 +25067,7 @@ The owner, as hoca: «This section has to show first of all mukhtalifa çekimi �
 - **Found on the way.** On a wide screen the first visit's hint (`.h351`) took the rail's grid row and pushed every Atölye tool a screen down: the tool looked empty. The hint now stands in the tool's column.
 - Two level-2 stories had the same cover (chair): the easy story of Asad now has the lamp and the page.
 - The set of cover pictures stood 1,720 bytes over its 233,000 in the page with the 306th story. No budget moved: the page carries each SVG without «data:image/svg+xml,» (219 times the same nineteen letters); `Door369.src(name)` puts them back; whoever needs a picture asks it, never `COVERS369.pic` itself.
+- Merged with the rest of v493 the unit tests and checks found: 65 lines of the new sittings without the second name of a vowel or with «asla» after لَنْ (the hoca's ogr-030, ogr-031), the gloss of حَمَلَ in one new story, and twenty ẓarfs of the new stories without a governor (read sentence by sentence, `content/neden494.json`; four that can be read two ways keep the general words). All mended.
 - Checks: three «v493-SRF». The sweep: 2,344 roots by twelve bābs, no warning; 800 verbs' own bābs, none called wrong.
 
 ## v493-SES — the place for one human voice, and the extra work of the door (2026-12-25)
