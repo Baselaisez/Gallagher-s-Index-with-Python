@@ -4106,6 +4106,7 @@ body:not(.lib-mode) header.app > .story-sub { font-family: var(--ui-font); font-
 .half493 .sheet-top, .whole493 .sheet-top { height: var(--tap); padding: 0; touch-action: none; user-select: none; -webkit-user-select: none; } .half493 .sheet-x, .whole493 .sheet-x { top: 4px; }
 .half493 .sheet-inner, .whole493 .sheet-inner { padding-top: 0; } .half493 .ws-top, .whole493 .ws-top { position: relative; z-index: 4; margin-top: calc(-1 * var(--tap)); pointer-events: none; } .half493 .ws-top .chip, .whole493 .ws-top .chip { max-width: calc(50% - 1.2rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .whole493 .sheet-top::after { height: 6px; }
+#sheet:is(.half493, .whole493):focus-visible { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } #sheet.side493:focus-visible { border-radius: var(--radius-lg); }   /* the ring's 4px corners are for buttons */
 .half493 { touch-action: none; overscroll-behavior: auto; box-shadow: 0 -6px 24px rgba(10,16,20,.16); } .half493:not(.pull493) { height: min(46dvh, max(var(--h493, 12.5rem), 12.5rem)); overflow: hidden; }
 .half493 .ws-head { min-height: calc(min(46dvh, max(var(--h493, 12.5rem), 12.5rem)) - var(--tap) - var(--s4) - env(safe-area-inset-bottom, 0px)); grid-template-rows: auto 1fr auto; margin-bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); } .half493 .ws-main { align-self: start; }
 .half493 :is(.gl491, .w-g2) { display: none; }   /* three things: the other language comes with the whole card */
