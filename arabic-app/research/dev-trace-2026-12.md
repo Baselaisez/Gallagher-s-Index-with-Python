@@ -3209,3 +3209,21 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Owner:** wishes to be told when v493 is green; will send 1,000 sentences.
 **Next:** whole suite, push only when green, GitHub, tell him; then the Ustadh build (v494) with these answers; then stop, as he asked.
 **Waiting on people:** 227 questions; three story sheets, 13 sittings, the small book; the look; the lessons; a speaker; whether v492 is deployed.
+
+## 2026-12-26 10:34 UTC — v493's first whole suite had sixteen reds; all mended or judged, the second suite runs
+
+- finish93 ended 08:36, every gate green (inventory, hosted bundle, launch test).
+- v493, whole suite on the merged tree (08:36–09:34): 952 checks, 936 green, 16 red. Bundle and launch test green. No limit was lowered; each red was traced to its cause:
+  - engine faults mended: the question «مَا» inside a sentence and «أَوَّلَ مَا» (WujuhEngine); «يَا أَبَا …» called built instead of naṣb (CaseEngine and its Python twin); «أَوْحَى اللهُ إِلَى نُوحٍ: أَنَّهُ» (InnaEngine); a gloss of one place («here in Abū Yūsuf») shown for the prophet Yūsuf's name in an older story (both twins).
+  - Python only: the shelf index did not weigh later stories as the page does (ص ل ح order).
+  - layout: a style of the new Sarf room moved the lab's summary line by 7 px; scoped to that room.
+  - judged by reading: 16 contradictions of the two new series and 4 of the case engine, all the engine's (delta files mua494, case371).
+  - pins taken again with a count or field-by-field proof: v334, wave 208, Shudhūr hashes, sila ref, one Emsile example.
+- One of the hoca's applied lines (إِحْدَى, tasrif-al-izzi 6:s1) was put back to its old text: it contradicts the line of كَانَ in the same sentence, which he has not been asked about. The question was put to him; both go in together.
+- Each of the sixteen was run again alone and is green. The mend of the glosses made one unit test red (its record of the page was old); the record was taken again from the page (1,165,561 questions, 0 differ between the twins) and its file passes. All other unit tests were green (351 of 352 in that run); the whole set was not run again after that.
+- CORRECTION within these notes: of the case engine's disagreements 21 were judged, not 4 (the first list showed only eight at a time), and of the two series 17, not 16. One of the 21 («idha» of surprise) is right on both views; the others are the engine's. A gap left open: the first person of Form IV after «an» read as a passive past.
+- Committed a2fedfe4 on tmp/v493 (worktree q-m493, not pushed). Since 10:33: bundle, launch test, second whole suite (scratch v493/last93.log, suiteC/).
+- hcv495 (worktree q-hcv495, scratch hcv495/), the 29 answers for v494: all entered as far as they can be, head 82360ac7; of the 118 Kafiya sentences (met-147) 31 replaced, 7 were right already; its own checks run, no report yet.
+**Owner:** no message since the last entry. Asked of him now: may the line of kana in tasrif-al-izzi 6:s1 drop «its noun is a hidden huwa», so that his answer on ihda can stand.
+**Next:** if the suite is green: merge the trace, push, GitHub, tell him; then the Ustadh build with hcv495 (v494); then stop, as he asked.
+**Waiting on people:** the kana line; 227 questions and the new sheets; the 1,000 sentences; the look; the lessons; a speaker; whether v492 is deployed.
