@@ -38,6 +38,16 @@ class Exam(unittest.TestCase):
         # the sentence is what is drawn, not the word: ten sentences of four words, five wholly right, are no surer than ten words
         self.assertEqual(node("console.log(JSON.stringify(X.interval(%s)))" % json.dumps([[4, 4]] * 5 + [[0, 4]] * 5))["lo"], 20)
 
+    def test_under_five_sentences_no_interval_is_given(self):
+        a = node("console.log(JSON.stringify([X.interval([[1,1],[0,1],[1,1],[1,1]]),X.show(X.interval([[1,1],[0,1],[1,1],[1,1]]))]))"); self.assertEqual((a[0]["share"], a[0]["lo"]), (75, None)); self.assertIn("no interval", a[1])
+
+    def test_the_count_of_engine_against_net(self):
+        """twelve made-up stories, one open noun each: the engine right in 3, the net in 6, both wrong in 3; the written ending shuts out the net's choice in the 3 of the engine"""
+        L = ["fail", "maful", "majrur"]; R = [dict(st="s%d" % i, lv=1, id="1", w=["x"], gold=["fail"], kase=["raf"], bare=[["fail" if i < 3 else "majrur", "open", "noun"]], vow=[["fail" if i < 3 else "majrur", "open", "noun"]], fit=[["raf"] if i < 3 else None], net=[[.3, .6, .1] if i < 3 or i > 8 else [.9, .05, .05]], L=L) for i in range(12)]
+        f = self.d / "raw.jsonl"; f.write_text("".join(json.dumps(r) + "\n" for r in R)); r = subprocess.run(["node", str(APP / "tools/ustad_open.js"), "count", str(f), "--json", str(self.d / "o.json")], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr); J = json.loads((self.d / "o.json").read_text())["raw.jsonl"]
+        for m in ("bare", "vow"): self.assertEqual([J[m][k]["k"] for k in ("engine", "net", "perfect chooser of engine and net", "gain_net")], [3, 6, 9, 3], m)
+        self.assertEqual((J["vow"]["net held to the written ending"]["k"], J["vow"]["held_gain"]["k"]), (9, 3)); self.assertIn("CAVEAT", r.stdout)
+
     def test_right_wrong_and_silent_are_told_apart(self):
         row = dict(words=["a"] * 5, office=["fail", "khabar", "maful|zarf", "majrur", None], slip=None); a = dict(office={"0": ["fail", 1], "1": ["khabarInna", 1], "2": ["zarf", 1], "4": ["hal", 1]}, blame=[])
         c = node("console.log(JSON.stringify(X.score(%s,%s)))" % (json.dumps(row), json.dumps(a))); self.assertEqual((c["on"], c["or"], c["ow"], c["os"], c["rb"]), (4, 3, 0, 1, 0))
@@ -67,7 +77,7 @@ class Exam(unittest.TestCase):
         n = node("const o={};for(const k of ['class','unseen','judge-right','judge-wrong','planted','shelf12']){const R=X.parseList(X.readList(k));o[k]=[R.length,R.filter(r=>r.slip).length]}console.log(JSON.stringify(o))")
         self.assertEqual(n, {"class": [213, 0], "unseen": [60, 0], "judge-right": [60, 0], "judge-wrong": [40, 40], "planted": [149, 149], "shelf12": [400, 0]})
         for f in (APP / "content/eval/ustad494").glob("*.jsonl"):
-            if f.stem != "RUNS" and not f.name.startswith("fresh"): self.assertTrue(all(json.loads(l)["seen"] for l in f.read_text(encoding="utf-8").splitlines()), f.name)
+            if f.stem != "RUNS" and "rejects" not in f.name and not f.name.startswith("fresh"): self.assertTrue(all(json.loads(l)["seen"] for l in f.read_text(encoding="utf-8").splitlines()), f.name)
 
 
 class Intake(unittest.TestCase):
@@ -92,6 +102,8 @@ class Intake(unittest.TestCase):
         self.take(self.L[:60]); O, C = self.halves(); before = {IN.key(r["sentence"]) for r in C}
         with self.assertRaises(SystemExit) as e: self.take(self.L)
         self.assertIn("REFUSED", str(e.exception)); self.take(self.L, "--batch", "2"); O2, C2 = self.halves("-2"); self.assertFalse({IN.key(r["sentence"]) for r in O2} & before); self.assertTrue(before <= {IN.key(r["sentence"]) for r in C2})
+    def test_lines_of_a_wrong_form_follow_the_split(self):
+        self.take(self.L + ["%s | belki" % l.split(" |")[0].replace("هٰذَا", "ذٰلِكَ") for l in self.L[::4]]); a, b = (self.d / "content/eval" / f for f in ("ustad494/owner-open_rejects.jsonl", "locked_ustad494_rejects.jsonl")); self.assertTrue(a.exists() and b.exists()); self.assertEqual(json.loads(b.read_text(encoding="utf-8").splitlines()[0])["why"], "no mark «doğru» or «yanlış»")
     def test_check_writes_nothing(self): self.assertIn("nothing was written", self.take(self.L, "--check")); self.assertFalse((self.d / "content").exists())
     def test_the_form_of_a_line(self):
         ok = lambda l: IN.line(l)[0]; why = lambda l: IN.line(l)[1]

@@ -13,7 +13,7 @@ THE SPLIT  half open, half closed, by groups: a faulty sentence and its mended f
   placed keeps its side. A group that we have already seen (our lists, the shelf) can be no exam: it goes to the open half and is counted.
 WRITES  content/eval/ustad494/owner-open.jsonl      to develop on
         content/eval/locked_ustad494.jsonl          CLOSED: opened by nobody, read only by `node tools/ustad_exam.js --list … --closed`
-        …-rejects.txt beside each                   lines whose form is not right; those of the closed half stay closed
+        …_rejects.jsonl beside each                 lines whose form is not right; those of the closed half stay closed
         content/eval/ustad494/split.json            hashes only: sides, and the wall that keeps both halves out of every training set (tools/ml/ft_data.py)
   A batch is written once: a second call of the same batch is refused. No line, word or number of a line is printed."""
 import argparse, collections, hashlib, json, pathlib, re, sys, unicodedata
@@ -151,7 +151,7 @@ def main(argv=None):
         R = [r for r in order if side[r["group"]] == s]
         f.write_text("".join(json.dumps(dict(id="owner%s-%s:%d" % (tag, s, i + 1), **{k: v for k, v in r.items() if k != "group"}, seen=s == "open"), ensure_ascii=False) + "\n" for i, r in enumerate(R)), encoding="utf-8"); hs[s] = hashlib.sha256(f.read_bytes()).hexdigest()
         J = [x for x in rejects if side[x["group"]] == s]
-        if J: f.with_name(f.stem + "-rejects.txt").write_text("".join("%s\t# %s\n" % (x["line"], x["why"]) for x in J), encoding="utf-8")
+        if J: f.with_name(f.stem + "_rejects.jsonl").write_text("".join(json.dumps(dict(line=x["line"], why=x["why"]), ensure_ascii=False) + "\n" for x in J), encoding="utf-8")
     led["groups"].update({sha(SEED + "|" + g): s for g, s in side.items()}); led["wall"] = sorted(set(led["wall"]) | {wall_hash(t) for r in rows for t in (r["sentence"], r.get("mended")) if t})
     led["lens"] = sorted(set(led["lens"]) | {len(key(t).split()) for r in rows for t in (r["sentence"], r.get("mended")) if t})
     led["batches"].append({"batch": A.batch, "file_sha256": hashlib.sha256(raw).hexdigest(), "open": n("open"), "closed": n("closed"), "sha256": hs}); P.write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
