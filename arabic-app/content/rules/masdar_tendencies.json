@@ -2,7 +2,7 @@
  "version": 1,
  "status": "induced",
  "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
- "trained_on": 786,
+ "trained_on": 791,
  "gate": {
   "min_support": 12,
   "min_confidence": 0.6,
@@ -12,8 +12,8 @@
   "plurality_support": 24
  },
  "default": "فَعْل",
- "cv_accuracy": 0.5496,
- "cv_baseline": 0.4873,
+ "cv_accuracy": 0.5449,
+ "cv_baseline": 0.488,
  "rules": [
   {
    "if": {
@@ -22,8 +22,8 @@
     "transitive": "yes"
    },
    "then": "فَعْل",
-   "support": 75,
-   "confidence": 0.867,
+   "support": 77,
+   "confidence": 0.87,
    "kind": "majority"
   },
   {
@@ -33,8 +33,8 @@
     "transitive": "yes"
    },
    "then": "فَعْل",
-   "support": 243,
-   "confidence": 0.782,
+   "support": 245,
+   "confidence": 0.784,
    "kind": "majority"
   },
   {
@@ -66,8 +66,8 @@
     "transitive": "no"
    },
    "then": "فُعُول",
-   "support": 81,
-   "confidence": 0.494,
+   "support": 83,
+   "confidence": 0.482,
    "kind": "plurality"
   },
   {
@@ -77,8 +77,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 73,
-   "confidence": 0.466,
+   "support": 74,
+   "confidence": 0.459,
    "kind": "plurality"
   },
   {
@@ -98,8 +98,8 @@
     "mudari": "i"
    },
    "then": "فَعْل",
-   "support": 120,
-   "confidence": 0.775,
+   "support": 121,
+   "confidence": 0.769,
    "kind": "majority"
   },
   {
@@ -108,8 +108,8 @@
     "mudari": "a"
    },
    "then": "فَعْل",
-   "support": 106,
-   "confidence": 0.764,
+   "support": 109,
+   "confidence": 0.761,
    "kind": "majority"
   },
   {
@@ -138,18 +138,8 @@
     "mazi": "a"
    },
    "then": "فَعْل",
-   "support": 324,
-   "confidence": 0.657,
-   "kind": "majority"
-  },
-  {
-   "if": {
-    "mazi": "a",
-    "mudari": "i"
-   },
-   "then": "فَعْل",
-   "support": 258,
-   "confidence": 0.601,
+   "support": 328,
+   "confidence": 0.655,
    "kind": "majority"
   },
   {
@@ -178,8 +168,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 116,
-   "confidence": 0.353,
+   "support": 117,
+   "confidence": 0.35,
    "kind": "plurality"
   },
   {
@@ -187,8 +177,8 @@
     "transitive": "yes"
    },
    "then": "فَعْل",
-   "support": 423,
-   "confidence": 0.65,
+   "support": 425,
+   "confidence": 0.652,
    "kind": "majority"
   },
   {

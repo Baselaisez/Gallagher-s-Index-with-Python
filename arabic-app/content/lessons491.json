@@ -1014,7 +1014,7 @@
       "at": {"st": "rihla-06-al-dalil", "ch": 1, "sen": "s4", "from": 0, "to": 4},
       "want": ["mudari"],
       "ask": {"tr": "Başında يَـ olan, şimdi yapılan işe dokun.", "en": "Tap the act of the present, with يَـ in front."},
-      "tell": {"tr": "يَعْرِفُ bilir: başında يَـ, sonunda ötre.", "en": "يَعْرِفُ he knows: يَـ in front, a damma at the end."}
+      "tell": {"tr": "يَعْرِفُ bilir: başında يَـ, sonunda ötre (damme).", "en": "يَعْرِفُ he knows: يَـ in front, a damma at the end."}
      }
     },
     {
@@ -1577,7 +1577,7 @@
        "k": "end",
        "ask": {"tr": "Fil «oturmasın» diyor. Son harfin üstünde ne var?", "en": "The elephant says «let him not sit». What stands on the last letter?"},
        "ar": [{"p": "لَا"}, {"root": "ج ل س", "bab": 2, "cell": "majzum", "s": "يَجْلِسْ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 0,
        "hint": {"tr": "Bu bir yasak, haber değil.", "en": "This is a ban, not news."},
        "tell": {"tr": "لَا يَجْلِسْ «oturmasın» demek: başta يَـ, sonda sükûn; orada olmayana yasak.", "en": "لَا يَجْلِسْ means «let him not sit»: يَـ in front, a silent end; a ban for someone not here."}
@@ -1615,11 +1615,11 @@
        "opts": [
         {"tr": "yardım etmiyor", "en": "he is not helping", "cell": "mudari", "p": "مَا"},
         {"tr": "yardım etmedi", "en": "he did not help", "cell": "majzum", "p": "لَمْ"},
-        {"tr": "asla yardım etmeyecek", "en": "he will never help", "cell": "mansub", "p": "لَنْ"}
+        {"tr": "kesinlikle yardım etmeyecek", "en": "he will never help", "cell": "mansub", "p": "لَنْ"}
        ],
        "right": 2,
-       "hint": {"tr": "Gelecek için kesin konuşan küçük kelimeyi ara; son harfe üstün verir.", "en": "Look for the small word that speaks firmly about the future; it gives a fatha."},
-       "tell": {"tr": "لَنْ يَنْصُرَ «asla yardım etmeyecek» demek: لَنْ gelecek için kesin konuşur.", "en": "لَنْ يَنْصُرَ means «he will never help»: لَنْ speaks firmly about the future."}
+       "hint": {"tr": "Gelecek için kesin konuşan küçük kelimeyi ara; son harfe üstün (fetha) verir.", "en": "Look for the small word that speaks firmly about the future; it gives a fatha."},
+       "tell": {"tr": "لَنْ يَنْصُرَ «kesinlikle yardım etmeyecek» demek: لَنْ gelecek için kesin konuşur.", "en": "لَنْ يَنْصُرَ means «he will never help»: لَنْ speaks firmly about the future."}
       },
       {
        "k": "g2f",
@@ -1665,7 +1665,7 @@
       {
        "ar": [{"root": "ن ص ر", "bab": 1, "cell": "amr", "s": "اُنْصُرْ"}, {"root": "ج ل س", "bab": 2, "cell": "amr", "s": "اِجْلِسْ"}, {"root": "ف ت ح", "bab": 3, "cell": "amr", "s": "اِفْتَحْ"}],
        "cover": true,
-       "tr": "Emrin ilk sesi orta harfe bakar. Orta harf ötreliyse «u»: اُنْصُرْ. Değilse «i»: اِجْلِسْ، اِفْتَحْ. Oku, kapat, söyle.",
+       "tr": "Emrin ilk sesi orta harfe bakar. Orta harf ötreli (dammeli) ise «u»: اُنْصُرْ. Değilse «i»: اِجْلِسْ، اِفْتَحْ. Oku, kapat, söyle.",
        "en": "If the middle letter has a damma, the command begins with «u»: اُنْصُرْ. If not, with «i»: اِجْلِسْ، اِفْتَحْ. Read, cover, say."
       },
       {
@@ -1707,13 +1707,13 @@
        "base": [{"root": "ك ت ب", "bab": 1, "cell": "mazi", "s": "كَتَبَ"}, {"root": "ك ت ب", "bab": 1, "cell": "mudari", "s": "يَكْتُبُ"}],
        "ar": [{"root": "ك ت ب", "bab": 1, "cell": "amr", "s": "اُكْتُبْ"}],
        "opts": [
-        {"tr": "«i» sesi (esre)", "en": "the sound «i» (kasra)", "mark": "i"},
-        {"tr": "«u» sesi (ötre)", "en": "the sound «u» (damma)", "mark": "u"},
-        {"tr": "«a» sesi (üstün)", "en": "the sound «a» (fatha)", "mark": "a"}
+        {"tr": "«i» sesi: esre (kesre)", "en": "the sound «i» (kasra)", "mark": "i"},
+        {"tr": "«u» sesi: ötre (damme)", "en": "the sound «u» (damma)", "mark": "u"},
+        {"tr": "«a» sesi: üstün (fetha)", "en": "the sound «a» (fatha)", "mark": "a"}
        ],
        "right": 1,
-       "hint": {"tr": "Orta harfin harekesine bak: ötreyse «u», değilse «i».", "en": "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i»."},
-       "tell": {"tr": "Orta harf ötreli; emir de «u» ile başlar: اُكْتُبْ yaz.", "en": "The middle letter has a damma, so the command begins with «u»: اُكْتُبْ write."}
+       "hint": {"tr": "Orta harfin harekesine bak: ötre (damme) ise «u», değilse «i».", "en": "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i»."},
+       "tell": {"tr": "Orta harf ötreli (dammeli); emir de «u» ile başlar: اُكْتُبْ yaz.", "en": "The middle letter has a damma, so the command begins with «u»: اُكْتُبْ write."}
       },
       {
        "k": "f2g",
@@ -1868,7 +1868,7 @@
         [{"p": "لَا"}, {"root": "ن ص ر", "bab": 1, "cell": "majzum2", "s": "تَنْصُرْ"}]
        ],
        "hint": {"tr": "Önce haber, sonra orada olmayan, en sonda karşındaki.", "en": "First the news, then the one who is not here, last the one before you."},
-       "tell": {"tr": "Sıra: asla etmeyecek, etsin, etmesin, et, etme.", "en": "The order: he will never, let him, let him not, do, do not."}
+       "tell": {"tr": "Sıra: kesinlikle etmeyecek, etsin, etmesin, et, etme.", "en": "The order: he will never, let him, let him not, do, do not."}
       },
       {
        "k": "g2f",
@@ -1898,7 +1898,7 @@
        "ask": {"tr": "جَلَسَ «oturdu» demek. Fil «oturmaz» diyor: bu bir haber. Son harfin üstünde ne var?", "en": "جَلَسَ means «he sat». The elephant says «he does not sit»: this is news. What stands on the last letter?"},
        "base": [{"root": "ج ل س", "bab": 2, "cell": "mazi", "s": "جَلَسَ"}],
        "ar": [{"p": "لَا"}, {"root": "ج ل س", "bab": 2, "cell": "mudari", "s": "يَجْلِسُ"}],
-       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre", "en": "damma", "mark": "u"}, {"tr": "üstün", "en": "fatha", "mark": "a"}],
+       "opts": [{"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}, {"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}],
        "right": 1,
        "hint": {"tr": "Haberde son harf kendi harekesini tutar.", "en": "In news the last letter keeps its own vowel."},
        "tell": {"tr": "لَا يَجْلِسُ «oturmaz, oturmayacak» demek: لَا bugünü de yarını da anlatır.", "en": "لَا يَجْلِسُ means «he does not sit, he will not sit»: لَا speaks of today and of tomorrow."}
@@ -2306,8 +2306,8 @@
        "want": {"cell": "m6"},
        "opts": [{"root": "د ف ع", "bab": 3, "cell": "m7", "s": "دَفَعْتُمَا"}, {"root": "د ف ع", "bab": 3, "cell": "m6", "s": "دَفَعْتَ"}, {"root": "د ف ع", "bab": 3, "cell": "m8", "s": "دَفَعْتُمْ"}],
        "right": 1,
-       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
-       "tell": {"tr": "دَفَعْتَ «sen (erkek) ittin» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "دَفَعْتَ means «you (a man) pushed»: ـتَ with a fatha at the end; a man before you."}
+       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü (fethalı).", "en": "A man before you: the ت at the end has a fatha."},
+       "tell": {"tr": "دَفَعْتَ «sen (erkek) ittin» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.", "en": "دَفَعْتَ means «you (a man) pushed»: ـتَ with a fatha at the end; a man before you."}
       },
       {
        "k": "f2g",
@@ -2328,8 +2328,8 @@
        "want": {"cell": "m6"},
        "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m0", "s": "فَتَحَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m3", "s": "فَتَحَتْ"}],
        "right": 0,
-       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
-       "tell": {"tr": "فَتَحْتَ «sen (erkek) açtın» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "فَتَحْتَ means «you (a man) opened»: ـتَ with a fatha at the end; a man before you."}
+       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü (fethalı).", "en": "A man before you: the ت at the end has a fatha."},
+       "tell": {"tr": "فَتَحْتَ «sen (erkek) açtın» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.", "en": "فَتَحْتَ means «you (a man) opened»: ـتَ with a fatha at the end; a man before you."}
       },
       {
        "k": "kim",
@@ -2395,7 +2395,7 @@
       "at": {"st": "jumal-al-tadrib", "ch": 5, "sen": "s4", "from": 0, "to": 3},
       "want": ["m6"],
       "ask": {"tr": "Birine «sen» diye soruluyor. O kelimeye dokun.", "en": "Someone is asked «did you». Tap that word."},
-      "tell": {"tr": "سَمِعْتَ işittin: sondaki ت üstünlü.", "en": "سَمِعْتَ you heard: the ت at the end has a fatha."}
+      "tell": {"tr": "سَمِعْتَ işittin: sondaki ت üstünlü (fethalı).", "en": "سَمِعْتَ you heard: the ت at the end has a fatha."}
      }
     },
     {
@@ -2406,7 +2406,7 @@
      "day": 9,
      "tale": {"st": "@tas", "ch": 4, "from": "s1", "to": "s4"},
      "rule": {
-      "tr": "Karşındaki kadına söylerken sondaki ت esre alır: نَصَرْتِ. İki kadına yine نَصَرْتُمَا denir. Kadınlara: نَصَرْتُنَّ.",
+      "tr": "Karşındaki kadına söylerken sondaki ت esre (kesre) alır: نَصَرْتِ. İki kadına yine نَصَرْتُمَا denir. Kadınlara: نَصَرْتُنَّ.",
       "en": "To a woman before you, the ت at the end takes a kasra: نَصَرْتِ. To two women you say نَصَرْتُمَا again. To women: نَصَرْتُنَّ.",
       "ar": [
        {"p": "أَنْتِ"},
@@ -2441,17 +2441,17 @@
        "want": {"cell": "m9"},
        "opts": [{"root": "س م ع", "bab": 4, "cell": "m6", "s": "سَمِعْتَ"}, {"root": "س م ع", "bab": 4, "cell": "m11", "s": "سَمِعْتُنَّ"}, {"root": "س م ع", "bab": 4, "cell": "m9", "s": "سَمِعْتِ"}],
        "right": 2,
-       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
-       "tell": {"tr": "سَمِعْتِ «sen (kadın) işittin» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "سَمِعْتِ means «you (a woman) heard»: ـتِ with a kasra at the end; a woman before you."}
+       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli (kesreli).", "en": "A woman before you: the ت at the end has a kasra."},
+       "tell": {"tr": "سَمِعْتِ «sen (kadın) işittin» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.", "en": "سَمِعْتِ means «you (a woman) heard»: ـتِ with a kasra at the end; a woman before you."}
       },
       {
        "k": "end",
        "ask": {"tr": "Bir kadına «yardım ettin» diyorsun. Son harfin harekesi ne?", "en": "You say «you helped» to a woman. Which vowel has the last letter?"},
        "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m9", "s": "نَصَرْتِ"}],
-       "opts": [{"tr": "üstün", "en": "fatha", "mark": "a"}, {"tr": "esre", "en": "kasra", "mark": "i"}, {"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}],
+       "opts": [{"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}, {"tr": "esre (kesre)", "en": "kasra", "mark": "i"}, {"tr": "sükûn (harekesiz)", "en": "sukun (no vowel)", "mark": "0"}],
        "right": 1,
-       "hint": {"tr": "Erkeğe üstün, kadına …", "en": "A fatha for a man; for a woman …"},
-       "tell": {"tr": "نَصَرْتِ «sen (kadın) yardım ettin» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "نَصَرْتِ means «you (a woman) helped»: ـتِ with a kasra at the end; a woman before you."}
+       "hint": {"tr": "Erkeğe üstün (fetha), kadına …", "en": "A fatha for a man; for a woman …"},
+       "tell": {"tr": "نَصَرْتِ «sen (kadın) yardım ettin» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.", "en": "نَصَرْتِ means «you (a woman) helped»: ـتِ with a kasra at the end; a woman before you."}
       },
       {
        "k": "kim",
@@ -2481,8 +2481,8 @@
        "want": {"cell": "m9"},
        "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m3", "s": "فَتَحَتْ"}, {"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}],
        "right": 2,
-       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
-       "tell": {"tr": "فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "فَتَحْتِ means «you (a woman) opened»: ـتِ with a kasra at the end; a woman before you."}
+       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli (kesreli).", "en": "A woman before you: the ت at the end has a kasra."},
+       "tell": {"tr": "فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.", "en": "فَتَحْتِ means «you (a woman) opened»: ـتِ with a kasra at the end; a woman before you."}
       },
       {
        "k": "g2f",
@@ -2515,8 +2515,8 @@
        "want": {"cell": "m6"},
        "opts": [{"root": "ج ل س", "bab": 2, "cell": "m0", "s": "جَلَسَ"}, {"root": "ج ل س", "bab": 2, "cell": "m7", "s": "جَلَسْتُمَا"}, {"root": "ج ل س", "bab": 2, "cell": "m6", "s": "جَلَسْتَ"}],
        "right": 2,
-       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
-       "tell": {"tr": "جَلَسْتَ «sen (erkek) oturdun» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "جَلَسْتَ means «you (a man) sat»: ـتَ with a fatha at the end; a man before you."}
+       "hint": {"tr": "Karşındaki erkek: sondaki ت üstünlü (fethalı).", "en": "A man before you: the ت at the end has a fatha."},
+       "tell": {"tr": "جَلَسْتَ «sen (erkek) oturdun» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.", "en": "جَلَسْتَ means «you (a man) sat»: ـتَ with a fatha at the end; a man before you."}
       }
      ],
      "terms": [{"ar": "الْمُخَاطَبَةُ", "tr": "muhâtaba: karşındaki kadın", "en": "the woman spoken to (al-mukhāṭaba)"}],
@@ -2525,8 +2525,8 @@
      "find": {
       "at": {"st": "sahl-al-arnab-wa-al-dabb", "ch": 1, "sen": "s8", "from": 0, "to": 4},
       "want": ["m9"],
-      "ask": {"tr": "Tavşana «sen» deniyor; kelime müennestir. Sonu esreli ت olan kelimeye dokun.", "en": "The hare is told «you», in the feminine. Tap the word that ends in ت with a kasra."},
-      "tell": {"tr": "أَخَذْتِ aldın: sondaki ت esreli.", "en": "أَخَذْتِ you took: the ت at the end has a kasra."},
+      "ask": {"tr": "Tavşana «sen» deniyor; kelime müennestir. Sonu esreli (kesreli) ت olan kelimeye dokun.", "en": "The hare is told «you», in the feminine. Tap the word that ends in ت with a kasra."},
+      "tell": {"tr": "أَخَذْتِ aldın: sondaki ت esreli (kesreli).", "en": "أَخَذْتِ you took: the ت at the end has a kasra."},
       "gl": {"ضَرَبْتُهُ": {"tr": "ona vurdum", "en": "I struck him"}, "حَقَّكِ": {"tr": "senin hakkın", "en": "your right"}}
      }
     },
@@ -2538,7 +2538,7 @@
      "day": 9,
      "tale": {"st": "@tas", "ch": 5, "from": "s1", "to": "s5"},
      "rule": {
-      "tr": "«Ben» derken sondaki ت ötre alır: نَصَرْتُ yardım ettim. «Biz» derken ـنَا gelir: نَصَرْنَا yardım ettik. Burada kadın erkek ayrılmaz.",
+      "tr": "«Ben» derken sondaki ت ötre (damme) alır: نَصَرْتُ yardım ettim. «Biz» derken ـنَا gelir: نَصَرْنَا yardım ettik. Burada kadın erkek ayrılmaz.",
       "en": "For «I» the last ت takes a damma: نَصَرْتُ I helped. «We» is ـنَا: نَصَرْنَا we helped. Men and women say the same.",
       "ar": [{"p": "أَنَا"}, {"root": "ن ص ر", "bab": 1, "cell": "m12", "s": "نَصَرْتُ"}, {"p": "نَحْنُ"}, {"root": "ن ص ر", "bab": 1, "cell": "m13", "s": "نَصَرْنَا"}]
      },
@@ -2581,17 +2581,17 @@
        "want": {"cell": "m12"},
        "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m13", "s": "فَتَحْنَا"}],
        "right": 0,
-       "hint": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
-       "tell": {"tr": "فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».", "en": "فَتَحْتُ means «I opened»: ـتُ with a damma at the end; «I»."}
+       "hint": {"tr": "«Ben»: sondaki ت ötreli (dammeli).", "en": "«I»: the ت at the end has a damma."},
+       "tell": {"tr": "فَتَحْتُ «ben açtım» demek: sonda ötreli (dammeli) ـتُ var; «ben».", "en": "فَتَحْتُ means «I opened»: ـتُ with a damma at the end; «I»."}
       },
       {
        "k": "end",
        "ask": {"tr": "«Ben yardım ettim» diyorsun. Son harfin harekesi ne?", "en": "You say «I helped». Which vowel has the last letter?"},
        "ar": [{"root": "ن ص ر", "bab": 1, "cell": "m12", "s": "نَصَرْتُ"}],
-       "opts": [{"tr": "üstün", "en": "fatha", "mark": "a"}, {"tr": "esre", "en": "kasra", "mark": "i"}, {"tr": "ötre", "en": "damma", "mark": "u"}],
+       "opts": [{"tr": "üstün (fetha)", "en": "fatha", "mark": "a"}, {"tr": "esre (kesre)", "en": "kasra", "mark": "i"}, {"tr": "ötre (damme)", "en": "damma", "mark": "u"}],
        "right": 2,
-       "hint": {"tr": "Üstün erkeğe, esre kadına söylenirdi.", "en": "The fatha was for a man before you, the kasra for a woman."},
-       "tell": {"tr": "نَصَرْتُ «ben yardım ettim» demek: sonda ötreli ـتُ var; «ben».", "en": "نَصَرْتُ means «I helped»: ـتُ with a damma at the end; «I»."}
+       "hint": {"tr": "Üstün (fetha) erkeğe, esre (kesre) kadına söylenirdi.", "en": "The fatha was for a man before you, the kasra for a woman."},
+       "tell": {"tr": "نَصَرْتُ «ben yardım ettim» demek: sonda ötreli (dammeli) ـتُ var; «ben».", "en": "نَصَرْتُ means «I helped»: ـتُ with a damma at the end; «I»."}
       },
       {
        "k": "kim",
@@ -2631,8 +2631,8 @@
        "want": {"cell": "m12"},
        "opts": [{"root": "ك ت ب", "bab": 1, "cell": "m12", "s": "كَتَبْتُ"}, {"root": "ك ت ب", "bab": 1, "cell": "m6", "s": "كَتَبْتَ"}, {"root": "ك ت ب", "bab": 1, "cell": "m9", "s": "كَتَبْتِ"}],
        "right": 0,
-       "hint": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
-       "tell": {"tr": "كَتَبْتُ «ben yazdım» demek: sonda ötreli ـتُ var; «ben».", "en": "كَتَبْتُ means «I wrote»: ـتُ with a damma at the end; «I»."}
+       "hint": {"tr": "«Ben»: sondaki ت ötreli (dammeli).", "en": "«I»: the ت at the end has a damma."},
+       "tell": {"tr": "كَتَبْتُ «ben yazdım» demek: sonda ötreli (dammeli) ـتُ var; «ben».", "en": "كَتَبْتُ means «I wrote»: ـتُ with a damma at the end; «I»."}
       }
      ],
      "table": {
@@ -2659,8 +2659,8 @@
        "ar": [{"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}],
        "opts": [{"tr": "sen (erkek) açtın", "en": "you (a man) opened", "cell": "m6"}, {"tr": "sen (kadın) açtın", "en": "you (a woman) opened", "cell": "m9"}, {"tr": "o (kadın) açtı", "en": "she opened", "cell": "m3"}],
        "right": 1,
-       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
-       "tell": {"tr": "فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "فَتَحْتِ means «you (a woman) opened»: ـتِ with a kasra at the end; a woman before you."}
+       "hint": {"tr": "Karşındaki kadın: sondaki ت esreli (kesreli).", "en": "A woman before you: the ت at the end has a kasra."},
+       "tell": {"tr": "فَتَحْتِ «sen (kadın) açtın» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.", "en": "فَتَحْتِ means «you (a woman) opened»: ـتِ with a kasra at the end; a woman before you."}
       },
       {
        "k": "g2f",
@@ -2682,7 +2682,7 @@
       "at": {"st": "kalila-05-al-samakat-al-thalath", "ch": 1, "sen": "s9", "from": 0, "to": 4},
       "want": ["m12"],
       "ask": {"tr": "Aslan kendini anlatıyor: «ben». O kelimeye dokun.", "en": "The lion speaks of himself: «I». Tap that word."},
-      "tell": {"tr": "فَهِمْتُ anladım: sondaki ت ötreli.", "en": "فَهِمْتُ I understood: the ت at the end has a damma."},
+      "tell": {"tr": "فَهِمْتُ anladım: sondaki ت ötreli (dammeli).", "en": "فَهِمْتُ I understood: the ت at the end has a damma."},
       "gl": {"الثَّوْرُ": {"tr": "öküz", "en": "the bull"}, "صَدِيقِي": {"tr": "dostum", "en": "my friend"}}
      }
     },
@@ -2801,8 +2801,8 @@
        "want": {"cell": "m12"},
        "opts": [{"root": "ف ت ح", "bab": 3, "cell": "m12", "s": "فَتَحْتُ"}, {"root": "ف ت ح", "bab": 3, "cell": "m6", "s": "فَتَحْتَ"}, {"root": "ف ت ح", "bab": 3, "cell": "m9", "s": "فَتَحْتِ"}],
        "right": 0,
-       "hint": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
-       "tell": {"tr": "فَتَحْتُ «ben açtım» demek: sonda ötreli ـتُ var; «ben».", "en": "فَتَحْتُ means «I opened»: ـتُ with a damma at the end; «I»."}
+       "hint": {"tr": "«Ben»: sondaki ت ötreli (dammeli).", "en": "«I»: the ت at the end has a damma."},
+       "tell": {"tr": "فَتَحْتُ «ben açtım» demek: sonda ötreli (dammeli) ـتُ var; «ben».", "en": "فَتَحْتُ means «I opened»: ـتُ with a damma at the end; «I»."}
       }
      ],
      "terms": [{"ar": "الْمُضَارِعُ", "tr": "fiil-i muzâri: şimdi ya da sonra", "en": "the present or future (al-muḍāriʿ)"}],
@@ -3542,7 +3542,7 @@
       "at": {"st": "rihla-03-al-ghanam", "ch": 1, "sen": "s3", "from": 0, "to": 6},
       "want": ["mudari"],
       "ask": {"tr": "Şimdi yapılan işe dokun. Orta harfi hangi kapının sesi?", "en": "Tap the act of the present. Which door has the sound of its middle letter?"},
-      "tell": {"tr": "يَحْمِلُ taşır: orta harf esreli, ضَرَبَ يَضْرِبُ kapısı.", "en": "يَحْمِلُ he carries: the middle letter has a kasra, the door of ضَرَبَ يَضْرِبُ."}
+      "tell": {"tr": "يَحْمِلُ taşır: orta harf esreli (kesreli), ضَرَبَ يَضْرِبُ kapısı.", "en": "يَحْمِلُ he carries: the middle letter has a kasra, the door of ضَرَبَ يَضْرِبُ."}
      }
     }
    ]
@@ -3706,12 +3706,12 @@
    "m3": {"tr": "{x} «{g}» demek: sonda sükûnlu تْ var; tek kadın.", "en": "{x} means «{g}»: a silent تْ at the end; one woman."},
    "m4": {"tr": "{x} «{g}» demek: sonda ـتَا var; iki kadın.", "en": "{x} means «{g}»: ـتَا at the end; two women."},
    "m5": {"tr": "{x} «{g}» demek: sonda ـنَ var, önündeki harf susar; ikiden çok kadın.", "en": "{x} means «{g}»: ـنَ at the end and a silent letter before it; more than two women."},
-   "m6": {"tr": "{x} «{g}» demek: sonda üstünlü ـتَ var; karşındaki erkek.", "en": "{x} means «{g}»: ـتَ with a fatha at the end; a man before you."},
+   "m6": {"tr": "{x} «{g}» demek: sonda üstünlü (fethalı) ـتَ var; karşındaki erkek.", "en": "{x} means «{g}»: ـتَ with a fatha at the end; a man before you."},
    "m7": {"tr": "{x} «{g}» demek: sonda ـتُمَا var; karşındaki iki kişi.", "en": "{x} means «{g}»: ـتُمَا at the end; two people before you."},
    "m8": {"tr": "{x} «{g}» demek: sonda ـتُمْ var; karşındaki erkekler.", "en": "{x} means «{g}»: ـتُمْ at the end; the men before you."},
-   "m9": {"tr": "{x} «{g}» demek: sonda esreli ـتِ var; karşındaki kadın.", "en": "{x} means «{g}»: ـتِ with a kasra at the end; a woman before you."},
+   "m9": {"tr": "{x} «{g}» demek: sonda esreli (kesreli) ـتِ var; karşındaki kadın.", "en": "{x} means «{g}»: ـتِ with a kasra at the end; a woman before you."},
    "m11": {"tr": "{x} «{g}» demek: sonda ـتُنَّ var; karşındaki kadınlar.", "en": "{x} means «{g}»: ـتُنَّ at the end; the women before you."},
-   "m12": {"tr": "{x} «{g}» demek: sonda ötreli ـتُ var; «ben».", "en": "{x} means «{g}»: ـتُ with a damma at the end; «I»."},
+   "m12": {"tr": "{x} «{g}» demek: sonda ötreli (dammeli) ـتُ var; «ben».", "en": "{x} means «{g}»: ـتُ with a damma at the end; «I»."},
    "m13": {"tr": "{x} «{g}» demek: sonda ـنَا var; «biz».", "en": "{x} means «{g}»: ـنَا at the end; «we»."},
    "z0": {"tr": "{x} «{g}» demek: başında يَـ var, sona ek gelmemiş; tek erkek.", "en": "{x} means «{g}»: يَـ in front and nothing added at the end; one man."},
    "z1": {"tr": "{x} «{g}» demek: başında يَـ, sonda ـَانِ var; iki erkek.", "en": "{x} means «{g}»: يَـ in front, ـَانِ at the end; two men."},
@@ -3726,16 +3726,16 @@
    "z11": {"tr": "{x} «{g}» demek: başında تَـ, sonda ـْنَ var; karşındaki kadınlar.", "en": "{x} means «{g}»: تَـ in front, ـْنَ at the end; the women before you."},
    "z12": {"tr": "{x} «{g}» demek: başında أَ var; «ben».", "en": "{x} means «{g}»: أَ in front; «I»."},
    "z13": {"tr": "{x} «{g}» demek: başında نَـ var; «biz».", "en": "{x} means «{g}»: نَـ in front; «we»."},
-   "cu": {"tr": "Ötre kalırsa bu bir haber olur, emir ya da yasak olmaz.", "en": "If the damma stays it is news, not a command and not a ban."},
-   "pa": {"tr": "Üstün olursa karşındaki erkek olur.", "en": "With a fatha it would be a man before you."},
-   "pi": {"tr": "Esre olursa karşındaki kadın olur.", "en": "With a kasra it would be a woman before you."},
-   "pu": {"tr": "Ötre olursa «ben» demiş olursun.", "en": "With a damma you would say «I»."},
+   "cu": {"tr": "Ötre (damme) kalırsa bu bir haber olur, emir ya da yasak olmaz.", "en": "If the damma stays it is news, not a command and not a ban."},
+   "pa": {"tr": "Üstün (fetha) olursa karşındaki erkek olur.", "en": "With a fatha it would be a man before you."},
+   "pi": {"tr": "Esre (kesre) olursa karşındaki kadın olur.", "en": "With a kasra it would be a woman before you."},
+   "pu": {"tr": "Ötre (damme) olursa «ben» demiş olursun.", "en": "With a damma you would say «I»."},
    "p0": {"tr": "Sükûn olursa «o (kadın)» demiş olursun.", "en": "With a sukun you would say «she»."},
-   "bu": {"tr": "«U» sesi, orta harf ötreliyse gelir.", "en": "The sound «u» comes when the middle letter has a damma."},
-   "bi": {"tr": "«İ» sesi, orta harf ötreli değilse gelir.", "en": "The sound «i» comes when the middle letter has no damma."},
+   "bu": {"tr": "«U» sesi, orta harf ötreli (dammeli) ise gelir.", "en": "The sound «u» comes when the middle letter has a damma."},
+   "bi": {"tr": "«İ» sesi, orta harf ötreli (dammeli) değilse gelir.", "en": "The sound «i» comes when the middle letter has no damma."},
    "ba": {"tr": "Bu kelimelerde emrin ilk sesi «a» olmaz.", "en": "In these words a command does not begin with «a»."},
    "c0": {"tr": "Sükûn emirde ve yasakta gelir.", "en": "A sukun comes in a command and in a ban."},
-   "ca": {"tr": "Üstün burada gelmez: emirde ve yasakta son harf susar.", "en": "There is no fatha here: in a command and in a ban the last letter is silent."},
+   "ca": {"tr": "Üstün (fetha) burada gelmez: emirde ve yasakta son harf susar.", "en": "There is no fatha here: in a command and in a ban the last letter is silent."},
    "ct": {"tr": "Baştaki harfe bak: يَـ orada olmayana, تَـ karşındakine söylenir.", "en": "Look at the first letter: يَـ is for someone absent, تَـ for the one before you."},
    "cl": {"tr": "لَمْ geçmişi anlatır; onunla emir ya da yasak olmaz.", "en": "لَمْ speaks of the past; it makes no command and no ban."},
    "cn": {"tr": "Böyle bir kelime yok: ya ت susar ya önündeki harf, ikisi birden değil.", "en": "There is no such word: either the ت is silent or the letter before it, never both and never neither."}
@@ -3763,12 +3763,12 @@
    "m3": {"tr": "Tek kadın: sonda sükûnlu bir تْ olur.", "en": "One woman: a silent تْ stands at the end."},
    "m4": {"tr": "İki kadın: önce ت, sonra uzun «â».", "en": "Two women: first ت, then a long «ā»."},
    "m5": {"tr": "İkiden çok kadın: sonda ـنَ olur, önündeki harf susar.", "en": "More than two women: ـنَ at the end, and the letter before it is silent."},
-   "m6": {"tr": "Karşındaki erkek: sondaki ت üstünlü.", "en": "A man before you: the ت at the end has a fatha."},
+   "m6": {"tr": "Karşındaki erkek: sondaki ت üstünlü (fethalı).", "en": "A man before you: the ت at the end has a fatha."},
    "m7": {"tr": "Karşındaki iki kişi: sonda ـتُمَا olur.", "en": "Two people before you: ـتُمَا at the end."},
    "m8": {"tr": "Karşındaki erkekler: sonda ـتُمْ olur.", "en": "The men before you: ـتُمْ at the end."},
-   "m9": {"tr": "Karşındaki kadın: sondaki ت esreli.", "en": "A woman before you: the ت at the end has a kasra."},
+   "m9": {"tr": "Karşındaki kadın: sondaki ت esreli (kesreli).", "en": "A woman before you: the ت at the end has a kasra."},
    "m11": {"tr": "Karşındaki kadınlar: sonda ـتُنَّ olur.", "en": "The women before you: ـتُنَّ at the end."},
-   "m12": {"tr": "«Ben»: sondaki ت ötreli.", "en": "«I»: the ت at the end has a damma."},
+   "m12": {"tr": "«Ben»: sondaki ت ötreli (dammeli).", "en": "«I»: the ت at the end has a damma."},
    "m13": {"tr": "«Biz»: sonda ـنَا olur.", "en": "«We»: ـنَا at the end."},
    "z0": {"tr": "Tek erkek: başta يَـ, sonda ek yok.", "en": "One man: يَـ in front, nothing added at the end."},
    "z1": {"tr": "İki erkek: başta يَـ, sonda ـَانِ.", "en": "Two men: يَـ in front, ـَانِ at the end."},
@@ -3784,9 +3784,9 @@
    "z12": {"tr": "«Ben»: baştaki harf أَ olur.", "en": "«I»: the letter in front is أَ."},
    "z13": {"tr": "«Biz»: baştaki harf نَـ olur.", "en": "«We»: the letter in front is نَـ."},
    "kim": {"tr": "Kelimenin başına ve sonuna bak: eki kimin eki?", "en": "Look at the beginning and the end of the word: whose ending is it?"},
-   "bas": {"tr": "Orta harfin harekesine bak: ötreyse «u», değilse «i».", "en": "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i»."},
-   "endp": {"tr": "Karşındaki erkeğe üstün, kadına esre, «ben» için ötre.", "en": "A fatha to a man before you, a kasra to a woman, a damma for «I»."},
-   "endc": {"tr": "Haberde ötre kalır; emirde ve yasakta son harf susar.", "en": "In news the damma stays; in a command and in a ban the last letter is silent."}
+   "bas": {"tr": "Orta harfin harekesine bak: ötre (damme) ise «u», değilse «i».", "en": "Look at the vowel of the middle letter: a damma gives «u», anything else gives «i»."},
+   "endp": {"tr": "Karşındaki erkeğe üstün (fetha), kadına esre (kesre), «ben» için ötre (damme).", "en": "A fatha to a man before you, a kasra to a woman, a damma for «I»."},
+   "endc": {"tr": "Haberde ötre (damme) kalır; emirde ve yasakta son harf susar.", "en": "In news the damma stays; in a command and in a ban the last letter is silent."}
   }
  }
 }
