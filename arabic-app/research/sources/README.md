@@ -702,3 +702,8 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   - Abū Bakr al-Mālikī (d. after 453), «رياض النفوس», Dār al-Gharb al-Islāmī 1414 (148883): `sabr-asad-wa-al-maa-src.txt` 1:258; al-Subkī (d. 771), «طبقات الشافعية الكبرى», Hajar 1413 (6739):
     `sabr-al-ghazali-wa-al-lusus-src.txt` 6:195.
   The five easy retellings (`sabr-*-sahl`) carry no source text of their own.
+
+- v494 (2026-12-25), six reports of the Prophet ﷺ as a teacher, for the shelf «Öğreten Peygamber» (list: `research/stories494-mua.json`). The subject is that of ʿAbd al-Fattāḥ Abū Ghudda's «الرسول المعلم ﷺ وأساليبه في التعليم»; the letters are the ḥadīth books' own, not his:
+  - al-Bukhārī (d. 256), «الصحيح», the Sulṭāniyya, Bulaq 1311 (1681): `hadith-muallim-ma-adadta-laha-src.txt` no. 6171, 8:40; `hadith-muallim-al-nakhla-src.txt` no. 131, 1:38; `hadith-muallim-al-khatt-al-murabba-src.txt` no. 6417, 8:89.
+  - Muslim (d. 261), «الصحيح», ed. ʿAbd al-Bāqī (1727): `hadith-muallim-abu-rifaa-wa-al-kursi-src.txt` no. 876, 2:597; `hadith-muallim-muawiya-al-sulami-src.txt` no. 537, 1:381–382 (its first part).
+  - Abū Dāwūd (d. 275), «السنن», ed. al-Arnaʾūṭ, Dār al-Risāla al-ʿĀlamiyya (117359): `hadith-muallim-abu-umayr-src.txt` no. 4969, 7:325 (sound; its core in al-Bukhārī 6203 and Muslim 2150).
