@@ -24224,9 +24224,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // 2 · the pictures: the map, the files, what the page carries, what a card wears; neighbours; a decode of every picture
       const b = await p.evaluate(async () => { const V = window.__v369, o = {}, C = COVERS369;
         o.pics = Object.keys(C.pic).sort(); o.bytes = JSON.stringify(C).length; o.st = Object.keys(C.st).length; o.noEntry = STORIES.filter(s => !C.st[s.id]).map(s => s.id); o.badName = Object.entries(C.st).filter(([k, v]) => v.split(' ').some(x => !C.pic[x]) || v.split(' ').length > 2 || v.split(' ')[0] === v.split(' ')[1]).map(x => x[0]);
-        o.decode = []; for (const k of o.pics) { const im = new Image(); im.src = C.pic[k]; try { await im.decode(); } catch (e) {} o.decode.push([k, im.naturalWidth || 0, im.naturalHeight || 0, /^data:image\/svg\+xml,/.test(C.pic[k]) ? 'svg' : 'bitmap']); }
+        o.decode = []; for (const k of o.pics) { const im = new Image(); im.src = Door369.src(k); try { await im.decode(); } catch (e) {} o.decode.push([k, im.naturalWidth || 0, im.naturalHeight || 0, /^data:image\/svg\+xml,/.test(Door369.src(k)) ? 'svg' : 'bitmap']); }
         const read = () => [...document.querySelectorAll('#story .lv368, #story .sh368:not(.co368s)')].map(s => [...s.querySelectorAll('.cd368')].map(c => { const cov = c.querySelector('.cover'), m = (cov.className.match(/\bm-(\w+)/) || [])[1] || '', bg = getComputedStyle(cov).backgroundImage, r = cov.getBoundingClientRect();
-          return { id: c.dataset.storyId || c.dataset.sid368, m, mo: c.dataset.mo, known: !!C.pic[m], mine: (C.st[c.dataset.storyId || c.dataset.sid368] || '').split(' ').includes(m), bg: bg === `url("${C.pic[m]}")`, box: r.width > 120 && Math.abs(r.width / r.height - 1.5) < 0.02, cls: cov.classList.contains('cv369') }; }));
+          return { id: c.dataset.storyId || c.dataset.sid368, m, mo: c.dataset.mo, known: !!C.pic[m], mine: (C.st[c.dataset.storyId || c.dataset.sid368] || '').split(' ').includes(m), bg: bg === `url("${Door369.src(m)}")`, box: r.width > 120 && Math.abs(r.width / r.height - 1.5) < 0.02, cls: cov.classList.contains('cv369') }; }));
         o.sorts = {}; for (const srt of ['level', 'new', 'foryou']) { state.libSort = srt; state.myLevel = srt === 'foryou' ? 3 : 0; renderLibrary(); V.fillAll(); const rows = read();
           o.sorts[srt] = { cards: rows.flat().length, bad: rows.flat().filter(c => !c.m || !c.known || !c.mine || !c.bg || !c.box || !c.cls || c.mo !== c.m).map(c => c.id).slice(0, 5), twins: rows.map(r => r.filter((c, i) => i && c.m === r[i - 1].m).map(c => c.id)).flat().slice(0, 5), distinct: new Set(rows.flat().map(c => c.m)).size, first: rows[0].slice(0, 4).map(c => c.m) }; }
         V.reset(); renderLibrary();
@@ -30370,6 +30370,45 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
     console.log('      nearest to a button: ' + near + ' px'); if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v493-SES
+  // >>> v493-SRF
+  const srf493 = (root, form, bab) => page.evaluate(([root, form, bab]) => { conjState.lab = 'sarf'; if (!document.getElementById('conjFormSeg')) openConjugator(); const i = document.getElementById('conjRoot'); i.value = root; i.dispatchEvent(new Event('input'));
+    if (form) document.querySelector('#conjFormSeg [data-cf="' + form + '"]').click(); if (bab) document.querySelector('#conjBabSeg [data-cb="' + bab + '"]').click(); const o = document.getElementById('conjOut'), N = e => e.textContent.normalize('NFC').trim(), top = s => { const e = o.querySelector(s); return e ? e.getBoundingClientRect().top : -1; };
+    return { line: [...o.querySelectorAll('.srf493 li b')].map(N).join(' '), names: [...o.querySelectorAll('.srf493 li small')].map(N).join('|'), warn: [...o.querySelectorAll('.conj-known.other')].map(N), sum: !!o.querySelector('.yq-sum'), tier: o.dataset.tier, all: o.querySelectorAll('.srf493-all tr').length,
+      order: [top('.conj-known.other'), top('.srf493'), top('.conj-wrap:not(.srf493-all *)'), top('.bab-mean')], tables: [...o.querySelectorAll('.conj-wrap')].filter(x => !x.closest('.srf493-all')).length, heads: [...o.querySelectorAll('.srf493-h')].map(N).join('|') }; }, [root, form, bab]);
+  await check('v493-SRF — the Sarf room in the hoca\'s order: the buttons carry the bābs\' names, first the muhtelife (أَنْصَرَ يُنْصِرُ إِنْصَارًا فَهُوَ مُنْصِرٌ وَذَاكَ مُنْصَرٌ أَنْصِرْ لَا تُنْصِرْ) with each ṣīgha\'s name and nothing else, then the muttaride tables, the bāb\'s meanings after them', async () => {
+    const was = await page.evaluate(() => { const w = state.uiLang; state.uiLang = 'tr'; closeSheet(); return w; }), bad = [], N = s => s.normalize('NFC');
+    try {
+      const a = await srf493('نصر', 'IV'); const btn = await page.evaluate(() => [...document.querySelectorAll('#conjFormSeg [data-cf]')].map(b => b.textContent.trim()).join(' '));
+      if (btn !== "Sülâsî İf'âl Tef'îl Müfâale İnfiâl İftiâl İf'ilâl Tefe''ul Tefâul İstif'âl İf'îâl İf'ivvâl İf'îlâl") bad.push('buttons: ' + btn);
+      if (a.names !== "Mâzî|Muzâri|Masdar|İsm-i fâil|İsm-i mef'ûl|Emir|Nehiy" || a.heads !== 'Emsile-i Muhtelife|Emsile-i Muttaride') bad.push('names: ' + a.names + ' / ' + a.heads);
+      if (!(a.order[1] > 0 && a.order[1] < a.order[2] && a.order[2] < a.order[3]) || a.tables < 6 || a.all < 14) bad.push('order: ' + JSON.stringify(a));
+      const want = { 'نصر IV': 'أَنْصَرَ يُنْصِرُ إِنْصَارًا فَهُوَ مُنْصِرٌ وَذَاكَ مُنْصَرٌ أَنْصِرْ لَا تُنْصِرْ', 'نصر II': 'نَصَّرَ يُنَصِّرُ تَنْصِيرًا فَهُوَ مُنَصِّرٌ وَذَاكَ مُنَصَّرٌ نَصِّرْ لَا تُنَصِّرْ', 'نصر VI': 'تَنَاصَرَ يَتَنَاصَرُ تَنَاصُرًا فَهُوَ مُتَنَاصِرٌ وَذَاكَ مُتَنَاصَرٌ تَنَاصَرْ لَا تَتَنَاصَرْ',
+        'قول X': 'اِسْتَقَالَ يَسْتَقِيلُ اِسْتِقَالَةً فَهُوَ مُسْتَقِيلٌ وَذَاكَ مُسْتَقَالٌ اِسْتَقِلْ لَا تَسْتَقِلْ', 'عطو IV': 'أَعْطَى يُعْطِي إِعْطَاءً فَهُوَ مُعْطٍ وَذَاكَ مُعْطًى أَعْطِ لَا تُعْطِ', 'نصر I 1': 'نَصَرَ يَنْصُرُ نَصْرًا فَهُوَ نَاصِرٌ وَذَاكَ مَنْصُورٌ اُنْصُرْ لَا تَنْصُرْ', 'دحرج ': 'دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً فَهُوَ مُدَحْرِجٌ وَذَاكَ مُدَحْرَجٌ دَحْرِجْ لَا تُدَحْرِجْ' };
+      for (const [k, w] of Object.entries(want)) { const [r, f, b] = k.split(' '), x = await srf493(r, f || '', b || ''); if (x.line !== N(w)) bad.push(k + ': ' + x.line); if (x.warn.length) bad.push(k + ' warned: ' + x.warn); }
+    } finally { await page.evaluate(w => { state.uiLang = w; conjState.root = 'كتب'; conjState.form = 'I'; conjState.bab = 1; closeSheet(); }, was); }
+    if (bad.length) throw new Error(bad.join('\n        '));
+  });
+  await check('v493-SRF — no augmented bāb is ever warned about, whatever the shelf knows (every three-letter root of the glossaries by twelve bābs); a three-letter verb set to a bāb neither the shelf nor a dictionary gives it is warned once, above its forms, and its own bāb is named: نَصَرَ يَنْصِرُ، نَصَرَ يَنْصَرُ، نَصِرَ يَنْصَرُ → نَصَرَ يَنْصُرُ', async () => {
+    const was = await page.evaluate(() => { const w = state.uiLang; state.uiLang = 'tr'; closeSheet(); return w; }), bad = [], N = s => s.normalize('NFC');
+    try {
+      for (const b of [2, 3, 4, 5, 6]) { const x = await srf493('نصر', 'I', b); if (x.warn.length !== 1 || !x.warn[0].includes(N('نَصَرَ يَنْصُرُ')) || x.sum || x.tier !== 'open' || !(x.order[0] < x.order[1])) bad.push('bāb ' + b + ': ' + JSON.stringify(x)); }
+      { const x = await srf493('نصر', 'I', 1); if (x.warn.length || x.sum || x.tier !== 'certain') bad.push('own bāb: ' + JSON.stringify(x)); }
+      const r = await page.evaluate(() => { const o = { roots: 0, drawn: 0, warned: [], tier: [], open: 0 }, seen = new Set(); for (const st of STORIES) for (const m of Object.values(st.glossary || {})) { const s = String(m && m.root || '').replace(/\s+/g, ''); if (s.length === 3) seen.add(s); }
+        const out = document.getElementById('conjOut'); for (const s of seen) { conjState.root = s; conjState.mulhaq = ''; conjAutoPick(); const cls = conjClass(); if (cls.err || !cls.rs) continue; o.roots++; for (const f of CONJ_FORMS) { if (f === 'I') continue; conjState.form = f; const w = Sarf493.warn(cls, conjState.known); o.drawn++; if (w) o.warned.push(s + ' ' + f); }
+          if (o.roots % 40 === 0) { conjState.form = CONJ_FORMS[1 + (o.roots / 40) % 12]; renderConjOut(); o.open++; if (out.querySelector('.conj-known.other, .yq-sum')) o.tier.push(s + ' ' + conjState.form); } }
+        /* the verb's own bāb is never called wrong */ let own = 0; for (const s of seen) { conjState.root = s; conjState.form = 'I'; conjAutoPick(); const kn = conjState.known, cls = conjClass(); if (cls.err || !cls.rs || !kn || kn.form !== 'I' || !kn.bab) continue; conjState.form = 'I'; conjState.bab = kn.bab; own++; if (/other/.test(Sarf493.warn(cls, kn))) o.warned.push('own ' + s); } o.own = own; return o; });
+      console.log('      ' + JSON.stringify({ roots: r.roots, drawn: r.drawn, open: r.open, own: r.own })); if (r.roots < 1000 || r.own < 300 || r.warned.length || r.tier.length) bad.push(JSON.stringify(r).slice(0, 600));
+    } finally { await page.evaluate(w => { state.uiLang = w; conjState.root = 'كتب'; conjState.form = 'I'; conjState.bab = 1; conjState.known = null; closeSheet(); }, was); }
+    if (bad.length) throw new Error(bad.join('\n        '));
+  });
+  await check('v493-SRF — on a wide screen the first visit\'s hint stands in the tool\'s column: the tool begins under it, not a screen lower, and the bābs\' names fit their buttons at 320, 390 and 1440 px in both languages', async () => {
+    const vp = page.viewportSize(), was = await page.evaluate(() => state.uiLang), bad = []; try { for (const w of [1440, 390, 320]) for (const l of ['tr', 'en']) { await page.setViewportSize({ width: w, height: 860 });
+      const r = await page.evaluate(async l => { state.uiLang = l; closeSheet(); conjState.lab = 'sarf'; openConjugator(); await new Promise(r => setTimeout(r, 150)); const s = document.getElementById('sheetInner'), b = document.getElementById('labBody'); let h = s.querySelector('.h351'); if (!h) { h = document.createElement('div'); h.className = 'h351'; h.textContent = 'x'; b.before(h); }
+        const o = { gap: b.getBoundingClientRect().top - h.getBoundingClientRect().bottom, wide: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('#conjFormSeg button')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent) }; closeSheet(); return o; }, l);
+      if (r.gap < 0 || r.gap > 80 || r.wide > 0 || r.cut.length) bad.push(w + ' ' + l + ' ' + JSON.stringify(r)); } } finally { await page.setViewportSize(vp); await page.evaluate(l => { state.uiLang = l; }, was); }
+    if (bad.length) throw new Error(bad.join('\n        '));
+  });
+  // <<< v493-SRF
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

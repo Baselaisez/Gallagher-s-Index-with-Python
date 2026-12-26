@@ -1485,7 +1485,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     border-radius: var(--r-md); padding: .45rem .65rem; margin: .5rem 0;
   }
   .conj-known b { font-family: var(--ar-font); font-size: var(--ar-sm); }
-  .conj-known.other { color: var(--ink-soft); background: var(--accent-soft); }
+  .conj-known.other { color: var(--ink); background: color-mix(in srgb, var(--danger) 10%, transparent); border-inline-start: 3px solid var(--danger); }
   /* the Aded Lab: the composed number-name large, the counted phrase beneath */
   .adad-big {
     font-family: var(--ar-font); font-size: 1.7rem; text-align: center;
@@ -3780,7 +3780,13 @@ table.conj th[lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); letter-spa
 .pg-bars > span { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; } .pg-bars i { align-self: end; min-height: 3px; } .pg-bars b { font-size: var(--t-xs); }
 .pg-week > span { grid-template-rows: 30px auto; align-content: start; }
 .pg-week > .hit { margin: 0; padding: 0; border: 0; background: none; content-visibility: visible; }
-#conjFormSeg, #conjBabSeg, #conjRubaiSeg { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tap), 1fr)); }
+#conjFormSeg, #conjBabSeg, #conjRubaiSeg { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+.srf493-h { margin: var(--s4) 0 var(--s2); font: 700 var(--t-lg)/var(--lh-tight) var(--ui-font); }
+.srf493 { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.srf493 > li { display: grid; justify-items: center; align-content: space-between; gap: var(--s1); padding: var(--s3) var(--s2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); text-align: center; }
+.srf493 b { font: 400 var(--ar-md)/1.7 var(--ar-font); } .srf493 small { direction: ltr; font: 600 var(--t-sm)/var(--lh-tight) var(--ui-font); color: var(--ink-soft); }
+.srf493-all { margin: var(--s2) 0 var(--s4); } .srf493-all > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font: 600 var(--t-md) var(--ui-font); color: var(--accent); }
+.yq-sum > small { display: block; margin-top: var(--s2); }
 #conjBabSeg, #conjRubaiSeg { direction: rtl; grid-template-columns: repeat(3, 1fr); }
 #conjMulhaqSeg { display: flex; flex-wrap: nowrap; direction: rtl; max-width: 100%; overflow-x: auto; scrollbar-width: none; } #conjMulhaqSeg::-webkit-scrollbar { display: none; }
 :is(#conjFormSeg, #conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button { min-height: var(--tap); padding: 0 var(--s2); white-space: nowrap; font-size: var(--t-md); } #conjMulhaqSeg > button { flex: none; padding: 0 var(--s3); }
@@ -4554,7 +4560,8 @@ const L = {
         conjMasdarSamai:"The Form I masdar is sama'i — learned from the lexicon, never derived by rule.",
         conjNote:"Derived live by the i'lal rules from the uploaded texts. The engine is audited against every stored, reviewed paradigm in the corpus — one mismatched cell fails the build.",
         conjKnown:"attested in Qissa's texts:",
-        conjKnownOther:"You are exploring another bab — the texts recite this root as",
+        conjKnownOther:"This is not the verb's own bāb. Its bāb is:",
+        srf493All:"The whole muhtelife table", srf493Mul:"The attached bābs (mulḥaq)", srf493Also:"The dictionaries give this bāb too. In Qissa's texts:", srf493Mazid:"The forms of an augmented bāb follow the rule; the dictionary says in which bābs a root is used.",
         hamzaTab:"Hamza", hamzaIntro:"On which seat is the hamza written? Marāḥ al-Arwāḥ gives five rules; each stands here beside its own sentence, with the count of the shelf's hamzas it explains. Type a vowelled word to have every hamza in it read.",
         hamzaSee:"see it in the text", hamzaCount:"on the shelf: {ok} of {n} hamzas in this place are written as the rule says", hamzaAudit:"Every vowelled hamza on the shelf: {total}. Written as the matn's rule says: {matn}. Written by the later convention (the stronger of the two vowels, and its special seats): {later}. Explained by neither: {other}. Too few vowels to judge: {unknown}. The later convention writes, for example:",
         hamzaReadTitle:"Read the hamzas of a word", hamzaPh:"سَأَلَ · مُؤْمِنٌ · قَرَأَ · شَيْءٌ", hamzaNone:"No hamza in this word.", hamzaUnvowelled:"too few vowels written to judge", hamzaOwn:"its vowel", hamzaPrev:"before it", hamzaRule:"rule", hamzaGives:"the rule gives:", hamzaWritten:"it is written:",
@@ -4991,7 +4998,8 @@ const L = {
         conjMasdarSamai:"Sülâsî mücerredin masdarı semâîdir — lugatten öğrenilir, kaideyle türetilmez.",
         conjNote:"Yüklediğiniz metinlerdeki i'lâl kaideleriyle canlı türetilir. Motor, külliyattaki gözden geçirilmiş her paradigmaya karşı denetlenir — tek bir hücre uyuşmazsa derleme düşer.",
         conjKnown:"Qissa metinlerinde geçtiği şekli:",
-        conjKnownOther:"Başka bir babı deniyorsunuz — metinlerde bu kök şöyle geçer:",
+        conjKnownOther:"Bu, fiilin aslî bâbı değil. Aslî bâbı:",
+        srf493All:"Muhtelifenin tamamı", srf493Mul:"Mülhak bâblar", srf493Also:"Sözlükler bu bâbı da verir. Qissa metinlerinde:", srf493Mazid:"Mezîd bâbların sîgaları kıyâsîdir; bir kökün hangi bâblarda kullanıldığını lugat söyler.",
         hamzaTab:"Hemze", hamzaIntro:"Hemze hangi kürsü üzerinde yazılır? Merâhu'l-Ervâh beş kaide verir; her biri burada kendi cümlesiyle ve rafta açıkladığı hemzelerin sayısıyla durur. Harekeli bir kelime yazın; içindeki her hemze okunsun.",
         hamzaSee:"metinde gör", hamzaCount:"rafta: bu yerdeki {n} hemzeden {ok} tanesi kaidenin dediği gibi yazılmıştır", hamzaAudit:"Raftaki harekeli hemzelerin tamamı: {total}. Metnin kaidesine göre yazılan: {matn}. Sonraki imlâya (iki harekeden kuvvetlisine ve onun özel yerlerine) göre yazılan: {later}. İkisinin de açıklamadığı: {other}. Hüküm için harekesi yetersiz olan: {unknown}. Sonraki imlâ meselâ şöyle yazar:",
         hamzaReadTitle:"Bir kelimenin hemzelerini oku", hamzaPh:"سَأَلَ · مُؤْمِنٌ · قَرَأَ · شَيْءٌ", hamzaNone:"Bu kelimede hemze yok.", hamzaUnvowelled:"hüküm için yeterli hareke yazılmamış", hamzaOwn:"harekesi", hamzaPrev:"mâkabli", hamzaRule:"kaide", hamzaGives:"kaidenin verdiği:", hamzaWritten:"yazılışı:",
@@ -21343,7 +21351,10 @@ let conjState = { idafaA: "كِتَابٌ", idafaB: "الْوَلَدُ", idafaC
                   alama: "مَعَانِي", alamaDef: false, alamaMudaf: false, alamaMamnu: null,
                   kernel: "يَا عَبْدَ اللهِ",
                   model: "كَتَبَ الْوَلَدُ الدَّرْسَ فِي الْبَيْتِ" };
-const CONJ_FORMS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"];
+/* (v493-SRF) the hoca's order of this room: the bābs go by their names, in the order of the Binâ */
+const CONJ_FORMS = ["I", "IV", "II", "III", "VII", "VIII", "IX", "V", "VI", "X", "XII", "XIII", "XI"];
+const CONJ_NAME493 = { I: ["Sülâsî", "Thulāthī"], IV: ["İf'âl", "Ifʿāl"], II: ["Tef'îl", "Tafʿīl"], III: ["Müfâale", "Mufāʿala"], VII: ["İnfiâl", "Infiʿāl"], VIII: ["İftiâl", "Iftiʿāl"], IX: ["İf'ilâl", "Ifʿilāl"],
+  V: ["Tefe''ul", "Tafaʿʿul"], VI: ["Tefâul", "Tafāʿul"], X: ["İstif'âl", "Istifʿāl"], XII: ["İf'îâl", "Ifʿīʿāl"], XIII: ["İf'ivvâl", "Ifʿiwwāl"], XI: ["İf'îlâl", "Ifʿīlāl"] };
 const CONJ_LATE = ["IX", "XI", "XII", "XIII"];   // (wave 38) the four augmented triliteral doors derived by mazidDerive
 const CONJ_MULHAQ = ["R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17"];   // the attached doors: a three-letter root + the recipe
 function conjClass(){
@@ -21378,7 +21389,7 @@ function conjKnownStep(budget){   /* (wave 152) one slice of the attested-verb m
       if (!at) return;
       const key = conjKey(cls);
       if (B.map[key] && (B.map[key].form === "I" || at.form !== "I")) return;
-      B.map[key] = { ...at, mazi: sjN((m.mazi || [])[0] || ""),
+      B.map[key] = { ...at, mazi: sjN((m.mazi || [])[0] || ""), mudari: sjN((m.mudari || [])[0] || ""), masdar: sjN(m.masdar || ""),
                      gloss: e && e.gloss ? e.gloss : null };
     });
   }
@@ -21419,7 +21430,7 @@ function syncConjSeg(){
   const fSeg = document.getElementById("conjFormSeg");
   if (fSeg) fSeg.hidden = quad;
   const mSeg = document.getElementById("conjMulhaqSeg");
-  if (mSeg) { mSeg.hidden = quad; mSeg.querySelectorAll("[data-cm]").forEach(x => x.classList.toggle("on", (x.dataset.cm || "") === (conjState.mulhaq || ""))); }
+  if (mSeg) { mSeg.hidden = quad; if (mSeg.parentNode.id === "conjMulhaq493") { mSeg.parentNode.hidden = quad; if (conjState.mulhaq) mSeg.parentNode.open = true; } mSeg.querySelectorAll("[data-cm]").forEach(x => x.classList.toggle("on", (x.dataset.cm || "") === (conjState.mulhaq || ""))); }
   document.querySelectorAll("#conjFormSeg [data-cf]").forEach(x => {
     x.classList.toggle("on", x.dataset.cf === conjState.form);
     x.classList.toggle("attested", !!kn && x.dataset.cf === kn.form);
@@ -21432,6 +21443,37 @@ function syncConjSeg(){
     x.classList.toggle("attested", !!kn && kn.bab === +x.dataset.cb);
   });
 }
+/* ==== v493-SRF BEGIN · the Sarf room in the hoca's order (26 Dec 2026): first the Emsile-i Muhtelife, only the forms he recites (أَنْصَرَ يُنْصِرُ إِنْصَارًا
+   فَهُوَ مُنْصِرٌ وَذَاكَ مُنْصَرٌ أَنْصِرْ لَا تُنْصِرْ), each with the name of its ṣīgha; the whole table a tap away; below it the Emsile-i Muttaride as before.
+   The rows are those of muhtelife(): nothing is derived a second time. A word that is recited with its tanwīn is written with it here. */
+class Sarf493 {
+  static MAIN = [["Fiil-i mâzî", "Mâzî", "Past"], ["Fiil-i muzâri", "Muzâri", "Present"], ["Masdar (gayr-i mîmî)", "Masdar", "Maṣdar"], ["İsm-i fâil", "İsm-i fâil", "Active participle"],
+    ["İsm-i mef'ûl", "İsm-i mef'ûl", "Passive participle"], ["Emr-i hâzır", "Emir", "Command"], ["Nehy-i hâzır", "Nehiy", "Prohibition"]];
+  /* the ending a noun is recited with: the participles in rafʿ (مُنْصِرٌ), the maṣdar in naṣb (إِنْصَارًا، تَسْمِيَةً، إِعْطَاءً); what ends in a tanwīn (مُعْطٍ، مُعْطًى) stays */
+  static nun(w, raf){ const s = sjN(String(w || "")); if (!s || /[ًٌٍ]/.test(s.slice(-3)) || /[ىا]$/.test(s)) return s; return sjN(s.replace(/[َُِْ]$/, "") + (raf ? "ٌ" : /(?:ة|اء)$/.test(s) ? "ً" : "ًا")); }
+  static rows(r, masdar){
+    const md = r.masdar || (/^[ء-ْ]+$/.test(masdar || "") ? masdar : null); let L = null;
+    try { L = muhtelife({ ...r, masdar: md ? this.nun(md) : null, fail: r.fail ? this.nun(r.fail, true) : null, maful: r.maful ? this.nun(r.maful, true) : null }); } catch (e) {}
+    return (L || []).filter(x => !x.ext && (x.tr !== "Masdar (gayr-i mîmî)" || md) && (x.tr !== "İsm-i fâil" || r.fail));
+  }
+  static head(i){ const tr = state.uiLang === "tr"; return `<h3 class="srf493-h">${[["Emsile-i Muhtelife", "The different forms (muhtelife)"], ["Emsile-i Muttaride", "Person by person (muttaride)"]][i][tr ? 0 : 1]}</h3>`; }
+  static html(r, masdar){
+    const tr = state.uiLang === "tr", L = this.rows(r, masdar); if (!L.length) return "";
+    const li = this.MAIN.map(([k, a, b]) => { const x = L.find(y => y.tr === k); return x ? `<li><b lang="ar">${x.ar}</b><small>${tr ? a : b}</small></li>` : ""; }).join("");
+    return `${this.head(0)}<ul class="srf493" dir="rtl">${li}</ul><details class="srf493-all"><summary>${ui().srf493All}</summary><div class="conj-wrap"><table class="conj muhtelife">${
+      L.map(x => `<tr><th class="person">${tr ? x.tr : x.en}</th><td lang="ar">${x.ar}</td></tr>`).join("")}</table></div></details>`;
+  }
+  /* the bābs of the three-letter verb that somebody gives: the shelf first, then the dictionaries */
+  static babs(cls, kn){ const s = []; if (kn && kn.form === "I" && kn.bab) s.push(kn.bab); try { for (const x of Mujam490.of(cls.rs)) if (!s.includes(x.bab)) s.push(x.bab); } catch (e) {} return s; }
+  static warn(cls, kn){
+    if (conjState.form !== "I" || !cls.rs) return ""; const B = this.babs(cls, kn); if (!B.length) return "";
+    if (B.includes(conjState.bab)) return kn && kn.form === "I" && kn.bab ? `<p class="conj-known">${ui().srf493Also} <b lang="ar" dir="rtl">${kn.mazi} ${kn.mudari || ""}</b></p>` : "";
+    const pair = b => { if (kn && kn.bab === b && kn.mazi && kn.mudari) return kn.mazi + " " + kn.mudari; try { const d = sarfDerive(cls, "I", b); return d && d.ok ? d.mazi[0] + " " + d.mudari[0] : ""; } catch (e) { return ""; } };
+    const own = B.map(pair).filter(Boolean).slice(0, 2); if (!own.length) return "";
+    return `<p class="conj-known other" role="status">${ui().conjKnownOther} ${own.map(x => `<b lang="ar" dir="rtl">${x}</b>`).join(" · ")}</p>`;
+  }
+}
+/* ==== v493-SRF END ==== */
 function renderConjOut(){
   const out = document.getElementById("conjOut");
   if (!out) return;
@@ -21451,11 +21493,7 @@ function renderConjOut(){
       <p class="conj-known">${arSpan("رُبَاعِيٌّ")} — ${r.babLabel[lang] || r.babLabel.en}${r.n ? ` · ${r.n}/35` : ""}${r.bina ? ` — ${escapeAttr(r.bina[lang] || r.bina.en)}` : ""}</p>
       ${r.mulhaq ? `<p class="sarf-note" lang="ar">${r.mulhaq}</p>` : ""}
       ${conjState.mulhaq ? `<p class="sarf-note">${ui().conjMulhaqNote}${r.alama ? " — " + escapeAttr(r.alama[lang] || r.alama.en) : ""}</p>` : ""}
-      <div class="facts">
-        ${chip("اسم الفاعل: " + arSpan(r.fail))}
-        ${chip("اسم المفعول: " + arSpan(r.maful))}
-        ${chip("المصدر: " + arSpan(r.masdar))}${r.masdar2 ? chip("و " + arSpan(r.masdar2)) : ""}
-      </div>
+      ${Sarf493.html(r)}${r.masdar2 ? `<div class="facts">${chip("المصدر: " + arSpan(r.masdar) + " و " + arSpan(r.masdar2))}</div>` : ""}${Sarf493.head(1)}
       <h4 class="conj-h" lang="ar">الْمَاضِي</h4>${conjTable(r.mazi, PERSON_ROWS, "")}
       <h4 class="conj-h" lang="ar">الْمُضَارِعُ</h4>${conjTable(r.mudari, PERSON_ROWS, "")}
       <h4 class="conj-h" lang="ar">الْأَمْرُ</h4>${conjTable(r.amr, AMR_ROWS, "")}
@@ -21467,26 +21505,14 @@ function renderConjOut(){
       <p class="sarf-note">${ui().rubaiNote}</p>`;
     return;
   }
-  // The attested-verb hint: green when the controls sit on the corpus's own
-  // form and bab, a gentle nudge when the learner wanders to another bab.
-  const kn = conjState.known;
-  let hint = "";
-  if (kn && kn.mazi) {
-    const onIt = conjState.form === kn.form && (kn.form !== "I" || !kn.bab || conjState.bab === kn.bab);
-    const gl = kn.gloss ? " — " + T(kn.gloss) : "";
-    hint = onIt
-      ? `<p class="conj-known">✓ ${ui().conjKnown} <b lang="ar" dir="rtl">${kn.mazi}</b>${gl}</p>`
-      : `<p class="conj-known other">${ui().conjKnownOther} <b lang="ar" dir="rtl">${kn.mazi}</b></p>`;
-  }
-  if (!(kn && kn.mazi) && conjState.form === "I" && typeof BabModel !== "undefined" && cls.rs) { try { hint += BabModel.badge(cls.rs); } catch (e) {} }
+  /* (v493-SRF) the hoca: «do not warn if we conjugate in mazîd bābs … nasara as nasara yansiru … we have to warn only in there». A green line where the
+     controls stand on the shelf's own verb; a warning only for a three-letter verb set to a bāb that neither the shelf nor a dictionary gives it. */
+  const kn = conjState.known, own = kn && kn.mazi && conjState.form === kn.form && (kn.form !== "I" || !kn.bab || conjState.bab === kn.bab);
+  let hint = own ? `<p class="conj-known">✓ ${ui().conjKnown} <b lang="ar" dir="rtl">${kn.mazi}</b>${kn.gloss ? " — " + T(kn.gloss) : ""}</p>` : Sarf493.warn(cls, kn);
+  if (!(kn && kn.mazi && kn.form === "I") && conjState.form === "I" && typeof BabModel !== "undefined" && cls.rs) { try { hint += BabModel.badge(cls.rs); } catch (e) {} }
   const labChain = conjState.form === "I" && !cls.x
     ? ilalSteps(cls, conjState.bab, r.mazi[0], r.mudari[0]) : null;
-  let h = `<p class="bab-line">${r.wazn}</p>${hint}${labChain ? ilalHtml(labChain) : ""}${conjState.form !== "I" && cls.rs ? babMeaningsHtml(conjState.form, cls.rs, r.mazi[0]) : ""}<div class="facts">
-    ${r.fail ? chip("اسم الفاعل: " + arSpan(r.fail)) : ""}
-    ${r.maful ? chip("اسم المفعول: " + arSpan(r.maful)) : ""}
-    ${r.masdar ? chip("المصدر: " + arSpan(r.masdar)) : ""}
-  </div>
-  ${conjState.form === "I" ? `<p class="sarf-note">${ui().conjMasdarSamai}</p>` : ""}
+  let h = `<p class="bab-line">${r.wazn}</p>${/other/.test(hint) ? hint : ""}${Sarf493.html(r, own && kn.masdar)}${/other/.test(hint) ? "" : hint}${Sarf493.head(1)}
   <h4 class="conj-h" lang="ar">الْمَاضِي</h4>${conjTable(r.mazi, PERSON_ROWS, "")}
   <h4 class="conj-h" lang="ar">الْمُضَارِعُ</h4>${conjTable(r.mudari, PERSON_ROWS, "")}
   <h4 class="conj-h" lang="ar">الْأَمْرُ</h4>${conjTable(r.amr, AMR_ROWS, "")}
@@ -21499,6 +21525,8 @@ function renderConjOut(){
   ${(r.amrAlt && r.amrAlt.length) || r.amrWasl || r.amrWaqf || r.maziAlt || r.mudariAlt || r.sifa || (r.amrIdghamAlt && r.amrIdghamAlt.length) ? `<div class="facts">${(r.maziAlt || []).concat(r.mudariAlt || []).map(x => chip(arSpan(x))).join("")}${(r.amrAlt || []).concat(r.amrIdghamAlt || []).map(x => chip("الْأَمْرُ: " + arSpan(x))).join("")}${r.amrWasl ? chip("وَ" + arSpan(r.amrWasl)) : ""}${r.amrWaqf ? chip("الْوَقْفُ: " + arSpan(r.amrWaqf)) : ""}${r.sifa ? chip("الصِّفَةُ: " + arSpan(r.sifa)) : ""}</div>` : ""}
   ${r.note ? `<p class="sarf-note">${r.note}</p>` : ""}
   ${r.heard ? `<p class="sarf-note">${escapeAttr(r.heard)}</p>` : ""}
+  ${labChain ? ilalHtml(labChain) : ""}${conjState.form !== "I" && cls.rs ? babMeaningsHtml(conjState.form, cls.rs, r.mazi[0]) : ""}
+  <p class="sarf-note">${conjState.form === "I" ? ui().conjMasdarSamai : ui().srf493Mazid}</p>
   <p class="sarf-note">${ui().conjNote}</p>`;
   out.innerHTML = h;
 }
@@ -22928,13 +22956,13 @@ function renderLabBody0(){
       <input id="conjRoot" lang="ar" dir="rtl" autocomplete="off" spellcheck="false"
              placeholder="${ui().conjPh}" value="${conjState.root}">
       <div class="seg conj-seg" id="conjFormSeg">${CONJ_FORMS.map(fm =>
-        `<button data-cf="${fm}" class="${conjState.form === fm ? "on" : ""}">${fm}</button>`).join("")}</div>
+        `<button data-cf="${fm}" class="${conjState.form === fm ? "on" : ""}">${escapeAttr(CONJ_NAME493[fm][state.uiLang === "tr" ? 0 : 1])}</button>`).join("")}</div>
       <div class="seg conj-seg" id="conjBabSeg" ${conjState.form === "I" ? "" : "hidden"}>${[1,2,3,4,5,6].map(b =>
         `<button data-cb="${b}" class="${conjState.bab === b ? "on" : ""}" lang="ar">${SJ_BAB1[b].model.split(" ")[0]}</button>`).join("")}</div>
       <div class="seg conj-seg" id="conjRubaiSeg" hidden>${Object.values(RUBAI_BABS).map(b =>
         `<button data-cr="${b.key}" class="${conjState.rubai === b.key ? "on" : ""}" lang="ar">${b.model.split(" ")[0]}</button>`).join("")}</div>
-      <div class="seg conj-seg" id="conjMulhaqSeg"><button data-cm="" class="${!conjState.mulhaq ? "on" : ""}">${ui().conjMulhaqOff}</button>${CONJ_MULHAQ.map(k =>
-        `<button data-cm="${k}" class="${conjState.mulhaq === k ? "on" : ""}" lang="ar" title="${escapeAttr(RUBAI17[k].ar)}">${Bab35Engine.model(k).split(" ")[0]}</button>`).join("")}</div>
+      <details class="srf493-all" id="conjMulhaq493" ${conjState.mulhaq ? "open" : ""}><summary>${ui().srf493Mul}</summary><div class="seg conj-seg" id="conjMulhaqSeg"><button data-cm="" class="${!conjState.mulhaq ? "on" : ""}">${ui().conjMulhaqOff}</button>${CONJ_MULHAQ.map(k =>
+        `<button data-cm="${k}" class="${conjState.mulhaq === k ? "on" : ""}" lang="ar" title="${escapeAttr(RUBAI17[k].ar)}">${Bab35Engine.model(k).split(" ")[0]}</button>`).join("")}</div></details>
     </div>
     <div id="conjOut"></div>`;
   const root = document.getElementById("conjRoot");
@@ -59771,10 +59799,10 @@ button.dabt-w.yq-likely, button.dabt-w.yq-open { text-decoration-line: underline
   /* ── the conjugation lab (renderConjOut): a typed root is conjugated by the generator — the forms are the rule's; what is NOT certain is the bāb of a three-letter verb that is not on the shelf (its middle vowels are samāʿī) */
   conj(){ const out = document.getElementById("conjOut"); if (!out || out.querySelector(".yq-sum") || !out.querySelector(".bab-line")) return; const lang = this.lang(), X = this.TXT[lang]; let t = "certain", note = "";
     const kn = conjState.known, rub = String(conjState.root || "").replace(/[^ء-ي]/g, "").length === 4 || !!conjState.mulhaq;
-    if (!rub) { if (kn && kn.mazi) { if (out.querySelector(".conj-known.other")) { t = "open"; note = X.babOther; } } else if (conjState.form === "I") { t = "open"; note = X.babSamai; } else { t = "likely"; note = X.formQiyasi; } }
+    if (!rub && conjState.form === "I") { if (out.querySelector(".conj-known.other")) { out.setAttribute("data-tier", "open"); return; } if (!(kn && kn.mazi && kn.form === "I")) { t = "open"; note = X.babSamai; } }   /* (v493-SRF) an augmented bāb is built by rule: no mark; a wrong bāb of three letters says so in its own line, once */
     try { const c = conjClass(); if (c && (c.tier === "certain" || c.tier === "likely" || c.tier === "open")) t = c.tier; } catch (e) {}
     out.setAttribute("data-tier", t); if (t === "certain") return; this.css(); const bl = out.querySelector(".bab-line"); if (bl) bl.className += this.cls(t);
-    out.insertAdjacentHTML("afterbegin", `<p class="yq-sum" data-yq-sum="0,${t === "likely" ? 1 : 0},${t === "open" ? 1 : 0}"><span class="yq-k${this.cls(t)}">${escapeAttr(X.bab + ": " + X[t])}</span><br><small>${escapeAttr(note)}</small></p>`); },
+    out.insertAdjacentHTML("afterbegin", `<p class="yq-sum" data-yq-sum="0,${t === "likely" ? 1 : 0},${t === "open" ? 1 : 0}"><span class="yq-k${this.cls(t)}">${escapeAttr(X.bab + ": " + X[t])}</span><small>${escapeAttr(note)}</small></p>`); },
 };
 { const D369 = renderDabtOut; renderDabtOut = function () { D369.apply(this, arguments); try { Yaqin369.dabt(); } catch (e) {} }; }
 { const J369 = jadhrOne; jadhrOne = function (w) { let h = J369(w); try { h = Yaqin369.root(w, h); } catch (e) {} return h; }; }
@@ -59931,10 +59959,11 @@ const Door369 = {
   pick(st, prev){ const C = COVERS369; let e = C.st[st.id]; if (!e) { let s = ""; try { s = sourceOf(st) || ""; } catch (x) {} e = C.src[s] || C.src["*"] || ""; }
     if (!e) return ""; const [a, b] = this.two(e); return a === prev && b ? b : a; },
   course(id){ return this.two(COVERS369.co[id] || "")[0]; },
+  src(m){ const p = COVERS369.pic[m] || ""; return p[0] === "<" ? "data:image/svg+xml," + p : p; },   /* (v493) the page carries an SVG without the letters every one of them begins with */
   // the picture's class; its rule joins the page's CSS on the first call for that picture
   cls(m){ if (!m || !COVERS369.pic[m]) return ""; if (!this.used.has(m)) { this.used.add(m);
       try { if (!this.sheet) { const s = document.createElement("style"); s.id = "cv369"; document.head.appendChild(s); this.sheet = s.sheet; }
-        this.sheet.insertRule(`.cv369.m-${m}{background-image:url("${COVERS369.pic[m]}")}`, this.sheet.cssRules.length); } catch (e) { return ""; } }
+        this.sheet.insertRule(`.cv369.m-${m}{background-image:url("${this.src(m)}")}`, this.sheet.cssRules.length); } catch (e) { return ""; } }
     return " cv369 m-" + m; },
   cover(st, m, inner){ const c = this.cls(m); return c ? `<div class="cover${c}">${inner || ""}</div>` : `<div class="cover" style="background-image:url('${coverArt(st)}')">${inner || ""}</div>`; },
   // one name for a screen reader: the title, the level, the length, where the reader stands in it, what kind of access
@@ -59989,7 +60018,7 @@ Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
 // on screen matches it, and a picture is decoded only when a card wearing it is painted. `used` still records what was asked for.
 Door369.cls = function (m) { const C = COVERS369; if (!m || !C.pic[m]) return ""; this.used.add(m);
   if (!this.sheet) { try { const s = document.createElement("style"); s.id = "cv369";
-      s.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${C.pic[k]}")}`).join("\n"); document.head.appendChild(s); this.sheet = s.sheet; } catch (e) { return ""; } }
+      s.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${Door369.src(k)}")}`).join("\n"); document.head.appendChild(s); this.sheet = s.sheet; } catch (e) { return ""; } }
   Bmp369.kick(); return " cv369 m-" + m; };
 // A picture painted as SVG is laid out and drawn on the main thread each time a new one scrolls into view (measured: the page's top →
 // bottom scroll's long tasks 157 → 326–570 ms with 117 pictures against 15, A/B). So, in idle time after the door and the bodies, each
@@ -60005,18 +60034,18 @@ const Bmp369 = { q: null, url: {}, busy: false, done: false, px: 0, n: 0, swaps:
     if (window.__QISSA_QUIET_OFF === true) { this.busy = false; return; }
     if (this.away()) { this.later(600); return; }   /* (v369 fix) the pictures serve the door: while a sheet stands over it or a story / lab is open, no bitmap is drawn and the sheet is not rewritten (measured: a swap — a whole-door restyle — landed inside the Alfiyya course's open) */
     if (!window.__qissaBootedAt || !BODY341.ready() || (typeof Quiet !== "undefined" && performance.now() - Quiet.last < 400)) { this.later(500); return; }
-    if (!this.q) { const C = COVERS369, first = [...Door369.used]; this.q = first.concat(Object.keys(C.pic).filter(k => !Door369.used.has(k) && /^data:image\/svg/.test(C.pic[k])));
+    if (!this.q) { const C = COVERS369, first = [...Door369.used]; this.q = first.concat(Object.keys(C.pic).filter(k => !Door369.used.has(k) && C.pic[k][0] === "<"));
       const c = document.querySelector("#story .cv369"); this.px = Math.ceil(Math.max(88, c ? c.getBoundingClientRect().width : 116) * Math.min(3, Math.max(1, window.devicePixelRatio || 1))); }
     let open = 0; const N = this.px, fin = () => { if (--open) return; if (this.n >= 24 && this.swaps === 0 || this.n >= 60 && this.swaps === 1) this.swap(false); this.later(0); };
     do { const k = this.q.shift(); if (!k) break; open++; const img = new Image();
       img.onload = () => { try { const cv = document.createElement("canvas"); cv.width = cv.height = N; cv.getContext("2d").drawImage(img, 0, 0, N, N);
           cv.toBlob(b => { if (b) { this.url[k] = URL.createObjectURL(b); this.n++; } fin(); }, "image/png"); } catch (e) { fin(); } };
-      img.onerror = fin; img.src = COVERS369.pic[k]; } while (open < 4 && d && d.timeRemaining && d.timeRemaining() > 12);
+      img.onerror = fin; img.src = Door369.src(k); } while (open < 4 && d && d.timeRemaining && d.timeRemaining() > 12);
     if (!open) this.swap(true); } catch (e) { this.busy = false; } },
   away(){ try { return (typeof sheet !== "undefined" && !!sheet && sheet.classList.contains("show")) || !document.body.classList.contains("lib-mode"); } catch (e) { return false; } },
   swap(end){ if (this.away()) { clearTimeout(this._sw); const e0 = !!end || !!this._swEnd; this._swEnd = e0; this._sw = setTimeout(() => { this._swEnd = false; this.swap(e0); }, 600); return; }
     if (end) { this.done = true; this.busy = false; } try { const C = COVERS369, el = Door369.sheet && Door369.sheet.ownerNode; if (!el) return; this.swaps++;
-    el.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${this.url[k] || C.pic[k]}")}`).join("\n"); Door369.sheet = el.sheet; if (end) window.__bmp369 = performance.now(); } catch (e) {} },
+    el.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${this.url[k] || Door369.src(k)}")}`).join("\n"); Door369.sheet = el.sheet; if (end) window.__bmp369 = performance.now(); } catch (e) {} },
 };
 // ── v369-P END
 /* ==== v370-Sh BEGIN · the engines learn the grammar book's own sentences (CLAUDE.md «v370-Sh»). Shudhūr chapters 20–69 (the matn whole) put
@@ -64283,6 +64312,7 @@ const Css491 = (() => { if (document.getElementById("css491")) return true; cons
 @media (min-width: 861px) { .page491 .tabs.labrail { max-width: none; } }
 @media (min-width: 1100px) {
   .page491 > .sheet-inner:has(> .labrail):not(:has(.lab-home)) { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0 var(--s6); align-items: start; }
+  .page491 > .sheet-inner:has(> .labrail ~ * ~ #labBody):not(:has(.lab-home)) { grid-template-rows: auto 1fr; } .page491 > .sheet-inner:has(> .labrail ~ * ~ #labBody):not(:has(.lab-home)) > .labrail { grid-row: 1 / span 2; } .page491 > .sheet-inner:has(> .labrail ~ * ~ #labBody):not(:has(.lab-home)) > :not(.labrail) { grid-column: 2; }   /* (v493-SRF) the first visit's hint stands above the tool, in the tool's column: it used to take the rail's row and push the whole tool a screen down */
   .page491 .tabs.labrail { flex-direction: column; align-items: stretch; gap: 0; position: sticky; top: calc(68px + var(--s4)); max-height: calc(100dvh - 68px - var(--s6)); overflow: hidden auto; scrollbar-width: thin; padding-inline-end: var(--s2); border-inline-end: 1px solid var(--line); scroll-snap-type: none; }
   .page491 .tabs.labrail .ask491 { margin: 0; order: 0; } .page491 .tabs.labrail :is([data-lab="home"], .ask491) { position: sticky; top: 0; z-index: 1; background: var(--ground); box-shadow: 0 -10px 0 var(--ground); } .page491 .tabs.labrail .ask491 { top: 44px; background: var(--sf2); box-shadow: 0 0 0 6px var(--ground); border-radius: var(--r-md); }   /* back and search stay when the list is far down */
   .page491 .tabs.labrail [data-lab]:not([data-lab="home"]) { display: flex; justify-content: space-between; border-radius: var(--r-sm); font-weight: 500; white-space: normal; text-align: start; flex-direction: row-reverse; } .page491 .tabs.labrail [data-lab]:not([data-lab="home"]) .ar { font-size: 1.25rem; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none; }
