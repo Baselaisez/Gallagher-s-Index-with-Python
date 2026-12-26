@@ -4,6 +4,7 @@
     python3 tools/hoca492.py sheet ID [ID …] --out DIR     a printable sheet for each story: every sentence, every word with its iʿrāb, a box to tick, room to write
     python3 tools/hoca492.py enter ID --hash H --name NAME --date YYYY-MM-DD [--hide-name]     his answer, from the signed sheet (H stands on it)
     python3 tools/hoca492.py check          every entry: does it still hold?
+    python3 tools/hoca492.py neden          (v494-KAV) the chains of «Neden» he has judged one by one (content/hoca494_neden.json): is each entry in order?
 
 An entry says «read», never an ijāza. It holds the fingerprint of the chapters, the glossary, the verb tables and the title; `sealed()` gives an entry only while the
 fingerprint is still the same, so one letter changed takes the seal away until the hoca has read again. The build asks `sealed()`.
@@ -81,6 +82,48 @@ def sealed(sid, pkg):
     return next((e for e in reversed(mine) if e["hash"] == fp), None)
 
 
+NEDEN = ROOT / "content" / "hoca494_neden.json"
+
+
+def fp494(lines):
+    """The page's own short fingerprint of a chain (Kav494.hash): two 32-bit sums over the UTF-16 units of the Turkish sentences."""
+    a, b, raw = 2166136261, 5381, "\n".join(lines).encode("utf-16-le")
+    for i in range(0, len(raw), 2):
+        c = raw[i] | raw[i + 1] << 8; a = ((a ^ c) * 16777619) & 0xFFFFFFFF; b = (b * 33 + c) & 0xFFFFFFFF
+    return f"{a:08x}{b:08x}"
+
+
+def neden_bad(e):
+    """What is wrong with one judged chain; «» when it is in order. Whether the page still shows that text is asked in the page itself (smoke, v494-KAV)."""
+    try: day = datetime.date.fromisoformat(e.get("date", ""))
+    except ValueError: return "the date is not a date"
+    if day > datetime.date.today(): return "the date has not come yet"
+    if e.get("verdict") not in ("dogru", "yanlis", "iki-vecih"): return "no verdict"
+    if not str(e.get("words", "")).strip(): return "his words are missing"
+    if hashlib.sha256("\n".join(e.get("read", [])).encode()).hexdigest() != e.get("sha256"): return "the text he read was changed after the entry was made"
+    if "now" in e and len([x for x in e["now"] if x not in e["read"]]) != 1: return "«now» must hold exactly one sentence he has not read"
+    toks = token_at(e); return "" if toks and toks["surface"]["full"] == e["word"] else "that word does not stand there"
+
+
+def token_at(e):
+    f = folder(e["story"]) / "chapters" / f"{e['chapter']}.json"
+    s = next((x for x in json.loads(f.read_text(encoding="utf-8"))["sentences"] if x["id"] == e["sentence"]), None) if f.is_file() else None
+    return s["tokens"][e["token"]] if s and e["token"] < len(s["tokens"]) else None
+
+
+def neden_page():
+    """The little the page needs: per judged chain the fingerprint of what he read (and of what was added since, with that sentence's number), and the second wajhs."""
+    d = json.loads(NEDEN.read_text(encoding="utf-8")); key = lambda e: "|".join(str(e[k]) for k in ("story", "chapter", "sentence", "token")); read, wajh = {}, {}
+    for e in d["entries"]:
+        why = neden_bad(e)
+        if why: raise ValueError(f"content/hoca494_neden.json, {key(e)}: {why}")
+        if e["verdict"] != "yanlis": read[key(e)] = {"h": fp494(e["read"]), **({"now": fp494(e["now"]), "n": next(i for i, x in enumerate(e["now"]) if x not in e["read"])} if "now" in e else {})}
+    for w in d["wajh"]:
+        if (token_at(w) or {"surface": {"full": ""}})["surface"]["full"] != w["word"]: raise ValueError(f"content/hoca494_neden.json, wajh {key(w)}: that word does not stand there")
+        wajh[key(w)] = {"w": w["word"], "on": w["on"], "tr": w["tr"], "en": w["en"]}
+    return {"st": sorted({k.split("|")[0] for k in [*read, *wajh]}), "read": read, "wajh": wajh}
+
+
 CSS = """@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:13px/1.45 system-ui,sans-serif;color:#111;margin:0 auto;max-width:182mm}
 h1{font-size:19px;margin:0}h1 b{font:700 26px/1.7 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;display:block;text-align:right}p{margin:.3em 0}.how{border:1px solid #888;padding:6px 10px;margin:8px 0}
 .s>p{break-after:avoid}.s{border-top:1.5px solid #333;margin-top:12px;padding-top:4px}.s>.ar{font:23px/1.9 'Amiri','Noto Naskh Arabic','Scheherazade New',serif;text-align:right;margin:0}.s>.t{margin:0 0 4px;color:#333}
@@ -116,7 +159,7 @@ def main():
     a = sub.add_parser("sheet"); a.add_argument("id", nargs="+"); a.add_argument("--out", required=True)
     b = sub.add_parser("enter"); b.add_argument("id"); [b.add_argument(x, required=True) for x in ("--hash", "--name", "--date")]
     b.add_argument("--hide-name", action="store_true", help="he ticked «hayır» at «Uygulamada adım yazılsın»: the app says only that a hoca has read it")
-    sub.add_parser("check"); o = ap.parse_args()
+    sub.add_parser("check"); sub.add_parser("neden"); o = ap.parse_args()
     if o.do == "sheet":
         for i in o.id: sheet(i, Path(o.out))
     elif o.do == "enter":
@@ -125,6 +168,11 @@ def main():
         if why: sys.exit(f"hoca492: not entered: {why}")
         d = json.loads(FILE.read_text(encoding="utf-8")); d["entries"] = [x for x in d["entries"] if not (x["id"] == e["id"] and x["hash"] == fp)] + [e]
         FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(f"entered: {e['id']}, {e['name']}, {e['date']}. Build the page again.")
+    elif o.do == "neden":
+        d, bad = json.loads(NEDEN.read_text(encoding="utf-8")), 0
+        for e in d["entries"]:
+            why = neden_bad(e); bad += bool(why); print(f"{e['story']} {e['chapter']} {e['sentence']} {e['word']}: {why or e['verdict'] + (', one sentence since at his word' if 'now' in e else '')}")
+        print(f"{len(d['entries'])} judged chains, {len(d['wajh'])} second wajh, {bad} faults"); bad or neden_page(); sys.exit(1 if bad else 0)
     else:
         bad = 0
         for e in entries():
