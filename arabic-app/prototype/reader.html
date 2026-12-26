@@ -3940,6 +3940,12 @@ table.conj th[lang="ar"] { font: 400 var(--ar-sm)/1.6 var(--ar-font); letter-spa
 @media (hover: none) { .us-opts .btn:hover { border-color: var(--line); box-shadow: none; } .us-opts .btn.us-tell:hover { border-color: transparent; } }
 .us-box { scroll-margin: var(--sheettop366, 56px) 0 calc(var(--s6, 24px) + 64px); }
 .us-opts .btn:only-child { justify-content: center; }
+/* (v494-CEV) the teacher on the half card; the pair's words; the settings' «delete» */
+.us-half { display: none; } .half493 .us-half { display: inline-flex; } .half493 .three494 { grid-template-columns: auto auto 1fr; } .half493 .three494 .btn { padding-inline: var(--s3); white-space: nowrap; }
+@media (max-width: 374px) { .half493 .three494 #sayWord span { display: none; } }
+.us-opts .btn.us-ar { justify-content: center; } .us-first p { margin: var(--s3) 0 0; font-size: var(--t-sm, .82rem); line-height: 1.6; color: var(--ink-soft); }
+.half493 .us-box { padding: 4px 0 0; border: 0; margin: 0; scroll-margin-top: 0; } .half493.over493 .sheet-top::after { height: 6px; } .half493 .us-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .half493 .us-say p { margin-bottom: var(--s2); line-height: 1.5; } .half493 .us-say p.us-sen { font-size: 1.375rem; line-height: 1.75; }
+.mix494 { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin: 0; color: var(--ink-soft); font-size: var(--t-sm); } .mix494 .btn { flex: 0 0 auto; width: auto; min-width: 72px; min-height: 44px; justify-content: center; }
 .us-opts .btn.us-tell { text-align: center; justify-content: center; border-color: transparent; background: none; color: var(--accent); font-weight: 600; }
 /* ==== v491-UST END ==== */
 /* v491-GOR BEGIN — the library the owner asked for (CLAUDE.md «v491-GOR»; code: Pic491, Vit491, after «v368-D END») */
@@ -10156,7 +10162,7 @@ const Kart493 = {
   // the frame of the sheet that is about to be shown
   frame(){ const n = this.next, was = this.at, on = sheet.classList.contains("show"); this.next = null; clearTimeout(this.tm);
     if (!n) { if (was || /(half|whole|side)493/.test(sheet.className)) this.set(""); this.el = null; return; }   // a sheet opened while the card still goes down is not half a sheet
-    const other = n.el !== this.el; this.el = n.el; if (other) { this.h = 0; this.was = new WeakSet(); } if (other || !on) sheet.scrollTop = 0;
+    const other = n.el !== this.el; this.el = n.el; if (other) { this.h = 0; this.big = false; this.was = new WeakSet(); } if (other || !on) sheet.scrollTop = 0;
     if (!on || was !== n.at) this.set(n.at); },
   set(at){ const c = sheet.classList, jump = at === "side" || c.contains("side493"); this.at = at; if (jump) { sheet.style.transition = "none"; if (at === "side") this.top(); } sheet.style.transform = "";
     for (const k of ["half", "whole", "side"]) c.toggle(k + "493", k === at); c.remove("pull493"); if (at !== "half") c.remove("over493"); this.mark(); if (jump) { void sheet.offsetWidth; sheet.style.transition = ""; } },   // the column does not come from below, nor go there
@@ -10169,7 +10175,10 @@ const Kart493 = {
     if (this.at === "half") this.fit(); if (this.free()) { this.still(true); this.see(); } },
   // the height of the three things; the same word's full card never makes it lower, so its buttons stay under the thumb
   need(){ const H = sheetInner.querySelector(".ws-head"); if (!H) return 0; const a = H.children, px = e => e ? e.offsetHeight : 0; return px(H.querySelector(".ws-main")) + px(H.querySelector(".ws-acts")) + 44 + 24 + 16; },
-  fit(){ const n = this.need(); if (!n) return; this.h = Math.max(this.h, n); sheet.style.setProperty("--h493", `calc(${this.h}px + env(safe-area-inset-bottom, 0px))`); sheet.classList.toggle("over493", this.h > innerHeight * .46 + 1); },
+  // (v494-CEV) the teacher open on the half card: the card takes its 46 % and scrolls, never more; the bar, another word or a card drawn anew give it back
+  big: false,
+  room(on){ if (!on && !this.big) return; this.big = !!on && this.at === "half"; if (!this.big) this.h = 0; if (this.at === "half") this.fit(); },
+  fit(){ const n = this.big ? innerHeight : this.need(); if (!n) return; this.h = Math.max(this.h, n); sheet.style.setProperty("--h493", `calc(${this.h}px + env(safe-area-inset-bottom, 0px))`); sheet.classList.toggle("over493", this.h > innerHeight * .46 + 1); },
   half(){ return Math.min(innerHeight * .46, Math.max(this.h || this.need(), 200)); },
   bar(){ const n = document.querySelector("nav.controls"); if (!n || !n.offsetParent) return [0, 0]; return [(parseFloat(getComputedStyle(n).top) || 0) + n.offsetHeight, n.getBoundingClientRect().bottom]; },
   top(){ const [stuck, now] = this.bar(), y = Math.round(Math.max(stuck, Math.min(now, innerHeight * .5)) + 10) + "px"; if (this.y !== y) sheet.style.setProperty("--top493", this.y = y); },
@@ -10181,7 +10190,7 @@ const Kart493 = {
   off(y, move){ if (!move) sheet.style.transition = "none"; else sheet.style.transition = ""; sheet.style.transform = y === null ? "" : `translate(-50%, ${Math.round(y)}px)`; },
   go(at, from){ clearTimeout(this.tm); const c = sheet.classList, calm = reducedMotion(); if (at === "") { this.off(null, true); return closeSheet(); }
     const h = this.half(); if (at === "whole") { if (from == null) from = -h; this.at = "whole"; c.remove("half493", "pull493", "over493"); c.add("whole493"); this.mark(); if (from < 0) from += sheet.offsetHeight; if (!calm) { this.off(from); void sheet.offsetWidth; } this.off(null, !calm); }
-    else { if (!sheetInner.querySelector(".ws-head")) return; sheet.scrollTop = 0; this.at = "half"; c.remove("whole493"); c.add("half493", "pull493"); this.fit(); this.mark(); const end = () => { c.remove("pull493"); this.off(null); void sheet.offsetWidth; sheet.style.transition = ""; if (this.at === "half") this.see(); }; if (calm) end(); else { const H = sheet.offsetHeight; if (from != null) this.off(from); void sheet.offsetWidth; this.off(H - this.half(), true); this.tm = setTimeout(end, 210); } } },
+    else { if (!sheetInner.querySelector(".ws-head")) return; sheet.scrollTop = 0; if (this.big) { this.big = false; this.h = 0; } this.at = "half"; c.remove("whole493"); c.add("half493", "pull493"); this.fit(); this.mark(); const end = () => { c.remove("pull493"); this.off(null); void sheet.offsetWidth; sheet.style.transition = ""; if (this.at === "half") this.see(); }; if (calm) end(); else { const H = sheet.offsetHeight; if (from != null) this.off(from); void sheet.offsetWidth; this.off(H - this.half(), true); this.tm = setTimeout(end, 210); } } },
   pull: { down(e){ const K = Kart493; if (!(K.at === "half" || K.at === "whole") || (e.pointerType === "mouse" && e.button) || K.d) return; const top = e.target.closest(".sheet-top"); if (!top && (K.at === "whole" || sheet.classList.contains("over493"))) return; K.d = { id: e.pointerId, x: e.clientX, y: e.clientY, py: e.clientY, t: e.timeStamp, v: 0, on: false }; },
     move(e){ const K = Kart493, d = K.d; if (!d || e.pointerId !== d.id) return; const y = e.clientY - d.y; if (!d.on) { if (Math.abs(y) < 8) return; if (Math.abs(e.clientX - d.x) > Math.abs(y)) { K.d = null; return; }
         d.on = true; try { sheet.setPointerCapture(d.id); } catch (x) {} clearTimeout(K.tm); d.h = K.half(); if (K.at === "half") sheet.classList.add("pull493"); d.H = sheet.offsetHeight; d.b = K.at === "half" ? d.H - d.h : 0; }
@@ -10191,7 +10200,7 @@ const Kart493 = {
   closed(){ const q = Late374.want; if (q && q.word) { Late374.want = null; Late374.paint(); }   /* a card shut by a pull, Escape or the back key does not come back by itself when its full text is ready */
     this.still(false); if (!this.at && !sheet.classList.contains("side493")) return; this.at = ""; this.pad(); scrim.tabIndex = 0; this.d = null; this.el = null; this.next = null; delete document.body.dataset.k493; clearTimeout(this.tm); this.tm = setTimeout(() => { if (!this.at && !sheet.classList.contains("show")) this.set(""); }, 260); },   // it goes down as it stood
   // «Listen» and «Add to deck», one row for the short card and the full one
-  acts(btn){ const U = ui(); return `<div class="ws-acts"><button class="btn" id="sayWord" title="${U.sayWord}">${IconSet.svg("volume")} ${U.wsListen340}</button>${btn}</div>`; },
+  acts(btn, mid){ const U = ui(); return `<div class="ws-acts${mid ? " three494" : ""}"><button class="btn" id="sayWord" title="${U.sayWord}">${IconSet.svg("volume")} <span>${U.wsListen340}</span></button>${mid || ""}${btn}</div>`; },
   say(entry){ if (!entry) return;
     // Pronouncing a word interrupts whatever is playing — including a recorded sentence, which speechSynthesis.cancel() alone would leave running underneath the TTS lemma.
     if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); }
@@ -25744,7 +25753,7 @@ function openWord(tok, el, tab, ctx){
           ${here && here[g1] ? `<p class="ws-dict w-d492">${U.wsDict340} <span lang="ar">${entry.lemma}</span> · <span>${entry.gloss[g1]}</span></p>` : entry.lemma && entry.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${entry.lemma}</span></p>` : ""}</div></div>
         <p class="lemma ws-ar" lang="ar">${Mana492.head(tok, wordCtx, here)}</p>
       </div>
-      ${Kart493.acts(`<button class="btn ${saved ? "saved" : "primary"}" id="saveBtn" ${full ? "disabled" : ""}>${saved ? U.saved : full ? U.deckFull : U.wsAdd340}</button>`)}
+      ${Kart493.acts(`<button class="btn ${saved ? "saved" : "primary"}" id="saveBtn" ${full ? "disabled" : ""}>${saved ? U.saved : full ? U.deckFull : U.wsAdd340}</button>`, Ustad491.halfHtml(tok, wordCtx) /* (v494-CEV) */)}
     </header>
     <div class="tabs ws-tabs" role="tablist">
       ${tabB("word", U.wsMeaning340, "كَلِمَة", U.word)}
@@ -63942,12 +63951,13 @@ Shahid378.install();
    A sentence of the Qurʾān or the ḥadīth is answered quietly: no motion, no sound, no chain. Rewards never threaten a loss. */
 const Fx376 = {
   KEY: "qissa-fx376",
-  get(){ let o = {}; try { o = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch (e) {} return { fx: o.fx !== 0, snd: o.snd === 1, vib: o.vib === 1, end: o.end !== 0, quest: o.quest !== 0, slip: o.slip !== 0 }; },
-  set(k, on){ const o = this.get(); o[k] = on; try { localStorage.setItem(this.KEY, JSON.stringify({ fx: +o.fx, snd: +o.snd, vib: +o.vib, end: +o.end, quest: +o.quest, slip: +o.slip })); } catch (e) {} },
+  get(){ let o = {}; try { o = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch (e) {} return { fx: o.fx !== 0, snd: o.snd === 1, vib: o.vib === 1, end: o.end !== 0, quest: o.quest !== 0, slip: o.slip !== 0, mix: o.mix !== 0 }; },
+  set(k, on){ const o = this.get(); o[k] = on; try { localStorage.setItem(this.KEY, JSON.stringify({ fx: +o.fx, snd: +o.snd, vib: +o.vib, end: +o.end, quest: +o.quest, slip: +o.slip, mix: +o.mix })); } catch (e) {} },
   settingsHtml(){ const U = ui(), o = this.get();
-    return `<div class="set-group" id="set376"><span class="ls-lbl">${U.fx376T}</span><div class="set376">${[["fx", U.fx376Fx], ["snd", U.fx376Snd], ["vib", U.fx376Vib], ["end", U.fx376End], ["quest", U.fx376Quest], ["slip", U.sl378Set]].map(([k, t]) =>
-      `<button class="tbtn rv344-sw${o[k] ? " on" : ""}" type="button" role="switch" aria-checked="${o[k]}" data-fx376="${k}"><span>${t}</span><b>${o[k] ? U.fx376On : U.fx376Off}</b></button>`).join("")}</div></div>`; },
-  bindSettings(){ sheetInner.querySelectorAll("[data-fx376]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.fx376, on = !this.get()[k]; this.set(k, on);
+    return `<div class="set-group" id="set376"><span class="ls-lbl">${U.fx376T}</span><div class="set376">${[["fx", U.fx376Fx], ["snd", U.fx376Snd], ["vib", U.fx376Vib], ["end", U.fx376End], ["quest", U.fx376Quest], ["slip", U.sl378Set], ["mix", U.fx494Mix]].map(([k, t]) =>
+      `<button class="tbtn rv344-sw${o[k] ? " on" : ""}" type="button" role="switch" aria-checked="${o[k]}" data-fx376="${k}"><span>${t}</span><b>${o[k] ? U.fx376On : U.fx376Off}</b></button>`).join("")}<p class="mix494"><span id="mix494Say" role="status">${U.fx494Say}</span><button class="btn" type="button" id="mix494Del"${localStorage.getItem("qissa-mix494") ? "" : " disabled"}>${U.fx494Del}</button></p></div></div>`; },
+  bindSettings(){ const x = document.getElementById("mix494Del"); if (x) x.addEventListener("click", () => { try { localStorage.removeItem("qissa-mix494"); } catch (e) {} x.disabled = true; document.getElementById("mix494Say").textContent = ui().fx494Gone; });   /* (v494-CEV) */
+    sheetInner.querySelectorAll("[data-fx376]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.fx376, on = !this.get()[k]; this.set(k, on);
     b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.querySelector("b").textContent = on ? ui().fx376On : ui().fx376Off;
     if (on && (k === "snd" || k === "vib") && typeof Joy376 !== "undefined" && Joy376) Joy376.feel(true, k); })); },
 };
@@ -63994,7 +64004,7 @@ const Joy376 = {
   // one line of the round's own record, written while the question is still on the page
   mark(cfg, it, opts, G){ const ok = !!opts[G.answered].ok, right = opts.find(o => o.ok) || opts[G.answered]; (G.log = G.log || []).push({ it, ok, right, picked: opts[G.answered], clue: this.clue(right.html), q: G.i });
     G.best = Math.max(G.best || 0, G.combo); G.fresh = true; G.calm = this.sacred(sheetInner.textContent); G.anyCalm = G.anyCalm || G.calm;
-    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, G.combo); const g = ok && Quest376.games().get(cfg.restart); if (!ok) Slip378.add(cfg, it, G); if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
+    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, G.combo); const g = ok && Quest376.games().get(cfg.restart); if (!ok) { Slip378.add(cfg, it, G); Mix494.game(cfg, opts, G); } if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
   segs(log, n, now){ return Array.from({ length: n }, (_, i) => `<s style="--i:${i}" class="${log[i] ? (log[i].ok ? "ok" : "no") + (i === log.length - 1 ? " last" : "") : i === now ? "now" : ""}"></s>`).join(""); },
   ends(cfg){ return Fx376.get().end && !cfg.chq && !cfg.deadline && !cfg.back && !cfg.doneLabel && typeof cfg.restart === "function"; },
   // called at the foot of every draw: the string of answers, the reading direction of the options, the dock
@@ -64604,7 +64614,8 @@ const Quest376 = {
   games(){ return this._g || (this._g = new Map([[startRoleGame, "gRole"], [startCaseGame, "gCase"], [startSign, "gSign"], [startDuel, "gDuel"], [startShop, "gShop"], [startWujuh, "gWujuh"], [startTartib, "gTartib"], [startKinds, "gKinds"], [startIdgham, "gIdgham"], [startTahlil, "gTahlil"], [startWajh, "gWajh"], [startShart, "gShart"]])); },
   read(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } },
   save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-  weak(){ const r = this.read(this.R); let best = null; for (const k of Object.keys(r)) { const s = String(r[k] || ""), n = s.length, m = (s.match(/0/g) || []).length; if (n >= 3 && m >= 2) { const p = m / n; if (!best || p > best.p) best = { k, p }; } } return best ? best.k : ""; },
+  /* (v494-CEV) from four answers on, three misses at least and six in ten wrong: with «2 of 3» a learner who knows everything was told of a weak rule in 56 of 100 rounds of 48 answers */
+  weak(){ const r = this.read(this.R); let best = null; for (const k of Object.keys(r)) { const s = String(r[k] || ""), n = s.length, m = (s.match(/0/g) || []).length; if (n >= 4 && m >= 3 && m / n >= .6) { const p = m / n; if (!best || p > best.p) best = { k, p }; } } return best ? best.k : ""; },
   today(){ const d = this.read(this.D), k = todayKey(); if (d.d === k) return d; const n = { d: k, k: this.weak(), c: 0, run: 0, r: 0 }; this.save(this.D, n); return n; },
   answer(cfg, right, ok, run){ if (!Fx376.get().quest) return; const g = this.games().get(cfg.restart), d = this.today(); let ch = false; if (run > (d.run || 0)) { d.run = run; ch = true; }
     if (g) { const k = g + "|" + Joy376.short(right.html).slice(0, 60), r = this.read(this.R); r[k] = ((r[k] || "") + (ok ? "1" : "0")).slice(-8); const ks = Object.keys(r); if (ks.length > 160) delete r[ks[0]]; this.save(this.R, r); if (ok && d.k === k) { d.c = (d.c || 0) + 1; ch = true; } }
@@ -64658,8 +64669,8 @@ const Lab376 = {
     box.querySelectorAll("[data-ex376]").forEach(b => b.addEventListener("click", () => put(b.dataset.ex376)));
     document.getElementById("ex376Own").addEventListener("click", () => { put(""); inp.focus(); }); inp.addEventListener("input", sync); sync(); },
 };
-Object.assign(L.en, { fx376T: "Answers and rounds", fx376Fx: "Motion on an answer", fx376Snd: "Sound", fx376Vib: "Vibration", fx376End: "Summary after a round", fx376Quest: "Three small goals a day", fx376On: "On", fx376Off: "Off" });
-Object.assign(L.tr, { fx376T: "Cevaplar ve turlar", fx376Fx: "Cevapta hareket", fx376Snd: "Ses", fx376Vib: "Titreşim", fx376End: "Tur sonunda özet", fx376Quest: "Günde üç küçük hedef", fx376On: "Açık", fx376Off: "Kapalı" });
+Object.assign(L.en, { fx376T: "Answers and rounds", fx376Fx: "Motion on an answer", fx376Snd: "Sound", fx376Vib: "Vibration", fx376End: "Summary after a round", fx376Quest: "Three small goals a day", fx494Mix: "Remember which offices I take for each other", fx494Say: "Only on this device.", fx494Del: "Delete it", fx494Gone: "Deleted.", fx376On: "On", fx376Off: "Off" });
+Object.assign(L.tr, { fx376T: "Cevaplar ve turlar", fx376Fx: "Cevapta hareket", fx376Snd: "Ses", fx376Vib: "Titreşim", fx376End: "Tur sonunda özet", fx376Quest: "Günde üç küçük hedef", fx494Mix: "Hangi görevi hangisinin yerine seçtiğimi hatırla", fx494Say: "Yalnız bu cihazda durur.", fx494Del: "Sil", fx494Gone: "Silindi.", fx376On: "Açık", fx376Off: "Kapalı" });
 Object.assign(L.en, { jy376No: "The answer is", jy376Run: "{n} right in a row", jy376See: "See the round", jy376Got: "{k} of {n} right", jy376All: "All {n} right", jy376Best: "Longest run: {n} in a row", jy376Miss: "Look at these again", jy376Held: "You knew these",
   jy376Why: "Show the rule", jy376Again: "Try the missed ones again ({n})", jy376More: "New round", jy376Games: "All games", jy376MHint: "Tap a word, then its meaning.", jy376MNo: "{w} does not mean «{g}». Try another.", jy376MMiss: "Look at these again", jy376MFirst: "Matched the first time",
   jy376MoreT: "Read more", jy376LessT: "Show less", jy376Ex: "An example, worked below. Tap another, or write your own.", jy376Own: "Your turn", jy376MAll: "All {n} pairs found", jy376ExQ: "An example, worked below. The other two each hide a mistake: tap one and the ledger finds it.", jy376Tas: "Read the note under the word, then choose its form.",
@@ -65639,7 +65650,17 @@ const Olgu491 = {
     let n = null; try { n = this.note(tok, sen, ti, p.st); } catch (e) { return null; } if (!n) return null; let v = this.vote(p.st, p.ch, sen, ti); if (v === undefined) v = this.engine(sen, p.st)[ti]; if (!v) return null;
     const g = v.g === -2 ? this.fused(tok, p.st) : v.g >= 0 && sen.tokens[v.g] ? this.bare(sen.tokens[v.g], p.st, n.office === "mudafIlayh") : ""; if (v.g !== -1 && !g) return null;
     const tier = v.v === "o" ? "open" : n.rule || v.v === "c" ? "certain" : "likely", q = tier === "certain" ? this.quote(n.office) : null;
-    return Object.assign({ office: n.office, kase: n.kase, sign: this.SIGN[n.kase], ending: n.sign, governor: g, fused: v.g === -2, tier, source: tier === "certain" ? q ? "book" : "rule" : "note", ti }, q ? { quote: q } : {}); },
+    return Object.assign({ office: n.office, kase: n.kase, sign: this.SIGN[n.kase], ending: n.sign, governor: g, gi: v.g, fused: v.g === -2, tier, source: tier === "certain" ? q ? "book" : "rule" : "note", ti }, q ? { quote: q } : {}); },
+  /* (v494-CEV) an OBJECT the note names and the engine reads the same, though not for certain, may be asked: its line then says «from this sentence's note, it awaits a teacher». Closed as whole classes after
+     all 559 were read by eye: «دَخَلَ» and its like with a place (the grammarians differ: ẓarf or object), a second object, a line with a reserve, a line that names another verb, a word said twice («وَاحِدًا وَاحِدًا»), a proper name */
+  SHUT: /ثان|ظرف|التوسع|وقيل|مستثنى|أول|مفعول به ل/,
+  PLACE: /^(?:دخل|سكن|نزل|صعد)$/, PLACE2: /^[اأيتن]?(?:دخل|سكن|نزل|صعد)/,
+  name(tok, st){ const e = (st && st.glossary && st.glossary[tok.lex]) || GLOSSARY[tok.lex] || {}; return tok.pos === "propn" || /prop|name/i.test(e.pos || "") || /\u0639\u0644\u0645 /.test(this.S(tok.irab && tok.irab.ar) + " "); },
+  opened(f, tok, sen, st){ if (!f || f.office !== "maful" || f.tier !== "likely" || !(f.gi >= 0) || f.ti - f.gi > 8 || this.SHUT.test(this.S(tok.irab.ar)) || this.name(tok, st)) return false; const T = sen.tokens, v = T[f.gi], e = (st && st.glossary && st.glossary[v.lex]) || GLOSSARY[v.lex], w = Easy379.bare(tok.s.full), same = i => T[i] && Easy379.bare(T[i].s.full) === w;
+    return !this.PLACE.test(this.S(e && e.lemma)) && !this.PLACE2.test(this.S(f.governor)) && !same(f.ti - 1) && !same(f.ti + 1); },
+  // the words of a sentence that may be asked: certain, or an object as above; kept, because a like word is looked for in many sentences
+  _known: new WeakMap(),
+  known(st, ch, sen){ let k = this._known.get(sen); if (!k) { k = []; sen.tokens.forEach((tok, ti) => { const f = this.of(tok, sen, { st, ch }); if (f && (f.tier === "certain" || this.opened(f, tok, sen, st))) k.push({ st, ch, sen, ti, f, w: tok.s.full, name: this.name(tok, st) }); }); if (Verse379.data() && this.votes()) this._known.set(sen, k); } return k; },
   // a book is named only where a grammar note gives its page: the place where the matter is treated, not words put in its mouth
   NOTES: { majrur: ["huruf-jarr", /شذور.*بالحرف/], mubtada: ["mubtada-khabar", /شذور.*المبتدا/], jazm: ["nawasib-wa-jawazim-al-mudari", /شذور.*المجزومات/], nasb: ["nawasib-wa-jawazim-al-mudari", /شذور.*سبقه ناصب/] },
   quote(o){ const N = this.NOTES[o], g = N && GRAMMAR[N[0]], x = g && (g.classicalSources || []).find(s => N[1].test(this.S(s).replace(/[أإآ]/g, "ا")) && /ص\s*\d/.test(s)); if (!x) return null; const m = /^(.*?) — (.*)، ص\s*([\d–]+)/.exec(x); return m ? { ar: m[2], book: "شُذُورُ الذَّهَبِ", tr: "İbn Hişâm, Şüzûrü'z-zeheb, s. " + m[3], en: "Ibn Hishām, Shudhūr al-dhahab, p. " + m[3], page: m[3], note: N[0] } : null; },
@@ -65663,30 +65684,51 @@ const Ustad491 = {
   join(...a){ const x = a.filter(Boolean); return { tr: x.map(t => t.tr).join(" "), en: x.map(t => t.en).join(" ") }; },
   slots(f, w){ return { W: w, GOVERNOR: f.governor, ENDING: this.data().ending[f.ending] }; },
   office(f){ const O = this.data().office; return f.fused ? Object.assign({}, O[f.office], O.fused) : O[f.office]; },
-  options(f, seed, tried){ const D = this.data(), ids = [f.office, ...this.NOT[f.office]], h = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), r = h % 3; return [...ids.slice(r), ...ids.slice(0, r)].filter(i => !(tried || []).includes(i)).map(i => ({ id: i, tr: D.office[i].name.tr, en: D.office[i].name.en })); },
+  options(f, seed, tried){ const D = this.data(), ids = [f.office, ...this.NOT[f.office]], r = this.hash(seed) % 3; return [...ids.slice(r), ...ids.slice(0, r)].filter(i => !(tried || []).includes(i)).map(i => ({ id: i, tr: D.office[i].name.tr, en: D.office[i].name.en })); },
   tellBtn(){ return Object.assign({ id: "tell" }, this.data().button.tell); },
   doneBtn(){ return Object.assign({ id: "done" }, this.data().button.done); },
   // the line that says how it knows; it is part of the text, so no caller can leave it out
   how(f){ const F = this.data().fixed; return f.tier === "certain" ? F.rule : F.note; },
   first(){ if (this.met) return null; this.met = true; return this.data().fixed.first; },
   // one like it: the same office, an ending one sees, from another sentence; the chapter first (what follows, then what came before), then the story, then other open stories no harder than this one
-  like(f, r, seen){ const a = this.at(r); if (!a) return null; const ws = new Set([Easy379.bare(a.tok.s.full)]), out = seen.map(k => k.split("|").slice(0, 3).join("|"));
-    const scan = (st, ch) => { const xs = ch.sentences || [], i = ch === a.ch ? xs.indexOf(a.sen) : -1; for (const sen of [...xs.slice(i + 1), ...xs.slice(0, Math.max(i, 0))]) { if (sen === a.sen || out.includes([st.id, chN(ch), sen.id].join("|"))) continue; for (let ti = 0; ti < sen.tokens.length; ti++) { const t = sen.tokens[ti]; if (ws.has(Easy379.bare(t.s.full))) continue; const g = Olgu491.of(t, sen, { st, ch }); if (g && g.office === f.office && g.tier !== "open" && (g.tier === f.tier || g.tier === "certain")) return { st: st.id, ch: chN(ch), sen: sen.id, ti }; } } return null; };
+  like(f, r, seen, want){ const a = this.at(r); if (!a) return null; const ws = new Set([Easy379.bare(a.tok.s.full)]), out = seen.map(k => k.split("|").slice(0, 3).join("|"));
+    const scan = (st, ch) => { const xs = ch.sentences || [], i = ch === a.ch ? xs.indexOf(a.sen) : -1; for (const sen of [...xs.slice(i + 1), ...xs.slice(0, Math.max(i, 0))]) { if (sen === a.sen || out.includes([st.id, chN(ch), sen.id].join("|"))) continue; for (let ti = 0; ti < sen.tokens.length; ti++) { const t = sen.tokens[ti]; if (want && want.after && !(ti && want.after.test(sen.tokens[ti - 1].s.full))) continue; if (ws.has(Easy379.bare(t.s.full))) continue; const g = Olgu491.of(t, sen, { st, ch }); if (g && (want ? want(g) : g.office === f.office) && (g.tier === "certain" || (g.office === "maful" ? Olgu491.opened(g, t, sen, st) : !want && g.tier === f.tier && g.tier !== "open"))) return { st: st.id, ch: chN(ch), sen: sen.id, ti }; } } return null; };
     let x = scan(a.st, a.ch); if (x) return x; for (const ch of a.st.chapters) if (ch !== a.ch && (x = scan(a.st, ch))) return x;
     for (const st of STORIES) if (st !== a.st && st.level <= a.st.level && st.level <= 3 && !storyLocked(st) && Array.isArray(st.chapters) && Olgu491.votes() && Olgu491.votes()[st.id]) for (const ch of st.chapters) if ((x = scan(st, ch))) return x; return null; },
+  /* (v494-CEV) WHAT COMES AFTER A TELLING. The question after it must not be passed by saying the first answer again, so it is never the office just told:
+     a pair, «which of these two», one difference between them: two words in jarr with two causes, the doer and the object of one verb, or one word with two endings; from the told word's own sentence, else its chapter, else its story; at most nine words a sentence, both words
+     certain (an object by its note), no proper name (a name is never a wrong choice); else a word of ANOTHER office, first one that offers the told office as a wrong choice. What he has mixed on two days (state.mix) goes before both. */
+  HIGH: /قر[اآ]ن|مصحف|نبي(?:اء)?$|رسول|رسل$|ملا[ئي]ك|^[وفبل]?(?:ال)?(?:رب|[إا]له)$/,   // words that are never a choice in a pair, right or wrong (the adab rule)
+  MATE: { majrur: ["jarr", "mudafIlayh"], mudafIlayh: ["jarr", "majrur"], fail: ["verb", "maful"], maful: ["verb", "fail"] }, SHORT: 9,
+  pair(f, r, seen){ const M = this.MATE[f.office], a = M && this.at(r); if (!a) return null; const B = x => Easy379.bare(x.w), used = x => seen.includes(this.key(this.ref(x))), all = (ch, sen) => sen.tokens.length > this.SHORT ? [] : Olgu491.known(a.st, ch, sen).filter(x => !x.name && !this.HIGH.test(B(x)) && !/مَلَك/.test(x.w)), me = all(a.ch, a.sen).find(x => x.ti === a.ti), left = ch => { const xs = ch.sentences || [], i = ch === a.ch ? xs.indexOf(a.sen) : -1; return [...xs.slice(i + 1), ...xs.slice(0, Math.max(i, 0))]; };
+    const two = (ch, sen, u0) => { const xs = all(ch, sen); for (const v of xs) if (v.f.office === M[1] && !used(v)) for (const u of u0 ? [u0] : xs) if (u.f.office === f.office && u.ti !== v.ti && (u0 || !used(u)) && B(u) !== B(v) && (M[0] === "jarr" || u.f.gi === v.f.gi)) return { k: M[0], u, v }; return null; };
+    const same = (ch, sen) => { for (const v of all(ch, sen)) if (this.MATE[v.f.office] && v.f.office !== f.office && v.f.kase !== f.kase && !used(v) && B(v) === B(me)) return { k: "word", u: me, v }; return null; };
+    let x = me && two(a.ch, a.sen, me); if (x) return x; for (const ch of [a.ch, ...a.st.chapters.filter(c => c !== a.ch)]) { for (const sen of left(ch)) if ((x = two(ch, sen))) return x; if (me) for (const sen of left(ch)) if ((x = same(ch, sen))) return x; } return null; },
+  putPair(p, s, said){ const D = this.data(), a = this.ref(p.u), b = this.ref(p.v), one = a.sen === b.sen && a.ch === b.ch, [x, y] = one && a.ti > b.ti ? [p.v, p.u] : [p.u, p.v], S = { W: x.w, V: y.w, GOVERNOR: p.v.f.governor }, o = [["a", p.u], ["b", p.v]].map(([id, z]) => ({ id, tr: z.w, en: z.w, ar: z.w })); if (this.hash(this.key(b)) % 2) o.reverse();
+    Object.assign(s, { step: "ask", cur: b, misses: 0, tried: [], pair: { k: p.k, a, b } }); s.seen.push(this.key(a), this.key(b)); return { text: said, ask: this.join(this.fill(D.pair[p.k], S), D.pair.which[p.v.f.office]), options: [...o, this.tellBtn()], state: s, sen: b, sens: one ? [b] : [a, b] }; },
+  after(f, s, said){ const r = s.cur, lure = o => Object.keys(this.NOT).some(k => this.NOT[k].includes(o)); let x = null;
+    if (s.mix) { const [o, c] = s.mix.split("|"); s.mix = null; if (o !== f.office && (this.NOT[o] || []).includes(c) && (x = this.like(f, r, s.seen, g => g.office === o))) return this.put(x, s, said, true); }
+    if ((x = this.pair(f, r, s.seen))) return this.putPair(x, s, said);
+    const other = g => g.office !== f.office && (!lure(f.office) || this.NOT[g.office].includes(f.office)); if (f.office === "jazm" || f.office === "nasb") other.after = /لَ[نم]ْ$/;   // the few words after لَمْ and لَنْ are found by the letter before them, not by reading every word
+    if ((x = this.like(f, r, s.seen, other)) || (x = this.like(f, r, s.seen, g => g.office !== f.office))) return this.put(x, s, said, true);
+    return (x = this.like(f, r, s.seen)) ? this.put(x, s, said) : null; },
+  // the reply to the very choice he made: right office → chosen office; null where a slot of it would stand empty (the office's hint is said then)
+  cell(f, given, S){ const C = this.data().cells, c = ((f.fused && C.fused) || C[f.office] || {})[given]; return c && !(c.tr + c.en).match(/\{[A-Z]+\}/g)?.some(k => !S[k.slice(1, -1)]) ? this.fill(c, S) : null; },
+  hash(x){ return [...x].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); },
+  // what was taken for what in this answer: [right office, chosen office] or null (offices only; Mix494 keeps it)
+  mixed(s, given){ if (!s || !s.cur || !/^(ask|hint)$/.test(s.step) || given === "tell") return null; const of = r => { const a = this.at(r), f = a && Olgu491.of(a.tok, a.sen, a); return f ? f.office : ""; }, o = of(s.cur), c = s.pair ? given === "a" ? of(s.pair.a) : o : given; return o && c && c !== o ? [o, c] : null; },
   // the question on a word: null, «I am not sure», or the ask with its choices
-  put(r, s, lead){ const a = this.at(r), f = a && Olgu491.of(a.tok, a.sen, a), D = this.data(); if (!f) return null; if (f.tier === "open") return { text: D.fixed.open, state: Object.assign(s, { step: "end", open: true }) };
-    const S = this.slots(f, a.tok.s.full); Object.assign(s, { step: "ask", cur: r, misses: 0, tried: [] }); s.seen.push(this.key(r)); const o = { text: lead || { tr: "", en: "" }, ask: this.fill(lead ? D.say.like : D.say.ask, S), options: [...this.options(f, this.key(r)), this.tellBtn()], state: s }; if (lead) o.sen = r; return o; },
+  put(r, s, lead, other){ const a = this.at(r), f = a && Olgu491.of(a.tok, a.sen, a), D = this.data(); if (!f) return null; if (f.tier === "open") return { text: D.fixed.open, state: Object.assign(s, { step: "end", open: true }) };
+    const S = this.slots(f, a.tok.s.full); Object.assign(s, { step: "ask", cur: r, misses: 0, tried: [] }); delete s.pair; s.seen.push(this.key(r)); return { text: lead || { tr: "", en: "" }, ask: this.fill(!lead ? D.say.ask : other ? D.say.next : D.say.like, S), options: [...this.options(f, this.key(r)), this.tellBtn()], state: s, sen: r }; },
   turn(item, given, state){ const D = this.data(); if (!D || !item) return null; if (item.ruling) return { text: D.fixed.ruling, state: { step: "end", ruling: true } }; const lesson = !!(item.options && item.tell);
     const s = state ? JSON.parse(JSON.stringify(state)) : { step: "ask", misses: 0, helped: false, right: 0, n: 1, seen: [], tried: [] }; if (s.step === "end") return { text: s.open ? D.fixed.open : D.fixed.end, state: s };
     if (s.step === "close") { s.step = "end"; return { text: s.told ? D.fixed.endAsk : D.fixed.end, state: s }; }
     return lesson ? this.lesson(item, given, s, !state) : this.word(item, given, s, !state); },
-  word(item, given, s, fresh){ const D = this.data(); if (fresh) { const q = this.put(this.ref(item), s); if (!q || q.state.step === "end" || !given) { const f = q && q.ask && this.first(); if (f) q.text = f; return q; } s = q.state; }
-    const a = this.at(s.cur), f = a && Olgu491.of(a.tok, a.sen, a); if (!f || f.tier === "open") return null; const S = this.slots(f, a.tok.s.full), O = this.office(f), tell = this.fill(O.tell, S), src = f.quote ? { source: this.fill(D.say.source, { SOURCE: { tr: f.quote.tr, en: f.quote.en } }) } : {}, sen = s.n > 1 ? { sen: s.cur } : {};
-    if (given === f.office) { s.right++; s.step = "close"; s.told = false; return Object.assign({ ok: true, text: this.join(D.say.yes, tell, this.how(f)), options: [this.doneBtn()], state: s }, src, sen); }
-    if (given !== "tell") { if (!s.tried.includes(given)) { s.tried.push(given); s.misses++; } s.helped = true; if (s.misses < 2) { s.step = "hint"; return Object.assign({ ok: false, text: this.join(D.say.no, this.fill(O.hint, S)), ask: this.fill(D.say.ask, S), options: [...this.options(f, this.key(s.cur), s.tried), this.tellBtn()], state: s }, sen); } }
-    s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, tell, this.how(f)), nx = s.n < this.MAX ? this.like(f, s.cur, s.seen) : null;
-    if (nx) { s.n++; const q = this.put(nx, s, said); if (q) return Object.assign(q, { told: true }, src); } s.step = "close"; return Object.assign({ told: true, text: said, options: [this.doneBtn()], state: s }, src, sen); },
+  word(item, given, s, fresh){ const D = this.data(); if (fresh) { const q = this.put(this.ref(item), s); if (!q || q.state.step === "end" || !given) { const f = q && q.ask && this.first(); if (f) Object.assign(q, { text: f, intro: true }); return q; } s = q.state; }
+    const a = this.at(s.cur), f = a && Olgu491.of(a.tok, a.sen, a); if (!f || f.tier === "open") return null; const S = this.slots(f, a.tok.s.full), O = this.office(f), tell = this.fill(O.tell, S), src = f.quote ? { source: this.fill(D.say.source, { SOURCE: { tr: f.quote.tr, en: f.quote.en } }) } : {}, P = s.pair, sen = { sen: s.cur };
+    if (given === (P ? "b" : f.office)) { s.right++; s.step = "close"; s.told = false; return Object.assign({ ok: true, text: this.join(D.say.yes, tell, this.how(f)), options: [this.doneBtn()], state: s }, src, sen); }
+    if (given !== "tell") { if (!s.tried.includes(given)) { s.tried.push(given); s.misses++; } s.helped = true; if (s.misses < 2 && !P) { s.step = "hint"; return Object.assign({ ok: false, text: this.join(D.say.no, this.cell(f, given, S) || this.fill(O.hint, S)), ask: this.fill(D.say.ask, S), options: [...this.options(f, this.key(s.cur), s.tried), this.tellBtn()], state: s }, sen); } }
+    s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, tell, this.how(f)), n = s.n; if (n < this.MAX) { s.n++; const q = this.after(f, s, said); if (q) return Object.assign(q, { told: true }, src); s.n = n; } s.step = "close"; return Object.assign({ told: true, text: said, options: [this.doneBtn()], state: s }, src, sen); },
   // a lesson's own question: its own hint and its own answer, the same steps
   lesson(item, given, s, fresh){ const D = this.data(); const likes = [].concat(item.like || []), it = s.n > 1 ? likes[s.n - 2] : item, right = (it.options.find(o => o.ok) || {}).id, opts = () => [...it.options.filter(o => !s.tried.includes(o.id)).map(o => { const x = Object.assign({}, o); delete x.ok; return x; }), this.tellBtn()];
     if (fresh && !given) { s.step = "ask"; return { text: this.first() || { tr: "", en: "" }, ask: it.ask, options: opts(), state: s }; }
@@ -65695,17 +65737,40 @@ const Ustad491 = {
     s.helped = true; s.told = true; const said = this.join(given === "tell" ? null : D.say.no, it.tell), nx = s.n < this.MAX && likes[s.n - 1];
     if (nx) { s.n++; s.step = "ask"; s.misses = 0; s.tried = []; return { told: true, text: said, ask: nx.ask, options: [...nx.options.map(o => { const x = Object.assign({}, o); delete x.ok; return x; }), this.tellBtn()], state: s, like: nx }; }
     s.step = "close"; return { told: true, text: said, options: [this.doneBtn()], state: s }; },
-  // ── the word card: one button at levels 1 to 3, only on a certain fact whose ending one sees
-  fact(tok, ctx){ try { if (!ctx || !ctx.sen || !ctx.sen.tokens || ctx.sen.tokens[ctx.ti] !== tok || !CUR || !(CUR.level <= 3)) return null; const ch = chapterOf(CUR, ctx.sen); if (!ch || !Olgu491.votes() || !Olgu491.votes()[CUR.id]) return null; const f = Olgu491.of(tok, ctx.sen, { st: CUR, ch }); return f && f.tier === "certain" ? { f, item: { st: CUR, ch, sen: ctx.sen, ti: ctx.ti } } : null; } catch (e) { this.err = String(e && e.stack || e); return null; } },
+  // ── the word card: one button at levels 1 to 3, only on a certain fact whose ending one sees, or on an object the note names (v494-CEV)
+  fact(tok, ctx){ try { if (!ctx || !ctx.sen || !ctx.sen.tokens || ctx.sen.tokens[ctx.ti] !== tok || !CUR || !(CUR.level <= 3)) return null; const ch = chapterOf(CUR, ctx.sen); if (!ch || !Olgu491.votes() || !Olgu491.votes()[CUR.id]) return null; const f = Olgu491.of(tok, ctx.sen, { st: CUR, ch }); return f && (f.tier === "certain" || Olgu491.opened(f, tok, ctx.sen, CUR)) ? { f, item: { st: CUR, ch, sen: ctx.sen, ti: ctx.ti } } : null; } catch (e) { this.err = String(e && e.stack || e); return null; } },
   buttonHtml(tok, ctx){ const x = this.fact(tok, ctx), D = x && this.data(); if (!D) return ""; const l = state.uiLang === "tr" ? "tr" : "en"; return `<div class="us491" id="us491"><button class="btn us-open" type="button" id="us491Open" aria-expanded="false" aria-controls="us491Box">${IconSet.svg("pen")} ${escapeAttr(D.button.open[l])}</button><div id="us491Box" hidden></div></div>`; },
-  bind(tok, ctx){ const b = document.getElementById("us491Open"), box = document.getElementById("us491Box"), x = b && this.fact(tok, ctx); if (!x) return; b.addEventListener("click", () => { if (!box.hidden) { box.hidden = true; b.setAttribute("aria-expanded", "false"); return; } box.hidden = false; b.setAttribute("aria-expanded", "true"); if (!box.firstChild) this.show(box, x.item, this.turn(x.item, null, null)); this.see(box); }); },
+  // (v494-CEV) the same button on the half card, one word long: it stands between «Listen» and «Add to deck», so the card is no higher
+  halfHtml(tok, ctx){ const x = this.fact(tok, ctx), D = x && this.data(); if (!D) return ""; const l = state.uiLang === "tr" ? "tr" : "en"; return `<button class="btn us-half" type="button" id="us494Half" aria-label="${escapeAttr(D.button.open[l])}" aria-expanded="false" aria-controls="us491Box">${escapeAttr(D.button.short[l])}</button>`; },
+  bind(tok, ctx){ const b = document.getElementById("us491Open"), h = document.getElementById("us494Half"), box = document.getElementById("us491Box"), x = b && this.fact(tok, ctx); Kart493.room(false); if (!x) return;
+    const go = on => { box.hidden = !on; for (const y of [b, h]) if (y) y.setAttribute("aria-expanded", String(on)); if (on && !box.firstChild) { const t = this.turn(x.item, null, null); if (t && t.state) t.state.mix = Mix494.due(); this.show(box, x.item, t); } Kart493.room(on); if (on) this.see(box); };
+    b.addEventListener("click", () => go(box.hidden)); if (h) h.addEventListener("click", () => go(box.hidden || !Kart493.big)); },
   // the box is brought whole into view; taller than the room, its first line stands under the card's head
-  see(box){ const s = box.querySelector(".us-say"), b = s && s.closest(".us-box"); if (!b) return; s.focus({ preventScroll: true }); b.scrollIntoView({ block: b.offsetHeight > innerHeight * 0.6 ? "start" : "nearest" }); },
-  show(box, item, t){ if (!t) { box.innerHTML = ""; return; } const l = state.uiLang === "tr" ? "tr" : "en", D = this.data(), a = t.sen && this.at(t.sen), line = a ? `<p class="us-sen" lang="ar" dir="rtl">${a.sen.tokens.map((k, i) => (i === a.ti ? `<mark>${escapeAttr(k.s.full)}</mark>` : escapeAttr(k.s.full)) + escapeAttr(k.punctAfter || "")).join(" ")}</p>` : "", said = t.text && t.text[l] ? `<p class="us-t">${Ilk379.mix(t.text[l])}</p>` : "", src = t.source ? `<p class="us-src">${Ilk379.mix(t.source[l])}</p>` : "", ask = t.ask ? `<p class="us-ask" id="us491Ask">${Ilk379.mix(t.ask[l])}</p>` : "";
-    const sen = t.told ? said + src + line + ask : (a ? line : "") + said + src + ask, os = (t.options || []).map(o => `<button class="btn${o.id === "tell" ? " us-tell" : ""}" type="button" data-us="${escapeAttr(o.id)}">${Ilk379.mix(o[l])}</button>`).join("");
-    box.innerHTML = `<div class="us-box"><p class="us-h">${IconSet.svg("pen")} ${escapeAttr(D.button.name[l])}</p><div class="us-say" role="status" tabindex="-1">${sen}</div>${os ? `<div class="us-opts"${t.ask ? ` role="group" aria-labelledby="us491Ask"` : ""}>${os}</div>` : ""}</div>`;
-    box.querySelectorAll("[data-us]").forEach(b => b.addEventListener("click", () => { this.show(box, item, this.turn(item, b.dataset.us, t.state)); this.see(box); })); },
+  see(box){ const s = box.querySelector(".us-say"), b = s && s.closest(".us-box"); if (!b) return; s.focus({ preventScroll: true }); b.scrollIntoView({ block: Kart493.big || b.offsetHeight > innerHeight * 0.6 ? "start" : "nearest" }); },
+  // (v494-CEV) the sentence above the question, the word marked: whole up to 14 words; of a longer one the part round the word and its governor, with «…» where it was cut; of a pair both sentences
+  WHOLE: 14,
+  part(n, at){ let lo = Math.min(...at), hi = Math.max(...at); if (n <= this.WHOLE) return [0, n - 1]; while (hi - lo + 1 < this.WHOLE - 2) { if (lo > 0) lo--; if (hi < n - 1) hi++; } return [lo, hi]; },
+  lineHtml(t){ const L = []; for (const r of t.sens || (t.sen ? [t.sen] : [])) { const a = this.at(r); if (a) L.push([a.sen, t.state && t.state.pair && (t.sens || []).length < 2 ? [t.state.pair.a.ti, t.state.pair.b.ti] : [a.ti], (Olgu491.of(a.tok, a.sen, a) || {}).gi]); }
+    return L.map(([sen, on, gi]) => { const T = sen.tokens, [lo, hi] = this.part(T.length, gi >= 0 ? [...on, gi] : on); return `<p class="us-sen" lang="ar" dir="rtl">${lo ? "… " : ""}${T.slice(lo, hi + 1).map((k, i) => (on.includes(i + lo) ? `<mark>${escapeAttr(k.s.full)}</mark>` : escapeAttr(k.s.full)) + escapeAttr(k.punctAfter || "")).join(" ")}${hi < T.length - 1 ? " …" : ""}</p>`; }).join(""); },
+  show(box, item, t){ if (!t) { box.innerHTML = ""; return; } const l = state.uiLang === "tr" ? "tr" : "en", D = this.data(), line = this.lineHtml(t), said = t.text && t.text[l] ? `<p class="us-t">${Ilk379.mix(t.text[l])}</p>` : "", src = t.source ? `<p class="us-src">${Ilk379.mix(t.source[l])}</p>` : "", ask = t.ask ? `<p class="us-ask" id="us491Ask">${Ilk379.mix(t.ask[l])}</p>` : "";
+    const sen = t.intro ? line + ask : t.told ? said + src + line + ask : line + said + src + ask, os = (t.options || []).map(o => `<button class="btn${o.id === "tell" ? " us-tell" : o.ar ? " us-ar" : ""}" type="button" data-us="${escapeAttr(o.id)}">${Ilk379.mix(o[l])}</button>`).join("");
+    box.innerHTML = `<div class="us-box"><p class="us-h">${IconSet.svg("pen")} ${escapeAttr(D.button.name[l])}</p><div class="us-say" role="status" tabindex="-1">${sen}</div>${os ? `<div class="us-opts"${t.ask ? ` role="group" aria-labelledby="us491Ask"` : ""}>${os}</div>` : ""}${t.intro ? `<div class="us-first">${said}</div>` : ""}</div>`;
+    box.querySelectorAll("[data-us]").forEach(b => b.addEventListener("click", () => { const g = b.dataset.us, m = this.mixed(t.state, g); if (m) Mix494.note(m[0], m[1]); this.show(box, item, this.turn(item, g, t.state)); this.see(box); })); },
 };
+/* ==== v494-CEV BEGIN · WHAT HE MIXES (CLAUDE.md «v494-CEV»). «right office|chosen office» → the days it happened: on this device only, at most 40 pairs of 8 days, offices and nothing else (no word, no
+   sentence, no count of answers, no score). The word card's teacher and the two games of offices write it. A pair that came back on two days is asked first after a telling; nothing is announced.
+   Off, and out: Settings (Fx376 «mix»). In the backup by its name, like every qissa- key. */
+const Mix494 = {
+  KEY: "qissa-mix494", MAX: 40, DAYS: 8,
+  load(){ try { const o = JSON.parse(localStorage.getItem(this.KEY) || "{}"), r = {}; if (o && typeof o === "object") for (const k of Object.keys(o)) if (/^\w+\|\w+$/.test(k) && Array.isArray(o[k])) r[k] = o[k].filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-this.DAYS); return r; } catch (e) { return {}; } },
+  note(right, chosen){ if (!right || !chosen || right === chosen || !Fx376.get().mix) return; const o = this.load(), k = right + "|" + chosen, d = todayKey(), xs = o[k] || []; delete o[k]; o[k] = xs.includes(d) ? xs : [...xs, d].slice(-this.DAYS); const ks = Object.keys(o); for (const x of ks.slice(0, Math.max(0, ks.length - this.MAX))) delete o[x]; try { localStorage.setItem(this.KEY, JSON.stringify(o)); } catch (e) {} },
+  // the pair that came back, the latest first; "" where none did
+  due(){ if (!Fx376.get().mix) return ""; const o = this.load(); return Object.keys(o).reverse().find(k => o[k].length > 1) || ""; },
+  // a wrong office in the two games of offices, by the names the teacher uses (no other late object is read here: the games open before the word card's file has come)
+  AS: { mafulBih: "maful", mudafilayh: "mudafIlayh", mudaf: "mudafIlayh", jarr: "majrur" },
+  game(cfg, opts, G){ const g = Quest376.games().get(cfg.restart), a = opts[G.answered], b = opts.find(o => o.ok); if ((g !== "gRole" && g !== "gDuel") || !a || !b || a.ok || !a.k || !b.k) return; const id = k => this.AS[k] || k; this.note(id(b.k), id(a.k)); },
+};
+/* ==== v494-CEV END ==== */
 /* ==== v491-UST END ==== */
 /* ==== v491-ANL BEGIN · the word card in plain words (CLAUDE.md «v491-ANL»)
    Burada491: a gloss that several stories share may carry an aside written for one of them («adam; (burada) erkek çocuklar»). content/rules/gloss_here.json
