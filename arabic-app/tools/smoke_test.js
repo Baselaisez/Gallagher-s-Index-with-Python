@@ -22124,7 +22124,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // retold (id + «-sahl»): [chapters, sentences, tokens, the book's own words that stand in it, its picture: never its partner's, for the two stand side by side when the shelf is sorted by date]
     const EASY = {
       'sabr-al-samaka': [1, 11, 70, ['لا يستطاع العلم براحة الجسد'], 'rawfish'], 'sabr-al-bukhari-wa-al-siraj': [1, 11, 67, ['أنت شاب', 'فلا أحب أن أفسد عليك نومك'], 'shelf'],
-      'sabr-asad-wa-al-maa': [2, 21, 129, [], 'chair'], 'sabr-al-ghazali-wa-al-lusus': [1, 16, 76, ['وإلا هلكت', 'وبقيت بلا علم', 'أنطقه الله ليرشدني'], 'key'], 'sabr-ibn-tahir-wa-al-dirham': [1, 15, 85, [], 'bread'],
+      'sabr-asad-wa-al-maa': [2, 21, 129, [], 'lamppage'], 'sabr-al-ghazali-wa-al-lusus': [1, 16, 76, ['وإلا هلكت', 'وبقيت بلا علم', 'أنطقه الله ليرشدني'], 'key'], 'sabr-ibn-tahir-wa-al-dirham': [1, 15, 85, [], 'bread'],
     };
     const FIX = { 'sabr-al-ghazali-wa-al-lusus': [['كتبت', 'كتب']] };
     const VOW = { 'sabr-al-samaka': [['وَبَاللَّيْلِ', 'وَبِاللَّيْلِ'], ['فَاشتَرِيَنَاهُ', 'فَاشْتَرَيْنَاهُ'], ['ثَلاَثَةَ', 'ثَلَاثَةُ'], ['نُعْطِيَهْ', 'نُعْطِيَهُ']],
