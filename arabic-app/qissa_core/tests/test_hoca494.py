@@ -54,6 +54,14 @@ class TheShelf(unittest.TestCase):
         self.none([x for x in S if x[4]["surface"]["full"] == "آدَمُ" and "yokluk" in gloss(x)])                                                                 # hat-003
         self.none([x for x in S if re.search("(?:يُوسُف|يَعْقُوب)[َُِ]?$", x[4]["surface"]["full"]) and not re.search("Y[uû]suf|Ya'?k", gloss(x))])
         self.none([x for x in S if x[0] in ("qisas-al-nabiyyin-1", "qisas-al-nabiyyin-4") and re.search("(?:يُوسُف|يَعْقُوب)[َُِ]?$", x[4]["surface"]["full"]) and "aleyhisselâm" not in gloss(x)])
+        # the names a person bears are not another person, nor a thing (hat-003, second reading): the companions, the prophet Yahya, and the grammarian and the reader who are no prophets
+        say = {("al-usul-al-munifa", "28", "s3", 15): "Berâ b", ("al-usul-al-munifa", "12", "s3", 3): "Sevbân", ("al-usul-al-munifa", "35", "s2", 8): "Sâbit", ("al-usul-al-munifa", "14", "s24", 19): "Ensârî",
+               ("al-usul-al-munifa", "34", "s2", 7): "Muâviye b. İshâk", ("al-kafiya", "45", "s4", 17): "Yûnus b. Habîb", ("marah-al-arwah", "30", "s2", 1): "Yûnus b. Habîb", ("shudhur-al-dhahab", "64", "s4", 12): "Kālûn"}
+        got = {x[:4]: gloss(x) for x in S if x[:4] in say}; self.k += 1
+        with self.subTest(rule=self.k): self.assertEqual({q: got.get(q) for q in say if say[q] not in (got.get(q) or "")}, {})
+        yahya = [x for x in S if x[0] in ("qisas-al-nabiyyin-4", "zakariyya-wa-yahya") and re.search("يَحْيَى$", x[4]["surface"]["full"]) and x[4].get("pos") != "verb"]
+        self.assertGreaterEqual(len(yahya), 8); self.none([x for x in yahya if "aleyhisselâm" not in gloss(x)])
+        self.none([x for x in S if x[0] != "talkhis-al-miftah" and "Ebû Temmâm'ın memdûhu" in gloss(x)])
         want = {"hamala": ("حَمَلَ", "^taşımak"), "qama": ("قَامَ", "kalkmak|ayakta durmak"), "salla": ("صَلَّى", "^namaz kılmak|salât etmek"), "sallama": ("سَلَّمَ", "sel[âa]m")}   # hat-009, hat-010
         E = [(s, k, e["gloss"]["tr"]) for s, g in shelf.G.items() for k, e in g.items() if k in want and e["lemma"] == want[k][0]]
         self.assertGreater(len(E), 100); self.k += 1
@@ -75,6 +83,12 @@ class TheShelf(unittest.TestCase):
         self.none([x for x in S if x[4]["surface"]["full"] == "يَرَهُ" and "مَنْصُوبٌ" in ar(x)])                                                                 # met-050
         self.none([x for x in S if re.search("مَنْصُوبٌ بِـ«لَمْ»", ar(x))])                                                                                      # met-051
         self.none([x for x in S if bare(x[4]["surface"]["full"]) == "جحا" and "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعَدْلِ" not in ar(x)])                    # met-081
+
+    def test_the_letter_of_the_verb_and_the_one_spoken_to(self):
+        L = {x[:4]: x[4] for x in shelf()}
+        for i in (121, 127):                                                                                                                                     # hat-002: the fāʾ of فَسَّرَ is no conjunction
+            t = L["al-usul-al-munifa", "24", "s21", i]; self.assertTrue(t["irab"]["ar"].startswith("فِعْلٌ مَاضٍ"), t["irab"]["ar"]); self.assertEqual([g["form"] for g in t["segments"]], ["فَسَّرَ", "هُ"])
+        for i in (26, 31): self.assertIn("seni", L["al-usul-al-munifa", "3", "s14", i]["irab"]["tr"])                                                       # met-051: the kāf is «you»
 
     def test_the_words_of_two_verses(self):
         L = {f"{x[0]}:{x[1]}:{x[2]}": x[5] for x in shelf()}; w = lambda q: " ".join(t["surface"]["full"] for t in L[q]["tokens"])
@@ -103,10 +117,21 @@ class TheFirstLessons(unittest.TestCase):
         for f in ("lessons491", "first_steps"):
             for s in go(J(ROOT / f"content/{f}.json")):
                 for a, b in NM.items():
-                    m = re.search(r"(?<![a-zçğıöşü])(?:%s|%s)(?:l[iıüu](?:d[iıüu]r)?)?(?![a-zçğıöşü])" % (a, a[0].upper().replace("I", "İ") + a[1:]), s)
-                    if m: n += 1; self.assertRegex(s[m.end():], r"^ \(%s" % b, s)
-        self.assertGreater(n, 35)
+                    for m in re.finditer(r"(?<![A-Za-zçğıöşü])(?:%s|%s)(?:l[iıüu](?:d[iıüu]r)?)?(?![a-zçğıöşü])" % (a, a[0].upper().replace("I", "İ") + a[1:]), s):       # every one, not the first of a sentence
+                        n += 1; self.assertRegex(s[m.end():], r"^ \(%s" % b, s)
+        self.assertGreater(n, 40)
         self.assertEqual([t["id"] for t in J(ROOT / "content/i18n/plain_terms.json")["terms"] if re.search(r"\b(?:ötre|esre)", t["plain_tr"])], [])          # elsewhere only damme, fetha, kesre
+
+    def test_only_the_short_names_elsewhere(self):                                                                                                                 # ogr-030, the other half
+        # the lines, their shared translations, the grammar notes, the glossaries, the rules; the sources' own words (coverage_*) are quotations
+        V = re.compile("(?<![A-Za-zçğıöşüâîû])(?:[öÖ]tre|[eEİ]sre)(?:n[iı]n|si|s[iı]yle|yle|ye|yi|den|li|dir|ler)*(?![a-zçğıöşüâîû])|(?<![A-Za-zçğıöşüâîû])[üÜ]stün (?:ile|harekeli|üzere)|[üÜ]stün(?:le|lü) (?:mebn|mans|mecr)")
+        T = [ROOT / "content/i18n/irab-tr.json", *sorted((ROOT / "content/grammar").glob("*.json")), *(f for f in sorted((ROOT / "content/rules").glob("*.json")) if not f.name.startswith("coverage")),
+             *sorted((ROOT / "content/samples").glob("*/glossary.json")), *sorted((ROOT / "content/samples").glob("*/chapters/*.json"))]
+        self.assertGreater(len(T), 1000); bad = [(f.name, m[0]) for f in T for m in [V.search(f.read_text(encoding="utf-8"))] if m]; self.assertEqual(bad[:8], [])
+        for w in ("ötreyle", "Esre", "üstün ile mansûb"): self.assertRegex(w, V)
+        for w in ("kesre", "Kesre ile", "üstünlük", "daha üstün", "damme"): self.assertNotRegex(w, V)
+        page = (ROOT / "prototype/reader.html").read_text(encoding="utf-8")
+        m = re.search(r'damma: \{[^\n]{0,120}?tr: "([^"]+)"', page); self.assertTrue(m); self.assertEqual(m[1], "damme")
 
     def test_three_terms(self):                                                                                                                                      # ogr-001
         T = {t["id"]: t["plain_tr"] for t in J(ROOT / "content/i18n/plain_terms.json")["terms"]}

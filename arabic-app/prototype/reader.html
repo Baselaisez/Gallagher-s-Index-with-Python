@@ -30241,7 +30241,7 @@ class Nahw342Engine {
     const cf = this.flat({ w: c.form || "" }), fb = this.flat(r), ff = this.nf(r); if (!/[^ن]ن$/.test(cf) || !fb.endsWith(cf) || /نّ/.test(ff)) return null;
     const m = (ff.match(/ن([َُ])$/) || [])[1] || "", pv = i > 0 ? this.flat(rows[i - 1]) : "";
     const k = m === "ُ" ? "raf" : m === "َ" && (/مَنْصُوبٌ/.test(L.ar) || /^[وفلب]?(أن|ان|لن|كي|لكي|حتى|ألا|الا|لئلا|كيلا)$/.test(pv)) ? "nasb" : m === "" ? (/مَنْصُوبٌ/.test(L.ar) ? "nasb" : "raf") : ""; if (!k) return null;
-    const T = k === "raf" ? ["مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ", " — by the ḍamma on its own nūn", " — kendi nûnunun ötresiyle"] : ["مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ", " — by the fatḥa on its own nūn", " — kendi nûnunun üstünüyle"];
+    const T = k === "raf" ? ["مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ", " — by the ḍamma on its own nūn", " — kendi nûnunun dammesiyle"] : ["مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ", " — by the fatḥa on its own nūn", " — kendi nûnunun fethasıyla"];
     return Object.assign({}, L, { ar: L.ar.replace(/(?:مَرْفُوعٌ|مَنْصُوبٌ) بِالْحُرُوفِ/, T[0]), en: String(L.en || "").replace(/ — by LETTERS/, T[1]), tr: String(L.tr || "").replace(/ — HARFLERLE/, T[2]), n342: "nunRoot373" });
   }
   // ── fiveRaf · «مَرْفُوعٌ بِالْحُرُوفِ» on a verb is the five verbs' nūn
@@ -30967,7 +30967,7 @@ class Nahw342Engine {
       const fem = /َتْ$|َتِ$/.test(w), n = rows[i + 1];
       const doer = n && this.isNoun(n) && !n.afterJarr && (this.rafW(n) || !this.fv(n)) ? "، وَنَائِبُ فَاعِلِهِ «" + this.nf(n) + "»" : "، وَنَائِبُ الْفَاعِلِ ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «" + (fem ? "هِيَ" : "هُوَ") + "»";
       const b = /ُوا$/.test(w) ? "مَبْنِيٌّ عَلَى الضَّمِّ لِاتِّصَالِهِ بِوَاوِ الْجَمَاعَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلٍ" : /َا$/.test(w) && !/َتَا$/.test(w) ? "مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلٍ" : "مَبْنِيٌّ عَلَى الْفَتْحِ" + (fem ? "، وَالتَّاءُ تَاءُ التَّأْنِيثِ السَّاكِنَةُ" : "") + doer;
-      return this.mk(L, "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ، " + b, "past verb, PASSIVE (its first and second letters ḍamma'd, a verb opening with tāʾ) — Ibn ʿAqīl", "meçhul mâzi fiil (tâ ile başlayan fiilin birinci ve ikinci harfi ötreli) — İbn Akîl", "taPassive");
+      return this.mk(L, "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ، " + b, "past verb, PASSIVE (its first and second letters ḍamma'd, a verb opening with tāʾ) — Ibn ʿAqīl", "meçhul mâzi fiil (tâ ile başlayan fiilin birinci ve ikinci harfi dammeli) — İbn Akîl", "taPassive");
     }
     const p = rows[i - 1];
     if (p && this.TA_PASS.test(this.nf(p)) && !/ُوا$|َا$/.test(this.nf(p).replace(/َتَا$/, "")) && this.isNoun(r) && !r.afterJarr && (this.rafW(r) || !this.fv(r))) {
@@ -49781,9 +49781,9 @@ class SignEngine {
   static off489 = false;
   // the eleven signs, each with its essence
   static SIGNS = {
-    damma:     { ar: "الضَّمَّةُ", en: "ḍamma", tr: "ötre (zamme)", by: "haraka" },
-    fatha:     { ar: "الْفَتْحَةُ", en: "fatḥa", tr: "üstün (fetha)", by: "haraka" },
-    kasra:     { ar: "الْكَسْرَةُ", en: "kasra", tr: "esre (kesre)", by: "haraka" },
+    damma:     { ar: "الضَّمَّةُ", en: "ḍamma", tr: "damme", by: "haraka" },
+    fatha:     { ar: "الْفَتْحَةُ", en: "fatḥa", tr: "fetha", by: "haraka" },
+    kasra:     { ar: "الْكَسْرَةُ", en: "kasra", tr: "kesre", by: "haraka" },
     sukun:     { ar: "السُّكُونُ", en: "sukūn", tr: "cezim (sükûn)", by: "haraka" },
     waw:       { ar: "الْوَاوُ", en: "the wāw", tr: "vav", by: "harf" },
     alif:      { ar: "الْأَلِفُ", en: "the alif", tr: "elif", by: "harf" },
@@ -62376,7 +62376,7 @@ const Analyze373 = { off: false, noLam: false, noBab: false, noYa: false, noName
   /* (v373-INT) «أَنَسُ بْنُ النَّضْرِ عَمُّ أَنَسِ بْنِ مَالِكٍ» (hayat-anas 1:s2): «عَمَّ» («about what?», عَنْ + مَا) is built on its fatḥa; with a ḍamma, a kasra or a tanwīn it is the uncle. */
   amm(rows){ rows.forEach(r => { if (!r || r.pk !== "ma" || !/^(?:[وف]َ)?عَم[ًٌٍُِ]ّ?$/.test(this.N(r.w))) return; let n = null; try { n = RootFinder.nounFromCorpus("عَمٌّ"); } catch (e) { n = null; } if (!n) return;
       r.kind = "noun"; r.pk = null; delete r.wajh; r.lemma = n.lemma; r.gloss = n.gloss; if (n.root) r.root = n.root; r.sure = true; r.by373 = "amm";
-      r.notes = [{ en: "«uncle»: its ending is written, and «عَمَّ» (about what?) never takes a ḍamma or a kasra", tr: "«amca»: sonu harekeli; «عَمَّ» (neyden?) ötre ya da esre almaz" }]; }); },
+      r.notes = [{ en: "«uncle»: its ending is written, and «عَمَّ» (about what?) never takes a ḍamma or a kasra", tr: "«amca»: sonu harekeli; «عَمَّ» (neyden?) damme ya da kesre almaz" }]; }); },
   /* (v373-INT) a NAME the lexicon holds, spelt as a past verb: «مِنْ حَلَبَ» (Aleppo; حَلَبَ to milk), «وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ» (Abraham's father; آزَرَ to help). No verb stands right
      after a jarr letter — «وَالِاسْمُ يُعْرَفُ بِالْخَفْضِ … وَدُخُولِ حُرُوفِ الْخَفْضِ» (al-Ājurrūmiyya) — and what follows «اسْمُ فُلَانٍ» with no verb between is the name. */
   name(rows){ for (let i = 1; i < rows.length; i++) { const r = rows[i], p = rows[i - 1]; if (!r || !p || !(r.kind || "").startsWith("verb") || r.enc) continue;
@@ -66574,9 +66574,10 @@ const Mana492 = {
         if (!f.by || f.neg) { const k = this.kana(toks, i, a); if (k === "?") return "a sister of kāna"; if (k) f.by = "كان"; } }
       else if (w === "لا" && T(/ناه|نهي/, wa + a)) { f.by = "نهي"; f.neg = true; } else if (fl.includes("ل")) f.by = "س"; else return "tawkid";
       if (ask && f.by === "لم") f.ask = true; }
-    f.has = toks.slice(i + 1, i + 3).some(x => { const y = this.ar(x); return /خبر/.test(y) && /مقدم|تقدم/.test(y) && !/المبتد/.test(y); }); f.yok = f.has || this.far(toks, i); f.ctx = this.ctx(a, toks, i); return f; },
+    f.has = toks.slice(i + 1, i + 3).some(x => { const y = this.ar(x); return /خبر/.test(y) && /مقدم|تقدم/.test(y) && !/المبتد/.test(y); }); f.yok = f.has ? 2 : this.far(toks, i); f.ctx = this.ctx(a, toks, i); return f; },
   // (ogr-076) laysa, then a preposition or a ẓarf, and only then its noun: «لَيْسَ عَلَيْكُمْ جُنَاحٌ» is «yok»; the bāʾ of «لَيْسَ بِكَافِرٍ» stands on the khabar and is only «değil»
-  far(toks, i){ const y = toks.slice(i + 1, i + 7).map(x => this.ar(x)); return y.length > 0 && /^(?:«[^»]*» )?(?:(?:ال)?[ء-ي]+ )?حرف جر|^ظرف|^جار ومجرور/.test(y[0]) && !/^الباء/.test(y[0]) && y.slice(1).some(x => /اسم «?(?:كان|ليس)/.test(x)); },
+  far(toks, i){ const y = toks.slice(i + 1, i + 7).map(x => this.ar(x)); if (!y.length || !/^(?:«[^»]*» )?(?:(?:ال)?[ء-ي]+ )?حرف جر|^ظرف|^جار ومجرور/.test(y[0]) || /^الباء/.test(y[0])) return 0;
+    const e = y.findIndex((x, n) => n && /^الواو|^فعل ماض (?:ناقص|جامد)/.test(x)); return y.slice(1, e < 0 ? y.length : e).some(x => /اسم «?(?:كان|ليس)/.test(x)) ? 2 : /^الكاف/.test(y[0]) ? 0 : 1; },
   // does the verb stand in an if-sentence? «لَمَّا» is no if: what follows it has happened
   COND: /^(?:و|ف|ل)?(?:إن|إذا|لو|لولا|من|ما|مهما|كلما|أينما|حيثما|إذما|متى|لئن|وإن|فإن|أيما)$/,
   ctx(a, toks, i){ let near = ""; for (let j = i - 1, d = 1; j >= 0; j--, d++) { const x = toks[j], w = this.w(x), y = this.ar(x); if (d > 14 || /[.:؛!؟]/.test(x.punctAfter || "")) break; if (/^(?:و|ف)?لما$/.test(w)) return false; if (/ناسخ|مشبه|توكيد ونصب|حرف نصب|موصول|استفهام/.test(y)) continue; if ((/^[وف]?إذا$/.test(w) && !/مفاجأ|فجائ/.test(y)) || (this.COND.test(w) && /شرط|لما يستقبل|امتناع|جازم|وصلي/.test(y)) || (/شرط/.test(y) && !/جواب|فعل /.test(y))) { near = w; break; } } const own = /شرط|جواب|محل جزم/.test(a); return /^(?:و|ف)?لو/.test(near) || (own && /(?:^|[^ء-ي])لو(?![ء-ي])/.test(a)) ? "law" : !!near || own; },   // «law»: Turkish -sAydI, no form of ours
@@ -66659,7 +66660,7 @@ const Mana492 = {
   pronOk(p, tok, T){ const P = this.PRO[this.GROUP[p]], en = T.en || ""; if (!P || !en || this.bare((T.tr || "") + en).includes(this.w(tok))) return true; const ws = new Set(this.words(en.replace(/I/g, "i")).map(x => x.split("'")[0])); return P.split(" ").some(x => ws.has(x)); },
   personOk(p, W, kind){ const g = new Set(W.filter(x => x[0] !== "oth" && x[0] !== "imp").map(x => x[2])), n = this.GROUP[p], in2 = (a, b) => (n === a || n === b) && (g.has(a) || g.has(b)); if ((kind === "imp" && W.some(x => x[0] === "imp")) || (kind === "past" && (n === 0 || n === 2) && W.some(x => x[0] === "oth"))) return true; return !g.size || g.has(n) || in2(0, 2) || in2(3, 4) || in2(5, 6) || (n !== 0 && n !== 2 && g.size === 1 && g.has(0)); },
   // kāna and laysa: the two verbs whose Turkish is no verb
-  nasikh(f, sen, lem){ const n = this.GROUP[f.p], sub = { 0: "", 2: "they ", 3: "you ", 4: "you ", 5: "I ", 6: "we " }[n], IDI = { 0: "", 2: "ler", 3: "n", 4: "niz", 5: "m", 6: "k" }[n], was = n === 0 || n === 5 ? "was" : "were"; if (lem === "ليس") return (f.p === 0 || f.p === 3) && f.yok && /(?:^|[^a-zçğıöşü])yok(?:tur|tu|muş)?(?![a-zçğıöşü])/.test(this.low((sen.translation || {}).tr)) ? { tr: "yok", en: "there is no", kind: "aor", neg: true } : { tr: "değil" + { 0: "", 2: "ler", 3: "sin", 4: "siniz", 5: "im", 6: "iz" }[n], en: sub + ({ 0: "is", 5: "am" }[n] || "are") + " not", kind: "aor", neg: true };
+  nasikh(f, sen, lem){ const n = this.GROUP[f.p], sub = { 0: "", 2: "they ", 3: "you ", 4: "you ", 5: "I ", 6: "we " }[n], IDI = { 0: "", 2: "ler", 3: "n", 4: "niz", 5: "m", 6: "k" }[n], was = n === 0 || n === 5 ? "was" : "were"; if (lem === "ليس") return (f.p === 0 || f.p === 3) && f.yok && /(?:^|[^a-zçğıöşü])yok(?:tur|tu|muş)?(?![a-zçğıöşü])/.test(this.low((sen.translation || {}).tr)) && (f.yok === 2 || !this.low((sen.translation || {}).tr).includes("değil")) ? { tr: "yok", en: "there is no", kind: "aor", neg: true } : { tr: "değil" + { 0: "", 2: "ler", 3: "sin", 4: "siniz", 5: "im", 6: "iz" }[n], en: sub + ({ 0: "is", 5: "am" }[n] || "are") + " not", kind: "aor", neg: true };
     if (f.cited) return f.t === "mazi" ? { tr: "idi" + IDI, en: sub + was, kind: "past", neg: false } : null; if (f.ctx || f.by.startsWith("dua") || (f.neg && f.then)) return null; if (f.t !== "mazi" && f.by !== "لم") return "ol";
     if ((f.p === 0 || f.p === 3) && f.has && (f.neg ? /yok(?:tu|muş)/ : /var(?:dı|mış)/).test(this.low((sen.translation || {}).tr))) return { tr: f.neg ? "yoktu" : "vardı", en: f.neg ? "there was no" : "there was", kind: "past", neg: f.neg }; return { tr: (f.neg ? "değildi" : "idi") + IDI, en: sub + was + (f.neg ? " not" : ""), kind: "past", neg: f.neg }; },
   of(tok, sen, i, entry, why){ const D = this.data(), no = (s, f) => why ? { silent: s, f } : null; if (!D || !tok || !sen || !entry || tok.lahn || tok.pos !== "verb") return null; const toks = sen.tokens || []; if (i === undefined || i === null) i = toks.indexOf(tok); if (i < 0) return null;
@@ -66667,14 +66668,14 @@ const Mana492 = {
     if ((lem === "كان" || lem === "ليس") && !open && !/تام[ةا]?(?![ء-ي])/.test(f.a)) { f.then = (toks[i + 1] || {}).pos === "verb"; const r = this.nasikh(f, sen, lem); if (r !== "ol") return r ? Object.assign(r, { sure: true, f }) : no("kāna here", f); entry = { lemma: entry.lemma, gloss: { tr: "olmak", en: "to be" } }; }
     if ((/زال|^يزال|نعم$|بئس$|عسى$|حبذا|كاد$|ليس$|^تعالى$|ينبغي|^هات$/.test(lem) && lem !== "أزال") || (lem === "دام" && i && /^[وف]?ما$/.test(this.w(toks[i - 1]))) || /تعجب/.test(f.a)) return no("frozen", f); const pas = f.v === "pas", own = /^[ء-ي]ُ/.test(this.neat(entry.lemma)); if (own && !pas) return no("a passive lemma", f);
     // (ogr-080) an idol is not served with «ibadet»: where the line says «tap-», so does the card; God's own name after the verb keeps «kulluk»
-    const tap = lem === "عبد" && this.words(T.tr).some(x => /^tap(?!ın[ağ]|u|taz)/.test(x)) && !(toks[i + 1] && /^(?:الله|لله|الرحمن|رب)/.test(this.w(toks[i + 1]).replace(/\u0671/g, "ا")) && this.senses(entry, "tr").some(x => this.seenTr(x.s, pas, T.tr).length));
+    const tap = lem === "عبد" && this.words(T.tr).some(x => /^tap(?!ın[ağ]|u|taz)/.test(x)) && !(toks[i + 1] && /^(?:الله|لله|الرحمن|رب)/.test(this.w(toks[i + 1]).replace(/\u0671/g, "ا")) && this.senses(entry, "tr").some(x => new RegExp("(?:^|[^a-zçğıöşüâîû])" + x.s.split(" ")[0]).test(this.low(T.tr))));
     const G = {}; for (const l of ["tr", "en"]) { G[l] = this.senses(entry, l).filter(x => x.pas <= pas && !(f.by.startsWith("dua") && ["namaz kıl", "pray", "perform the prayer", "selâm ver", "greet"].includes(x.s)) && !(pas && !x.pas && !own && (l === "tr" ? /[ıiuü]n[ıiuü] \S+$/ : /^(?!give )\S+ (?:its|an?|the) /).test(x.s))); if (l === "tr" && G.tr.length > 1) G.tr = G.tr.filter(x => x.s !== "et"); if (tap && l === "tr") G.tr = [{ g: -1, s: "tap", alt: false, pas: false, need: false, nar: false }]; G[l].forEach(x => { x.p = pas && !x.pas && !own; x.W = l === "tr" ? this.seenTr(x.s, x.p, T.tr) : [...this.seenEn(x.s, T.en)]; }); }
     const ng = l => Math.max(-1, ...G[l].map(x => x.g)) + 1, same = ng("tr") === ng("en") && ng("tr") > 1, hit = l => G[l].filter(x => x.W.length), htr = hit("tr"), hen = hit("en");
     if (this.BI.has(lem) && !htr.length && this.bi(toks, i)) return no("the bāʾ may turn the verb", f); if (lem === "تاب" && toks.slice(i + 1, i + 4).some(x => /^(?:على|علي[هكن]?(?:م|ما|ا|نا)?)$/.test(this.w(x)))) return no("tāba ʿalā", f); if (lem === "صلى" && f.by.slice(0, 3) !== "dua" && !/namaz/.test(((entry || {}).gloss || {}).tr) && !toks.slice(i + 1, i + 3).some(x => /^(?:الله|على|علي[هكن]?(?:م|ما|ا|نا)?)$/.test(this.w(x)))) return no("a prayer or a blessing", f);
     // «güç yetirmek» under the dictionary's «takdir etmek»; «تُوُفِّيَ: vefat etti» under «tam almak»; دَعَا of men called to a thing
     const after = toks.slice(i + 1, i + 5).map(x => this.w(x)), word = this.w(tok); if (lem === "قدر" && !htr.length && !G.tr.some(x => /güç|yapabil/.test(x.s)) && !tok.s.full.includes(this.S) && after.some(x => /^(?:على|علي[هكن]?(?:م|ما|ا|نا)?|أن)$/.test(x))) return no("to be able, or to decree", f);
     // «he drove him to it» is no carrying; ḥaml ʿalā is the grammarians' own word
-    if (lem === "حمل" && !htr.length && /(?:^| )(?:sevk|sürükle|zorla|atıl|habersiz bırak)/.test(this.low(T.tr))) return no("ḥamala ʿalā", f);
+    if (!htr.length && this.data().oteki[lem] && !this.neat(entry.lemma).includes(this.S) && new RegExp("(?:^|[^a-zçğıöşüâîû])(?:" + this.data().oteki[lem] + ")").test(this.low(T.tr))) return no("another use of the verb", f);
     if (lem === "حمل" && after.slice(0, 3).some(x => /^(?:على|علي[هكن]?(?:م|ما|ا|نا)?)$/.test(x))) { const z = G.tr.find(x => x.s === "bir lafzı ötekine hamlet"), y = G.en.find(x => x.s === "construe one wording by another"); if (z && y && !(htr.length && htr[0].s !== z.s)) { G.tr = [{ ...z, s: "hamlet" }]; G.en = [{ ...y, s: "construe" }]; } }
     if (lem === "صرف" && !htr.length && !hen.length && after.some(x => /^عن(?:ه|ها|هم|ك|ي|نا)?$/.test(x))) return no("to turn away, or to decline", f);
     if (pas && !htr.length && new RegExp("(?:^|[^ء-ي])" + word.replace(/^[وف](?=...)/, "") + "\\s*:").test(this.bare(((entry || {}).gloss || {}).tr))) return no("the dictionary gives this form a sense of its own", f);
