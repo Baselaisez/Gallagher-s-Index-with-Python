@@ -86,8 +86,8 @@
     "mabnī",
     "built"
    ],
-   "plain_tr": "Cümledeki yeri değişse de sonu değişmeyen kelime.",
-   "plain_en": "A word whose ending does not change with its job.",
+   "plain_tr": "Sonu değişmeyen kelime; i'râbı mahallendir.",
+   "plain_en": "A word whose ending never changes; iʿrāb only by place.",
    "note": "al-murab-wal-mabni-wal-irab"
   },
   {
@@ -100,8 +100,8 @@
    "forms_en": [
     "muʿrab"
    ],
-   "plain_tr": "Sonu, cümledeki yerine göre değişen kelime.",
-   "plain_en": "A word whose ending changes with its job.",
+   "plain_tr": "Sonu âmiline göre değişen kelime; i'râbı lafzen veya takdîrendir.",
+   "plain_en": "A word whose ending follows its governor, spoken or estimated.",
    "note": "al-murab-wal-mabni-wal-irab"
   },
   {
@@ -116,8 +116,8 @@
     "the seat of",
     "mahallī"
    ],
-   "plain_tr": "Hâl sonda görünmez; yalnız yeri o hâldedir.",
-   "plain_en": "The ending does not show it; only the place does.",
+   "plain_tr": "Sonda görünmeyen, yalnız orada varsaydığımız i'râb.",
+   "plain_en": "iʿrāb we suppose there; the ending does not show it.",
    "note": "al-taqdiri-al-sabi-wal-mahalli-wal-mabni-wa-aqsamuh"
   },
   {
@@ -132,8 +132,8 @@
     "estimated",
     "taqdīrī"
    ],
-   "plain_tr": "İşaret söylenmez, ama orada var sayılır.",
-   "plain_en": "Not pronounced, but counted as there.",
+   "plain_tr": "Dile ağır gelme gibi bir engelle söylenmez; sonda var sayılır.",
+   "plain_en": "Something, like heaviness, stops it being said; counted as there.",
    "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal"
   },
   {
@@ -193,8 +193,8 @@
     "deputy doer",
     "nāʾib al-fāʿil"
    ],
-   "plain_tr": "Yapan söylenmeyince onun yerine geçen kelime.",
-   "plain_en": "Takes the doer's place when the doer is not named.",
+   "plain_tr": "Yapan açıkça söylenmeyince onun yerine geçen ve özünde nesne olan kelime.",
+   "plain_en": "Really an object; stands in for a doer not named.",
    "note": "naib-al-fail"
   },
   {
@@ -211,7 +211,7 @@
     "its object",
     "verb's object"
    ],
-   "plain_tr": "İşin kendisine yapıldığı kişi veya şey.",
+   "plain_tr": "İşin kendisine yapıldığı kişi veya şey, nesne.",
    "plain_en": "The person or thing the action is done to.",
    "note": "maful-bihi"
   },
@@ -226,8 +226,8 @@
    "forms_en": [
     "mubtadaʾ"
    ],
-   "plain_tr": "İsimle başlayan cümlede kendisinden söz edilen.",
-   "plain_en": "What a sentence that begins with a noun is about.",
+   "plain_tr": "Tanımlanan: mübtedâ ile haber bir tanım cümlesidir. Sonra da gelebilir.",
+   "plain_en": "What is being defined; it can come after its khabar.",
    "note": "mubtada-khabar"
   },
   {
@@ -241,8 +241,8 @@
     "khabar",
     "predicate"
    ],
-   "plain_tr": "İsim cümlesinde konu hakkında söylenen söz.",
-   "plain_en": "What is said about the subject of a noun sentence.",
+   "plain_tr": "Tanım cümlesinde mübtedâ hakkında söylenen söz.",
+   "plain_en": "What is said about the mubtadaʾ, to define it.",
    "note": "mubtada-khabar"
   },
   {
@@ -333,8 +333,8 @@
    "forms_en": [
     "hangs on"
    ],
-   "plain_tr": "Bağlı: anlamı o kelimeyle tamamlanır.",
-   "plain_en": "It belongs to that word and completes its meaning.",
+   "plain_tr": "Bağlı, anlamın edatla veya kendisiyle tamamlandığı kelime.",
+   "plain_en": "Bound: the word whose meaning a particle phrase completes.",
    "note": "al-amil-wa-aqsamuh"
   },
   {
@@ -458,8 +458,8 @@
     "defective verb",
     "defective past verb"
    ],
-   "plain_tr": "Fâille yetinmeyen, haber de isteyen fiil: «idi».",
-   "plain_en": "A verb that also needs a khabar: «was».",
+   "plain_tr": "Fâili değil, ismi ve haberi olan fiil: «idi».",
+   "plain_en": "A verb with ism and khabar, no doer: «was».",
    "note": "kana-wa-akhawatuha",
    "only": [
     "كان",
@@ -695,16 +695,19 @@
   },
   {
    "id": "khamsaism",
-   "tr": "esmâ-i hamse",
-   "en": "the five nouns",
+   "tr": "esmâ-i sitte",
+   "en": "the six nouns",
    "forms_tr": [
-    "esmâ-i hamse"
+    "esmâ-i sitte",
+    "esmâ-i hamse",
+    "altı isim"
    ],
    "forms_en": [
+    "six nouns",
     "five nouns"
    ],
-   "plain_tr": "Hareke yerine harf alan beş isim: «baba» gibi.",
-   "plain_en": "Five nouns that take a letter as sign: like «father».",
+   "plain_tr": "Harfle i'rablanan altı isim («baba» gibi); bazı kitaplar beş sayar.",
+   "plain_en": "Six nouns with a letter sign; some books count five.",
    "note": "five-nouns"
   },
   {

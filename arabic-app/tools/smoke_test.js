@@ -8096,7 +8096,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         alaNote: alaRow && alaRow.notes.some(n => /التَّنْبِيه|ALERTING/.test((n.ar || '') + (n.en || ''))),
         // the five-nouns host under its pronoun: a noun by table, kaf = mudaf ilayh
         akhKind: akh && akh.kind,
-        akhFive: akh && akh.notes.some(n => /FIVE NOUNS|الْأَسْمَاء/.test((n.ar || '') + (n.en || ''))),
+        akhFive: akh && akh.notes.some(n => /SIX NOUNS|الْأَسْمَاء/.test((n.ar || '') + (n.en || ''))),
         akhMaful: akh && akh.notes.some(n => /maf'ul bihi/.test(n.en || '')),
       };
     });
@@ -8258,7 +8258,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         k2ends: f2[0] && f2[0].pieces.map(p => p.idx),
         k3: f3[0] && f3[0].key,
         k7: f7[0] && f7[0].key, v7: rows7[0] && rows7[0].kind,
-        akh7: rows7[3] && rows7[3].notes.some(n => /FIVE NOUNS/.test(n.en || '')),
+        akh7: rows7[3] && rows7[3].notes.some(n => /SIX NOUNS/.test(n.en || '')),
         k4: f4[0] && f4[0].key, k5: f5[0] && f5[0].key, k6: f6[0] && f6[0].key,
         c1q: rowsC1[0] && !!rowsC1[0].istifham, c1n: fC1.length,
         c2kind: rowsC2[0] && rowsC2[0].kind, c2pk: rowsC2[0] && (rowsC2[0].pk || null),
@@ -8842,7 +8842,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         const rows = an(s); const r0 = rows[i];
         return { kind: r0.kind, sure: !!r0.sure,
                  k: (CaseEngine.claim(rows, i) || {}).k || null,
-                 five: (r0.notes || []).some(n => /FIVE NOUNS/.test(n.en || '')) };
+                 five: (r0.notes || []).some(n => /SIX NOUNS/.test(n.en || '')) };
       };
       return {
         chapters: st.chapters.length, n: ch.sentences.length, t: toks.length,
