@@ -258,7 +258,7 @@ def verb(v):
     un = lambda k: c[k] + END["un"] if c.get(k) else None
     neg = lambda w, k: f"{w} {c[k]}" if c.get(k) else None
     return {"r": v["root"], "b": v["bab"], "f": [c.get("mazi"), c.get("mudari"), m, un("fail"), un("maful") if t[4] else None, neg("لَمْ", "majzum"), neg("لَمَّا", "majzum"), neg("مَا", "mudari"), neg("لَا", "mudari"), neg("لَنْ", "mansub")],
-            "tr": [t[0], t[1], t[2], t[3], t[4] or None, t[5], "henüz " + t[5], t[6], f"{t[7]}, {t[8]}", "asla " + t[8]],
+            "tr": [t[0], t[1], t[2], t[3], t[4] or None, t[5], "henüz " + t[5], t[6], f"{t[7]}, {t[8]}", "kesinlikle " + t[8]],
             "en": [f"he {p}", f"he {s}", ing, f"one who {s}", (f"what is {pp}" if v.get("thing") else f"one who is {pp}") if t[4] else None, f"he did not {b}", f"he has not {pp} yet", f"he does not {b} now" if v.get("state") else f"he is not {ing}", f"he does not {b}, he will not {b}", f"he will never {b}"]}
 
 
@@ -382,7 +382,7 @@ def agree(D):
                             a = (run.split() or [""])[-1] + " " + a
                             for x in w.split(","):          # «açmaz, açmayacak»: either will do
                                 x = x.strip()
-                                if FINITE[l].search(x) and len(x.split()) <= 4: pairs.setdefault((a, l), set()).add(re.sub("asla ", "", re.sub("^(?:he|she|it) ", "", x.replace(" never ", " not "))))
+                                if FINITE[l].search(x) and len(x.split()) <= 4: pairs.setdefault((a, l), set()).add(re.sub("^(?:he|she|it) ", "", x.replace(" never ", " not ")))
             rows = [y["w"] for y in s["tale"]["sens"]] + [q["ar"] for k in ("recall", "qs") for q in s[k] if q["k"] == "who" and q.get("ar")]
             for x, y in ((x, row[i - 1][0] if i else "") for row in rows for i, x in enumerate(row)):
                 a = re.sub("[^\u0621-\u0652\u0670]+$", "", x[0]); y = re.sub("^[وف]\u064E", "", y); y = y if y in GOV else ""
