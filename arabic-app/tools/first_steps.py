@@ -12,6 +12,8 @@
      a written word («wr») is one single word, shown on a screen before it;
   7  a changed form (ال, tanwin, an attached pronoun, a person of the past verb, a line of verb, doer and done-to) is built here again from its word by rule and must be the one written out; an ending
      asked for is asked among forms that share the rest of the word; a form is asked only after its kind had a screen of its own;
+  8  (v493-KIT) a word whose picture is empty is never asked or offered by its picture, only by its meaning; the steps are read a second time with the pools they had
+     before («pool0», «was»: the old words a learner's cards still ask), and every rule holds there too; the shorter closing line («end0») is the story's own as well;
   6  the page draws near and far with a dot and a dotted line only: no person, face, hand or silhouette (the owner's picture rule);
 """
 import json, re, sys
@@ -43,6 +45,13 @@ def form(t, w, near, verb):
     return w[:-1] + ("\u0650" if t == "i" else "\u064F") + PRO[t]
 
 
+def before(D, s):
+    """the step as it was before its words changed: its old pool, and the old words where a question names one"""
+    m = lambda x: x if not isinstance(x, str) else re.sub(r"^\w+", lambda k: D["was"].get(k[0], k[0]), x)
+    d = lambda x: [m(x[0]), x[1]] if isinstance(x, list) else m(x)
+    return dict(s, pool=s.get("pool0") or s["pool"], end=dict(s["end"], **(s.get("end0") or {})), items=[dict(i, **{k: ([d(x) for x in i[k]] if k == "x" else m(i[k])) for k in ("w", "f", "x") if k in i}) for i in s["items"]])
+
+
 def check(D=None):
     D = D or json.loads((ROOT / "content/first_steps.json").read_text(encoding="utf-8")); bad = []; W, M = D["words"], D["dem"]
     pk = {p.name: p for p in l12()}; gl = {}
@@ -55,7 +64,7 @@ def check(D=None):
         es = gl.get(w["lex"], [])
         if not any(TAN.sub("", e["lemma"]).rstrip("\u064F") == TAN.sub("", w["ar"]) for e in es): bad.append(f"{k}: {w['ar']} is not the lemma of «{w['lex']}» in a story of level 1–2 ({[e['lemma'] for e in es][:3]})")
         if any((e.get("gender") or w["g"])[0] != w["g"] for e in es): bad.append(f"{k}: gender")
-        if not list((ROOT / "content/covers").glob(w["pic"] + ".*")): bad.append(f"{k}: no picture «{w['pic']}»")
+        if w["pic"] and not list((ROOT / "content/covers").glob(w["pic"] + ".*")): bad.append(f"{k}: no picture «{w['pic']}»")
         if (w["g"] == "f") != ("ة" in w["ar"]): bad.append(f"{k}: the steps say «feminine = ة», this word breaks it")
         if w["near"] != dem[w["g"], 0] + " " + w["ar"] or w["far"] != dem[w["g"], 1] + " " + w["ar"]: bad.append(f"{k}: near/far")
         for l in ("en", "tr"):
@@ -78,8 +87,11 @@ def check(D=None):
     for l in ("en", "tr"):
         if len({f[l] for f in F.values()}) != len(F): bad.append("two forms with one meaning")
     if len({w["tr"] for w in W.values()}) != len(W) or len({w["en"] for w in W.values()}) != len(W): bad.append("two words with one meaning")
-    met, dm, kinds = set(), set(), {"q"}
-    for s in D["steps"]:
+    if set(D["fresh"]) != {k for T in (W, V) for k, x in T.items() if not x.get("old")} - {b for s in D["steps"] for b in re.findall(r"\w+", json.dumps([before(D, s)["pool"], before(D, s)["items"]]))}: bad.append("fresh: the words the older steps did not have")
+    nopic = {k for k, w in W.items() if not w["pic"]}; gone = {k for T in (W, V, LN) for k, x in T.items() if x.get("old")}
+    for s, was in [(s, 0) for s in D["steps"]] + [(before(D, s), 1) for s in D["steps"]]:
+        if s["id"] == D["steps"][0]["id"]: met, dm, kinds = set(), set(), {"q"}
+        if not was and gone & ({x for v in s["pool"].values() for x in v} | set(re.findall(r'"(\w+)(?:\.\w+)?"', json.dumps([[i.get("w"), i.get("f"), i.get("x")] for i in s["items"]])))): bad.append(f"{s['id']}: an old word in the new steps")
         P = {f"${k}{i}": w for k, v in s["pool"].items() for i, w in enumerate(v)}; g = lambda x: W[P.get(x, x)]["g"]; n = 0; fk = lambda x: F[re.sub(r"^\$\w+", lambda m: P[m[0]], x)]
         for i, it in enumerate(s["items"]):
             at = f"{s['id']} {i + 1}"; k = it["k"]
@@ -108,6 +120,7 @@ def check(D=None):
                 bad += [f"{at}: the word «{o['b']}» was not shown before" for o in os if (o["b"] in W and o["b"] not in met) or (o["b"] in LN and not {LN[o["b"]]["s"], LN[o["b"]]["o"]} <= met)]
                 continue
             w, far = it["w"], it.get("far"); W[P.get(w, w)]
+            if P.get(w, w) in nopic and k != "see" or (k in ("w2p", "s2p") and nopic & {P.get(y, y) for x in it["x"] for y in (x if isinstance(x, list) else [x]) if isinstance(y, str)}): bad.append(f"{at}: a word without a picture is asked by its picture")
             if k in ("see", "say"):
                 new = (it.get("new") or w) if k == "say" else (it.get("mark") if it.get("known") else w)
                 if n: bad.append(f"{at}: a second new thing before a question")
