@@ -400,7 +400,7 @@
      ],
      "irab": {
       "ar": "نَعْتٌ لِـ«رَجُلٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "An adjective (naʿt) «a man», in raf'.",
+      "en": "An adjective (naʿt) of «a man», in raf'.",
       "tr": "Na't («racülün»), merfû."
      },
      "punctAfter": "."
@@ -457,7 +457,7 @@
       "smart": "عَنْ",
       "bare": "عن"
      },
-     "lex": "an-jarr",
+     "lex": "an",
      "pos": "prep",
      "grammar": [
       "huruf-jarr"
@@ -835,57 +835,41 @@
   {
    "id": "s6",
    "translation": {
-    "en": "The people brought a chair.",
-    "tr": "İnsanlar bir kürsü getirdi."
+    "en": "A chair was brought.",
+    "tr": "Bir kürsü getirildi."
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَجَاءَ",
-      "smart": "وَجَاءَ",
-      "bare": "وجاء"
+      "full": "فَأُتِيَ",
+      "smart": "فَأُتِيَ",
+      "bare": "فأتي"
      },
-     "lex": "jaa",
+     "lex": "ata",
      "pos": "verb",
      "grammar": [
       "thulathi-mujarrad-babs",
-      "hollow-verbs",
-      "mahmuz-verbs"
+      "naqis-verbs",
+      "mahmuz-verbs",
+      "naib-al-fail"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَجَاءَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ.",
-      "en": "The waw conjoins; a past verb built on fatḥa; its doer follows.",
-      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili sonra gelir."
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَأُتِيَ فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى الْفَتْحِ.",
+      "en": "The fa conjoins; a past verb in the passive, built on fatḥa.",
+      "tr": "«bunun üzerine» + Meçhul mâzî, fetha üzere mebnî."
      },
      "segments": [
       {
-       "form": "وَ",
-       "lex": "wa",
+       "form": "فَ",
+       "lex": "fa",
        "pos": "conj"
       },
       {
-       "form": "جَاءَ",
-       "lex": "jaa",
+       "form": "أُتِيَ",
+       "lex": "ata",
        "pos": "verb"
       }
      ]
-    },
-    {
-     "surface": {
-      "full": "النَّاسُ",
-      "smart": "النَّاسُ",
-      "bare": "الناس"
-     },
-     "lex": "nas",
-     "pos": "noun",
-     "grammar": [
-      "fail"
-     ],
-     "irab": {
-      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The doer (fāʿil), in raf'.",
-      "tr": "Fâil, merfû."
-     }
     },
     {
      "surface": {
@@ -896,12 +880,13 @@
      "lex": "bi",
      "pos": "prep",
      "grammar": [
-      "huruf-jarr"
+      "huruf-jarr",
+      "naib-al-fail"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَكُرْسِيٍّ مَجْرُورٌ بِالْكَسْرَةِ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«جَاءَ».",
-      "en": "The ba is a jarr letter; a noun, in jarr; the phrase hangs on «came».",
-      "tr": "Bâ cer harfi; İsim, mecrûr; câr-mecrûr «جَاءَ» fiiline müteallik."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَكُرْسِيٍّ مَجْرُورٌ بِالْكَسْرَةِ — وَالْجَارُّ وَالْمَجْرُورُ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلٍ.",
+      "en": "The ba is a jarr letter; a noun, in jarr; the phrase stands as the deputy doer, in the seat of raf'.",
+      "tr": "Bâ cer harfi; isim, mecrûr; câr-mecrûr nâib-i fâil olarak mahallen merfû."
      },
      "segments": [
       {

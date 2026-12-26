@@ -13,7 +13,7 @@ Raf, Abdülfettâh Ebû Gudde'nin «er-Resûlü'l-muallim ﷺ» kitabının konu
 | Bir Kare ve Bir Çizgi | Buhârî 6417, 8:89 | Buhârî | yok |
 | Ondan Güzel Bir Öğretmen Görmedim | Müslim 537, 1:381-382, ilk kısım | Müslim | Azarlamayan Öğretmen |
 
-Sade anlatımlarda Peygamber ﷺ'in sözleri hadisteki lafzıyla durur, hiçbiri sadeleştirilmedi. Yalnız anlatanın cümleleri bizimdir. İkisinin sade anlatımı yoktur, çünkü onlar kısa konuşmalardır; anlatım, onun sözlerini tekrar etmekten öteye geçmezdi.
+Sade anlatımlarda Peygamber ﷺ'in sözleri hadisteki lafzıyla durur, hiçbiri sadeleştirilmedi (Ebû Rifâa hadisinde onun bir sözü aktarılmaz; sade anlatımında da yoktur). Yalnız anlatanın cümleleri bizimdir. İkisinin sade anlatımı yoktur, çünkü onlar kısa konuşmalardır; anlatım, onun sözlerini tekrar etmekten öteye geçmezdi.
 
 ## Sorular
 
@@ -32,7 +32,7 @@ Her satıra «olur», «olmaz» ya da doğrusunu yazmanız yeter.
 11. **Muâviye.** «فَلَمَّا رَأَيْتُهُمْ يُصَمِّتُونَنِي، لَكِنِّي سَكَتُّ»: «لَمَّا»nın cevabı mahzûf sayıldı, tercümede üç nokta ile gösterildi. Uygun mu?
 12. **Muâviye.** «مَا كَهَرَنِي»: «azarlamadı» dedik. «Yüzünü ekşitmedi» mi olsun?
 13. **Sade anlatımlar.** Râvinin sözlerini kendi kelimelerimizle söylemek, hadisin aslı aynı rafta durduğu ve metnin üstünde «YENİDEN ANLATIM» yazdığı hâlde, sizce uygun mu? Uygun değilse dördü tek bir satırla kaldırılır.
-14. **Harekeler.** Müslim ve Ebû Dâvûd metinleri kaynakta az harekelidir. Eksik harekeleri biz koyduk; okurken gördüğünüz yanlışı yazmanızı rica ederiz.
+14. **Harekeler.** Ebû Dâvûd metni kaynakta kısmen harekelidir; Müslim'deki Muâviye hadisinde bir satır («يرحمك الله … واثكل») harekesizdir. Buhârî metinleri ve Müslim'deki Ebû Rifâa hadisi harekelidir. Eksik harekeleri biz koyduk; okurken gördüğünüz yanlışı yazmanızı rica ederiz.
 
 ## Alınmayanlar
 

@@ -4,8 +4,8 @@
   {
    "id": "s1",
    "translation": {
-    "en": "Anas said: The Prophet (peace and blessings be upon him) used to visit us.",
-    "tr": "Enes dedi ki: Peygamber (sallallâhu aleyhi ve sellem) bize uğrardı."
+    "en": "Anas said:",
+    "tr": "Enes dedi ki:"
    },
    "tokens": [
     {
@@ -43,7 +43,16 @@
       "tr": "Fâil, merfû."
      },
      "punctAfter": ":"
-    },
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "The Prophet (peace and blessings be upon him) used to visit us.",
+    "tr": "Peygamber (sallallâhu aleyhi ve sellem) bize uğrardı."
+   },
+   "tokens": [
     {
      "surface": {
       "full": "كَانَ",
@@ -206,7 +215,7 @@
      ],
      "irab": {
       "ar": "حَرْفُ جَرٍّ، وَنَا ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى أَنَسٍ وَأَهْلِهِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَدْخُلُ».",
-      "en": "A jarr letter with an attached pronoun in the seat of jarr (Anas and his family); the phrase hangs on «came in».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (Anas and his family); the phrase hangs on «come in».",
       "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (Enes ve ailesi); câr-mecrûr «يَدْخُلُ» fiiline müteallik."
      },
      "segments": [
@@ -226,7 +235,7 @@
    ]
   },
   {
-   "id": "s2",
+   "id": "s3",
    "translation": {
     "en": "I had a little brother,",
     "tr": "Benim küçük bir kardeşim vardı;"
@@ -280,9 +289,9 @@
       "mubtada-khabar"
      ],
      "irab": {
-      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The mubtadaʾ, placed after its khabar, in raf'.",
-      "tr": "Sonraya bırakılmış mübtedâ, merfû."
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ — وَجُمْلَةُ الْمُبْتَدَأِ وَالْخَبَرِ فِي مَحَلِّ نَصْبٍ حَالٌ.",
+      "en": "The mubtadaʾ, placed after its khabar, in raf'; the sentence is a ḥāl, in the seat of nasb.",
+      "tr": "Sonraya bırakılmış mübtedâ, merfû; isim cümlesi hâl olarak mahallen mansûb."
      }
     },
     {
@@ -298,18 +307,18 @@
      ],
      "irab": {
       "ar": "نَعْتٌ لِـ«أَخٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "An adjective (naʿt) «brother», in raf'.",
+      "en": "An adjective (naʿt) of «brother», in raf'.",
       "tr": "Na't («ahun»), merfû."
      },
-     "punctAfter": "."
+     "punctAfter": "،"
     }
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "translation": {
-    "en": "called Abū ʿUmayr.",
-    "tr": "künyesi Ebû Umeyr'di."
+    "en": "called Abū ʿUmayr;",
+    "tr": "künyesi Ebû Umeyr'di;"
    },
    "tokens": [
     {
@@ -354,9 +363,9 @@
       "five-nouns"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مُضَافٌ.",
-      "en": "The khabar, in raf' by the waw (one of the five nouns), annexed.",
-      "tr": "Haber, merfû (vâv ile; beş isimden), muzâf."
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ، مُضَافٌ — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ نَعْتٌ.",
+      "en": "The khabar, in raf' by the waw (one of the five nouns), annexed; the clause is an adjective in the seat of raf'.",
+      "tr": "Haber, merfû (vâv ile; beş isimden), muzâf; cümle na't olarak mahallen merfû."
      }
     },
     {
@@ -375,61 +384,48 @@
       "en": "The second term of the iḍāfa, in jarr.",
       "tr": "Muzâfun ileyh, mecrûr."
      },
-     "punctAfter": "."
+     "punctAfter": "،"
     }
    ]
   },
   {
-   "id": "s4",
+   "id": "s5",
    "translation": {
-    "en": "The boy had a nughar.",
-    "tr": "Çocuğun bir nugarı vardı."
+    "en": "and the boy had a nughar",
+    "tr": "çocuğun bir nugarı vardı,"
    },
    "tokens": [
     {
      "surface": {
-      "full": "الصَّبِيُّ",
-      "smart": "الصَّبِيُّ",
-      "bare": "الصبي"
-     },
-     "lex": "sabi-boy",
-     "pos": "noun",
-     "grammar": [
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The mubtadaʾ, in raf'.",
-      "tr": "Mübtedâ, merfû."
-     }
-    },
-    {
-     "surface": {
-      "full": "لَهُ",
-      "smart": "لَهُ",
-      "bare": "له"
+      "full": "وَلِلصَّبِيِّ",
+      "smart": "وَلِلصَّبِيِّ",
+      "bare": "وللصبي"
      },
      "lex": "li",
      "pos": "prep",
      "grammar": [
-      "huruf-jarr",
-      "al-bariz-al-muttasil"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى الصَّبِيِّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
-      "en": "A jarr letter with an attached pronoun in the seat of jarr (the boy); the phrase hangs on an omitted predicate placed first.",
-      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (çocuk); câr-mecrûr öne alınmış mahzûf habere müteallik."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَاللَّامُ حَرْفُ جَرٍّ، وَالصَّبِيِّ مَجْرُورٌ بِالْكَسْرَةِ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
+      "en": "The waw conjoins; the lam is a jarr letter; a noun, in jarr; the phrase hangs on an omitted predicate placed first.",
+      "tr": "«ve» + Lâm cer harfi; isim, mecrûr; câr-mecrûr öne alınmış mahzûf habere müteallik."
      },
      "segments": [
       {
-       "form": "لَ",
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لِ",
        "lex": "li",
        "pos": "prep"
       },
       {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
+       "form": "الصَّبِيِّ",
+       "lex": "sabi-boy",
+       "pos": "noun"
       }
      ]
     },
@@ -445,16 +441,72 @@
       "mubtada-khabar"
      ],
      "irab": {
-      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ «الصَّبِيُّ».",
-      "en": "The mubtadaʾ, placed after its khabar, in raf'; the sentence is the khabar of «the boy», in the seat of raf'.",
-      "tr": "Sonraya bırakılmış mübtedâ, merfû; isim cümlesi «es-sabiyyü»nün haberi olarak mahallen merfû."
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ — وَالْجُمْلَةُ مَعْطُوفَةٌ عَلَى «لِي أَخٌ».",
+      "en": "The mubtadaʾ, placed after its khabar, in raf'; the sentence is conjoined to «I had a brother».",
+      "tr": "Sonraya bırakılmış mübtedâ, merfû; cümle «lî ahun» cümlesine ma'tûftur."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "translation": {
+    "en": "that he used to play with.",
+    "tr": "onunla oynardı."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "يَلْعَبُ",
+      "smart": "يَلْعَبُ",
+      "bare": "يلعب"
      },
+     "lex": "laiba",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الصَّبِيِّ — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ نَعْتٌ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (the boy); the clause is an adjective in the seat of raf'.",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (çocuk); cümle na't olarak mahallen merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِهِ",
+      "smart": "بِهِ",
+      "bare": "به"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى الطَّائِرِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَلْعَبُ».",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (the bird); the phrase hangs on «play».",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (kuş); câr-mecrûr «يَلْعَبُ» fiiline müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
      "punctAfter": "."
     }
    ]
   },
   {
-   "id": "s5",
+   "id": "s7",
    "translation": {
     "en": "The nughar is a small bird.",
     "tr": "Nugar küçük bir kuştur."
@@ -507,7 +559,7 @@
      ],
      "irab": {
       "ar": "نَعْتٌ لِـ«طَائِرٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "An adjective (naʿt) «a bird», in raf'.",
+      "en": "An adjective (naʿt) of «a bird», in raf'.",
       "tr": "Na't («tâirun»), merfû."
      },
      "punctAfter": "."
@@ -515,81 +567,7 @@
    ]
   },
   {
-   "id": "s6",
-   "translation": {
-    "en": "The boy played with it.",
-    "tr": "Çocuk onunla oynardı."
-   },
-   "tokens": [
-    {
-     "surface": {
-      "full": "يَلْعَبُ",
-      "smart": "يَلْعَبُ",
-      "bare": "يلعب"
-     },
-     "lex": "laiba",
-     "pos": "verb",
-     "grammar": [
-      "thulathi-mujarrad-babs"
-     ],
-     "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ بَعْدَهُ.",
-      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer follows.",
-      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili sonra gelir."
-     }
-    },
-    {
-     "surface": {
-      "full": "بِهِ",
-      "smart": "بِهِ",
-      "bare": "به"
-     },
-     "lex": "bi",
-     "pos": "prep",
-     "grammar": [
-      "huruf-jarr",
-      "al-bariz-al-muttasil"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى الطَّائِرِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَلْعَبُ».",
-      "en": "A jarr letter with an attached pronoun in the seat of jarr (the bird); the phrase hangs on «plays».",
-      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (kuş); câr-mecrûr «يَلْعَبُ» fiiline müteallik."
-     },
-     "segments": [
-      {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
-      },
-      {
-       "form": "هِ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "الصَّبِيُّ",
-      "smart": "الصَّبِيُّ",
-      "bare": "الصبي"
-     },
-     "lex": "sabi-boy",
-     "pos": "noun",
-     "grammar": [
-      "fail"
-     ],
-     "irab": {
-      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "The doer (fāʿil), in raf'.",
-      "tr": "Fâil, merfû."
-     },
-     "punctAfter": "."
-    }
-   ]
-  },
-  {
-   "id": "s7",
+   "id": "s8",
    "translation": {
     "en": "Then the bird died.",
     "tr": "Sonra kuş öldü."
@@ -651,7 +629,7 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s9",
    "translation": {
     "en": "The Prophet (peace and blessings be upon him) came in and saw that the boy was sad.",
     "tr": "Peygamber (sallallâhu aleyhi ve sellem) içeri girdi ve çocuğu üzgün gördü."
@@ -856,7 +834,7 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s10",
    "translation": {
     "en": "He asked: «What is the matter with him?»",
     "tr": "«Nesi var?» diye sordu."
@@ -943,7 +921,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "translation": {
     "en": "They said: «His bird has died.»",
     "tr": "«Kuşu öldü» dediler."
@@ -1019,7 +997,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s12",
    "translation": {
     "en": "So he said: «O Abū ʿUmayr, what did the nughayr do?»",
     "tr": "Bunun üzerine ona: «Ey Ebû Umeyr, nugayr ne yaptı?» dedi."

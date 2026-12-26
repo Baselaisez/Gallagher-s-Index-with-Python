@@ -29409,7 +29409,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const REC = { 'abu-umayr': [7, 45, 3, 'emptynest', 'no. 4969, 7:325', /its chain is sound.*Arnaʾūṭ/], 'ma-adadta-laha': [6, 41, 3, 'readybag', 'no. 6171, 8:40', /agreed upon/], 'abu-rifaa-wa-al-kursi': [9, 65, 3, 'chair', 'no. 876, 2:597', /Muslim/],
       'al-nakhla': [11, 76, 3, 'greenpalm', 'no. 131, 1:38', /agreed upon/], 'al-khatt-al-murabba': [11, 64, 3, 'sandlines', 'no. 6417, 8:89', /Bukhārī/], 'muawiya-al-sulami': [16, 97, 3, 'prayermat', 'no. 537, 1:381–382', /Muslim/] };
     // retold: [sentences, tokens, level, the report it retells, the Prophet's words in it]
-    const SAHL = { 'sahl-abu-umayr': [11, 50, 2, 'abu-umayr', ['مَا شَأْنُهُ', 'يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ']], 'sahl-abu-rifaa': [10, 59, 2, 'abu-rifaa-wa-al-kursi', []],
+    const SAHL = { 'sahl-abu-umayr': [12, 48, 2, 'abu-umayr', ['مَا شَأْنُهُ', 'يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ']], 'sahl-abu-rifaa': [10, 58, 2, 'abu-rifaa-wa-al-kursi', []],
       'sahl-al-nakhla': [12, 68, 2, 'al-nakhla', ['إِنَّ مِنَ الشَّجَرِ شَجَرَةً لَا يَسْقُطُ وَرَقُهَا وَهِيَ مَثَلُ الْمُسْلِمِ حَدِّثُونِي مَا هِيَ', 'هِيَ النَّخْلَةُ']],
       'sahl-muawiya': [13, 69, 2, 'muawiya-al-sulami', ['إِنَّ هَذِهِ الصَّلَاةَ لَا يَصْلُحُ فِيهَا شَيْءٌ مِنْ كَلَامِ النَّاسِ إِنَّمَا هُوَ التَّسْبِيحُ وَالتَّكْبِيرُ وَقِرَاءَةُ الْقُرْآنِ']] };
     const L = rd('research/stories494-mua.json'), full = o => Object.keys(o).map(k => P + k).sort(); if (J(L.slugs.slice().sort()) !== J(full(REC)) || J(L.sahl.slice().sort()) !== J(full(SAHL)) || Object.entries(SAHL).some(([k, x]) => L.received[P + k] !== P + x[3])) bad.push('research/stories494-mua.json names other packages than this check pins');
@@ -29429,12 +29429,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const SUN = 'تثدذرزسشصضطظلن', spell = (w, verb) => /[ٰٱ]/.test(w) || /[اآى]ْ|ُوْ|ِيْ|[اى]ً/.test(w) || /^(?:[وف]َ|[بل]ِ|كَ)?ا[َُِ]/.test(w) || (!verb && new RegExp('الْ[' + SUN + ']').test(w) && !/[أإؤئء]لْ/.test(w));
     const lem = e => bare(String((e && e.lemma) || '').normalize('NFC')), G = {}, cov = rd('content/covers.json').stories, KNOWN = { 'al-khatt-al-murabba': [['الْخُِطُطُ', 'الْخُطُطُ']] }; let printed = 0, tokens = 0; const fresh = new Set();
     for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) if (!d.startsWith(P) && fs.existsSync(path.join(ROOT, 'content/samples', d, 'glossary.json'))) for (const [k, e] of Object.entries(rd('content/samples/' + d + '/glossary.json').entries)) (G[k] = G[k] || []).push(e);
+    // where each report stands in his book, by HIS headings (read there)
+    const HEAD = { 'abu-umayr': 'light and playful words', 'ma-adadta-laha': 'something other than what he asked about', 'abu-rifaa-wa-al-kursi': 'the humility of the Prophet', 'al-nakhla': 'His asking his Companions', 'al-khatt-al-murabba': 'drawing on the ground', 'muawiya-al-sulami': 'near its beginning' };
     for (const [k, want] of [...Object.entries(REC), ...Object.entries(SAHL)]) {
       const id = P + k, p = r.out[id], rec = !!REC[k]; if (!p) { bad.push(id + ' missing'); continue; } tokens += want[1];
       if (J(p.n) !== J(want.slice(0, 3)) || p.shelf !== 'muallim' || p.shelves !== 1) bad.push(id + ' ' + J([p.n, p.shelf, p.shelves]) + ' ≠ ' + J(want.slice(0, 3)));
       if (p.ending) bad.push(id + ': a game puts another ending on ' + p.ending + ' of its words');
       const m = rd('content/samples/' + id + '/manifest.json'), at = m.attribution, V = new Set(p.verbs);
       if (at.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-25' || !/SOUNDNESS: /.test(at.en) || !/SIHHAT: /.test(at.tr) || !/al-Rasūl al-muʿallim/.test(at.en) || !/first sources/.test(at.en)) bad.push(id + ': the about note (soundness, the series, pending) or its date');
+      if (!at.en.includes(HEAD[rec ? k : want[3]])) bad.push(id + ': where it stands in Abū Ghudda\'s book');
       if (rec) {
         const src = words(id), vow = (KNOWN[k] || []).slice(); if (!/^The RECEIVED text, verbatim/.test(at.en) || /\bORIGINAL\b/.test(at.en) || !at.en.includes(want[4]) || !want[5].test(at.en.split('SOUNDNESS: ')[1] || '') || !/LEFT FOR THE SCHOLAR: \S/.test(at.en) || !/HOCAYA BIRAKILANLAR: \S/.test(at.tr)) bad.push(id + ': the note of a received report');
         if (src.length !== p.words.length) bad.push(id + ': ' + p.words.length + ' words, the span has ' + src.length);
@@ -29445,6 +29448,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const O = r.out[P + want[3]], has = (x, q) => (' ' + x.words.join(' ') + ' ').includes(' ' + q + ' '), t = rd('content/samples/' + P + want[3] + '/manifest.json').title;
         if (!/^A RETELLING .*ORIGINAL Level-2 .*NOT the text of the book/.test(at.en) || !/^YENİDEN ANLATIM .*ÖZGÜN .*metni DEĞİLDİR/.test(at.tr) || !/WHAT WE CHANGED: \S/.test(at.en) || !/DEĞİŞTİRDİKLERİMİZ: \S/.test(at.tr) || !at.en.includes('«' + t.en + '»') || !at.tr.includes('«' + t.tr + '»') || p.asl !== P + want[3]) bad.push(id + ': the note of a retelling, or the way to its report');
         for (const q of want[4]) if (!has(p, q) || !O || !has(O, q)) bad.push(id + ': «' + q + '» is not the received wording'); if (!want[4].length && /letter for letter/.test(at.en) && p.words.some(w => /^[وف]?َ?قَالَ$/.test(w)) && p.words.filter(w => /قَالَ$/.test(w)).length > 1) bad.push(id + ': words of the Prophet this check does not pin');
+        if (/letter for letter/.test(at.en) !== want[4].length > 0 || /harfi harfine/.test(at.tr) !== want[4].length > 0 || (!want[4].length && !/quotes no words of the Prophet/.test(at.en))) bad.push(id + ': its note says the wrong thing about the words of the Prophet');
         if (!cov[id] || cov[id].pic !== cov[P + want[3]].pic) bad.push(id + ': its picture');
       }
       if (!fs.existsSync(path.join(ROOT, 'content/covers', (cov[id] || {}).pic + '.svg'))) bad.push(id + ': no drawing');

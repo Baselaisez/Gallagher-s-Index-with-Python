@@ -40,12 +40,12 @@ GLOSS_HERE = {"rajul": ("a man", "adam"), "saa-hour": ("the Hour: the Day of Res
               "salat": ("prayer (the ritual prayer)", "namaz"), "malik-name": ("Mālik — here the father of Anas", "Mâlik — burada Enes'in babası"), "kathir": ("much, many", "çok")}
 CHAPS = [S1]
 MANIFEST = manifest376(SLUG, 3, TITLES[0],
-    {"ar": "سَأَلَ عَنِ الْوَقْتِ، فَجَاءَهُ سُؤَالٌ أَنْفَعُ لَهُ", "en": "He asked for the hour, and was given a better question", "tr": "Vaktini sordu; karşılığında daha faydalı bir soru aldı"},
+    {"ar": "سَأَلَ عَنِ الْوَقْتِ، فَجَاءَهُ سُؤَالٌ أَنْفَعُ لَهُ", "en": "He asked for the hour, and was given a question of more use to him", "tr": "Vaktini sordu; karşılığında daha faydalı bir soru aldı"},
     "bukhari", ("رَقْمُ ٦١٧١، ج ٨ ص ٤٠", "no. 6171, 8:40", "no. 6171, 8:40"),
     ("مِنْ «عَنْ أَنَسِ بْنِ مَالِكٍ» إِلَى «أَنْتَ مَعَ مَنْ أَحْبَبْتَ»", "from «عن أنس بن مالك» to «أنت مع من أحببت»", "«عن أنس بن مالك»dan «أنت مع من أحببت»e kadar"), vow="full",
     left=("قَبْلَهُ سَائِرُ الْإِسْنَادِ إِلَى أَنَسٍ", "before it stands the rest of the chain, down to Anas", "öncesinde Enes'e kadar isnadın gerisi durur"),
     extra=ADD(SIGN_, SOUND("مُتَّفَقٌ عَلَيْهِ (مُسْلِمٌ ٢٦٣٩)", "agreed upon: Muslim gives it too (2639)", "müttefekun aleyh; Müslim de rivayet eder (2639)"),
-              SERIES("فِي بَابِ صَرْفِ السَّائِلِ إِلَى مَا يَنْفَعُهُ", "under turning the asker to what is of use to him", "soranı kendisine faydalı olana yöneltme başlığı altındadır")),
+              SERIES("تَحْتَ عُنْوَانِ «لَفْتُهُ ﷺ السَّائِلَ إِلَى غَيْرِ مَا سَأَلَ عَنْهُ»", "under «His turning the asker to something other than what he asked about»", "«Soranı, sorduğundan başka bir şeye yöneltmesi» başlığı altındadır")),
     hoca=[("«مِنْ كَثِيرِ صَلَاةٍ» is taken with an added مِنْ after a denial, so «كثير» is the object in its seat", "«مِنْ كَثِيرِ صَلَاةٍ»deki «min», nefiyden sonra zâid sayıldı; «كثير» mahallen mef'ûldür"),
           ("«ساعة» is glossed as the Hour (the Resurrection); the man's name is not given in this narration, and we do not give one", "«ساعة» «kıyamet saati» diye karşılandı; bu rivayette adamın adı verilmez, biz de vermedik")])
 if __name__ == "__main__":

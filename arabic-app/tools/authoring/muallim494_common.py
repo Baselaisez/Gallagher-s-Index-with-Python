@@ -80,6 +80,17 @@ KH_LAKIN = (" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ 
 def ANNA_REPORT(full="أَنَّ"):
     """«عَنْ … أَنَّ …»: the maṣdar is what is related"""
     return INNA_P(full, "anna", cl=(" — وَالْمَصْدَرُ الْمُؤَوَّلُ مِنْهَا وَمِنْ جُمْلَتِهَا نَائِبُ فَاعِلِ «يُرْوَى» الْمَحْذُوفِ", "; the maṣdar it makes is what «is related»", "; cümlesiyle yaptığı masdar mahzûf «rivayet edilir»in nâib-i fâilidir"))
+def word494(S):
+    """wordings of the shared kit made whole here (its other packages keep theirs): the adjective's «of»; «رَأَى / رَمَى» named by their own letters, not by what is
+    left before a pronoun; one «لَا» for the «لَا» after «وَ»; one small letter after a semicolon; and an answer without a fa: the VERB has the seat of jazm, not the clause"""
+    for s in S:
+        for t in s["tokens"]:
+            x = t["irab"]
+            x["en"] = re.sub("; (The|A|An) (?=[a-z])", lambda m: "; " + m.group(1).lower() + " ", x["en"].replace("An adjective (naʿt) «", "An adjective (naʿt) of «"))
+            x["tr"] = x["tr"].replace("; İsim, ", "; isim, ")
+            for a, b in (("وَرَآ فِعْلٌ", "وَرَأَى فِعْلٌ"), ("وَرَمَا فِعْلٌ", "وَرَمَى فِعْلٌ"), ("وَلَا لَا زَائِدَةٌ", "وَلَا زَائِدَةٌ"), ("وَالْجُمْلَةُ جَوَابُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ", "وَالْفِعْلُ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ")):
+                x["ar"] = x["ar"].replace(a, b)
+    return S
 LA_ZAIDA = ("لَا زَائِدَةٌ لِتَأْكِيدِ النَّفْيِ", "لَا repeated to press the denial home", "nefyi pekiştirmek için tekrarlanan «lâ»")
 def WALA(p=None):
     """«وَلَا» before a noun, after a denial"""
@@ -89,6 +100,7 @@ def finish(SLUG, TITLES, CHAPS, *a, **k):
     w = [DIA_.sub("", t["surface"]["full"]) for S in flat494(CHAPS) for s in S for t in s["tokens"]]
     bare = [x for i, x in enumerate(w) if not (x in ("صلى", "وسلم") or (x in ("الله", "عليه") and "صلى" in w[max(0, i - 2):i]))]
     assert not locked_hit(w) and not locked_hit(bare), ("the wall of the locked hadith test", SLUG)
+    for S in CHAPS: word494(S)
     return _n.finish(SLUG, TITLES, CHAPS, *a, **k)
 DIA_ = re.compile("[ً-ْٰ]")
 sys.path.insert(0, str(ROOT))

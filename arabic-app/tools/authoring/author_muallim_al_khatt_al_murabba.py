@@ -57,7 +57,7 @@ NEW = {
  "nahasha": NV("نَهَشَ", "ن ه ش", "I", "to bite, to snap at (as a snake or a wolf does)", "ısırmak (yılan yahut kurt gibi)", level=5),
 }
 V_NEW = {"nahasha": SG.sound1("fataha", "نَهَش", "نْهَش", "اِنْهَش", "نَهْش", "نَاهِش", "مَنْهُوش", "نُهِشَ", "يُنْهَشُ", "نَهَشَهُ يَنْهَشُهُ: عَضَّهُ أَوْ أَخَذَهُ بِأَضْرَاسِهِ.")}
-GLOSS_HERE = {"khatta": ("to draw (a line)", "(çizgi) çizmek"), "khatt": ("a line; pl. خُطُط", "çizgi; ç. خُطُط"), "arad": ("a thing that befalls a person: illness, loss …", "insanın başına gelen şey: hastalık, kayıp …"), "kharij": ("going out, outside", "dışarı çıkan, dıştaki"),
+GLOSS_HERE = {"radiya": ("to be pleased; رَضِيَ اللَّهُ عَنْهُ: may God be pleased with him", "razı olmak; رَضِيَ اللَّهُ عَنْهُ: Allah ondan razı olsun"), "khatta": ("to draw (a line)", "(çizgi) çizmek"), "khatt": ("a line; pl. خُطُط", "çizgi; ç. خُطُط"), "arad": ("a thing that befalls a person: illness, loss …", "insanın başına gelen şey: hastalık, kayıp …"), "kharij": ("going out, outside", "dışarı çıkan, dıştaki"),
               "akhtaa": ("to miss (a mark), not to hit", "ıskalamak, isabet etmemek"), "ajal": ("the appointed term, the hour of death", "ecel"), "amal": ("hope, long hope", "emel, uzun ümit"), "saghir": ("small", "küçük"), "abd": ("servant; in the name عَبْدُ اللَّهِ", "kul; عَبْدُ اللَّهِ adında")}
 CHAPS = [S1]
 CHANGED = [("الْخُِطُطُ", "الْخُطُطُ")]

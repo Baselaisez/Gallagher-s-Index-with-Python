@@ -57,7 +57,7 @@ MANIFEST = manifest376(SLUG, 3, TITLES[0],
     ("مِنْ «قَالَ أَبُو رِفَاعَةَ» إِلَى «فَأَتَمَّ آخِرَهَا»", "from «قال أبو رفاعة» to «فأتم آخرها»", "«قال أبو رفاعة»dan «فأتم آخرها»ya kadar"), vow="full",
     left=("قَبْلَهُ إِسْنَادُهُ إِلَى حُمَيْدِ بْنِ هِلَالٍ، وَهُوَ الرَّاوِي عَنْ أَبِي رِفَاعَةَ", "before it stands its chain, down to Ḥumayd ibn Hilāl, who tells it from Abū Rifāʿa", "öncesinde, onu Ebû Rifâa'dan nakleden Humeyd b. Hilâl'e kadar isnadı durur"),
     extra=ADD(SIGN_, SOUND("رَوَاهُ مُسْلِمٌ فِي صَحِيحِهِ، فِي بَابِ حَدِيثِ التَّعْلِيمِ فِي الْخُطْبَةِ", "in Muslim's Ṣaḥīḥ, in the chapter on teaching during the sermon", "Müslim'in Sahîh'indedir; hutbede öğretme bâbında"),
-              SERIES("فِي اهْتِمَامِهِ ﷺ بِتَعْلِيمِ مَنْ يَسْأَلُ عَنْ دِينِهِ", "under his care to teach whoever asks about his religion", "dinini sorana öğretmeye verdiği önem başlığı altındadır")),
+              SERIES("فِي كَلَامِهِ عَلَى تَوَاضُعِ النَّبِيِّ ﷺ لِلْمُتَعَلِّمِ وَالسَّائِلِ", "where he speaks of the humility of the Prophet ﷺ towards the learner and the asker", "Peygamber ﷺ'in öğrenene ve sorana karşı tevazuunu anlattığı yerdedir")),
     hoca=[("the report does not say what was taught, and we do not say it either", "haber ne öğretildiğini söylemez; biz de söylemedik"),
           ("«رَجُلٌ غَرِيبٌ» is taken as the khabar of an omitted mubtadaʾ: Abū Rifāʿa speaks of himself as «a man»", "«رَجُلٌ غَرِيبٌ» mahzûf mübtedânın haberi sayıldı: Ebû Rifâa kendinden «bir adam» diye söz eder"),
           ("«حَسِبْتُ» may also mean «I reckoned», the narrator being unsure what the legs were made of", "«حَسِبْتُ», râvinin ayakların neden yapıldığından emin olmadığını da gösterebilir")])
