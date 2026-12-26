@@ -25248,7 +25248,7 @@ All 29 stand in `content/hoca494_cevap.json` (56 now) with question, choice, his
 - **The intake.** `python3 tools/ustad_intake.py FILE.txt --check`, then without `--check`: half open, half closed, a faulty sentence and its mended form on one side; counts only on the screen; a batch is taken once; `ft_data.build_wall` keeps all of it out of training. Tried only on made-up lines.
 - **Engine against net** (`tools/ustad_open.js`): a choosing language model is NOT worth an evening now, `research/llm/kit-decision-v494.md`.
 - **Trap.** One word stands at the net's threshold (p = .076 in desktop ONNX, .035 in the page's own runtime): the exam asks the page's runtime, because the learner gets that one.
-- **Open.** No second reader has checked the fresh list of 50 + 50; Slip494 and Tanik494 were not there to be measured.
+- **The fresh list of 50 + 50** was read by a second reader before it was opened (not a hoca): all 100 rows sound, r09 and r43 allowed but open to debate. It was opened once, for v494-CUM below, and is a SEEN list since (`content/eval/ustad494/fresh.jsonl`): nothing may be claimed on it any more, and the wall keeps it out of training.
 
 ## v494-CEV — the teacher answers the mistake that was made, levels 1 to 3 (2026-12-26)
 - **Why.** A wrong tap got the hint of the right office, whatever he had chosen (265 of 265 sampled words: the same reply to both wrong choices). The first question did not show the sentence. After a telling the next question had the same office, so saying the first answer again passed it (332 of 332). «Weak» was said after 2 misses in 3.

@@ -81,7 +81,7 @@ const Harekele377 = {
     if (this.st === "get" && el.dataset.st === "get") { el.querySelector("p").textContent = U.h377Get.replace("{a}", (this.got / 1e6).toFixed(0)).replace("{mb}", this.mb()); el.querySelector("progress").value = 100 * this.got / (this.mb() * 1e6); }   /* in place: the button keeps the focus */
     else if (el.__h !== h) { el.innerHTML = el.__h = h; const p = el.querySelector("p"); if (p && this.st !== "off") p.setAttribute("role", "status"); }
     el.dataset.st = this.st; },
-  paint(){ try { Office491.paint(); } catch (e) {} const out = document.getElementById("dabtOut"), v = out && out.__v; if (!out || !v || conjState.dabtMode !== "full" || !out.querySelector(".dabt-line") || !this.can()) return; const U = ui(), E = escapeAttr, n = v.words.filter(x => x && x.tier === "open").length;
+  paint(){ try { Office491.paint(); } catch (e) {} try { Cumle494.paint(); } catch (e) {} const out = document.getElementById("dabtOut"), v = out && out.__v; if (!out || !v || conjState.dabtMode !== "full" || !out.querySelector(".dabt-line") || !this.can()) return; const U = ui(), E = escapeAttr, n = v.words.filter(x => x && x.tier === "open").length;
     let el = document.getElementById("hk377"); if (!el) { el = document.createElement("div"); el.id = "hk377"; const at = out.querySelector(".dabt-legend"); if (at) at.before(el); else out.appendChild(el); }
     const m = this.st === "on" && n ? this.ask(v) : null, M = m && !m.why ? this.mix(v, m) : null, C = [0, 0, 0]; if (M) for (const y of M) if (y.by === "model") C[y.c]++;
     this.box(el, n, { ask: U.h377Ask, on: !n ? `<p>${E(U.h377None)}</p>` : !m ? `<p>${E(U.h377Read)}</p>` : m.why ? `<p>${E(U.h377Bad)}</p>`
@@ -114,15 +114,18 @@ const Office491 = {
     return y.alts.some(a => this.kin(a.role) === this.kin(r[0])) ? null : { role: r[0], same: false }; },
   // the received text: its marks and the words that bring it in, the pieces the rhetoric lab holds, and every sentence of the shelf that carries a verse or belongs to a ḥadīth
   b(t){ return Joy376.bare(t).replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/[^\u0621-\u064A ]/g, " ").replace(/\s+/g, " ").trim(); }, _q: null,
-  known(){ if (this._q) return this._q; const V = Verse379.data(), Q = []; if (!V) return Q; for (const st of STORIES) { const all = /quran|hadith|deeds-are|tafsir/i.test(st.id); for (const ch of st.chapters || []) { const x = all ? null : Verse379.ids(st, ch); if (all || (x && x.size)) for (const s of ch.sentences || []) if (all || x.has(s.id)) Q.push(" " + this.b(s.tokens.map(t => t.s.full).join(" ")) + " "); } }
-    for (const r of IqtibasEngine.RECEIVED) if (/quran|hadith/.test(r.sub || "")) Q.push(" " + this.b(r.text) + " "); return this._q = Q; },
+  known(){ if (!this._q) for (const x of this.walk()) {} return this._q || []; },
+  // (v494-CUM) the walk over the shelf, a story at a time for a caller that must leave the page free
+  *walk(){ const V = Verse379.data(), Q = []; if (!V) return; for (const st of STORIES) { yield; const all = /quran|hadith|deeds-are|tafsir/i.test(st.id); for (const ch of st.chapters || []) { const x = all ? null : Verse379.ids(st, ch); if (all || (x && x.size)) for (const s of ch.sentences || []) if (all || x.has(s.id)) Q.push(" " + this.b(s.tokens.map(t => t.s.full).join(" ")) + " "); } }
+    for (const r of IqtibasEngine.RECEIVED) if (/quran|hadith/.test(r.sub || "")) Q.push(" " + this.b(r.text) + " "); this._q = Q; },
   quiet(t){ if (Joy376.sacred(t) || /[\u06D6-\u06ED]/.test(t)) return true; const x = " " + this.b(t) + " "; if (x.trim().split(" ").length < 3) return this.known().includes(x); return this.known().some(q => q.includes(x) || (q.trim().split(" ").length > 2 && x.includes(q))); },
   paint(){ const out = document.getElementById("jumlaOut"), a = this.at, H = Harekele377; if (!out || !a || a.s !== conjState.jumla || !H.can()) return; const L = [...out.querySelectorAll("li[data-yq]")], sum = out.querySelector(".yq-sum"); if (!sum || L.length !== a.y.filter(Boolean).length) return;
-    const n = a.y.filter(y => y && y.tier === "open").length; if (!n) return; if (a.q === undefined) { if (!BODY341.ready()) { BODY341.wait(() => this.paint(), undefined, "office491"); return; } a.q = this.quiet(a.s); } if (a.q) return;
+    const n = a.y.filter(y => y && y.tier === "open").length; if (!n) { try { Tanik494.alone(out, a, L, sum); } catch (e) {} return; } if (a.q === undefined) { if (!BODY341.ready()) { BODY341.wait(() => this.paint(), undefined, "office491"); return; } a.q = this.quiet(a.s); } if (a.q) return;
     const U = ui(), E = escapeAttr, tr = state.uiLang === "tr" ? 2 : 1; let el = document.getElementById("of491"); if (!el) { el = document.createElement("div"); el.id = "of491"; sum.after(el); }
     const m = H.st === "on" && !H.old ? H.send("o|" + a.w.join(" "), () => ({ words: a.w })) : null; let k = 0; const O = m && m.r ? a.y.map((y, i) => this.offer(y, m.r[i], this.written(a, i))) : []; for (const o of O) if (o && !o.same) k++;
     H.box(el, n, { ask: H.old && Files377.saver() ? U.o491Old : U.o491Ask, use: !H.old, on: H.old ? (Files377.saver() ? `<p>${E(U.o491Old)}</p>` : "") : !m ? `<p>${E(U.h377Read)}</p>` : !m.r ? `<p>${E(U.h377Bad)}</p>` : `<p><b>${E((k ? U.o491Done : U.o491None).replace("{n}", k))}</b> ${E(k ? U.o491Note : "")}</p>` });
-    let j = 0; a.y.forEach((y, i) => { if (!y) return; const li = L[j++], o = O[i]; if (!o || li.querySelector(".yq-m491")) return; const R = Yaqin369.ROLE_LBL[o.role], at = li.querySelector(".yq-alts");
+    try { Tanik494.paint(out, a, m, L, sum); } catch (e) {}   // (v494-CUM) two witnesses
+    let j = 0; a.y.forEach((y, i) => { if (!y) return; const li = L[j++], o = O[i]; if (!o || li.querySelector(".yq-m491,.yq-m494")) return; const R = Yaqin369.ROLE_LBL[o.role], at = li.querySelector(".yq-alts");
       if (o.same) { if (at) at.insertAdjacentHTML("beforeend", `<div class="yq-m491">${E(U.o491Same)}</div>`); return; }
       (at || li.querySelector(".murib-x")).insertAdjacentHTML("afterend", `<p class="yq-m491"><span lang="ar" dir="rtl">${E(R[0])}</span> ${E(U.o491May.replace("{r}", R[tr]))}</p>`); }); },
 };
