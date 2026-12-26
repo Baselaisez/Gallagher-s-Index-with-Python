@@ -472,6 +472,9 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
     transition: background var(--dur-fast) var(--ease);
   }
   section.sentence:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+  .yan495 { margin: var(--s2) .3rem 0; font: var(--t-sm)/1.55 var(--ui-font); color: var(--ink); } .yan495 p { margin: 0 0 var(--s2); } .yan495 .f { color: var(--muted); }
+  details.yan495 { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--s3); } .yan495 summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
+  .yan495 summary::after { content: "+"; font-size: 1.2em; color: var(--accent); } .yan495[open] summary::after { content: "–"; } .yan495 .ar { font-size: var(--ar-sm); line-height: 1.9; }
   section.sentence.playing { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
   /* The word currently being spoken. Only ever set while a boundary event is
      actually arriving — a browser that never fires one simply keeps the
@@ -6092,6 +6095,17 @@ const Ul491 = {
     for (const [id, t] of [["legUp491", U.ul491Up], ["legFar491", U.ul491Far]]) { const e = document.getElementById(id); if (e) e.textContent = t; } },
 };
 // v491-DSA END
+/* (v495-HCV) what stands beside a sentence (content/yaninda495.json): a weak ḥadīth says so in one line; a note is a box that opens, and stands open where it must be read */
+Object.assign(L.en, { yan495: { hoca: "The hoca's note", zayif: "Weak ḥadīth", rical: "Who was Azhar?" }, yanF495: { hoca: "The hoca wrote this note in Turkish; the English is ours.", rical: "We gathered this from the books on narrators; it is waiting for a hoca's approval." } });
+Object.assign(L.tr, { yan495: { hoca: "Hocanın notu", zayif: "Zayıf hadis", rical: "Ezher kimdir?" }, yanF495: { hoca: "", rical: "Ricâl kitaplarından derledik; hoca onayı bekliyor." } });
+function yanHCV495(y){
+  const U = ui(), d = document.createElement(y.k === "zayif" ? "p" : "details"), h = x => escapeAttr(x), foot = (U.yanF495 || {})[y.k];
+  d.className = "yan495 y-" + y.k;
+  if (y.k === "zayif") { d.innerHTML = `<b>${h(U.yan495.zayif)}</b> · ${h(T(y))}`; return d; }
+  d.open = !!y.o;
+  d.innerHTML = `<summary>${h(U.yan495[y.k])}</summary>${y.ar ? `<p class="ar" lang="ar" dir="rtl">${h(y.ar)}</p>` : ""}<p>${h(T(y))}</p>${foot ? `<p class="f">${h(foot)}</p>` : ""}`;
+  return d;
+}
 function renderStory(open362){
   if (!CUR) return;
   if (playAllActive) stopPlayAll(); // section elements are about to be replaced
@@ -6248,7 +6262,7 @@ function renderStory(open362){
     tr.textContent = mode380 === "easy" ? T(sen.translation) : "";
     tr.hidden = mode380 !== "easy";
     tools.appendChild(tr);
-    sec.appendChild(tools);
+    sec.appendChild(tools); if (sen.yan495) sec.appendChild(yanHCV495(sen.yan495));   // (v495-HCV) the hoca's note, a weak ḥadīth, who a narrator was
     storyEl.insertBefore(sec, at362w); Tip491.under(sen, at362w);   /* (v491-ACL) */
     if (si === ch.sentences.length - 1 && !storyLocked(CUR)) storyEl.insertBefore(chEndEl(CUR, ch), at362w);   // (v338) the chapter's foot: its state, its three questions
   };

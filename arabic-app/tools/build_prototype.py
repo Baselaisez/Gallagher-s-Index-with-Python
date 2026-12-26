@@ -25,6 +25,8 @@ import hoca492, kunye492   # (v492-KAY)
 import neden494   # (v494-HCV-N)
 
 KUNYE492 = kunye492.data()
+import yaninda495   # (v495-HCV) what stands beside a sentence
+YANINDA495 = yaninda495.data()
 
 START = "// __DATA_START__"
 END = "// __DATA_END__"
@@ -146,6 +148,9 @@ def build_story(pkg: Path, irab_tr=None):
             if sen.get("badi"):
                 # the authored badi frame (wave 18): a tibaq pair with its sub-kind — the BadiEngine's key
                 sentence["badi"] = sen["badi"]
+            beside = YANINDA495.get(f"{manifest['id']}:{ch['n']}:{sen['id']}")   # (v495-HCV)
+            if beside:
+                sentence["yan495"] = beside
             sentences.append(sentence)
         chapter = {"n": ch["n"], "title": ch["title"], "sentences": sentences}
         if ch.get("audioFile"):
