@@ -63725,7 +63725,7 @@ const Next378 = {
   share(st){ const v = this.shares()[st.id]; return typeof v === "number" ? v : null; },
   chip(st){ const v = this.share(st); return v === null ? "" : `<span class="chip kn378">${ui().kn378.replace("{p}", v)}</span>`; },
   // of stories the learner may open and has not finished: the most familiar first, the shelf's own order kept where nothing is known
-  best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
+  best(xs){ const S = this.shares(); let b = xs[0], v = -1; for (const st of xs) { const s = S[st.id]; if (typeof s === "number" && s > v) { b = st; v = s; } } return b || null; },
   sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
 };
 Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "Sentences this also marks as read: {n}.", nx380: "Next", bk380: "← Back to {s}", bk380Ch: ", chapter {n}" });

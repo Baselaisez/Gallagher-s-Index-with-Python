@@ -25070,3 +25070,4 @@ Seven branches on one tree (order hiz, diz, ilk, kay, ned, fil, thl), stamped `q
 - **Gave nothing**: moving `face491`, `lessonSteps` or `renderSourceShelf` later one by one (205 to 221 ms, noise).
 - **A fault of mine, mended before the end**: with the page's face asked for in the first frame, the browser's `load` event waited for all stories (365 → 1,370 ms on the unpacked copy; v350, v354 and v491-FST were red). The face is now asked for by its name, `f.load()`, in the script itself.
 - **The date over the title** took two lines at 390 px on most days and the whole door stood 20 px lower (v340 was green or red by the weekday, on v492 too); at 320 and 360 it ran under the buttons. One line now; below 390 px it shows the date without the day's name.
+- **`Next378.best` read the shares once a story** when no story is in progress (32 walks over the shelf for the lesson card); it reads them once now. The check draws the shelf in three states of reading.
