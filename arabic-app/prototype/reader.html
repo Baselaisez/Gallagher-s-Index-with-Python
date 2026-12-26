@@ -17098,7 +17098,7 @@ class MaEngine {
          Talkhīṣ 59:s2 «نَحْوَ فَمَا كَانَ اللهُ لِيَظْلِمَهُمْ»): the example is cited WHOLE (مَحْكِيّ), so its «مَا» opens the example's own sentence and is read
          inside it — the formula is no muḍāf that the «مَا» would fill. Switch MaEngine.offInt372 */
       const cite372 = !MaEngine.offInt372 && i > 0 && /^[وف]?نحو$/.test(pB);
-      const annexed4 = !cite372 && i > 0 && !part4(i - 1) && !al4(i - 1) && !/[ًٌٍ]/.test(pF) && /[َُِ]$/.test(pF) && !strictV(i - 1) && pB.length >= 3 && !new RegExp(ENC4 + "$").test(pB.slice(2));
+      const annexed4 = !cite372 && (plain4 || MaEngine.offSaf494) /* (v494-SAF) a wāw or a fāʾ stands between: «وَمَا نَامَ يُوسُفُ وَمَا نَسِيَ أَحَدًا» — Yūsuf is no muḍāf of it */ && i > 0 && !part4(i - 1) && !al4(i - 1) && !/[ًٌٍ]/.test(pF) && /[َُِ]$/.test(pF) && !strictV(i - 1) && pB.length >= 3 && !new RegExp(ENC4 + "$").test(pB.slice(2));
       let fired4 = false;
       /* (v489) seven seats the stories of 2026-12-24 showed, each read off the words around the «مَا». Switch MaEngine.off489
          (1) «يَا فَتَى مَا يُبْكِيكَ», «قَالَ لَهُ مَا حَاجَتُكَ يَا أَزْهَرُ»: the call or the saying before it, the one spoken to as object or annexed, and the clause ends — the question;
@@ -17202,6 +17202,18 @@ class MaEngine {
           if (m && this.degree380(m[1])) { const last = E4(n), free = n >= W4 || part4(n) || /^[وف]/.test(B4(n)), nasb = n < W4 && !part4(n) && (/ً[اى]?$/.test(last) || /َ$/.test(last) && !strictV(n) || /[^\u064B-\u0652]$/.test(last) === false && /َ(هُ|هَا|هُمْ|هُمَا|كَ|كِ|كُمْ|نَا)$/.test(last) && !strictV(n));
             if (m[2] ? !(n < W4 && raf4(n)) && (free || nasb) : nasb) { top4("taajjub", "it opens its clause, «أَفْعَلَ» of a quality follows, and its object stands in naṣb behind it — the wonder, «how … it is!»", "cümlesini açıyor, ardından bir vasfın «أَفْعَلَ» kalıbı ve mansûb mef'ûlü geliyor — taaccüb, «ne kadar …!»", true); fired4 = true; } }
         }
+        /* (v494-SAF) —— three questions that show themselves, each at the opening of its talk. Switch MaEngine.offSaf494
+           (1) said, then «مَا» and a pronoun of rafʿ, and the talk ends there («قَالَ وَمَا هُوَ؟ قَالَ …») or with one definite noun in rafʿ («فَقَالَ لِي وَمَا هِيَ تَعْلِيقَتُكَ؟»). A denial owes a khabar, and in the
+               speech of the Ḥijāz it stands in naṣb («مَا هُنَّ أُمَّهَاتِهِمْ»); «إِلَّا» or a bāʾ behind the pronoun is left to the denial;
+           (2) the asked-for thing of the one addressed, a closed list: «مَا رَأْيُكَ فِي السَّوِيقِ؟», «مَا عِلْمُكَ بِالْوِلَادَةِ؟»; an indefinite khabar, with the bāʾ or in naṣb, is left to the denial («مَا رَأْيُكَ بِصَوَابٍ»);
+           (3) the present of «صَنَعَ / فَعَلَ» with no object written to the clause's end: what is done is the «مَا» itself («فَمَا أَصْنَعُ؟», «وَمَا يَصْنَعُونَ فِيهَا؟») */
+        if (!fired4 && !MaEngine.offSaf494 && !annexed4) {
+          const said = QAWL4.test(pB) || (i > 1 && FJ4.test(pB) && QAWL4.test(B4(i - 2))), your = k => k < W4 && /ُ(كَ|كِ|كُمْ|كُمَا)$/.test(F4(k)), ends = k => k >= W4 || QAWL4.test(B4(k)), n2 = i + 2;
+          if (said && PR4.test(nB) && (ends(n2) || (ends(n2 + 1) && !strictV(n2) && (your(n2) || (al4(n2) && raf4(n2)))))) { top4("istifham", "a verb of saying stands before it, a pronoun follows, and the talk ends with no khabar in naṣb, no «إِلَّا» and no bāʾ — the question, «and what is it?»", "önünde bir söyleme fiili var, ardından bir zamir geliyor ve söz mansûb haber, «إِلَّا» ve bâ olmadan bitiyor — soru, «nedir o?»", true); fired4 = true; }
+          else if (your(i + 1) && /^(راي|علم|شان|بال|خطب|اسم|حال|قول)ك(م|ما)?$/.test(nB) && !(n2 < W4 && /[ًٌٍ]/.test(F4(n2)) && !/^(في|من|عن|على)$/.test(B4(n2)))) { top4("istifham", "the thing asked for from the one addressed follows in rafʿ, with no indefinite khabar — «WHAT is your view, your name, your business?»: the question", "ardından muhataptan sorulan şey merfû olarak geliyor ve nekre haber yok — «görüşün, adın, işin NE?»: soru", true); fired4 = true; }
+          else if (/^[أتين]َ(?:صْنَع|فْعَل)(?:ُ|ُونَ|ِينَ|َانِ|ْنَ)$/.test(nF)) { let q = n2; while (q < W4 && (FJ4.test(B4(q)) || (/^(في|من|على|عن|مع)$/.test(B4(q)) && q + 1 < W4 && /[ٍِ]$/.test(E4(q + 1)) && ++q))) q++;
+            if (ends(q) && (i === 0 || joined4 || said)) { top4("istifham", "the present of «to do» follows and no object is written to the end of the clause: what is done is this ma — «WHAT shall I do?»", "ardından «yapmak» fiilinin muzârisi geliyor ve cümle sonuna kadar mef'ûl yazılmıyor: yapılan şey bu mâdır — «NE yapayım?»", true); fired4 = true; } }
+        }
         /* (v379-QWD) —— THE CLAUSE IS WHOLE, so the «مَا» has no seat in it and is a letter. A relative's ṣila must keep a place for the pronoun that returns to it; there is none
            where the verb takes no object and its doer is written («وَمَا نَامَ يُوسُفُ», «فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ»), or its object stands behind it («مَا كَانَ الثَّوْرُ عَدُوَّكَ», «فَمَا رَأَى عَظْمًا»).
            (a) opening its clause it denies (Mughnī l. 3388 «أَحدهَا أَن تكون نَافِيَة»);
@@ -17219,7 +17231,7 @@ class MaEngine {
             let k = v + 1, n = 0; const pp = () => { while (k < W4 && n < 3) { if (FJ4.test(B4(k)) && !RET.test(F4(k))) { k++; n++; } else if (/^(في|من|على|عن|الى)$/.test(B4(k)) && k + 1 < W4 && /[ٍِ]$/.test(E4(k + 1))) { k += 2; n++; } else break; } };
             pp(); const doer = k < W4 && raf4(k) && !strictV(k) && !RET.test(F4(k)); if (doer) { k++; pp(); } const back = k < W4 && FJ4.test(B4(k)) && RET.test(F4(k));   /* «وَمَا يَصِحُّ الِاعْتِقَادُ عَلَيْهِ»: the pronoun after the doer may be the returning one */
             const obj = k < W4 && !part4(k) && !strictV(k) && !ZARF.test(B4(k)) && (/(ًا|ةً)$/.test(F4(k)) || (doer && /َ$/.test(F4(k).replace(/(هُمْ|كَ|كُمْ|نَا)$/, "")) && !/^[وف]/.test(B4(k))));
-            const whole = !back && !(wonder380 && !doer) && ((doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1)))));
+            const whole = !back && !(wonder380 && !doer) && ((doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1)) && (MaEngine.offSaf494 || !/^ف/.test(B4(k + 1)) || !RET.test(F4(k + 1))))));   /* (v494-SAF) «فَمَا كَانَ مِنَ الْقُرْآنِ نَاسِخًا فَسَّرَهُ»: that fāʾ is the verb's own, and its pronoun returns to «مَا» */
             if (whole && neg && (!governed4 || (doer && lz()))) { top4("zarfiyya", "«لَمْ» follows with a clause already whole — no seat is empty for a pronoun returning to it: the ma of time, a letter, «as long as … not»", "ardından «لَمْ» ve tamamlanmış bir cümle geliyor — kendisine dönecek zamire yer yok: zaman mâsı, harftir, «… medikçe»", true); fired4 = true; }
             else if (whole && open379) { top4("nafiya", "it opens its clause, and the clause after it is whole — doer and object have their words, no seat is empty for a pronoun returning to it: the negation", "cümlesini açıyor ve ardındaki cümle tam — fâil ve mef'ûl yerinde, kendisine dönecek zamire yer yok: nefiy", true); fired4 = true; }
           }

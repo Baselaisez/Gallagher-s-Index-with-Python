@@ -28,7 +28,7 @@ Her satıra «olur», «olmaz» ya da doğrusunu yazmanız yeter. Yazılmayan sa
 6. **Balık, 8. cümle.** Baskı «أَتَى عَلَيْهِ **ثَلَاثَةَ** أَيَّامٍ» verir. Fâil sayıp «**ثَلَاثَةُ**» yazdık. Fethanın bir vechi var mı?
 7. **Balık.** «سَمَكَةً أَعْجَبَتْنَا» dendikten sonra zamir hep müzekkerdir («فَاشْتَرَيْنَاهُ», «نِيئًا»). «السَّمَك» manasına yorduk, metne dokunmadık. Doğru mu?
 8. **Gazzâlî, 2. ve 11. cümle.** «**قُطِعَتْ** عَلَيْنَا الطَّرِيقُ» (müennes), «لَوْ **قُطِعَ** عَلَيَّ الطَّرِيقُ» (müzekker); ikisini de meçhul okuduk. Doğru mu?
-9. **Dirhem.** Değiştirdiğimiz altı hareke: «كَاغَد» munsarif yazıldı (iki yerde), «الْحِبْر» kesreli, «عَلَيَّ», «أَبَيْتُ», «عَشَرَةَ». İtiraz edeceğiniz var mı?
+9. **Dirhem.** Değiştirdiğimiz yedi hareke: «أَبِي مُحَمَّدِ بْنِ الْحَدَّادِ» (baskı «مُحَمَّدٍ»; «ibn» ile vasıflanan özel isim tenvin almaz), «كَاغَد» munsarif yazıldı (iki yerde), «الْحِبْر» kesreli, «عَلَيَّ», «أَبَيْتُ», «عَشَرَةَ». İtiraz edeceğiniz var mı?
 
 ## İ'râb ve mana
 

@@ -16,7 +16,7 @@ TIME = ("الْوَقْتِ الْمَفْهُومِ مِنَ الْكَلَام
 S1 = [
  SEN(1, "I stayed in Tinnīs for a time, learning from Abū Muḥammad ibn al-Ḥaddād and men like him. My means ran short, and I had only one dirham left.", "Tinnîs'te bir süre Ebû Muhammed b. el-Haddâd ile onun gibi âlimlerin yanında kaldım. Elim daraldı; yanımda bir dirhemden başka bir şey kalmadı.",
  [VERB("وَأَقَمْتُ", "aqama", "mtu", form="form-iv-verbs", g=["hollow-verbs"], pre=("wa-isti",)), NAME("بِتِنِّيسَ", "tinnis", "majr", dipt="tanith", pre=("bi",), g=["mamnu-min-sarf"], note=HG(hg("أَقَمْتُ", "stayed", "«ekamtü»ye"))), NOUN("مُدَّةً", "mudda", "zarf", "nasb"),
-  PREPT("عَلَى", "ala", hg("أَقَمْتُ", "stayed", "«ekamtü»ye")), NOUN("أَبِي", "ab", "majr", by="عَلَى", sign="5", mudaf=True), NAME("مُحَمَّدٍ", "muhammad", "mi"), *IBN_BN("jarr", "الْحَدَّادِ", "haddad", ("أَبِي مُحَمَّدٍ", "Abū Muḥammad", "Ebû Muhammed"), pos="propn"),
+  PREPT("عَلَى", "ala", hg("أَقَمْتُ", "stayed", "«ekamtü»ye")), NOUN("أَبِي", "ab", "majr", by="عَلَى", sign="5", mudaf=True), NAME("مُحَمَّدِ", "muhammad", "mi", note=(" — وَحُذِفَ تَنْوِينُهُ لِوَصْفِ الْكُنْيَةِ بِـ«ابْنٍ» مُضَافٍ إِلَى عَلَمٍ", " — it loses its tanwin because «son of (a name)» describes the kunya", " — künye «falan oğlu» ile vasıflandığı için tenvini düşer")), *IBN_BN("jarr", "الْحَدَّادِ", "haddad", ("أَبِي مُحَمَّدٍ", "Abū Muḥammad", "Ebû Muhammed"), pos="propn"),
   NOUN("وَنُظَرَائِهِ", "nazir", "atf", "jarr", pre=("wa",), enc="هِ", ref=AB, g=["jam-taksir"], p="،"), VERB("فَضَاقَ", "daqa", "m", g=["hollow-verbs"], hid="هُوَ", ref=("الْحَالِ الْمَفْهُومِ مِنَ الْكَلَامِ", "his state, understood from the sentence", "sözden anlaşılan «hâl»"), pre=("fa",)), PRON_J("بِي", "bi", "ي", hg("ضَاقَ", "ran short", "«dâka»ya"), IT, p="،"),
   LAM_J(pre=("fa",)), VERB("يَبْقَ", "baqiya", "uj-ilal", g=["naqis-verbs", "lam-jazim"], doer_after=True), NOUN("مَعِي", "maa", "zarf", "nasb", sign="ya", enc="ي", ref=IT, note=(" — مُتَعَلِّقٌ بِـ«يَبْقَ»", " — it hangs on «left»", " — «yebka»ya müteallik")), NOUN("غَيْرُ", "ghayr", "fail", mudaf=True), NOUN("دِرْهَمٍ", "dirham", "mi", p=".")]),
  SEN(2, "I needed ink and paper, and I could not decide whether to spend it on ink, on paper or on bread.", "Mürekkebe ve kâğıda ihtiyacım vardı. Onu mürekkebe mi, kâğıda mı, ekmeğe mi harcayayım, karar veremedim.",
@@ -78,7 +78,7 @@ NEW = {
 }
 V_NEW = {"adhaka": SG.derived(SG.B4, SG.W4, "ُ", "أَضْحَك", "ضْحِك", "أَضْحِك", "إِضْحَاك", "مُضْحِك", "مُضْحَك", "أُضْحِكَ", "يُضْحَكُ", "أَضْحَكَهُ الشَّيْءُ: جَعَلَهُ يَضْحَكُ."),
          "saha-forget": SG.naqis1("nasara", "نَاقِصٌ وَاوِيٌّ", "w", "سَهَ", "سْه", "u", "اُسْه", "سَهْو", "سَاهٍ", None, None, None, "سَهَا عَنِ الشَّيْءِ يَسْهُو: غَفَلَ عَنْهُ، فَتَعْدِيَتُهُ بِـ«عَنْ».")}
-CHANGED = [("وَكَاغَدَ", "وَكَاغَدٍ"), ("الحَبْر", "الْحِبْرِ"), ("كَاغَدَ", "كَاغَدٌ"), ("عَلِيَّ", "عَلَيَّ"), ("وَأَبِيْتُ", "وَأَبَيْتُ"), ("عَشْرَةَ", "عَشَرَةَ")]
+CHANGED = [("مُحَمَّدٍ", "مُحَمَّدِ"), ("وَكَاغَدَ", "وَكَاغَدٍ"), ("الحَبْر", "الْحِبْرِ"), ("كَاغَدَ", "كَاغَدٌ"), ("عَلِيَّ", "عَلَيَّ"), ("وَأَبِيْتُ", "وَأَبَيْتُ"), ("عَشْرَةَ", "عَشَرَةَ")]
 MANIFEST = manifest376(SLUG, 4, {"ar": "ابْنُ طَاهِرٍ وَالدِّرْهَمُ", "en": "Ibn Ṭāhir and the Dirham", "tr": "İbn Tâhir ve Son Dirhem"},
  {"ar": "حِبْرٌ أَمْ كَاغَدٌ أَمْ خُبْزٌ؟", "en": "Ink, Paper or Bread?", "tr": "Mürekkep mi, Kâğıt mı, Ekmek mi?"}, "siyar",
  ("ج ١٩، ص ٣٦٧، تَرْجَمَةُ ابْنِ طَاهِرٍ الْمَقْدِسِيِّ", "vol. 19, p. 367, the life of Ibn Ṭāhir al-Maqdisī", "c. 19, s. 367, İbn Tâhir el-Makdisî'nin hayatı"),
