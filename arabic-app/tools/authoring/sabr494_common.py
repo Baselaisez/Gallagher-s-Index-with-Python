@@ -11,7 +11,7 @@ The subject is Abū Ghudda's («صفحات من صبر العلماء», 2nd ed.
 none of his own prose is copied. The kit is v376-STO's over v380's (ilm380_common.py), untouched: the span guard, the vowels guard, the spelling rules.
 Added: the five books, the two prayer signs read as their words, and SERIES() — the line every package of the series says about it.
 """
-import json
+import json, re
 import ilm380_common as _u
 from ilm380_common import *               # noqa: F401,F403
 from ilm380_common import _k, _ns, ROOT, VK
@@ -48,21 +48,32 @@ _k.BOOK.update({
 })
 _k.PUNCT["subki"] = _k.PUNCT["adhkiya"]
 
-def SERIES(janib, no, more=("", "", "")):
-    """what a package says about the series; `janib`, `no` = the place of the event in Abū Ghudda's book"""
-    ab = {1: "الْأَوَّلِ", 2: "الثَّانِي", 6: "السَّادِسِ", 0: ""}[janib]
-    a = ("الْجَانِبِ " + ab + "، " if janib else "الْخَاتِمَةِ، ") + "الْخَبَرِ " + no[0]
-    e = (f"part (jānib) {janib}, " if janib else "the closing part, ") + "no. " + no[1]
-    t = (f"{janib}. bölüm (cânib), " if janib else "kapanış bölümü, ") + no[1] + ". haber"
-    return ("وَهَذِهِ السِّلْسِلَةُ فِي مَوْضُوعِ كِتَابِ عَبْدِ الْفَتَّاحِ أَبِي غُدَّةَ «صَفَحَاتٌ مِنْ صَبْرِ الْعُلَمَاءِ» (ط ٢، حَلَبُ ١٣٩٤ هـ)، وَالْحَادِثَةُ عِنْدَهُ فِي " + a + "، وَأَلْفَاظُ النَّصِّ مِنَ الْمَصْدَرِ الْأَوَّلِ. " + more[0],
-            "THE SERIES «The patience of the scholars» follows the subject of ʿAbd al-Fattāḥ Abū Ghudda's «Ṣafaḥāt min ṣabr al-ʿulamāʾ» (2nd ed., Aleppo 1394/1974), where this event stands in " + e + "; the words come from the first source, not from him. " + more[1],
-            "«ÂLİMLERİN SABRI» dizisi, Abdülfettâh Ebû Gudde'nin «Safahât min sabri'l-ulemâ» (2. bs., Halep 1394/1974) kitabının konusunu izler; olay onda şuradadır: " + t + ". Metinler ondan değil, ilk kaynaklarındandır. " + more[2])
+# the e-text of the fish, of Jābir and of the dirham bears its vowels on most of its letters: the kit's «part» («most letters are bare») would not be true of them
+_k.VOW["most"] = ("الضَّبْطُ: النَّصُّ الْإِلِكْتُرُونِيُّ مَضْبُوطٌ فِي أَكْثَرِهِ، فَأُبْقِيَ مَا ضُبِطَ فِيهِ إِلَّا مَا ذُكِرَ، وَمَا تَرَكَهُ بِلَا شَكْلٍ فَمِنْ ضَبْطِنَا نَحْنُ، وَكَذَلِكَ تَقْطِيعُ الْجُمَلِ. ",
+                   "VOWELLING: the e-text is vowelled for the most part. The vowels it prints are kept, set in the app's spelling, but for those named here; the letters it leaves bare are vowelled by us (editorial), and the division into sentences is ours. ",
+                   "HAREKE: elektronik metnin çoğu harekelidir. Bastığı harekeler, burada adı geçenler dışında, uygulamanın imlâsıyla korunmuştur; harekesiz bıraktığı harflerin harekesi ve cümlelere bölme bize aittir (editoryal). ")
 
-_fin = _u.finish
-def finish(SLUG, TITLES, CHAPS, *a, **k):
+def SERIES(janib, no, more=("", "", ""), easy=False):
+    """what a package says about the series; `janib`, `no` = the place of the event in Abū Ghudda's book; `easy`: a retelling, whose words are ours"""
+    ab = {1: "الْأَوَّلِ", 2: "الثَّانِي", 6: "السَّادِسِ"}[janib]
+    a = "الْجَانِبِ " + ab + "، الْخَبَرِ " + no[0]; e = f"part (jānib) {janib}, no. " + no[1]; t = f"{janib}. bölüm (cânib), " + no[1] + ". haber"
+    w = (("وَقَدْ أُخِذَتْ مِنَ الْمَصْدَرِ الْأَوَّلِ لَا مِنْ كِتَابِهِ. ", "the event is taken from the first source, not from his book, and the telling is ours. ", "Olay onun kitabından değil, ilk kaynağından alınmıştır; anlatım bizimdir. ") if easy
+         else ("وَأَلْفَاظُ النَّصِّ مِنَ الْمَصْدَرِ الْأَوَّلِ. ", "the words come from the first source, not from him. ", "Metinler ondan değil, ilk kaynaklarındandır. "))
+    return ("وَهَذِهِ السِّلْسِلَةُ فِي مَوْضُوعِ كِتَابِ عَبْدِ الْفَتَّاحِ أَبِي غُدَّةَ «صَفَحَاتٌ مِنْ صَبْرِ الْعُلَمَاءِ» (ط ٢، حَلَبُ ١٣٩٤ هـ)، وَالْحَادِثَةُ عِنْدَهُ فِي " + a + "، " + w[0] + more[0],
+            "THE SERIES «The patience of the scholars» follows the subject of ʿAbd al-Fattāḥ Abū Ghudda's «Ṣafaḥāt min ṣabr al-ʿulamāʾ» (2nd ed., Aleppo 1394/1974), where this event stands in " + e + "; " + w[1] + more[1],
+            "«ÂLİMLERİN SABRI» dizisi, Abdülfettâh Ebû Gudde'nin «Safahât min sabri'l-ulemâ» (2. bs., Halep 1394/1974) kitabının konusunu izler; olay onda şuradadır: " + t + ". " + w[2] + more[2])
+
+def whole(CHAPS):
+    """wordings of the shared kits made whole, in our packages only: «An adjective (naʿt) of «…»», and the Turkish order «kâne'nin mahzûf haberine»"""
     for S in CHAPS:
         for s in S:
-            for t in s["tokens"]: t["irab"]["tr"] = t["irab"]["tr"].replace("««", "«").replace("»»", "»")
+            for t in s["tokens"]:
+                i = t["irab"]; i["en"] = i["en"].replace("An adjective (naʿt) «", "An adjective (naʿt) of «"); x = i["tr"].replace("««", "«").replace("»»", "»")
+                x = re.sub("mahzûf (kâne'nin|enne'nin|«[^»]+»(?:n?[iıuü]n)) (öne alınmış )?(haberine|na'tına|hâline)", lambda m: m[1] + " " + (m[2] or "") + "mahzûf " + m[3], x)
+                i["tr"] = x.replace("mahzûf öne alınmış habere", "öne alınmış mahzûf habere")
+_fin = _u.finish
+def finish(SLUG, TITLES, CHAPS, *a, **k):
+    whole(CHAPS)
     return _fin(SLUG, TITLES, CHAPS, *a, **k)
 
 MURAKKAB = "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar"

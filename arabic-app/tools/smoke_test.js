@@ -22114,12 +22114,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'sabr-jabir-wa-al-bair': [1, 7, 60, 3, 'camelbrand', 'note', 'edebmufred', '1. bölüm (cânib), 5. haber', 'mubtada-khabar'],
       'sabr-asad-wa-al-maa': [2, 19, 194, 3, 'sabil', 'none', 'riyaz', '2. bölüm (cânib), 45. haber', 'istithna-mufarragh'],
       'sabr-al-ghazali-wa-al-lusus': [1, 11, 113, 4, 'notesbag', 'note', 'tabsafii', '6. bölüm (cânib), 124. haber', 'ma-la-mushabbaha'],
-      'sabr-ibn-tahir-wa-al-dirham': [1, 11, 132, 4, 'lastdirham', 'note', 'siyer', 'kapanış bölümü, 139. haber', 'asma-al-adad-fil-kafiya'],
+      'sabr-ibn-tahir-wa-al-dirham': [1, 11, 132, 4, 'lastdirham', 'note', 'siyer', '6. bölüm (cânib), 139. haber', 'asma-al-adad-fil-kafiya'],
     };
     // retold (id + «-sahl»): [chapters, sentences, tokens, the book's own words that stand in it, its picture: never its partner's, for the two stand side by side when the shelf is sorted by date]
     const EASY = {
       'sabr-al-samaka': [1, 11, 70, ['لا يستطاع العلم براحة الجسد'], 'rawfish'], 'sabr-al-bukhari-wa-al-siraj': [1, 11, 67, ['أنت شاب', 'فلا أحب أن أفسد عليك نومك'], 'shelf'],
-      'sabr-asad-wa-al-maa': [2, 21, 129, [], 'chair'], 'sabr-al-ghazali-wa-al-lusus': [1, 16, 76, ['وإلا هلكت', 'وبقيت بلا علم', 'أنطقه الله ليرشدني'], 'key'], 'sabr-ibn-tahir-wa-al-dirham': [1, 15, 83, [], 'bread'],
+      'sabr-asad-wa-al-maa': [2, 21, 129, [], 'chair'], 'sabr-al-ghazali-wa-al-lusus': [1, 16, 76, ['وإلا هلكت', 'وبقيت بلا علم', 'أنطقه الله ليرشدني'], 'key'], 'sabr-ibn-tahir-wa-al-dirham': [1, 15, 85, [], 'bread'],
     };
     const FIX = { 'sabr-al-ghazali-wa-al-lusus': [['كتبت', 'كتب']] };
     const VOW = { 'sabr-al-samaka': [['وَبَاللَّيْلِ', 'وَبِاللَّيْلِ'], ['فَاشتَرِيَنَاهُ', 'فَاشْتَرَيْنَاهُ'], ['ثَلاَثَةَ', 'ثَلَاثَةُ'], ['نُعْطِيَهْ', 'نُعْطِيَهُ']],
@@ -22143,7 +22143,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const easy = id.endsWith('-sahl'), src0 = id.replace(/-sahl$/, ''), w = IDS[src0], e = EASY[src0], want = easy ? [...e.slice(0, 3), 2] : w.slice(0, 4);
       if (J(p.n) !== J(want) || p.shelf !== 'akhbar') bad.push(id + ' ' + J([p.n, p.shelf]) + ' ≠ ' + J(want));
       const m = rd('content/samples/' + id + '/manifest.json'), at = m.attribution;
-      if (at.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-25' || !/The patience of the scholars/.test(at.en) || !/Abū Ghudda/.test(at.en) || !/the words come from the first source, not from him/.test(at.en) || !at.tr.includes(w[7]) || !/Metinler ondan değil, ilk kaynaklarındandır/.test(at.tr)) bad.push(id + ': the note (pending, the series, his number, the first source) or the date');
+      if (at.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-25' || !/The patience of the scholars/.test(at.en) || !/Abū Ghudda/.test(at.en) || !(easy ? /the event is taken from the first source, not from his book, and the telling is ours/ : /the words come from the first source, not from him/).test(at.en) || !at.tr.includes(w[7]) || !(easy ? /ilk kaynağından alınmıştır; anlatım bizimdir/ : /Metinler ondan değil, ilk kaynaklarındandır/).test(at.tr)) bad.push(id + ': the note (pending, the series, his number, the first source) or the date');
       if (easy) { retold += p.words.length; if (p.len.some(n => n > 12)) bad.push(id + ': a sentence of ' + Math.max(...p.len) + ' words');
         const ours = ' ' + p.words.map(bare).join(' ') + ' ', said = (at.en.match(/THE BOOK'S OWN WORDS, kept: ([^.]*)\./) || ['', ''])[1]; if (!!e[3].length !== !!said) bad.push(id + ': the book\'s own words and the note');
         for (const q of e[3]) if (!ours.includes(' ' + q + ' ') || !bare(said).includes('«' + q + '»')) bad.push(id + ': the book\'s words «' + q + '»');

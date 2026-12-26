@@ -13,11 +13,14 @@ TITLES = [{"ar": "جَابِرٌ وَسَفَرُ شَهْرٍ", "en": "Jābir's
 JA = ("جَابِرٍ", "Jābir", "Câbir"); FA = ("جَابِرٍ وَأَبِيهِ", "Jābir and his father", "Câbir ile babası"); PR = ("النَّبِيِّ", "the Prophet", "Peygamber"); IU = ("ابْنِ أُنَيْسٍ", "Ibn Unays", "İbn Üneys")
 HD = ("«حَدِيثٌ»", "the ḥadīth", "hadis"); MS = ("الرَّسُولِ", "the messenger", "haberci")
 SRL = (" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ «أَنَّ»", "; the clause is the predicate of أَنَّ, in the seat of raf'", "; cümle enne'nin haberi olarak mahallen merfû")
+def BOTH(ts):
+    """the prayer for Jābir AND his father, as the pronoun after it says («عَنْهُمَا»)"""
+    ts[0]["irab"]["en"] = ts[0]["irab"]["en"].replace("pleased with him", "pleased with them both"); ts[0]["irab"]["tr"] = ts[0]["irab"]["tr"].replace("Allah ondan", "Allah ikisinden"); return ts
 S1 = [
  SEN(1, "From Jābir ibn ʿAbd Allāh, may God be pleased with them both: a ḥadīth reached him from one of the Companions of the Prophet, may God bless him and grant him peace.",
      "Câbir b. Abdullah'tan (Allah ikisinden de razı olsun): Ona, Peygamber'in (sallallâhu aleyhi ve sellem) ashabından bir adamdan bir hadis ulaştı.",
  [AN("عَنْ", KHM("تَقْدِيرُهُ: يُرْوَى", "verb: «(it is told)»", "fiile: «(rivayet edilir)»")), NAME("جَابِرِ", "jabir-name", "majr", by="عَنْ", note=(" — وَحُذِفَ تَنْوِينُهُ لِوَصْفِهِ بِـ«ابْنٍ» مُضَافٍ إِلَى عَلَمٍ", " — it loses its tanwin because «son of (a name)» describes it", " — «falan oğlu» ile vasıflandığı için tenvini düşer")),
-  *IBN_BN("jarr", "عَبْدِ", "abd", ("جَابِرِ", "Jābir", "Câbir"), mudaf=True), ALLAH_MI(), *RADIYA(FA)[:2], PRON_J("عَنْهُمَا", "an", "هُمَا", hg("رَضِيَ", "be pleased", "«radıye»ye"), ref=FA, p="،"),
+  *IBN_BN("jarr", "عَبْدِ", "abd", ("جَابِرِ", "Jābir", "Câbir"), mudaf=True), ALLAH_MI(), *BOTH(RADIYA(FA)[:2]), PRON_J("عَنْهُمَا", "an", "هُمَا", hg("رَضِيَ", "be pleased", "«radıye»ye"), ref=FA, p="،"),
   INNA_P("أَنَّهُ", "anna", enc="هُ", ref=JA, cl=(" — وَالْمَصْدَرُ الْمُؤَوَّلُ نَائِبُ فَاعِلٍ لِلْفِعْلِ الْمَحْذُوفِ", "; the maṣdar it makes is the deputy doer of the verb left out", "; oluşan masdar, mahzûf fiilin nâib-i fâilidir")),
   VERB("بَلَغَهُ", "balagha", "m", enc="هُ", encref=JA, doer_after=True, cl=SRL), NOUN("حَدِيثٌ", "hadith", "fail"), AN("عَنْ", KHM("نَعْتٍ لِـ«حَدِيثٌ»", "adjective of «ḥadīth»", "«hadîs»in na'tına")), NOUN("رَجُلٍ", "rajul", "majr", by="عَنْ"),
   PREPT("مِنْ", "min", KHM("نَعْتٍ لِـ«رَجُلٍ»", "adjective of «a man»", "«racül»ün na'tına")), NOUN("أَصْحَابِ", "sahib", "majr", by="مِنْ", mudaf=True, g=["jam-taksir"]), NOUN("النَّبِيِّ", "nabi", "mi"), *SALLA(".")]),
@@ -52,12 +55,12 @@ MANIFEST = manifest376(SLUG, 3, {"ar": "جَابِرٌ وَسَفَرُ شَهْ
  {"ar": "سَافَرَ شَهْرًا لِحَدِيثٍ وَاحِدٍ", "en": "A Month's Ride for One Ḥadīth", "tr": "Tek Bir Hadis İçin Bir Ay Yol"}, "adabmufrad",
  ("ص ٥٣٩–٥٤٠، الْحَدِيثُ ٩٧٠، بَابُ الْمُعَانَقَةِ؛ صَحِيحٌ (الْأَلْبَانِيُّ، «الصَّحِيحَةُ» ١٦٠)", "pp. 539–540, no. 970, the chapter on embracing; graded sound, ṣaḥīḥ (al-Albānī, «al-Ṣaḥīḥa» 160)", "s. 539–540, no. 970, kucaklaşma babı; hükmü sahih (Elbânî, «es-Sahîha» 160)"),
  ("مِنْ «عَنْ جَابِرٍ» إِلَى «أَوْ تَمُوتَ»", "from «From Jābir» to «or you might die»", "«An Câbir»den «ev temût»e kadar"),
- vow="part", changed=CHANGED,
+ vow="most", changed=CHANGED,
  kept=[("«فَابْتَعْتُ»، وَفِي نُسْخَةٍ «فَابْتَاعَ» كَمَا ذَكَرَ الْمَطْبُوعُ؛ فَالْكَلَامُ يَنْتَقِلُ مِنَ الْغَيْبَةِ إِلَى التَّكَلُّمِ", "«I bought»; the print notes that another copy has «he bought» — so the report passes from «he» to «I»", "«fe'bta'tü» (satın aldım); baskı, bir nüshada «fe'btâa» (satın aldı) olduğunu bildirir; anlatım «o»dan «ben»e geçer")],
  left=("نَصُّ الْحَدِيثِ الَّذِي سَمِعَهُ جَابِرٌ، وَهُوَ بَعْدَ هَذَا الْمَوْضِعِ مُبَاشَرَةً: لَمْ نَنْقُلْهُ هُنَا وَلَمْ نَحْكِ مَعْنَاهُ بِلَفْظِنَا", "the ḥadīth Jābir came for, which follows at once: it is not given here, nor told in our own words", "Câbir'in dinlemeye geldiği hadisin metni hemen bundan sonra gelir: burada verilmedi, kendi sözlerimizle de anlatılmadı"),
  extra=SERIES(1, ("٥", "5")),
  hoca=[("«شَدَدْتُ إِلَيْهِ رَحْلِي»: the pronoun is taken as the man he rode to, not the camel", "«şedettü ileyhi rahlî»: zamir deveye değil, yanına gittiği adama döndürüldü")])
-GLOSS_HERE = {"jabir-name": ("Jābir — Jābir ibn ʿAbd Allāh, a Companion of Medina", "Câbir — Medineli sahâbî Câbir b. Abdullah"), "balagha": ("to reach (someone)", "ulaşmak"), "shadda": ("to tie, to fasten", "bağlamak, sıkmak"), "rahl": ("saddle and baggage of a camel", "deve semeri, yol eşyası"),
+GLOSS_HERE = {"rajul": ("man", "adam"), "idha": ("(here) and there! — of surprise", "(burada) ansızın, bir de bakmış ki"), "bab": ("a door", "kapı"), "kharaja": ("to go out", "çıkmak"), "jabir-name": ("Jābir — Jābir ibn ʿAbd Allāh, a Companion of Medina", "Câbir — Medineli sahâbî Câbir b. Abdullah"), "balagha": ("to reach (someone)", "ulaşmak"), "shadda": ("to tie, to fasten", "bağlamak, sıkmak"), "rahl": ("saddle and baggage of a camel", "deve semeri, yol eşyası"),
  "rasul": ("a messenger, one sent with word", "haberci, gönderilen kişi"), "sahib": ("a companion; أَصْحَاب: the Companions", "arkadaş; أَصْحَاب: ashâb, sahâbîler"), "rajaa": ("to come back", "geri dönmek"), "baatha": ("to send, to send word", "göndermek, haber göndermek"), "khashiya": ("to fear", "korkmak"),
  "hadith": ("ḥadīth", "hadis"), "nabi": ("prophet; النَّبِيّ: the Prophet", "peygamber"), "shahr": ("month", "ay"), "sham": ("Shām, greater Syria", "Şam: bugünkü Suriye ve çevresi"), "qala": ("to say", "demek"), "qadima": ("to arrive, to come to", "varmak, gelmek")}
 if __name__ == "__main__":

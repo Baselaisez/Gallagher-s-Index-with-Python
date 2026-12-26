@@ -78,7 +78,7 @@ MANIFEST = manifest376(SLUG, 4, {"ar": "سِرَاجُ الْبُخَارِيِ�
  ("ج ٢، ص ٣٣٢، تَرْجَمَةُ الْبُخَارِيِّ", "vol. 2, p. 332, the life of al-Bukhārī", "c. 2, s. 332, Buhârî'nin hayatı"),
  ("مِنْ «حَدَّثَنَا مُحَمَّدُ بْنُ أَبِي حَاتِمٍ» إِلَى «نَوْمَكَ»", "from «Muḥammad ibn Abī Ḥātim told us» to «your sleep»", "«Haddesenâ Muhammedü'bnü Ebî Hâtim»den «nevmek»e kadar"),
  vow="none", changed=CHANGED,
- left=("الْإِسْنَادُ قَبْلَ «مُحَمَّدِ بْنِ أَبِي حَاتِمٍ»، وَالْخَبَرُ الَّذِي بَعْدَهُ عَنْ فَرَبْرَ", "the chain before «Muḥammad ibn Abī Ḥātim», and the next report, set at Firabr", "«Muhammed b. Ebî Hâtim»den önceki isnâd ve Firebr'de geçen sonraki haber"),
+ left=("الْإِسْنَادُ قَبْلَ «مُحَمَّدِ بْنِ أَبِي حَاتِمٍ»، وَالْخَبَرُ الَّذِي بَعْدَهُ عَنْ فِرَبْرَ", "the chain before «Muḥammad ibn Abī Ḥātim», and the next report, set at Firabr", "«Muhammed b. Ebî Hâtim»den önceki isnâd ve Firebr'de geçen sonraki haber"),
  extra=SERIES(2, ("٤٣ وَ٤٤", "43–44"), ("«أَبُو عَبْدِ اللَّهِ» هُوَ الْبُخَارِيُّ. ", "«Abū ʿAbd Allāh» is al-Bukhārī himself. ", "«Ebû Abdullah», Buhârî'nin künyesidir. ")),
  hoca=[("«فِي كُلِّ مَا يَقُومُ» read with a maṣdar-making مَا", "«fî külli mâ yekūmu»daki «mâ»nın masdariyye okunması"), ("the vowels of the whole passage, which is printed bare", "tamamı harekesiz basılan pasajın harekeleri")])
 GLOSS_HERE = {"muhammad": ("Muḥammad — Muḥammad ibn Abī Ḥātim, al-Bukhārī's copyist", "Muhammed — Buhârî'nin kâtibi (verrâkı) Muhammed b. Ebî Hâtim"), "allama": ("to put a mark on (عَلَّمَ عَلَى)", "işaret koymak (عَلَّمَ عَلَى)"), "bayt": ("a room, a house", "oda, ev"), "hamala": ("to carry, to load (عَلَى: on)", "yüklemek, yüklenmek (عَلَى)"), "nafs": ("self", "kendi"), "afsada": ("to spoil", "bozmak"),
