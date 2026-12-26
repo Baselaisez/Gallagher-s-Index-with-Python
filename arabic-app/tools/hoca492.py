@@ -149,7 +149,7 @@ def neden_page():
 
 
 CEVAP = ROOT / "content" / "hoca494_cevap.json"
-CEVAP_N = 27          # hat- 10, met- 9, ogr- 8: every answer he gave outside «Neden»
+CEVAP_N = 56   # 27 of v494-HCV, 29 of v495-HCV
 
 
 def fnv344(s):
@@ -186,7 +186,7 @@ def cevap_bad(e):
     except ValueError: return "the date is not a date"
     if day > datetime.date.today(): return "the date has not come yet"
     if not re.fullmatch("(?:hat|met|ogr)-\\d{3}", e.get("id", "")): return "no answer of that name"
-    if e.get("verdict") not in ("a", "b", "c", "dogru", "yanlis"): return "no verdict"
+    if e.get("verdict") not in ("a", "b", "c", "dogru", "yanlis", "soz") or (e["verdict"] == "soz" and not e.get("words")): return "no verdict"   # soz: no letter, his own words
     if (e["verdict"] in "abc") != bool(e.get("chose")): return "what he chose is not written"
     if not e.get("question") or "words" not in e or not e.get("how"): return "the question, his words or what was done is missing"
     if e.get("state") not in ("applied", "partly", "not applied") or (e["state"] != "applied" and not e.get("why")): return "applied or not, and why not?"

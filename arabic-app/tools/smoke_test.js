@@ -8096,7 +8096,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         alaNote: alaRow && alaRow.notes.some(n => /التَّنْبِيه|ALERTING/.test((n.ar || '') + (n.en || ''))),
         // the five-nouns host under its pronoun: a noun by table, kaf = mudaf ilayh
         akhKind: akh && akh.kind,
-        akhFive: akh && akh.notes.some(n => /FIVE NOUNS|الْأَسْمَاء/.test((n.ar || '') + (n.en || ''))),
+        akhFive: akh && akh.notes.some(n => /SIX NOUNS|الْأَسْمَاء/.test((n.ar || '') + (n.en || ''))),
         akhMaful: akh && akh.notes.some(n => /maf'ul bihi/.test(n.en || '')),
       };
     });
@@ -8258,7 +8258,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         k2ends: f2[0] && f2[0].pieces.map(p => p.idx),
         k3: f3[0] && f3[0].key,
         k7: f7[0] && f7[0].key, v7: rows7[0] && rows7[0].kind,
-        akh7: rows7[3] && rows7[3].notes.some(n => /FIVE NOUNS/.test(n.en || '')),
+        akh7: rows7[3] && rows7[3].notes.some(n => /SIX NOUNS/.test(n.en || '')),
         k4: f4[0] && f4[0].key, k5: f5[0] && f5[0].key, k6: f6[0] && f6[0].key,
         c1q: rowsC1[0] && !!rowsC1[0].istifham, c1n: fC1.length,
         c2kind: rowsC2[0] && rowsC2[0].kind, c2pk: rowsC2[0] && (rowsC2[0].pk || null),
@@ -8842,7 +8842,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
         const rows = an(s); const r0 = rows[i];
         return { kind: r0.kind, sure: !!r0.sure,
                  k: (CaseEngine.claim(rows, i) || {}).k || null,
-                 five: (r0.notes || []).some(n => /FIVE NOUNS/.test(n.en || '')) };
+                 five: (r0.notes || []).some(n => /SIX NOUNS/.test(n.en || '')) };
       };
       return {
         chapters: st.chapters.length, n: ch.sentences.length, t: toks.length,
@@ -10473,7 +10473,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
 
   await check('wave 131 — the ḍabṭ engine learns from the corpus by rule: the Name as doer, the comparative khabar, the doer past the jarr phrase, the cited particle and its term, the author\'s jarr letter, the imperative chain, the conditional\'s jazm, the kāna frames, the manqūṣ fatḥa', async () => {
     const r = await page.evaluate(() => {
-      const want = [["qisas-al-nabiyyin-4", 7, "s11", 13], ["qisas-al-nabiyyin-2", 5, "s5", 26], ["musa-fi-madyan", 4, "s2", 4], ["qisas-al-nabiyyin-2", 3, "s13", 15], ["musa-wa-firawn", 1, "s5", 4], ["musa-wa-firawn", 2, "s6", 5], ["qisas-al-nabiyyin-4", 1, "s8", 7], ["al-kafiya", 21, "s3", 1], ["qisas-al-nabiyyin-4", 23, "s9", 3], ["qisas-al-nabiyyin-4", 37, "s5", 7], ["qisas-al-nabiyyin-4", 44, "s6", 44], ["qisas-al-nabiyyin-4", 37, "s7", 6], ["qisas-al-nabiyyin-4", 18, "s10", 5], ["musa-wa-firawn", 5, "s9", 4], ["qisas-al-nabiyyin-2", 4, "s7", 5], ["qisas-al-nabiyyin-1", 8, "s6", 2], ["musa-wa-firawn", 5, "s8", 2], ["al-kafiya", 16, "s2", 13], ["al-kafiya", 21, "s6", 1], ["qisas-al-nabiyyin-4", 42, "s6", 15], ["qisas-al-nabiyyin-4", 43, "s6", 21], ["qisas-al-nabiyyin-4", 20, "s3", 10], ["qisas-al-nabiyyin-4", 11, "s6", 11], ["dhu-al-qarnayn-wa-al-sadd", 3, "s1", 6], ["al-kafiya", 7, "s10", 3], ["qisas-al-nabiyyin-4", 35, "s5", 26], ["al-kafiya", 21, "s7", 8], ["qisas-al-nabiyyin-4", 44, "s2", 11], ["qisas-al-nabiyyin-4", 39, "s6", 4], ["qisas-al-nabiyyin-4", 21, "s4", 2]];
+      const want = [["qisas-al-nabiyyin-4", 7, "s11", 13], ["qisas-al-nabiyyin-2", 5, "s5", 26], ["musa-fi-madyan", 4, "s2", 4], ["qisas-al-nabiyyin-2", 3, "s13", 15], ["musa-wa-firawn", 1, "s5", 4], ["musa-wa-firawn", 2, "s6", 5], ["qisas-al-nabiyyin-4", 1, "s8", 7], ["al-kafiya", 21, "s3", 1], ["qisas-al-nabiyyin-4", 23, "s9", 3], ["qisas-al-nabiyyin-4", 37, "s5", 7], ["qisas-al-nabiyyin-4", 44, "s6", 44], ["qisas-al-nabiyyin-4", 37, "s7", 6], ["qisas-al-nabiyyin-4", 18, "s10", 5], ["musa-wa-firawn", 5, "s9", 4], ["qisas-al-nabiyyin-2", 4, "s7", 5], ["qisas-al-nabiyyin-1", 8, "s6", 2], ["musa-wa-firawn", 5, "s8", 2], ["al-kafiya", 16, "s2", 14], ["al-kafiya", 21, "s6", 1], ["qisas-al-nabiyyin-4", 42, "s6", 15], ["qisas-al-nabiyyin-4", 43, "s6", 21], ["qisas-al-nabiyyin-4", 20, "s3", 10], ["qisas-al-nabiyyin-4", 11, "s6", 11], ["dhu-al-qarnayn-wa-al-sadd", 3, "s1", 6], ["al-kafiya", 7, "s10", 3], ["qisas-al-nabiyyin-4", 35, "s5", 26], ["al-kafiya", 21, "s7", 8], ["qisas-al-nabiyyin-4", 44, "s2", 11], ["qisas-al-nabiyyin-4", 39, "s6", 4], ["qisas-al-nabiyyin-4", 21, "s4", 2]];
       const rows = want.map(([id, chN, sid, ti]) => { const st = STORIES.find(x => x.id === id); const ch = st && st.chapters.find(c => (c.n !== undefined ? c.n : c.chapter) === chN); if (!ch) return { id, chN, sid, missing: true };
         const k = ch.sentences.findIndex(x => x.id === sid); if (k < 0) return { id, chN, sid, missing: true };
         DabtEngine._lastGraded26 = null; if (k > 0) DabtEngine.grade(ch.sentences[k - 1], 'endings');
@@ -22192,7 +22192,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'kitab-al-wudu': [[2, 8, 64, 4], [['وغسل', 'غسل'], ['إدخالها', 'إدخالهما']], []], 'kitab-al-tayammum': [[3, 12, 104, 4], [], []], 'kitab-al-salat-al-mawaqit': [[3, 15, 159, 4], [['لت', 'لم'], ['تتطلع', 'تطلع'], ['فربت', 'غربت'], ['ف', 'في']], []],
       'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []],
       // stage three: the authority texts with their reasons — al-Marghīnānī's al-Hidāya, al-Mawṣilī's al-Ikhtiyār (matn: al-Mukhtār)
-      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 5, 112, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
+      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 6, 121, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
       'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']],
       // stage four: the bare matn al-Mukhtār, first authority texts for a student; the author's signs of who differs, «(ف)» …, stand in the source file and are told in the about note
       'fiqh-mukhtar-al-tarawih': [[2, 18, 111, 3], [], ['الْعِشَاءَ']], 'fiqh-mukhtar-al-sawm': [[2, 10, 71, 3], [], []], 'fiqh-mukhtar-al-akl': [[2, 8, 82, 4], [], []],
@@ -22956,7 +22956,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       '09eaa2d4670466401d6ae9fe53482ad6734bea69',   // chapter 30: measured before the chapter-31 append (v368-Sh)
       '34d65e8a6dfacfc390fcb1dae134b108d9d11970',   // chapter 31: measured before the chapter-32 append (v368-Sh)
       'a79bce05de5cba55d1fc7372b88299bd7f12d06c',   // chapter 32: measured before the chapter-33 append (v368-Sh)
-      'c5a5f2587671e6fa5babdffd4e2b77e7bdf17f1d',   // chapter 33: measured before the chapter-34 append (v368-Sh)
+      '700b1d83e75adac018ebf6ff15d7f928cc654cb4',   // chapter 33: (v495-HCV) one word link, «أَقْرَى» is «the most hospitable» (the hoca, 2026-12-26); was c5a5f258…
       'd22eb446321924897666f729d544120a230ab366',   // chapter 34: measured before the chapter-35 append (v368-Sh)
       'bcb48e34e649a310527d3ea271d12a5f04650479',   // chapter 35: measured before the chapter-36 append (v368-Sh)
       'f088d08c823765de1e9b4095de52e2d1ae19be72',   // chapter 36: measured before the chapter-37 append (v368-Sh)
@@ -29746,8 +29746,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length) throw new Error(r.bad.length + ': ' + J(r.bad.slice(0, 5))); if (!r.cut || !r.shown) throw new Error(J(r));
   });
   await check("v491-ANL plain terms: at most ten words, a note that exists, nothing marked between « » or in Arabic, «nâkıs» only of a verb of kāna's kind", async () => {
-    const P = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../content/i18n/plain_terms.json'), 'utf8')), J = JSON.stringify; if (P.review !== 'pending-scholarly-review' || P.terms.length < 40) throw new Error('terms: ' + P.terms.length + ' ' + P.review);
-    for (const t of P.terms) for (const k of ['plain_tr', 'plain_en']) if (!t[k] || t[k].split(/\s+/).length > 10) throw new Error(t.id + ' ' + k + ': ' + t[k]);
+    const P = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../content/i18n/plain_terms.json'), 'utf8')), J = JSON.stringify, HIS495 = Object.assign({}, ...JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../content/hoca494_cevap.json'), 'utf8')).entries.map(e => e.terms || {})); if (P.review !== 'pending-scholarly-review' || P.terms.length < 40) throw new Error('terms: ' + P.terms.length + ' ' + P.review);
+    for (const t of P.terms) for (const k of ['plain_tr', 'plain_en']) if (!t[k] || t[k].split(/\s+/).length > 10 && !(k === 'plain_tr' && t[k] === HIS495[t.id]) /* (v495-HCV) only his own words, letter for letter in the ledger, may be longer (naib: eleven) */) throw new Error(t.id + ' ' + k + ': ' + t[k]);
     const r = await page.evaluate(() => { const bad = [], f = (s, l) => Terim491.find(s, l, true).map(h => h.t.id).join(' '), lng = state.uiLang; Terim491.terms().forEach(t => { if (!GRAMMAR[t.n]) bad.push('no note ' + t.n); });
       [['tr', 'Merfû fâil.', 'marfu fail'], ['tr', "Muzâfun ileyh, mecrûr — «mübtedâ» demek", 'mudafilayh majrur'], ['tr', 'Cer harfi; Cerîr adı', 'harfjarr'], ['tr', 'İsm-i mevsûl, Allah kelimesi', 'mevsul'], ['en', 'The second term of the iḍāfa, in jarr.', 'mudafilayh idafa majrur'], ['en', '«the doer» he built', 'mabni'], ['en', 'its hidden pronoun', 'gizli']].forEach(([l, s, w]) => { if (f(s, l) !== w) bad.push(s + ' → ' + f(s, l)); });
       const see = (id, re) => { openStory(STORIES.find(s => s.id === id)); for (const ch of CUR.chapters) for (const sen of ch.sentences) for (let ti = 0; ti < sen.tokens.length; ti++) { const t = sen.tokens[ti]; if (t.irab && re.test(t.irab.tr || '')) { openWord(t, document.body, 'irab', { sen, ti }); return [((GLOSSARY[t.lex] || {}).lemma || ''), !!sheetInner.querySelector('.tr491[data-term=kana]')]; } } return null; };
@@ -30136,7 +30136,7 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
     console.log('      ' + JSON.stringify(r.n)); if (r.bad.length) throw new Error(r.bad.length + ': ' + r.bad.slice(0, 6).join(' | ')); if (r.n.lan < 36 || r.n.dua < 300 || r.n.yok < 24 || r.n.degil < 40 || r.n.tap < 50 || r.n.god < 20) throw new Error('too few: ' + JSON.stringify(r.n));
   });
   await check('v494-HCV — «hoca okudu» stands under the eight lines, three terms and one lesson he read and nowhere else, and falls with one changed letter; the terms in English still wait', async () => {
-    const read = HC494.filter(e => e.read).map(e => e.read), terms = Object.keys(HC494.find(e => e.id === 'ogr-001').terms);
+    const read = HC494.filter(e => e.read).map(e => e.read), terms = HC494.filter(e => e.terms).flatMap(e => Object.keys(e.terms)); /* (v495-HCV) three terms, and fifteen more in his second answers */
     const r = await page.evaluate(({ read, terms }) => { const bad = [], keepC = CUR, keepL = state.uiLang; let n = 0;
       try { for (const e of read) { const [id, c, s, i] = e.at.split(':'), st = STORIES.find(x => x.id === id), ch = st.chapters.find(x => String(x.n) === c), sen = ch.sentences.find(x => x.id === s), t = sen.tokens[+i]; openStory(st); const mark = l => { state.uiLang = l; openWord(t, null, 'irab', { sen, ti: +i }); const m = sheetInner.querySelector('.vm-row .vmark'); return m ? m.textContent.trim() : ''; };
           if (t.irab.ar !== e.ar) bad.push(e.at + ' the line'); if (!/^✓ Arapça satırı hoca okudu$/.test(mark('tr')) || !/^✓ A hoca has read the Arabic line$/.test(mark('en'))) bad.push(e.at + ' ' + mark('tr') + ' / ' + mark('en')); const was = t.irab; t.irab = Object.assign({}, was, { ar: was.ar + 'ُ' }); try { if (!/bekliyor/.test(mark('tr'))) bad.push(e.at + ' the mark outlives the line'); } finally { t.irab = was; } }
@@ -30148,6 +30148,48 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
     for (const l of ['tr', 'en']) for (const [k, v] of Object.entries(d[l])) if ((k === 'e4' || k === 'road') !== /hoca okudu|hoca has read/i.test(v) || (k !== 'e4') !== /bekliyor|wait/.test(v)) throw new Error(l + ' ' + k + ': ' + v);
   });
   // <<< v494-HCV
+  // >>> v495-HCV — the hoca's second twenty-nine answers (content/hoca494_cevap.json, content/yaninda495.json)
+  const FX495 = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../qissa_core/tests/fixtures/hoca495.json'), 'utf8')), E495 = id => HC494.find(e => e.id === id);
+  await check('v495-HCV — the 79 words of hat-004 to hat-008 carry the meaning he chose, on the word card itself, and the four verbs of hat-012 in every glossary that holds them', async () => {
+    const r = await page.evaluate(({ hat, verbs }) => { const bad = [], keep = CUR, l = state.uiLang; let n = 0, g = 0; try { state.uiLang = 'tr';
+      for (const [at, [w, m]] of Object.entries(hat)) { const [id, c, s, i] = at.split(':'), st = STORIES.find(x => x.id === id), sen = st.chapters.find(x => String(x.n) === c).sentences.find(x => x.id === s), t = sen.tokens[+i]; if (t.s.full !== w) { bad.push(at + ' the word ' + t.s.full); continue; }
+        if (CUR !== st) openStory(st); openWord(t, null, 'word', { sen, ti: +i }); const e = sheetInner.querySelector('.w-g1'), x = e ? e.textContent.trim() : ''; if (!x || !m.startsWith(x.replace(/…$/, ''))) bad.push(at + ' ' + x + ' for ' + m); else n++; }
+      for (const p of verbs) { const [f, k] = p.split(':'), st = STORIES.find(x => x.id === f.split('/')[0]), e = st && st.glossary[k], T = e && e.gloss.tr, W = { jara: /^akmak, akıp gitmek/, ajaba: /^cevap vermek; /, talaba: null, fajaa: null }[k]; if (!e || (W && !W.test(T))) bad.push(p + ' ' + T); else g++; }
+    } finally { closeSheet(); CUR = keep; state.uiLang = l; renderLibrary(); } return { bad, n, g }; }, { hat: FX495.hat, verbs: E495('hat-012').places });
+    console.log('      ' + r.n + ' words, ' + r.g + ' entries'); if (r.bad.length || r.n !== 79 || r.g !== 72) throw new Error(JSON.stringify(r).slice(0, 900));
+  });
+  await check('v495-HCV — the verb on the card as he put it, over the whole shelf: the negated meaning names its particle, «etmesi, bıraksın diye» for a doer of its own, «rahmet etsin», God\'s wrath in his words, «bulamadı» where the line says so; the places are the ledger\'s', async () => {
+    const r = await page.evaluate(({ own, cant }) => { const o = { neg: [], rahmet: [], wrath: [] }, bad = [], M = {};
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) sen.tokens.forEach((t, i) => { if (t.pos !== 'verb') return; const e = st.glossary[t.lex], x = Mana492.card(t, { sen, ti: i }, e); if (!x || !x.tr) return; const at = [st.id, ch.n, sen.id, i].join(':'), h = Mana492.head(t, { sen, ti: i }, x); M[at] = x.tr;
+        if (h !== t.s.full) { o.neg.push(at); if (!h.endsWith(' ' + t.s.full) || !h.startsWith(sen.tokens[i - h.split(' ').length + 1].s.full + ' ')) bad.push('head ' + at + ' ' + h); }
+        if (/^rahmet etsin/.test(x.tr)) o.rahmet.push(at); if (/celâllen|gadabını/.test(x.tr)) o.wrath.push(at); });
+      own.forEach(p => { if (M[p] && !/(?:ması|mesi|maları|meleri|sın|sin|sun|sün|lar|ler|mam|mem|man|men|mız|miz|nız|niz|nuz|nüz|yım|yim|lım|lim)(?: için| diye)?$/.test(M[p].split(/[;,]/)[0].trim())) bad.push('own ' + p + ' ' + M[p]); }); cant.forEach(p => { if (!/(?:am[aıu]|em[ei])/.test(M[p] || '')) bad.push('cant ' + p + ' ' + M[p]); });
+      const f = (w, id, c, s, i) => { const st = STORIES.find(q => q.id === id), sen = st.chapters.find(q => q.n === c).sentences.find(q => q.id === s), t = sen.tokens[i]; return Mana492.card(t, { sen, ti: i }, st.glossary[t.lex]); };
+      return { n: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.length])), o, bad, tabl: (f('', 'kalila-02-al-tabl', 1, 's8', E(STORIES)) || {}).tr }; function E(S){ const s = S.find(q => q.id === 'kalila-02-al-tabl').chapters[0].sentences.find(q => q.id === 's8'); return s.tokens.findIndex(t => t.pos === 'verb' && /يَجِدْ|وَجَدَ/.test(t.s.full)); } }, { own: E495('ogr-073').places, cant: E495('ogr-081').places });
+    const same = (a, id) => { const p = new Set(E495(id).places), q = new Set(a.map(x => x.replace(/^wasiyyat-abi-hanifa-L2:/, 'wasiyyat-abi-hanifa:').replace(/^[^:]+/, m => m.toLowerCase()))); /* the ledger names the folder, the page the id */ return [[...p].filter(x => !q.has(x)), [...q].filter(x => !p.has(x))]; }, d = { neg: same(r.o.neg, 'ogr-071'), rahmet: same(r.o.rahmet, 'ogr-075'), wrath: same(r.o.wrath, 'ogr-079') };
+    console.log('      ' + JSON.stringify(r.n) + ' ' + r.tabl); if (r.bad.length || r.tabl !== 'bulamadı' || Object.values(d).some(x => x[0].length || x[1].length)) throw new Error(JSON.stringify({ bad: r.bad.slice(0, 4), tabl: r.tabl, d: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, [v[0].length, v[1].length, v[0].slice(0, 3), v[1].slice(0, 3)]])) }));
+  });
+  await check('v495-HCV — his terms stand letter for letter and are called read; the four he wanted otherwise, the six nouns and the sixth first step say what he said', async () => {
+    const want = Object.assign({}, ...HC494.filter(e => e.terms).map(e => e.terms)), r = await page.evaluate(() => ({ t: Object.fromEntries(Terim491.terms().map(t => [t.id, [t.plain_tr || t.tr_plain || (t.p && t.p.tr) || '', !!t.read, t]])) })), bad = [];
+    const P = Object.fromEntries(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../content/i18n/plain_terms.json'), 'utf8')).terms.map(t => [t.id, t.plain_tr])); if (Object.keys(want).length !== 18) bad.push('terms ' + Object.keys(want).length);
+    for (const k in want) { if (P[k] !== want[k]) bad.push(k + ' ' + P[k]); if (!r.t[k] || !r.t[k][1] || !JSON.stringify(r.t[k][2]).includes(want[k].replace(/"/g, '\\"'))) bad.push(k + ' on the page'); } for (const k of ['mabni', 'murab', 'mahallen', 'taqdiri', 'mubtada', 'khabar', 'fail']) if (r.t[k] && r.t[k][1]) bad.push(k + ' is called read');
+    const g = await page.evaluate(() => { const x = JSON.stringify(GRAMMAR['five-nouns']); return [/[Aa]ltı isim/.test(x), /esmâ-i sitte/.test(x)]; }); if (!g[0] || !g[1]) bad.push('the six nouns ' + g); if (bad.length) throw new Error(bad.join(' · ').slice(0, 900));
+  });
+  await check('v495-HCV — beside a sentence: his own note to the letter, «Zayıf hadis» with who said so, Azhar from the rijāl books; four sentences and no other, in both languages, at 320, 390 and 1440 px (44 px to tap, 13 px text, Arabic from 20 px, nothing wider)', async () => {
+    const Y = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../content/yaninda495.json'), 'utf8')).entries, his = E495('met-001').words, J = JSON.stringify; if (Y.find(y => y.id === 'met-001').tr !== his) throw new Error('his note is not his: ' + his.slice(0, 120));
+    const c = await browser.newContext({ viewport: { width: 320, height: 700 } }), bad = []; try { await c.addInitScript(() => { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-lang', 'tr'); }); const p = await c.newPage(); await p.goto(url); await p.waitForFunction(() => typeof yanHCV495 !== 'undefined' && typeof STORIES !== 'undefined' && STORIES.length > 10);
+      const all = await p.evaluate(() => STORIES.flatMap(s => s.chapters.flatMap(ch => ch.sentences.filter(x => x.yan495).map(x => s.id + ':' + ch.n + ':' + x.id)))).then(x => x.sort()); if (J(all) !== J(Y.flatMap(y => y.at).sort())) bad.push('where: ' + J(all));
+      for (const w of [320, 390, 1440]) { await p.setViewportSize({ width: w, height: 800 }); for (const l of ['tr', 'en']) for (const y of Y) for (const at of y.at) { const r = await p.evaluate(({ at, l }) => { const [id, ch, s] = at.split(':'); state.uiLang = l; const st = STORIES.find(x => x.id === id); openStory(st); document.querySelectorAll('details.yan495').forEach(d => d.dataset.was = d.open ? 1 : 0); const B = [...document.querySelectorAll('.yan495')], n = st.chapters.flatMap(c => c.sentences.filter(x => x.yan495).map(x => c.n + ':' + x.id)), b = B[n.indexOf(ch + ':' + s)]; if (!b) return { none: B.length + ' of ' + n.length }; const was = b.tagName === 'DETAILS' ? b.open : null; b.open = true; const sm = b.querySelector('summary'), ar = b.querySelector('.ar'), R = b.getBoundingClientRect(); return { t: b.innerText.replace(/\s+/g, ' '), was, h: sm ? sm.getBoundingClientRect().height : 44, px: Math.min(...[b, ...b.querySelectorAll('p,summary,b')].map(e => parseFloat(getComputedStyle(e).fontSize))), ar: ar ? parseFloat(getComputedStyle(ar).fontSize) : 20, wide: Math.max(document.documentElement.scrollWidth, R.right) - innerWidth, k: b.className }; }, { at, l });
+          const T = y[l].replace(/\s+/g, ' '), head = { hoca: { tr: 'Hocanın notu', en: "The hoca's note" }, zayif: { tr: 'Zayıf hadis', en: 'Weak ḥadīth' }, rical: { tr: 'Ezher kimdir?', en: 'Who was Azhar?' } }[y.kind][l]; if (r.none || !r.t.includes(T) || !r.t.startsWith(head) || r.h < 44 || r.px < 13 || r.ar < 20 || r.wide > 0 || (r.was !== null && r.was !== (y.open || []).includes(at)) || (y.kind === 'rical') !== /bekliyor|waiting/.test(r.t) || (y.kind === 'hoca' && l === 'en') !== /the English is ours/.test(r.t)) bad.push(w + ' ' + l + ' ' + at + ' ' + J(r).slice(0, 260)); } } } finally { await c.close(); }
+    if (bad.length) throw new Error(bad.length + ': ' + bad.slice(0, 4).join(' · '));
+  });
+  await check('v495-HCV — the texts he sent to the book: the definition of ribā without «هو حرام», al-Hidāya\'s own limit after the zakāt given by mistake, and al-Kāfiya: 38 sentences in the printed book\'s own letters with their page, 90 still ours and still said to be ours to change', async () => {
+    const r = await page.evaluate(() => { const S = (id, c, s) => STORIES.find(x => x.id === id).chapters.find(x => x.n === c).sentences.find(x => x.id === s), W = x => x.tokens.map(t => t.s.full).join(' '), K = STORIES.find(x => x.id === 'al-kafiya'), o = {}; let left = 0; for (const c of K.chapters) for (const x of c.sentences) { const m = /Kahire 1431\/2010, s\. ([\d–-]+)/.exec(x.translation.tr); if (m) o[c.n + ':' + x.id] = [m[1], W(x).replace(/[^\u0621-\u064A ]/g, ''), /Cairo 1431\/2010, pp?\. /.test(x.translation.en), /kendi lafzıdır/.test(x.translation.tr) && !/alınan metnidir/.test(x.translation.tr)]; else if (/Geri yazım/.test(x.translation.tr)) left++; }
+      return { riba: W(S('kitab-al-buyu', 2, 's5')), zakat: W(S('fiqh-hidaya-khata-al-zakat', 2, 's4')), next: STORIES.find(x => x.id === 'fiqh-hidaya-khata-al-zakat').chapters.find(x => x.n === 2).sentences.length, o, left, about: JSON.stringify(K.about || K.attribution || '') }; });
+    const bad = [], F = FX495.kafiya; if (r.riba !== 'وَالرِّبَا فَضْلٌ خَالٍ عَنْ عِوَضٍ بِمِعْيَارٍ شَرْعِيٍّ مَشْرُوطٌ لِأَحَدِ الْمُتَعَاقِدَيْنِ فِي الْمُعَاوَضَةِ') bad.push(r.riba); if (r.zakat !== 'وَهَذَا إِذَا تَحَرَّى فَدَفَعَ وَفِي أَكْبَرِ رَأْيِهِ أَنَّهُ مَصْرِفٌ' || r.next !== 4) bad.push(r.zakat + r.next);
+    for (const k in F) if (!r.o[k] || r.o[k][0] !== F[k][0] || r.o[k][1] !== F[k][1] || !r.o[k][2] || !r.o[k][3]) bad.push(k + ' ' + JSON.stringify(r.o[k])); if (Object.keys(r.o).length !== 38 || Object.keys(F).length !== 38 || r.left !== 90 || E495('met-147').places.length !== 38) bad.push('counts ' + Object.keys(r.o).length + ' ' + r.left); if (bad.length) throw new Error(bad.length + ': ' + bad.slice(0, 4).join(' · '));
+  });
+  // <<< v495-HCV
   // >>> v492-FIL — a verb says what it means where it stands
   await check("v492-FIL — the page's engine and qissa_core answer the fixture alike, and the shelf keeps its share: at least 91.5 % of the verbs at levels 1 and 2, 73.5 % above them", async () => {
     const FX = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../qissa_core/tests/fixtures/mana492.json'), 'utf8')).cases, J = JSON.stringify; if (FX.length < 180) throw new Error('only ' + FX.length + ' cases');

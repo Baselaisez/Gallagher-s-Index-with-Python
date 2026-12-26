@@ -4,27 +4,28 @@
   {
    "id": "s1",
    "translation": {
-    "en": "And the muḍāriʿ takes rafʿ when it is bare of a nāṣib and a jāzim — as يَقُومُ زَيْدٌ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Muzâri, nasb edici ve cezm ediciden soyulduğunda merfû olur — يَقُومُ زَيْدٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And it (the muḍāriʿ) takes rafʿ when it is stripped of the one that gives naṣb and the one that gives jazm, as in يَقُومُ زَيْدٌ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 44.)",
+    "tr": "O (muzâri), nâsıb ve câzimden soyunduğunda ref' alır; يَقُومُ زَيْدٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 44.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَيُرْفَعُ",
-      "smart": "وَيُرْفَعُ",
-      "bare": "ويرفع"
+      "full": "وَيَرْتَفِعُ",
+      "smart": "وَيَرْتَفِعُ",
+      "bare": "ويرتفع"
      },
-     "lex": "rafaa",
+     "lex": "irtafaa",
      "pos": "verb",
      "grammar": [
       "nawasib-al-mudari-fil-kafiya",
       "atf-nasaq",
-      "naib-al-fail"
+      "fail",
+      "form-viii-verbs"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُرْفَعُ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ.",
-      "en": "«and … takes rafʿ».",
-      "tr": "«ve merfû olur»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَيَرْتَفِعُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ — الْمُضَارِعُ.",
+      "en": "«and it takes rafʿ» — the muḍāriʿ.",
+      "tr": "«ref' alır» — muzâri."
      },
      "segments": [
       {
@@ -33,29 +34,11 @@
        "pos": "conj"
       },
       {
-       "form": "يُرْفَعُ",
-       "lex": "rafaa",
+       "form": "يَرْتَفِعُ",
+       "lex": "irtafaa",
        "pos": "verb"
       }
      ]
-    },
-    {
-     "surface": {
-      "full": "الْمُضَارِعُ",
-      "smart": "الْمُضَارِعُ",
-      "bare": "المضارع"
-     },
-     "lex": "mudari",
-     "pos": "noun",
-     "grammar": [
-      "nawasib-al-mudari-fil-kafiya",
-      "naib-al-fail"
-     ],
-     "irab": {
-      "ar": "نَائِبُ فَاعِلٍ مَرْفُوعٌ.",
-      "en": "«the muḍāriʿ».",
-      "tr": "«muzâri»."
-     }
     },
     {
      "surface": {
@@ -229,28 +212,28 @@
   {
    "id": "s2",
    "translation": {
-    "en": "And it takes naṣb by أَنْ, لَنْ, كَيْ and إِذَنْ, and by a hidden أَنْ after حَتَّى, the lām of كَيْ, the lām of denial, the fāʾ, the wāw and أَوْ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "أَنْ, لَنْ, كَيْ ve إِذَنْ ile, ve حَتَّى, kéy lâmı, cuhûd lâmı, fâ, vâv ve أَوْ'den sonra gizli bir أَنْ ile mansûb olur. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And it takes naṣb by أَنْ, لَنْ, إِذَنْ and كَيْ, and by an أَنْ supposed after حَتَّى, the lām of كَيْ, the lām of denial, the fāʾ, the wāw and أَوْ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 44.)",
+    "tr": "O (muzâri), أَنْ، لَنْ، إِذَنْ ve كَيْ ile; ayrıca حَتَّى, كَيْ lâmı, cuhûd lâmı, fâ, vâv ve أَوْ'den sonra mukadder أَنْ ile nasb alır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 44.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَيُنْصَبُ",
-      "smart": "وَيُنْصَبُ",
-      "bare": "وينصب"
+      "full": "وَيَنْتَصِبُ",
+      "smart": "وَيَنْتَصِبُ",
+      "bare": "وينتصب"
      },
-     "lex": "nasaba-nahw",
+     "lex": "intasaba",
      "pos": "verb",
      "grammar": [
       "nawasib-al-mudari-fil-kafiya",
       "atf-nasaq",
-      "naib-al-fail",
-      "nawasib-wa-jawazim-al-mudari"
+      "fail",
+      "form-viii-verbs"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُنْصَبُ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَيَنْتَصِبُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ — الْمُضَارِعُ.",
       "en": "«and it takes naṣb».",
-      "tr": "«ve mansûb olur»."
+      "tr": "«nasb alır» — muzâri."
      },
      "segments": [
       {
@@ -259,8 +242,8 @@
        "pos": "conj"
       },
       {
-       "form": "يُنْصَبُ",
-       "lex": "nasaba-nahw",
+       "form": "يَنْتَصِبُ",
+       "lex": "intasaba",
        "pos": "verb"
       }
      ]
@@ -329,37 +312,6 @@
     },
     {
      "surface": {
-      "full": "وَكَيْ",
-      "smart": "وَكَيْ",
-      "bare": "وكي"
-     },
-     "lex": "kay",
-     "pos": "part",
-     "grammar": [
-      "nawasib-al-mudari-fil-kafiya",
-      "atf-nasaq",
-      "nawasib-wa-jawazim-al-mudari"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — كَيْ مَعْطُوفٌ.",
-      "en": "«and kay».",
-      "tr": "«ve key»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "كَيْ",
-       "lex": "kay",
-       "pos": "part"
-      }
-     ]
-    },
-    {
-     "surface": {
       "full": "وَإِذَنْ",
       "smart": "وَإِذَنْ",
       "bare": "وإذن"
@@ -385,6 +337,37 @@
       {
        "form": "إِذَنْ",
        "lex": "idhan-jawab",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَكَيْ",
+      "smart": "وَكَيْ",
+      "bare": "وكي"
+     },
+     "lex": "kay",
+     "pos": "part",
+     "grammar": [
+      "nawasib-al-mudari-fil-kafiya",
+      "atf-nasaq",
+      "nawasib-wa-jawazim-al-mudari"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — كَيْ مَعْطُوفٌ.",
+      "en": "«and kay».",
+      "tr": "«ve key»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "كَيْ",
+       "lex": "kay",
        "pos": "part"
       }
      ],
@@ -429,22 +412,20 @@
     },
     {
      "surface": {
-      "full": "مُضْمَرَةٍ",
-      "smart": "مُضْمَرَةٍ",
-      "bare": "مضمرة"
+      "full": "مُقَدَّرَةً",
+      "smart": "مُقَدَّرَةً",
+      "bare": "مقدرة"
      },
-     "lex": "mudmar",
+     "lex": "muqaddar",
      "pos": "noun",
      "grammar": [
       "nawasib-al-mudari-fil-kafiya",
-      "naat-sifa",
-      "nawasib-wa-jawazim-al-mudari",
-      "hadhf-wa-taqdir"
+      "hal"
      ],
      "irab": {
-      "ar": "صِفَةٌ لِأَنْ مَجْرُورَةٌ.",
-      "en": "«hidden».",
-      "tr": "«gizli»."
+      "ar": "حَالٌ مِنْ أَنْ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«supposed, unspoken» — a ḥāl.",
+      "tr": "«mukadder olarak» — hâl."
      }
     },
     {

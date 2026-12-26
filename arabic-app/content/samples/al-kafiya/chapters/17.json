@@ -809,8 +809,8 @@
   {
    "id": "s3",
    "translation": {
-    "en": "And its heard shape differs from the shape of the ism fāʿil — as in حَسَنٌ, صَعْبٌ and شَدِيدٌ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Semâî sîgası ism-i fâilin sîgasına muhâliftir — حَسَنٌ، صَعْبٌ ve شَدِيدٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And its shape differs from the shape of the ism fāʿil, according to what is heard, like حَسَنٌ, صَعْبٌ and شَدِيدٌ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 41.)",
+    "tr": "Sîgası, semâ'ya göre, ism-i fâilin sîgasına muhâliftir; حَسَنٌ، صَعْبٌ ve شَدِيدٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 41.)"
    },
    "tokens": [
     {
@@ -849,25 +849,6 @@
        "pos": "pron"
       }
      ]
-    },
-    {
-     "surface": {
-      "full": "السَّمَاعِيَّةُ",
-      "smart": "السَّمَاعِيَّةُ",
-      "bare": "السماعية"
-     },
-     "lex": "samai",
-     "pos": "noun",
-     "grammar": [
-      "al-sifa-al-mushabbaha-fil-kafiya",
-      "naat-sifa",
-      "sifa-mushabbaha"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَرْفُوعَةٌ.",
-      "en": "«heard».",
-      "tr": "«semâî»."
-     }
     },
     {
      "surface": {
@@ -954,48 +935,93 @@
       "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
       "en": "«the doer».",
       "tr": "«fâilin»."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "al-sifa-al-mushabbaha-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ.",
+      "en": "«according to».",
+      "tr": "«üzere»."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَسَبِ",
+      "smart": "حَسَبِ",
+      "bare": "حسب"
+     },
+     "lex": "hasab",
+     "pos": "noun",
+     "grammar": [
+      "al-sifa-al-mushabbaha-fil-kafiya",
+      "huruf-jarr",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ، وَهُوَ مُضَافٌ.",
+      "en": "«the measure of».",
+      "tr": "«-e göre»."
+     }
+    },
+    {
+     "surface": {
+      "full": "السَّمَاعِ",
+      "smart": "السَّمَاعِ",
+      "bare": "السماع"
+     },
+     "lex": "samaa",
+     "pos": "noun",
+     "grammar": [
+      "al-sifa-al-mushabbaha-fil-kafiya",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
+      "en": "«what is heard».",
+      "tr": "«semâ'ya»."
      },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
-     },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "al-sifa-al-mushabbaha-fil-kafiya",
-      "mubtada-khabar",
-      "hadhf-wa-taqdir",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
-    },
-    {
-     "surface": {
-      "full": "حَسَنٍ",
-      "smart": "حَسَنٍ",
-      "bare": "حسن"
+      "full": "كَحَسَنٍ",
+      "smart": "كَحَسَنٍ",
+      "bare": "كحسن"
      },
      "lex": "hasan-adj",
      "pos": "noun",
      "grammar": [
       "al-sifa-al-mushabbaha-fil-kafiya",
-      "idafa-definiteness",
-      "sifa-mushabbaha"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
-      "en": "«beautiful» — فَعَل.",
-      "tr": "«güzel» — فَعَل."
-     }
+      "ar": "الْكَافُ حَرْفُ جَرٍّ، وَحَسَنٍ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ.",
+      "en": "«like ḥasan».",
+      "tr": "«hasen gibi»."
+     },
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "حَسَنٍ",
+       "lex": "hasan-adj",
+       "pos": "noun"
+      }
+     ]
     },
     {
      "surface": {
@@ -3086,8 +3112,8 @@
   {
    "id": "s8",
    "translation": {
-    "en": "So rafʿ is by doerhood; naṣb by likeness to the object in the definite, and as tamyīz in the indefinite; and jarr by annexation. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Ref' fâillik üzeredir; nasb, ma'rifede mef'ûle teşbîh, nekrede temyiz üzeredir; cer izâfet üzeredir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "So rafʿ is by doerhood; naṣb by likeness to the object in the definite, and as tamyīz in the indefinite; and jarr by annexation. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 42.)",
+    "tr": "Ref' fâillik üzeredir; nasb, ma'rifede mef'ûle teşbîh, nekrede temyiz üzeredir; cer izâfet üzeredir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 42.)"
    },
    "tokens": [
     {

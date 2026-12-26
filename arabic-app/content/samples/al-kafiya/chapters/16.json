@@ -261,8 +261,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "And its shape from the bare triliteral is on فَاعِلٌ, and from what is other than it on the shape of the muḍāriʿ with a ḍamma on a mīm and a kasra before the last — as in مُخْرِجٌ and مُسْتَخْرِجٌ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Sîgası sülâsî mücerredden فَاعِلٌ vezni üzeredir; onun dışındakilerden ise mazmûm bir mîm ve sondan öncekinin kesresiyle muzâri sîgası üzeredir — مُخْرِجٌ ve مُسْتَخْرِجٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And its shape from the bare triliteral is on فَاعِلٌ, and from what is other than it on the shape of the muḍāriʿ with a ḍamma on a mīm and a kasra before the last — as in مُخْرِجٌ and مُسْتَخْرِجٌ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 41.)",
+    "tr": "Sîgası sülâsî mücerredden فَاعِلٌ vezni üzeredir; onun dışındakilerden ise mazmûm bir mîm ve sondan öncekinin kesresiyle muzâri sîgası üzeredir — مُخْرِجٌ ve مُسْتَخْرِجٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 41.)"
    },
    "tokens": [
     {
@@ -428,9 +428,9 @@
     },
     {
      "surface": {
-      "full": "غَيْرِهِ",
-      "smart": "غَيْرِهِ",
-      "bare": "غيره"
+      "full": "غَيْرِ",
+      "smart": "غَيْرِ",
+      "bare": "غير"
      },
      "lex": "ghayr",
      "pos": "noun",
@@ -440,22 +440,28 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
-      "en": "«what is other than it».",
-      "tr": "«onun dışındakilerden»."
+      "ar": "مَجْرُورٌ، وَهُوَ مُضَافٌ.",
+      "en": "«other than».",
+      "tr": "«-den başkası»."
+     }
+    },
+    {
+     "surface": {
+      "full": "الثُّلَاثِيِّ",
+      "smart": "الثُّلَاثِيِّ",
+      "bare": "الثلاثي"
      },
-     "segments": [
-      {
-       "form": "غَيْرِ",
-       "lex": "ghayr",
-       "pos": "noun"
-      },
-      {
-       "form": "هِ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
+     "lex": "thulathi",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
+      "en": "«the triliteral».",
+      "tr": "«sülâsîden»."
+     }
     },
     {
      "surface": {
@@ -653,11 +659,11 @@
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
@@ -666,11 +672,10 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -2988,29 +2993,27 @@
   {
    "id": "s8",
    "translation": {
-    "en": "And the patterns of intensification — as in ضَرَّابٌ, ضَرُوبٌ, مِضْرَابٌ, عَلِيمٌ and حَذِرٌ — are like the ism fāʿil in government and in its conditions. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Mübâlağa vezinleri — ضَرَّابٌ، ضَرُوبٌ، مِضْرَابٌ، عَلِيمٌ ve حَذِرٌ gibi — amelde ve şartlarında ism-i fâil gibidir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And what is coined of it for intensification — like ضَرَّابٌ, ضَرُوبٌ, مِضْرَابٌ, عَلِيمٌ and حَذِرٌ — is like it (the ism fāʿil). (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 41.)",
+    "tr": "Ondan mübâlağa için vaz' edilenler — ضَرَّابٌ، ضَرُوبٌ، مِضْرَابٌ، عَلِيمٌ ve حَذِرٌ gibi — onun (ism-i fâilin) gibidir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 41.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَأَمْثِلَةُ",
-      "smart": "وَأَمْثِلَةُ",
-      "bare": "وأمثلة"
+      "full": "وَمَا",
+      "smart": "وَمَا",
+      "bare": "وما"
      },
-     "lex": "mithal",
-     "pos": "noun",
+     "lex": "ma-mawsula",
+     "pos": "pron",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "atf-nasaq",
-      "mubtada-khabar",
-      "idafa-definiteness",
-      "sighat-mubalagha"
+      "ism-mawsul",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَمْثِلَةُ مُبْتَدَأٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
-      "en": "«and the patterns of».",
-      "tr": "«ve vezinleri»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَا اسْمٌ مَوْصُولٌ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.",
+      "en": "«and what» — the mubtada.",
+      "tr": "«ve … olan» — mübtedâ."
      },
      "segments": [
       {
@@ -3019,71 +3022,120 @@
        "pos": "conj"
       },
       {
-       "form": "أَمْثِلَةُ",
-       "lex": "mithal",
+       "form": "مَا",
+       "lex": "ma-mawsula",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وُضِعَ",
+      "smart": "وُضِعَ",
+      "bare": "وضع"
+     },
+     "lex": "wadaa",
+     "pos": "verb",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "ism-mawsul",
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ، وَالْجُمْلَةُ صِلَةٌ.",
+      "en": "«is coined».",
+      "tr": "«vaz' edilen» — sıla."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِنْهُ",
+      "smart": "مِنْهُ",
+      "bare": "منه"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ مَجْرُورٌ — مِنِ اسْمِ الْفَاعِلِ.",
+      "en": "«of it» — of the ism fāʿil.",
+      "tr": "«ondan» — ism-i fâilden."
+     },
+     "segments": [
+      {
+       "form": "مِنْ",
+       "lex": "min",
+       "pos": "prep"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لِلْمُبَالَغَةِ",
+      "smart": "لِلْمُبَالَغَةِ",
+      "bare": "للمبالغة"
+     },
+     "lex": "mubalagha",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَالْمُبَالَغَةِ مَجْرُورٌ.",
+      "en": "«for intensification».",
+      "tr": "«mübâlağa için»."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "الْمُبَالَغَةِ",
+       "lex": "mubalagha",
        "pos": "noun"
       }
      ]
     },
     {
      "surface": {
-      "full": "الْمُبَالَغَةِ",
-      "smart": "الْمُبَالَغَةِ",
-      "bare": "المبالغة"
-     },
-     "lex": "mubalagha",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness",
-      "sighat-mubalagha"
-     ],
-     "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«intensification».",
-      "tr": "«mübâlağa»."
-     },
-     "punctAfter": "،"
-    },
-    {
-     "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
-     },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "mubtada-khabar",
-      "hadhf-wa-taqdir",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
-    },
-    {
-     "surface": {
-      "full": "ضَرَّابٍ",
-      "smart": "ضَرَّابٍ",
-      "bare": "ضراب"
+      "full": "كَضَرَّابٍ",
+      "smart": "كَضَرَّابٍ",
+      "bare": "كضراب"
      },
      "lex": "darrab",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness",
-      "sighat-mubalagha"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ — فَعَّالٌ.",
-      "en": "«a great striker» — فَعَّال.",
-      "tr": "«çok vuran» — فَعَّال."
-     }
+      "ar": "الْكَافُ حَرْفُ جَرٍّ، وَضَرَّابٍ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — فَعَّالٌ.",
+      "en": "«like ḍarrāb».",
+      "tr": "«darrâb gibi»."
+     },
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "ضَرَّابٍ",
+       "lex": "darrab",
+       "pos": "noun"
+      }
+     ]
     },
     {
      "surface": {
@@ -3212,119 +3264,32 @@
     },
     {
      "surface": {
-      "full": "كَاسْمِ",
-      "smart": "كَاسْمِ",
-      "bare": "كاسم"
+      "full": "مِثْلُهُ",
+      "smart": "مِثْلُهُ",
+      "bare": "مثله"
      },
-     "lex": "ism",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "huruf-jarr",
-      "idafa-definiteness",
-      "khabar-al-mubtada-wa-ahkamuh"
+      "mubtada-khabar",
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْكَافُ حَرْفُ جَرٍّ، وَاسْمِ مَجْرُورٌ، وَهُوَ مُضَافٌ — وَالْجَارُّ وَالْمَجْرُورُ خَبَرٌ.",
-      "en": "«are like the noun of» — the khabar.",
-      "tr": "«ism-i … gibidir» — haber."
+      "ar": "خَبَرٌ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ — مِثْلُ اسْمِ الْفَاعِلِ فِي الْعَمَلِ وَالشُّرُوطِ.",
+      "en": "«is like it» — like the ism fāʿil, in its government and conditions.",
+      "tr": "«onun gibidir» — amelde ve şartlarda ism-i fâil gibi; haber."
      },
      "segments": [
       {
-       "form": "كَ",
-       "lex": "ka",
-       "pos": "prep"
+       "form": "مِثْلُ",
+       "lex": "mithl",
+       "pos": "noun"
       },
       {
-       "form": "اسْمِ",
-       "lex": "ism",
-       "pos": "noun"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "الْفَاعِلِ",
-      "smart": "الْفَاعِلِ",
-      "bare": "الفاعل"
-     },
-     "lex": "fail-doer",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness",
-      "ism-fail"
-     ],
-     "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the doer».",
-      "tr": "«fâil»."
-     }
-    },
-    {
-     "surface": {
-      "full": "فِي",
-      "smart": "فِي",
-      "bare": "في"
-     },
-     "lex": "fi",
-     "pos": "prep",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ.",
-      "en": "«in».",
-      "tr": "«-de»."
-     }
-    },
-    {
-     "surface": {
-      "full": "الْعَمَلِ",
-      "smart": "الْعَمَلِ",
-      "bare": "العمل"
-     },
-     "lex": "amal-work",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "مَجْرُورٌ.",
-      "en": "«government».",
-      "tr": "«amel»."
-     }
-    },
-    {
-     "surface": {
-      "full": "وَالشُّرُوطِ",
-      "smart": "وَالشُّرُوطِ",
-      "bare": "والشروط"
-     },
-     "lex": "shart",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "atf-nasaq",
-      "shurut-amal-ism-al-fail"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالشُّرُوطِ مَعْطُوفٌ مَجْرُورٌ — جَمْعُ شَرْطٍ.",
-      "en": "«and the conditions».",
-      "tr": "«ve şartlarda»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "الشُّرُوطِ",
-       "lex": "shart",
-       "pos": "noun"
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
       }
      ],
      "punctAfter": "."
@@ -4575,8 +4540,8 @@
   {
    "id": "s13",
    "translation": {
-    "en": "And its shape from the triliteral is on مَفْعُولٌ, as in مَضْرُوبٌ, and from what is other than it on the shape of the ism fāʿil with a fatḥa before the last, as in مُسْتَخْرَجٌ; and its government is that of its passive verb, under the ism fāʿil's conditions — as in زَيْدٌ مَضْرُوبٌ غُلَامُهُ الْآنَ أَوْ غَدًا. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Sîgası sülâsîden مَفْعُولٌ vezni üzeredir, مَضْرُوبٌ gibi; onun dışındakilerden sondan öncekinin fethasıyla ism-i fâil sîgası üzeredir, مُسْتَخْرَجٌ gibi; ameli, ism-i fâilin şartlarıyla meçhûl fiilinin amelidir — زَيْدٌ مَضْرُوبٌ غُلَامُهُ الْآنَ أَوْ غَدًا gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And its shape from the bare triliteral is on مَفْعُولٌ, like مَضْرُوبٌ, and from what is other than it on the shape of the ism fāʿil, with a mīm that has a ḍamma and a fatḥa before the last, like مُسْتَخْرَجٌ; and its case in government and conditions is like that of the ism fāʿil, like زَيْدٌ مُعْطًى غُلَامُهُ دِرْهَمًا. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 41.)",
+    "tr": "Sîgası sülâsî mücerredden مَفْعُولٌ vezni üzeredir, مَضْرُوبٌ gibi; onun dışındakilerden mazmûm bir mîm ve sondan öncekinin fethasıyla ism-i fâil sîgası üzeredir, مُسْتَخْرَجٌ gibi; amelde ve şartlarda hâli ism-i fâilin hâli gibidir, زَيْدٌ مُعْطًى غُلَامُهُ دِرْهَمًا gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 41.)"
    },
    "tokens": [
     {
@@ -4654,6 +4619,24 @@
     },
     {
      "surface": {
+      "full": "الْمُجَرَّدِ",
+      "smart": "الْمُجَرَّدِ",
+      "bare": "المجرد"
+     },
+     "lex": "mujarrad",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "naat-sifa"
+     ],
+     "irab": {
+      "ar": "صِفَةٌ مَجْرُورَةٌ.",
+      "en": "«bare».",
+      "tr": "«mücerred»."
+     }
+    },
+    {
+     "surface": {
       "full": "عَلَى",
       "smart": "عَلَى",
       "bare": "على"
@@ -4692,43 +4675,33 @@
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
-     },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "mubtada-khabar",
-      "hadhf-wa-taqdir",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
-    },
-    {
-     "surface": {
-      "full": "مَضْرُوبٍ",
-      "smart": "مَضْرُوبٍ",
-      "bare": "مضروب"
+      "full": "كَمَضْرُوبٍ",
+      "smart": "كَمَضْرُوبٍ",
+      "bare": "كمضروب"
      },
      "lex": "madrub",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness",
-      "ism-maful"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ.",
-      "en": "«struck».",
-      "tr": "«vurulmuş»."
+      "ar": "الْكَافُ حَرْفُ جَرٍّ، وَمَضْرُوبٍ، لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ.",
+      "en": "«like maḍrūb».",
+      "tr": "«madrûb gibi»."
      },
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "مَضْرُوبٍ",
+       "lex": "madrub",
+       "pos": "noun"
+      }
+     ],
      "punctAfter": "،"
     },
     {
@@ -4870,23 +4843,77 @@
     },
     {
      "surface": {
-      "full": "بِفَتْحِ",
-      "smart": "بِفَتْحِ",
-      "bare": "بفتح"
+      "full": "بِمِيمٍ",
+      "smart": "بِمِيمٍ",
+      "bare": "بميم"
+     },
+     "lex": "mim-letter",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَمِيمٍ مَجْرُورٌ.",
+      "en": "«with a mīm».",
+      "tr": "«bir mîm ile»."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "مِيمٍ",
+       "lex": "mim-letter",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَضْمُومَةٍ",
+      "smart": "مَضْمُومَةٍ",
+      "bare": "مضمومة"
+     },
+     "lex": "madmum",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "naat-sifa"
+     ],
+     "irab": {
+      "ar": "صِفَةٌ مَجْرُورَةٌ.",
+      "en": "«with a ḍamma».",
+      "tr": "«mazmûm»."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَبِفَتْحِ",
+      "smart": "وَبِفَتْحِ",
+      "bare": "وبفتح"
      },
      "lex": "fath",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
+      "atf-nasaq",
       "huruf-jarr",
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَفَتْحِ مَجْرُورٌ، وَهُوَ مُضَافٌ.",
-      "en": "«with a fatḥa on».",
-      "tr": "«fethasıyla»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْبَاءُ حَرْفُ جَرٍّ، وَفَتْحِ مَجْرُورٌ، وَهُوَ مُضَافٌ.",
+      "en": "«and with the fatḥa of».",
+      "tr": "«ve … fethasıyla»."
      },
      "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
       {
        "form": "بِ",
        "lex": "bi",
@@ -4959,65 +4986,52 @@
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
-     },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "mubtada-khabar",
-      "hadhf-wa-taqdir",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
-    },
-    {
-     "surface": {
-      "full": "مُسْتَخْرَجٍ",
-      "smart": "مُسْتَخْرَجٍ",
-      "bare": "مستخرج"
+      "full": "كَمُسْتَخْرَجٍ",
+      "smart": "كَمُسْتَخْرَجٍ",
+      "bare": "كمستخرج"
      },
      "lex": "mustakhraj",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness",
-      "ism-maful",
-      "form-x-verbs"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ — اسْمُ مَفْعُولِ اسْتَخْرَجَ.",
-      "en": "«extracted».",
-      "tr": "«istihrac edilmiş»."
+      "ar": "الْكَافُ حَرْفُ جَرٍّ، وَمُسْتَخْرَجٍ، لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — اسْمُ مَفْعُولِ اسْتَخْرَجَ.",
+      "en": "«like mustakhraj».",
+      "tr": "«müstahrec gibi»."
      },
-     "punctAfter": "؛"
+     "segments": [
+      {
+       "form": "كَ",
+       "lex": "ka",
+       "pos": "prep"
+      },
+      {
+       "form": "مُسْتَخْرَجٍ",
+       "lex": "mustakhraj",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "وَعَمَلُهُ",
-      "smart": "وَعَمَلُهُ",
-      "bare": "وعمله"
+      "full": "وَأَمْرُهُ",
+      "smart": "وَأَمْرُهُ",
+      "bare": "وأمره"
      },
-     "lex": "amal-work",
+     "lex": "amr",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "atf-nasaq",
       "mubtada-khabar",
-      "idafa-definiteness",
-      "shurut-amal-ism-al-fail"
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَعَمَلُ مُبْتَدَأٌ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
-      "en": "«and its government».",
-      "tr": "«ve ameli»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَمْرُ مُبْتَدَأٌ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
+      "en": "«and its case».",
+      "tr": "«işi, hâli» — mübtedâ."
      },
      "segments": [
       {
@@ -5026,8 +5040,8 @@
        "pos": "conj"
       },
       {
-       "form": "عَمَلُ",
-       "lex": "amal-work",
+       "form": "أَمْرُ",
+       "lex": "amr",
        "pos": "noun"
       },
       {
@@ -5039,100 +5053,100 @@
     },
     {
      "surface": {
-      "full": "عَمَلُ",
-      "smart": "عَمَلُ",
-      "bare": "عمل"
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "ism-al-fail-wal-maful-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ.",
+      "en": "«in».",
+      "tr": "«-de»."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْعَمَلِ",
+      "smart": "الْعَمَلِ",
+      "bare": "العمل"
      },
      "lex": "amal-work",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "mubtada-khabar",
-      "idafa-definiteness"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
-      "en": "«is the government of».",
-      "tr": "«amelidir»."
+      "ar": "مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "«government».",
+      "tr": "«amelde»."
      }
     },
     {
      "surface": {
-      "full": "فِعْلِهِ",
-      "smart": "فِعْلِهِ",
-      "bare": "فعله"
+      "full": "وَالِاشْتِرَاطِ",
+      "smart": "وَالِاشْتِرَاطِ",
+      "bare": "والاشتراط"
      },
-     "lex": "fil",
+     "lex": "ishtirat",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness"
+      "atf-nasaq",
+      "masdar",
+      "form-viii-verbs"
      ],
      "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
-      "en": "«its verb».",
-      "tr": "«fiilinin»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالِاشْتِرَاطِ مَعْطُوفٌ مَجْرُورٌ — مَصْدَرُ اشْتَرَطَ.",
+      "en": "«and in the conditions set».",
+      "tr": "«ve şart koşulmada»."
      },
      "segments": [
       {
-       "form": "فِعْلِ",
-       "lex": "fil",
-       "pos": "noun"
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
       },
       {
-       "form": "هِ",
-       "lex": "pron-3ms",
-       "pos": "pron"
+       "form": "الِاشْتِرَاطِ",
+       "lex": "ishtirat",
+       "pos": "noun"
       }
      ]
     },
     {
      "surface": {
-      "full": "الْمَجْهُولِ",
-      "smart": "الْمَجْهُولِ",
-      "bare": "المجهول"
+      "full": "كَأَمْرِ",
+      "smart": "كَأَمْرِ",
+      "bare": "كأمر"
      },
-     "lex": "majhul",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "naat-sifa",
-      "ism-maful"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَجْرُورَةٌ.",
-      "en": "«passive».",
-      "tr": "«meçhûl»."
-     }
-    },
-    {
-     "surface": {
-      "full": "بِشُرُوطِ",
-      "smart": "بِشُرُوطِ",
-      "bare": "بشروط"
-     },
-     "lex": "shart",
+     "lex": "amr",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
       "huruf-jarr",
-      "idafa-definiteness",
-      "shurut-amal-ism-al-fail"
+      "mubtada-khabar",
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَشُرُوطِ مَجْرُورٌ، وَهُوَ مُضَافٌ — جَمْعُ شَرْطٍ.",
-      "en": "«under the conditions of».",
-      "tr": "«şartlarıyla»."
+      "ar": "الْكَافُ حَرْفُ جَرٍّ، وَأَمْرِ مَجْرُورٌ، وَهُوَ مُضَافٌ — وَالْجَارُّ وَالْمَجْرُورُ خَبَرٌ.",
+      "en": "«is like the case of» — the khabar.",
+      "tr": "«… işi gibidir» — haber."
      },
      "segments": [
       {
-       "form": "بِ",
-       "lex": "bi",
+       "form": "كَ",
+       "lex": "ka",
        "pos": "prep"
       },
       {
-       "form": "شُرُوطِ",
-       "lex": "shart",
+       "form": "أَمْرِ",
+       "lex": "amr",
        "pos": "noun"
       }
      ]
@@ -5165,22 +5179,23 @@
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "idafa-definiteness"
+      "idafa-definiteness",
+      "ism-fail"
      ],
      "irab": {
       "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
       "en": "«the doer».",
-      "tr": "«fâilin»."
+      "tr": "«fâil»."
      },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
@@ -5189,11 +5204,10 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -5215,22 +5229,22 @@
     },
     {
      "surface": {
-      "full": "مَضْرُوبٌ",
-      "smart": "مَضْرُوبٌ",
-      "bare": "مضروب"
+      "full": "مُعْطًى",
+      "smart": "مُعْطًى",
+      "bare": "معطى"
      },
-     "lex": "madrub",
+     "lex": "muta",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
       "mubtada-khabar",
       "ism-maful",
-      "shurut-amal-ism-al-fail"
+      "ism-maqsur-manqus"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ — اسْمُ مَفْعُولٍ عَامِلٌ عَمَلَ الْمَجْهُولِ.",
-      "en": "«is being struck» — the passive participle governs.",
-      "tr": "«vurulmaktadır» — ism-i mef'ûl amel eder."
+      "ar": "خَبَرٌ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ — اسْمُ مَفْعُولٍ عَامِلٌ عَمَلَ الْمَجْهُولِ.",
+      "en": "«is given» — the khabar, governing as its passive verb does.",
+      "tr": "«verilmiştir» — haber, meçhûl fiilinin amelini yapar."
      }
     },
     {
@@ -5267,57 +5281,21 @@
     },
     {
      "surface": {
-      "full": "الْآنَ",
-      "smart": "الْآنَ",
-      "bare": "الآن"
+      "full": "دِرْهَمًا",
+      "smart": "دِرْهَمًا",
+      "bare": "درهما"
      },
-     "lex": "al-an",
+     "lex": "dirham",
      "pos": "noun",
      "grammar": [
       "ism-al-fail-wal-maful-fil-kafiya",
-      "maful-fih",
-      "al-mabni-wal-mudmar"
+      "maful-bihi",
+      "mafulayn"
      ],
      "irab": {
-      "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الْفَتْحِ — لِلْحَالِ.",
-      "en": "«now».",
-      "tr": "«şimdi»."
-     }
-    },
-    {
-     "surface": {
-      "full": "أَوْ",
-      "smart": "أَوْ",
-      "bare": "أو"
-     },
-     "lex": "aw",
-     "pos": "conj",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "حَرْفُ عَطْفٍ.",
-      "en": "«or».",
-      "tr": "«veya»."
-     }
-    },
-    {
-     "surface": {
-      "full": "غَدًا",
-      "smart": "غَدًا",
-      "bare": "غدا"
-     },
-     "lex": "ghadan",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-fail-wal-maful-fil-kafiya",
-      "maful-fih"
-     ],
-     "irab": {
-      "ar": "ظَرْفُ زَمَانٍ مَنْصُوبٌ — لِلِاسْتِقْبَالِ.",
-      "en": "«tomorrow».",
-      "tr": "«yarın»."
+      "ar": "مَفْعُولٌ ثَانٍ لِاسْمِ الْمَفْعُولِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«a dirham» — its second object.",
+      "tr": "«bir dirhem» — ikinci mef'ûl."
      },
      "punctAfter": "."
     }

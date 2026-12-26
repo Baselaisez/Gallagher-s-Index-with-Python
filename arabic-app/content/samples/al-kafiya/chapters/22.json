@@ -4,28 +4,28 @@
   {
    "id": "s1",
    "translation": {
-    "en": "And it takes jazm by لَمْ, لَمَّا, the lām of command, لَا in prohibition, and the word of requital. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "لَمْ, لَمَّا, emir lâmı, nehiyde لَا ve mücâzât kelimesiyle meczûm olur. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And it takes jazm by لَمْ, لَمَّا, the lām of command, لَا in prohibition, and the words of requital. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 46.)",
+    "tr": "لَمْ, لَمَّا, emir lâmı, nehiyde لَا ve mücâzât kelimeleriyle meczûm olur. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 46.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَيُجْزَمُ",
-      "smart": "وَيُجْزَمُ",
-      "bare": "ويجزم"
+      "full": "وَيَنْجَزِمُ",
+      "smart": "وَيَنْجَزِمُ",
+      "bare": "وينجزم"
      },
-     "lex": "jazama",
+     "lex": "injazama",
      "pos": "verb",
      "grammar": [
       "jawazim-al-mudari-wal-amr-fil-kafiya",
       "atf-nasaq",
-      "naib-al-fail",
-      "nawasib-wa-jawazim-al-mudari"
+      "fail",
+      "form-vii-verbs"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُجْزَمُ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ: الْمُضَارِعُ.",
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَيَنْجَزِمُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ — الْمُضَارِعُ.",
       "en": "«and it takes jazm».",
-      "tr": "«ve meczûm olur»."
+      "tr": "«cezm alır» — muzâri."
      },
      "segments": [
       {
@@ -34,8 +34,8 @@
        "pos": "conj"
       },
       {
-       "form": "يُجْزَمُ",
-       "lex": "jazama",
+       "form": "يَنْجَزِمُ",
+       "lex": "injazama",
        "pos": "verb"
       }
      ]
@@ -223,9 +223,9 @@
     },
     {
      "surface": {
-      "full": "وَكَلِمَةِ",
-      "smart": "وَكَلِمَةِ",
-      "bare": "وكلمة"
+      "full": "وَكَلِمِ",
+      "smart": "وَكَلِمِ",
+      "bare": "وكلم"
      },
      "lex": "kalima",
      "pos": "noun",
@@ -236,9 +236,9 @@
       "al-majzum-wal-shart-wal-jaza"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَكَلِمَةِ مَعْطُوفٌ مَجْرُورٌ، وَهُوَ مُضَافٌ.",
-      "en": "«and the word of».",
-      "tr": "«ve kelimesiyle»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَكَلِمِ مَعْطُوفٌ مَجْرُورٌ، وَهُوَ مُضَافٌ — جَمْعُ كَلِمَةٍ.",
+      "en": "«and the words of».",
+      "tr": "«ve kelimeleriyle»."
      },
      "segments": [
       {
@@ -247,7 +247,7 @@
        "pos": "conj"
       },
       {
-       "form": "كَلِمَةِ",
+       "form": "كَلِمِ",
        "lex": "kalima",
        "pos": "noun"
       }

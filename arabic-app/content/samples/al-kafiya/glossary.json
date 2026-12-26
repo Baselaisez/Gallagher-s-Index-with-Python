@@ -9163,8 +9163,8 @@
    "lemma": "طَلَبَ",
    "pos": "verb",
    "gloss": {
-    "en": "to seek",
-    "tr": "aramak; talep etmek"
+    "en": "to ask for; to seek",
+    "tr": "istemek; aramak"
    },
    "level": 1,
    "root": "ط ل ب"
@@ -11658,8 +11658,8 @@
    "pos": "verb",
    "form": "IV",
    "gloss": {
-    "en": "to answer, accept (an invitation)",
-    "tr": "icabet etmek, cevap vermek"
+    "en": "to answer; to accept (an invitation)",
+    "tr": "cevap vermek; (çağrıya) uymak"
    },
    "level": 3
   },
@@ -13867,6 +13867,206 @@
    "level": 2,
    "root": "ج م ع",
    "form": "I"
+  },
+  "nafiya-neg": {
+   "lemma": "نَافِيَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "negating, said of مَا and لَا",
+    "tr": "olumsuzluk bildiren"
+   },
+   "level": 5,
+   "root": "ن ف ي"
+  },
+  "tabid-part": {
+   "lemma": "تَبْعِيض",
+   "pos": "noun",
+   "gloss": {
+    "en": "marking a part of a whole",
+    "tr": "bir kısmını gösterme"
+   },
+   "level": 5,
+   "root": "ب ع ض"
+  },
+  "amhala": {
+   "lemma": "أَمْهَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to give respite (Form IV)",
+    "tr": "mühlet vermek (if'âl)"
+   },
+   "level": 2,
+   "root": "م ه ل"
+  },
+  "fam": {
+   "lemma": "فَم",
+   "pos": "noun",
+   "gloss": {
+    "en": "a mouth — annexed it becomes فُو / فِي / فَا (one of the six nouns)",
+    "tr": "ağız — muzâf olunca فُو / فِي / فَا olur (esmâ-i sitteden)"
+   },
+   "level": 3,
+   "root": "ف و ه"
+  },
+  "ham": {
+   "lemma": "حَم",
+   "pos": "noun",
+   "gloss": {
+    "en": "a husband's kinsman, father-in-law (one of the six nouns)",
+    "tr": "kayın (kocanın yakını, kayınpeder) — esmâ-i sittedendir"
+   },
+   "level": 5,
+   "root": "ح م و"
+  },
+  "han": {
+   "lemma": "هَن",
+   "pos": "noun",
+   "gloss": {
+    "en": "«a thing» — a word for what one does not name (one of the six nouns)",
+    "tr": "«şey» — adı anılmayan şeyden kinâye (esmâ-i sittedendir)"
+   },
+   "level": 5,
+   "root": "ه ن و"
+  },
+  "hasab": {
+   "lemma": "حَسَب",
+   "root": "ح س ب",
+   "pos": "noun",
+   "gloss": {
+    "en": "measure, accordance (عَلَى حَسَبِ: according to)",
+    "tr": "ölçü (عَلَى حَسَبِ: -e göre)"
+   },
+   "level": 4
+  },
+  "madd": {
+   "lemma": "مَدّ",
+   "pos": "noun",
+   "gloss": {
+    "en": "lengthening — the long form with the hamza (ulāʾi)",
+    "tr": "med — hemzeli uzun şekil (ulâi)"
+   },
+   "level": 3,
+   "root": "م د د"
+  },
+  "makhfud": {
+   "lemma": "مَخْفُوض",
+   "pos": "noun",
+   "gloss": {
+    "en": "in the genitive (khafḍ = jarr, the Kūfan term)",
+    "tr": "mecrûr (hafd = cer, Kûfe terimi)"
+   },
+   "level": 4,
+   "root": "خ ف ض"
+  },
+  "nida": {
+   "lemma": "نِدَاء",
+   "pos": "noun",
+   "gloss": {
+    "en": "a call",
+    "tr": "çağrı, nidâ"
+   },
+   "level": 1,
+   "root": "ن د و"
+  },
+  "thalathumia": {
+   "lemma": "ثَلَاثُمِائَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "three hundred",
+    "tr": "üç yüz"
+   },
+   "level": 3,
+   "root": "ث ل ث"
+  },
+  "tisumia": {
+   "lemma": "تِسْعُمِائَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "nine hundred",
+    "tr": "dokuz yüz"
+   },
+   "level": 3,
+   "root": "ت س ع"
+  },
+  "baada": {
+   "lemma": "بَعُدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be far (بَعُدَ يَبْعُدُ)",
+    "tr": "uzak olmak (be'ude yeb'udu)"
+   },
+   "level": 3,
+   "root": "ب ع د"
+  },
+  "irtafaa": {
+   "lemma": "ارْتَفَعَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to rise, to be lifted; in grammar, to take rafʿ (Form VIII)",
+    "tr": "yükselmek, kalkmak; nahivde ref' almak (ifti'âl)"
+   },
+   "level": 4,
+   "root": "ر ف ع"
+  },
+  "intasaba": {
+   "lemma": "انْتَصَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to stand erect; in grammar, to take naṣb (Form VIII)",
+    "tr": "dikilmek; nahivde nasb almak (ifti'âl)"
+   },
+   "level": 5,
+   "root": "ن ص ب"
+  },
+  "injazama": {
+   "lemma": "انْجَزَمَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be cut off; in grammar, to take jazm (Form VII)",
+    "tr": "kesilmek; nahivde cezm almak (infi'âl)"
+   },
+   "level": 5,
+   "root": "ج ز م"
+  },
+  "tawassala": {
+   "lemma": "تَوَصَّلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to reach, to find a way to (Form V; تَوَصَّلَ إِلَى)",
+    "tr": "ulaşmak, yol bulmak (tefa''ul; تَوَصَّلَ إِلَى)"
+   },
+   "level": 4,
+   "root": "و ص ل"
+  },
+  "ishtirat": {
+   "lemma": "اِشْتِرَاط",
+   "pos": "noun",
+   "gloss": {
+    "en": "setting a condition (masdar, Form VIII)",
+    "tr": "şart koşma (masdar, ifti'âl)"
+   },
+   "level": 4,
+   "root": "ش ر ط"
+  },
+  "khiyar": {
+   "lemma": "خِيَار",
+   "pos": "noun",
+   "gloss": {
+    "en": "the choice between two courses",
+    "tr": "seçme, muhayyerlik"
+   },
+   "level": 5,
+   "root": "خ ي ر"
+  },
+  "qasr": {
+   "lemma": "قَصْر",
+   "pos": "noun",
+   "gloss": {
+    "en": "shortening (masdar) — the short form without the hamza (ulā)",
+    "tr": "kasr (masdar) — hemzesiz kısa şekil (ulâ)"
+   },
+   "level": 4,
+   "root": "ق ص ر"
   }
  }
 }

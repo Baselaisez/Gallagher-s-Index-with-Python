@@ -636,8 +636,8 @@
   {
    "id": "s4",
    "translation": {
-    "en": "And its condition is that it be built from a bare triliteral that is neither a colour nor a defect — as in زَيْدٌ أَفْضَلُ النَّاسِ — so it is not built from the like of أَحْمَرَ and أَعْوَرَ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Şartı, renk ve kusur olmayan sülâsî mücerredden binâ edilmesidir — زَيْدٌ أَفْضَلُ النَّاسِ gibi — bu yüzden أَحْمَرَ ve أَعْوَرَ gibilerden binâ edilmez. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And its condition is that it be built from a bare triliteral, so that the building be possible, neither a colour nor a defect, because from those two أَفْعَلُ is for something else, like زَيْدٌ أَفْضَلُ النَّاسِ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 42.)",
+    "tr": "Şartı, binâ mümkün olsun diye, renk ve kusur olmayan sülâsî mücerredden binâ edilmesidir — çünkü o ikisinden أَفْعَلُ vezni başkası (tafdîlden gayrısı) için gelir —, زَيْدٌ أَفْضَلُ النَّاسِ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 42.)"
    },
    "tokens": [
     {
@@ -772,6 +772,56 @@
     },
     {
      "surface": {
+      "full": "لِيُمْكِنَ",
+      "smart": "لِيُمْكِنَ",
+      "bare": "ليمكن"
+     },
+     "lex": "amkana",
+     "pos": "verb",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "nawasib-wa-jawazim-al-mudari",
+      "lam-taleel"
+     ],
+     "irab": {
+      "ar": "اللَّامُ لِلتَّعْلِيلِ، وَيُمْكِنَ فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ بَعْدَهَا.",
+      "en": "«so that … be possible».",
+      "tr": "«mümkün olsun diye»."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "يُمْكِنَ",
+       "lex": "amkana",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْبِنَاءُ",
+      "smart": "الْبِنَاءُ",
+      "bare": "البناء"
+     },
+     "lex": "bina",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "«the building».",
+      "tr": "«binâ» — fâil."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
       "full": "لَيْسَ",
       "smart": "لَيْسَ",
       "bare": "ليس"
@@ -874,11 +924,128 @@
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "لِأَنَّ",
+      "smart": "لِأَنَّ",
+      "bare": "لأن"
      },
-     "lex": "nahw",
+     "lex": "anna",
+     "pos": "part",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "huruf-jarr",
+      "inna-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ لِلتَّعْلِيلِ، وَأَنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ.",
+      "en": "«because».",
+      "tr": "«çünkü»."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "أَنَّ",
+       "lex": "anna",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مِنْهُمَا",
+      "smart": "مِنْهُمَا",
+      "bare": "منهما"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "huruf-jarr",
+      "inna-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "مِنْ حَرْفُ جَرٍّ، وَهُمَا مَجْرُورٌ — خَبَرُ أَنَّ مُقَدَّمٌ.",
+      "en": "«from the two» — colour and defect.",
+      "tr": "«o ikisinden» — renk ve kusur."
+     },
+     "segments": [
+      {
+       "form": "مِنْ",
+       "lex": "min",
+       "pos": "prep"
+      },
+      {
+       "form": "هُمَا",
+       "lex": "pron-3d",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَفْعَلَ",
+      "smart": "أَفْعَلَ",
+      "bare": "أفعل"
+     },
+     "lex": "afal-wazn",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "inna-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ — اسْمُ أَنَّ مُؤَخَّرٌ مَنْصُوبٌ — الْوَزْنُ.",
+      "en": "«the pattern afʿal».",
+      "tr": "«ef'al» — ennenin ismi."
+     }
+    },
+    {
+     "surface": {
+      "full": "لِغَيْرِهِ",
+      "smart": "لِغَيْرِهِ",
+      "bare": "لغيره"
+     },
+     "lex": "ghayr",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "huruf-jarr",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَغَيْرِ مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ — لِغَيْرِ التَّفْضِيلِ، كَأَحْمَرَ وَأَعْوَرَ.",
+      "en": "«for something else» — not for comparison, as أَحْمَر and أَعْوَر.",
+      "tr": "«başkası için» — tafdîl için değil; أَحْمَر ve أَعْوَر gibi."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "غَيْرِ",
+       "lex": "ghayr",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
+     },
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
@@ -887,11 +1054,10 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -949,144 +1115,6 @@
       "en": "«of people».",
       "tr": "«insanların»."
      },
-     "punctAfter": "؛"
-    },
-    {
-     "surface": {
-      "full": "فَلَا",
-      "smart": "فَلَا",
-      "bare": "فلا"
-     },
-     "lex": "la-nafiya",
-     "pos": "part",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "la-nafiya",
-      "al-fa-fi-khabar-al-mubtada"
-     ],
-     "irab": {
-      "ar": "الْفَاءُ لِلتَّفْرِيعِ، وَلَا نَافِيَةٌ.",
-      "en": "«so not».",
-      "tr": "«bu yüzden -mez»."
-     },
-     "segments": [
-      {
-       "form": "فَ",
-       "lex": "fa",
-       "pos": "conj"
-      },
-      {
-       "form": "لَا",
-       "lex": "la-nafiya",
-       "pos": "part"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "يُبْنَى",
-      "smart": "يُبْنَى",
-      "bare": "يبنى"
-     },
-     "lex": "bana",
-     "pos": "verb",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "naib-al-fail",
-      "ism-maqsur-manqus"
-     ],
-     "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ.",
-      "en": "«is it built».",
-      "tr": "«binâ edilir»."
-     }
-    },
-    {
-     "surface": {
-      "full": "مِنْ",
-      "smart": "مِنْ",
-      "bare": "من"
-     },
-     "lex": "min",
-     "pos": "prep",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ.",
-      "en": "«from».",
-      "tr": "«-den»."
-     }
-    },
-    {
-     "surface": {
-      "full": "نَحْوِ",
-      "smart": "نَحْوِ",
-      "bare": "نحو"
-     },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "مَجْرُورٌ، وَهُوَ مُضَافٌ.",
-      "en": "«the like of».",
-      "tr": "«gibilerden»."
-     }
-    },
-    {
-     "surface": {
-      "full": "أَحْمَرَ",
-      "smart": "أَحْمَرَ",
-      "bare": "أحمر"
-     },
-     "lex": "ahmar",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "idafa-definiteness",
-      "mamnu-min-sarf"
-     ],
-     "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْفَتْحَةِ — لَوْنٌ.",
-      "en": "«red» — a colour.",
-      "tr": "«kırmızı» — renk."
-     }
-    },
-    {
-     "surface": {
-      "full": "وَأَعْوَرَ",
-      "smart": "وَأَعْوَرَ",
-      "bare": "وأعور"
-     },
-     "lex": "awar",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "atf-nasaq",
-      "mamnu-min-sarf"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أَعْوَرَ مَعْطُوفٌ مَجْرُورٌ بِالْفَتْحَةِ — عَيْبٌ.",
-      "en": "«and one-eyed» — a defect.",
-      "tr": "«ve tek gözlü» — kusur."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "أَعْوَرَ",
-       "lex": "awar",
-       "pos": "noun"
-      }
-     ],
      "punctAfter": "."
     }
    ]
@@ -1094,8 +1122,8 @@
   {
    "id": "s5",
    "translation": {
-    "en": "And if it is meant from other than the triliteral, or from a colour or a defect, one says هُوَ أَشَدُّ مِنْهُ اسْتِخْرَاجًا, and أَشَدُّ مِنْهُ بَيَاضًا, and أَشَدُّ مِنْهُ عَمًى. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Sülâsîden başkasından veya renk ve kusurdan kastedilirse هُوَ أَشَدُّ مِنْهُ اسْتِخْرَاجًا, أَشَدُّ مِنْهُ بَيَاضًا ve أَشَدُّ مِنْهُ عَمًى denir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And if other than it is meant, one reaches it by أَشَدُّ and its like, like هُوَ أَشَدُّ مِنْهُ اسْتِخْرَاجًا وَبَيَاضًا وَعَمًى. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 42.)",
+    "tr": "Ondan başkası kastedilirse ona أَشَدُّ ve benzeriyle ulaşılır; هُوَ أَشَدُّ مِنْهُ اسْتِخْرَاجًا وَبَيَاضًا وَعَمًى gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 42.)"
    },
    "tokens": [
     {
@@ -1143,137 +1171,143 @@
       "al-majzum-wal-shart-wal-jaza"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
       "en": "«it is meant».",
       "tr": "«kastedilirse»."
      }
     },
     {
      "surface": {
-      "full": "مِنْ",
-      "smart": "مِنْ",
-      "bare": "من"
-     },
-     "lex": "min",
-     "pos": "prep",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ.",
-      "en": "«from».",
-      "tr": "«-den»."
-     }
-    },
-    {
-     "surface": {
-      "full": "غَيْرِ",
-      "smart": "غَيْرِ",
-      "bare": "غير"
+      "full": "غَيْرُهُ",
+      "smart": "غَيْرُهُ",
+      "bare": "غيره"
      },
      "lex": "ghayr",
      "pos": "noun",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr",
+      "naib-al-fail",
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "مَجْرُورٌ، وَهُوَ مُضَافٌ.",
-      "en": "«other than».",
-      "tr": "«başkasından»."
-     }
+      "ar": "نَائِبُ الْفَاعِلِ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
+      "en": "«other than it».",
+      "tr": "«ondan başkası»."
+     },
+     "segments": [
+      {
+       "form": "غَيْرُ",
+       "lex": "ghayr",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
     },
     {
      "surface": {
-      "full": "الثُّلَاثِيِّ",
-      "smart": "الثُّلَاثِيِّ",
-      "bare": "الثلاثي"
+      "full": "تُوُصِّلَ",
+      "smart": "تُوُصِّلَ",
+      "bare": "توصل"
      },
-     "lex": "thulathi",
-     "pos": "noun",
+     "lex": "tawassala",
+     "pos": "verb",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
-      "idafa-definiteness"
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "naib-al-fail",
+      "form-v-verbs"
      ],
      "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the triliteral».",
-      "tr": "«sülâsînin»."
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ.",
+      "en": "«one reaches».",
+      "tr": "«ulaşılır» — şartın cevabı."
      }
     },
     {
      "surface": {
-      "full": "أَوْ",
-      "smart": "أَوْ",
-      "bare": "أو"
+      "full": "إِلَيْهِ",
+      "smart": "إِلَيْهِ",
+      "bare": "إليه"
      },
-     "lex": "aw",
-     "pos": "conj",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "حَرْفُ عَطْفٍ.",
-      "en": "«or».",
-      "tr": "«veya»."
-     }
-    },
-    {
-     "surface": {
-      "full": "مِنَ",
-      "smart": "مِنَ",
-      "bare": "من"
-     },
-     "lex": "min",
+     "lex": "ila",
      "pos": "prep",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
+      "huruf-jarr",
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "إِلَى حَرْفُ جَرٍّ، وَالْهَاءُ مَجْرُورٌ — فِي مَحَلِّ رَفْعٍ نَائِبُ الْفَاعِلِ.",
+      "en": "«it».",
+      "tr": "«ona»."
+     },
+     "segments": [
+      {
+       "form": "إِلَيْ",
+       "lex": "ila",
+       "pos": "prep"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِأَشَدَّ",
+      "smart": "بِأَشَدَّ",
+      "bare": "بأشد"
+     },
+     "lex": "ashadd",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
+      "huruf-jarr",
+      "ism-tafdil",
+      "mamnu-min-sarf"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَأَشَدَّ لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ.",
+      "en": "«by means of ashadd».",
+      "tr": "«eşedd ile»."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "أَشَدَّ",
+       "lex": "ashadd",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَنَحْوِهِ",
+      "smart": "وَنَحْوِهِ",
+      "bare": "ونحوه"
+     },
+     "lex": "nahw",
+     "pos": "noun",
+     "grammar": [
+      "ism-al-tafdil-fil-kafiya",
       "atf-nasaq",
-      "huruf-jarr"
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "حَرْفُ جَرٍّ.",
-      "en": "«from».",
-      "tr": "«-den»."
-     }
-    },
-    {
-     "surface": {
-      "full": "اللَّوْنِ",
-      "smart": "اللَّوْنِ",
-      "bare": "اللون"
-     },
-     "lex": "lawn",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "مَجْرُورٌ.",
-      "en": "«a colour».",
-      "tr": "«renk»."
-     }
-    },
-    {
-     "surface": {
-      "full": "وَالْعَيْبِ",
-      "smart": "وَالْعَيْبِ",
-      "bare": "والعيب"
-     },
-     "lex": "ayb",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْعَيْبِ مَعْطُوفٌ مَجْرُورٌ.",
-      "en": "«or a defect».",
-      "tr": "«ve kusur»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَنَحْوِ مَعْطُوفٌ مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ — كَأَكْثَرَ.",
+      "en": "«and its like».",
+      "tr": "«ve benzeriyle»."
      },
      "segments": [
       {
@@ -1282,32 +1316,37 @@
        "pos": "conj"
       },
       {
-       "form": "الْعَيْبِ",
-       "lex": "ayb",
+       "form": "نَحْوِ",
+       "lex": "nahw",
        "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
       }
-     ]
+     ],
+     "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "قِيلَ",
-      "smart": "قِيلَ",
-      "bare": "قيل"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "qala",
-     "pos": "verb",
+     "lex": "mithl",
+     "pos": "noun",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
-      "naib-al-fail",
-      "al-majzum-wal-shart-wal-jaza",
-      "hollow-verbs"
+      "mubtada-khabar",
+      "hadhf-wa-taqdir",
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ — جَوَابُ الشَّرْطِ.",
-      "en": "«one says».",
-      "tr": "«denir»."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -1395,108 +1434,26 @@
       "ar": "لَفْظٌ مَحْكِيٌّ — تَمْيِيزٌ مَنْصُوبٌ — مَصْدَرُ غَيْرِ الثُّلَاثِيِّ.",
       "en": "«in extracting» — the tamyīz.",
       "tr": "«istihrac bakımından» — temyiz."
-     },
-     "punctAfter": "،"
+     }
     },
     {
      "surface": {
-      "full": "وَأَشَدُّ",
-      "smart": "وَأَشَدُّ",
-      "bare": "وأشد"
-     },
-     "lex": "ashadd",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "atf-nasaq",
-      "ism-tafdil",
-      "mamnu-min-sarf"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أَشَدُّ مَعْطُوفٌ.",
-      "en": "«and stronger».",
-      "tr": "«ve daha şiddetli»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "أَشَدُّ",
-       "lex": "ashadd",
-       "pos": "noun"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "مِنْهُ",
-      "smart": "مِنْهُ",
-      "bare": "منه"
-     },
-     "lex": "min",
-     "pos": "prep",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "مِنْ حَرْفُ جَرٍّ، وَالْهَاءُ مَجْرُورٌ.",
-      "en": "«than him».",
-      "tr": "«ondan»."
-     },
-     "segments": [
-      {
-       "form": "مِنْ",
-       "lex": "min",
-       "pos": "prep"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بَيَاضًا",
-      "smart": "بَيَاضًا",
-      "bare": "بياضا"
+      "full": "وَبَيَاضًا",
+      "smart": "وَبَيَاضًا",
+      "bare": "وبياضا"
      },
      "lex": "bayad",
      "pos": "noun",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
-      "tamyiz"
-     ],
-     "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — تَمْيِيزٌ مَنْصُوبٌ — مَصْدَرُ اللَّوْنِ.",
-      "en": "«in whiteness».",
-      "tr": "«beyazlık bakımından»."
-     },
-     "punctAfter": "،"
-    },
-    {
-     "surface": {
-      "full": "وَأَشَدُّ",
-      "smart": "وَأَشَدُّ",
-      "bare": "وأشد"
-     },
-     "lex": "ashadd",
-     "pos": "noun",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
       "atf-nasaq",
-      "ism-tafdil",
-      "mamnu-min-sarf"
+      "tamyiz",
+      "masdar"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أَشَدُّ مَعْطُوفٌ.",
-      "en": "«and stronger».",
-      "tr": "«ve daha şiddetli»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَبَيَاضًا مَعْطُوفٌ عَلَى التَّمْيِيزِ مَنْصُوبٌ — مَصْدَرُ اللَّوْنِ.",
+      "en": "«and in whiteness» — a colour.",
+      "tr": "«ve beyazlıkça» — renk."
      },
      "segments": [
       {
@@ -1505,60 +1462,44 @@
        "pos": "conj"
       },
       {
-       "form": "أَشَدُّ",
-       "lex": "ashadd",
+       "form": "بَيَاضًا",
+       "lex": "bayad",
        "pos": "noun"
       }
      ]
     },
     {
      "surface": {
-      "full": "مِنْهُ",
-      "smart": "مِنْهُ",
-      "bare": "منه"
-     },
-     "lex": "min",
-     "pos": "prep",
-     "grammar": [
-      "ism-al-tafdil-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "مِنْ حَرْفُ جَرٍّ، وَالْهَاءُ مَجْرُورٌ.",
-      "en": "«than him».",
-      "tr": "«ondan»."
-     },
-     "segments": [
-      {
-       "form": "مِنْ",
-       "lex": "min",
-       "pos": "prep"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "عَمًى",
-      "smart": "عَمًى",
-      "bare": "عمى"
+      "full": "وَعَمًى",
+      "smart": "وَعَمًى",
+      "bare": "وعمى"
      },
      "lex": "ama-blindness",
      "pos": "noun",
      "grammar": [
       "ism-al-tafdil-fil-kafiya",
+      "atf-nasaq",
       "tamyiz",
+      "masdar",
       "ism-maqsur-manqus"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — تَمْيِيزٌ مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ — مَصْدَرُ الْعَيْبِ.",
-      "en": "«in blindness».",
-      "tr": "«körlük bakımından»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَعَمًى مَعْطُوفٌ مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ — مَصْدَرُ الْعَيْبِ.",
+      "en": "«and in blindness» — a defect.",
+      "tr": "«ve körlükçe» — kusur."
      },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "عَمًى",
+       "lex": "ama-blindness",
+       "pos": "noun"
+      }
+     ],
      "punctAfter": "."
     }
    ]

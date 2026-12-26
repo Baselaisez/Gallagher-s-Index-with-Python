@@ -32,7 +32,7 @@ def ar(x): return (x[4].get("irab") or {}).get("ar") or ""
 class TheLedger(unittest.TestCase):
     def test_every_answer_is_in_order_and_a_change_is_seen(self):
         L = J(hoca492.CEVAP)["entries"]
-        self.assertEqual([hoca492.cevap_bad(e) for e in L], [""] * 27)
+        self.assertEqual([hoca492.cevap_bad(e) for e in L], [""] * 56)
         by = {e["id"]: e for e in L}
         for i, k, v in (("met-081", "read", dict(by["met-081"]["read"], ar="x")), ("ogr-001", "terms", {"marfu": "x"}), ("ogr-043", "lesson", {"id": "e4", "sha256": "x"}),
                         ("hat-001", "n", 23), ("hat-001", "date", "2999-01-01"), ("hat-001", "chose", ""), ("hat-001", "state", "not applied"), ("met-043", "places", ["qisas-al-nabiyyin-1:19:s14:99"])):

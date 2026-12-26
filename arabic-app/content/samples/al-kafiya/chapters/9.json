@@ -140,8 +140,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "And it is six: the pronouns, the proper names, the vague nouns, what is made definite by the lām, what is annexed in meaning to one of these, and the called noun. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Altıdır: zamirler, alemler, mübhemler, lâm ile ma'rife olan, bunlardan birine manen muzâf olan ve münâdâ. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And they are the pronouns, the proper names, the undetermined nouns, what is made definite by the lām and by the call, and what is annexed to one of them in meaning. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 37.)",
+    "tr": "Onlar: zamirler, alemler, mübhemler, lâm ile ve nidâ ile ma'rife kılınanlar ve bunlardan birine manevî izâfetle muzâf olandır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 37.)"
    },
    "tokens": [
     {
@@ -173,25 +173,7 @@
        "lex": "hiya",
        "pos": "pron"
       }
-     ]
-    },
-    {
-     "surface": {
-      "full": "سِتَّةٌ",
-      "smart": "سِتَّةٌ",
-      "bare": "ستة"
-     },
-     "lex": "sitta",
-     "pos": "noun",
-     "grammar": [
-      "al-marifa-wal-nakira-fil-kafiya",
-      "mubtada-khabar"
      ],
-     "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«six» — the khabar.",
-      "tr": "«altıdır» — haber."
-     },
      "punctAfter": ":"
     },
     {
@@ -204,12 +186,12 @@
      "pos": "noun",
      "grammar": [
       "al-marifa-wal-nakira-fil-kafiya",
-      "badal",
       "jam-muannath-salim",
-      "al-marifa-al-mudmarat-wal-alam"
+      "al-marifa-al-mudmarat-wal-alam",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "بَدَلٌ مِنْ سِتَّةٌ مَرْفُوعٌ — أَعْرَفُ الْمَعَارِفِ.",
+      "ar": "خَبَرٌ مَرْفُوعٌ — أَعْرَفُ الْمَعَارِفِ.",
       "en": "«the pronouns» — the first and most definite.",
       "tr": "«zamirler» — ilki ve en ma'rifesi."
      }
@@ -363,6 +345,42 @@
     },
     {
      "surface": {
+      "full": "وَبِالنِّدَاءِ",
+      "smart": "وَبِالنِّدَاءِ",
+      "bare": "وبالنداء"
+     },
+     "lex": "nida",
+     "pos": "noun",
+     "grammar": [
+      "al-marifa-wal-nakira-fil-kafiya",
+      "atf-nasaq",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْبَاءُ حَرْفُ جَرٍّ، وَالنِّدَاءِ مَجْرُورٌ — مَعْطُوفٌ عَلَى بِاللَّامِ: الْمُنَادَى الْمَقْصُودُ.",
+      "en": "«and by the call» — the one called and meant.",
+      "tr": "«ve nidâ ile» — kastedilerek çağrılan."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "النِّدَاءِ",
+       "lex": "nida",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
       "full": "وَالْمُضَافُ",
       "smart": "وَالْمُضَافُ",
       "bare": "والمضاف"
@@ -461,39 +479,6 @@
       "en": "«in meaning» — a real annexation, not a merely formal one.",
       "tr": "«manen» — lafzî değil manevî izâfetle."
      },
-     "punctAfter": "،"
-    },
-    {
-     "surface": {
-      "full": "وَالْمُنَادَى",
-      "smart": "وَالْمُنَادَى",
-      "bare": "والمنادى"
-     },
-     "lex": "munada",
-     "pos": "noun",
-     "grammar": [
-      "al-marifa-wal-nakira-fil-kafiya",
-      "atf-nasaq",
-      "vocative-munada",
-      "ism-maful"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمُنَادَى مَعْطُوفٌ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ.",
-      "en": "«and the called noun».",
-      "tr": "«ve münâdâ»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "الْمُنَادَى",
-       "lex": "munada",
-       "pos": "noun"
-      }
-     ],
      "punctAfter": "."
     }
    ]

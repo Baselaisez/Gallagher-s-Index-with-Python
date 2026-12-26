@@ -4,26 +4,26 @@
   {
    "id": "s1",
    "translation": {
-    "en": "The noun: some of it is declinable and some of it indeclinable. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "İsim: bir kısmı mu'reb, bir kısmı mebnîdir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And it (the noun) is declinable and indeclinable. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 11.)",
+    "tr": "O (isim) mu'reb ve mebnîdir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 11.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَالِاسْمُ",
-      "smart": "وَالِاسْمُ",
-      "bare": "والاسم"
+      "full": "وَهُوَ",
+      "smart": "وَهُوَ",
+      "bare": "وهو"
      },
-     "lex": "ism",
-     "pos": "noun",
+     "lex": "huwa",
+     "pos": "pron",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَالِاسْمُ مُبْتَدَأٌ مَرْفُوعٌ.",
-      "en": "«the noun» — the mubtada.",
-      "tr": "«isim» — mübtedâ."
+      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ — يَعُودُ عَلَى الِاسْمِ.",
+      "en": "«and it» — the noun; the mubtada.",
+      "tr": "«o» — isim; mübtedâ."
      },
      "segments": [
       {
@@ -32,39 +32,8 @@
        "pos": "conj"
       },
       {
-       "form": "الِاسْمُ",
-       "lex": "ism",
-       "pos": "noun"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "مِنْهُ",
-      "smart": "مِنْهُ",
-      "bare": "منه"
-     },
-     "lex": "min",
-     "pos": "prep",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr",
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ مَجْرُورٌ — خَبَرٌ مُقَدَّمٌ لِمُعْرَبٌ، وَالْجُمْلَةُ خَبَرُ الِاسْمِ.",
-      "en": "«of it» — the fronted khabar of the inner sentence.",
-      "tr": "«ondan» — mukaddem haber."
-     },
-     "segments": [
-      {
-       "form": "مِنْ",
-       "lex": "min",
-       "pos": "prep"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
+       "form": "هُوَ",
+       "lex": "huwa",
        "pos": "pron"
       }
      ]
@@ -84,28 +53,28 @@
       "form-iv-verbs"
      ],
      "irab": {
-      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ — اسْمُ مَفْعُولِ أَعْرَبَ.",
-      "en": "«declinable» — the delayed mubtada.",
-      "tr": "«mu'reb» — muahhar mübtedâ."
+      "ar": "خَبَرٌ مَرْفُوعٌ — اسْمُ مَفْعُولِ أَعْرَبَ.",
+      "en": "«declinable» — the khabar; ism mafʿūl of أَعْرَبَ.",
+      "tr": "«mu'reb» — haber; أَعْرَبَ'nin ism-i mef'ûlü."
      }
     },
     {
      "surface": {
-      "full": "وَمِنْهُ",
-      "smart": "وَمِنْهُ",
-      "bare": "ومنه"
+      "full": "وَمَبْنِيٌّ",
+      "smart": "وَمَبْنِيٌّ",
+      "bare": "ومبني"
      },
-     "lex": "min",
-     "pos": "prep",
+     "lex": "mabni",
+     "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr",
-      "atf-nasaq"
+      "atf-nasaq",
+      "ism-maful"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَمِنْهُ خَبَرٌ مُقَدَّمٌ.",
-      "en": "«and of it».",
-      "tr": "«ve ondan»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَبْنِيٌّ مَعْطُوفٌ مَرْفُوعٌ — اسْمُ مَفْعُولِ بَنَى.",
+      "en": "«and indeclinable» — ism mafʿūl of بَنَى.",
+      "tr": "«ve mebnî» — بَنَى'nin ism-i mef'ûlü."
      },
      "segments": [
       {
@@ -114,35 +83,11 @@
        "pos": "conj"
       },
       {
-       "form": "مِنْ",
-       "lex": "min",
-       "pos": "prep"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
+       "form": "مَبْنِيٌّ",
+       "lex": "mabni",
+       "pos": "noun"
       }
-     ]
-    },
-    {
-     "surface": {
-      "full": "مَبْنِيٌّ",
-      "smart": "مَبْنِيٌّ",
-      "bare": "مبني"
-     },
-     "lex": "mabni",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "mubtada-khabar",
-      "ism-maful"
      ],
-     "irab": {
-      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ — اسْمُ مَفْعُولِ بَنَى.",
-      "en": "«indeclinable».",
-      "tr": "«mebnî»."
-     },
      "punctAfter": "."
     }
    ]
@@ -850,15 +795,15 @@
   {
    "id": "s5",
    "translation": {
-    "en": "And the kinds of the noun's iʿrab are three: rafʿ, nasb and jarr. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "İsmin i'râbının çeşitleri üçtür: ref', nasb ve cer. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And its kinds are rafʿ, nasb and jarr. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 11.)",
+    "tr": "Çeşitleri: ref', nasb ve cerdir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 11.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَأَنْوَاعُ",
-      "smart": "وَأَنْوَاعُ",
-      "bare": "وأنواع"
+      "full": "وَأَنْوَاعُهُ",
+      "smart": "وَأَنْوَاعُهُ",
+      "bare": "وأنواعه"
      },
      "lex": "naw",
      "pos": "noun",
@@ -869,9 +814,9 @@
       "jam-taksir"
      ],
      "irab": {
-      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَأَنْوَاعُ مُبْتَدَأٌ، مُضَافٌ — جَمْعُ نَوْعٍ.",
-      "en": "«and the kinds of» — the mubtada.",
-      "tr": "«çeşitleri» — mübtedâ."
+      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَأَنْوَاعُ مُبْتَدَأٌ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ — جَمْعُ نَوْعٍ.",
+      "en": "«and its kinds» — the kinds of the iʿrab.",
+      "tr": "«ve çeşitleri» — i'râbın çeşitleri."
      },
      "segments": [
       {
@@ -883,62 +828,13 @@
        "form": "أَنْوَاعُ",
        "lex": "naw",
        "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
       }
-     ]
-    },
-    {
-     "surface": {
-      "full": "إِعْرَابِ",
-      "smart": "إِعْرَابِ",
-      "bare": "إعراب"
-     },
-     "lex": "irab",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "idafa-definiteness"
      ],
-     "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ، مُضَافٌ.",
-      "en": "«the iʿrab of».",
-      "tr": "«i'râbının»."
-     }
-    },
-    {
-     "surface": {
-      "full": "الِاسْمِ",
-      "smart": "الِاسْمِ",
-      "bare": "الاسم"
-     },
-     "lex": "ism",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the noun».",
-      "tr": "«ismin»."
-     }
-    },
-    {
-     "surface": {
-      "full": "ثَلَاثَةٌ",
-      "smart": "ثَلَاثَةٌ",
-      "bare": "ثلاثة"
-     },
-     "lex": "thalatha",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«three».",
-      "tr": "«üçtür»."
-     },
      "punctAfter": ":"
     },
     {
@@ -951,14 +847,15 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "badal",
-      "masdar"
+      "masdar",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "بَدَلٌ تَفْصِيلِيٌّ مِنْ ثَلَاثَةٌ مَرْفُوعٌ.",
+      "ar": "خَبَرٌ مَرْفُوعٌ.",
       "en": "«rafʿ» — a detailing badal.",
       "tr": "«ref'» — tafsîl bedeli."
-     }
+     },
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -989,7 +886,8 @@
        "lex": "nasb",
        "pos": "noun"
       }
-     ]
+     ],
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -1028,8 +926,8 @@
   {
    "id": "s6",
    "translation": {
-    "en": "Rafʿ is the sign of doerhood, nasb the sign of objecthood, and jarr the sign of annexation. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Ref' fâiliyetin, nasb mef'ûliyetin, cer izâfetin alâmetidir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "Rafʿ is the sign of doerhood, nasb the sign of objecthood, and jarr the sign of annexation. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 11.)",
+    "tr": "Ref' fâiliyetin, nasb mef'ûliyetin, cer izâfetin alâmetidir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 11.)"
    },
    "tokens": [
     {
@@ -2083,8 +1981,8 @@
   {
    "id": "s11",
    "translation": {
-    "en": "The triptote single noun and the triptote broken plural are raised by the damma, made accusative by the fatha and made genitive by the kasra. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Munsarif müfred ile munsarif cem-i mükesser damme ile ref', fetha ile nasb, kesre ile cer edilir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "The triptote single noun and the triptote broken plural take the damma in rafʿ, the fatha in nasb and the kasra in jarr. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 11.)",
+    "tr": "Munsarif müfred ile munsarif cem-i mükesser ref' hâlinde damme, nasb hâlinde fetha, cer hâlinde kesre iledir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 11.)"
    },
    "tokens": [
     {
@@ -2210,26 +2108,6 @@
     },
     {
      "surface": {
-      "full": "يُرْفَعَانِ",
-      "smart": "يُرْفَعَانِ",
-      "bare": "يرفعان"
-     },
-     "lex": "rafaa",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "mubtada-khabar",
-      "al-muthanna"
-     ],
-     "irab": {
-      "ar": "يُرْفَعَانِ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ بِثُبُوتِ النُّونِ، وَالْأَلِفُ نَائِبُ فَاعِلٍ — وَالْجُمْلَةُ خَبَرٌ.",
-      "en": "«are raised» — passive dual, the alif its deputy doer.",
-      "tr": "«ref' edilir» — meçhul tesniye."
-     }
-    },
-    {
-     "surface": {
       "full": "بِالضَّمَّةِ",
       "smart": "بِالضَّمَّةِ",
       "bare": "بالضمة"
@@ -2238,12 +2116,13 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the damma».",
-      "tr": "«damme ile»."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالضَّمَّةِ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرُ الْمُبْتَدَإِ — عَلَامَةُ الْإِعْرَابِ.",
+      "en": "«by the damma» — the khabar.",
+      "tr": "«damme iledir» — haber."
      },
      "segments": [
       {
@@ -2260,58 +2139,46 @@
     },
     {
      "surface": {
-      "full": "وَيُنْصَبَانِ",
-      "smart": "وَيُنْصَبَانِ",
-      "bare": "وينصبان"
+      "full": "رَفْعًا",
+      "smart": "رَفْعًا",
+      "bare": "رفعا"
      },
-     "lex": "nasaba-set",
-     "pos": "verb",
+     "lex": "raf",
+     "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "al-muthanna"
+      "masdar",
+      "maful-fih"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُنْصَبَانِ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ بِثُبُوتِ النُّونِ، وَالْأَلِفُ نَائِبُ فَاعِلٍ.",
-      "en": "«and made accusative».",
-      "tr": "«ve nasb edilir»."
+      "ar": "مَنْصُوبٌ بِالْفَتْحَةِ عَلَى الظَّرْفِيَّةِ بِتَقْدِيرِ مُضَافٍ — أَيْ: حَالَةَ الرَّفْعِ.",
+      "en": "«in rafʿ».",
+      "tr": "«ref' hâlinde»."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْفَتْحَةِ",
+      "smart": "وَالْفَتْحَةِ",
+      "bare": "والفتحة"
+     },
+     "lex": "fatha",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْفَتْحَةِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the fatha».",
+      "tr": "«ve fetha ile»."
      },
      "segments": [
       {
        "form": "وَ",
        "lex": "wa",
        "pos": "conj"
-      },
-      {
-       "form": "يُنْصَبَانِ",
-       "lex": "nasaba-set",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْفَتْحَةِ",
-      "smart": "بِالْفَتْحَةِ",
-      "bare": "بالفتحة"
-     },
-     "lex": "fatha",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the fatha».",
-      "tr": "«fetha ile»."
-     },
-     "segments": [
-      {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
       },
       {
        "form": "الْفَتْحَةِ",
@@ -2322,23 +2189,40 @@
     },
     {
      "surface": {
-      "full": "وَيُجَرَّانِ",
-      "smart": "وَيُجَرَّانِ",
-      "bare": "ويجران"
+      "full": "نَصْبًا",
+      "smart": "نَصْبًا",
+      "bare": "نصبا"
      },
-     "lex": "jarra",
-     "pos": "verb",
+     "lex": "nasb",
+     "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "al-muthanna",
-      "doubled-verbs"
+      "masdar",
+      "maful-fih"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُجَرَّانِ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ بِثُبُوتِ النُّونِ، وَالْأَلِفُ نَائِبُ فَاعِلٍ.",
-      "en": "«and made genitive» — the doubled verb.",
-      "tr": "«ve cer edilir» — muzâaf."
+      "ar": "مَنْصُوبٌ بِالْفَتْحَةِ عَلَى الظَّرْفِيَّةِ بِتَقْدِيرِ مُضَافٍ — أَيْ: حَالَةَ النَّصْبِ.",
+      "en": "«in nasb».",
+      "tr": "«nasb hâlinde»."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْكَسْرَةِ",
+      "smart": "وَالْكَسْرَةِ",
+      "bare": "والكسرة"
+     },
+     "lex": "kasra",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْكَسْرَةِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the kasra».",
+      "tr": "«ve kesre ile»."
      },
      "segments": [
       {
@@ -2347,41 +2231,30 @@
        "pos": "conj"
       },
       {
-       "form": "يُجَرَّانِ",
-       "lex": "jarra",
-       "pos": "verb"
+       "form": "الْكَسْرَةِ",
+       "lex": "kasra",
+       "pos": "noun"
       }
      ]
     },
     {
      "surface": {
-      "full": "بِالْكَسْرَةِ",
-      "smart": "بِالْكَسْرَةِ",
-      "bare": "بالكسرة"
+      "full": "جَرًّا",
+      "smart": "جَرًّا",
+      "bare": "جرا"
      },
-     "lex": "kasra",
+     "lex": "jarr",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "masdar",
+      "maful-fih"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the kasra».",
-      "tr": "«kesre ile»."
+      "ar": "مَنْصُوبٌ بِالْفَتْحَةِ عَلَى الظَّرْفِيَّةِ بِتَقْدِيرِ مُضَافٍ — أَيْ: حَالَةَ الْجَرِّ.",
+      "en": "«in jarr».",
+      "tr": "«cer hâlinde»."
      },
-     "segments": [
-      {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
-      },
-      {
-       "form": "الْكَسْرَةِ",
-       "lex": "kasra",
-       "pos": "noun"
-      }
-     ],
      "punctAfter": "."
     }
    ]
@@ -2677,41 +2550,28 @@
   {
    "id": "s13",
    "translation": {
-    "en": "The sound feminine plural is raised by the damma and made accusative and genitive by the kasra. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Cem-i müennes sâlim damme ile ref', kesre ile nasb ve cer edilir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "The sound feminine plural takes the damma and the kasra. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 11.)",
+    "tr": "Cem-i müennes sâlim damme ve kesre iledir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 11.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَجَمْعُ",
-      "smart": "وَجَمْعُ",
-      "bare": "وجمع"
+      "full": "جَمْعُ",
+      "smart": "جَمْعُ",
+      "bare": "جمع"
      },
      "lex": "jam",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "mubtada-khabar",
-      "idafa-definiteness",
-      "jam-muannath-salim"
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَجَمْعُ مُبْتَدَأٌ، مُضَافٌ.",
-      "en": "«and the plural of» — the mubtada.",
-      "tr": "«cem'i» — mübtedâ."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "جَمْعُ",
-       "lex": "jam",
-       "pos": "noun"
-      }
-     ]
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
+      "en": "«the plural of».",
+      "tr": "«… cem'i» — mübtedâ."
+     }
     },
     {
      "surface": {
@@ -2754,25 +2614,6 @@
     },
     {
      "surface": {
-      "full": "يُرْفَعُ",
-      "smart": "يُرْفَعُ",
-      "bare": "يرفع"
-     },
-     "lex": "rafaa",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "يُرْفَعُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ — وَالْجُمْلَةُ خَبَرٌ.",
-      "en": "«is raised».",
-      "tr": "«ref' edilir»."
-     }
-    },
-    {
-     "surface": {
       "full": "بِالضَّمَّةِ",
       "smart": "بِالضَّمَّةِ",
       "bare": "بالضمة"
@@ -2781,12 +2622,13 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the damma».",
-      "tr": "«damme ile»."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالضَّمَّةِ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرُ الْمُبْتَدَإِ — عَلَامَةُ الْإِعْرَابِ.",
+      "en": "«by the damma» — the khabar.",
+      "tr": "«damme iledir» — haber."
      },
      "segments": [
       {
@@ -2803,89 +2645,26 @@
     },
     {
      "surface": {
-      "full": "وَيُنْصَبُ",
-      "smart": "وَيُنْصَبُ",
-      "bare": "وينصب"
-     },
-     "lex": "nasaba-set",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُنْصَبُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and made accusative».",
-      "tr": "«ve nasb»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "يُنْصَبُ",
-       "lex": "nasaba-set",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَيُجَرُّ",
-      "smart": "وَيُجَرُّ",
-      "bare": "ويجر"
-     },
-     "lex": "jarra",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "doubled-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُجَرُّ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and genitive».",
-      "tr": "«ve cer edilir»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "يُجَرُّ",
-       "lex": "jarra",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْكَسْرَةِ",
-      "smart": "بِالْكَسْرَةِ",
-      "bare": "بالكسرة"
+      "full": "وَالْكَسْرَةِ",
+      "smart": "وَالْكَسْرَةِ",
+      "bare": "والكسرة"
      },
      "lex": "kasra",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the kasra».",
-      "tr": "«kesre ile»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْكَسْرَةِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the kasra» — in nasb and jarr.",
+      "tr": "«ve kesre ile» — nasb ve cerde."
      },
      "segments": [
       {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
       },
       {
        "form": "الْكَسْرَةِ",
@@ -3098,41 +2877,28 @@
   {
    "id": "s15",
    "translation": {
-    "en": "The diptote is raised by the damma and made accusative and genitive by the fatha. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Gayr-i munsarif damme ile ref', fetha ile nasb ve cer edilir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "The diptote takes the damma and the fatha. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 11.)",
+    "tr": "Gayr-i munsarif damme ve fetha iledir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 11.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَغَيْرُ",
-      "smart": "وَغَيْرُ",
-      "bare": "وغير"
+      "full": "غَيْرُ",
+      "smart": "غَيْرُ",
+      "bare": "غير"
      },
      "lex": "ghayr",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "mubtada-khabar",
-      "idafa-definiteness",
-      "mamnu-min-sarf"
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَغَيْرُ مُبْتَدَأٌ، مُضَافٌ.",
-      "en": "«and the non-» — the mubtada.",
-      "tr": "«gayr-i» — mübtedâ."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "غَيْرُ",
-       "lex": "ghayr",
-       "pos": "noun"
-      }
-     ]
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
+      "en": "«what is not».",
+      "tr": "«olmayan» — mübtedâ."
+     }
     },
     {
      "surface": {
@@ -3156,25 +2922,6 @@
     },
     {
      "surface": {
-      "full": "يُرْفَعُ",
-      "smart": "يُرْفَعُ",
-      "bare": "يرفع"
-     },
-     "lex": "rafaa",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "يُرْفَعُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ — وَالْجُمْلَةُ خَبَرٌ.",
-      "en": "«is raised».",
-      "tr": "«ref' edilir»."
-     }
-    },
-    {
-     "surface": {
       "full": "بِالضَّمَّةِ",
       "smart": "بِالضَّمَّةِ",
       "bare": "بالضمة"
@@ -3183,12 +2930,13 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the damma».",
-      "tr": "«damme ile»."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالضَّمَّةِ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرُ الْمُبْتَدَإِ — عَلَامَةُ الْإِعْرَابِ.",
+      "en": "«by the damma» — the khabar.",
+      "tr": "«damme iledir» — haber."
      },
      "segments": [
       {
@@ -3205,89 +2953,26 @@
     },
     {
      "surface": {
-      "full": "وَيُنْصَبُ",
-      "smart": "وَيُنْصَبُ",
-      "bare": "وينصب"
-     },
-     "lex": "nasaba-set",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُنْصَبُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and made accusative».",
-      "tr": "«ve nasb»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "يُنْصَبُ",
-       "lex": "nasaba-set",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَيُجَرُّ",
-      "smart": "وَيُجَرُّ",
-      "bare": "ويجر"
-     },
-     "lex": "jarra",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "doubled-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُجَرُّ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and genitive».",
-      "tr": "«ve cer edilir»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "يُجَرُّ",
-       "lex": "jarra",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْفَتْحَةِ",
-      "smart": "بِالْفَتْحَةِ",
-      "bare": "بالفتحة"
+      "full": "وَالْفَتْحَةِ",
+      "smart": "وَالْفَتْحَةِ",
+      "bare": "والفتحة"
      },
      "lex": "fatha",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the fatha».",
-      "tr": "«fetha ile»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْفَتْحَةِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the fatha» — in nasb and jarr.",
+      "tr": "«ve fetha ile» — nasb ve cerde."
      },
      "segments": [
       {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
       },
       {
        "form": "الْفَتْحَةِ",
@@ -3500,28 +3185,60 @@
   {
    "id": "s17",
    "translation": {
-    "en": "The six nouns, when annexed to other than the speaker's ya, are raised by the waw, made accusative by the alif and genitive by the ya. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Esmâ-i sitte, mütekellim yâsından başkasına muzâf olduğunda vâv ile ref', elif ile nasb, yâ ile cer edilir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "«Your brother, your father, your husband's kinsman, your thing, your mouth, possessor of wealth», annexed to other than the speaker's yāʾ, take the wāw, the alif and the yāʾ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 12.)",
+    "tr": "Ahûke, ebûke, hamûki, henûke, fûke ve zû mâl, mütekellim yâsından başkasına muzâf olduklarında vâv, elif ve yâ iledir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 12.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَالْأَسْمَاءُ",
-      "smart": "وَالْأَسْمَاءُ",
-      "bare": "والأسماء"
+      "full": "أَخُوكَ",
+      "smart": "أَخُوكَ",
+      "bare": "أخوك"
      },
-     "lex": "ism",
+     "lex": "akh",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "mubtada-khabar",
-      "jam-taksir",
-      "five-nouns"
+      "five-nouns",
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْأَسْمَاءُ مُبْتَدَأٌ — جَمْعُ اسْمٍ.",
-      "en": "«and the nouns» — the mubtada.",
-      "tr": "«esmâ» — mübtedâ."
+      "ar": "لَفْظٌ مَحْكِيٌّ مُبْتَدَأٌ — مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ، وَالْكَافُ مُضَافٌ إِلَيْهِ.",
+      "en": "«your brother».",
+      "tr": "«kardeşin»."
+     },
+     "segments": [
+      {
+       "form": "أَخُو",
+       "lex": "akh",
+       "pos": "noun"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَأَبُوكَ",
+      "smart": "وَأَبُوكَ",
+      "bare": "وأبوك"
+     },
+     "lex": "ab",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq",
+      "five-nouns",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَبُو لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ، وَالْكَافُ مُضَافٌ إِلَيْهِ.",
+      "en": "«and your father».",
+      "tr": "«ve baban»."
      },
      "segments": [
       {
@@ -3530,30 +3247,178 @@
        "pos": "conj"
       },
       {
-       "form": "الْأَسْمَاءُ",
-       "lex": "ism",
+       "form": "أَبُو",
+       "lex": "ab",
+       "pos": "noun"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَحَمُوكِ",
+      "smart": "وَحَمُوكِ",
+      "bare": "وحموك"
+     },
+     "lex": "ham",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq",
+      "five-nouns",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَحَمُو لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ، وَالْكَافُ مُضَافٌ إِلَيْهِ.",
+      "en": "«and your husband's kinsman» — said to a woman.",
+      "tr": "«ve kayının» — kadına söylenir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "حَمُو",
+       "lex": "ham",
+       "pos": "noun"
+      },
+      {
+       "form": "كِ",
+       "lex": "pron-2fs",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَهَنُوكَ",
+      "smart": "وَهَنُوكَ",
+      "bare": "وهنوك"
+     },
+     "lex": "han",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq",
+      "five-nouns",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَهَنُو لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ، وَالْكَافُ مُضَافٌ إِلَيْهِ.",
+      "en": "«and your thing».",
+      "tr": "«ve şeyin»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "هَنُو",
+       "lex": "han",
+       "pos": "noun"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَفُوكَ",
+      "smart": "وَفُوكَ",
+      "bare": "وفوك"
+     },
+     "lex": "fam",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq",
+      "five-nouns",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَفُو لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ، وَالْكَافُ مُضَافٌ إِلَيْهِ.",
+      "en": "«and your mouth».",
+      "tr": "«ve ağzın»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "فُو",
+       "lex": "fam",
+       "pos": "noun"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَذُو",
+      "smart": "وَذُو",
+      "bare": "وذو"
+     },
+     "lex": "dhu",
+     "pos": "noun",
+     "grammar": [
+      "al-murab-wal-mabni-wal-irab",
+      "atf-nasaq",
+      "five-nouns",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَذُو لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ، وَهُوَ مُضَافٌ.",
+      "en": "«and the possessor of».",
+      "tr": "«ve sahibi»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "ذُو",
+       "lex": "dhu",
        "pos": "noun"
       }
      ]
     },
     {
      "surface": {
-      "full": "السِّتَّةُ",
-      "smart": "السِّتَّةُ",
-      "bare": "الستة"
+      "full": "مَالٍ",
+      "smart": "مَالٍ",
+      "bare": "مال"
      },
-     "lex": "sitta",
+     "lex": "mal",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "naat-sifa",
-      "five-nouns"
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "صِفَةٌ مَرْفُوعَةٌ — أَبٌ أَخٌ حَمٌ هَنٌ فُو ذُو.",
-      "en": "«six» — ab, akh, ham, han, fu, dhu.",
-      "tr": "«altı» — eb, ah, ham, hen, fû, zû."
-     }
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
+      "en": "«wealth».",
+      "tr": "«mal»."
+     },
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -3648,26 +3513,8 @@
       "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
       "en": "«the speaker».",
       "tr": "«mütekellim»."
-     }
-    },
-    {
-     "surface": {
-      "full": "تُرْفَعُ",
-      "smart": "تُرْفَعُ",
-      "bare": "ترفع"
      },
-     "lex": "rafaa",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "تُرْفَعُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ — وَالْجُمْلَةُ خَبَرٌ.",
-      "en": "«are raised».",
-      "tr": "«ref' edilir»."
-     }
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -3679,12 +3526,13 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the waw».",
-      "tr": "«vâv ile»."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْوَاوِ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرُ الْمُبْتَدَإِ — عَلَامَةُ الْإِعْرَابِ.",
+      "en": "«by the wāw» — the khabar.",
+      "tr": "«vâv iledir» — haber."
      },
      "segments": [
       {
@@ -3701,57 +3549,26 @@
     },
     {
      "surface": {
-      "full": "وَتُنْصَبُ",
-      "smart": "وَتُنْصَبُ",
-      "bare": "وتنصب"
+      "full": "وَالْأَلِفِ",
+      "smart": "وَالْأَلِفِ",
+      "bare": "والألف"
      },
-     "lex": "nasaba-set",
-     "pos": "verb",
+     "lex": "alif-letter",
+     "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
       "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُنْصَبُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«made accusative».",
-      "tr": "«nasb»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْأَلِفِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the alif».",
+      "tr": "«ve elif ile»."
      },
      "segments": [
       {
        "form": "وَ",
        "lex": "wa",
        "pos": "conj"
-      },
-      {
-       "form": "تُنْصَبُ",
-       "lex": "nasaba-set",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْأَلِفِ",
-      "smart": "بِالْأَلِفِ",
-      "bare": "بالألف"
-     },
-     "lex": "alif-letter",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the alif».",
-      "tr": "«elif ile»."
-     },
-     "segments": [
-      {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
       },
       {
        "form": "الْأَلِفِ",
@@ -3762,58 +3579,26 @@
     },
     {
      "surface": {
-      "full": "وَتُجَرُّ",
-      "smart": "وَتُجَرُّ",
-      "bare": "وتجر"
+      "full": "وَالْيَاءِ",
+      "smart": "وَالْيَاءِ",
+      "bare": "والياء"
      },
-     "lex": "jarra",
-     "pos": "verb",
+     "lex": "ya-letter",
+     "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "doubled-verbs"
+      "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُجَرُّ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and genitive».",
-      "tr": "«ve cer edilir»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْيَاءِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the yāʾ».",
+      "tr": "«ve yâ ile»."
      },
      "segments": [
       {
        "form": "وَ",
        "lex": "wa",
        "pos": "conj"
-      },
-      {
-       "form": "تُجَرُّ",
-       "lex": "jarra",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْيَاءِ",
-      "smart": "بِالْيَاءِ",
-      "bare": "بالياء"
-     },
-     "lex": "ya-letter",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the ya».",
-      "tr": "«yâ ile»."
-     },
-     "segments": [
-      {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
       },
       {
        "form": "الْيَاءِ",
@@ -3828,41 +3613,28 @@
   {
    "id": "s18",
    "translation": {
-    "en": "The sound masculine plural, ulu, ʿishrun and its sisters are raised by the waw and made accusative and genitive by the ya. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Cem-i müzekker sâlim, ulû, işrûn ve kardeşleri vâv ile ref', yâ ile nasb ve cer edilir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "The sound masculine plural, ulu, ʿishrun and its sisters take the wāw and the yāʾ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 12.)",
+    "tr": "Cem-i müzekker sâlim, ulû, işrûn ve kardeşleri vâv ve yâ iledir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 12.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَجَمْعُ",
-      "smart": "وَجَمْعُ",
-      "bare": "وجمع"
+      "full": "جَمْعُ",
+      "smart": "جَمْعُ",
+      "bare": "جمع"
      },
      "lex": "jam",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "mubtada-khabar",
-      "idafa-definiteness",
-      "jam-mudhakkar-salim"
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَجَمْعُ مُبْتَدَأٌ، مُضَافٌ.",
-      "en": "«and the plural of» — the mubtada.",
-      "tr": "«cem'i» — mübtedâ."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "جَمْعُ",
-       "lex": "jam",
-       "pos": "noun"
-      }
-     ]
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
+      "en": "«the plural of».",
+      "tr": "«… cem'i» — mübtedâ."
+     }
     },
     {
      "surface": {
@@ -3901,7 +3673,8 @@
       "ar": "صِفَةٌ لِجَمْعُ مَرْفُوعَةٌ.",
       "en": "«sound».",
       "tr": "«sâlim»."
-     }
+     },
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -4000,26 +3773,8 @@
        "lex": "pron-3fs",
        "pos": "pron"
       }
-     ]
-    },
-    {
-     "surface": {
-      "full": "تُرْفَعُ",
-      "smart": "تُرْفَعُ",
-      "bare": "ترفع"
-     },
-     "lex": "rafaa",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "mubtada-khabar"
      ],
-     "irab": {
-      "ar": "تُرْفَعُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ — وَالْجُمْلَةُ خَبَرٌ.",
-      "en": "«are raised».",
-      "tr": "«ref' edilir»."
-     }
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -4031,12 +3786,13 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the waw».",
-      "tr": "«vâv ile»."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْوَاوِ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرُ الْمُبْتَدَإِ — عَلَامَةُ الْإِعْرَابِ.",
+      "en": "«by the wāw» — the khabar.",
+      "tr": "«vâv iledir» — haber."
      },
      "segments": [
       {
@@ -4053,89 +3809,26 @@
     },
     {
      "surface": {
-      "full": "وَتُنْصَبُ",
-      "smart": "وَتُنْصَبُ",
-      "bare": "وتنصب"
-     },
-     "lex": "nasaba-set",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُنْصَبُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«made accusative».",
-      "tr": "«nasb»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "تُنْصَبُ",
-       "lex": "nasaba-set",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَتُجَرُّ",
-      "smart": "وَتُجَرُّ",
-      "bare": "وتجر"
-     },
-     "lex": "jarra",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "doubled-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُجَرُّ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and genitive».",
-      "tr": "«ve cer edilir»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "تُجَرُّ",
-       "lex": "jarra",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْيَاءِ",
-      "smart": "بِالْيَاءِ",
-      "bare": "بالياء"
+      "full": "وَالْيَاءِ",
+      "smart": "وَالْيَاءِ",
+      "bare": "والياء"
      },
      "lex": "ya-letter",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the ya».",
-      "tr": "«yâ ile»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْيَاءِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the yāʾ» — in nasb and jarr.",
+      "tr": "«ve yâ ile» — nasb ve cerde."
      },
      "segments": [
       {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
       },
       {
        "form": "الْيَاءِ",
@@ -4348,73 +4041,28 @@
   {
    "id": "s20",
    "translation": {
-    "en": "The dual, ithnan and kila when annexed to a pronoun are raised by the alif and made accusative and genitive by the ya. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Tesniye, isnân ve zamire muzâf olan kilâ elif ile ref', yâ ile nasb ve cer edilir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "The dual, kila when annexed to a pronoun, and ithnan take the alif and the yāʾ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 12.)",
+    "tr": "Tesniye, zamire muzâf olan kilâ ve isnân elif ve yâ iledir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 12.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَالْمُثَنَّى",
-      "smart": "وَالْمُثَنَّى",
-      "bare": "والمثنى"
+      "full": "الْمُثَنَّى",
+      "smart": "الْمُثَنَّى",
+      "bare": "المثنى"
      },
      "lex": "muthanna",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "mubtada-khabar",
-      "al-muthanna",
-      "ism-maful",
-      "ism-maqsur-manqus"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمُثَنَّى مُبْتَدَأٌ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ — مَقْصُورٌ.",
-      "en": "«and the dual» — the mubtada, maqsur.",
-      "tr": "«tesniye» — mübtedâ, maksûr."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "الْمُثَنَّى",
-       "lex": "muthanna",
-       "pos": "noun"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَاثْنَانِ",
-      "smart": "وَاثْنَانِ",
-      "bare": "واثنان"
-     },
-     "lex": "ithnan",
-     "pos": "noun",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "atf-nasaq",
       "al-muthanna"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَاثْنَانِ مَعْطُوفٌ مَرْفُوعٌ بِالْأَلِفِ — مُلْحَقٌ بِالْمُثَنَّى.",
-      "en": "«ithnan» — «two», attached to the dual.",
-      "tr": "«isnân» — tesniyeye mülhak."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "اثْنَانِ",
-       "lex": "ithnan",
-       "pos": "noun"
-      }
-     ]
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ — مَقْصُورٌ.",
+      "en": "«the dual».",
+      "tr": "«tesniye» — mübtedâ."
+     }
     },
     {
      "surface": {
@@ -4487,40 +4135,53 @@
     },
     {
      "surface": {
-      "full": "الضَّمِيرِ",
-      "smart": "الضَّمِيرِ",
-      "bare": "الضمير"
+      "full": "مُضْمَرٍ",
+      "smart": "مُضْمَرٍ",
+      "bare": "مضمر"
      },
-     "lex": "damir",
+     "lex": "mudmar",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
       "huruf-jarr"
      ],
      "irab": {
-      "ar": "مَجْرُورٌ.",
+      "ar": "مَجْرُورٌ بِالْكَسْرَةِ.",
       "en": "«a pronoun».",
-      "tr": "«zamire»."
+      "tr": "«bir zamire»."
      }
     },
     {
      "surface": {
-      "full": "تُرْفَعُ",
-      "smart": "تُرْفَعُ",
-      "bare": "ترفع"
+      "full": "وَاثْنَانِ",
+      "smart": "وَاثْنَانِ",
+      "bare": "واثنان"
      },
-     "lex": "rafaa",
-     "pos": "verb",
+     "lex": "ithnan",
+     "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "mubtada-khabar"
+      "atf-nasaq",
+      "al-muthanna"
      ],
      "irab": {
-      "ar": "تُرْفَعُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ — وَالْجُمْلَةُ خَبَرٌ.",
-      "en": "«are raised».",
-      "tr": "«ref' edilir»."
-     }
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَاثْنَانِ مَعْطُوفٌ مَرْفُوعٌ بِالْأَلِفِ — مُلْحَقٌ بِالْمُثَنَّى.",
+      "en": "«ithnan» — «two», attached to the dual.",
+      "tr": "«isnân» — tesniyeye mülhak."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "اثْنَانِ",
+       "lex": "ithnan",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -4532,12 +4193,13 @@
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the alif».",
-      "tr": "«elif ile»."
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْأَلِفِ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرُ الْمُبْتَدَإِ — عَلَامَةُ الْإِعْرَابِ.",
+      "en": "«by the alif» — the khabar.",
+      "tr": "«elif iledir» — haber."
      },
      "segments": [
       {
@@ -4554,89 +4216,26 @@
     },
     {
      "surface": {
-      "full": "وَتُنْصَبُ",
-      "smart": "وَتُنْصَبُ",
-      "bare": "وتنصب"
-     },
-     "lex": "nasaba-set",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُنْصَبُ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«made accusative».",
-      "tr": "«nasb»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "تُنْصَبُ",
-       "lex": "nasaba-set",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَتُجَرُّ",
-      "smart": "وَتُجَرُّ",
-      "bare": "وتجر"
-     },
-     "lex": "jarra",
-     "pos": "verb",
-     "grammar": [
-      "al-murab-wal-mabni-wal-irab",
-      "naib-al-fail",
-      "atf-nasaq",
-      "doubled-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُجَرُّ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and genitive».",
-      "tr": "«ve cer edilir»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "تُجَرُّ",
-       "lex": "jarra",
-       "pos": "verb"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "بِالْيَاءِ",
-      "smart": "بِالْيَاءِ",
-      "bare": "بالياء"
+      "full": "وَالْيَاءِ",
+      "smart": "وَالْيَاءِ",
+      "bare": "والياء"
      },
      "lex": "ya-letter",
      "pos": "noun",
      "grammar": [
       "al-murab-wal-mabni-wal-irab",
-      "huruf-jarr"
+      "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِاسْمُ بَعْدَهَا مَجْرُورٌ — عَلَامَةُ الْإِعْرَابِ.",
-      "en": "«by the ya».",
-      "tr": "«yâ ile»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْيَاءِ مَعْطُوفٌ مَجْرُورٌ.",
+      "en": "«and the yāʾ» — in nasb and jarr.",
+      "tr": "«ve yâ ile» — nasb ve cerde."
      },
      "segments": [
       {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
       },
       {
        "form": "الْيَاءِ",

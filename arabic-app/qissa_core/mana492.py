@@ -111,6 +111,8 @@ def person(h, tense, a, lemma):
             plural = None                     # يَدْعُو, no plural
         if re.search("ُو$", x) and s is not None:
             plural = None
+        if plural and (re.search("و[َُ]$", x) or re.search("ُونَ$", x) and bare(lemma)[-1:] == "ن" and not re.search("نون$", bare(x))):
+            plural = None                     # أَنْ يَدْعُوَ, أَنْ يَكُونَ: the last letter of the verb itself
         if c == "ي":
             if s == 0:
                 return 0
@@ -312,7 +314,7 @@ def form(tok, toks, i, entry):
                 f["neg"], f["by"] = True, "ما"
             elif not re.search("موصول|مصدري|شرط|استفهام|كاف", wa):
                 return "ما"
-        elif w in ("لا", "أن", "ألا", "هلا"):
+        elif w in ("لا", "أن", "ألا", "هلا") and not (w == "أن" and dua):        # «أَنْ غَضِبَ اللهُ عَلَيْهَا» is a duʿāʾ of its own
             return w
         elif w == "قد":
             f["by"] = f["by"] or "قد"
@@ -353,6 +355,8 @@ def form(tok, toks, i, entry):
                 if re.search("الجحود|جحود", seg):
                     return "jahd"
                 f["by"] = "كي"
+            elif w == "أن" and _S in neat(toks[i - 1]["surface"]["full"]):
+                return "nasb"       # after أَنَّ there stands no verb: a noun taken for one
             elif w == "أن" or (w in ("ألا", "لا") and re.search("ناف|نفي|أن", wa) and not re.search("حتى", seg) and prev[-2:-1] != ["حتى"]):
                 f["by"], f["neg"] = "أن", w != "أن"
             else:
@@ -545,7 +549,8 @@ def add(s, tpl):
 class Tr:
     """the forms of one Turkish verb; `s` may be several words, only the last one moves"""
 
-    def __init__(self, stem, pas=False):
+    def __init__(self, stem, pas=False, cant=False):
+        self.cant = cant        # (ogr-081) «bulamadı», not «bulmadı»
         w = stem.split(" ")
         self.pre, self.w = (" ".join(w[:-1]) + " ") if len(w) > 1 else "", w[-1]
         D = data()
@@ -577,7 +582,7 @@ class Tr:
         return {"de": "di", "ye": "yi"}.get(self.w, self.v())
 
     def neg(self):
-        return add(self.w, "mA")
+        return add(self.y(), "(y)AmA") if self.cant else add(self.w, "mA")
 
     def yor(self, neg=False):
         x = self.neg() if neg else self.y()
@@ -636,6 +641,10 @@ class Tr:
             r = add(b, "mAk") + " için"
         elif kind == "inf":
             r = add(b, "mAk")
+        elif kind == "ownkay":    # (ogr-073) its doer is another: «bıraksın diye», «yardım etmesi»
+            r = {3: lambda: add(b if neg else self.y(), "(y)AsIn"), 4: lambda: add(b if neg else self.y(), "(y)AsInIz")}.get(n, lambda: self.say("opt", p, neg and not self.no)[len(self.pre):])() + " diye"
+        elif kind == "owninf":
+            r = add(add(b, "mA"), {0: "sI", 2: "lArI", 3: "n", 4: "nIz", 5: "m", 6: "mIz"}[n])
         else:
             r = None
         return self.pre + r if r else None
@@ -703,8 +712,8 @@ def flat(s):
     return s.replace("â", "a").replace("î", "i").replace("û", "u").replace("ā", "a").replace("ī", "i").replace("ū", "u").replace("'", "")
 
 
-def seen_tr(s, pas, tr):
-    """does the line use this Turkish verb, and in which kinds"""
+def _rests(s, pas, tr):
+    """what stands after the stem in every word of the line that carries it: [[rest, …], …]"""
     v = Tr(s, pas)
     pre = [flat(low(x)) for x in v.pre.split()]
     ws = [flat(x) for x in words(tr)]
@@ -716,9 +725,9 @@ def seen_tr(s, pas, tr):
         var[st[0] + "i"] = "y"
     elif st[-1] in "ae":
         var[st[:-1]] = "yor"
-    out = set()
+    out = []
     for j, w in enumerate(ws):
-        hit = set()
+        hit = []
         if w in ("yiyecek", "içecek", "giyecek", "yakacak"):
             continue   # food, drink, clothes, fuel: nouns
         for b, only in var.items():
@@ -728,7 +737,7 @@ def seen_tr(s, pas, tr):
                     continue
                 if only == "y" and not rest.startswith("y"):
                     continue
-                hit |= kinds(rest)
+                hit.append(rest)
         if not hit:
             continue
         if pre:
@@ -737,10 +746,64 @@ def seen_tr(s, pas, tr):
                 continue
         elif st in LIGHT:
             continue
-        out |= hit
-    if ws.count("ne") > 1:   # «ne yaratır ne işitir»: the verb is bare, the sense is «not»
+        out.append(hit)
+    return out
+
+
+def seen_tr(s, pas, tr):
+    """does the line use this Turkish verb, and in which kinds"""
+    out = {k for hit in _rests(s, pas, tr) for r in hit for k in kinds(r)}
+    if [flat(x) for x in words(tr)].count("ne") > 1:   # «ne yaratır ne işitir»: the verb is bare, the sense is «not»
         out |= {(k, True, w) for k, n, w in out}
     return out
+
+
+CANT = re.compile("^y?%sm(?:%s|%s(?=yor))" % (_E, _E, _Y))
+
+
+def cannot(s, pas, tr):
+    """(ogr-081) does the line say «bulamadı» of this very verb?"""
+    return any(CANT.match(r) and any(n for k, n, w in kinds(r) if k != "oth") for hit in _rests(s, pas, tr) for r in hit)
+
+
+NOM = {0: "s[ıi]", 2: "(?:l[ae]r|s)[ıi]", 3: "n(?![ıi]z)", 4: "n[ıi]z", 5: "m(?![ıi]z)", 6: "m[ıi]z"}
+
+
+def another(s, pas, tr, p, kind):
+    """(ogr-073) how the line says a verb after أَنْ or لِ: 1 «yardım etmesi», «bıraksın diye», it has a doer of its own · -1 «yıkmak» · 0 the line says neither"""
+    own = re.compile("^(?:y?[ae]bil)?(?:m[ae])?m[ae]%s(?:$|[ıiaend])" % NOM[GROUP[p]])
+    R = [r for hit in _rests(s, pas, tr) for r in hit]
+    if any(own.match(r) for r in R) or kind == "kay" and "diye" in words(tr) and any(k == "opt" for r in R for k, n, w in kinds(r)):
+        return 1
+    return -1 if any(re.match("^(?:y?[ae]bil)?(?:m[ae])?m[ae](?:k|y[ıiae]$)", r) for r in R) else 0
+
+
+def own_doer(f, toks, i):
+    """(ogr-073) the doer of a verb after أَنْ or لِ is surely another than that of the verb it hangs on: 2 its own doer stands after it · 1 the persons differ · 0 nothing proves it"""
+    if i + 1 < len(toks) and re.match("^(?:لفظ الجلالة،? ?)?(?:نائب )?(?:ال)?فاعل|^اسم «?(?:كان|يكون|تكون)", bare((toks[i + 1].get("irab") or {}).get("ar") or "")):
+        return 2
+    if f.get("open") or f["p"] == 0 and re.search("ُونِ$", neat(toks[i]["surface"]["full"])):
+        return 0
+    for j in range(i - 1, max(-1, i - 7), -1):
+        x, z = toks[j], bare((toks[j - 1].get("surface") or {}).get("full")) if j else ""
+        if re.search("[.!؟؛:]", x.get("punctAfter") or "") or re.match("^[وف]?ه[وي]$", bare((x.get("surface") or {}).get("full"))):
+            return 0
+        if x.get("pos") != "verb":
+            continue
+        a = bare((x.get("irab") or {}).get("ar") or "")
+        m = re.search("فعل (ماض|مضارع|أمر|الأمر)", a)
+        if re.match("^[وف]?ال(?:ذي|تي|ذين|لاتي|لذان|لتان)$", z) or any(re.match("^(?:الواو|الفاء)", bare((y.get("irab") or {}).get("ar") or "")) for y in toks[j + 1:i]):
+            return 0        # a verb of a clause of its own is not the one أَنْ hangs on
+        if x.get("lex") in data()["one"] or not m or re.search("للمجهول|نائب|محكي|معترضة", a):
+            return 0
+        t = {"ماض": "mazi", "مضارع": "mudari"}.get(m.group(1), "amr")
+        h, front = host(x)
+        if h and not front:
+            h = loose(h, a, t, "")[0]
+        p = person(h, t, a, "") if h else None
+        side = {0: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2}
+        return 1 if p is not None and p != -3 and side[GROUP[p]] != side[GROUP[f["p"]]] else 0
+    return 0
 
 
 # ── English ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -784,7 +847,7 @@ def en_s(v):
 SELF = {0: "himself his", 3: "herself her", 12: "myself my", 13: "ourselves our", 1: "themselves their", 2: "themselves their", 4: "themselves their", 5: "themselves their"}
 
 
-def en_say(s, kind, p=0, neg=False, pas=False, ing=False):
+def en_say(s, kind, p=0, neg=False, pas=False, ing=False, cant=False, shown=False):
     if "one" in s:
         a, b = SELF.get(p, "yourself your").split(" ")
         s = re.sub("(^| )one's(?= |$)", "\\g<1>" + b, s.replace("oneself", a))
@@ -801,6 +864,12 @@ def en_say(s, kind, p=0, neg=False, pas=False, ing=False):
     was = "was" if one or p == 12 else "were"
     is_ = "is" if one else "am" if p == 12 else "are"
     does = "does" if one else "do"
+    if cant:        # (ogr-081)
+        return sub + ("could not " if kind == "past" else ("has" if one else "have") + " not yet been able to " if kind == "notyet" else "cannot ") + v + rest
+    if kind == "owninf":    # (ogr-073) a doer that stands after the verb is not named a second time
+        return "for " + ("…" if shown else {0: "him", 3: "her", 13: "us", 12: "me"}.get(p, "them" if p in (1, 2, 4, 5) else "you")) + no + " to " + v + rest
+    if kind == "ownkay":
+        return "so that " + ("…" if shown else {0: "he", 3: "she", 13: "we", 12: "I"}.get(p, "they" if p in (1, 2, 4, 5) else "you")) + " " + re.sub("^(?:they|you|I|we) ", "", en_say(" ".join([v] + rest.split()), "aor", p, neg))
     if kind == "past":
         return sub + (was + no + rest if v == "be" else "did not " + v + rest if neg else en_past(v) + rest)
     if kind == "notyet":
@@ -855,6 +924,14 @@ def seen_en(s, en):
 # ── the answer ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 PASTLIKE = {"past", "mis", "yordu", "aordu", "oth"}
 GROUP = {0: 0, 3: 0, 1: 2, 2: 2, 4: 2, 5: 2, 6: 3, 9: 3, 7: 4, 8: 4, 10: 4, 11: 4, 12: 5, 13: 6}
+
+
+def _god(f, toks, i, T):
+    """(ogr-079) is it God's wrath? His name is the doer after the verb, or the hidden «he» of a line that says «gazap» and names Him before"""
+    x = toks[i + 1] if i + 1 < len(toks) else {}
+    if re.match("^الله$", bare((x.get("surface") or {}).get("full")).replace("\u0671", "ا")) and re.search("فاعل", bare((x.get("irab") or {}).get("ar") or "")):
+        return True
+    return f["p"] == 0 and said(f["a"]) == 0 and "gazap" in low(T.get("tr")) and any(re.match("^الله$", bare((y.get("surface") or {}).get("full")).replace("\u0671", "ا")) for y in toks[:i])
 
 
 def pick(f, W, E):
@@ -1007,6 +1084,7 @@ def of(tok, sen, i=None, entry=None, why=False):
     # (ogr-080) an idol is not served with «ibadet»: where the line says «tap-», so does the card; God's own name after the verb keeps «kulluk»
     tap = lem == "عبد" and any(re.match("tap(?!ın[ağ]|u|taz)", x) for x in words(T.get("tr"))) and not (i + 1 < len(toks) and re.match("^(?:الله|لله|الرحمن|رب)", bare(toks[i + 1]["surface"]["full"]).replace("\u0671", "ا")) and any(
         re.search("(?:^|[^a-zçğıöşüâîû])" + x["s"].split(" ")[0], low(T.get("tr"))) for x in senses(entry, "tr")))
+    god = lem in ("غضب", "سخط") and _god(f, toks, i, T)
     for lang in ("tr", "en"):
         S = [x for x in senses(entry, lang) if x["pas"] <= pas and not (f["by"][:3] == "dua" and x["s"] in ("namaz kıl", "pray", "perform the prayer", "selâm ver", "greet"))]
         if lang == "tr" and len(S) > 1:
@@ -1015,6 +1093,8 @@ def of(tok, sen, i=None, entry=None, why=False):
         S = [x for x in S if not (pas and not x["pas"] and not own and re.search("[ıiuü]n[ıiuü] \\S+$" if lang == "tr" else "^(?!give )\\S+ (?:its|an?|the) ", x["s"]))]
         if lang == "tr" and tap:
             S = [{"g": -1, "s": "tap", "alt": False, "pas": False, "need": False, "nar": False}]
+        if lang == "tr" and god:        # (ogr-079) the hoca's own words for God's wrath; the second one only as he said it
+            S = [{"g": 0, "s": x, "alt": False, "pas": False, "need": False, "nar": False} for x in ["celâllen"] + (["gadabını câlib ol"] if f["t"] == "mazi" and f["by"][:3] != "dua" else [])]
         for x in S:
             x["p"] = pas and not x["pas"] and not own
             x["W"] = seen_tr(x["s"], x["p"], T.get("tr")) if lang == "tr" else seen_en(x["s"], T.get("en"))
@@ -1065,9 +1145,13 @@ def of(tok, sen, i=None, entry=None, why=False):
     W, WE = (tr[0]["W"] if tr else set()), (en[0]["W"] if en else set())
     if open_p:
         g = {w for k, n, w in W if k not in ("oth", "imp")} | ({3} if ("imp", f["neg"]) in {x[:2] for x in W} and f["by"] == "نهي" else set())
-        if len(g) != 1 or not g & {0, 3}:
+        f["open"] = True
+        if f["by"] in ("أن", "كي") and (len(g) != 1 or not g & {0, 3}):
+            f["p"] = 3      # the infinitive names nobody
+        elif len(g) != 1 or not g & {0, 3}:
             return {"silent": "she or you", "f": f} if why else None
-        f["p"] = 3 if g == {0} else 6
+        else:
+            f["p"] = 3 if g == {0} else 6
     if re.search("الشروع|شروع", f["a"]) and not re.search("başla", " ".join(x["s"] for x in tr)):
         return {"silent": "an auxiliary", "f": f} if why else None
     kind = pick(f, W, WE)
@@ -1089,14 +1173,23 @@ def of(tok, sen, i=None, entry=None, why=False):
     def join(xs):
         return ", ".join(dict.fromkeys(x for x in xs if x)) or None
     k2 = "opt" if kind == "dua" else kind
+    if kind == "dua" and lem == "رحم" and tr:      # (ogr-075) the duʿāʾ has one word on the whole shelf
+        tr = [dict(tr[0], s="rahmet et", p=False)]
+    cant = f["neg"] and f["by"] in ("ما", "لم", "لما") and kind in ("past", "notyet", "yor", "aor") and any(cannot(x["s"], x["p"], T.get("tr")) for x in tr)
+    shown = False
+    if kind in ("inf", "kay"):
+        L, d = [another(x["s"], x["p"], T.get("tr"), p, kind) for x in tr], own_doer(f, toks, i)
+        shown, d = d == 2, d if d != 1 or pron_ok(p, tok, T) else 0
+        if 1 in L or d and -1 not in L:
+            k2 = "own" + kind
     bang = "!" if kind == "imp" else ""
-    out["tr"] = join(((Tr(x["s"], x["p"]).say(k2, p, f["neg"]) or "") + bang) if Tr(x["s"], x["p"]).say(k2, p, f["neg"]) else None for x in tr)
+    out["tr"] = join(((Tr(x["s"], x["p"], cant).say(k2, p, f["neg"]) or "") + bang) if Tr(x["s"], x["p"], cant).say(k2, p, f["neg"]) else None for x in tr)
     if out["tr"] and f["by"] == "لن" and kind == "fut":
         out["tr"] = "kesinlikle " + out["tr"]       # (ogr-031) لَنْ makes the «not» firm, it does not make it last for ever: no «asla»
     if kind == "dua" and lem in ("صلى", "سلم") and _S in neat(entry.get("lemma")):
         out["tr"] = Tr("salât eyle" if lem == "صلى" else "selâm eyle").say("opt", p, f["neg"])     # (ogr-074)
     ing = bool(en and "ing" in en[0]["W"] and "used" not in en[0]["W"])
-    out["en"] = join(en_say(x["s"], "aor" if kind == "yor" and not ing else kind, p, f["neg"], x["p"], ing) for x in en)
+    out["en"] = join(en_say(x["s"], "aor" if kind == "yor" and not ing else k2 if k2[:3] == "own" else kind, p, f["neg"], x["p"], ing, cant, shown) for x in en)
     if not out["tr"] and not out["en"]:
         return {"silent": "no infinitive", "f": f} if why else None
-    return dict(out, sure=True, kind=kind, neg=f["neg"], f=f, w=bool(htr or hen))
+    return dict(out, sure=True, kind=kind, neg=f["neg"], f=f, w=bool(htr or hen), **({"cant": True} if cant else {}), **({"own": True} if k2[:3] == "own" else {}))
