@@ -25058,6 +25058,17 @@ Seven branches on one tree (order hiz, diz, ilk, kay, ned, fil, thl), stamped `q
 - **Open.** (1) Between 700 and 999 px the card is the half card at the bottom, not a column. (2) The bar over the whole card on a phone still stands above the sheet's last lines, as before. (3) On a line of 1.6 Mbps the full card still waits for the code and the tables. (4) No reader and no screen reader user has tried it; VoiceOver and TalkBack not run here.
 
 
+## v493-SRF — the Sarf room in the hoca's order (2026-12-26)
+The owner, as hoca: «This section has to show first of all mukhtalifa çekimi … do not warn if we conjugate in mazîd babs … change buttons of "I II III IV" to bâb names … muttarida has to be kept same in the below section».
+- **Buttons.** `CONJ_NAME493` gives each door its bāb's name (Sülâsî, İf'âl, Tef'îl, Müfâale …) in the order of the Binâ (`CONJ_FORMS`). `data-cf` keeps the values I to XIII, so engines and checks are unchanged. The mülhak doors stand in a fold.
+- **First the muhtelife.** `Sarf493.html(r)`: mâzî, muzâri, masdar, fe-hüve ism-i fâil, ve zâke ism-i mef'ûl, emir, nehiy, each with the name of its sîga only. The rows are `muhtelife()`'s; nothing is derived twice. `Sarf493.nun` writes the tanwīn a word is recited with. The whole table is one tap away. A three-letter verb shows a masdar only when the shelf's own verb has one (samāʿī).
+- **Then the muttaride tables**, as they were. The iʿlāl steps and the bāb's meanings come after them.
+- **Warning.** `Sarf493.warn`: never for an augmented bāb. Only for a three-letter verb set to a bāb that neither the shelf nor a dictionary (Mujam490) gives; it stands above the forms and names the verb's own bāb (نَصَرَ يَنْصُرُ). A bāb that a dictionary gives beside the shelf's is not wrong: the shelf's is named beside it in green. `Yaqin369.conj()` no longer writes «bâb: açık / muhtemel» there.
+- **Found on the way.** On a wide screen the first visit's hint (`.h351`) took the rail's grid row and pushed every Atölye tool a screen down: the tool looked empty. The hint now stands in the tool's column.
+- Two level-2 stories had the same cover (chair): the easy story of Asad now has the lamp and the page.
+- The set of cover pictures stood 1,720 bytes over its 233,000 in the page with the 306th story. No budget moved: the page carries each SVG without «data:image/svg+xml,» (219 times the same nineteen letters); `Door369.src(name)` puts them back; whoever needs a picture asks it, never `COVERS369.pic` itself.
+- Checks: three «v493-SRF». The sweep: 2,344 roots by twelve bābs, no warning; 800 verbs' own bābs, none called wrong.
+
 ## v493-SES — the place for one human voice, and the extra work of the door (2026-12-25)
 **The voice.** No recording exists and none was made. The road for one is ready, from the sheet of paper to the button, and the shipped page shows nothing of it.
 - **The list.** `content/voice493.json` holds 198 numbered texts: the 98 sentences of the ten Kelîle parts, 25 lines of the lessons, 75 words and lines of the first steps. A number never changes; a text whose vowels change gets a new one and loses its recording. The key is a hash of the letters with their vowels, the same in `tools/voice493.py` and in the page (`Ses493.key`).

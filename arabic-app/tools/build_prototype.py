@@ -319,7 +319,7 @@ def load_covers(stories):
                 if "'" in t:
                     raise SystemExit(f"{f}: an apostrophe in the SVG (the picture is carried in single quotes)")
                 t = t.replace('"', "'").replace("%", "%25").replace("#", "%23")
-                pic[f.stem] = "data:image/svg+xml," + t
+                pic[f.stem] = t   # (v493) without its «data:image/svg+xml,»: the same nineteen letters 219 times; Door369.src puts them back
             elif f.suffix == ".webp":
                 pic[f.stem] = "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode("ascii")
     mp = ROOT / "content/covers.json"
