@@ -1278,8 +1278,8 @@
   {
    "id": "s3",
    "translation": {
-    "en": "And when two pronouns meet and neither is in rafʿ, if the more definite is put first you are free in the second, as in «I gave you it» and «I gave you — it». (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "İki zamir bir araya gelip biri merfû olmazsa, daha ma'rife olanı öne alınırsa ikincisinde muhayyersin, «a'taytükehû» ve «a'taytüke iyyâhü» gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And when two pronouns meet and neither is in rafʿ: if one of them is more definite and you have put it first, the choice is yours in the second, like «I gave you it» and «I gave you — it», «my striking you» and «my striking — you». (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 33.)",
+    "tr": "İki zamir bir araya gelip hiçbiri merfû olmazsa: biri daha ma'rife olup onu öne aldıysan, ikincisinde muhayyersin; «a'taytükehû» ve «a'taytüke iyyâhü», «darbîke» ve «darbî iyyâke» gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 33.)"
    },
    "tokens": [
     {
@@ -1466,75 +1466,172 @@
     },
     {
      "surface": {
-      "full": "قُدِّمَ",
-      "smart": "قُدِّمَ",
-      "bare": "قدم"
+      "full": "كَانَ",
+      "smart": "كَانَ",
+      "bare": "كان"
      },
-     "lex": "qaddama",
+     "lex": "kana",
      "pos": "verb",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
       "in-shartiyya",
-      "naib-al-fail",
-      "form-ii-verbs"
+      "al-majzum-wal-shart-wal-jaza",
+      "kana-wa-akhawatuha"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
-      "en": "«is put first» — the passive, the condition's verb.",
-      "tr": "«öne alınırsa» — meçhul, şart fiili."
+      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
+      "en": "«is».",
+      "tr": "«ise» — şart fiili."
      }
     },
     {
      "surface": {
-      "full": "الْأَعْرَفُ",
-      "smart": "الْأَعْرَفُ",
-      "bare": "الأعرف"
+      "full": "أَحَدُهُمَا",
+      "smart": "أَحَدُهُمَا",
+      "bare": "أحدهما"
+     },
+     "lex": "ahad",
+     "pos": "noun",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "kana-wa-akhawatuha",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "اسْمُ كَانَ مَرْفُوعٌ، وَهُمَا مُضَافٌ إِلَيْهِ.",
+      "en": "«one of the two».",
+      "tr": "«ikisinden biri»."
+     },
+     "segments": [
+      {
+       "form": "أَحَدُ",
+       "lex": "ahad",
+       "pos": "noun"
+      },
+      {
+       "form": "هُمَا",
+       "lex": "pron-3d",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَعْرَفَ",
+      "smart": "أَعْرَفَ",
+      "bare": "أعرف"
      },
      "lex": "arafu",
      "pos": "noun",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-      "naib-al-fail",
+      "kana-wa-akhawatuha",
       "ism-tafdil"
      ],
      "irab": {
-      "ar": "نَائِبُ الْفَاعِلِ مَرْفُوعٌ بِالضَّمَّةِ — أَفْعَلُ تَفْضِيلٍ: الْمُتَكَلِّمُ أَعْرَفُ مِنَ الْمُخَاطَبِ، وَالْمُخَاطَبُ أَعْرَفُ مِنَ الْغَائِبِ.",
-      "en": "«the more definite» — the deputy doer: the speaker outranks the addressee, the addressee the absent.",
-      "tr": "«daha ma'rife olan» — nâib-i fâil: mütekellim muhâtabdan, muhâtab gâibden daha ma'rifedir."
+      "ar": "خَبَرُ كَانَ مَنْصُوبٌ بِالْفَتْحَةِ — أَفْعَلُ تَفْضِيلٍ: الْمُتَكَلِّمُ أَعْرَفُ مِنَ الْمُخَاطَبِ، وَالْمُخَاطَبُ أَعْرَفُ مِنَ الْغَائِبِ.",
+      "en": "«more definite» — the speaker, then the addressee, then the absent.",
+      "tr": "«daha ma'rife» — mütekellim, sonra muhâtab, sonra gâib."
      }
     },
     {
      "surface": {
-      "full": "خُيِّرْتَ",
-      "smart": "خُيِّرْتَ",
-      "bare": "خيرت"
+      "full": "وَقَدَّمْتَهُ",
+      "smart": "وَقَدَّمْتَهُ",
+      "bare": "وقدمته"
      },
-     "lex": "khayyara",
+     "lex": "qaddama",
      "pos": "verb",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-      "in-shartiyya",
-      "naib-al-fail",
-      "form-ii-verbs",
-      "al-majzum-wal-shart-wal-jaza"
+      "atf-nasaq",
+      "fail",
+      "maful-bihi",
+      "form-ii-verbs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ، وَالتَّاءُ نَائِبُ الْفَاعِلِ.",
-      "en": "«you are given the choice» — the answer; the tāʾ its deputy doer.",
-      "tr": "«muhayyer kılınırsın» — cevap; tâ nâib-i fâil."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَقَدَّمَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ مَعْطُوفٌ عَلَى كَانَ، وَالتَّاءُ فَاعِلٌ، وَالْهَاءُ مَفْعُولٌ بِهِ.",
+      "en": "«and you put it first».",
+      "tr": "«ve onu öne alırsan»."
      },
      "segments": [
       {
-       "form": "خُيِّرْ",
-       "lex": "khayyara",
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "قَدَّمْ",
+       "lex": "qaddama",
        "pos": "verb"
       },
       {
        "form": "تَ",
        "lex": "pron-2ms",
        "pos": "pron"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
       }
      ]
+    },
+    {
+     "surface": {
+      "full": "فَلَكَ",
+      "smart": "فَلَكَ",
+      "bare": "فلك"
+     },
+     "lex": "li",
+     "pos": "prep",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "huruf-jarr",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ وَاقِعَةٌ فِي جَوَابِ الشَّرْطِ، وَاللَّامُ حَرْفُ جَرٍّ، وَالْكَافُ مَجْرُورٌ — خَبَرٌ مُقَدَّمٌ.",
+      "en": "«then yours is» — the fronted khabar.",
+      "tr": "«senin için vardır» — mukaddem haber."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْخِيَارُ",
+      "smart": "الْخِيَارُ",
+      "bare": "الخيار"
+     },
+     "lex": "khiyar",
+     "pos": "noun",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ.",
+      "en": "«the choice».",
+      "tr": "«seçme» — muahhar mübtedâ."
+     }
     },
     {
      "surface": {
@@ -1576,11 +1673,11 @@
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
@@ -1589,9 +1686,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
      }
     },
     {
@@ -1710,6 +1807,105 @@
        "pos": "pron"
       }
      ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَضَرْبِيكَ",
+      "smart": "وَضَرْبِيكَ",
+      "bare": "وضربيك"
+     },
+     "lex": "darb",
+     "pos": "noun",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "atf-nasaq",
+      "masdar",
+      "idafa-definiteness",
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَضَرْبِيكَ لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَصْدَرٌ مُضَافٌ إِلَى فَاعِلِهِ الْيَاءِ، وَالْكَافُ مَفْعُولٌ بِهِ مُتَّصِلٌ.",
+      "en": "«and my striking you» — the yāʾ the doer, the kāf the object, attached.",
+      "tr": "«ve sana vurmam» — yâ fâil, kâf mef'ûl; muttasıl."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "ضَرْبِ",
+       "lex": "darb",
+       "pos": "noun"
+      },
+      {
+       "form": "ي",
+       "lex": "pron-1s",
+       "pos": "pron"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَضَرْبِي",
+      "smart": "وَضَرْبِي",
+      "bare": "وضربي"
+     },
+     "lex": "darb",
+     "pos": "noun",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "atf-nasaq",
+      "masdar",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَضَرْبِي لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مَصْدَرٌ مُضَافٌ إِلَى فَاعِلِهِ الْيَاءِ.",
+      "en": "«and my striking».",
+      "tr": "«ve vurmam»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "ضَرْبِ",
+       "lex": "darb",
+       "pos": "noun"
+      },
+      {
+       "form": "ي",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِيَّاكَ",
+      "smart": "إِيَّاكَ",
+      "bare": "إياك"
+     },
+     "lex": "iyya",
+     "pos": "pron",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "ضَمِيرٌ مُنْفَصِلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ لِلْمَصْدَرِ.",
+      "en": "«you» — the masdar's object, detached.",
+      "tr": "«seni» — masdarın mef'ûlü, munfasıl."
+     },
      "punctAfter": "."
     }
    ]
@@ -1717,8 +1913,8 @@
   {
    "id": "s4",
    "translation": {
-    "en": "Otherwise detachment is obligatory, as in «I gave him — it» and «I gave him — you». (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Aksi hâlde infisâl vâcibdir, «a'taytühû iyyâhü» ve «a'taytühû iyyâke» gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "Otherwise it is detached, like «I gave him — you» and «— it». (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 33.)",
+    "tr": "Aksi hâlde o munfasıldır, «a'taytühû iyyâke» ve «iyyâhü» gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 33.)"
    },
    "tokens": [
     {
@@ -1735,7 +1931,7 @@
       "hadhf-wa-taqdir"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَإِلَّا: إِنْ الشَّرْطِيَّةُ وَلَا النَّافِيَةُ، وَفِعْلُ الشَّرْطِ مَحْذُوفٌ — وَإِنْ لَا يُقَدَّمِ الْأَعْرَفُ.",
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَإِلَّا: إِنْ الشَّرْطِيَّةُ وَلَا النَّافِيَةُ، وَفِعْلُ الشَّرْطِ مَحْذُوفٌ — وَإِنْ لَا يَكُنْ كَذَلِكَ.",
       "en": "«otherwise» — إِنْ + لَا with the condition's verb dropped.",
       "tr": "«aksi hâlde» — in + lâ, şart fiili hazfedilmiş."
      },
@@ -1754,51 +1950,62 @@
     },
     {
      "surface": {
-      "full": "وَجَبَ",
-      "smart": "وَجَبَ",
-      "bare": "وجب"
+      "full": "فَهُوَ",
+      "smart": "فَهُوَ",
+      "bare": "فهو"
      },
-     "lex": "wajaba",
-     "pos": "verb",
+     "lex": "huwa",
+     "pos": "pron",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "in-shartiyya",
       "al-majzum-wal-shart-wal-jaza",
-      "fail"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ.",
-      "en": "«is obligatory» — the answer.",
-      "tr": "«vâcib olur» — cevap."
-     }
+      "ar": "الْفَاءُ وَاقِعَةٌ فِي جَوَابِ الشَّرْطِ، وَهُوَ مُبْتَدَأٌ — الضَّمِيرُ الثَّانِي.",
+      "en": "«then it is» — the second pronoun.",
+      "tr": "«o» — ikinci zamir; mübtedâ."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
+      }
+     ]
     },
     {
      "surface": {
-      "full": "الِانْفِصَالُ",
-      "smart": "الِانْفِصَالُ",
-      "bare": "الانفصال"
+      "full": "مُنْفَصِلٌ",
+      "smart": "مُنْفَصِلٌ",
+      "bare": "منفصل"
      },
-     "lex": "infisal",
+     "lex": "munfasil",
      "pos": "noun",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-      "fail",
-      "masdar",
-      "form-vii-verbs"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "«detachment» — the doer.",
-      "tr": "«infisâl» — fâil."
+      "ar": "خَبَرٌ مَرْفُوعٌ، وَالْجُمْلَةُ جَوَابُ الشَّرْطِ.",
+      "en": "«detached» — the khabar.",
+      "tr": "«munfasıldır» — haber."
      },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
@@ -1807,9 +2014,9 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
      }
     },
     {
@@ -1833,80 +2040,6 @@
       "tr": "«ona verdim»."
      },
      "segments": [
-      {
-       "form": "أَعْطَيْ",
-       "lex": "aata",
-       "pos": "verb"
-      },
-      {
-       "form": "تُ",
-       "lex": "pron-1s",
-       "pos": "pron"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "إِيَّاهُ",
-      "smart": "إِيَّاهُ",
-      "bare": "إياه"
-     },
-     "lex": "iyya",
-     "pos": "pron",
-     "grammar": [
-      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-      "mafulayn",
-      "al-marifa-al-mudmarat-wal-alam"
-     ],
-     "irab": {
-      "ar": "ضَمِيرٌ مُنْفَصِلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ ثَانٍ — وَجَبَ انْفِصَالُهُ لِأَنَّ الْغَائِبَيْنِ لَيْسَ أَحَدُهُمَا أَعْرَفَ.",
-      "en": "«it» — detached of necessity: neither absent pronoun is more definite than the other.",
-      "tr": "«onu» — vücûben munfasıl: iki gâibden biri diğerinden daha ma'rife değildir."
-     },
-     "segments": [
-      {
-       "form": "إِيَّا",
-       "lex": "iyya",
-       "pos": "pron"
-      },
-      {
-       "form": "هُ",
-       "lex": "pron-3ms",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "وَأَعْطَيْتُهُ",
-      "smart": "وَأَعْطَيْتُهُ",
-      "bare": "وأعطيته"
-     },
-     "lex": "aata",
-     "pos": "verb",
-     "grammar": [
-      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-      "atf-nasaq",
-      "mafulayn",
-      "fail",
-      "al-marifa-al-mudmarat-wal-alam"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَعْطَيْتُهُ لَفْظٌ مَحْكِيٌّ مَعْطُوفٌ.",
-      "en": "«and I gave him».",
-      "tr": "«ve ona verdim»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
       {
        "form": "أَعْطَيْ",
        "lex": "aata",
@@ -1951,6 +2084,37 @@
       {
        "form": "كَ",
        "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَإِيَّاهُ",
+      "smart": "وَإِيَّاهُ",
+      "bare": "وإياه"
+     },
+     "lex": "iyya",
+     "pos": "pron",
+     "grammar": [
+      "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+      "atf-nasaq",
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَإِيَّاهُ ضَمِيرٌ مُنْفَصِلٌ مَعْطُوفٌ فِي مَحَلِّ نَصْبٍ — وَجَبَ انْفِصَالُهُ لِأَنَّ الْغَائِبَيْنِ لَيْسَ أَحَدُهُمَا أَعْرَفَ.",
+      "en": "«and it» — two absent ones, neither the more definite.",
+      "tr": "«ve onu» — iki gâibden hiçbiri daha ma'rife değil."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِيَّاهُ",
+       "lex": "iyya",
        "pos": "pron"
       }
      ],

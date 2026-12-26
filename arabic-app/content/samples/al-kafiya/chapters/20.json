@@ -248,8 +248,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "And among its marks are the entry of قَدْ, the sīn, سَوْفَ and the jāzims, and the attachment of the quiescent tāʾ of the feminine, as فَعَلَتْ, and of the raised, apparent, attached pronouns, as فَعَلْتَ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Hâssalarından: قَدْ, sîn, سَوْفَ ve cezm edicilerin dâhil olması; sâkin te'nîs tâsının, فَعَلَتْ gibi, ve merfû bâriz muttasıl zamirlerin, فَعَلْتَ gibi, bitişmesi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And among its marks are the entry of قَدْ, the sīn, سَوْفَ and the jāzims, and the attachment of the tāʾ of فَعَلْتَ and the tāʾ of the feminine, quiescent. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 44.)",
+    "tr": "Hâssalarından: قَدْ, sîn, سَوْفَ ve cezm edicilerin dâhil olması; فَعَلْتَ'nin tâsının ve sâkin olarak te'nîs tâsının bitişmesi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 44.)"
    },
    "tokens": [
     {
@@ -498,6 +498,67 @@
     },
     {
      "surface": {
+      "full": "فَعَلْتَ",
+      "smart": "فَعَلْتَ",
+      "bare": "فعلت"
+     },
+     "lex": "faala",
+     "pos": "verb",
+     "grammar": [
+      "al-fil-wal-madi-wal-mudari-fil-kafiya",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ — فِعْلٌ مَاضٍ وَالتَّاءُ فَاعِلٌ: تَاءُ الضَّمِيرِ.",
+      "en": "«faʿalta» — the tāʾ of the pronoun, the doer.",
+      "tr": "«feʿalte» — zamir olan tâ, fâil."
+     },
+     "segments": [
+      {
+       "form": "فَعَلْ",
+       "lex": "faala",
+       "pos": "verb"
+      },
+      {
+       "form": "تَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَتَاءِ",
+      "smart": "وَتَاءِ",
+      "bare": "وتاء"
+     },
+     "lex": "ta-letter",
+     "pos": "noun",
+     "grammar": [
+      "al-fil-wal-madi-wal-mudari-fil-kafiya",
+      "atf-nasaq",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَتَاءِ مَعْطُوفٌ مَجْرُورٌ، وَهُوَ مُضَافٌ.",
+      "en": "«and the tāʾ of».",
+      "tr": "«ve … tâsının»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَاءِ",
+       "lex": "ta-letter",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
       "full": "التَّأْنِيثِ",
       "smart": "التَّأْنِيثِ",
       "bare": "التأنيث"
@@ -517,210 +578,21 @@
     },
     {
      "surface": {
-      "full": "السَّاكِنَةِ",
-      "smart": "السَّاكِنَةِ",
-      "bare": "الساكنة"
+      "full": "سَاكِنَةً",
+      "smart": "سَاكِنَةً",
+      "bare": "ساكنة"
      },
      "lex": "sakin",
      "pos": "noun",
      "grammar": [
       "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "naat-sifa"
+      "hal"
      ],
      "irab": {
-      "ar": "صِفَةٌ مَجْرُورَةٌ.",
-      "en": "«quiescent».",
-      "tr": "«sâkin»."
-     }
-    },
-    {
-     "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "ar": "حَالٌ مِنْ تَاءِ التَّأْنِيثِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«quiescent» — a ḥāl.",
+      "tr": "«sâkin olarak» — hâl."
      },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "mubtada-khabar",
-      "hadhf-wa-taqdir",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
-    },
-    {
-     "surface": {
-      "full": "فَعَلَتْ",
-      "smart": "فَعَلَتْ",
-      "bare": "فعلت"
-     },
-     "lex": "faala",
-     "pos": "verb",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ — فِعْلٌ مَاضٍ وَتَاءُ التَّأْنِيثِ السَّاكِنَةُ.",
-      "en": "«she did».",
-      "tr": "«o (kadın) yaptı»."
-     },
-     "segments": [
-      {
-       "form": "فَعَلَ",
-       "lex": "faala",
-       "pos": "verb"
-      },
-      {
-       "form": "تْ",
-       "lex": "ta-tanith",
-       "pos": "part"
-      }
-     ],
-     "punctAfter": "،"
-    },
-    {
-     "surface": {
-      "full": "وَالضَّمَائِرِ",
-      "smart": "وَالضَّمَائِرِ",
-      "bare": "والضمائر"
-     },
-     "lex": "damir",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "atf-nasaq",
-      "idafa-definiteness",
-      "jam-taksir"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالضَّمَائِرِ مَعْطُوفٌ عَلَى تَاءِ مَجْرُورٌ.",
-      "en": "«and the pronouns».",
-      "tr": "«ve zamirlerin»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "الضَّمَائِرِ",
-       "lex": "damir",
-       "pos": "noun"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "الْمَرْفُوعَةِ",
-      "smart": "الْمَرْفُوعَةِ",
-      "bare": "المرفوعة"
-     },
-     "lex": "marfu",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "naat-sifa"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَجْرُورَةٌ.",
-      "en": "«raised».",
-      "tr": "«merfû»."
-     }
-    },
-    {
-     "surface": {
-      "full": "الْبَارِزَةِ",
-      "smart": "الْبَارِزَةِ",
-      "bare": "البارزة"
-     },
-     "lex": "bariz",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "naat-sifa"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَجْرُورَةٌ.",
-      "en": "«apparent».",
-      "tr": "«bâriz»."
-     }
-    },
-    {
-     "surface": {
-      "full": "الْمُتَّصِلَةِ",
-      "smart": "الْمُتَّصِلَةِ",
-      "bare": "المتصلة"
-     },
-     "lex": "muttasil",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "naat-sifa"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَجْرُورَةٌ.",
-      "en": "«attached».",
-      "tr": "«muttasıl»."
-     }
-    },
-    {
-     "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
-     },
-     "lex": "nahw",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "mubtada-khabar",
-      "hadhf-wa-taqdir",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
-    },
-    {
-     "surface": {
-      "full": "فَعَلْتَ",
-      "smart": "فَعَلْتَ",
-      "bare": "فعلت"
-     },
-     "lex": "faala",
-     "pos": "verb",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ — فِعْلٌ مَاضٍ وَالتَّاءُ فَاعِلٌ.",
-      "en": "«you did».",
-      "tr": "«yaptın»."
-     },
-     "segments": [
-      {
-       "form": "فَعَلْ",
-       "lex": "faala",
-       "pos": "verb"
-      },
-      {
-       "form": "تَ",
-       "lex": "pron-2ms",
-       "pos": "pron"
-      }
-     ],
      "punctAfter": "."
     }
    ]
@@ -3745,8 +3617,8 @@
   {
    "id": "s10",
    "translation": {
-    "en": "And no verb other than it declines; and it declines when neither the nūn of the feminine plural nor the nūn of emphasis is attached to it — and its iʿrāb is rafʿ, naṣb and jazm. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Fiillerden onun dışındakiler mu'reb olmaz; cemi müennes nûnu ile te'kîd nûnu kendisine bitişmediğinde mu'reb olur — i'râbı ref', nasb ve cezmdir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And nothing of the verb but it is declined, when neither the nūn of emphasis nor the nūn of the feminine plural is attached to it; and its iʿrāb is rafʿ, naṣb and jazm. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 44.)",
+    "tr": "Fiilden ondan başkası, kendisine te'kîd nûnu ve cem-i müennes nûnu bitişmediği vakit, mu'reb olmaz (yalnız o i'râb alır); i'râbı ref', nasb ve cezmdir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 44.)"
    },
    "tokens": [
     {
@@ -3819,21 +3691,20 @@
     },
     {
      "surface": {
-      "full": "الْأَفْعَالِ",
-      "smart": "الْأَفْعَالِ",
-      "bare": "الأفعال"
+      "full": "الْفِعْلِ",
+      "smart": "الْفِعْلِ",
+      "bare": "الفعل"
      },
      "lex": "fil",
      "pos": "noun",
      "grammar": [
       "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "huruf-jarr",
-      "jam-taksir"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "مَجْرُورٌ — جَمْعُ فِعْلٍ.",
-      "en": "«the verbs».",
-      "tr": "«fiillerden»."
+      "ar": "مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "«the verb».",
+      "tr": "«fiilden»."
      }
     },
     {
@@ -3866,39 +3737,7 @@
        "pos": "pron"
       }
      ],
-     "punctAfter": "؛"
-    },
-    {
-     "surface": {
-      "full": "وَيُعْرَبُ",
-      "smart": "وَيُعْرَبُ",
-      "bare": "ويعرب"
-     },
-     "lex": "araba",
-     "pos": "verb",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "atf-nasaq",
-      "naib-al-fail",
-      "form-iv-verbs"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَيُعْرَبُ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ.",
-      "en": "«and it declines».",
-      "tr": "«ve mu'reb olur»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "يُعْرَبُ",
-       "lex": "araba",
-       "pos": "verb"
-      }
-     ]
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -3939,22 +3778,21 @@
     },
     {
      "surface": {
-      "full": "تَتَّصِلْ",
-      "smart": "تَتَّصِلْ",
-      "bare": "تتصل"
+      "full": "يَتَّصِلْ",
+      "smart": "يَتَّصِلْ",
+      "bare": "يتصل"
      },
      "lex": "ittasala",
      "pos": "verb",
      "grammar": [
       "al-fil-wal-madi-wal-mudari-fil-kafiya",
       "nawasib-wa-jawazim-al-mudari",
-      "fail",
       "form-viii-verbs"
      ],
      "irab": {
       "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِالسُّكُونِ.",
       "en": "«is attached».",
-      "tr": "«bitişmediğinde»."
+      "tr": "«bitişmediği»."
      }
     },
     {
@@ -4008,29 +3846,11 @@
     },
     {
      "surface": {
-      "full": "جَمْعِ",
-      "smart": "جَمْعِ",
-      "bare": "جمع"
+      "full": "التَّأْكِيدِ",
+      "smart": "التَّأْكِيدِ",
+      "bare": "التأكيد"
      },
-     "lex": "jam",
-     "pos": "noun",
-     "grammar": [
-      "al-fil-wal-madi-wal-mudari-fil-kafiya",
-      "idafa-definiteness"
-     ],
-     "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَهُوَ مُضَافٌ.",
-      "en": "«the plural of».",
-      "tr": "«cemi»."
-     }
-    },
-    {
-     "surface": {
-      "full": "الْمُؤَنَّثِ",
-      "smart": "الْمُؤَنَّثِ",
-      "bare": "المؤنث"
-     },
-     "lex": "muannath",
+     "lex": "takid",
      "pos": "noun",
      "grammar": [
       "al-fil-wal-madi-wal-mudari-fil-kafiya",
@@ -4038,8 +3858,8 @@
      ],
      "irab": {
       "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the feminine».",
-      "tr": "«müennes»."
+      "en": "«emphasis».",
+      "tr": "«te'kîd»."
      }
     },
     {
@@ -4094,11 +3914,29 @@
     },
     {
      "surface": {
-      "full": "التَّأْكِيدِ",
-      "smart": "التَّأْكِيدِ",
-      "bare": "التأكيد"
+      "full": "جَمْعِ",
+      "smart": "جَمْعِ",
+      "bare": "جمع"
      },
-     "lex": "takid",
+     "lex": "jam",
+     "pos": "noun",
+     "grammar": [
+      "al-fil-wal-madi-wal-mudari-fil-kafiya",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَهُوَ مُضَافٌ.",
+      "en": "«the plural of».",
+      "tr": "«cemi»."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمُؤَنَّثِ",
+      "smart": "الْمُؤَنَّثِ",
+      "bare": "المؤنث"
+     },
+     "lex": "muannath",
      "pos": "noun",
      "grammar": [
       "al-fil-wal-madi-wal-mudari-fil-kafiya",
@@ -4106,10 +3944,10 @@
      ],
      "irab": {
       "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«emphasis».",
-      "tr": "«te'kîd»."
+      "en": "«the feminine».",
+      "tr": "«müennes»."
      },
-     "punctAfter": "؛"
+     "punctAfter": "،"
     },
     {
      "surface": {

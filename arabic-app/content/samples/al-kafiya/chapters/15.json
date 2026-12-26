@@ -673,29 +673,26 @@
   {
    "id": "s3",
    "translation": {
-    "en": "And the maṣdars of the bare triliteral are heard; the maṣdars of what is other than it go by rule — as in إِخْرَاجٌ and اِسْتِخْرَاجٌ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Sülâsî mücerredin masdarları semâîdir; onun dışındakilerin masdarları kıyâsîdir — إِخْرَاجٌ ve اِسْتِخْرَاجٌ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And from the triliteral it is heard, and from what is other than it a rule, like أَخْرَجَ إِخْرَاجًا and اِسْتَخْرَجَ اسْتِخْرَاجًا. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 40.)",
+    "tr": "O (masdar), sülâsîden semâ'dır, onun dışındakilerden kıyâstır; أَخْرَجَ إِخْرَاجًا ve اِسْتَخْرَجَ اسْتِخْرَاجًا gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 40.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَمَصَادِرُ",
-      "smart": "وَمَصَادِرُ",
-      "bare": "ومصادر"
+      "full": "وَهُوَ",
+      "smart": "وَهُوَ",
+      "bare": "وهو"
      },
-     "lex": "masdar-noun",
-     "pos": "noun",
+     "lex": "huwa",
+     "pos": "pron",
      "grammar": [
       "al-masdar-fil-kafiya",
-      "atf-nasaq",
-      "mubtada-khabar",
-      "idafa-definiteness",
-      "jam-taksir"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَصَادِرُ مُبْتَدَأٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
-      "en": "«and the maṣdars of» — the mubtada.",
-      "tr": "«ve masdarları» — mübtedâ."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ — الْمَصْدَرُ.",
+      "en": "«and it» — the maṣdar.",
+      "tr": "«o» — masdar; mübtedâ."
      },
      "segments": [
       {
@@ -704,11 +701,29 @@
        "pos": "conj"
       },
       {
-       "form": "مَصَادِرُ",
-       "lex": "masdar-noun",
-       "pos": "noun"
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
       }
      ]
+    },
+    {
+     "surface": {
+      "full": "مِنَ",
+      "smart": "مِنَ",
+      "bare": "من"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "al-masdar-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، فُتِحَ لِالْتِقَاءِ السَّاكِنَيْنِ.",
+      "en": "«from».",
+      "tr": "«-den»."
+     }
     },
     {
      "surface": {
@@ -720,70 +735,50 @@
      "pos": "noun",
      "grammar": [
       "al-masdar-fil-kafiya",
-      "idafa-definiteness"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
+      "ar": "مَجْرُورٌ بِالْكَسْرَةِ.",
       "en": "«the triliteral».",
-      "tr": "«sülâsînin»."
+      "tr": "«sülâsîden»."
      }
     },
     {
      "surface": {
-      "full": "الْمُجَرَّدِ",
-      "smart": "الْمُجَرَّدِ",
-      "bare": "المجرد"
+      "full": "سَمَاعٌ",
+      "smart": "سَمَاعٌ",
+      "bare": "سماع"
      },
-     "lex": "mujarrad",
+     "lex": "samaa",
      "pos": "noun",
      "grammar": [
       "al-masdar-fil-kafiya",
-      "naat-sifa"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَجْرُورَةٌ.",
-      "en": "«bare».",
-      "tr": "«mücerred»."
-     }
-    },
-    {
-     "surface": {
-      "full": "سَمَاعِيَّةٌ",
-      "smart": "سَمَاعِيَّةٌ",
-      "bare": "سماعية"
-     },
-     "lex": "samai",
-     "pos": "noun",
-     "grammar": [
-      "al-masdar-fil-kafiya",
-      "mubtada-khabar",
-      "idafa-definiteness"
+      "mubtada-khabar"
      ],
      "irab": {
       "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«are heard» — the khabar.",
-      "tr": "«semâîdir» — haber."
+      "en": "«hearing» — heard, not by rule; the khabar.",
+      "tr": "«semâ'dır» — işitmeyle bilinir; haber."
      },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "وَمَصَادِرُ",
-      "smart": "وَمَصَادِرُ",
-      "bare": "ومصادر"
+      "full": "وَمِنْ",
+      "smart": "وَمِنْ",
+      "bare": "ومن"
      },
-     "lex": "masdar-noun",
-     "pos": "noun",
+     "lex": "min",
+     "pos": "prep",
      "grammar": [
       "al-masdar-fil-kafiya",
       "atf-nasaq",
-      "mubtada-khabar",
-      "idafa-definiteness"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَصَادِرُ مُبْتَدَأٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
-      "en": "«and the maṣdars of».",
-      "tr": "«ve masdarları»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمِنْ حَرْفُ جَرٍّ.",
+      "en": "«and from».",
+      "tr": "«ve -den»."
      },
      "segments": [
       {
@@ -792,9 +787,9 @@
        "pos": "conj"
       },
       {
-       "form": "مَصَادِرُ",
-       "lex": "masdar-noun",
-       "pos": "noun"
+       "form": "مِنْ",
+       "lex": "min",
+       "pos": "prep"
       }
      ]
     },
@@ -808,12 +803,13 @@
      "pos": "noun",
      "grammar": [
       "al-masdar-fil-kafiya",
+      "huruf-jarr",
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
-      "en": "«what is other than it».",
-      "tr": "«onun dışındakilerin»."
+      "ar": "مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
+      "en": "«other than it».",
+      "tr": "«ondan başkası»."
      },
      "segments": [
       {
@@ -830,31 +826,30 @@
     },
     {
      "surface": {
-      "full": "قِيَاسِيَّةٌ",
-      "smart": "قِيَاسِيَّةٌ",
-      "bare": "قياسية"
+      "full": "قِيَاسٌ",
+      "smart": "قِيَاسٌ",
+      "bare": "قياس"
      },
-     "lex": "qiyasi",
+     "lex": "qiyas",
      "pos": "noun",
      "grammar": [
       "al-masdar-fil-kafiya",
-      "mubtada-khabar",
-      "idafa-definiteness"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«go by rule».",
-      "tr": "«kıyâsîdir»."
+      "ar": "مَعْطُوفٌ عَلَى سَمَاعٌ مَرْفُوعٌ.",
+      "en": "«a rule».",
+      "tr": "«kıyâstır»."
      },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "al-masdar-fil-kafiya",
@@ -863,50 +858,66 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
-      "full": "إِخْرَاجٍ",
-      "smart": "إِخْرَاجٍ",
-      "bare": "إخراج"
+      "full": "أَخْرَجَ",
+      "smart": "أَخْرَجَ",
+      "bare": "أخرج"
+     },
+     "lex": "akhraja",
+     "pos": "verb",
+     "grammar": [
+      "al-masdar-fil-kafiya",
+      "idafa-definiteness",
+      "form-iv-verbs"
+     ],
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ — فِعْلٌ مَاضٍ.",
+      "en": "«he brought out».",
+      "tr": "«çıkardı»."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِخْرَاجًا",
+      "smart": "إِخْرَاجًا",
+      "bare": "إخراجا"
      },
      "lex": "ikhraj",
      "pos": "noun",
      "grammar": [
       "al-masdar-fil-kafiya",
-      "idafa-definiteness",
       "masdar",
-      "form-iv-verbs"
+      "maful-mutlaq"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ — مَصْدَرُ أَخْرَجَ عَلَى إِفْعَالٍ.",
-      "en": "«bringing out» — the maṣdar of أَخْرَجَ.",
-      "tr": "«çıkarmak» — ahrace'nin masdarı."
+      "ar": "لَفْظٌ مَحْكِيٌّ — مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ — مَصْدَرُ أَخْرَجَ عَلَى إِفْعَالٍ.",
+      "en": "«a bringing out» — on إِفْعَال.",
+      "tr": "«ihrâc» — إِفْعَال vezninde."
      }
     },
     {
      "surface": {
-      "full": "وَاسْتِخْرَاجٍ",
-      "smart": "وَاسْتِخْرَاجٍ",
-      "bare": "واستخراج"
+      "full": "وَاسْتَخْرَجَ",
+      "smart": "وَاسْتَخْرَجَ",
+      "bare": "واستخرج"
      },
-     "lex": "istikhraj",
-     "pos": "noun",
+     "lex": "istakhraja",
+     "pos": "verb",
      "grammar": [
       "al-masdar-fil-kafiya",
       "atf-nasaq",
-      "masdar",
       "form-x-verbs"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — اسْتِخْرَاجٍ مَعْطُوفٌ — مَصْدَرُ اسْتَخْرَجَ عَلَى اسْتِفْعَالٍ.",
-      "en": "«and extracting» — the maṣdar of اسْتَخْرَجَ.",
-      "tr": "«ve istihrac» — istahrece'nin masdarı."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — فِعْلٌ مَاضٍ.",
+      "en": "«and he drew out».",
+      "tr": "«ve istihrâc etti»."
      },
      "segments": [
       {
@@ -915,11 +926,30 @@
        "pos": "conj"
       },
       {
-       "form": "اسْتِخْرَاجٍ",
-       "lex": "istikhraj",
-       "pos": "noun"
+       "form": "اسْتَخْرَجَ",
+       "lex": "istakhraja",
+       "pos": "verb"
       }
+     ]
+    },
+    {
+     "surface": {
+      "full": "اسْتِخْرَاجًا",
+      "smart": "اسْتِخْرَاجًا",
+      "bare": "استخراجا"
+     },
+     "lex": "istikhraj",
+     "pos": "noun",
+     "grammar": [
+      "al-masdar-fil-kafiya",
+      "masdar",
+      "maful-mutlaq"
      ],
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ — مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ — مَصْدَرُ اسْتَخْرَجَ عَلَى اسْتِفْعَالٍ.",
+      "en": "«a drawing out» — on اسْتِفْعَال.",
+      "tr": "«istihrâc» — اسْتِفْعَال vezninde."
+     },
      "punctAfter": "."
     }
    ]

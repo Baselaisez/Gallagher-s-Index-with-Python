@@ -186,8 +186,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "And its ruling is that its ending does not differ with the differing of the governors. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Hükmü, sonunun âmillerin değişmesiyle değişmemesidir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And its ruling is that its ending does not differ with the differing of the governors. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 32.)",
+    "tr": "Hükmü, sonunun âmillerin değişmesiyle değişmemesidir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 32.)"
    },
    "tokens": [
     {
@@ -929,27 +929,26 @@
   {
    "id": "s5",
    "translation": {
-    "en": "And the indeclinables: the pronouns, the demonstratives, the relatives, the compounds, the allusive nouns, the verb-nouns, the sound-words, and some of the adverbs. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Mebnîler: zamirler, işaret isimleri, mevsûller, mürekkebler, kinâyeler, isim-fiiller, savtlar ve bazı zarflardır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And they are the pronouns, the demonstratives, the relatives, the noun-verbs, the sounds, the compounds, the kināyāt and some of the adverbs. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 32.)",
+    "tr": "Onlar (mebnîler): zamirler, işaret isimleri, mevsûller, isim-fiiller, savtlar, mürekkebler, kinâyeler ve bazı zarflardır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 32.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَالْمَبْنِيَّاتُ",
-      "smart": "وَالْمَبْنِيَّاتُ",
-      "bare": "والمبنيات"
+      "full": "وَهِيَ",
+      "smart": "وَهِيَ",
+      "bare": "وهي"
      },
-     "lex": "mabni",
-     "pos": "noun",
+     "lex": "hiya",
+     "pos": "pron",
      "grammar": [
       "al-mabni-wal-mudmar",
-      "mubtada-khabar",
-      "jam-muannath-salim"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَالْمَبْنِيَّاتُ مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
-      "en": "«and the indeclinables» — the mubtada.",
-      "tr": "«ve mebnîler» — mübtedâ."
+      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَهِيَ ضَمِيرٌ مُنْفَصِلٌ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ — الْمَبْنِيَّاتُ.",
+      "en": "«and they» — the indeclinables.",
+      "tr": "«onlar» — mebnîler; mübtedâ."
      },
      "segments": [
       {
@@ -958,9 +957,9 @@
        "pos": "conj"
       },
       {
-       "form": "الْمَبْنِيَّاتُ",
-       "lex": "mabni",
-       "pos": "noun"
+       "form": "هِيَ",
+       "lex": "hiya",
+       "pos": "pron"
       }
      ],
      "punctAfter": ":"
@@ -1074,72 +1073,6 @@
     },
     {
      "surface": {
-      "full": "وَالْمُرَكَّبَاتُ",
-      "smart": "وَالْمُرَكَّبَاتُ",
-      "bare": "والمركبات"
-     },
-     "lex": "murakkab",
-     "pos": "noun",
-     "grammar": [
-      "al-mabni-wal-mudmar",
-      "atf-nasaq",
-      "mubtada-khabar",
-      "jam-muannath-salim"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمُرَكَّبَاتُ مَعْطُوفٌ مَرْفُوعٌ.",
-      "en": "«and the compounds».",
-      "tr": "«ve mürekkebler»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "الْمُرَكَّبَاتُ",
-       "lex": "murakkab",
-       "pos": "noun"
-      }
-     ],
-     "punctAfter": "،"
-    },
-    {
-     "surface": {
-      "full": "وَالْكِنَايَاتُ",
-      "smart": "وَالْكِنَايَاتُ",
-      "bare": "والكنايات"
-     },
-     "lex": "kinaya",
-     "pos": "noun",
-     "grammar": [
-      "al-mabni-wal-mudmar",
-      "atf-nasaq",
-      "mubtada-khabar",
-      "jam-muannath-salim"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْكِنَايَاتُ مَعْطُوفٌ مَرْفُوعٌ.",
-      "en": "«and the allusive nouns» (كَمْ، كَذَا، كَيْتَ).",
-      "tr": "«ve kinâyeler» (kem, kezâ, keyte)."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "الْكِنَايَاتُ",
-       "lex": "kinaya",
-       "pos": "noun"
-      }
-     ],
-     "punctAfter": "،"
-    },
-    {
-     "surface": {
       "full": "وَأَسْمَاءُ",
       "smart": "وَأَسْمَاءُ",
       "bare": "وأسماء"
@@ -1220,6 +1153,72 @@
       {
        "form": "الْأَصْوَاتُ",
        "lex": "sawt",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْمُرَكَّبَاتُ",
+      "smart": "وَالْمُرَكَّبَاتُ",
+      "bare": "والمركبات"
+     },
+     "lex": "murakkab",
+     "pos": "noun",
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "atf-nasaq",
+      "mubtada-khabar",
+      "jam-muannath-salim"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمُرَكَّبَاتُ مَعْطُوفٌ مَرْفُوعٌ.",
+      "en": "«and the compounds».",
+      "tr": "«ve mürekkebler»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْمُرَكَّبَاتُ",
+       "lex": "murakkab",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْكِنَايَاتُ",
+      "smart": "وَالْكِنَايَاتُ",
+      "bare": "والكنايات"
+     },
+     "lex": "kinaya",
+     "pos": "noun",
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "atf-nasaq",
+      "mubtada-khabar",
+      "jam-muannath-salim"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْكِنَايَاتُ مَعْطُوفٌ مَرْفُوعٌ.",
+      "en": "«and the allusive nouns» (كَمْ، كَذَا، كَيْتَ).",
+      "tr": "«ve kinâyeler» (kem, kezâ, keyte)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْكِنَايَاتُ",
+       "lex": "kinaya",
        "pos": "noun"
       }
      ],
@@ -2419,8 +2418,8 @@
   {
    "id": "s9",
    "translation": {
-    "en": "And it is in rafʿ, in naṣb and in jarr; the first two are attached and detached, and the third is attached and nothing else. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "O, merfû, mansûb ve mecrûrdur; ilk ikisi muttasıl ve munfasıl, üçüncüsü yalnız muttasıldır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And it is in rafʿ, in nasb and in jarr; the first two are attached and detached, and the third is attached; so that is five kinds. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 32.)",
+    "tr": "O, merfû, mansûb ve mecrûrdur; ilk ikisi muttasıl ve munfasıl, üçüncüsü muttasıldır; bu da beş çeşittir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 32.)"
    },
    "tokens": [
     {
@@ -2540,27 +2539,26 @@
     },
     {
      "surface": {
-      "full": "وَالْأَوَّلَانِ",
-      "smart": "وَالْأَوَّلَانِ",
-      "bare": "والأولان"
+      "full": "فَالْأَوَّلَانِ",
+      "smart": "فَالْأَوَّلَانِ",
+      "bare": "فالأولان"
      },
      "lex": "awwal",
      "pos": "noun",
      "grammar": [
       "al-mabni-wal-mudmar",
-      "atf-nasaq",
       "mubtada-khabar",
       "al-muthanna"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْأَوَّلَانِ مُبْتَدَأٌ مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى.",
-      "en": "«and the first two» — the mubtada, the dual on its alif.",
+      "ar": "الْفَاءُ لِلتَّفْرِيعِ، وَالْأَوَّلَانِ مُبْتَدَأٌ مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى.",
+      "en": "«so the first two» — the mubtada, the dual on its alif.",
       "tr": "«ilk ikisi» — mübtedâ, tesniye elifle."
      },
      "segments": [
       {
-       "form": "وَ",
-       "lex": "wa",
+       "form": "فَ",
+       "lex": "fa",
        "pos": "conj"
       },
       {
@@ -2667,42 +2665,75 @@
       "ar": "خَبَرٌ مَرْفُوعٌ.",
       "en": "«attached» — the khabar.",
       "tr": "«muttasıl» — haber."
-     }
+     },
+     "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "لَا",
-      "smart": "لَا",
-      "bare": "لا"
+      "full": "فَذَلِكَ",
+      "smart": "فَذَلِكَ",
+      "bare": "فذلك"
      },
-     "lex": "la",
-     "pos": "part",
+     "lex": "dhalika",
+     "pos": "pron",
      "grammar": [
       "al-mabni-wal-mudmar",
-      "la-nafiya"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "حَرْفُ نَفْيٍ.",
-      "en": "«not».",
-      "tr": "«değil»."
-     }
+      "ar": "الْفَاءُ لِلتَّفْرِيعِ، وَذَلِكَ اسْمُ إِشَارَةٍ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.",
+      "en": "«so that is».",
+      "tr": "«bu da»."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "ذَلِكَ",
+       "lex": "dhalika",
+       "pos": "pron"
+      }
+     ]
     },
     {
      "surface": {
-      "full": "غَيْرُ",
-      "smart": "غَيْرُ",
-      "bare": "غير"
+      "full": "خَمْسَةُ",
+      "smart": "خَمْسَةُ",
+      "bare": "خمسة"
      },
-     "lex": "ghayr",
+     "lex": "khamsa",
      "pos": "noun",
      "grammar": [
       "al-mabni-wal-mudmar",
-      "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+      "mubtada-khabar",
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "مَبْنِيٌّ عَلَى الضَّمِّ لِقَطْعِهِ عَنِ الْإِضَافَةِ، فِي مَحَلِّ نَصْبٍ — أَيْ لَا غَيْرَ ذَلِكَ.",
-      "en": "«else» — built on the ḍamm, cut from its annexation.",
-      "tr": "«başkası» — izâfetten kesildiği için damm üzere mebnî."
+      "ar": "خَبَرٌ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
+      "en": "«five» — the khabar.",
+      "tr": "«beş» — haber."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَنْوَاعٍ",
+      "smart": "أَنْوَاعٍ",
+      "bare": "أنواع"
+     },
+     "lex": "naw",
+     "pos": "noun",
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "idafa-definiteness",
+      "jam-taksir"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ — جَمْعُ نَوْعٍ.",
+      "en": "«kinds».",
+      "tr": "«çeşittir»."
      },
      "punctAfter": "."
     }

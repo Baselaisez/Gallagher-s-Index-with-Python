@@ -837,214 +837,121 @@
   {
    "id": "s4",
    "translation": {
-    "en": "And أُولَى shortened and أُولَاءِ lengthened for the plural, masculine or feminine. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Cemi için, müzekker olsun müennes olsun, kasr ile أُولَى ve medd ile أُولَاءِ. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And for the plural of both, ulāʾi, lengthened and shortened. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 34.)",
+    "tr": "Müzekkerin de müennesin de cem'i için, med ve kasr ile أُولَاءِ. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 34.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَأُولَى",
-      "smart": "وَأُولَى",
-      "bare": "وأولى"
-     },
-     "lex": "ula-qasr",
-     "pos": "pron",
-     "grammar": [
-      "asma-al-ishara-wal-mawsulat",
-      "atf-nasaq",
-      "asma-al-ishara",
-      "mubtada-khabar"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أُولَى مَعْطُوفٌ فِي مَحَلِّ رَفْعٍ.",
-      "en": "«and أُولَى».",
-      "tr": "«ve ulâ»."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "أُولَى",
-       "lex": "ula-qasr",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "مَقْصُورًا",
-      "smart": "مَقْصُورًا",
-      "bare": "مقصورا"
-     },
-     "lex": "maqsur",
-     "pos": "noun",
-     "grammar": [
-      "asma-al-ishara-wal-mawsulat",
-      "hal",
-      "ism-maful"
-     ],
-     "irab": {
-      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
-      "en": "«shortened» — the ḥāl.",
-      "tr": "«maksûr olarak» — hâl."
-     }
-    },
-    {
-     "surface": {
-      "full": "وَأُولَاءِ",
-      "smart": "وَأُولَاءِ",
-      "bare": "وأولاء"
-     },
-     "lex": "ula-ishara",
-     "pos": "pron",
-     "grammar": [
-      "asma-al-ishara-wal-mawsulat",
-      "atf-nasaq",
-      "asma-al-ishara"
-     ],
-     "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أُولَاءِ مَعْطُوفٌ — مَبْنِيٌّ عَلَى الْكَسْرِ.",
-      "en": "«and أُولَاءِ» — built on the kasr.",
-      "tr": "«ve ulâi» — kesr üzere mebnî."
-     },
-     "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
-      {
-       "form": "أُولَاءِ",
-       "lex": "ula-ishara",
-       "pos": "pron"
-      }
-     ]
-    },
-    {
-     "surface": {
-      "full": "مَمْدُودًا",
-      "smart": "مَمْدُودًا",
-      "bare": "ممدودا"
-     },
-     "lex": "mamdud",
-     "pos": "noun",
-     "grammar": [
-      "asma-al-ishara-wal-mawsulat",
-      "hal",
-      "ism-maful"
-     ],
-     "irab": {
-      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
-      "en": "«lengthened» — the ḥāl.",
-      "tr": "«memdûd olarak» — hâl."
-     }
-    },
-    {
-     "surface": {
-      "full": "لِلْجَمْعِ",
-      "smart": "لِلْجَمْعِ",
-      "bare": "للجمع"
+      "full": "وَلِجَمْعِهِمَا",
+      "smart": "وَلِجَمْعِهِمَا",
+      "bare": "ولجمعهما"
      },
      "lex": "jam",
      "pos": "noun",
      "grammar": [
       "asma-al-ishara-wal-mawsulat",
-      "huruf-jarr"
+      "atf-nasaq",
+      "huruf-jarr",
+      "mubtada-khabar",
+      "idafa-definiteness"
      ],
      "irab": {
-      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَالْجَمْعِ مَجْرُورٌ بِالْكَسْرَةِ.",
-      "en": "«for the plural».",
-      "tr": "«cemi için»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَاللَّامُ حَرْفُ جَرٍّ، وَجَمْعِ مَجْرُورٌ، وَهُمَا مُضَافٌ إِلَيْهِ — خَبَرٌ مُقَدَّمٌ.",
+      "en": "«and for the plural of the two» — masculine and feminine.",
+      "tr": "«ikisinin cem'i için» — müzekker ve müennes; mukaddem haber."
      },
      "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
       {
        "form": "لِ",
        "lex": "li",
        "pos": "prep"
       },
       {
-       "form": "الْجَمْعِ",
+       "form": "جَمْعِ",
        "lex": "jam",
        "pos": "noun"
+      },
+      {
+       "form": "هِمَا",
+       "lex": "pron-3d",
+       "pos": "pron"
       }
      ]
     },
     {
      "surface": {
-      "full": "مُذَكَّرًا",
-      "smart": "مُذَكَّرًا",
-      "bare": "مذكرا"
+      "full": "أُولَاءِ",
+      "smart": "أُولَاءِ",
+      "bare": "أولاء"
      },
-     "lex": "mudhakkar",
+     "lex": "ula-ishara",
+     "pos": "pron",
+     "grammar": [
+      "asma-al-ishara-wal-mawsulat",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ مُبْتَدَأٌ مُؤَخَّرٌ — مَبْنِيٌّ عَلَى الْكَسْرِ.",
+      "en": "«ulāʾi» — «these»; the delayed mubtada.",
+      "tr": "«ulâi» — «bunlar»; muahhar mübtedâ."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَدًّا",
+      "smart": "مَدًّا",
+      "bare": "مدا"
+     },
+     "lex": "madd",
      "pos": "noun",
      "grammar": [
       "asma-al-ishara-wal-mawsulat",
-      "hal"
+      "hal",
+      "masdar"
      ],
      "irab": {
-      "ar": "حَالٌ مِنَ الْجَمْعِ مَنْصُوبٌ.",
-      "en": "«masculine» — the ḥāl of the plural.",
-      "tr": "«müzekker olsun» — cemiden hâl."
+      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ — أَيْ: مَمْدُودًا.",
+      "en": "«lengthened» — أُولَاءِ.",
+      "tr": "«med ile» — أُولَاءِ."
      }
     },
     {
      "surface": {
-      "full": "كَانَ",
-      "smart": "كَانَ",
-      "bare": "كان"
+      "full": "وَقَصْرًا",
+      "smart": "وَقَصْرًا",
+      "bare": "وقصرا"
      },
-     "lex": "kana",
-     "pos": "verb",
-     "grammar": [
-      "asma-al-ishara-wal-mawsulat",
-      "kana-wa-akhawatuha",
-      "hadhf-wa-taqdir"
-     ],
-     "irab": {
-      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ، وَاسْمُهُ مُسْتَتِرٌ، وَخَبَرُهُ مَحْذُوفٌ — أَيْ: كَانَ مُذَكَّرًا.",
-      "en": "«be it» — kāna with its khabar understood from the ḥāl.",
-      "tr": "«olsun» — kâne; haberi hâlden anlaşılır."
-     }
-    },
-    {
-     "surface": {
-      "full": "أَوْ",
-      "smart": "أَوْ",
-      "bare": "أو"
-     },
-     "lex": "aw",
-     "pos": "conj",
-     "grammar": [
-      "asma-al-ishara-wal-mawsulat",
-      "atf-nasaq"
-     ],
-     "irab": {
-      "ar": "حَرْفُ عَطْفٍ.",
-      "en": "«or».",
-      "tr": "«ya da»."
-     }
-    },
-    {
-     "surface": {
-      "full": "مُؤَنَّثًا",
-      "smart": "مُؤَنَّثًا",
-      "bare": "مؤنثا"
-     },
-     "lex": "muannath",
+     "lex": "qasr",
      "pos": "noun",
      "grammar": [
       "asma-al-ishara-wal-mawsulat",
       "atf-nasaq",
-      "hal"
+      "hal",
+      "masdar"
      ],
      "irab": {
-      "ar": "مَعْطُوفٌ عَلَى مُذَكَّرًا مَنْصُوبٌ.",
-      "en": "«feminine».",
-      "tr": "«müennes»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَقَصْرًا مَعْطُوفٌ مَنْصُوبٌ — أَيْ: مَقْصُورًا، أُولَى.",
+      "en": "«and shortened» — أُولَى.",
+      "tr": "«ve kasr ile» — أُولَى."
      },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "قَصْرًا",
+       "lex": "qasr",
+       "pos": "noun"
+      }
+     ],
      "punctAfter": "."
     }
    ]
@@ -2248,8 +2155,8 @@
   {
    "id": "s9",
    "translation": {
-    "en": "The relative: what is not complete as a part of speech except with a connecting clause and a returning pronoun. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Mevsûl: bir sıla ve bir âid olmadan cümlenin bir cüz'ü olarak tamamlanmayandır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "The relative: what is not complete as a part of speech except with a connecting clause and a returning pronoun. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 34.)",
+    "tr": "Mevsûl: bir sıla ve bir âid olmadan cümlenin bir cüz'ü olarak tamamlanmayandır. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 34.)"
    },
    "tokens": [
     {

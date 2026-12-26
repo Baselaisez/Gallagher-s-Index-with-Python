@@ -183,17 +183,17 @@
   {
    "id": "s2",
    "translation": {
-    "en": "As in «grant Zayd respite!» and «far be that!». (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "«Zeyd'e mühlet ver!» ve «şu uzak olsun!» gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "Like «grant Zayd respite!», that is «give him time», and «far be that!», that is «it is far». (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 35.)",
+    "tr": "«Zeyd'e mühlet ver!», yani «ona mühlet ver» ve «şu uzak olsun!», yani «uzak oldu» gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 35.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "asma-al-afal-wal-aswat-wal-murakkabat",
@@ -202,11 +202,10 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -246,6 +245,58 @@
       "en": "«Zayd» — the object the noun-verb governs.",
       "tr": "«Zeyd'e» — fiil isminin amel ettiği mef'ûl."
      }
+    },
+    {
+     "surface": {
+      "full": "أَيْ",
+      "smart": "أَيْ",
+      "bare": "أي"
+     },
+     "lex": "ay-tafsir",
+     "pos": "part",
+     "grammar": [
+      "asma-al-afal-wal-aswat-wal-murakkabat",
+      "hadhf-wa-taqdir"
+     ],
+     "irab": {
+      "ar": "حَرْفُ تَفْسِيرٍ.",
+      "en": "«that is».",
+      "tr": "«yani»."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَمْهِلْهُ",
+      "smart": "أَمْهِلْهُ",
+      "bare": "أمهله"
+     },
+     "lex": "amhala",
+     "pos": "verb",
+     "grammar": [
+      "asma-al-afal-wal-aswat-wal-murakkabat",
+      "badal",
+      "imperative-amr",
+      "maful-bihi",
+      "form-iv-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ أَنْتَ، وَالْهَاءُ مَفْعُولٌ بِهِ — تَفْسِيرُ رُوَيْدَ.",
+      "en": "«grant him respite» — what رُوَيْدَ means.",
+      "tr": "«ona mühlet ver» — رُوَيْدَ'nin manası."
+     },
+     "segments": [
+      {
+       "form": "أَمْهِلْ",
+       "lex": "amhala",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
     },
     {
      "surface": {
@@ -308,7 +359,44 @@
        "lex": "kaf-letter",
        "pos": "part"
       }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَيْ",
+      "smart": "أَيْ",
+      "bare": "أي"
+     },
+     "lex": "ay-tafsir",
+     "pos": "part",
+     "grammar": [
+      "asma-al-afal-wal-aswat-wal-murakkabat",
+      "hadhf-wa-taqdir"
      ],
+     "irab": {
+      "ar": "حَرْفُ تَفْسِيرٍ.",
+      "en": "«that is».",
+      "tr": "«yani»."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَعُدَ",
+      "smart": "بَعُدَ",
+      "bare": "بعد"
+     },
+     "lex": "baada",
+     "pos": "verb",
+     "grammar": [
+      "asma-al-afal-wal-aswat-wal-murakkabat",
+      "badal",
+      "fail"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ — تَفْسِيرُ هَيْهَاتَ.",
+      "en": "«it is far» — what هَيْهَاتَ means.",
+      "tr": "«uzak oldu» — هَيْهَاتَ'nin manası."
+     },
      "punctAfter": "."
     }
    ]
@@ -2146,8 +2234,8 @@
   {
    "id": "s11",
    "translation": {
-    "en": "except «twelve». (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "«on iki» müstesnâ. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "except «twelve». (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 36.)",
+    "tr": "«on iki» müstesnâ. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 36.)"
    },
    "tokens": [
     {

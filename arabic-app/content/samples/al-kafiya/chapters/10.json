@@ -162,36 +162,30 @@
   {
    "id": "s2",
    "translation": {
-    "en": "And its roots are twelve words: from one to ten, and a hundred and a thousand. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Asılları on iki kelimedir: birden ona kadar, yüz ve bin. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "Their roots are twelve words: one to ten, a hundred and a thousand. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 38.)",
+    "tr": "Asılları on iki kelimedir: birden ona kadar, yüz ve bin. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 38.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَأُصُولُهَا",
-      "smart": "وَأُصُولُهَا",
-      "bare": "وأصولها"
+      "full": "أُصُولُهَا",
+      "smart": "أُصُولُهَا",
+      "bare": "أصولها"
      },
      "lex": "asl",
      "pos": "noun",
      "grammar": [
       "asma-al-adad-fil-kafiya",
-      "atf-nasaq",
       "mubtada-khabar",
       "idafa-definiteness",
       "jam-taksir"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَأُصُولُ مُبْتَدَأٌ مَرْفُوعٌ، وَهَا مُضَافٌ إِلَيْهِ.",
-      "en": "«and its roots» — the mubtada.",
-      "tr": "«ve asılları» — mübtedâ."
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ، وَهَا مُضَافٌ إِلَيْهِ — جَمْعُ أَصْلٍ.",
+      "en": "«their roots» — the mubtada.",
+      "tr": "«asılları» — mübtedâ."
      },
      "segments": [
-      {
-       "form": "وَ",
-       "lex": "wa",
-       "pos": "conj"
-      },
       {
        "form": "أُصُولُ",
        "lex": "asl",
@@ -264,36 +258,18 @@
     },
     {
      "surface": {
-      "full": "مِنْ",
-      "smart": "مِنْ",
-      "bare": "من"
-     },
-     "lex": "min",
-     "pos": "prep",
-     "grammar": [
-      "asma-al-adad-fil-kafiya",
-      "huruf-jarr"
-     ],
-     "irab": {
-      "ar": "حَرْفُ جَرٍّ.",
-      "en": "«from».",
-      "tr": "«-den»."
-     }
-    },
-    {
-     "surface": {
-      "full": "وَاحِدٍ",
-      "smart": "وَاحِدٍ",
+      "full": "وَاحِدٌ",
+      "smart": "وَاحِدٌ",
       "bare": "واحد"
      },
      "lex": "wahid",
      "pos": "noun",
      "grammar": [
       "asma-al-adad-fil-kafiya",
-      "huruf-jarr"
+      "badal"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ.",
+      "ar": "لَفْظٌ مَحْكِيٌّ — بَدَلٌ مِنِ اثْنَتَا عَشْرَةَ.",
       "en": "«one».",
       "tr": "«bir»."
      }
@@ -337,8 +313,8 @@
     },
     {
      "surface": {
-      "full": "وَمِائَةٍ",
-      "smart": "وَمِائَةٍ",
+      "full": "وَمِائَةٌ",
+      "smart": "وَمِائَةٌ",
       "bare": "ومائة"
      },
      "lex": "mia",
@@ -348,7 +324,7 @@
       "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مِائَةٍ مَعْطُوفٌ.",
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مِائَةٌ مَعْطُوفٌ.",
       "en": "«and a hundred».",
       "tr": "«ve yüz»."
      },
@@ -359,7 +335,7 @@
        "pos": "conj"
       },
       {
-       "form": "مِائَةٍ",
+       "form": "مِائَةٌ",
        "lex": "mia",
        "pos": "noun"
       }
@@ -367,8 +343,8 @@
     },
     {
      "surface": {
-      "full": "وَأَلْفٍ",
-      "smart": "وَأَلْفٍ",
+      "full": "وَأَلْفٌ",
+      "smart": "وَأَلْفٌ",
       "bare": "وألف"
      },
      "lex": "alf",
@@ -378,7 +354,7 @@
       "atf-nasaq"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أَلْفٍ مَعْطُوفٌ.",
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — أَلْفٌ مَعْطُوفٌ.",
       "en": "«and a thousand».",
       "tr": "«ve bin»."
      },
@@ -389,7 +365,7 @@
        "pos": "conj"
       },
       {
-       "form": "أَلْفٍ",
+       "form": "أَلْفٌ",
        "lex": "alf",
        "pos": "noun"
       }
@@ -2857,8 +2833,8 @@
   {
    "id": "s7",
    "translation": {
-    "en": "And the tamyīz of three to ten is a plural in jarr, of eleven to ninety-nine a singular in naṣb, and of a hundred and a thousand a singular in jarr. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Üçten ona kadarın temyîzi cemi mecrûr, on birden doksan dokuza kadarınki müfred mansûb, yüz ile bininki müfred mecrûrdur. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And the tamyīz of three to ten is in the genitive, a plural in form or in meaning, except in three hundred to nine hundred, whose rule was «miʾāt» or «miʾīn». And that of eleven to ninety-nine is in naṣb, singular. And that of a hundred and a thousand, of the dual of the two and of its plural, is in the genitive, singular. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 38.)",
+    "tr": "Üçten ona kadarın temyîzi mecrûrdur; lafzen ya da manen cemi'dir. Üç yüzden dokuz yüze kadar olanlar hariç; onların kıyâsı «miât» ya da «miîn» idi. On birden doksan dokuza kadarınki mansûb ve müfreddir. Yüz ile binin, bu ikisinin tesniyesinin ve binin cem'inin temyîzi mecrûr ve müfreddir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 38.)"
    },
    "tokens": [
     {
@@ -2896,9 +2872,9 @@
     },
     {
      "surface": {
-      "full": "ثَلَاثَةٍ",
-      "smart": "ثَلَاثَةٍ",
-      "bare": "ثلاثة"
+      "full": "الثَّلَاثَةِ",
+      "smart": "الثَّلَاثَةِ",
+      "bare": "الثلاثة"
      },
      "lex": "thalatha",
      "pos": "noun",
@@ -2907,7 +2883,7 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
       "en": "«three».",
       "tr": "«üçün»."
      }
@@ -2932,9 +2908,9 @@
     },
     {
      "surface": {
-      "full": "عَشَرَةٍ",
-      "smart": "عَشَرَةٍ",
-      "bare": "عشرة"
+      "full": "الْعَشَرَةِ",
+      "smart": "الْعَشَرَةِ",
+      "bare": "العشرة"
      },
      "lex": "ashara",
      "pos": "noun",
@@ -2943,9 +2919,27 @@
       "huruf-jarr"
      ],
      "irab": {
-      "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ.",
+      "ar": "مَجْرُورٌ بِالْكَسْرَةِ.",
       "en": "«ten».",
-      "tr": "«onun»."
+      "tr": "«ona»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَخْفُوضٌ",
+      "smart": "مَخْفُوضٌ",
+      "bare": "مخفوض"
+     },
+     "lex": "makhfud",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ.",
+      "en": "«in the genitive» — the khabar.",
+      "tr": "«mecrûrdur» — haber."
      }
     },
     {
@@ -2959,34 +2953,279 @@
      "grammar": [
       "asma-al-adad-fil-kafiya",
       "mubtada-khabar",
-      "ism-maful"
+      "jam-taksir"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«a plural» — the khabar.",
-      "tr": "«cemi» — haber."
+      "ar": "خَبَرٌ ثَانٍ مَرْفُوعٌ — ثَلَاثَةُ رِجَالٍ.",
+      "en": "«plural» — ثَلَاثَةُ رِجَالٍ.",
+      "tr": "«cemi'dir» — ثَلَاثَةُ رِجَالٍ."
      }
     },
     {
      "surface": {
-      "full": "مَجْرُورٌ",
-      "smart": "مَجْرُورٌ",
-      "bare": "مجرور"
+      "full": "لَفْظًا",
+      "smart": "لَفْظًا",
+      "bare": "لفظا"
      },
-     "lex": "majrur",
+     "lex": "lafz",
      "pos": "noun",
      "grammar": [
       "asma-al-adad-fil-kafiya",
-      "naat-sifa",
-      "ism-maful",
-      "al-tamyiz-wa-ahkamuh"
+      "tamyiz"
      ],
      "irab": {
-      "ar": "صِفَةٌ مَرْفُوعَةٌ — ثَلَاثَةُ رِجَالٍ.",
-      "en": "«in jarr» — ثَلَاثَةُ رِجَالٍ.",
-      "tr": "«mecrûr» — selâsetü ricâlin."
+      "ar": "تَمْيِيزٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«in form».",
+      "tr": "«lafzen»."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "conj",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ.",
+      "en": "«or».",
+      "tr": "«ya da»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَعْنًى",
+      "smart": "مَعْنًى",
+      "bare": "معنى"
+     },
+     "lex": "mana",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "atf-nasaq",
+      "tamyiz"
+     ],
+     "irab": {
+      "ar": "مَعْطُوفٌ مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ — كَثَلَاثَةِ رَهْطٍ.",
+      "en": "«in meaning» — as in ثَلَاثَةُ رَهْطٍ.",
+      "tr": "«manen» — ثَلَاثَةُ رَهْطٍ gibi."
      },
      "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "إِلَّا",
+      "smart": "إِلَّا",
+      "bare": "إلا"
+     },
+     "lex": "illa",
+     "pos": "part",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "istithna"
+     ],
+     "irab": {
+      "ar": "حَرْفُ اسْتِثْنَاءٍ.",
+      "en": "«except».",
+      "tr": "«ancak … hariç»."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "istithna",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ.",
+      "en": "«in».",
+      "tr": "«-de»."
+     }
+    },
+    {
+     "surface": {
+      "full": "ثَلَاثِمِائَةٍ",
+      "smart": "ثَلَاثِمِائَةٍ",
+      "bare": "ثلاثمائة"
+     },
+     "lex": "thalathumia",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ — ثَلَاثِ مَجْرُورٌ بِالْكَسْرَةِ مُضَافٌ، وَمِائَةٍ مُضَافٌ إِلَيْهِ مُفْرَدٌ.",
+      "en": "«three hundred» — مِائَةٍ singular.",
+      "tr": "«üç yüzde» — مِائَةٍ müfred."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِلَى",
+      "smart": "إِلَى",
+      "bare": "إلى"
+     },
+     "lex": "ila",
+     "pos": "prep",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ.",
+      "en": "«to».",
+      "tr": "«-e kadar»."
+     }
+    },
+    {
+     "surface": {
+      "full": "تِسْعِمِائَةٍ",
+      "smart": "تِسْعِمِائَةٍ",
+      "bare": "تسعمائة"
+     },
+     "lex": "tisumia",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "«nine hundred».",
+      "tr": "«dokuz yüze»."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَكَانَ",
+      "smart": "وَكَانَ",
+      "bare": "وكان"
+     },
+     "lex": "kana",
+     "pos": "verb",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "kana-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ لِلِاسْتِئْنَافِ، وَكَانَ فِعْلٌ مَاضٍ نَاقِصٌ.",
+      "en": "«and was».",
+      "tr": "«idi»."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "كَانَ",
+       "lex": "kana",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "قِيَاسُهَا",
+      "smart": "قِيَاسُهَا",
+      "bare": "قياسها"
+     },
+     "lex": "qiyas",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "kana-wa-akhawatuha",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "اسْمُ كَانَ مَرْفُوعٌ، وَهَا مُضَافٌ إِلَيْهِ.",
+      "en": "«their rule».",
+      "tr": "«kıyâsı» — kânenin ismi."
+     },
+     "segments": [
+      {
+       "form": "قِيَاسُ",
+       "lex": "qiyas",
+       "pos": "noun"
+      },
+      {
+       "form": "هَا",
+       "lex": "pron-3fs",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مِئَاتٍ",
+      "smart": "مِئَاتٍ",
+      "bare": "مئات"
+     },
+     "lex": "mia",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "kana-wa-akhawatuha",
+      "jam-muannath-salim"
+     ],
+     "irab": {
+      "ar": "خَبَرُ كَانَ مَنْصُوبٌ بِالْكَسْرَةِ نِيَابَةً عَنِ الْفَتْحَةِ — جَمْعُ مُؤَنَّثٍ سَالِمٌ.",
+      "en": "«hundreds» — مِئَات, the sound feminine plural.",
+      "tr": "«yüzler» — مِئَات, cem-i müennes sâlim."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "conj",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ.",
+      "en": "«or».",
+      "tr": "«ya da»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِئِينَ",
+      "smart": "مِئِينَ",
+      "bare": "مئين"
+     },
+     "lex": "mia",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "atf-nasaq",
+      "jam-mudhakkar-salim"
+     ],
+     "irab": {
+      "ar": "مَعْطُوفٌ مَنْصُوبٌ بِالْيَاءِ — مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ.",
+      "en": "«hundreds» — مِئِينَ, on the masculine plural's pattern.",
+      "tr": "«yüzler» — مِئِينَ, sâlim cem'e mülhak."
+     },
+     "punctAfter": "."
     },
     {
      "surface": {
@@ -3126,6 +3365,24 @@
     },
     {
      "surface": {
+      "full": "مَنْصُوبٌ",
+      "smart": "مَنْصُوبٌ",
+      "bare": "منصوب"
+     },
+     "lex": "mansub",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ.",
+      "en": "«in nasb» — the khabar.",
+      "tr": "«mansûbdur» — haber."
+     }
+    },
+    {
+     "surface": {
       "full": "مُفْرَدٌ",
       "smart": "مُفْرَدٌ",
       "bare": "مفرد"
@@ -3137,30 +3394,11 @@
       "mubtada-khabar"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«a singular».",
-      "tr": "«müfred»."
-     }
-    },
-    {
-     "surface": {
-      "full": "مَنْصُوبٌ",
-      "smart": "مَنْصُوبٌ",
-      "bare": "منصوب"
+      "ar": "خَبَرٌ ثَانٍ مَرْفُوعٌ — أَحَدَ عَشَرَ رَجُلًا.",
+      "en": "«singular» — أَحَدَ عَشَرَ رَجُلًا.",
+      "tr": "«müfreddir» — أَحَدَ عَشَرَ رَجُلًا."
      },
-     "lex": "mansub",
-     "pos": "noun",
-     "grammar": [
-      "asma-al-adad-fil-kafiya",
-      "naat-sifa",
-      "al-tamyiz-wa-ahkamuh"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَرْفُوعَةٌ — أَحَدَ عَشَرَ رَجُلًا.",
-      "en": "«in naṣb» — أَحَدَ عَشَرَ رَجُلًا.",
-      "tr": "«mansûb» — ehade aşera racülen."
-     },
-     "punctAfter": "،"
+     "punctAfter": "."
     },
     {
      "surface": {
@@ -3244,6 +3482,97 @@
     },
     {
      "surface": {
+      "full": "وَتَثْنِيَتِهِمَا",
+      "smart": "وَتَثْنِيَتِهِمَا",
+      "bare": "وتثنيتهما"
+     },
+     "lex": "tathniya",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "atf-nasaq",
+      "idafa-definiteness",
+      "al-muthanna"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَتَثْنِيَتِ مَعْطُوفٌ مَجْرُورٌ، وَهُمَا مُضَافٌ إِلَيْهِ — مِائَتَانِ وَأَلْفَانِ.",
+      "en": "«and the dual of the two» — مِائَتَانِ, أَلْفَانِ.",
+      "tr": "«ve ikisinin tesniyesinin» — مِائَتَانِ, أَلْفَانِ."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَثْنِيَتِ",
+       "lex": "tathniya",
+       "pos": "noun"
+      },
+      {
+       "form": "هِمَا",
+       "lex": "pron-3d",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَجَمْعِهِ",
+      "smart": "وَجَمْعِهِ",
+      "bare": "وجمعه"
+     },
+     "lex": "jam",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "atf-nasaq",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَجَمْعِ مَعْطُوفٌ مَجْرُورٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ — جَمْعُ الْأَلْفِ: آلَافٌ.",
+      "en": "«and its plural» — of a thousand: آلَاف.",
+      "tr": "«ve onun cem'inin» — binin: آلَاف."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "جَمْعِ",
+       "lex": "jam",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَخْفُوضٌ",
+      "smart": "مَخْفُوضٌ",
+      "bare": "مخفوض"
+     },
+     "lex": "makhfud",
+     "pos": "noun",
+     "grammar": [
+      "asma-al-adad-fil-kafiya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ.",
+      "en": "«in the genitive» — the khabar.",
+      "tr": "«mecrûrdur» — haber."
+     }
+    },
+    {
+     "surface": {
       "full": "مُفْرَدٌ",
       "smart": "مُفْرَدٌ",
       "bare": "مفرد"
@@ -3255,28 +3584,9 @@
       "mubtada-khabar"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«a singular».",
-      "tr": "«müfred»."
-     }
-    },
-    {
-     "surface": {
-      "full": "مَجْرُورٌ",
-      "smart": "مَجْرُورٌ",
-      "bare": "مجرور"
-     },
-     "lex": "majrur",
-     "pos": "noun",
-     "grammar": [
-      "asma-al-adad-fil-kafiya",
-      "naat-sifa",
-      "al-tamyiz-wa-ahkamuh"
-     ],
-     "irab": {
-      "ar": "صِفَةٌ مَرْفُوعَةٌ — مِائَةُ رَجُلٍ.",
-      "en": "«in jarr» — مِائَةُ رَجُلٍ.",
-      "tr": "«mecrûr» — mietü racülin."
+      "ar": "خَبَرٌ ثَانٍ مَرْفُوعٌ — مِائَةُ رَجُلٍ.",
+      "en": "«singular» — مِائَةُ رَجُلٍ.",
+      "tr": "«müfreddir» — مِائَةُ رَجُلٍ."
      },
      "punctAfter": "."
     }

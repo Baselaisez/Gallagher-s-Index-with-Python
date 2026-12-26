@@ -851,8 +851,8 @@
   {
    "id": "s4",
    "translation": {
-    "en": "And it is sound and broken; and the sound is masculine and feminine. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Sâlim ve mükesserdir; sâlim de müzekker ve müennestir. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "And it is sound and broken; the sound is for a masculine and for a feminine. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 39.)",
+    "tr": "Cemi sahîh ve mükesserdir; sahîh olanı müzekker için ve müennes için olur. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 39.)"
    },
    "tokens": [
     {
@@ -936,30 +936,29 @@
        "pos": "noun"
       }
      ],
-     "punctAfter": "؛"
+     "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "وَالصَّحِيحُ",
-      "smart": "وَالصَّحِيحُ",
-      "bare": "والصحيح"
+      "full": "فَالصَّحِيحُ",
+      "smart": "فَالصَّحِيحُ",
+      "bare": "فالصحيح"
      },
      "lex": "sahih",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "atf-nasaq",
       "mubtada-khabar"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَالصَّحِيحُ مُبْتَدَأٌ.",
-      "en": "«and the sound».",
-      "tr": "«ve sâlim»."
+      "ar": "الْفَاءُ لِلتَّفْصِيلِ، وَالصَّحِيحُ مُبْتَدَأٌ مَرْفُوعٌ.",
+      "en": "«the sound one».",
+      "tr": "«sahîh olanı» — mübtedâ."
      },
      "segments": [
       {
-       "form": "وَ",
-       "lex": "wa",
+       "form": "فَ",
+       "lex": "fa",
        "pos": "conj"
       },
       {
@@ -971,40 +970,52 @@
     },
     {
      "surface": {
-      "full": "مُذَكَّرٌ",
-      "smart": "مُذَكَّرٌ",
-      "bare": "مذكر"
+      "full": "لِمُذَكَّرٍ",
+      "smart": "لِمُذَكَّرٍ",
+      "bare": "لمذكر"
      },
      "lex": "mudhakkar",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "mubtada-khabar",
-      "jam-mudhakkar-salim"
+      "huruf-jarr",
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "خَبَرٌ مَرْفُوعٌ.",
-      "en": "«masculine».",
-      "tr": "«müzekker»."
-     }
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَمُذَكَّرٍ مَجْرُورٌ، وَالْجَارُّ وَالْمَجْرُورُ خَبَرٌ.",
+      "en": "«for a masculine» — the khabar.",
+      "tr": "«müzekker içindir» — haber."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "مُذَكَّرٍ",
+       "lex": "mudhakkar",
+       "pos": "noun"
+      }
+     ]
     },
     {
      "surface": {
-      "full": "وَمُؤَنَّثٌ",
-      "smart": "وَمُؤَنَّثٌ",
-      "bare": "ومؤنث"
+      "full": "وَلِمُؤَنَّثٍ",
+      "smart": "وَلِمُؤَنَّثٍ",
+      "bare": "ولمؤنث"
      },
      "lex": "muannath",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
       "atf-nasaq",
-      "jam-muannath-salim"
+      "huruf-jarr"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَمُؤَنَّثٌ مَعْطُوفٌ.",
-      "en": "«and feminine».",
-      "tr": "«ve müennes»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَاللَّامُ حَرْفُ جَرٍّ، وَمُؤَنَّثٍ مَجْرُورٌ — مَعْطُوفٌ.",
+      "en": "«and for a feminine».",
+      "tr": "«ve müennes için»."
      },
      "segments": [
       {
@@ -1013,7 +1024,12 @@
        "pos": "conj"
       },
       {
-       "form": "مُؤَنَّثٌ",
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "مُؤَنَّثٍ",
        "lex": "muannath",
        "pos": "noun"
       }
@@ -1631,96 +1647,127 @@
   {
    "id": "s6",
    "translation": {
-    "en": "And the yāʾ of the manqūṣ is dropped before it, as in قَاضُونَ; and the alif of the maqṣūr, the fatḥa before it staying, as in مُصْطَفَوْنَ. (Restored: the notebook carries this ruling only in Turkish; this is the received matn of the Kafiya.)",
-    "tr": "Ondan önce mankûsun yâsı düşer, قَاضُونَ gibi; maksûrun elifi de düşer ve mâkablinin fethası kalır, مُصْطَفَوْنَ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; bu, Kâfiye'nin alınan metnidir.)"
+    "en": "So if its last letter is a yāʾ with a kasra before it, it is dropped, like قَاضُونَ; and if its last is a maqṣūr, the alif is dropped and what is before it stays with its fatḥa, like مُصْطَفَوْنَ and مُصْطَفَيْنَ. (Restored: the notebook carries this ruling only in Turkish; the wording is the Kafiya's own, Cairo 1431/2010, p. 39.)",
+    "tr": "Sonu, öncesi kesreli bir yâ ise düşürülür, قَاضُونَ gibi; sonu maksûr ise elif düşürülür ve ondan önceki meftûh kalır, مُصْطَفَوْنَ ve مُصْطَفَيْنَ gibi. (Geri yazım: defter bu hükmü yalnız Türkçe taşır; metin Kâfiye'nin kendi lafzıdır, Kahire 1431/2010, s. 39.)"
    },
    "tokens": [
     {
      "surface": {
-      "full": "وَتُحْذَفُ",
-      "smart": "وَتُحْذَفُ",
-      "bare": "وتحذف"
+      "full": "فَإِنْ",
+      "smart": "فَإِنْ",
+      "bare": "فإن"
      },
-     "lex": "hadhafa",
-     "pos": "verb",
+     "lex": "in-shartiyya",
+     "pos": "part",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "atf-nasaq",
-      "naib-al-fail"
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَتُحْذَفُ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ.",
-      "en": "«and is dropped».",
-      "tr": "«ve düşer»."
+      "ar": "الْفَاءُ لِلتَّفْرِيعِ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ.",
+      "en": "«so if».",
+      "tr": "«eğer»."
      },
      "segments": [
       {
-       "form": "وَ",
-       "lex": "wa",
+       "form": "فَ",
+       "lex": "fa",
        "pos": "conj"
       },
       {
-       "form": "تُحْذَفُ",
-       "lex": "hadhafa",
-       "pos": "verb"
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
       }
      ]
     },
     {
      "surface": {
-      "full": "يَاءُ",
-      "smart": "يَاءُ",
+      "full": "كَانَ",
+      "smart": "كَانَ",
+      "bare": "كان"
+     },
+     "lex": "kana",
+     "pos": "verb",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "kana-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
+      "en": "«is».",
+      "tr": "«ise» — şart fiili."
+     }
+    },
+    {
+     "surface": {
+      "full": "آخِرُهُ",
+      "smart": "آخِرُهُ",
+      "bare": "آخره"
+     },
+     "lex": "akhir",
+     "pos": "noun",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "kana-wa-akhawatuha",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "اسْمُ كَانَ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
+      "en": "«its last letter».",
+      "tr": "«sonu» — kânenin ismi."
+     },
+     "segments": [
+      {
+       "form": "آخِرُ",
+       "lex": "akhir",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَاءً",
+      "smart": "يَاءً",
       "bare": "ياء"
      },
      "lex": "ya-letter",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "naib-al-fail",
-      "idafa-definiteness"
+      "kana-wa-akhawatuha"
      ],
      "irab": {
-      "ar": "نَائِبُ الْفَاعِلِ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
-      "en": "«the yāʾ of».",
-      "tr": "«yâsı»."
+      "ar": "خَبَرُ كَانَ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«a yāʾ».",
+      "tr": "«yâ» — haber."
      }
     },
     {
      "surface": {
-      "full": "الْمَنْقُوصِ",
-      "smart": "الْمَنْقُوصِ",
-      "bare": "المنقوص"
-     },
-     "lex": "manqus",
-     "pos": "noun",
-     "grammar": [
-      "al-jam-al-salim-fil-kafiya",
-      "idafa-definiteness",
-      "ism-maqsur-manqus"
-     ],
-     "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the manqūṣ».",
-      "tr": "«mankûsun»."
-     }
-    },
-    {
-     "surface": {
-      "full": "قَبْلَهُ",
-      "smart": "قَبْلَهُ",
-      "bare": "قبله"
+      "full": "قَبْلَهَا",
+      "smart": "قَبْلَهَا",
+      "bare": "قبلها"
      },
      "lex": "qabla",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
       "maful-fih",
-      "idafa-definiteness"
+      "mubtada-khabar"
      ],
      "irab": {
-      "ar": "ظَرْفٌ مَنْصُوبٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ — قَبْلَ الْوَاوِ.",
-      "en": "«before it» — before the wāw.",
-      "tr": "«ondan önce» — vâvdan önce."
+      "ar": "ظَرْفٌ مَنْصُوبٌ، وَهَا مُضَافٌ إِلَيْهِ — خَبَرٌ مُقَدَّمٌ.",
+      "en": "«before it».",
+      "tr": "«ondan önce» — mukaddem haber."
      },
      "segments": [
       {
@@ -1729,20 +1776,58 @@
        "pos": "noun"
       },
       {
-       "form": "هُ",
-       "lex": "pron-3ms",
+       "form": "هَا",
+       "lex": "pron-3fs",
        "pos": "pron"
       }
+     ]
+    },
+    {
+     "surface": {
+      "full": "كَسْرَةٌ",
+      "smart": "كَسْرَةٌ",
+      "bare": "كسرة"
+     },
+     "lex": "kasra",
+     "pos": "noun",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "mubtada-khabar"
      ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ، وَالْجُمْلَةُ صِفَةٌ لِيَاءٍ.",
+      "en": "«a kasra».",
+      "tr": "«kesre bulunan» — muahhar mübtedâ."
+     }
+    },
+    {
+     "surface": {
+      "full": "حُذِفَتْ",
+      "smart": "حُذِفَتْ",
+      "bare": "حذفت"
+     },
+     "lex": "hadhafa",
+     "pos": "verb",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ، وَالتَّاءُ لِلتَّأْنِيثِ، وَنَائِبُ الْفَاعِلِ مُسْتَتِرٌ: الْيَاءُ.",
+      "en": "«it is dropped» — the yāʾ.",
+      "tr": "«düşürülür» — yâ."
+     },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
@@ -1751,11 +1836,10 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -1780,22 +1864,22 @@
     },
     {
      "surface": {
-      "full": "وَأَلِفُ",
-      "smart": "وَأَلِفُ",
-      "bare": "وألف"
+      "full": "وَإِنْ",
+      "smart": "وَإِنْ",
+      "bare": "وإن"
      },
-     "lex": "alif-letter",
-     "pos": "noun",
+     "lex": "in-shartiyya",
+     "pos": "part",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
       "atf-nasaq",
-      "naib-al-fail",
-      "idafa-definiteness"
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَلِفُ مَعْطُوفٌ عَلَى يَاءُ مَرْفُوعٌ، وَهُوَ مُضَافٌ.",
-      "en": "«and the alif of».",
-      "tr": "«ve elifi»."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ.",
+      "en": "«and if».",
+      "tr": "«ve eğer»."
      },
      "segments": [
       {
@@ -1804,79 +1888,168 @@
        "pos": "conj"
       },
       {
-       "form": "أَلِفُ",
-       "lex": "alif-letter",
-       "pos": "noun"
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
       }
      ]
     },
     {
      "surface": {
-      "full": "الْمَقْصُورِ",
-      "smart": "الْمَقْصُورِ",
-      "bare": "المقصور"
+      "full": "كَانَ",
+      "smart": "كَانَ",
+      "bare": "كان"
+     },
+     "lex": "kana",
+     "pos": "verb",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "kana-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
+      "en": "«is».",
+      "tr": "«ise» — şart fiili."
+     }
+    },
+    {
+     "surface": {
+      "full": "آخِرُهُ",
+      "smart": "آخِرُهُ",
+      "bare": "آخره"
+     },
+     "lex": "akhir",
+     "pos": "noun",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "kana-wa-akhawatuha",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "اسْمُ كَانَ مَرْفُوعٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ.",
+      "en": "«its last letter».",
+      "tr": "«sonu» — kânenin ismi."
+     },
+     "segments": [
+      {
+       "form": "آخِرُ",
+       "lex": "akhir",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَقْصُورًا",
+      "smart": "مَقْصُورًا",
+      "bare": "مقصورا"
      },
      "lex": "maqsur",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "idafa-definiteness",
+      "kana-wa-akhawatuha",
       "ism-maqsur-manqus"
      ],
      "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the maqṣūr».",
-      "tr": "«maksûrun»."
+      "ar": "خَبَرُ كَانَ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«a maqṣūr» — an alif.",
+      "tr": "«maksûr» — elif; haber."
      }
     },
     {
      "surface": {
-      "full": "بِبَقَاءِ",
-      "smart": "بِبَقَاءِ",
-      "bare": "ببقاء"
+      "full": "حُذِفَتِ",
+      "smart": "حُذِفَتِ",
+      "bare": "حذفت"
      },
-     "lex": "baqa",
+     "lex": "hadhafa",
+     "pos": "verb",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza",
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ، وَالتَّاءُ لِلتَّأْنِيثِ كُسِرَتْ لِالْتِقَاءِ السَّاكِنَيْنِ.",
+      "en": "«is dropped».",
+      "tr": "«düşürülür»."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْأَلِفُ",
+      "smart": "الْأَلِفُ",
+      "bare": "الألف"
+     },
+     "lex": "alif-letter",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "huruf-jarr",
-      "idafa-definiteness",
-      "hal"
+      "naib-al-fail"
      ],
      "irab": {
-      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَبَقَاءِ مَجْرُورٌ، وَهُوَ مُضَافٌ — فِي مَوْضِعِ الْحَالِ.",
-      "en": "«with the staying of».",
-      "tr": "«kalmasıyla»."
+      "ar": "نَائِبُ الْفَاعِلِ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "«the alif».",
+      "tr": "«elif»."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَبَقِيَ",
+      "smart": "وَبَقِيَ",
+      "bare": "وبقي"
+     },
+     "lex": "baqiya",
+     "pos": "verb",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "atf-nasaq",
+      "fail"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَبَقِيَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ.",
+      "en": "«and stays».",
+      "tr": "«ve kalır»."
      },
      "segments": [
       {
-       "form": "بِ",
-       "lex": "bi",
-       "pos": "prep"
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
       },
       {
-       "form": "بَقَاءِ",
-       "lex": "baqa",
-       "pos": "noun"
+       "form": "بَقِيَ",
+       "lex": "baqiya",
+       "pos": "verb"
       }
      ]
     },
     {
      "surface": {
-      "full": "الْفَتْحَةِ",
-      "smart": "الْفَتْحَةِ",
-      "bare": "الفتحة"
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
      },
-     "lex": "fatha",
-     "pos": "noun",
+     "lex": "ma-mawsula",
+     "pos": "pron",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
-      "idafa-definiteness"
+      "ism-mawsul",
+      "fail"
      ],
      "irab": {
-      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ.",
-      "en": "«the fatḥa».",
-      "tr": "«fethanın»."
+      "ar": "اسْمٌ مَوْصُولٌ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.",
+      "en": "«what».",
+      "tr": "«olan»."
      }
     },
     {
@@ -1890,12 +2063,12 @@
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
       "maful-fih",
-      "idafa-definiteness"
+      "ism-mawsul"
      ],
      "irab": {
-      "ar": "ظَرْفٌ، وَهَا مُضَافٌ إِلَيْهِ.",
-      "en": "«before it».",
-      "tr": "«ondan önceki»."
+      "ar": "ظَرْفٌ مَنْصُوبٌ، وَهَا مُضَافٌ إِلَيْهِ — صِلَةُ مَا.",
+      "en": "«is before it».",
+      "tr": "«ondan önce» — sıla."
      },
      "segments": [
       {
@@ -1908,16 +2081,34 @@
        "lex": "pron-3fs",
        "pos": "pron"
       }
+     ]
+    },
+    {
+     "surface": {
+      "full": "مَفْتُوحًا",
+      "smart": "مَفْتُوحًا",
+      "bare": "مفتوحا"
+     },
+     "lex": "maftuh",
+     "pos": "noun",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "hal"
      ],
+     "irab": {
+      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "«with its fatḥa».",
+      "tr": "«meftûh olarak» — hâl."
+     },
      "punctAfter": "،"
     },
     {
      "surface": {
-      "full": "نَحْوُ",
-      "smart": "نَحْوُ",
-      "bare": "نحو"
+      "full": "مِثْلُ",
+      "smart": "مِثْلُ",
+      "bare": "مثل"
      },
-     "lex": "nahw",
+     "lex": "mithl",
      "pos": "noun",
      "grammar": [
       "al-jam-al-salim-fil-kafiya",
@@ -1926,11 +2117,10 @@
       "idafa-definiteness"
      ],
      "irab": {
-      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ نَحْوُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
-      "en": "«for instance» — the khabar of a dropped mubtada, annexed to what it cites.",
-      "tr": "«meselâ» — hazfedilmiş bir mübtedânın haberi; zikrettiğine muzâf."
-     },
-     "punctAfter": ":"
+      "ar": "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ: وَذَلِكَ مِثْلُ — مُضَافٌ، وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.",
+      "en": "«like».",
+      "tr": "«gibi»."
+     }
     },
     {
      "surface": {
@@ -1950,7 +2140,38 @@
       "ar": "لَفْظٌ مَحْكِيٌّ — فِي مَحَلِّ جَرٍّ — حُذِفَتِ الْأَلِفُ لِالْتِقَاءِ السَّاكِنَيْنِ وَبَقِيَتِ الْفَتْحَةُ دَلِيلًا عَلَيْهَا.",
       "en": "«chosen ones» — the alif fell between two sakins, its fatḥa left as its trace.",
       "tr": "«seçilmişler» — elif iki sâkin arasında düştü, fethası izi olarak kaldı."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَمُصْطَفَيْنَ",
+      "smart": "وَمُصْطَفَيْنَ",
+      "bare": "ومصطفين"
      },
+     "lex": "mustafa",
+     "pos": "noun",
+     "grammar": [
+      "al-jam-al-salim-fil-kafiya",
+      "atf-nasaq",
+      "jam-mudhakkar-salim"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَفْظٌ مَحْكِيٌّ مَعْطُوفٌ — مُصْطَفَيْنَ فِي النَّصْبِ وَالْجَرِّ.",
+      "en": "«and muṣṭafayna» — in nasb and jarr.",
+      "tr": "«ve mustafeyne» — nasb ve cerde."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مُصْطَفَيْنَ",
+       "lex": "mustafa",
+       "pos": "noun"
+      }
+     ],
      "punctAfter": "."
     }
    ]
