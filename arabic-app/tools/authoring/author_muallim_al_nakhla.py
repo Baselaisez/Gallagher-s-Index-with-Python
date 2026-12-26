@@ -1,13 +1,13 @@
-"""Author content/samples/muallim-al-nakhla — a riddle: the tree whose leaves do not fall (v494-MUA).
+"""Author content/samples/hadith-muallim-al-nakhla — a riddle: the tree whose leaves do not fall (v494-MUA).
 
-RECEIVED TEXT, VERBATIM: al-Bukhārī, al-Ṣaḥīḥ (Shamela 1681), no. 131, 1:38: research/sources/muallim-al-nakhla-src.txt.
+RECEIVED TEXT, VERBATIM: al-Bukhārī, al-Ṣaḥīḥ (Shamela 1681), no. 131, 1:38: research/sources/hadith-muallim-al-nakhla-src.txt.
 Run: python3 tools/authoring/author_muallim_al_nakhla.py
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from muallim494_common import *
 
-SLUG = "muallim-al-nakhla"
+SLUG = "hadith-muallim-al-nakhla"
 IU = ("عَبْدِ اللَّهِ بْنِ عُمَرَ", "ʿAbd Allāh ibn ʿUmar", "Abdullah b. Ömer"); UMAR = ("عُمَرَ", "ʿUmar, his father", "babası Ömer"); TREE = ("الشَّجَرَةِ", "the tree", "ağaç"); PEOPLE = ("النَّاسِ", "the people", "insanlar")
 TITLES = [{"ar": "شَجَرَةٌ لَا يَسْقُطُ وَرَقُهَا", "en": "The Tree Whose Leaves Do Not Fall", "tr": "Yaprağı Düşmeyen Ağaç"}]
 HIYA = lambda pre=(), p=None, extra=("", "", ""): HUWA2("وَهِيَ" if pre else "هِيَ", pre, p, extra)

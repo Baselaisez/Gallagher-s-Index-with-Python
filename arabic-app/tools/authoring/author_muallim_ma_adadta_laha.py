@@ -1,13 +1,13 @@
-"""Author content/samples/muallim-ma-adadta-laha — «What have you prepared for it?» (v494-MUA).
+"""Author content/samples/hadith-muallim-ma-adadta-laha — «What have you prepared for it?» (v494-MUA).
 
-RECEIVED TEXT, VERBATIM: al-Bukhārī, al-Ṣaḥīḥ (Shamela 1681), no. 6171, 8:40: research/sources/muallim-ma-adadta-laha-src.txt.
+RECEIVED TEXT, VERBATIM: al-Bukhārī, al-Ṣaḥīḥ (Shamela 1681), no. 6171, 8:40: research/sources/hadith-muallim-ma-adadta-laha-src.txt.
 Run: python3 tools/authoring/author_muallim_ma_adadta_laha.py
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from muallim494_common import *
 
-SLUG = "muallim-ma-adadta-laha"
+SLUG = "hadith-muallim-ma-adadta-laha"
 MAN = ("الرَّجُلِ", "the man", "adam"); HOUR = ("السَّاعَةِ", "the Hour", "Kıyamet saati")
 TITLES = [{"ar": "مَتَى السَّاعَةُ؟", "en": "When Is the Hour?", "tr": "Kıyamet Ne Zaman?"}]
 def ATF_J(full, lex, p=None): return NOUN(full, lex, "atf", "jarr", of=("صَلَاةٍ", "prayer", "salâtin"), p=p)

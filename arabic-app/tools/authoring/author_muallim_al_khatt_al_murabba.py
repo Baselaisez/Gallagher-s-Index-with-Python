@@ -1,13 +1,13 @@
-"""Author content/samples/muallim-al-khatt-al-murabba — a square, a line and small lines: a lesson drawn (v494-MUA).
+"""Author content/samples/hadith-muallim-al-khatt-al-murabba — a square, a line and small lines: a lesson drawn (v494-MUA).
 
-RECEIVED TEXT, VERBATIM: al-Bukhārī, al-Ṣaḥīḥ (Shamela 1681), no. 6417, 8:89: research/sources/muallim-al-khatt-al-murabba-src.txt.
+RECEIVED TEXT, VERBATIM: al-Bukhārī, al-Ṣaḥīḥ (Shamela 1681), no. 6417, 8:89: research/sources/hadith-muallim-al-khatt-al-murabba-src.txt.
 Run: python3 tools/authoring/author_muallim_al_khatt_al_murabba.py
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from muallim494_common import *
 
-SLUG = "muallim-al-khatt-al-murabba"
+SLUG = "hadith-muallim-al-khatt-al-murabba"
 IM = ("عَبْدِ اللَّهِ بْنِ مَسْعُودٍ", "ʿAbd Allāh ibn Masʿūd", "Abdullah b. Mes'ûd"); SQ = ("الْخَطِّ الْمُرَبَّعِ", "the square", "kare"); MANK = ("الْإِنْسَانِ", "the human being", "insan"); MID = ("الْخَطِّ الْأَوْسَطِ", "the middle line", "ortadaki çizgi")
 TERM = ("الْأَجَلِ", "the appointed term", "ecel")
 TITLES = [{"ar": "خَطٌّ مُرَبَّعٌ", "en": "A Square and a Line", "tr": "Bir Kare ve Bir Çizgi"}]

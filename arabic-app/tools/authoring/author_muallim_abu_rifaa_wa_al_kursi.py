@@ -1,13 +1,13 @@
-"""Author content/samples/muallim-abu-rifaa-wa-al-kursi — he left his sermon to teach one stranger (v494-MUA).
+"""Author content/samples/hadith-muallim-abu-rifaa-wa-al-kursi — he left his sermon to teach one stranger (v494-MUA).
 
-RECEIVED TEXT, VERBATIM: Muslim, al-Ṣaḥīḥ (Shamela 1727), no. 876, 2:597: research/sources/muallim-abu-rifaa-wa-al-kursi-src.txt.
+RECEIVED TEXT, VERBATIM: Muslim, al-Ṣaḥīḥ (Shamela 1727), no. 876, 2:597: research/sources/hadith-muallim-abu-rifaa-wa-al-kursi-src.txt.
 Run: python3 tools/authoring/author_muallim_abu_rifaa_wa_al_kursi.py
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from muallim494_common import *
 
-SLUG = "muallim-abu-rifaa-wa-al-kursi"
+SLUG = "hadith-muallim-abu-rifaa-wa-al-kursi"
 AR = ("أَبِي رِفَاعَةَ", "Abū Rifāʿa", "Ebû Rifâa"); STR = ("الرَّجُلِ الْغَرِيبِ", "the stranger", "yabancı adam"); CHAIR = ("الْكُرْسِيِّ", "the chair", "kürsü")
 TITLES = [{"ar": "رَجُلٌ غَرِيبٌ وَكُرْسِيٌّ", "en": "A Stranger and a Chair", "tr": "Bir Yabancı ve Bir Kürsü"}]
 S1 = [

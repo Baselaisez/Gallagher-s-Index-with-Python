@@ -1,4 +1,4 @@
-"""Author the four easy retellings of the series «Öğreten Peygamber ﷺ» — content/samples/muallim-sahl-* (v494-MUA).
+"""Author the four easy retellings of the series «Öğreten Peygamber ﷺ» — content/samples/hadith-muallim-sahl-* (v494-MUA).
 
 The narrator's sentences are OURS, in simple words; the words of the Prophet ﷺ are the RECEIVED ones, taken token by token out of the received package
 (FROM), so not a letter of them can drift. No scene, feeling or speech is added. Every retelling ends with the way to its report (Seri492.ASL).
@@ -37,7 +37,7 @@ def KADHA_J(atf=False):
     if atf: return tok("وَكَذَا", "kadha", "pron", ["al-kinayat-wal-zuruf-al-mabniyya", "atf-nasaq"], "الْوَاوُ عَاطِفَةٌ، وَكَذَا كِنَايَةٌ مَبْنِيَّةٌ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ مَعْطُوفَةٌ عَلَى الْأُولَى.", "The waw conjoins; «and such a thing» is joined to the first, in the seat of jarr.", "Vâv atıf; «ve bu şey» öncekine ma'tûf, mahallen mecrûr.", punct=".", segments=[seg("وَ", "wa", "conj"), seg("كَذَا", "kadha", "pron")])
     return tok("كَذَا", "kadha", "pron", ["al-kinayat-wal-zuruf-al-mabniyya", "huruf-jarr"], "كِنَايَةٌ مَبْنِيَّةٌ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ بِـ«مِنْ».", "«such a thing», a word that stands for something not named, built, in the seat of jarr after مِنْ.", "«Şu şey» — adı söylenmeyen bir şeyin kinâyesi, mebnî, «min» ile mahallen mecrûr.")
 
-E["muallim-sahl-abu-umayr"] = dict(snd=("إِسْنَادُ الْخَبَرِ صَحِيحٌ، وَأَصْلُهُ فِي الصَّحِيحَيْنِ (الْبُخَارِيُّ ٦٢٠٣، مُسْلِمٌ ٢١٥٠)", "the report's chain is sound, and its core is in al-Bukhārī (6203) and Muslim (2150)", "haberin isnadı sahihtir; aslı Buhârî'de (6203) ve Müslim'de (2150) vardır"), ser=("فِي بَابِ التَّعْلِيمِ بِالْمُمَازَحَةِ وَالْمُدَاعَبَةِ", "under teaching by light and playful words", "şakalaşarak ve gönül alarak öğretme başlığı altındadır"),
+E["hadith-muallim-sahl-abu-umayr"] = dict(snd=("إِسْنَادُ الْخَبَرِ صَحِيحٌ، وَأَصْلُهُ فِي الصَّحِيحَيْنِ (الْبُخَارِيُّ ٦٢٠٣، مُسْلِمٌ ٢١٥٠)", "the report's chain is sound, and its core is in al-Bukhārī (6203) and Muslim (2150)", "haberin isnadı sahihtir; aslı Buhârî'de (6203) ve Müslim'de (2150) vardır"), ser=("فِي بَابِ التَّعْلِيمِ بِالْمُمَازَحَةِ وَالْمُدَاعَبَةِ", "under teaching by light and playful words", "şakalaşarak ve gönül alarak öğretme başlığı altındadır"),
  here={"kunya": ("a by-name that opens with «abū» or «umm»", "künye: «ebû» yahut «ümm» ile başlayan ad"), "sabi-boy": ("a little boy", "küçük çocuk"), "tair": ("a bird", "kuş")},
  book=U._k.BOOK["abudawud"], where=("رَقْمِ ٤٩٦٩، ج ٧ ص ٣٢٥", "no. 4969, 7:325", "no. 4969, 7:325"),
  title={"ar": "طَائِرُ أَبِي عُمَيْرٍ", "en": "Abū ʿUmayr's Bird", "tr": "Ebû Umeyr'in Kuşu"},
@@ -57,12 +57,12 @@ E["muallim-sahl-abu-umayr"] = dict(snd=("إِسْنَادُ الْخَبَرِ �
  ("Then the bird died.", "Sonra kuş öldü.", [U.THUMMA(), V("مَاتَ", "mata-die"), F("الطَّائِرُ.", "tair")]),
  ("The Prophet (peace and blessings be upon him) came in and saw that the boy was sad.", "Peygamber (sallallâhu aleyhi ve sellem) içeri girdi ve çocuğu üzgün gördü.",
   [V("دَخَلَ", "dakhala"), N("fail"), V("رَأَى", "raa", NABI, pre="wa"), O("الصَّبِيَّ", "sabi-boy"), n_("حَزِينًا.", "hazin", "hal")]),
- ("He asked: «What is the matter with him?»", "«Nesi var?» diye sordu.", [Q(NABI, pre="fa"), FROM("muallim-abu-umayr", "مَا", 2, {1: "؟"})]),
+ ("He asked: «What is the matter with him?»", "«Nesi var?» diye sordu.", [Q(NABI, pre="fa"), FROM("hadith-muallim-abu-umayr", "مَا", 2, {1: "؟"})]),
  ("They said: «His bird has died.»", "«Kuşu öldü» dediler.", [U.QALU(("أَهْلِ الْبَيْتِ", "the people of the house", "ev halkı")), V("مَاتَ", "mata-die", cl=MAQUL), F("طَائِرُهُ.", "tair", enc="هُ", ref=BOY)]),
- ("So he said: «O Abū ʿUmayr, what did the nughayr do?»", "Bunun üzerine ona: «Ey Ebû Umeyr, nugayr ne yaptı?» dedi.", [Q(NABI, pre="fa"), FROM("muallim-abu-umayr", "يَا", 6, {5: "؟"})]),
+ ("So he said: «O Abū ʿUmayr, what did the nughayr do?»", "Bunun üzerine ona: «Ey Ebû Umeyr, nugayr ne yaptı?» dedi.", [Q(NABI, pre="fa"), FROM("hadith-muallim-abu-umayr", "يَا", 6, {5: "؟"})]),
  ])
 
-E["muallim-sahl-abu-rifaa"] = dict(snd=("رَوَاهُ مُسْلِمٌ فِي صَحِيحِهِ", "the report is in Muslim's Ṣaḥīḥ", "haber Müslim'in Sahîh'indedir"), ser=("فِي اهْتِمَامِهِ ﷺ بِتَعْلِيمِ مَنْ يَسْأَلُ عَنْ دِينِهِ", "under his care to teach whoever asks about his religion", "dinini sorana öğretmeye verdiği önem başlığı altındadır"),
+E["hadith-muallim-sahl-abu-rifaa"] = dict(snd=("رَوَاهُ مُسْلِمٌ فِي صَحِيحِهِ", "the report is in Muslim's Ṣaḥīḥ", "haber Müslim'in Sahîh'indedir"), ser=("فِي اهْتِمَامِهِ ﷺ بِتَعْلِيمِ مَنْ يَسْأَلُ عَنْ دِينِهِ", "under his care to teach whoever asks about his religion", "dinini sorana öğretmeye verdiği önem başlığı altındadır"),
  here={"rijl": ("a leg, a foot; pl. أَرْجُل", "ayak, bacak; ç. أَرْجُل")},
  book=U._k.BOOK["muslim"], where=("رَقْمِ ٨٧٦، ج ٢ ص ٥٩٧", "no. 876, 2:597", "no. 876, 2:597"),
  title={"ar": "أَبُو رِفَاعَةَ وَالْكُرْسِيُّ", "en": "Abū Rifāʿa and the Chair", "tr": "Ebû Rifâa ve Kürsü"},
@@ -81,11 +81,11 @@ E["muallim-sahl-abu-rifaa"] = dict(snd=("رَوَاهُ مُسْلِمٌ فِي 
  ("The people brought a chair.", "İnsanlar bir kürsü getirdi.", [V("جَاءَ", "jaa", pre="wa"), F("النَّاسُ", "nas"), JF("bi", "كُرْسِيٍّ.", "kursi", H("جَاءَ", "came"))]),
  ("I thought its legs were iron.", "Ayaklarını demir sandım.", [V("ظَنَنْتُ", "zanna", "-", k="mtu", g=["mafulayn"]), O("أَرْجُلَهُ", "rijl", enc="هُ", ref=CHAIR, g=["jam-taksir"], note=(" — وَهُوَ الْمَفْعُولُ الْأَوَّلُ", "; this is the first object", "; birinci mef'ûldür")), n_("حَدِيدًا.", "hadid", "maful2")]),
  ("The Prophet (peace and blessings be upon him) sat on the chair", "Peygamber (sallallâhu aleyhi ve sellem) kürsüye oturdu", [V("جَلَسَ", "jalasa", pre="fa"), N("fail"), J("عَلَى", "الْكُرْسِيِّ", "kursi", H("جَلَسَ", "sat"))]),
- ("and taught me of what God had taught him.", "ve Allah'ın ona öğrettiklerinden bana öğretti.", [V("عَلَّمَنِي", "allama", NABI, pre="wa", enc="نِي", encref=AR, note=WIQAYA), FROM("muallim-abu-rifaa-wa-al-kursi", "مِمَّا", 3, {2: "."}, sub=(("«يُعَلِّمُ»", "«عَلَّمَ»"), ("«teach»", "«taught»"), ("«yuallimü»ye", "«alleme»ye")))]),
+ ("and taught me of what God had taught him.", "ve Allah'ın ona öğrettiklerinden bana öğretti.", [V("عَلَّمَنِي", "allama", NABI, pre="wa", enc="نِي", encref=AR, note=WIQAYA), FROM("hadith-muallim-abu-rifaa-wa-al-kursi", "مِمَّا", 3, {2: "."}, sub=(("«يُعَلِّمُ»", "«عَلَّمَ»"), ("«teach»", "«taught»"), ("«yuallimü»ye", "«alleme»ye")))]),
  ("Then he went back to his sermon and completed it.", "Sonra hutbesine döndü ve onu tamamladı.", [U.THUMMA(), V("رَجَعَ", "rajaa", NABI), J("إِلَى", "خُطْبَتِهِ", "khutba", H("رَجَعَ", "went back"), enc="هِ", ref=NABI), V("أَتَمَّهَا.", "atamma", NABI, k="m", pre="wa", enc="هَا", encref=SERMON)]),
  ])
 
-E["muallim-sahl-al-nakhla"] = dict(snd=("مُتَّفَقٌ عَلَيْهِ (الْبُخَارِيُّ ١٣١، مُسْلِمٌ ٢٨١١)", "agreed upon (al-Bukhārī 131, Muslim 2811)", "müttefekun aleyh (Buhârî 131, Müslim 2811)"), ser=("فِي بَابِ التَّعْلِيمِ بِالسُّؤَالِ وَالِامْتِحَانِ", "under teaching by asking and testing", "sorarak ve deneyerek öğretme başlığı altındadır"),
+E["hadith-muallim-sahl-al-nakhla"] = dict(snd=("مُتَّفَقٌ عَلَيْهِ (الْبُخَارِيُّ ١٣١، مُسْلِمٌ ٢٨١١)", "agreed upon (al-Bukhārī 131, Muslim 2811)", "müttefekun aleyh (Buhârî 131, Müslim 2811)"), ser=("فِي بَابِ التَّعْلِيمِ بِالسُّؤَالِ وَالِامْتِحَانِ", "under teaching by asking and testing", "sorarak ve deneyerek öğretme başlığı altındadır"),
  here={"layta": ("if only! would that …!", "keşke!"), "sual": ("a question", "soru"), "sahra": ("a desert", "çöl"), "fakkara": ("to think", "düşünmek")},
  book=U._k.BOOK["bukhari"], where=("رَقْمِ ١٣١، ج ١ ص ٣٨", "no. 131, 1:38", "no. 131, 1:38"),
  title={"ar": "مَا هَذِهِ الشَّجَرَةُ؟", "en": "What Is This Tree?", "tr": "Bu Ağaç Nedir?"},
@@ -95,12 +95,12 @@ E["muallim-sahl-al-nakhla"] = dict(snd=("مُتَّفَقٌ عَلَيْهِ (ا
  S=[
  ("ʿAbd Allāh ibn ʿUmar said:", "Abdullah b. Ömer dedi ki:", [Q(), n_("عَبْدُ", "abd", "fail", mudaf=True), U.ALLAH_MI(), U.BN("raf", IU), n_("عُمَرَ:", "umar", "mi", pos="propn", dipt="adl")]),
  ("The Prophet (peace and blessings be upon him) asked us a question.", "Peygamber (sallallâhu aleyhi ve sellem) bize bir soru sordu.", [V("سَأَلَنَا", "saala", None, enc="نَا", encref=PPL, g=["mafulayn"]), N("fail"), n_("سُؤَالًا.", "sual", "mm")]),
- ("He said: «Among the trees there is a tree whose leaves do not fall.", "Dedi ki: «Ağaçlar içinde bir ağaç vardır ki yaprağı düşmez;", [Q(NABI), FROM("muallim-al-nakhla", "إِنَّ", 7)]),
- ("It is the likeness of the Muslim. Tell me: what is it?»", "o, Müslümanın benzeridir. Söyleyin bana, o nedir?»", [FROM("muallim-al-nakhla", "وَهِيَ", 6)]),
+ ("He said: «Among the trees there is a tree whose leaves do not fall.", "Dedi ki: «Ağaçlar içinde bir ağaç vardır ki yaprağı düşmez;", [Q(NABI), FROM("hadith-muallim-al-nakhla", "إِنَّ", 7)]),
+ ("It is the likeness of the Muslim. Tell me: what is it?»", "o, Müslümanın benzeridir. Söyleyin bana, o nedir?»", [FROM("hadith-muallim-al-nakhla", "وَهِيَ", 6)]),
  ("The people thought of the trees of the desert.", "İnsanlar çöl ağaçlarını düşündü.", [V("فَكَّرَ", "fakkara", pre="fa"), F("النَّاسُ", "nas"), J("فِي", "شَجَرِ", "shajar", H("فَكَّرَ", "thought"), mudaf=True), I("الصَّحْرَاءِ.", "sahra")]),
  ("I said to myself: It is the palm.", "Ben içimden: O, hurma ağacıdır, dedim.", [V("قُلْتُ", "qala", "-", k="mtu", pre="wa", cl=QALA_W), J("فِي", "نَفْسِي:", "nafs", H("قُلْتُ", "said"), sign="ya", enc="ي", ref=IU), P("هِيَ", "hiya", TREE, note=MQ), K("النَّخْلَةُ.", "nakhla")]),
  ("But I was shy and said nothing.", "Ama utandım ve bir şey söylemedim.", [U.LAKINNI(), V("اسْتَحْيَيْتُ", "istahya", "-", k="mtu", cl=U.KH_LAKIN), MN("wa"), V("قُلْتُ", "qala", "-", k="mtu"), O("شَيْئًا.", "shay")]),
- ("The people said: «Messenger of God, tell us what it is.»", "İnsanlar: «Ey Allah'ın Elçisi, onu bize söyle» dedi.", [Q(), F("النَّاسُ:", "nas"), YA_RASUL("،"), FROM("muallim-al-nakhla", "أَخْبِرْنَا", 2, {1: "."})]),
+ ("The people said: «Messenger of God, tell us what it is.»", "İnsanlar: «Ey Allah'ın Elçisi, onu bize söyle» dedi.", [Q(), F("النَّاسُ:", "nas"), YA_RASUL("،"), FROM("hadith-muallim-al-nakhla", "أَخْبِرْنَا", 2, {1: "."})]),
  ("He said: «It is the palm.»", "O da: «O, hurma ağacıdır» dedi.", [Q(NABI, pre="fa"), P("هِيَ", "hiya", TREE, note=MQ), K("النَّخْلَةُ.", "nakhla")]),
  ("Then I told my father what I had said to myself.", "Sonra içimden söylediğimi babama anlattım.", [U.THUMMA(), V("أَخْبَرْتُ", "akhbara", "-", k="mtu"), n_("أَبِي", "ab", "maful", sign="ya", enc="ي", ref=IU), 
    PART("بِمَا", "bi", "الْبَاءُ حَرْفُ جَرٍّ، وَ«مَا» اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«أَخْبَرْتُ».", "The ba is a jarr letter, and مَا «what» a relative noun, built, in the seat of jarr; the phrase hangs on «told».", "Bâ cer harfi; «mâ» ism-i mevsûl, mebnî, mahallen mecrûr; câr-mecrûr «ahbertü»ye müteallik.", ["huruf-jarr", "ism-mawsul"], pos="prep"),
@@ -111,7 +111,7 @@ E["muallim-sahl-al-nakhla"] = dict(snd=("مُتَّفَقٌ عَلَيْهِ (ا
  ("That is dearer to me than such and such.»", "Bu bana şundan bundan daha sevimlidir» dedi.", [U.ISHARA_T("ذَلِكَ", "dhalika", "فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ", "in the seat of raf' as the mubtadaʾ", "mübtedâ olarak mahallen merfû", built="الْفَتْحِ", g=["mubtada-khabar"]),
    K("أَحَبُّ", "ahabb", dipt="wasf", g=["ism-tafdil", "mamnu-min-sarf"]), ILAYYA(H("أَحَبُّ", "dearer"), DAD), PREPT("مِنْ", "min", H("أَحَبُّ", "dearer")), KADHA_J(), KADHA_J(True)]),
  ])
-E["muallim-sahl-muawiya"] = dict(snd=("رَوَاهُ مُسْلِمٌ فِي صَحِيحِهِ", "the report is in Muslim's Ṣaḥīḥ", "haber Müslim'in Sahîh'indedir"), ser=("فِي رِفْقِهِ ﷺ بِالْمُتَعَلِّمِ وَتَرْكِهِ التَّعْنِيفَ", "under his gentleness with the learner", "öğrenene karşı yumuşaklığı başlığı altındadır"),
+E["hadith-muallim-sahl-muawiya"] = dict(snd=("رَوَاهُ مُسْلِمٌ فِي صَحِيحِهِ", "the report is in Muslim's Ṣaḥīḥ", "haber Müslim'in Sahîh'indedir"), ser=("فِي رِفْقِهِ ﷺ بِالْمُتَعَلِّمِ وَتَرْكِهِ التَّعْنِيفَ", "under his gentleness with the learner", "öğrenene karşı yumuşaklığı başlığı altındadır"),
  here={"rijl": ("a leg, a foot; pl. أَرْجُل", "bacak, ayak; ç. أَرْجُل"), "nahara-rebuke": ("to scold", "azarlamak")},
  book=U._k.BOOK["muslim"], where=("رَقْمِ ٥٣٧، ج ١ ص ٣٨١–٣٨٢", "no. 537, 1:381–382", "no. 537, 1:381–382"),
  title={"ar": "مُعَلِّمٌ لَا يَنْهَرُ", "en": "A Teacher Who Does Not Scold", "tr": "Azarlamayan Öğretmen"},
@@ -122,22 +122,22 @@ E["muallim-sahl-muawiya"] = dict(snd=("رَوَاهُ مُسْلِمٌ فِي ص
  ("Muʿāwiya ibn al-Ḥakam said:", "Muâviye b. el-Hakem dedi ki:", [Q(), F("مُعَاوِيَةُ", "muawiya-al-sulami", pos="propn", dipt="tanith"), U.BN("raf", MU), I("الْحَكَمِ:", "al-hakam-name", pos="propn")]),
  ("I was praying with the Prophet (peace and blessings be upon him).", "Peygamber (sallallâhu aleyhi ve sellem) ile namaz kılıyordum.", [KN("كُنْتُ", "mtu", cl=MAQUL), V("أُصَلِّي", "salla", MU, k="uy", hid="أَنَا", cl=U.KH_KANA), Z("مَعَ", "maa", H("أُصَلِّي", "praying")), N("mi", ".")]),
  ("A man sneezed.", "Bir adam aksırdı.", [V("عَطَسَ", "atasa", pre="fa"), F("رَجُلٌ.", "rajul")]),
- ("I said to him: «God have mercy on you!»", "Ona: «Allah sana rahmet etsin!» dedim.", [V("قُلْتُ", "qala", "-", k="mtu", pre="fa", cl=QALA_W), JP("لَهُ:", "هُ", H("قُلْتُ", "said"), MAN), FROM("muallim-muawiya-al-sulami", "يَرْحَمُكَ", 2, {1: "!"})]),
+ ("I said to him: «God have mercy on you!»", "Ona: «Allah sana rahmet etsin!» dedim.", [V("قُلْتُ", "qala", "-", k="mtu", pre="fa", cl=QALA_W), JP("لَهُ:", "هُ", H("قُلْتُ", "said"), MAN), FROM("hadith-muallim-muawiya-al-sulami", "يَرْحَمُكَ", 2, {1: "!"})]),
  ("The people looked at me.", "İnsanlar bana baktı.", [V("نَظَرَ", "nazara", pre="fa"), F("النَّاسُ", "nas"), ILAYYA(H("نَظَرَ", "looked"), MU, ".")]),
  ("I said: «Why are you looking at me?»", "«Niçin bana bakıyorsunuz?» dedim.", [QULTU(), LIMADHA(), V("تَنْظُرُونَ", "nazara", "-", k="u5", g=["afal-khamsa"], cl=MAQUL), ILAYYA(H("تَنْظُرُونَ", "look"), MU, "؟")]),
  ("They struck their legs with their hands.", "Elleriyle bacaklarına vurdular.", [V("ضَرَبُوا", "daraba", "-", k="mw", pre="fa"), JF("bi", "أَيْدِيهِمْ", "yad", H("ضَرَبُوا", "struck"), sign="manqy", enc="هِمْ", ref=PPL, g=["jam-taksir"]), J("عَلَى", "أَرْجُلِهِمْ.", "rijl", H("ضَرَبُوا", "struck"), enc="هِمْ", ref=PPL, g=["jam-taksir"])]),
  ("They wanted me to be silent, so I was silent.", "Susmamı istiyorlardı; ben de sustum.", [V("أَرَادُوا", "arada", "-", k="mw"), U.AN_M(("فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ لِـ«أَرَادُوا»", "the object of «wanted», in the seat of nasb", "«erâdû»nun mef'ûlün bihi, mahallen mansûb")), V("أَسْكُتَ،", "sakata", MU, k="us", hid="أَنَا"), V("سَكَتُّ.", "sakata", "-", k="mtu", pre="fa")]),
  ("When the Prophet (peace and blessings be upon him) had prayed, he taught me.", "Peygamber (sallallâhu aleyhi ve sellem) namazı bitirince bana öğretti.", [U.LAMMA(pre=("wa",)), V("صَلَّى", "salla", None, k="ma", cl=U.JARR_LAMMA), N("fail", "،"), V("عَلَّمَنِي.", "allama", NABI, enc="نِي", encref=MU, note=WIQAYA, cl=U.JAWAB_LAMMA)]),
  ("He did not scold me, he did not strike me, he did not insult me.", "Beni azarlamadı, dövmedi, bana sövmedi.", [MN(), V("نَهَرَنِي", "nahara-rebuke", NABI, enc="نِي", encref=MU, note=WIQAYA), U.WALA(), V("ضَرَبَنِي", "daraba", NABI, enc="نِي", encref=MU, note=WIQAYA, cl=U.ATF_CL), U.WALA(), V("شَتَمَنِي.", "shatama", NABI, enc="نِي", encref=MU, note=WIQAYA, cl=U.ATF_CL)]),
- ("He said: «In this prayer nothing of people's talk is right;", "Dedi ki: «Bu namazda insan sözünden hiçbir şey uygun değildir;", [Q(NABI), FROM("muallim-muawiya-al-sulami", "إِنَّ", 10)]),
- ("it is only glorifying God, saying «God is most great», and reciting the Qurʾan.»", "o ancak tesbih, tekbir ve Kur'an okumaktır.»", [FROM("muallim-muawiya-al-sulami", "إِنَّمَا", 6)]),
+ ("He said: «In this prayer nothing of people's talk is right;", "Dedi ki: «Bu namazda insan sözünden hiçbir şey uygun değildir;", [Q(NABI), FROM("hadith-muallim-muawiya-al-sulami", "إِنَّ", 10)]),
+ ("it is only glorifying God, saying «God is most great», and reciting the Qurʾan.»", "o ancak tesbih, tekbir ve Kur'an okumaktır.»", [FROM("hadith-muallim-muawiya-al-sulami", "إِنَّمَا", 6)]),
  ("I have never seen a teacher better than he!", "Ondan daha güzel bir öğretmen görmedim!", [MN(), V("رَأَيْتُ", "raa", "-", k="mtu"), O("مُعَلِّمًا", "muallim"), A("أَحْسَنَ", "ahsan", "nasb", ("مُعَلِّمًا", "a teacher", "muallimen"), dipt="wasf", g=["ism-tafdil", "mamnu-min-sarf"]), JP("مِنْهُ!", "هُ", H("أَحْسَنَ", "better"), NABI)]),
  ])
 
 # the words of the Prophet ﷺ, as they must stand — each is looked for in the received package and in the retelling
-SAID = {"muallim-sahl-abu-umayr": ["مَا شَأْنُهُ", "يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ"], "muallim-sahl-abu-rifaa": [],
-        "muallim-sahl-al-nakhla": ["إِنَّ مِنَ الشَّجَرِ شَجَرَةً لَا يَسْقُطُ وَرَقُهَا وَهِيَ مَثَلُ الْمُسْلِمِ حَدِّثُونِي مَا هِيَ", "هِيَ النَّخْلَةُ"],
-        "muallim-sahl-muawiya": ["إِنَّ هَذِهِ الصَّلَاةَ لَا يَصْلُحُ فِيهَا شَيْءٌ مِنْ كَلَامِ النَّاسِ إِنَّمَا هُوَ التَّسْبِيحُ وَالتَّكْبِيرُ وَقِرَاءَةُ الْقُرْآنِ"]}
+SAID = {"hadith-muallim-sahl-abu-umayr": ["مَا شَأْنُهُ", "يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ"], "hadith-muallim-sahl-abu-rifaa": [],
+        "hadith-muallim-sahl-al-nakhla": ["إِنَّ مِنَ الشَّجَرِ شَجَرَةً لَا يَسْقُطُ وَرَقُهَا وَهِيَ مَثَلُ الْمُسْلِمِ حَدِّثُونِي مَا هِيَ", "هِيَ النَّخْلَةُ"],
+        "hadith-muallim-sahl-muawiya": ["إِنَّ هَذِهِ الصَّلَاةَ لَا يَصْلُحُ فِيهَا شَيْءٌ مِنْ كَلَامِ النَّاسِ إِنَّمَا هُوَ التَّسْبِيحُ وَالتَّكْبِيرُ وَقِرَاءَةُ الْقُرْآنِ"]}
 def words(slug): return " ".join(t["surface"]["full"] for f in sorted((U.ROOT / "content/samples" / slug / "chapters").glob("*.json")) for x in json.loads(f.read_text(encoding="utf-8"))["sentences"] for t in x["tokens"])
 if __name__ == "__main__":
     from qissa_core.rule_extractor.shawahid import locked_hit

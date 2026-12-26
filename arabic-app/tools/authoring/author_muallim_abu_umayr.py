@@ -1,13 +1,13 @@
-"""Author content/samples/muallim-abu-umayr — «Abū ʿUmayr, what did the little sparrow do?» (v494-MUA).
+"""Author content/samples/hadith-muallim-abu-umayr — «Abū ʿUmayr, what did the little sparrow do?» (v494-MUA).
 
-RECEIVED TEXT, VERBATIM: Abū Dāwūd, al-Sunan (Shamela 117359), no. 4969, 7:325: research/sources/muallim-abu-umayr-src.txt.
+RECEIVED TEXT, VERBATIM: Abū Dāwūd, al-Sunan (Shamela 117359), no. 4969, 7:325: research/sources/hadith-muallim-abu-umayr-src.txt.
 Run: python3 tools/authoring/author_muallim_abu_umayr.py
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from muallim494_common import *
 
-SLUG = "muallim-abu-umayr"
+SLUG = "hadith-muallim-abu-umayr"
 ANAS = ("أَنَسٍ", "Anas", "Enes"); BOY = ("أَبِي عُمَيْرٍ", "Abū ʿUmayr", "Ebû Umeyr"); BIRD = ("النُّغَرِ", "the bird", "kuş"); HH = ("أَهْلِ الْبَيْتِ", "the people of the house", "ev halkı")
 TITLES = [{"ar": "يَا أَبَا عُمَيْرٍ", "en": "O Abū ʿUmayr", "tr": "Ey Ebû Umeyr"}]
 UMAYR = lambda role, p=None: NAME("عُمَيْرٍ", "abu-umayr-boy", role, p=p)

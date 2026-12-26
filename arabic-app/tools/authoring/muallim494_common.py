@@ -3,13 +3,13 @@
 It follows the subject of ʿAbd al-Fattāḥ Abū Ghudda's «al-Rasūl al-muʿallim ﷺ wa-asālībuhu fī al-taʿlīm»: how the Prophet ﷺ taught. Every letter comes from
 the first source, not from that book; nothing of the book's own prose is copied. The list is research/stories494-mua.json.
 
-  muallim-abu-umayr              Abū Dāwūd 4969, 7:325      a kind word to a sad child
-  muallim-ma-adadta-laha         al-Bukhārī 6171, 8:40      he turns the question to what the asker needs
-  muallim-abu-rifaa-wa-al-kursi  Muslim 876, 2:597          he leaves his sermon for one learner
-  muallim-al-nakhla              al-Bukhārī 131, 1:38       a riddle
-  muallim-al-khatt-al-murabba    al-Bukhārī 6417, 8:89      a drawing
-  muallim-muawiya-al-sulami      Muslim 537, 1:381-382      a mistake put right without a harsh word
-  muallim-sahl-*                 four easy retellings of ours, each ending with the way to the received report (Seri492.ASL)
+  hadith-muallim-abu-umayr              Abū Dāwūd 4969, 7:325      a kind word to a sad child
+  hadith-muallim-ma-adadta-laha         al-Bukhārī 6171, 8:40      he turns the question to what the asker needs
+  hadith-muallim-abu-rifaa-wa-al-kursi  Muslim 876, 2:597          he leaves his sermon for one learner
+  hadith-muallim-al-nakhla              al-Bukhārī 131, 1:38       a riddle
+  hadith-muallim-al-khatt-al-murabba    al-Bukhārī 6417, 8:89      a drawing
+  hadith-muallim-muawiya-al-sulami      Muslim 537, 1:381-382      a mistake put right without a harsh word
+  hadith-muallim-sahl-*                 four easy retellings of ours, each ending with the way to the received report (Seri492.ASL)
 
 RULES. Only reports that are sound (the two Ṣaḥīḥs, or graded). In a retelling the narrator's sentences are ours; the words of the Prophet ﷺ are the
 received ones, copied token by token out of the received package (FROM), never simplified; no scene, no feeling and no word is added.

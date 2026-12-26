@@ -1,13 +1,13 @@
-"""Author content/samples/muallim-muawiya-al-sulami — a word said in the prayer, and a teacher who did not scold (v494-MUA).
+"""Author content/samples/hadith-muallim-muawiya-al-sulami — a word said in the prayer, and a teacher who did not scold (v494-MUA).
 
-RECEIVED TEXT, VERBATIM: Muslim, al-Ṣaḥīḥ (Shamela 1727), no. 537, 1:381–382, its first part: research/sources/muallim-muawiya-al-sulami-src.txt.
+RECEIVED TEXT, VERBATIM: Muslim, al-Ṣaḥīḥ (Shamela 1727), no. 537, 1:381–382, its first part: research/sources/hadith-muallim-muawiya-al-sulami-src.txt.
 Run: python3 tools/authoring/author_muallim_muawiya_al_sulami.py
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from muallim494_common import *
 
-SLUG = "muallim-muawiya-al-sulami"
+SLUG = "hadith-muallim-muawiya-al-sulami"
 MU = ("مُعَاوِيَةَ", "Muʿāwiya", "Muâviye"); PEOPLE = ("الْقَوْمِ", "the people at prayer", "namazdakiler"); SNEEZER = ("الرَّجُلِ", "the man", "adam"); PRAYER = ("الصَّلَاةِ", "the prayer", "namaz")
 TITLES = [{"ar": "مَا رَأَيْتُ مُعَلِّمًا أَحْسَنَ مِنْهُ", "en": "I Never Saw a Better Teacher", "tr": "Ondan Güzel Bir Öğretmen Görmedim"}]
 def NOT_ME(full, lex, cl, p=None, g=()):
