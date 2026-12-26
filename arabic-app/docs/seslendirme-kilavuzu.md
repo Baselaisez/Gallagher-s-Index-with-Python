@@ -92,7 +92,7 @@ okumak gerekmez; her metnin bir numarası var ve numara hiç değişmez.
 
 1. **Kayıt sayfası**: `docs/ses-kayit-sayfasi.html`. Yazdırın ve oradan okuyun. İlk sayfası okuyana yol gösterir, ikinci sayfası
    yayın izninin taslağıdır. İzin imzalanmadan hiçbir kayıt uygulamaya girmez.
-2. **Dosyalar**: her metin bir dosya (`12.m4a`) ya da birkaç metin tek kayıtta (`1-10.m4a`, aralarda iki saniye sessizlik).
+2. **Dosyalar**: her metin bir dosya (`12.m4a`) ya da birkaç metin tek kayıtta (`1-10.m4a`, sayfadaki sırayla, aralarda iki saniye sessizlik).
 3. **Geliştirici** klasörü keser ve sesleri dengeler:
 
        python3 tools/voice493.py --import KLASÖR --out İŞ

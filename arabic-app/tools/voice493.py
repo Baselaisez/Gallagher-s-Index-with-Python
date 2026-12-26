@@ -17,7 +17,7 @@ speaker's signed leave has a date. The page finds a clip by the letters and vowe
 No synthetic voice anywhere. No network. ffmpeg cuts and packs (the page itself needs nothing).
 """
 import argparse, array, base64, hashlib, html, importlib.util, json, math, os, pathlib, random, re, shutil, subprocess, sys, tempfile, unicodedata
-from datetime import date
+from datetime import date, timedelta
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -47,6 +47,28 @@ def key(t):
 def verses():
     """{story: {chapter: "s1 s2 …"}}: the sentences that hold a verse; a story the list does not know has not been read for verses"""
     return json.loads((ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8"))["st"]
+
+
+_KNOWN = {}
+
+
+def verse_in(t):
+    """why a text is not read here, or "": the signs of a verse, the words that announce one, or three words in a row that stand so in a verse the
+    library is known to hold (verse_sentences.json names those sentences). A net, not a proof: a verse the library never quotes passes it, and the two people who read the sheet do not"""
+    import verse_sentences as VS
+    if re.search("[\u06DD\uFD3E\uFD3F]", t): return "the signs of a verse"
+    w = [x for x in map(VS.bare, t.split()) if x]; b = " ".join(w)
+    if re.search(r"(^| )(قال|يقول|قوله) (الله|تعالي)( |$)", b): return "words that announce a verse"
+    if "g" not in _KNOWN:
+        g, held = set(), verses(); pk = {p.name: p for d in ("samples", "user-uploads") for p in ((ROOT / "content" / d).iterdir() if (ROOT / "content" / d).is_dir() else ())}
+        for pid, chs in held.items():
+            for n, ids in (chs or {}).items():
+                f = pk.get(pid, ROOT) / "chapters" / f"{n}.json"
+                for sen in json.loads(f.read_text(encoding="utf-8"))["sentences"] if f.is_file() else ():
+                    if sen["id"] in str(ids).split(): v = VS.words(sen); g |= {tuple(v[i:i + 3]) for i in range(len(v) - 2)}
+        _KNOWN["g"] = g
+    hit = next((" ".join(w[i:i + 3]) for i in range(len(w) - 2) if tuple(w[i:i + 3]) in _KNOWN["g"]), "")
+    return f"«{hit}» stands in a verse" if hit else ""
 
 
 def same_man(a, b):
@@ -96,6 +118,7 @@ def wanted():
         keep = []
         for t, at in rows:
             if norm(t) and norm(t) not in seen:
+                if verse_in(t): sys.exit(f"{at}: {t}: {verse_in(t)}; a verse is not read here")
                 seen.add(norm(t)); keep.append((t, at))
         if keep: res.append((title, keep))
     return res
@@ -128,6 +151,11 @@ def by_no(d):
     return {i["n"]: i for i in d["items"]}
 
 
+def today(d):
+    """the numbers as they stand on today's sheet, from its first row to its last: a new lesson's texts stand in the middle with high numbers, and the number of a text that is gone stands nowhere"""
+    num = {i["k"]: i["n"] for i in d["items"]}; return [num[key(t)] for _, r in wanted() for t, _ in r if key(t) in num]
+
+
 # ---------- the sheet ----------
 LEAVE = ["Okuduğum metinlerin ses kayıtlarını Qissa adlı ücretsiz Arapça okuma uygulamasında yayımlanmak üzere veriyorum.",
          "Kayıtlar kesilebilir, sesi dengelenebilir ve cümle cümle çalınabilir. Sesimden yapay ses üretilmez; kayıtlar bir makineye ses öğretmek için kullanılmaz.",
@@ -158,12 +186,12 @@ def sheet_html(d):
          f'<section class="page"><h1>Kayıt sayfası</h1><p class="sub">Qissa için {total} kısa metin: Kelile dizisinin on bölümü ve derslerin satırları. Okuması yaklaşık {mins} dakika sürer. Bir günde bitmesi gerekmez.</p>',
          '<h2>Oda ve telefon</h2><ol><li>Sessiz bir oda seçin. Pencere kapalı, vantilatör kapalı olsun. Halı ve perde yankıyı azaltır.</li><li>Telefonu uçak moduna alın ve masaya koyun. Ağzınızla arası bir karış (15–20 cm) olsun. Kayıt bitene kadar yerini değiştirmeyin.</li><li>Önce beş saniye deneyin, kulaklıkla dinleyin. Ses çatlıyorsa telefonu biraz uzaklaştırın.</li></ol>',
          '<h2>Nasıl okunur</h2><ol><li>Harekeleri yazıldığı gibi okuyun. Acele etmeyin. Cümle sonunda durup durmamak size kalmış; hepsinde aynı olsun.</li><li>Yalnız Arapça metni okuyun. Numarayı, başlığı, besmeleyi kayda katmayın.</li><li>Yanlış okursanız o kaydı silin ve baştan okuyun. Uzun kayıtta da öyle yapın; bir bölüm bir dakika kadar sürer.</li></ol>',
-         '<h2>Dosyalar: iki yol var, kolay olanı seçin</h2><ul><li><b>Her metin bir dosya.</b> Dosyanın adı metnin numarasıdır: <code>12.m4a</code></li><li><b>Uzun bir kayıt.</b> Numaraları sırayla okuyun, her metinden sonra iki saniye susun. Dosyanın adı ilk ve son numaradır: <code>1-10.m4a</code></li></ul><p>Telefonun verdiği dosyayı değiştirmeden gönderin (m4a, mp3, wav olur). Bütün dosyalar tek klasörde dursun.</p>',
+         '<h2>Dosyalar: iki yol var, kolay olanı seçin</h2><ul><li><b>Her metin bir dosya.</b> Dosyanın adı metnin numarasıdır: <code>12.m4a</code></li><li><b>Uzun bir kayıt.</b> Metinleri sayfadaki sırayla okuyun, her metinden sonra iki saniye susun. Dosyanın adı ilk ve son numaradır: <code>1-10.m4a</code></li></ul><p>Telefonun verdiği dosyayı değiştirmeden gönderin (m4a, mp3, wav olur). Bütün dosyalar tek klasörde dursun.</p>',
          '<h2>Sonra ne olur</h2><p>Kayıtlar kesilir ve sesleri dengelenir. İkinci bir kişi hepsini metne bakarak dinler. Yalnız onun «doğru» dediği kayıtlar uygulamaya girer. «Bir daha» dediği olursa numarasını size söyleriz.</p></section>',
          '<section class="page"><h1>Yayın izni</h1><p class="draft">Taslak. İmzadan önce iki taraf okusun; istenen yer değiştirilir.</p><ol>' + "".join(f"<li>{E(x)}</li>" for x in LEAVE) + "</ol>",
          '<div class="form"><p><span class="box"></span>Adım uygulamada yazılsın.</p><p><span class="box"></span>Adım yazılmasın.</p>' + "".join(f'<div class="line"><span>{x}</span><i></i></div>' for x in ("Okuyanın adı", "Tarih", "İmza", "Kayıtları alan", "İmza")) + "</div></section>"]
     for title, rows in W:
-        ns = [num[key(t)] for t, _ in rows]; run = f"{ns[0]}-{ns[-1]}" if ns == list(range(ns[0], ns[-1] + 1)) and len(ns) > 1 else ""
+        ns = [num[key(t)] for t, _ in rows]; run = f"{ns[0]}-{ns[-1]}" if len(ns) > 1 else ""
         o.append(f'<section{" class=part" if title.startswith("Kelile") else ""}><h3><span>{E(title)}</span>{f"<small>tek kayıt: {run}.m4a</small>" if run else ""}</h3>' + "".join(f'<div class="row"><b>{n}</b><p lang="ar">{E(t)}</p></div>' for n, (t, _) in zip(ns, rows)) + "</section>")
     return "\n".join(o) + "\n</html>\n"
 
@@ -213,18 +241,22 @@ def cmd_import(folder, work, min_gap):
     folder, work = pathlib.Path(folder), pathlib.Path(work)
     if not folder.is_dir(): sys.exit(f"{folder} is not a folder")
     if not shutil.which("ffmpeg"): sys.exit("ffmpeg is needed")
-    d = load(); N = by_no(d); order = [i["n"] for i in d["items"]]; (work / "clips").mkdir(parents=True, exist_ok=True)
+    d = load(); N = by_no(d); order = today(d); (work / "clips").mkdir(parents=True, exist_ok=True)
     rec = work / "import.json"; R = {int(k): v for k, v in json.loads(rec.read_text(encoding="utf-8"))["clips"].items()} if rec.is_file() else {}
     raw, bad = {}, []
     for p in sorted(folder.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in NI.EXTS: continue
+        if not p.is_file() or p.name.startswith(".") or p.name in ("Thumbs.db", "desktop.ini"): continue
+        if p.suffix.lower() not in NI.EXTS: bad.append(f"{p.name}: ses dosyası olarak tanınmadı ({', '.join(x[1:] for x in NI.EXTS)} olur)"); continue
         m = FILE.match(p.stem.strip())
         if not m: bad.append(f"{p.name}: ad numara değil (12.m4a ya da 12-21.m4a)"); continue
         a, b = int(m.group(1)), int(m.group(2) or m.group(1))
-        if a not in N or b not in N or b < a: bad.append(f"{p.name}: listede böyle bir numara yok"); continue
+        if a not in N or b not in N: bad.append(f"{p.name}: listede böyle bir numara yok"); continue
+        if a not in order or b not in order: bad.append(f"{p.name}: bu metin bugünkü sayfada yok; yeni sayfadan okunmalı"); continue
+        if order.index(b) < order.index(a): bad.append(f"{p.name}: sayfada {b} numara {a} numaradan önce geliyor"); continue
         ns = order[order.index(a): order.index(b) + 1]
         try: s = NI.decode(p)
         except ValueError as e: bad.append(str(e)); continue
+        if len(s) < RATE // 5: bad.append(f"{p.name}: içinde ses yok"); continue
         lo, hi, gaps, info = NI.pauses(NI.envelope(s), min_gap)
         if "error" in info: bad.append(f"{p.name}: ses odanın gürültüsünden ayrılmıyor; daha yakından ve sessiz odada kaydedin"); continue
         if len(ns) == 1: segs, fl = [(lo, hi)], [[]]
@@ -237,13 +269,14 @@ def cmd_import(folder, work, min_gap):
             raw[n] = (trim(s, x, y), p.name, f)
     for n, (c, src, f) in raw.items():
         if c is None: R.pop(n, None); continue
-        hot = clipped(c); out, lv, was = even(c); f = list(f)
+        hot = clipped(c); lv0, pk0 = level(c); out, lv, was = even(c); f = list(f)
         if hot >= 5: f.append("ses çatlamış (telefon çok yakın)")
+        elif pk0 > -3 and pk0 - lv0 < 13: f.append("ses çatlamış olabilir (telefon çok yakın)")   # a phone's m4a rounds the flat tops off again: then only the peak, 17 dB over a clean voice, 12 and less over a clipped one, tells
         if was < -42: f.append("çok kısık kaydedilmiş")
         dst = work / "clips" / f"{n:03d}.m4a"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-c:a", "aac", "-b:a", "56k", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-movflags", "+faststart", str(dst)], input=out.tobytes(), check=True)
         R[n] = {"k": N[n]["k"], "t": N[n]["t"], "file": dst.name, "from": src, "ms": len(c) * 1000 // RATE, "db": lv, "was": was, "sha": hashlib.sha256(dst.read_bytes()).hexdigest()[:16], "own": f}
-    R = {n: r for n, r in R.items() if n in N and N[n]["k"] == r["k"]}; k = pace(list(R.values()))
+    R = {n: r for n, r in R.items() if n in order and N[n]["k"] == r["k"]}; k = pace(list(R.values()))
     for r in R.values():
         q = r["ms"] / (300 + weight(r["t"]) * k); r["ratio"] = round(q, 2); r["flags"] = r["own"] + (["çok kısa: metin yarım kalmış olabilir"] if q < .55 else ["çok uzun: arada başka ses olabilir"] if q > 1.8 else [])
     miss = [n for n in order if n not in R]
@@ -277,7 +310,7 @@ li{{background:#fff;border:1px solid #d9d4c7;border-radius:12px;padding:12px 14p
 <script>const K="qissa-dinle493",$=s=>[...document.querySelectorAll(s)];let S={{who:"",v:{{}}}};try{{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{{}}"))}}catch(e){{}}
 const keep=()=>{{try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}}},who=document.getElementById("who");who.value=S.who;who.oninput=()=>{{S.who=who.value.trim();keep()}};
 const L=$("li"),draw=()=>{{let y=0,n=0;L.forEach(l=>{{const r=S.v[l.dataset.n],on=r&&r.sha===l.dataset.sha?r.ok:null;l.className=on===true?"ok":on===false?"no":"";l.querySelector(".y").setAttribute("aria-pressed",on===true);l.querySelector(".n").setAttribute("aria-pressed",on===false);if(on!==null)l.querySelectorAll("button").forEach(b=>b.disabled=false);y+=on===true;n+=on===false}});document.getElementById("c").textContent=y+" doğru, "+n+" bir daha, "+(L.length-y-n)+" dinlenmedi"}};
-L.forEach(l=>{{const a=l.querySelector("audio");l.querySelector(".p").onclick=()=>{{$("audio").forEach(x=>x!==a&&x.pause());a.currentTime=0;a.play()}};a.onended=()=>l.querySelectorAll("button").forEach(b=>b.disabled=false);for(const[c,ok]of[["y",true],["n",false]])l.querySelector("."+c).onclick=()=>{{S.v[l.dataset.n]={{ok,sha:l.dataset.sha}};keep();draw()}}}});
+L.forEach(l=>{{const a=l.querySelector("audio");l.querySelector(".p").onclick=()=>{{$("audio").forEach(x=>x!==a&&x.pause());a.currentTime=0;a.play().catch(()=>0)}};a.onerror=()=>{{if(l.querySelector(".x"))return;const p=document.createElement("p");p.className="w x";p.setAttribute("role","alert");p.textContent="Ses açılmadı. «clips» klasörü bu sayfayla aynı yerde durmalı.";l.append(p)}};a.onended=()=>l.querySelectorAll("button").forEach(b=>b.disabled=false);for(const[c,ok]of[["y",true],["n",false]])l.querySelector("."+c).onclick=()=>{{S.v[l.dataset.n]={{ok,sha:l.dataset.sha}};keep();draw()}}}});
 document.getElementById("save").onclick=()=>{{if(!S.who){{who.focus();return}}const v={{}};L.forEach(l=>{{const r=S.v[l.dataset.n];if(r&&r.sha===l.dataset.sha)v[l.dataset.n]=r}});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({{listener:S.who,date:new Date().toISOString().slice(0,10),v}},null,1)],{{type:"application/json"}}));a.download="karar.json";a.click()}};draw()</script></html>
 """
 
@@ -285,6 +318,9 @@ document.getElementById("save").onclick=()=>{{if(!S.who){{who.focus();return}}co
 # ---------- into the app, and out of it ----------
 def cmd_pack(work, verdict, speaker, signed, show):
     if not speaker or not re.fullmatch(r"\d{4}-\d\d-\d\d", signed or ""): sys.exit("no leave, no pack: --speaker \"NAME\" --signed YYYY-MM-DD (the date on the signed page)")
+    try: day = date.fromisoformat(signed)
+    except ValueError: sys.exit(f"{signed} is not a day")
+    if day > date.today() + timedelta(days=1): sys.exit(f"{signed} has not come yet: the date on the signed page is needed")
     work = pathlib.Path(work); R = json.loads((work / "import.json").read_text(encoding="utf-8"))["clips"]; V = json.loads(pathlib.Path(verdict).read_text(encoding="utf-8")); who = (V.get("listener") or "").strip()
     if not who: sys.exit("the verdict names no listener")
     if same_man(who, speaker): sys.exit("the speaker does not pass his own recording: a second person listens")
@@ -293,13 +329,17 @@ def cmd_pack(work, verdict, speaker, signed, show):
     CLIPS.mkdir(parents=True, exist_ok=True)
     for n, v in sorted(V.get("v", {}).items(), key=lambda x: int(x[0])):
         r = R.get(n); f = work / "clips" / (r or {}).get("file", "-")
-        if not v.get("ok"): left.append(f"{n}: bir daha"); continue
+        if not v.get("ok"):
+            p = d["passed"].get((r or {}).get("k")); same = p and p["file"].endswith(f"-{(v.get('sha') or '?')[:10]}.m4a")   # the very clip that is in the app was heard again and sent back: it leaves
+            if same: (CLIPS / p["file"]).unlink(missing_ok=True); del d["passed"][r["k"]]
+            left.append(f"{n}: bir daha" + (" (taken out of the app)" if same else "")); continue
         if not r or not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest()[:16] != v.get("sha"): left.append(f"{n}: another file than the one that was heard"); continue
         if int(n) not in N or N[int(n)]["k"] != r["k"] or r["k"] not in now: left.append(f"{n}: the text has changed since"); continue
         old = d["passed"].get(r["k"]); name = f"{int(n):03d}-{hashlib.sha256(f.read_bytes()).hexdigest()[:10]}.m4a"
         if old and old["file"] != name: (CLIPS / old["file"]).unlink(missing_ok=True)
         shutil.copyfile(f, CLIPS / name); d["passed"][r["k"]] = {"n": int(n), "file": name, "ms": r["ms"], "by": who, "on": V.get("date") or date.today().isoformat()}; put += 1
-    d["speaker"] = {"name": speaker, "signed": signed, "show": bool(show)}; save(d)
+    d["speaker"] = {"name": speaker, "signed": signed, "show": bool(show)} if d["passed"] else None; save(d)   # no recording, no name
+    if CLIPS.is_dir() and not any(CLIPS.iterdir()): CLIPS.rmdir()
     print(f"{put} packed, {len(left)} left out; {len(d['passed'])} of {len(d['items'])} texts have a voice now. Rebuild the page: python3 tools/build_prototype.py"); [print("  -", x) for x in left]; return 0
 
 
@@ -382,9 +422,28 @@ def cmd_selftest():
             except SystemExit: return True
         T("no leave, no pack; his own ear is not enough", dies("Okuyan", None, False) and dies("ikinci kişi", "2026-01-01", False) and for_page() is None)
         cmd_pack(t / "w", f, "Okuyan", "2026-01-01", False); P = for_page(); got = {v["n"] for v in load()["passed"].values()}
+        T("a day that is none, or has not come, is no leave", dies("Okuyan", "2026-13-45", False) and dies("Okuyan", "2999-01-01", False))
         T("only what was passed is packed", got == {int(n) for n in C} - {8, 9, 12, 13} and len(P["c"]) == len(got) and P["by"] == "" and cmd_check() == 0)
-        L = json.loads((ROOT / "content/first_steps.json").read_text(encoding="utf-8")); w = next(iter(L["words"])); L["words"][w]["ar"] = "ثَعْلَبٌ"; (ROOT / "content/first_steps.json").write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")
+        f.write_text(json.dumps({"listener": "İkinci Kişi", "v": {"7": {"ok": False, "sha": C["7"]["sha"]}}}), encoding="utf-8"); cmd_pack(t / "w", f, "Okuyan", "2026-01-01", False); got.discard(7)
+        T("a clip of the app that is sent back leaves the app", 7 not in {v["n"] for v in load()["passed"].values()} and len(for_page()["c"]) == len(got) and cmd_check() == 0)
+        L = json.loads((ROOT / "content/first_steps.json").read_text(encoding="utf-8")); w = "asad"; was = norm(L["words"][w]["ar"])
+        for z in [*L["words"].values(), *L["forms"].values()]:
+            if norm(z["ar"]) == was: z["ar"] = "ثَعْلَبٌ"
+        (ROOT / "content/first_steps.json").write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")
         T("a new text gets a new number, no old number moves", cmd_check() == 1 and cmd_sheet(None) == 0 and all({i["k"]: i["n"] for i in load()["items"]}[k] == n for k, n in n0.items()) and cmd_check() == 0)
+        d = load(); o = today(d); new = max(i["n"] for i in d["items"]); i = o.index(new); a, b, gone = o[i - 1], o[i + 1], next(iter(set(by_no(d)) - set(o))); N = by_no(d); q = hush(800)
+        for n in (a, new, b): q += tone(N[n]["t"], 150 + n % 90) + hush(1600)
+        (t / "in2").mkdir(); wav(t / f"in2/{a}-{b}.wav", q); wav(t / f"in2/{gone}.wav", hush(400) + tone("بَابٌ") + hush(400)); wav(t / "in2/50.wav", array.array("h")); wav(t / "in2/51.wav", array.array("h", bytes(RATE * 4))); (t / "in2/52.caf").write_bytes(b"caff")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "64k", str(t / "in2/53.m4a")], input=(hush(500) + tone(N[53]["t"], hot=True) + hush(500)).tobytes(), check=True); cmd_import(t / "in2", t / "w2", 500); J = json.loads((t / "w2/import.json").read_text(encoding="utf-8")); no = " ".join(J["refused"])
+        T("a long take follows today's sheet, where a new text stands in the middle with a high number", sorted(map(int, J["clips"])) == sorted((a, new, b, 53)) and J["clips"][str(new)]["t"] == N[new]["t"] and gone not in J["missing"] and f"{gone}.wav: bu metin" in no)
+        T("an empty file, silence and another kind of file are said", all(x in no for x in ("50.wav: içinde ses yok", "51.wav", "52.caf")))
+        T("a clipped recording is known through a phone's m4a too, a clean one is not blamed", "çatlamış" in " ".join(J["clips"]["53"]["flags"]) and not J["clips"][str(new)]["flags"])
+        S0 = (ROOT / "content/first_steps.json").read_text(encoding="utf-8"); bad = 0
+        for v in ("لَا إِلَهَ إِلَّا اللَّهُ", "قَالَ اللَّهُ: اقْرَأْ", "﴿اقْرَأْ﴾"):
+            L = json.loads(S0); L["words"][w]["ar"] = v; (ROOT / "content/first_steps.json").write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")
+            try: cmd_list()
+            except SystemExit as e: bad += "a verse is not read here" in str(e)
+        (ROOT / "content/first_steps.json").write_text(S0, encoding="utf-8"); T("a verse in a lesson or a first step is refused too", bad == 3 and cmd_check() == 0)
         (CLIPS / "x.m4a").write_bytes(b"x"); T("a file nobody passed is seen", cmd_check() == 1); (CLIPS / "x.m4a").unlink()
         cmd_withdraw("1,2"); T("two withdrawn", len(for_page()["c"]) == len(got) - 2); cmd_withdraw("all"); T("and back to nothing", for_page() is None and not CLIPS.exists() and cmd_check() == 0)
     print(); [print("ok  " if c else "FAIL", n) for n, c in ok]; return 0 if all(c for _, c in ok) else 1
