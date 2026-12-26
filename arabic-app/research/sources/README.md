@@ -694,3 +694,11 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   - Ibn ʿAbd Rabbih (d. 328), «العقد الفريد», DKI 1404 (23789): `iqd-al-shabi-wa-al-hajjaj-src.txt` 2:6, `iqd-shurayh-wa-al-mirath-src.txt` 2:310, `iqd-abu-bakr-wa-bai-al-thawb-src.txt` 2:322.
   - Ibn Qutayba (d. 276), «عيون الأخبار», DKI 1418 (23790): `uyun-al-arabi-fi-al-suq-src.txt` and `uyun-ziyad-wa-al-mirath-src.txt`, both 2:174.
 - v491, the prayer of the sick: `kitab-al-salat-al-marid-src.txt` — al-Qudūrī (d. 428), «المختصر», DKI 1418/1997 (124336), printed p. 36; its two misprints were read on al-Jawhara (21596) 1:80 and al-Lubāb (21496) 1:100.
+- v494 (2026-12-25), six received reports on how scholars sought knowledge (shelf «akhbar», ids `sabr-*`; list: `research/stories494saf.json`), after the subject of ʿAbd al-Fattāḥ Abū Ghudda's
+  «صفحات من صبر العلماء» (2nd ed., Aleppo 1394/1974). His book is only the guide to the places (its part and report number stand in each file); none of his own prose is here. The letters are the first sources':
+  - al-Dhahabī (d. 748), «سير أعلام النبلاء», Muʾassasat al-Risāla 1405 (10906): `sabr-al-samaka-src.txt` 13:266, `sabr-ibn-tahir-wa-al-dirham-src.txt` 19:367.
+  - al-Khaṭīb al-Baghdādī (d. 463), «تاريخ بغداد», ed. Bashshār ʿAwwād Maʿrūf 1422 (736): `sabr-al-bukhari-wa-al-siraj-src.txt` 2:332; al-Bukhārī (d. 256), «الأدب المفرد», Maktabat al-Maʿārif 1419 (9647):
+    `sabr-jabir-wa-al-bair-src.txt` no. 970, pp. 539–540, sound (al-Albānī) — the package stops before the ḥadīth itself.
+  - Abū Bakr al-Mālikī (d. after 453), «رياض النفوس», Dār al-Gharb al-Islāmī 1414 (148883): `sabr-asad-wa-al-maa-src.txt` 1:258; al-Subkī (d. 771), «طبقات الشافعية الكبرى», Hajar 1413 (6739):
+    `sabr-al-ghazali-wa-al-lusus-src.txt` 6:195.
+  The five easy retellings (`sabr-*-sahl`) carry no source text of their own.
