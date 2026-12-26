@@ -67384,6 +67384,7 @@ const Tanik494 = {
       const w = li.querySelector(".vw"); if (w) { for (const x of ["certain", "likely", "open"]) { const q = Yaqin369.cls(x).trim(); if (q) w.classList.remove(q); } const q = Yaqin369.cls(t).trim(); if (q) w.classList.add(q); }
       const R = x => Yaqin369.ROLE_LBL[x], at = li.querySelector(".murib-x") || li.querySelector(".sd-in"), p = document.createElement("p"); p.className = "yq-m494"; if (k === "raise") p.textContent = T.two[l]; else { const g = R(m.r[i][0]), h = R(y.role); p.innerHTML = Ilk379.mix(T.both[l].replace("{A}", h ? h[tr ? 2 : 1] : "").replace("{B}", g[tr ? 2 : 1])); const o = li.querySelector(".sd-o"); if (o && h) o.textContent = h[tr ? 2 : 1] + " / " + g[tr ? 2 : 1] + " ?"; }
       if (at) at.insertAdjacentElement("afterend", p); });
+    const up = L.filter(li => li.dataset.t494 === "raise").length, b = document.querySelector("#of491 p b"); if (up && b && !a.y.some((y, i) => { const o = Office491.offer(y, m.r[i], Office491.written(a, i)); return o && !o.same; })) b.textContent = T.up[l].replace("{n}", up);
     if (n) { const x = document.createElement("div"); x.innerHTML = Yaqin369.summaryHtml(c, l, "words"); const s = x.firstElementChild; if (s) { sum.innerHTML = s.innerHTML; sum.dataset.yqSum = s.dataset.yqSum; } } },
 };
 /* THE BUTTON. At most one matter at a time, the first in the sentence, asked through the small teacher (Ustad491.turn: question, hint, telling); then «Bir daha bak». Nothing the learner types is kept. */
@@ -67449,7 +67450,9 @@ const Cumle494 = {
   offer(el){ const h = el && el.querySelector(".cm-hk"), H = Harekele377, T = this.D(); if (!h || !T || !H.can() || H.old || document.getElementById("of491") && document.getElementById("of491").firstChild || document.getElementById("hk377")) return; const l = state.uiLang === "tr" ? "tr" : "en"; H.box(h, 1, { ask: T.offer[l], use: true, on: `<p>${escapeAttr(T.ready[l])}</p>` }); },
   paint(){ document.querySelectorAll(".cm494").forEach(el => this.offer(el)); },
   // a lab whose text is drawn whole puts the button after its first line
-  put(out, host, at, old){ if (!out || !out.querySelector || out.querySelector(".cm494")) return; if (old && old.__s === this.text(host) && old.dataset.l === state.uiLang) { const b = at && out.querySelector(at); if (b) b.after(old); else out.prepend(old); return; } const h = this.html(host); if (!h) return; const a = at && out.querySelector(at); if (a) a.insertAdjacentHTML("afterend", h); else out.insertAdjacentHTML("afterbegin", h); },
+  /* what the first tap needs (the word lists, the received texts the verse guard asks), read in small slices once a panel stands; a tap before that does it itself */
+  warm(){ if (this._w || !BODY341.ready()) return; this._w = 1; const me = this; setTimeout(() => this.step(function* () { Slip494.data(); yield; if (!Office491._q) yield* Office491.walk(); }()).catch(e => { me.err = String(e && e.stack || e); }), 700); },
+  put(out, host, at, old){ this.warm(); if (!out || !out.querySelector || out.querySelector(".cm494")) return; if (old && old.__s === this.text(host) && old.dataset.l === state.uiLang) { const b = at && out.querySelector(at); if (b) b.after(old); else out.prepend(old); return; } const h = this.html(host); if (!h) return; const a = at && out.querySelector(at); if (a) a.insertAdjacentHTML("afterend", h); else out.insertAdjacentHTML("afterbegin", h); },
 };
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".cm-go,.cm-re"), el = b && b.closest(".cm494"); if (el) { Cumle494.by = true; Cumle494.run(el); } });
 /* ==== v494-CUM END ==== */
