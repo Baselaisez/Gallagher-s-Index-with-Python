@@ -16,9 +16,9 @@
   "karuma": 3
  },
  "precisionOnPackageRoots": {
-  "agree": 354,
+  "agree": 353,
   "disagree": 15,
-  "agreeByMajority": 45,
+  "agreeByMajority": 44,
   "disagreeByMajority": 7,
   "byClass": {
    "assimilated": {
@@ -26,7 +26,7 @@
     "disagree": 0
    },
    "defective": {
-    "agree": 66,
+    "agree": 65,
     "disagree": 4
    },
    "hamzated": {
@@ -1127,7 +1127,7 @@
    "src": [
     "text"
    ],
-   "n": 219,
+   "n": 220,
    "at": [
     "al-usul-al-munifa:2:s9 عَلَيْنَا",
     "al-usul-al-munifa:22:s11 عَلَيْنَا",
@@ -1592,6 +1592,24 @@
   }
  ],
  "ambiguous": [
+  {
+   "root": "أ ب ي",
+   "past": {
+    "a": 38,
+    "i": 10
+   },
+   "pres": {
+    "a": 35
+   },
+   "at": [
+    "adam-wa-iblis:1:s4:5 أَبَى",
+    "adhkiya-abu-hanifa-wa-al-maa:1:s4:1 فَأَبَى",
+    "alb-arslan-wa-malazgird:2:s2:1 فَأَبَى",
+    "ayn-jalut:2:s2:1 فَأَبَى",
+    "ibn-battuta-yakhruju-min-tanja:2:s3:8 فَأَبَى",
+    "marah-al-arwah:61:s6:32 أَبَى"
+   ]
+  },
   {
    "root": "أ د ب",
    "past": {
@@ -2290,7 +2308,7 @@
   {
    "root": "ق د م",
    "past": {
-    "i": 57,
+    "i": 60,
     "u": 3
    },
    "pres": {
@@ -2605,7 +2623,7 @@
   {
    "root": "ه ل ك",
    "past": {
-    "a": 39
+    "a": 43
    },
    "pres": {
     "i": 19,
