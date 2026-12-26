@@ -13,7 +13,7 @@ Raf, Abdülfettâh Ebû Gudde'nin «er-Resûlü'l-muallim ﷺ» kitabının konu
 | Bir Kare ve Bir Çizgi | Buhârî 6417, 8:89 | Buhârî | yok |
 | Ondan Güzel Bir Öğretmen Görmedim | Müslim 537, 1:381-382, ilk kısım | Müslim | Azarlamayan Öğretmen |
 
-Sade anlatımlarda Peygamber ﷺ'in sözleri hadisteki lafzıyla durur, hiçbiri sadeleştirilmedi. Yalnız anlatanın cümleleri bizimdir. İkisinin sade anlatımı yoktur, çünkü hemen hemen bütünü onun sözüdür.
+Sade anlatımlarda Peygamber ﷺ'in sözleri hadisteki lafzıyla durur, hiçbiri sadeleştirilmedi. Yalnız anlatanın cümleleri bizimdir. İkisinin sade anlatımı yoktur, çünkü onlar kısa konuşmalardır; anlatım, onun sözlerini tekrar etmekten öteye geçmezdi.
 
 ## Sorular
 
