@@ -102,7 +102,7 @@ if go("zaman-sulaym-wa-al-qalam"):
       "tabyin", ("ص ٢٦٣", "p. 263", "s. 263"),
       ("the report tells the worn pen, the mending, the moving lips and what they meant; that he read and copied much is said just before it on the same page. The knife, the questions and the two sentences on hand and tongue and on the short moment are ours.",
        "körelen kalem, onarma, kıpırdayan dudaklar ve bunun ne demek olduğu haberdendir; çok okuyup çok yazdığı aynı sayfada hemen önce söylenir. Bıçak, sorular, el ile dil ve kısacık an üzerine olan iki cümle bize aittir."),
-      [("Sulaym was a scholar; he writes much and reads much.", "Süleym bir âlimdi; çok yazar, çok okurdu.",
+      [("Sulaym was a scholar; he wrote much and read much.", "Süleym bir âlimdi; çok yazar, çok okurdu.",
         [NM("سُلَيْمٌ", "sulaym-razi", "mubt"), K("عَالِمٌ،", "alim-scholar"), V("يَكْتُبُ", "kataba", SU, k="u"), KATHIRAN("كَثِيرًا"), V("يَقْرَأُ", "qaraa", SU, k="u", pre="wa"), KATHIRAN("كَثِيرًا.")]),
        ("One day he wrote until the pen was worn down.", "Bir gün yazdı, yazdı; kalemin ucu köreldi.",
         [V("كَتَبَ", "kataba", SU), Z("يَوْمًا", "yawm", H("كَتَبَ", "wrote"), mudaf=False), V("حَفِيَ", "hafiya-pen", pre="fa"), F("الْقَلَمُ.", "qalam")]),
