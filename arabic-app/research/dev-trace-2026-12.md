@@ -3277,3 +3277,32 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Owner:** no new message, no new answer on the reading page (67 of 403).
 **Next:** the cause of the two reds, a green whole run, push v494, GitHub, tell him, then stop.
 **Waiting on people:** as at 16:24.
+## 2026-12-26 20:24 UTC — v494 complete but NOT pushed: one speed check stays red in all five repeats
+
+State of the server: dev branch 37f78bd5 (v493's code b9b72add + trace entries). v494 is local, tmp/v494 at cf3442ce, worktree /home/user/q-m494; no agent is running.
+
+**The third whole run of v494 (18:32 UTC, cf3442ce): 966 checks, 963 pass, 3 fail.**
+- v344 and v350: `page.goto` timed out at 30 s. Each passed 3 of 3 when repeated alone.
+- v362 (jump into a middle chapter at 4× CPU): 80 ms against its ceiling of 65; the whole run before had 63.
+
+**v362 repeated five times at intervals, paired with v493's own page (base b9b72add, 11 pairs each). All five are red on the ceiling:**
+
+| UTC | v494 jump | v493 jump | paired ratio (limit 1.5) | ceiling |
+|---|---|---|---|---|
+| 19:25 | 73 ms | 71 ms | ×1.00 | 65 ms |
+| 19:39 | 73 ms | 74 ms | ×1.03 | 65 ms |
+| 19:54 | 75 ms | 73 ms | ×0.99 | 65 ms |
+| 20:08 | 71 ms | 71 ms | ×1.01 | 65 ms |
+| 20:23 | 73 ms | 74 ms | ×0.97 | 65 ms |
+
+An earlier pairing the same evening: 79 against 80 ms, ×1.05. The other three figures of the check (open, and the two on the grown copy) are inside their ceilings in all five.
+
+- What this shows: v494 is not slower than v493 here. v493's page passed this check earlier today at 59–64 ms and is over the ceiling on this machine now, so the likely cause is the machine; what slowed it was not found. The check's own load factor read ×1.00 each time, so it did not see the slowing.
+- What it does not show: a green suite. The rule is green before a push, so v494 was not pushed. The ceiling was not touched. The owner is asked to decide.
+- Open weakness: the jump stands at 59–65 of 65 ms even on a good day. Style and layout are nearly all of it (about 40 and 54 ms of one jump, 7 layouts). No cheap gain was found; not mended.
+
+**Reading page:** 67 of 403 questions answered, no new answer since the last entry.
+
+**Owner:** no new message since the last entry. His words in force: «You can stop after all thoose tasks are done.» No new round is started.
+
+**Waiting on the owner:** whether v494 goes to GitHub with this one check red here; the deploy of v493 (green) or v494; the 336 open questions; his 1000 sentences.
