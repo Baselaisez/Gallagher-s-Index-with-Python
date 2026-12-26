@@ -3227,3 +3227,15 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Owner:** no message since the last entry. Asked of him now: may the line of kana in tasrif-al-izzi 6:s1 drop «its noun is a hidden huwa», so that his answer on ihda can stand.
 **Next:** if the suite is green: merge the trace, push, GitHub, tell him; then the Ustadh build with hcv495 (v494); then stop, as he asked.
 **Waiting on people:** the kana line; 227 questions and the new sheets; the 1,000 sentences; the look; the lessons; a speaker; whether v492 is deployed.
+
+## 2026-12-26 12:22 UTC — v493: 951 of 952, the one red was the check's own; third whole suite runs; v494's merge begun
+
+- Second whole suite of v493 on the merged tree (10:33–11:40): 951 of 952 green, bundle and launch test green. The one red, «v493-KRT — the tapped word stays in sight», read the card at 117 of 130 px: it measured before the last of ten touch moves was drawn. The check now waits two drawn frames; the 6 px limit stays. It passed alone every time before the change and twice after it on a deliberately loaded machine. Commit 22a3faae; the trace merged in as 83b065bd (tmp/v493, worktree q-m493, not pushed).
+- Third whole suite since 11:56 (scratch v493/lastD.log, suiteD/): 710 lines so far, 0 red.
+- hcv495 reported and was merged for v494: 29 answers recorded, 22 applied, 2 in part, 4 recorded only, one (met-002, the waqf fatwa) not applied because his choice and his note disagree. Five conflicts, all ledgers and generated files; the two ledgers merged entry by entry (56 answers, 247 judged records, no entry changed on both sides). Inventory guard: nothing lost. Commit 3b45132a (tmp/v494, worktree q-m494). NOT done there yet: models refitted, fixtures remade, any whole suite.
+- The hoca's reading page got 76 new questions (370 now, 67 answered): what his answers raised (15), the three new series (45), İlk Kitabım and the Emsile road (16). The 294 old questions are unchanged and all 67 answers still find theirs.
+- Found stale: the sheet content/lessons/hoca-ems493.md still says «asla» for «lan»; the lesson data itself is right. The sheet is to be written again in v494.
+- The comparison worktree q-old492 was removed.
+**Owner:** no message since the last entry.
+**Next:** if the suite is green: push v493, GitHub, tell him with the deploy steps; then v494 (refit, Ustadh build); then stop, as he asked.
+**Waiting on people:** 303 questions on the reading page (the kana line and the waqf fatwa first); the 1,000 sentences; the look; the lessons; a speaker; whether v492 is deployed.
