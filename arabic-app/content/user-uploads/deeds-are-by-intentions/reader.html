@@ -3731,6 +3731,9 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
   .pic377 .ch-nav + .chapter-head, .pic377 #story > .chapter-head:first-child { margin-top: var(--s3); } .pic377 .ch-nav + .chapter-head + .sentence, .pic377 #story > .chapter-head:first-child + .sentence { margin-top: 0; padding-top: 0; } }
 .wk377n { display: none; } @media (max-width: 860px) { .pic377 .wk377n { display: block; margin: var(--s2) 0 0; font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); } .pic377 .meta-row > .wk377 { display: none; } .pic377 .meta-row > .chs377 { display: none; } }   /* the row of chapters under it says how many there are */
 .chapter-head > span:first-child { flex: none; white-space: nowrap; }   /* «Chapter 1» stays whole beside a long title */
+/* (v494-HIZ) the heads of the chapters that are not drawn yet, below the drawn ones, are laid out when they come near the screen: a text of forty chapters laid out every one of them, two and
+   three lines each, on every opening. The heads ABOVE the drawn chapter keep their true height, so a deep link lands where it did; a head whose own chapter or the one before it is drawn is an ordinary one again. */
+#story > .sentence ~ .chapter-head + .chapter-head { content-visibility: auto; contain-intrinsic-size: auto 3.9rem; } @media (min-width: 861px) { #story > .sentence ~ .chapter-head + .chapter-head { contain-intrinsic-size: auto 1.95rem; } }
 .ch-nav-row { scrollbar-width: none; } .ch-nav-row::-webkit-scrollbar { display: none; } .ch-pill[aria-current] { border-color: var(--accent); color: var(--accent); }
 /* a row that scrolls cuts what stands out of it: the finger's 44 px and the mark of a chapter that was read stay inside it */
 .ch-nav.ch-nav-row { padding-block: var(--s3); margin-block: 0 var(--s2); } .ch-nav-row + .chapter-head { margin-top: calc(1.6rem - var(--s3)); /* the row's foot is part of the gap: the first sentence stands where it stood */ } .ch-nav-row .ch-pill { display: inline-flex; align-items: center; gap: .3em; }
@@ -5959,8 +5962,12 @@ window.flushStoryRender = flushStoryRender;
    that work equals the one drawn at once before. Were the page then too short to centre the target (the scroll stopped at the
    bottom), jumpTo draws the rest of the window at once (WIN362.fill) and scrolls again — the target lands where it did.
    __QISSA_JUMP371 === false keeps the jump's window drawn in its task (the check's comparison). */
-const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, at: null, alone: false, story: null,
-  reset(){ if (this.io) { try { this.io.disconnect(); } catch (e) {} } this.io = null; this.on = false; this.settled = true; this.ensure = null; this.fill = null; } };
+/* (v494-HIZ) the sentence a jump or a review note opened the text for (`pin`) stands still while the chapters around it are drawn: the card's smooth step under the word ended on a stale
+   offset when a chapter was drawn above it meanwhile (phone width: 2 search hits of 274 ended a screen or more away). Once the reader has scrolled it out of sight the page is the browser's again. */
+const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, at: null, alone: false, story: null, pin: null, y: null,
+  hold(draw){ const e = this.pin, root = document.documentElement; let y = 0; if (e) { const b = e.isConnected && e.getBoundingClientRect(); if (!b || b.bottom < 0 || b.top > innerHeight) { this.pin = null; root.style.overflowAnchor = ""; } else { y = this.y != null && Math.abs(b.top - this.y) < 1.5 ? this.y : b.top; this.y = y; root.style.overflowAnchor = "none"; } }
+    const v = draw(); if (this.pin) { const d = e.getBoundingClientRect().top - y; if (Math.abs(d) >= .5) window.scrollBy({ top: d, behavior: "instant" }); } return v; },
+  reset(){ this.y = null; if (this.pin) { this.pin = null; document.documentElement.style.overflowAnchor = ""; } if (this.io) { try { this.io.disconnect(); } catch (e) {} } this.io = null; this.on = false; this.settled = true; this.ensure = null; this.fill = null; } };
 const WIN362_CH = 10;   // (v362-S) a text is windowed above RENDER_SYNC_MAX sentences, or from this many chapters (the Sīra: 12 today, ~150 whole)
 let STORY_JOBS362 = [];   // [{sen, ch, si}] of the text being read, in reading order — SENTENCE_FLAT's order once everything is in
 function ensureChapter362(n){ if (WIN362.on && WIN362.ensure) WIN362.ensure(n); }
@@ -6072,7 +6079,7 @@ const ReviewNotes = {
     const sec = [...document.querySelectorAll("#story .chapter-head")].filter(h => String(h.dataset.ch) === String(n.ch)).map(h => { let e = h.nextElementSibling; while (e && !e.classList.contains("chapter-head")) { if (e.classList.contains("sentence") && e.dataset.id === n.sid) return e; e = e.nextElementSibling; } return null; })[0];
     if (sec && alone372 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement, r = sec.getBoundingClientRect();
       if (se.scrollTop + r.top + r.height / 2 - se.clientHeight / 2 > se.scrollHeight - se.clientHeight - 1) WIN362.fill(); }
-    if (sec) { sec.scrollIntoView({ behavior: opened && WIN362.on ? "auto" : "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
+    if (sec) { if (opened && WIN362.on) WIN362.pin = sec; sec.scrollIntoView({ behavior: opened && WIN362.on ? "auto" : "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
   // the Progress section
   statsHtml(){ const E = escapeAttr, d = this.load(), notes = this.all();
     const row = n => `<div class="rev-note"><span class="ar" lang="ar">${E(n.ar || "")}</span><span class="kind ${n.kind === "ok" ? "ok" : ""}">${E(this.kindLbl(n.kind))}</span>${n.word ? `<b lang="ar">${E(n.word)}</b> ` : ""}${n.problem ? E(n.problem) : ""}${n.fix ? ` → <i>${E(n.fix)}</i>` : ""}
@@ -6105,9 +6112,9 @@ const Ul491 = {
   marks(entry){ const d = entry && entry.level > 0 ? entry.level - this.base() : 0; return d >= 2 ? ["up491", "far491"] : d > 0 ? ["up491"] : []; },
   set(k){ state.underlines = k !== "off"; if (k !== "off") state.ulKind = k; try { localStorage.setItem(this.KEY, k); } catch (e) {} this.paint(); },
   paint(){ const U = ui(), k = this.now(); storyEl.classList.toggle("underlines", state.underlines); storyEl.classList.toggle("ul-all", state.ulKind === "all");
-    const b = document.getElementById("ulToggle"); if (b) { b.classList.toggle("on", state.underlines); b.textContent = U.ul491Bar.replace("{k}", U["ul491_" + k]); b.title = U["ul491h_" + k]; b.removeAttribute("aria-pressed"); }
+    const b = document.getElementById("ulToggle"); if (b) { b.classList.toggle("on", state.underlines); put494(b, U.ul491Bar.replace("{k}", U["ul491_" + k])); b.title = U["ul491h_" + k]; b.removeAttribute("aria-pressed"); }
     const g = document.getElementById("legend"); if (g) g.dataset.ul = k;
-    for (const [id, t] of [["legUp491", U.ul491Up], ["legFar491", U.ul491Far]]) { const e = document.getElementById(id); if (e) e.textContent = t; } },
+    for (const [id, t] of [["legUp491", U.ul491Up], ["legFar491", U.ul491Far]]) { put494(document.getElementById(id), t); } },
 };
 // v491-DSA END
 /* (v495-HCV) what stands beside a sentence (content/yaninda495.json): a weak ḥadīth says so in one line; a note is a box that opens, and stands open where it must be read */
@@ -6326,7 +6333,7 @@ function renderStory(open362){
          wait for the next frame — a jump that brings ten small chapters into the margin no longer draws them in one task */
       const want = []; let pumping = false;
       const pump = () => { pumping = false; if (gen !== RENDER_GEN || !WIN362.on) return; const t0 = performance.now(); let n = 0;
-        while (want.length && (n === 0 || performance.now() - t0 < RENDER_MS144)) { const ch = want.shift(); if (!chIn(ch)) { renderCh(ch); n++; } }
+        WIN362.hold(() => { while (want.length && (n === 0 || performance.now() - t0 < RENDER_MS144)) { const ch = want.shift(); if (!chIn(ch)) { renderCh(ch); n++; } } });
         if (want.length) { pumping = true; requestAnimationFrame(pump); } };
       if (typeof IntersectionObserver === "function") { const io = WIN362.io = new IntersectionObserver(es => { if (gen !== RENDER_GEN) return;
           es.forEach(e => { if (!e.isIntersecting) return; const ch = order.find(c => heads.get(c) === e.target); if (ch && !chIn(ch)) { if (!want.includes(ch)) want.push(ch); } else io.unobserve(e.target); });
@@ -6340,7 +6347,7 @@ function renderStory(open362){
     if (keep362) { const h = heads.get(order[c0]); if (h) window.scrollBy(0, h.getBoundingClientRect().top - keep362.top); }
     if (w >= win.length) settle();
     else { const more = () => { if (gen !== RENDER_GEN || !STORY_RENDER_FLUSH) return; const t0 = performance.now(); let n = 0;
-        while (w < win.length && (n < RENDER_MIN144 || (n < RENDER_BATCH && performance.now() - t0 < RENDER_MS144))) { one(win[w++]); n++; } sortFlat();
+        WIN362.hold(() => { while (w < win.length && (n < RENDER_MIN144 || (n < RENDER_BATCH && performance.now() - t0 < RENDER_MS144))) { one(win[w++]); n++; } sortFlat(); });
         if (w < win.length) requestAnimationFrame(more); else settle(); };
       requestAnimationFrame(more); }
   } else
@@ -9513,7 +9520,7 @@ function updatePlayAllBtn(){
   PlayerPill.sync();   // wave 80
   const btn = document.getElementById("playAll");
   if (!btn) return;
-  btn.textContent = playAllActive ? ui().stopAll : ui().playAll;
+  put494(btn, playAllActive ? ui().stopAll : ui().playAll);
   btn.classList.toggle("on", playAllActive);
   btn.setAttribute("aria-pressed", String(playAllActive));
 }
@@ -10171,7 +10178,7 @@ const Kart493 = {
   // the frame of the sheet that is about to be shown
   frame(){ const n = this.next, was = this.at, on = sheet.classList.contains("show"); this.next = null; clearTimeout(this.tm);
     if (!n) { if (was || /(half|whole|side)493/.test(sheet.className)) this.set(""); this.el = null; return; }   // a sheet opened while the card still goes down is not half a sheet
-    const other = n.el !== this.el; this.el = n.el; if (other) { this.h = 0; this.big = false; this.was = new WeakSet(); } if (other || !on) sheet.scrollTop = 0;
+    const other = n.el !== this.el; this.el = n.el; if (other) { this.h = 0; this.big = false; this.was = new WeakSet(); } if (other || !on) { this.top0 = true; delete sheet.dataset.y366; }   /* (v494-HIZ) to its top in shown(), with the one layout that measures the card: written here it cost a layout of its own */
     if (!on || was !== n.at) this.set(n.at); },
   set(at){ const c = sheet.classList, jump = at === "side" || c.contains("side493"); this.at = at; if (jump) { sheet.style.transition = "none"; if (at === "side") this.top(); } sheet.style.transform = "";
     for (const k of ["half", "whole", "side"]) c.toggle(k + "493", k === at); c.remove("pull493"); if (at !== "half") c.remove("over493"); this.mark(); if (jump) { void sheet.offsetWidth; sheet.style.transition = ""; } },   // the column does not come from below, nor go there
@@ -10180,21 +10187,22 @@ const Kart493 = {
   // what the browser itself brings into sight (the keyboard's next word, the sentence that is being read) stops above the half card, not under it
   pad(){ document.documentElement.style.scrollPaddingBottom = this.at === "half" ? "46dvh" : ""; },
   // the card is on the page: its name, its height, its line in sight
-  shown(){ if (!this.at) return; SHEET_OPENER = this.el; const g = sheetInner.querySelector(".w-g1"), w = sheetInner.querySelector(".ws-ar"); sheet.setAttribute("aria-label", ui().k493T + ": " + (w ? w.textContent : "") + (g ? ", " + g.textContent : ""));
+  top0: false,
+  shown(){ if (this.top0) { this.top0 = false; sheet.scrollTop = 0; } if (!this.at) return; SHEET_OPENER = this.el; const g = sheetInner.querySelector(".w-g1"), w = sheetInner.querySelector(".ws-ar"); sheet.setAttribute("aria-label", ui().k493T + ": " + (w ? w.textContent : "") + (g ? ", " + g.textContent : ""));
     if (this.at === "half") this.fit(); if (this.free()) { this.still(true); this.see(); } },
   // the height of the three things; the same word's full card never makes it lower, so its buttons stay under the thumb
   need(){ const H = sheetInner.querySelector(".ws-head"); if (!H) return 0; const a = H.children, px = e => e ? e.offsetHeight : 0; return px(H.querySelector(".ws-main")) + px(H.querySelector(".ws-acts")) + 44 + 24 + 16; },
   // (v494-CEV) the teacher open on the half card: the card takes its 46 % and scrolls, never more; the bar, another word or a card drawn anew give it back
   big: false,
   room(on){ if (!on && !this.big) return; this.big = !!on && this.at === "half"; if (!this.big) this.h = 0; if (this.at === "half") this.fit(); },
-  fit(){ const n = this.big ? innerHeight : this.need(); if (!n) return; this.h = Math.max(this.h, n); sheet.style.setProperty("--h493", `calc(${this.h}px + env(safe-area-inset-bottom, 0px))`); sheet.classList.toggle("over493", this.h > innerHeight * .46 + 1); },
+  fit(){ const n = this.big ? innerHeight : this.need(); if (!n) return; this.h = Math.max(this.h, n); if (this.h0 !== this.h) sheet.style.setProperty("--h493", `calc(${this.h0 = this.h}px + env(safe-area-inset-bottom, 0px))`); sheet.classList.toggle("over493", this.h > innerHeight * .46 + 1); },
   half(){ return Math.min(innerHeight * .46, Math.max(this.h || this.need(), 200)); },
   bar(){ const n = document.querySelector("nav.controls"); if (!n || !n.offsetParent) return [0, 0]; return [(parseFloat(getComputedStyle(n).top) || 0) + n.offsetHeight, n.getBoundingClientRect().bottom]; },
   top(){ const [stuck, now] = this.bar(), y = Math.round(Math.max(stuck, Math.min(now, innerHeight * .5)) + 10) + "px"; if (this.y !== y) sheet.style.setProperty("--top493", this.y = y); },
   // the smallest move that shows the sentence, or its line, or the word, between the bar and the card
   see(){ const el = this.el, s = el && el.isConnected && el.closest(".sentence"); if (!s) return; const top = this.bar()[0] + 6, bot = (this.at === "half" ? innerHeight - sheet.offsetHeight : innerHeight) - 10; let r = null;
     for (const e of [s, el.closest(".ar-line"), el]) { r = e && e.getBoundingClientRect(); if (r && r.height <= bot - top) break; } if (!r) return;
-    const y = r.bottom > bot ? r.bottom - bot : r.top < top ? r.top - top : 0; if (Math.abs(y) > 1) window.scrollBy({ top: y, behavior: reducedMotion() ? "auto" : "smooth" }); },
+    const y = r.bottom > bot ? r.bottom - bot : r.top < top ? r.top - top : 0; if (Math.abs(y) > 1) window.scrollBy({ top: y, behavior: reducedMotion() || (WIN362.pin && WIN362.pin === s) ? "auto" : "smooth" }); },
   // half ↔ whole: the sheet is laid out whole and MOVED (transform alone); it is cut to its half only when it stands still
   off(y, move){ if (!move) sheet.style.transition = "none"; else sheet.style.transition = ""; sheet.style.transform = y === null ? "" : `translate(-50%, ${Math.round(y)}px)`; },
   go(at, from){ clearTimeout(this.tm); const c = sheet.classList, calm = reducedMotion(); if (at === "") { this.off(null, true); return closeSheet(); }
@@ -26580,8 +26588,9 @@ function jumpTo(storyId, senId, ti, chN){
   if (!st) return;
   const wantCh = chN === undefined || chN === null || Number.isNaN(chN) ? null : Number(chN);
   const tc362 = (st.chapters || []).find(c => (wantCh === null || c.n === wantCh) && (c.sentences || []).some(s => s.id === senId));   // (v362-S)
-  let alone371 = false;
-  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; Visit380.begin(st); openStory(st); }   // (v371-W) its chapter alone in this task
+  let alone371 = false, opened = false;
+  if (!CUR || CUR.id !== st.id) { opened = true; if (ti != null) sheetInner.textContent = "";   /* (v494-HIZ) the search's hits, or the last word's card: this word's card takes their place below, in this same task; left in, they were styled and laid out once more with the page */
+    WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; Visit380.begin(st); openStory(st); }   // (v371-W) its chapter alone in this task
   closeSheet();
   if (WIN362.on) { if (tc362) ensureChapter362(tc362.n); } else flushStoryRender();
   const found = SENTENCE_FLAT.find(({ sen, ch }) => sen.id === senId && (wantCh === null || ch.n === wantCh));
@@ -26589,7 +26598,7 @@ function jumpTo(storyId, senId, ti, chN){
     setTimeout(() => { openSearch(); }, 0);
     return;
   }
-  found.sec.scrollIntoView({ block: "center" });
+  found.sec.scrollIntoView({ block: "center" }); if (opened && WIN362.on) WIN362.pin = found.sec;
   /* (v371-W) the chapters after the target arrive a frame later: if the page ran out below it (the scroll stopped at the bottom, so the
      target is not where the whole window would put it), draw the window now and scroll again — the same place as before */
   if (alone371 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement;
@@ -56224,6 +56233,9 @@ const Page491 = {
   sync(){ if (this.later) this.later(); },
 };
 sheetInner.addEventListener("click", () => setTimeout(() => Page491.sync(), 0));
+/* (v494-HIZ) a text or a name that already stands there is not written again: each writing made the bar be laid out anew, three times in one jump */
+function put494(el, t){ if (el && el.textContent !== t) el.textContent = t; }
+function attr494(el, k, v){ if (el && el.getAttribute(k) !== v) el.setAttribute(k, v); }
 function syncTabbar(){
   const bar = document.getElementById("tabbar");
   if (!bar) return;
@@ -56234,16 +56246,15 @@ function syncTabbar(){
   bar.querySelectorAll("[data-nav]").forEach(b => {
     const k = b.dataset.nav;
     b.classList.toggle("on", k === here);
-    if (k === here) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");   // (v317 · handoff 5)
+    if (k === here) attr494(b, "aria-current", "page"); else b.removeAttribute("aria-current");   // (v317 · handoff 5)
     // Games play from wherever you are — the whole library at the front door,
     // this story once one is open — so the tab is always live.
     b.disabled = false;
-    const lbl = b.querySelector(".tb-l");
-    if (lbl) lbl.textContent = ui()["nav_" + k];
-    b.setAttribute("aria-label", ui()["nav_" + k]);
+    put494(b.querySelector(".tb-l"), ui()["nav_" + k]);
+    attr494(b, "aria-label", ui()["nav_" + k]);
   });
   const n = dueCards().length, badge = document.getElementById("navDeckCount");
-  if (badge) { badge.hidden = !n; badge.textContent = n > 99 ? "99+" : String(n); }
+  if (badge) { badge.hidden = !n; put494(badge, n > 99 ? "99+" : String(n)); }
   try { Front491.bar(); } catch (e) {}   // (v491-GOR)
 }
 ["sarfItems", "caseItems", "roleItems", "hamzaItems", "shartItems", "nidaItems",
