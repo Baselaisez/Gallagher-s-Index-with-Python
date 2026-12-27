@@ -3362,3 +3362,13 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **Not done by me:** the deploy was not started again; that is the owner's step. He is told what happened and to run it once more.
 - **Waiting on the owner:** the deploy again; the 1000 sentences; 336 of 403 questions (none new at 16:22).
 - **Running:** nothing.
+
+## 2026-12-27 20:22 UTC — v494 is live: the owner's second deploy succeeded
+
+- **The owner, about 19:05:** «Ok, I ran the deploy again, check it».
+- **Deploy run 52156989769:** started 19:05:26, success at 19:13:24. The host answered at once this time (no time-out in the log); nothing had been changed in the code, the form or the workflow between the two runs. Why the host was silent at 15:39–15:56 is still not known.
+- **What was sent:** bundle qissa-web-v494, 484 files, 61 MB; upload 19:07:58–19:13:23. An update sends 1.80 MB (43 of 48 changed files as deltas) instead of 12.41 MB. 322 files of the build before are kept, 345 of older builds were removed.
+- **Checked by the run itself on the live address:** «live sw.js: qissa-v494 (this build: qissa-v494)». The step before it was v491, so v492 and v493 went live with this one.
+- **Not checked:** the site on a real phone, and an iPhone older than iOS 16.4 (v491 could not start there; mended since v492, never tried on a device). The owner was given four things to look at.
+- **At 18:22** nothing had changed, so no entry was written.
+- **Running:** nothing; no new round is started. **Waiting on the owner:** a look at the live site, the 1000 sentences, 336 of 403 questions (none new at 20:22).
