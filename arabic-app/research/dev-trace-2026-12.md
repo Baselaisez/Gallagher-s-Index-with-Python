@@ -3353,3 +3353,12 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **The owner was told** that v494 is green, with the deploy steps. No deploy run yet: the last one is of 25 December, 15:37, v491. v494 holds v492 and v493 too.
 - **Running:** nothing. He said «You can stop after all thoose tasks are done»: no new round is started.
 - **Waiting on the owner:** the deploy; the 1000 sentences; 336 of 403 questions (67 answered, none new at 14:22); the look; the lessons' decisions; a speaker.
+
+## 2026-12-27 16:22 UTC — the owner's deploy of v494 failed: the web host did not answer; nothing was uploaded
+
+- **Deploy run 52131364437**, started by the owner at 15:37, failed at 15:56 in the step «Upload». The build before it was right (bundle qissa-web-v494, 484 files, 61 MB, protocol ftps, ordered).
+- **Cause as far as the log shows:** the runner never got a connection to the host's FTP port: every try ended in «Timeout - reconnecting», from the first one (15:39) to the last (15:56). No login, no file sent, nothing removed. So the site should still be v491; this could not be looked at from here (the network does not allow qissapp.com).
+- **Not known:** whether the host was down at that time or its firewall refused that GitHub machine. The same form, secrets and protocol worked on 25 December (v491).
+- **Not done by me:** the deploy was not started again; that is the owner's step. He is told what happened and to run it once more.
+- **Waiting on the owner:** the deploy again; the 1000 sentences; 336 of 403 questions (none new at 16:22).
+- **Running:** nothing.
