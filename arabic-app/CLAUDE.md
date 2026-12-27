@@ -25274,3 +25274,11 @@ All 29 stand in `content/hoca494_cevap.json` (56 now) with question, choice, his
 - **What failed first.** Two silences («نُورُ الدِّينِ», «كَالزَّيْدُونَ») had no effect, because `f.c` carries no «الـ». Two of five planted faults passed the checks (`ask`, the .05): a check for each was added; all five are red now.
 - **Rebuild.** Changing a rule: the JSON, the twin and the block together, then `node tools/slip494_fixture.js LIST.json` and `python3 -m unittest qissa_core.tests.test_slip494`.
 - **Open, for the hoca**: the texts of section `slip`; `marah-al-arwah` 23:s6 «لَمْ يَنْتَقِلُ» → «يَنْتَقِلْ»?; `al-maqamat-birgivi` 1:s4 «أَرْبَعَةُ مَرَاتِبَ» → «أَرْبَعُ مَرَاتِبَ»? (texts not changed).
+
+## v494-HIZ — the chapter jump (2026-12-27)
+
+- **Why.** Check v362's jump stood over its 65 ms ceiling here for v493 and v494 alike (66 to 75 ms). Now 55 to 56 against v493's 66 to 70 in the same runs. No ceiling moved.
+- **What.** (1) CSS: `#story > .sentence ~ .chapter-head + .chapter-head` is `content-visibility: auto`. Only heads BELOW a drawn chapter; the ones above keep their true height, or a deep link lands elsewhere. (2) `jumpTo` empties `sheetInner` before it opens a text for a word: the new card is written in the same task. (3) `Kart493.frame` leaves the scroll to `shown()`: one layout. (4) `put494` / `attr494`: a text or a name that stands there already is not written again.
+- **`WIN362.pin` / `hold(draw)`.** The sentence a jump or a note opened the text for stands still while chapters are drawn around it; the browser's own anchoring is off while it is pinned, and back once the reader scrolls it away. `see()` steps at once, not smoothly, while its sentence is pinned: a smooth step ended on a stale offset. New code that draws into an open window goes through `WIN362.hold`.
+- **Tried, no use.** Trailing `:is()` lists written out (1 ms); `content-visibility` on the pills (0). The pill row a frame later is faster, but v362 asks for all 150 pills in the jump's own task.
+- **Measuring.** Sentence ids repeat between chapters: look a sentence up with `SENTENCE_FLAT.find(x => x.sen === sen)`, never with `[data-id]` alone. Check `v494-HIZ` is red on v493's page (two landings at 390 px).
