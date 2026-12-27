@@ -26469,6 +26469,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('the page holds too many nodes: ' + JSON.stringify(r));
     if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
   });
+  // (v494-HIZ) where a jump ends: the word's card steps the sentence into sight while the chapters around it are still being drawn; the step ended on a stale offset
+  await check('v494-HIZ — a search hit and a review note end ON their sentence: phone width and wide, three chapters of the long texts, once the chapters around it are drawn the sentence is on the screen, and a word of it still opens its card', async () => {
+    const bad = [];
+    for (const [w, h] of [[390, 844], [1280, 720]]) { const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      try { await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
+        const p = await ctx.newPage(); await p.goto(url, { timeout: 180000 }); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
+        const r = await p.evaluate(async () => { const out = []; let n = 0;
+          const still = async () => { let same = 0, y = -1; for (let i = 0; i < 900 && same < 12; i++) { await new Promise(r => requestAnimationFrame(r)); const k = window.scrollY; if (k === y && !(WIN362.on && !WIN362.settled)) same++; else same = 0; y = k; } };
+          for (const [id, ch] of [['al-sira-al-nabawiyya-nadwi', 125], ['al-sira-al-nabawiyya-nadwi', 139], ['mukhtasar-al-manar', 13]]) { const st = STORIES.find(s => s.id === id), mc = st && st.chapters.find(c => c.n === ch); if (!mc) { out.push('no chapter ' + id + ' ' + ch); continue; }
+            const ms = mc.sentences[mc.sentences.length - 1];
+            for (const k of ['jump', 'note']) { closeSheet(); renderLibrary(); window.scrollTo(0, 0); if (k === 'jump') jumpTo(st.id, ms.id, 0, mc.n); else ReviewNotes.goto({ story: st.id, ch: mc.n, sid: ms.id }); await still(); n++;
+              const f = SENTENCE_FLAT.find(x => x.sen === ms), b = f && f.sec.getBoundingClientRect(); if (!b || b.bottom < 0 || b.top > innerHeight) out.push(k + ' ' + st.id + ' ' + ch + ' ' + (b ? Math.round(b.top) : 'not drawn'));
+              if (k === 'jump' && !sheetInner.querySelector('.ws-head')) out.push('no card ' + st.id + ' ' + ch); } }
+          closeSheet(); return { out, n }; });
+        if (r.n !== 6) bad.push(w + ': ' + r.n + ' of 6 tried'); bad.push(...r.out.map(x => w + ': ' + x)); } finally { await ctx.close(); } }
+    if (bad.length) throw new Error(bad.join('; '));
+  });
   // <<< v362-S
   // >>> v367-S
   await check('v367 — speed IX: the typed sentence answers at once, then fills in — at 4× CPU on the hosted copy (Quiet held): the Jumla lab\'s first reading comes before its two score lines (which fill after it), a typed 12-word sentence paints its words\' skeleton («…» where each line will stand) within budget and its whole reading in slices (no long task over budget), the stepped page equals the one-shot renderJumlaOut() string; the Harfler page\'s 97 closed rows are laid out only near the screen (content-visibility) and the page paints within budget', async () => {
