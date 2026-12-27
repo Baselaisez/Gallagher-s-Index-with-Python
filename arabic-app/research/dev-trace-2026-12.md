@@ -3335,3 +3335,12 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **A wrong claim, corrected:** I first told the owner that the old page lands up to 34,000 px away, and wrote in the code that every fourth chapter was hit. My script had looked the sentence up by a number that repeats between chapters. He was told; the code's comment was corrected before any commit.
 - **Not known:** why the same page reads 58 ms at one hour and 84 at another on this machine; the check's load factor stays ×1.00 all the time.
 - **Waiting on people:** nothing new. 67 of 403 questions answered at the last reading (08:22).
+
+## 2026-12-27 12:22 UTC — v494: the jump's work committed, all gates green, the whole suite is running
+
+- **Commits on tmp/v494 (local, not pushed):** d9d02a6f (the jump), 6a0ba111 (merge of the trace), 86c926dd (the note in CLAUDE.md).
+- **New check `v494-HIZ`:** a search hit and a review note end on their sentence, three chapters, at 390 and 1280 px. Red twice on v493's page (two landings at 390 px), green on today's.
+- **Old and new page side by side,** six views at 390 and 1280 px: ten pictures identical, two shifted by one pixel (rounding).
+- **Release gates in check mode:** all green, 13 min 41 s. They rewrote one story's own page (deeds-are-by-intentions) with a build difference; it was put back, not committed.
+- **Running:** the whole suite on 86c926dd since 12:13, logs in `$S/v494/suiteD`; at 12:22 one shard of 13 done, 38 checks, 0 red. After it: bundle and launch test, push to the dev branch, GitHub.
+- **Waiting on people:** nothing new.
