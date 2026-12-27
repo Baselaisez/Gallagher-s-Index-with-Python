@@ -3344,3 +3344,12 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **Release gates in check mode:** all green, 13 min 41 s. They rewrote one story's own page (deeds-are-by-intentions) with a build difference; it was put back, not committed.
 - **Running:** the whole suite on 86c926dd since 12:13, logs in `$S/v494/suiteD`; at 12:22 one shard of 13 done, 38 checks, 0 red. After it: bundle and launch test, push to the dev branch, GitHub.
 - **Waiting on people:** nothing new.
+
+## 2026-12-27 14:22 UTC — v494 is on the dev branch and green on GitHub; the work stops here, as the owner asked
+
+- **Whole suite on 86c926dd:** 967 checks, 967 pass, 0 fail (shards 1949 s, speed pass 855 s). The jump there: 55 ms against 64, ceiling 65. This time the base was 0c1877c8, the stamp commit of v494 itself; the three runs named at 11:50 were against v493.
+- **Bundle and launch test for v494:** 68 of 68 pass, the same lines as in the launch test before the jump's work.
+- **Pushed 13:09: 41b35463** (tmp/v494 → the dev branch; the hadith's own page now follows the reader). **GitHub run 52113404961 green at 13:29**, 14 jobs passed, 2 skipped by design. The content inventory check: nothing lost. Its first run after the push failed only because my shell had not loaded the browser's path; repeated, it is green.
+- **The owner was told** that v494 is green, with the deploy steps. No deploy run yet: the last one is of 25 December, 15:37, v491. v494 holds v492 and v493 too.
+- **Running:** nothing. He said «You can stop after all thoose tasks are done»: no new round is started.
+- **Waiting on the owner:** the deploy; the 1000 sentences; 336 of 403 questions (67 answered, none new at 14:22); the look; the lessons' decisions; a speaker.
