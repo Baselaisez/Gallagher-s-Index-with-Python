@@ -3265,3 +3265,73 @@ Nothing merged or pushed since v492 (4374366a) except this trace. The figures be
 **Owner:** no new message. Standing: «You can stop after all thoose tasks are done.»
 **Next:** whole suite green, push v494, GitHub green, tell him, then stop.
 **Waiting on people:** 336 questions on the reading page (403, 67 answered); the 1,000 sentences; the deploy of v493 (none on record); the look; the lessons; a speaker.
+
+## 2026-12-26 18:23 UTC — v494 stamped, hosted copy tried; the third whole run shows two reds
+
+- v494, second whole run (17:20): 966 checks, 965 pass, 1 fail. The hosted copy's core slice was 731,774 bytes gzip over the budget of 728,000: the word lists of «Cümleme bak» (8 KB). They now ride in the last body slice, as the Ustadh's other tables do; the core is 723,094. The budget did not move.
+- One more red found outside the browser suite: the source file of the page's model lines (tools/ml/second_page377.js) had stayed behind the page after v494-CUM; brought level, the unit tests pass.
+- Stamped «qissa-v494» (16:24, release gates green; Dart not run here, GitHub runs it). Hosted bundle 62.7 MB; launch test 69 of 69, with the update from v491 (the live version); «Cümleme bak» tried in the hosted reader: the planted slip found, the right sentence left alone.
+- Third whole run started 17:36 on the tree to be pushed.
+- The third run, still in its speed pass, shows 2 fails, both about the «rule of the day» (v344, and v350's comparison of the hosted copy's rule with the repository reader's). Both passed in the run before (17:20), and only the place of one table changed since. Cause not known at the time of this entry.
+- Not pushed: tmp/v494 (worktree q-m494) stands on the merge of 16:24's trace; the dev branch holds v493.
+**Owner:** no new message, no new answer on the reading page (67 of 403).
+**Next:** the cause of the two reds, a green whole run, push v494, GitHub, tell him, then stop.
+**Waiting on people:** as at 16:24.
+## 2026-12-26 20:24 UTC — v494 complete but NOT pushed: one speed check stays red in all five repeats
+
+State of the server: dev branch 37f78bd5 (v493's code b9b72add + trace entries). v494 is local, tmp/v494 at cf3442ce, worktree /home/user/q-m494; no agent is running.
+
+**The third whole run of v494 (18:32 UTC, cf3442ce): 966 checks, 963 pass, 3 fail.**
+- v344 and v350: `page.goto` timed out at 30 s. Each passed 3 of 3 when repeated alone.
+- v362 (jump into a middle chapter at 4× CPU): 80 ms against its ceiling of 65; the whole run before had 63.
+
+**v362 repeated five times at intervals, paired with v493's own page (base b9b72add, 11 pairs each). All five are red on the ceiling:**
+
+| UTC | v494 jump | v493 jump | paired ratio (limit 1.5) | ceiling |
+|---|---|---|---|---|
+| 19:25 | 73 ms | 71 ms | ×1.00 | 65 ms |
+| 19:39 | 73 ms | 74 ms | ×1.03 | 65 ms |
+| 19:54 | 75 ms | 73 ms | ×0.99 | 65 ms |
+| 20:08 | 71 ms | 71 ms | ×1.01 | 65 ms |
+| 20:23 | 73 ms | 74 ms | ×0.97 | 65 ms |
+
+An earlier pairing the same evening: 79 against 80 ms, ×1.05. The other three figures of the check (open, and the two on the grown copy) are inside their ceilings in all five.
+
+- What this shows: v494 is not slower than v493 here. v493's page passed this check earlier today at 59–64 ms and is over the ceiling on this machine now, so the likely cause is the machine; what slowed it was not found. The check's own load factor read ×1.00 each time, so it did not see the slowing.
+- What it does not show: a green suite. The rule is green before a push, so v494 was not pushed. The ceiling was not touched. The owner is asked to decide.
+- Open weakness: the jump stands at 59–65 of 65 ms even on a good day. Style and layout are nearly all of it (about 40 and 54 ms of one jump, 7 layouts). No cheap gain was found; not mended.
+
+**Reading page:** 67 of 403 questions answered, no new answer since the last entry.
+
+**Owner:** no new message since the last entry. His words in force: «You can stop after all thoose tasks are done.» No new round is started.
+
+**Waiting on the owner:** whether v494 goes to GitHub with this one check red here; the deploy of v493 (green) or v494; the 336 open questions; his 1000 sentences.
+## 2026-12-26 22:52 UTC — v494 still held back: v362's jump red three more times, on the restarted machine
+
+State: dev branch 6a417a53 (v493's code + trace). v494 is local, tmp/v494 at cf3442ce, clean, /home/user/q-m494. No agent is running.
+
+The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was repeated on it, paired with v493's own page (b9b72add), 11 pairs each:
+
+| UTC (end) | v494 jump | v493 jump | paired ratio (limit 1.5) | ceiling |
+|---|---|---|---|---|
+| 22:39 | 70 ms | 69 ms | ×1.03 | 65 ms, FAIL |
+| 22:46 | 71 ms | 70 ms | ×1.06 | 65 ms, FAIL |
+| 22:52 | 68 ms | 67 ms | ×0.99 | 65 ms, FAIL |
+
+- Three tries before these (22:24–22:32) were cut by a 170 s limit I had set too short (a run needs 6 to 7 minutes). They gave no figure and count for nothing.
+- With the five of the last entry: eight finished repeats, eight red on the ceiling, v493's page over it in all eight as well. A restart did not bring the figure back. Why the machine gives 67–74 ms now for v493's page, where it gave 59–64 earlier today, is not known.
+- No more repeats are planned: repeating until one passes would not be a proof. The ways on are the owner's word to push with this check red here, or real work on the jump (style and layout).
+
+**Reading page:** 67 of 403 answered, none new. **Owner:** no message since the last entry; the question whether to push v494 was put to him at about 20:30 UTC and is open.
+
+## 2026-12-27 11:50 UTC — v494: the chapter jump made faster (v362 green three times), one landing fault found and mended, the whole suite starts now
+
+- **No entries at 00:22, 02:22, 04:22, 06:22 and 08:22**: nothing had changed. The 10:22 firing is answered here, later, so that the push did not disturb a running measurement.
+- **The owner, 27 December, about 08:25 UTC:** «Fix the speed after I'll deploy v494». Read as: first the speed, then he deploys v494. He was told that reading, and that he can say so if he wants v494 pushed before; no answer yet.
+- **What was changed** (worktree q-m494, on top of cf3442ce, not pushed): the heads of chapters that are not drawn yet, below the drawn ones, are laid out when they come near the screen; the last card's content is emptied before a jump draws the page (the new word's card takes its place in the same task); the card is measured with one layout, not two; the tab bar and three buttons are not written again with the text they already have.
+- **Check v362, page against v493 (b9b72add), jump, ceiling 65 ms:** before the work 8 of 8 repeats red (67–75 ms). With the heads alone 65 (green), 66 (red). With the pill row drawn a frame later 64, 67, 70 (red). As it stands now **56 / 70, 55 / 67, 56 / 66 — three of three green, all four v362 checks**. The other three figures of the check are where they were. The ceiling was not moved and the check was not touched.
+- **Tried and dropped:** drawing the other chapters' pills a frame later (the check asks for all 150 pills in the jump's own task; the code went back, not the check); opening 9 trailing «:is()» lists in the style sheet (67 → 66 ms, nothing); content-visibility on the pills (50.6 → 50.3, nothing); hiding the closed sheet's content by a general rule (as good as emptying it, but it could break other sheets).
+- **A fault of my own on the way:** the heads rule alone made one jump and one review note of 274 on a wide screen (al-Nadwī, chapter 139) end 33,356 px away; v362's behaviour check caught it. **A fault that was already in v493:** at phone width 2 search hits of 274 in the long texts ended off the sentence (al-Nadwī ch. 125 by 14,019 px, Mukhtaṣar ch. 13 by 1,702), because the card's smooth step under the word ended on a stale offset. The sentence is now held in place while the chapters around it are drawn: 0 of 274 jumps and 0 of 274 notes, at 390 and at 1280 px.
+- **A wrong claim, corrected:** I first told the owner that the old page lands up to 34,000 px away, and wrote in the code that every fourth chapter was hit. My script had looked the sentence up by a number that repeats between chapters. He was told; the code's comment was corrected before any commit.
+- **Not known:** why the same page reads 58 ms at one hour and 84 at another on this machine; the check's load factor stays ×1.00 all the time.
+- **Waiting on people:** nothing new. 67 of 403 questions answered at the last reading (08:22).
