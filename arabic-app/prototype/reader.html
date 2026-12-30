@@ -6449,7 +6449,7 @@ const LIB_SOURCES = [
   { id: "fiqh",     k: "Fiqh",     ar: "الْفِقْه",      test: id => /^(kitab-al-|fiqh-)/.test(id) },   // (v376-FQH) the received chapters of al-Qudūrī (kitab-al-*) and fiqh told as stories and riddles (fiqh-*)
   { id: "maqamat",  k: "Maqamat",  ar: "الْمَقَامَات",  test: id => /^al-maqamat/.test(id) },
   { id: "muallim",  k: "Muallim",  ar: "النَّبِيُّ الْمُعَلِّمُ ﷺ", test: id => /^hadith-muallim-/.test(id) },   // (v494-MUA) the Prophet as a teacher: received ḥadīths, and easy retellings of some. «hadith» in the id: every guard for received ḥadīth asks for it
-  { id: "qisas",    k: "Qisas",    ar: "الْقَصَص",      test: id => /^(qisas-al-nabiyyin|adam-|nuh-|hud-|salih-|ibrahim-|yusuf-|musa-|dawud-|sulayman-|yunus-|ayyub-|zakariyya-|shuayb-|dhu-al-qarnayn|ashab-|habil-|qarun-|luqman-|sahib-al-jannatayn|tawbat-al-qatil|jurayj-|al-abras|al-amana|al-rahma|al-sira-al-nabawiyya)/.test(id) },   // (v359-S) al-Nadwī's Sīra sits beside his Qiṣaṣ al-Nabiyyīn
+  { id: "qisas",    k: "Qisas",    ar: "الْقَصَص",      test: id => /^(qisas-al-nabiyyin|adam-|nuh-|hud-|salih-|ibrahim-|yusuf-|musa-|dawud-|sulayman-|yunus-|ayyub-|zakariyya-|shuayb-|dhu-al-qarnayn|ashab-|habil-|qarun-|luqman-|sahib-al-jannatayn|tawbat-al-qatil|jurayj-|al-abras|al-amana|al-rahma|al-sira-al-nabawiyya|hadith-sira-)/.test(id) },   // (v359-S) al-Nadwī's Sīra sits beside his Qiṣaṣ al-Nabiyyīn; (v495-NDW) and the easy retellings of four of its chapters (hadith-sira-sahl-*)
   { id: "hikaya",   k: "Hikaya",   ar: "الْحِكَايَات",  test: id => /^(al-asad-|al-ghurab-|al-qird-|juha-|kalila-|sahl-|rihla-)/.test(id) },   // (v376-STO) the beginners' retellings: the ten tales of Kalīla and Dimna (kalila-01…10), the travels of Ibn Baṭṭūṭa (rihla-01…10) and the single tales (sahl-*)
   // (v324) history retold for the upper levels — testers asked for STORIES past Level 3, where the shelf held only mutūn
   { id: "tarikh",   k: "Tarikh",   ar: "التَّارِيخ",     test: id => /^(umar-wa-al-qidr|abu-hanifa-wa-al-safina|fath-al-qustantiniyya|salah-al-din-wa-al-quds|umar-ibn-abd-al-aziz-wa-al-siraj|al-bukhari-fi-baghdad|tariq-ibn-ziyad|alb-arslan-wa-malazgird|sibawayh-fi-al-basra|ibn-battuta-yakhruju-min-tanja|bina-baghdad|ayn-jalut|ibn-khaldun-wa-timur|ibn-sina-yatallam|marj-dabiq|al-ghazali-wa-al-uzla)$/.test(id) },
@@ -7049,19 +7049,29 @@ function openChapterEnd(st, ch){
 // (one that is locked is not jumped over), then a number left out; else another text of the same group, never an easier one; else the most familiar
 // story at the learner's level (Next378.best), or at the level nearest to it. Where the text was too hard (Down378) no card: «one level lower» leads on. Only what may be opened and is not finished; no picture and no motion,
 // so it stands as it is under a text from the Quran too. Late code: only the late sheets call it.
+/* (v495-NDW) an easy retelling whose original is ONE CHAPTER of a long book: the book and the chapter. research/stories495-ndw.json says the same («asl») */
+const ASLB495 = Object.fromEntries([["al-ghanam", 119], ["al-hajar", 121], ["hilf-al-fudul", 124], ["al-safa", 143]].map(([k, n]) => ["hadith-sira-sahl-" + k, ["al-sira-al-nabawiyya-nadwi", n]]));
 const Next380 = {
   num(st){ return Seri492.num(st); },
+  asl(st){ return Seri492.ASL[st.id] || (ASLB495[st.id] || [])[0]; },   /* (v495-NDW) the text this one retells */
   of(st){ const open = s => s !== st && !storyLocked(s) && !Next378.done(s), me = this.num(st);
-    { const a = STORIES.find(s => s.id === Seri492.ASL[st.id]); if (a && open(a)) return a; }   /* (v492-DIZ) after the easy retelling its original */
+    { const a = STORIES.find(s => s.id === this.asl(st)); if (a && open(a)) return a; }   /* (v492-DIZ) after the easy retelling its original; (v495-NDW) or the book its chapter stands in */
     if (me) { const up = Seri492.parts(me.k).find(s => s !== st && !Next378.done(s)); if (up && open(up)) return up; }   /* (v492-DIZ) the first part not read, never a later one */
     else { const g = STORIES.filter(s => s.group && s.group === st.group), i = g.indexOf(st), x = g.slice(i + 1).concat(g.slice(0, i)).find(s => open(s) && s.level >= st.level); if (x) return x; }
     const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && Seri492.ok(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
+  chapter(s, n){ if (bodyGate341(() => this.chapter(s, n), s.id)) return; const c = s.chapters.find(x => x.n === n); if (!c) return openStory(s, true); jumpTo(s.id, c.sentences[0].id, null, n);
+    const h = storyEl.querySelector(`.chapter-head[data-ch="${n}"]`); if (!h) return;
+    /* the chapters above are drawn in the next frames and take their real height a little later still: the head is put back until it stands, or until the reader's hand is on the page */
+    let on = true, still = 0; const t0 = performance.now(), off = () => { on = false; }, EV = ["wheel", "touchstart", "pointerdown", "keydown"], end = () => EV.forEach(e => removeEventListener(e, off, true));
+    const put = () => { if (!on || CUR !== s || !h.isConnected) return end(); const d = h.getBoundingClientRect().top - 40; if (Math.abs(d) > 1) { still = 0; window.scrollBy({ top: d, behavior: "instant" }); } else if (WIN362.settled || !WIN362.on) still++;
+      if (still > 12 || performance.now() - t0 > 4000) return end(); requestAnimationFrame(put); };
+    EV.forEach(e => addEventListener(e, off, { capture: true, passive: true })); put(); },   /* (v495-NDW) the book opens at that chapter, not at its beginning */
   ask(st){ const c = st.chapters[st.chapters.length - 1]; return c && chapterRead(st, c) && !chqOf(st, c) ? c : null; },
   html(st){ const s = Down378.hard(st) ? null : this.of(st); if (!s) return ""; const U = ui(), E = escapeAttr, n = storyStats(s);
-    return `<div class="se-head"><span>${Seri492.ASL[st.id] === s.id ? U.dz492Asl : U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
+    return `<div class="se-head"><span>${this.asl(st) === s.id ? U.dz492Asl : U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
   lead(st){ return `${this.ask(st) ? `<div class="se-actions"><button class="btn primary" type="button" data-se-check>${ui().chqOffer.replace("{n}", 3)}</button></div>` : ""}${this.html(st)}`; },
   bind(st){ const c = sheetInner.querySelector("[data-se-check]"), b = sheetInner.querySelector("[data-nx380]"); if (c) c.addEventListener("click", () => startChapterCheck(st, this.ask(st)));
-    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s && Seri492.ASL[st.id] === s.id) Kitap492.asl(s); /* (v492-DIZ) */ else if (s) openStory(s, storyStats(s).read > 0); }); },
+    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; const at = s && ASLB495[st.id]; if (at && at[0] === s.id) this.chapter(s, at[1]); /* (v495-NDW) */ else if (s && Seri492.ASL[st.id] === s.id) Kitap492.asl(s); /* (v492-DIZ) */ else if (s) openStory(s, storyStats(s).read > 0); }); },
 };
 /* ==== v492-DIZ BEGIN · the book's sheet (one main button, the parts under it) and the screen between an easy retelling and its original: the words of the original
    the reader has not met, each in its own phrase of the text, nothing asked. Late code. */

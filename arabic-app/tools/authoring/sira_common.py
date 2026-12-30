@@ -191,9 +191,10 @@ def manifest(chapters_meta, hoca=(), left=(), extra=("", "", "")):
     pages), the chapter-id scheme, what is left out and why, the vowelling, the points left for the hoca and the owner's permission"""
     K = len(chapters_meta)
     last = chapters_meta[-1]
-    parts_en = "; ".join(f"ch. {m['n']} «{m['title']['ar']}» (printed pp. {m['pages']}): {m['en']}" for m in chapters_meta)
-    parts_tr = "; ".join(f"Bölüm {m['n']} «{m['title']['ar']}» (matbû s. {m['pages']}): {m['tr']}" for m in chapters_meta)
-    parts_ar = "؛ ".join(f"الْفَصْلُ {m['n']} «{m['title']['ar']}» (ص {m['pages']})" for m in chapters_meta)
+    inner = lambda m: m['title']['ar'].replace("«", "‹").replace("»", "›")              # a name quoted inside a quoted title (ch. 143–145: «الصفا»)
+    parts_en = "; ".join(f"ch. {m['n']} «{inner(m)}» (printed pp. {m['pages']}): {m['en']}" for m in chapters_meta)
+    parts_tr = "; ".join(f"Bölüm {m['n']} «{inner(m)}» (matbû s. {m['pages']}): {m['tr']}" for m in chapters_meta)
+    parts_ar = "؛ ".join(f"الْفَصْلُ {m['n']} «{inner(m)}» (ص {m['pages']})" for m in chapters_meta)
     hz_en = ("LEFT FOR THE SCHOLAR: " + "; ".join(h[0] for h in hoca) + ". ") if hoca else ""
     hz_tr = ("HOCAYA BIRAKILANLAR: " + "; ".join(h[1] for h in hoca) + ". ") if hoca else ""
     hz_ar = ("وَتُرِكَ لِلْعَالِمِ الْمُرَاجِعِ " + str(len(hoca)) + " مَوَاضِعَ مَذْكُورَةٌ فِي الْإِنْكِلِيزِيَّةِ وَالتُّرْكِيَّةِ. ") if hoca else ""
@@ -273,7 +274,7 @@ def _write(CHAPS, TITLES, NEW_GLOSS, MANIFEST, GLOSS_HERE=None, V_NEW=None):
     old = set().union(*(keys(json.loads(b)["sentences"]) for b in kept.values()))
     GLOSS, VERBS = {k: e for k, e in old_g.items() if k in old}, {k: v for k, v in old_v.items() if k in old}
     assert old <= set(GLOSS), sorted(old - set(GLOSS))
-    G = {d.name: load(d / "glossary.json").get("entries", {}) for d in sorted(SAMPLES.iterdir()) if d.name != SLUG and (d / "glossary.json").exists()}
+    G = {d.name: load(d / "glossary.json").get("entries", {}) for d in sorted(SAMPLES.iterdir()) if d.name != SLUG and not d.name.startswith("hadith-sira-") and (d / "glossary.json").exists()}
     M = {p: load(SAMPLES / p / "morphology.json").get("verbs", {}) for p in G}
     new = set().union(*(keys(S) for n, S in CHAPS if n > KEPT)) if any(n > KEPT for n, S in CHAPS) else set()
     for n, S in CHAPS:

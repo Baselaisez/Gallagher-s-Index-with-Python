@@ -53,4 +53,4 @@ S = [
    W("النَّذِيرُ", "nadhir", "kinna", "raf", "the warner|uyarıcı", "إِنَّ|inna|inne"),
    W("الْمُبِينُ", "mubin", "naat", "raf", "the plain|apaçık", "النَّذِيرُ|the warner|en-nezîr", g=("ism-fail",), p=".")], kind="quran")]),
 ]
-NEW, V, GLOSS_HERE = {}, {}, {}
+NEW, V, GLOSS_HERE = {}, {}, {"sadaa": ("to declare openly (صَدَعَ بِهِ; from the splitting of a thing)", "açıkça bildirmek (صَدَعَ بِهِ; aslı: yarmak)")}
