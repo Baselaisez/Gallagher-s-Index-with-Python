@@ -26475,7 +26475,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     for (const [w, h] of [[390, 844], [1280, 720]]) { const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       try { await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
         const p = await ctx.newPage(); await p.goto(url, { timeout: 180000 }); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
-        const r = await p.evaluate(async () => { const out = []; let n = 0;
+        const r = await p.evaluate(async () => { const out = []; let n = 0; state.premium = true;   /* (v495-HIZ) the free texts change every week: on 30 December mukhtasar-al-manar was a preview of three sentences, and this check red on every page */
           const still = async () => { let same = 0, y = -1; for (let i = 0; i < 900 && same < 12; i++) { await new Promise(r => requestAnimationFrame(r)); const k = window.scrollY; if (k === y && !(WIN362.on && !WIN362.settled)) same++; else same = 0; y = k; } };
           for (const [id, ch] of [['al-sira-al-nabawiyya-nadwi', 125], ['al-sira-al-nabawiyya-nadwi', 139], ['mukhtasar-al-manar', 13]]) { const st = STORIES.find(s => s.id === id), mc = st && st.chapters.find(c => c.n === ch); if (!mc) { out.push('no chapter ' + id + ' ' + ch); continue; }
             const ms = mc.sentences[mc.sentences.length - 1];
