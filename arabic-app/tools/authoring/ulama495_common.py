@@ -56,6 +56,10 @@ VK["usfq"] = ("فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَن
               "sorudan sonra gelen sebebiyye fâsının ardından gizli «en» ile mansûb muzâri, fetha ile")
 VK["uskay"] = ("فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«كَيْ» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ", "A present verb in nasb after كَيْ, by the fatḥa", "«Key» ile mansûb muzâri, fetha ile")
 VK["ujs"] = ("فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ", "A present verb in jazm after لَمْ, by the sukūn", "«Lem» ile meczûm muzâri, sükûn ile")
+VK["ptu"] = ("فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِالتَّاءِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلٍ",
+             "A past verb in the passive, built on sukūn because the ta is attached; the ta («I») is its deputy doer, in the seat of raf'", "Meçhul mâzî, tâ bitiştiği için sükûn üzere mebnî; tâ (ben) nâib-i fâildir, mahallen merfû")
+NAQ["mna"] = ("فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى السُّكُونِ، وَ«نَا» ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ اسْمُهُ", "A defective past verb built on sukūn; نَا «we» is its noun, in the seat of raf'", "Nâkıs mâzî, sükûn üzere mebnî; «nâ» (biz) ismidir, mahallen merfû")
+NAQ["mta"] = ("فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى السُّكُونِ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ اسْمُهُ", "A defective past verb built on sukūn; the ta «you» is its noun, in the seat of raf'", "Nâkıs mâzî, sükûn üzere mebnî; tâ (sen) ismidir, mahallen merfû")
 MF = lambda what: ("فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ لِـ«" + what[0] + "»", "in the seat of nasb, the object of «" + what[1] + "»", "«" + what[0] + "» fiilinin mef'ûlü olarak mahallen mansûbdur")
 def AH(role, case=None, pre=(), p="", **kw):
     """أَبُو حَنِيفَةَ in its seat"""
@@ -130,10 +134,26 @@ def KADHA_BI(hang):
     return tok("بِكَذَا", "bi", "prep", ["huruf-jarr"], "الْبَاءُ حَرْفُ جَرٍّ، وَ«كَذَا» اسْمُ كِنَايَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ بِالْبَاءِ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ " + hang[0] + ".",
                "«with such and such»: the ba is a jarr letter; كَذَا stands for what is not told, in the seat of jarr; the phrase hangs on " + hang[1] + ".", "«şöyle»: bâ cer harfi; «kezâ» söylenmeyen şeyin yerini tutar, mahallen mecrûr; câr-mecrûr " + hang[2] + " müteallik.",
                segments=[seg("بِ", "bi", "prep"), seg("كَذَا", "kadha", "pron")])
+def PREP_MA(prep, lex, word, wlex, hang, istif=False):
+    """a jarr letter written as one word with مَا or مَنْ: فِيمَا، بِمَا، مِمَّنْ"""
+    full = {("فِي", "مَا"): "فِيمَا", ("بِ", "مَا"): "بِمَا", ("مِنْ", "مَنْ"): "مِمَّنْ"}[(prep, word)]
+    k = ("اسْمُ اسْتِفْهَامٍ", "an interrogative", "soru ismi", "al-istifham") if istif else ("اسْمٌ مَوْصُولٌ", "a relative", "ism-i mevsûl", "ism-mawsul")
+    pa = "الْبَاءُ" if prep == "بِ" else "«" + prep + "»"; pt = "bâ" if prep == "بِ" else "«" + prep + "»"
+    id_ = ("، أُدْغِمَتْ نُونُهُ فِي الْمِيمِ", ", its nūn merged into the mīm", ", nûnu mîme idgam edilmiştir") if full == "مِمَّنْ" else ("", "", "")
+    return tok(full, lex, "prep", ["huruf-jarr", k[3]], pa + " حَرْفُ جَرٍّ" + id_[0] + "، وَ«" + word + "» " + k[0] + " مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ " + hang[0] + ".",
+               "«" + prep + "» is a jarr letter" + id_[1] + ", and «" + word + "» " + k[1] + " built on sukūn, in the seat of jarr; the phrase hangs on " + hang[1] + ".", pt[0].upper() + pt[1:] + " cer harfi" + id_[2] + "; «" + word + "» " + k[2] + ", sükûn üzere mebnî, mahallen mecrûr; câr-mecrûr " + hang[2] + " müteallik.",
+               segments=[seg({"مِنْ": "مِ"}.get(prep, prep), lex, "prep"), seg("مَّنْ" if full == "مِمَّنْ" else word, wlex, "pron")])
+def KAYFA_(seat):
+    return tok("كَيْفَ", "kayfa", "noun", ["al-istifham", seat[3]], "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى الْفَتْحِ " + seat[0] + ".", "كَيْفَ «how?», an interrogative noun built on fatḥa, " + seat[1] + ".", "Soru ismi «keyfe» (nasıl?), fetha üzere mebnî, " + seat[2] + ".")
+def KAM_(seat, g):
+    return tok("كَمْ", "kam", "pron", ["al-istifham"] + list(g), "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ " + seat[0] + ".", "كَمْ «how many?», an interrogative noun built on sukūn, " + seat[1] + ".", "Soru ismi «kem» (kaç?), sükûn üzere mebnî, " + seat[2] + ".")
 JAWAB_FA = (" — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ", "; the clause answers the condition, in the seat of jazm", "; cümle şartın cevabı olarak mahallen meczûm")
 
 # what a word means HERE: read against every place of the thirteen
-HERE495 = {"": {"mal": ("wealth, money", "mal, para"), "qadim": ("old", "eski"), "thaman": ("price", "bedel, fiyat"), "akhar": ("another (a diptote)", "başka (gayr-i munsarif)"), "rajul": ("a man", "adam"), "kana": ("to be (defective verb); used to", "olmak (nâkıs fiil); yerine göre: idi, -dır, vardı, -rdı")}}
+SIGN["mulhj"] = {"jarr": ("بِالْيَاءِ لِأَنَّهُ مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ", " by the ya (treated as a sound masculine plural)", " (yâ ile; cem'-i müzekker sâlime mülhak)")}
+
+
+HERE495 = {"": {"kadha": ("such and such", "falan, şöyle şöyle"), "mal": ("wealth, money", "mal, para"), "qadim": ("old", "eski"), "thaman": ("price", "bedel, fiyat"), "akhar": ("another (a diptote)", "başka (gayr-i munsarif)"), "rajul": ("a man", "adam"), "kana": ("to be (defective verb); used to", "olmak (nâkıs fiil); yerine göre: idi, -dır, vardı, -rdı")}}
 def here_for(slug, chaps, new=None, here=None):
     used = {x for S in chaps for s in S for t in flat(s["tokens"]) for x in [t["lex"]] + [a["lex"] for a in t.get("segments", [])]}
     out = {k: v for k, v in {**HERE495[""], **HERE495.get(slug, {})}.items() if k in used and k not in (new or {})}

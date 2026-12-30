@@ -166,8 +166,8 @@
   {
    "id": "s2",
    "translation": {
-    "en": "I work with the spindle and feed you.",
-    "tr": "«Ben iğ ile çalışır, seni doyururum.»"
+    "en": "I work with the spindle and give you food.",
+    "tr": "«Ben iğ ile çalışır, sana yemek veririm.»"
    },
    "tokens": [
     {
@@ -236,20 +236,20 @@
     },
     {
      "surface": {
-      "full": "وَأُطْعِمُكَ",
-      "smart": "وَأُطْعِمُكَ",
-      "bare": "وأطعمك"
+      "full": "وَأُعْطِيكَ",
+      "smart": "وَأُعْطِيكَ",
+      "bare": "وأعطيك"
      },
-     "lex": "atama",
+     "lex": "aata",
      "pos": "verb",
      "grammar": [
       "form-iv-verbs",
       "al-bariz-al-muttasil"
      ],
      "irab": {
-      "ar": "الْوَاوُ عَاطِفَةٌ، وَأُطْعِمُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى سُفْيَانَ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: أَنَا، يَعُودُ عَلَى أُمِّ سُفْيَانَ.",
-      "en": "The waw conjoins; a present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; the attached pronoun is in the seat of nasb, the object (Sufyān); its doer is the hidden «I» (Sufyān's mother).",
-      "tr": "«ve» + Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; bitişik zamir mahallen mansûb mef'ûlün bih (Süfyân); fâili gizli «ene» (Süfyân'ın annesi)."
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَأُعْطِي فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى سُفْيَانَ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: أَنَا، يَعُودُ عَلَى أُمِّ سُفْيَانَ.",
+      "en": "The waw conjoins; a present verb in raf', the ḍamma estimated on the ya; the attached pronoun is in the seat of nasb, the object (Sufyān); its doer is the hidden «I» (Sufyān's mother).",
+      "tr": "«ve» + Merfû muzâri; damme yâ üzerinde takdîrî; bitişik zamir mahallen mansûb mef'ûlün bih (Süfyân); fâili gizli «ene» (Süfyân'ın annesi)."
      },
      "segments": [
       {
@@ -258,8 +258,8 @@
        "pos": "conj"
       },
       {
-       "form": "أُطْعِمُ",
-       "lex": "atama",
+       "form": "أُعْطِي",
+       "lex": "aata",
        "pos": "verb"
       },
       {
@@ -267,7 +267,25 @@
        "lex": "pron-2ms",
        "pos": "pron"
       }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الطَّعَامَ",
+      "smart": "الطَّعَامَ",
+      "bare": "الطعام"
+     },
+     "lex": "taam",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi",
+      "mafulayn"
      ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The second object, in nasb.",
+      "tr": "İkinci mef'ûlün bih, mansûb."
+     },
      "punctAfter": "."
     }
    ]
@@ -593,8 +611,8 @@
   {
    "id": "s5",
    "translation": {
-    "en": "and if it has not grown, then do not tire yourself.",
-    "tr": "«artmadıysa kendini yorma.»"
+    "en": "and if the good has not grown, then do not tire yourself.",
+    "tr": "«hayır artmadıysa kendini yorma.»"
    },
    "tokens": [
     {
@@ -646,8 +664,8 @@
     },
     {
      "surface": {
-      "full": "يَزِدْ",
-      "smart": "يَزِدْ",
+      "full": "يَزِدِ",
+      "smart": "يَزِدِ",
       "bare": "يزد"
      },
      "lex": "zada",
@@ -657,9 +675,26 @@
       "hollow-verbs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْخَيْرِ — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
-      "en": "A present verb in jazm after لَمْ, by the sukūn; its doer is the hidden «he» (the good); it is the verb of the condition, in the seat of jazm.",
-      "tr": "«Lem» ile meczûm muzâri, sükûn ile; fâili gizli «hüve» (hayır); şart fiili olarak mahallen meczûm."
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْفَاعِلُ بَعْدَهُ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
+      "en": "A present verb in jazm after لَمْ, by the sukūn; its doer follows; it takes a kasra because two quiescents meet; it is the verb of the condition, in the seat of jazm.",
+      "tr": "«Lem» ile meczûm muzâri, sükûn ile; fâili sonra gelir; iki sâkin karşılaştığı için kesre almıştır; şart fiili olarak mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْخَيْرُ",
+      "smart": "الْخَيْرُ",
+      "bare": "الخير"
+     },
+     "lex": "khayr",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
      }
     },
     {
@@ -805,8 +840,8 @@
   {
    "id": "s7",
    "translation": {
-    "en": "Then he became a great imam in Kufa.",
-    "tr": "Sonra Kûfe'de büyük bir imam oldu."
+    "en": "Then Sufyān became a great imam in Kufa.",
+    "tr": "Sonra Süfyân Kûfe'de büyük bir imam oldu."
    },
    "tokens": [
     {
@@ -839,9 +874,26 @@
       "hollow-verbs"
      ],
      "irab": {
-      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى سُفْيَانَ.",
-      "en": "An incomplete past verb, built on fatḥa; its noun is the hidden «he» (Sufyān).",
-      "tr": "Nâkıs mâzî, fetha üzere mebnî; ismi gizli «hüve» (Süfyân)."
+      "ar": "فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ بَعْدَهُ.",
+      "en": "An incomplete past verb, built on fatḥa; its noun follows.",
+      "tr": "Nâkıs mâzî, fetha üzere mebnî; ismi sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "سُفْيَانُ",
+      "smart": "سُفْيَانُ",
+      "bare": "سفيان"
+     },
+     "lex": "sufyan-tf",
+     "pos": "propn",
+     "grammar": [
+      "kana-wa-akhawatuha"
+     ],
+     "irab": {
+      "ar": "اسْمُ صَارَ مَرْفُوعٌ بِالضَّمَّةِ، مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَزِيَادَةِ الْأَلِفِ وَالنُّونِ.",
+      "en": "The noun of kāna, in raf' — barred from tanwin (a proper name ending in added -ān).",
+      "tr": "Kâne'nin ismi, merfû — gayr-i munsarif (alemiyet ve elif-nûn ziyâdesi)."
      }
     },
     {
