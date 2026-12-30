@@ -309,7 +309,7 @@ class HalLazim(Qaida):
                 return None
             if x.verb:
                 break
-            if not (x.pron or Z.letter(x) or x.b == "الا" or Z.in_jarr(x) or x.noun and t("فاعل|مضاف اليه|بدل|عطف بيان", x.L)):
+            if not (x.pron or Z.letter(x) or x.b == "الا" or Z.in_jarr(x) or x.noun and t("فاعل|(?:^|[^ر]) مضاف اليه|بدل|عطف بيان", x.L)):
                 return None
             j -= 1
         v = s[j]
@@ -372,7 +372,8 @@ class NaatNakira(Qaida):
     def at(self, s, i):
         r, p, n = s[i], s[i - 1], s[i + 1]
         if (not p or p.stop or not r.noun or not p.noun or r.fused or r.enc or p.enc or p.propn or r.al or p.al or r.joined or not ism(p) or _zaman(p.b) or Z.sample(s, i) or n and n.b == "كان"
-                or not sifa(r) or not tan(r) or not tan(p) or r.v != p.v or r.v not in ("raf", "nasb") or t("بدل|توكيد|خبر ثان", r.L) or "نعت" in r.L and "خبر" not in p.L):
+                or not sifa(r) or not tan(r) or not tan(p) or r.v != p.v or r.v not in ("raf", "nasb") or t("بدل|توكيد|خبر ثان", r.L) or "نعت" in r.L and "خبر" not in p.L
+                or "خبر" in p.L and t("^[وف]?.ا..ه?ا?$", p.b)):       # «هِيَ بَاقِيَةٌ جَارِيَةٌ»: two khabars
             return None
         return self.say("naatRaf" if r.v == "raf" else "naat", i - 1)
 
