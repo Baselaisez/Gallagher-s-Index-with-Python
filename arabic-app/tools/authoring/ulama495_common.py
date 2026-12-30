@@ -42,6 +42,12 @@ B495 = {
 }
 _k.BOOK.update({"u-" + k: v for k, v in B495.items()})
 
+def PARA(model, letters, **by_hand):
+    """zaman494's PARA; a letter that is put in another's seat must not stand in the endings too: «kallama» made «جَهَّزْتُزَا» of «جَهَّزْتُمَا», for the mīm of «كَلَّمَ» and that of «ـتُمَا» are one letter"""
+    v = _z.PARA(model, letters, **by_hand)
+    assert v["mazi"][7].endswith("تُمَا") and v["mazi"][8].endswith("تُمْ") and (not str(v.get("ismFail", "م"))[1:2] == "ُ" or v["ismFail"][0] == "م"), ("a radical was changed in the endings", v["mazi"][7], v.get("ismFail"))
+    return v
+
 # ---- the short hand: what this wave adds ---------------------------------------------------------------------------------
 CLASS["naqis-verbs"] += " daa ishtara afta istafta amma alqa dalla-lower rawa kana-x baqiya radiya nasiya"
 CLASS["hollow-verbs"] += " istaara zada baa sara mata-die aada"

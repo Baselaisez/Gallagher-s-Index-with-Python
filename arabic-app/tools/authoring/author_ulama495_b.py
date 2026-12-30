@@ -10,7 +10,7 @@ def SEAT_HAMZA(v):                         # the last radical is a hamza: its se
     fx = lambda w: w.replace("لَأَانِ", "لَآنِ").replace("لَأُو", "لَؤُو").replace("لَأِي", "لَئِي") if w.endswith(("انِ", "ونَ", "وا", "ينَ", "ِي")) else re.sub("لَأَا$", "لَآ", w)
     for k in ("mazi", "mudari", "amr"): v[k] = [fx(w) for w in v[k]]
     return v
-VN_MUFTI = {"bajjala": PARA("kallama", {"ك": "ب", "ل": "ج", "م": "ل"}, note="مِنْ بَابِ التَّفْعِيلِ: بَجَّلَهُ يُبَجِّلُهُ تَبْجِيلًا، إِذَا عَظَّمَهُ."),
+VN_MUFTI = {"bajjala": PARA("harraka", {"ح": "ب", "ر": "ج", "ك": "ل"}, note="مِنْ بَابِ التَّفْعِيلِ: بَجَّلَهُ يُبَجِّلُهُ تَبْجِيلًا، إِذَا عَظَّمَهُ."),
             "jadhaba": PARA("kasara", {"ك": "ج", "س": "ذ", "ر": "ب"}, note="مِنْ بَابِ ضَرَبَ: جَذَبَ الشَّيْءَ يَجْذِبُهُ جَذْبًا، إِذَا جَرَّهُ إِلَيْهِ."),
             "dalla-lower": PARA("salla", {"ص": "د"}, masdar="تَدْلِيَة", note="بَابُ التَّفْعِيلِ، نَاقِصٌ: دَلَّى الدَّلْوَ يُدَلِّيهَا تَدْلِيَةً، إِذَا أَرْسَلَهَا بِالْحَبْلِ."),
             "talalaa": SEAT_HAMZA(PARA("tadahraja", {"د": "ل", "ح": "أ", "ر": "ل", "ج": "أ"}, masdar="تَلَأْلُؤ", ismFail="مُتَلَأْلِئ", note="مَزِيدُ الرُّبَاعِيِّ بِالتَّاءِ: تَلَأْلَأَ النُّورُ يَتَلَأْلَأُ، إِذَا لَمَعَ؛ وَهُوَ لَازِمٌ."))}
@@ -69,7 +69,7 @@ if go("ulama-abu-hanifa-wa-al-thawb"):
       hoca=[("«دُفْعَةً مَتَاعًا» is read as «a batch of goods» (object and tamyīz); it may also be «goods, in one batch»", "«دُفْعَةً مَتَاعًا» sözünü «bir parti mal» (mef'ûl ve temyîz) diye okuduk; «malı bir defada» anlamı da mümkündür"), ("«تَقُومُ» is feminine in the print: we take its doer to be the goods", "«تَقُومُ» baskıda müennestir: fâilini «mal» (السلعة) saydık")],
       new={"jahhaza": NV("جَهَّزَ", "ج ه ز", 2, "to fit out, to make ready; جَهَّزَ عَلَيْهِ: to send him goods for trade", "donatmak, hazırlamak; جَهَّزَ عَلَيْهِ: ona ticaret malı göndermek", 5),
            "dufa": NN("دُفْعَة", "د ف ع", "a batch, a single sending (pl. دُفَع)", "bir defada gönderilen miktar, parti (ç. دُفَع)", 5)},
-      vnew={"jahhaza": PARA("kallama", {"ك": "ج", "ل": "ه", "م": "ز"}, note="مِنْ بَابِ التَّفْعِيلِ: جَهَّزَهُ يُجَهِّزُهُ تَجْهِيزًا، إِذَا أَعَدَّ لَهُ مَا يَحْتَاجُ إِلَيْهِ.")},
+      vnew={"jahhaza": PARA("harraka", {"ح": "ج", "ر": "ه", "ك": "ز"}, note="مِنْ بَابِ التَّفْعِيلِ: جَهَّزَهُ يُجَهِّزُهُ تَجْهِيزًا، إِذَا أَعَدَّ لَهُ مَا يَحْتَاجُ إِلَيْهِ.")},
       here={"hafs": ("Ḥafṣ — here Ḥafṣ ibn ʿAbd al-Raḥmān, Abū Ḥanīfa's partner in trade", "Hafs — burada Hafs b. Abdurrahman, Ebû Hanîfe'nin ticaret ortağı"), "rahman": ("the All-Merciful; here in the name ʿAbd al-Raḥmān", "Rahmân; burada Abdurrahman adında"), "ras": ("head; رَأْسُ الْمَالِ: capital, what a thing cost", "baş; رَأْسُ الْمَالِ: sermaye, malın alış bedeli"), "qama": ("to stand; قَامَ عَلَيْهِ بِكَذَا: it cost him so much", "ayakta durmak; قَامَ عَلَيْهِ بِكَذَا: ona şu kadara mal oldu"), "sakhira": ("to mock (with مِنْ or بِ)", "alay etmek (مِنْ veya بِ ile)"), "alima": ("to know; to come to know", "bilmek; öğrenmek")})
 
 # ---- 08 · Ibn Sīrīn's mother (first half only) --------------------------------------------------------------------------------
