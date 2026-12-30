@@ -6626,6 +6626,9 @@ const BODY341 = {
   /* (v350-S) g350: the grammar tables' bodies (GRAMMAR's texts and examples, CATECHISM's questions — pubsplit keeps only what the door reads
      in the core) — fetched before any story slice, merged into the same objects in their original key order; until then nothing is ready */
   g350: null, gst350: 0,
+  /* (v495-HIZ) s495: the small tables (data/g0, 0.28 MB: what a word's card, the engines and a lesson read). They come right after the code, alone; then the grammar slice, alone;
+     then the labs' tables, alone while a card or a lab waits for them; then the stories. A copy without that file (had495 false) asks for the grammar slice where this one asks for g0. */
+  s495: null, sst495: 0, had495: false, bad495: false, small495(){ return this.had495 ? !this.s495 : !this.g350; },
   /* (v375-WEB) the packed form (Pack375): slices are [data/p<k>-….bin, ids]; `one` names each story's own small file, taken for a story the reader waits for
      (hurry); `t375` the tables only the labs read (tab375 while they are out: the shelf is not ready without them); base375 the packs' common base */
   /* (v491-SPD) A METERED LINE (data saver, mobile data, 2g/3g — what the browser says of the connection; Safari and Firefox say nothing: a normal line there).
@@ -6636,7 +6639,7 @@ const BODY341 = {
   thin(){ return !!(this.one && !this.yes491 && this.missing && this.missing.size && this.metered()); }, held491(f){ return !!this.have && (this.have.has(f.split("/").pop()) || this.have.has(Pack375.plain(f).split("/").pop())); }, all491(){ this.yes491 = true; this.pump(); Late374.paint(); },
   next491(){ if (this.inflight || Late374.code()) return; const st = CUR || STORIES.find(x => x.id === Late374.fi); let nx = null; try { nx = st && Next380.of(st); } catch (e) {} if (nx && this.missing.has(nx.id) && this.hurry(nx.id)) return; if (!this.kept491) { this.kept491 = true; Late374.keep(true); } },
   one: null, ones: {}, have: null, t375: null, tab375: false, tst375: 0, base375: null, packs: 0,
-  init(){ const S = window.__qissaSlices341; Late374.init(S); if (S && S.tables) { this.t375 = S.tables; this.tab375 = true; } if (S && S.one) { this.one = {}; let n = 0; for (const [, ids] of S.bodies) for (const id of ids) this.one[id] = S.one[n++]; } if (S && S.grammar && typeof GRAMMAR !== "undefined") this.g350 = S.grammar;
+  init(){ const S = window.__qissaSlices341; Late374.init(S); if (S && S.small) { this.s495 = S.small; this.had495 = true; } if (S && S.tables) { this.t375 = S.tables; this.tab375 = true; } if (S && S.one) { this.one = {}; let n = 0; for (const [, ids] of S.bodies) for (const id of ids) this.one[id] = S.one[n++]; } if (S && S.grammar && typeof GRAMMAR !== "undefined") this.g350 = S.grammar;
     if (!S || !Array.isArray(S.bodies) || typeof STORIES === "undefined") return;
     const miss = STORIES.filter(st => !Object.prototype.hasOwnProperty.call(st, "chapters")); if (!miss.length) { if (this.g350) this.pump(); return; }
     this.missing = new Set(miss.map(st => st.id)); this.slices = S.bodies; this.of = new Map();
@@ -6645,7 +6648,7 @@ const BODY341 = {
     try { addEventListener("online", () => this.pump()); if (this.one && navigator.connection) navigator.connection.addEventListener("change", () => this.pump()); } catch (e) {}
     const go = () => { if (!this.one || !window.caches) return this.pump(); caches.open("qissa-data").then(c => c.keys()).then(ks => { this.have = new Set(ks.map(r => r.url.split("/").pop())); }).catch(() => {}).then(() => this.pump()); };   // (v375-WEB) which packs a returning reader has
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 300 }); else setTimeout(go, 0); },
-  ready(id){ if (this.part493) return true; /* (v493-KRT) one word card is being built from its own story */ if (Late374.on) { if (!id && Late374.code()) return false; if (this.g350 && !id) return false; } else if (this.g350) return false; if (this.tab375 && !id) return false;   /* (v374-WEB) a story needs its own body only: the core code draws it without the grammar tables */
+  ready(id){ if (this.part493) return true; /* (v493-KRT) one word card is being built from its own story */ if (Late374.on) { if (!id && Late374.code()) return false; if ((this.g350 || this.s495) && !id) return false; } else if (this.g350) return false; if (this.tab375 && !id) return false;   /* (v374-WEB) a story needs its own body only: the core code draws it without the grammar tables */
     return !this.missing || (id ? !this.missing.has(id) : this.missing.size === 0); },
   stub(st){ for (const k of this.KEYS) Object.defineProperty(st, k, { configurable: true, enumerable: true,
     get(){ (window.__bodyMiss341 = window.__bodyMiss341 || []).push(st.id + ":" + k); return k === "chapters" ? [] : {}; },
@@ -6676,10 +6679,10 @@ const BODY341 = {
     if (!u || o.pack || (this.have && (this.have.has(f) || this.have.has(Pack375.plain(f))))) { if (!this.state[i]) this.load(i); return this.state[i] === 1; }
     o.on = true; this.got(this.pack(u, null), ok => { o.on = false; if (!ok) { o.pack = true; setTimeout(() => this.pump(), 0); } }); return true; },
   coming(id){ return this.missing.has(id) && (this.state[this.of.get(id)] === 1 || !!(this.ones[id] && this.ones[id].on)); },
-  settle350(){ if (Late374.on) Late374.settle(); for (const [slot, w] of [...this.waiters]) if (w.tab === "part" ? Part491.ok() : w.tab === "hub" ? Late374.hub492() : w.tab === "code" ? !Late374.code() : w.tab === "gram" ? !Late374.code() && !this.g350 : w.tab ? Lab375.tables() && (!w.id || this.ready(w.id)) : this.ready(w.id)) { this.waiters.delete(slot); try { w.fn(); } catch (e) {} }
+  settle350(){ if (Late374.on) Late374.settle(); for (const [slot, w] of [...this.waiters]) if (w.tab === "part" ? Part491.ok() : w.tab === "hub" ? Late374.hub492() : w.tab === "code" ? !Late374.code() : w.tab === "small" ? !Late374.code() && this.small495() : w.tab === "gram" ? !Late374.code() && !this.g350 : w.tab ? Lab375.tables() && (!w.id || this.ready(w.id)) : this.ready(w.id)) { this.waiters.delete(slot); try { w.fn(); } catch (e) {} }
     try { Part491.settle(); } catch (e) {}   /* (v491-FST) */
     if (this.ready() && !this._all350) { this._all350 = true; window.__bodiesAt = performance.now(); try { Quiet.kick(); } catch (e) {} this.prune(); if (Late374.on) Late374.keep(); } },
-  arriveG350(m){ if (!this.g350) return;
+  arriveG350(m){ if (!this.g350) return; if (typeof Part493 !== "undefined") Part493.untrap495();
     const put = (o, h) => { const all = Object.assign({}, o, h), ord = h.__o || Object.keys(all); for (const k of Object.keys(o)) delete o[k]; for (const k of ord) if (k !== "__o" && k in all) o[k] = all[k]; };
     try { for (const id of Object.keys(m.g || {})) if (GRAMMAR[id]) put(GRAMMAR[id], m.g[id]);
       for (const [b, i, h] of m.c || []) { const it = CATECHISM[b] && CATECHISM[b].items && CATECHISM[b].items[i]; if (it) put(it, h); }
@@ -6691,7 +6694,9 @@ const BODY341 = {
     s.onerror = () => { this.inflight--; this.state[i] = 0; s.remove(); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
     document.body.appendChild(s); },
   pump(){ if (Late374.on && Late374.turn()) return;   /* (v374-WEB) the hosted split: the first story, then the rest of the code, then the tables */
-    const thin = this.thin(), tab = thin && [...this.waiters.values()].some(w => w.tab), may = f => !thin || this.held491(f);   /* (v491-SPD) */
+    const thin = this.thin(), tab = thin && [...this.waiters].some(([s, w]) => w.tab && s !== "count493"), may = f => !thin || this.held491(f);   /* (v491-SPD) */
+    if (this.s495 && !this.sst495 && (may(this.s495) || tab)) { this.sst495 = 1; this.got(Pack375.vars(this.s495), ok => { this.sst495 = ok ? 2 : 0; this.bad495 = !ok; if (ok) { this.s495 = null; this.settle350(); } }); }   /* (v495-HIZ) */
+    if (this.sst495 === 1 && !this.bad495) { if (this.slices) for (const w of this.waiters.values()) if (w.id && !(w.once && (w.asked || thin))) this.hurry(w.id); return; }
     if (this.g350 && !this.gst350 && (may(this.g350) || tab) && /\.bin$/.test(this.g350)) { this.gst350 = 1; this.got(Pack375.vars(this.g350), () => { if (this.g350) this.gst350 = 0; }); }
     if (this.g350 && !this.gst350 && !thin) { this.gst350 = 1; this.inflight++; const s = document.createElement("script"); s.src = this.g350; s.async = true;   /* (v350-S) the grammar tables first */
       s.onload = () => { this.inflight--; s.remove(); if (this.g350) this.gst350 = 0; Late374.net(true); this.pump(); };
@@ -6701,12 +6706,13 @@ const BODY341 = {
     /* (v373-TWIN) the grammar slice ALONE first, as v350 meant: ready() waits for it, so a body that shares the link with it only delays the
        first story (slow 4G at 4x CPU: the tapped story's slice was in at 23 s and the story waited for the grammar slice until 35 s). A slice
        a tapped story waits for (above) still goes beside it. BODY341.par373 = false: the old three at once. */
-    const cap = this.gst350 === 1 && this.par373 !== false ? 1 : 3;
+    const wait495 = !!(Late374.want && Late374.want.word) || [...this.waiters.values()].some(w => w.tab && !/^(hub|part)$/.test(w.tab));   /* (v495-HIZ) someone waits for the tables */
+    const cap = (this.gst350 === 1 || (this.tst375 === 1 && wait495)) && this.par373 !== false ? 1 : 3;
     if (this.t375 && !this.tst375 && this.inflight < cap && (may(this.t375) || tab)) { this.tst375 = 1; this.got(Pack375.vars(this.t375), ok => { this.tst375 = ok ? 2 : 0; if (ok) { this.tab375 = false; this.settle350(); } }); }   /* (v375-WEB) what the labs read, before the shelf */
     for (let i = 0; i < this.slices.length && this.inflight < cap; i++) if (!this.state[i] && may(this.slices[i][0])) this.load(i); if (thin) { this.next491(); Late374.paint(); } },
   wait(fn, id, slot, tab){ if (!id && !tab && !/^count/.test(slot || "")) this.yes491 = true; /* (v491-SPD) someone tapped what needs the shelf */ this.waiters.set(slot || "ui", { fn, id, tab }); this.pump(); },   /* (v375-WEB) tab: the tables are enough (Lab375) */
   // the offline cache keeps only this build's data slices once every body is in (the service worker keeps hashed slices across versions)
-  prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.grammar || [], S.tables || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
+  prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.small || [], S.grammar || [], S.tables || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
     for (const n of typeof Files491 === "undefined" ? [] : Files491.fonts()) keep.add(new URL(n, location.href).href);   /* (v491-DSA) tools/sw_test.js runs this function alone */
     /* (v375-WEB) and the code of older builds: the worker drops it when it takes over, but a page of the old build still open then (its Late374.keep)
        can put its own code back; this page's code and late code stay */
@@ -6754,9 +6760,9 @@ const Late374 = {
     for (;;) { const { done, value } = await B.read(); if (done) break; a.push(value); n += value.length; if (all) { this.fr492[Pack375.plain(u)] = Math.min(1, n / all); this.tick492(); } } const o = new Uint8Array(n); let k = 0; for (const x of a) { o.set(x, k); k += x.length; } return o.buffer; },
   raw492(u){ const K = (window.__qissaSlices341 || {}).kb492, i = (this.parts || []).map(x => Pack375.plain(x)).indexOf(Pack375.plain(u)); return K && i >= 0 ? K.raw[i] : 0; },
   tick492(){ if (this._k492) return; this._k492 = setTimeout(() => { this._k492 = 0; this.paint(); }, 200); },
-  scope492(){ const w = this.want, W = [...BODY341.waiters].filter(([s, x]) => !/^count/.test(s) && !x.id).map(([, x]) => !x.tab ? 4 : ({ hub: 0, part: 0, code: 1, gram: 2 })[x.tab] ?? 3); if (w) W.push(w.word || w.shelf ? 4 : w.hub ? 0 : 1); return W.length ? Math.max(...W) : 4; },
+  scope492(){ const w = this.want, W = [...BODY341.waiters].filter(([s, x]) => !/^count/.test(s) && !x.id).map(([, x]) => !x.tab ? 4 : ({ hub: 0, part: 0, code: 1, small: 1.5, gram: 2 })[x.tab] ?? 3); if (w) W.push(w.word || w.shelf ? 4 : w.hub ? 0 : 1); return W.length ? Math.max(...W) : 4; },
   sum492(k){ const S = window.__qissaSlices341 || {}, B = BODY341, K = S.kb492 || { code: (this.parts || []).map(() => 1), g: 1, t: 1, b: (S.bodies || []).map(() => 1) }, F = u => this.fr492[Pack375.plain(u)] || 0; let d = 0, n = 0; const add = (kb, u, is) => { n += kb; d += kb * (is ? 1 : Math.min(.99, F(u))); };
-    (this.parts || []).forEach((u, i) => { if (k || !i) add(K.code[i], u, i < this.got); }); if (k > 1 && S.grammar) add(K.g, S.grammar, !B.g350); if (k > 2 && S.tables) add(K.t, S.tables, !B.tab375); if (k > 3 && B.slices) B.slices.forEach((x, i) => add(K.b[i], x[0], B.state[i] === 2)); return [d, n]; },
+    (this.parts || []).forEach((u, i) => { if (k || !i) add(K.code[i], u, i < this.got); }); if (k > 1 && S.small) add(K.s || 1, S.small, !B.s495); if (k >= 2 && S.grammar) add(K.g, S.grammar, !B.g350); if (k > 2 && S.tables) add(K.t, S.tables, !B.tab375); if (k > 3 && B.slices) B.slices.forEach((x, i) => add(K.b[i], x[0], B.state[i] === 2)); return [d, n]; },
   pct(){ const k = this.scope492(), [d, n] = this.sum492(k); let W = this.w492; if (!W || W.k !== k) W = this.w492 = { k, d, p0: W ? W.p : 0, p: W ? W.p : 0 }; if (n > W.d) W.p = Math.max(W.p, Math.min(99, Math.round(W.p0 + (99 - W.p0) * (d - W.d) / (n - W.d)))); return W.p; },
   /* A WORD'S FULL CARD reads the verb and noun indexes of the whole library; the first card after the last story built them in one task (1.7 to 2.2 s at 4x CPU). They are built in
      slices now, while the short card stands, by the same steps the quiet warm-up takes; then the card fills. */
@@ -6788,7 +6794,7 @@ const Late374 = {
     for (const f of this.after.splice(0)) { try { f(); } catch (e) {} }
     for (const m of this.marks.splice(0)) this.mark492(m);
     BODY341.settle350(); BODY341.pump(); },
-  early493(w){ if (!w || !w.word || w.fn || w.tried || this.code() || !Part493.can(w.el)) return; w.tried = true; next367(() => { if (this.want !== w || !sheetInner.querySelector(".qw374") || !Part493.can(w.el)) return; this.pass = true; try { w.el.click(); } finally { this.pass = false; } if (Part493.card && this.want === w) { this.want = null; this.paint(); } }); },   /* (v493-KRT) the full card on its own story */
+  early493(w){ const T495 = Lab375.tables() ? 2 : 1; if (!w || !w.word || w.fn || w.tried >= T495 || this.code() || !Part493.can(w.el)) return; w.tried = T495;   /* (v495-HIZ) once on the small tables, once more on all of them */ next367(() => { if (this.want !== w || !sheetInner.querySelector(".qw374") || !Part493.can(w.el)) return; this.pass = true; try { w.el.click(); } finally { this.pass = false; } if (Part493.card && this.want === w) { this.want = null; this.paint(); } }); },   /* (v493-KRT) the full card on its own story */
   settle(){ const w = this.want; this.early493(w); if (w && w.word && !this.code() && BODY341.ready() && !this.warm492(0)) this.slices492(); else if (w && (w.hub ? this.hub492() : !this.code()) && (!(w.word || w.shelf) || BODY341.ready())) { this.want = null; if (w.fn) { try { w.fn(); } catch (e) {} } else { const el = w.el.isConnected ? w.el : w.sel && document.querySelector(w.sel); if (el && (!w.word || sheetInner.querySelector(".qw374"))) { this.pass = true; try { el.click(); if (/^(INPUT|SELECT)$/.test(el.tagName)) el.focus(); } finally { this.pass = false; } } } }
     setTimeout(() => this.paint(), 0); },
   // the taps
@@ -6820,7 +6826,7 @@ const Late374 = {
   // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
   // offline cache too, so one complete visit is enough to open without a network
   keep(few){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+(\.b)?\.js$/.test(s || ""));
-    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], few ? Object.keys(BODY341.ones).filter(id => BODY341.ready(id)).map(id => BODY341.one[id]) : [].concat(S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0]))).map(n => { n = Pack375.pick(n); return /\.js$/.test(n) && !Pack375.ran(n) ? Pack375.plain(n) : n; /* (v491-SPD) a script that arrived as noise is not kept */ })) if (!(await c.match(n))) await c.add(n);
+    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], few ? Object.keys(BODY341.ones).filter(id => BODY341.ready(id)).map(id => BODY341.one[id]) : [].concat(S.small || [], S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0]))).map(n => { n = Pack375.pick(n); return /\.js$/.test(n) && !Pack375.ran(n) ? Pack375.plain(n) : n; /* (v491-SPD) a script that arrived as noise is not kept */ })) if (!(await c.match(n))) await c.add(n);
       /* (v491-DSA) and the Arabic face, asked for again through the worker, which keeps what passes it: a first visit read it before there was a worker */
       for (const n of Files491.fonts()) await fetch(n).then(r => r.arrayBuffer()).catch(() => {});
       window.__kept374 = few ? "few" : true; }).catch(() => {}); } catch (e) {} },
@@ -6921,7 +6927,7 @@ window.Part491 = Part491;
    counts and the reader's own record; the deck reads its cards (and, inside a story, that story); the search field reads nothing until two letters stand
    in it. They open on the code alone. A note or a catechism card reads its text in the grammar tables, a missed office (slip) asks in another sentence:
    those decks wait for the tables, or for the shelf. The full word card reads the engines, and so the whole shelf: it waits as before. */
-function codeGate491(fn, gram, hub){ const w = gram ? "gram" : hub ? "hub" : "code", ok = () => (hub && !gram ? Late374.hub492() : !Late374.code()) && (!gram || !BODY341.g350); if (BODY341.ready() || ok()) return false; BODY341.wait(fn, undefined, "ui", w); if (Late374.on) Late374.show(); return true; }
+function codeGate491(fn, gram, hub){ const w = gram === "small" ? gram : gram ? "gram" : hub ? "hub" : "code", ok = () => (hub && !gram ? Late374.hub492() : !Late374.code()) && (!gram || (gram === "small" ? BODY341.small495() : !BODY341.g350)); if (BODY341.ready() || ok()) return false; BODY341.wait(fn, undefined, "ui", w); if (Late374.on) Late374.show(); return true; }
 function deckGate491(fn){ const d = state.deck; return d.some(c => !/^(word|verb|note|qa|step)$/.test(c.type || "word")) ? bodyGate341(fn) : codeGate491(fn, d.some(c => c.type === "note" || c.type === "qa" || (c.type === "step" && /^ds:/.test(c.k)) /* (v491-DRS) a sitting's card reads its text there */), !d.some(c => c.type === "step")); }
 if (Late374.on) { document.addEventListener("click", Late374.gate, true); document.addEventListener("keydown", Late374.gate, true); }
 function storyParsed148(st, k){ const d = Object.getOwnPropertyDescriptor(st, k || "chapters"); return !(d && d.get); }
@@ -25718,29 +25724,41 @@ let wordCtx = null;
    nothing on the card moves; the next tab stands in its usual order. */
 const Part493 = {
   on: false, asked: false, tail: null, held: new Set(), card: null,
-  can(el){ return Late374.on && Lab375.tables() && !BODY341.ready() && CUR && BODY341.ready(CUR.id) && el && !!el.closest("#story .sentence"); },
+  can(el){ return Late374.on && !Late374.code() && BODY341.small495() && (BODY341.had495 || Lab375.tables()) && !BODY341.ready() && CUR && BODY341.ready(CUR.id) && el && !!el.closest("#story .sentence"); },
   // a call that waits is dropped when its card was closed, or gave its place to another sheet or word, meanwhile
   kept(f){ const a = activeWordEl, up = !!Kart493.at; return () => { if (!up || (Kart493.at && activeWordEl === Kart493.live(a))) f(); }; },
   /* true: the call is dealt with here */
   turn(tok, el, tab, ctx){ if (this.on || this.tail) return false; const c = this.card, slot = "count493";
     if (BODY341.ready()) { if (Late374.on && !Late374.warm492(8)) { Late374.want = { word: true, fn: this.kept(() => openWord(tok, el, tab, ctx)) }; Late374.slices492(); return true; } this.card = null; BODY341.waiters.delete(slot); return false; }
-    if (!this.can(el)) return false; const w0 = [wordCtx, activeWordEl]; let ok = false; this.held.clear(); this.card = null;
+    if (!this.can(el)) return false; const w0 = [wordCtx, activeWordEl]; let ok = false; this.held.clear(); this.card = null; this.t495 = false; this.trap495();
     this.begin(); try { openWord(tok, el, tab, ctx); ok = !this.asked; } finally { this.end(); }
     if (!ok) { [wordCtx, activeWordEl] = w0; return false; }
-    if (ctx) { Down378.tap(tok, ctx); Bugun492.tap(tok, ctx); Down378.word(); } this.card = { tok, el, tab: tab || "word" }; if (this.held.size) BODY341.waiters.set(slot, { fn: () => this.join() }); setTimeout(() => Late374.paint(), 0); return true; },
-  ENG: () => [RootFinder, IshtiqaqEngine, SarfTagger, IsmTagger, LazimEngine, GovView, DabtEngine, FahmEngine, MamnuEngine, SignEngine, IrabModel, AmilEngine, RoleEngine, Bab35Engine, IlalEngine, Naw357, Illa346, Neden492, Mana492, Ustad491, Sila365],
+    if (ctx) { Down378.tap(tok, ctx); Bugun492.tap(tok, ctx); Down378.word(); } this.card = { tok, el, tab: tab || "word" }; if (this.held.size) BODY341.waiters.set(slot, this.t495 && !Lab375.tables() ? { fn: () => this.redo495(), tab: "tabs495" } : { fn: () => this.join() }); setTimeout(() => Late374.paint(), 0); return true; },
+  ENG: () => [RootFinder, IshtiqaqEngine, SarfTagger, IsmTagger, LazimEngine, GovView, DabtEngine, FahmEngine, MamnuEngine, SignEngine, IrabModel, AmilEngine, RoleEngine, Bab35Engine, IlalEngine, Naw357, Illa346, Neden492, Mana492, Ustad491, Sila365, ...[Alfiyya352, Alfiyya358, AlfText371, IzText371, Huruf371, Jana365, Qatr368, Tashkil369, Emsile359]],
   snap(){ this.S = this.ENG().map(o => { const q = {}; for (const k of Object.getOwnPropertyNames(o)) { if (k[0] !== "_") continue; const d = Object.getOwnPropertyDescriptor(o, k); if ("value" in d && d.writable && typeof d.value !== "function") q[k] = d.value; } return [o, q]; }); this.fresh(); },
   copy(v){ return v instanceof Map ? new Map(v) : v instanceof Set ? new Set(v) : v; },
-  fresh(){ for (const [o, q] of this.S) for (const k in q) { const v = q[k]; if (v instanceof Map || v instanceof Set) o[k] = this.copy(v); } },
+  fresh(){ for (const [o, q] of this.S) for (const k in q) { const v = q[k]; if (v instanceof Map || v instanceof Set) o[k] = this.copy(v); else if (v && (k === "_cite" || k === "_fam")) o[k] = { ...v }; } },   /* (v495-HIZ) and the two plain memos that a block without its note's text would spoil (Illa346, Neden492) */
   back(copies){ for (const [o, q] of this.S) { for (const k of Object.getOwnPropertyNames(o)) if (k[0] === "_" && !(k in q)) { const d = Object.getOwnPropertyDescriptor(o, k); if (d.configurable && "value" in d && typeof d.value !== "function") delete o[k]; } for (const k in q) if (o[k] !== q[k]) o[k] = q[k]; } if (copies) this.fresh(); this.asked = false; },
   begin(){ const me = this, st = CUR; this.snap(); this.all = STORIES.slice(); STORIES.length = 0; Object.defineProperty(STORIES, 0, { configurable: true, enumerable: true, get(){ me.asked = true; return st; } }); this.asked = false; this.on = BODY341.part493 = true; },
   end(){ this.on = BODY341.part493 = false; delete STORIES[0]; STORIES.length = 0; for (const x of this.all) STORIES.push(x); this.all = null; const a = this.asked; if (a) this.back(false); this.S = null; this.asked = a; },
+  /* (v495-HIZ) THE CARD ON THE SMALL TABLES. A card may now come before the grammar slice (a note's text, its examples) and the labs' tables. Nothing says at the place of the read that
+     something is missing: it is the empty answer. So until they are in, those fields and names are watched (trip): the block that reads one is held (hold), its line stands in the
+     card, and the card is drawn anew when the tables are in (redo495); one read outside a block, and the card waits as before. t495: something was held for the tables. */
+  T495: null, t495: false, KEYS495: ["explanation", "question", "mistakes", "plain", "statement", "emsile359", "sources", "related", "amil", "amilTr"], CAT495: ["q", "a", "ar", "notes", "arq"],
+  trip(){ if (this.on) this.asked = this.t495 = true; },
+  trap495(){ if (this.T495 || Lab375.tables()) return; const me = this, get = () => ({ configurable: true, get(){ me.trip(); return undefined; } }), G = Object.create(Object.prototype); this.T495 = { ex: [] };
+    if (BODY341.g350) { for (const k of this.KEYS495) Object.defineProperty(G, k, get()); for (const g of Object.values(GRAMMAR)) { Object.setPrototypeOf(g, G); if (Array.isArray(g.examples)) { const v = g.examples; this.T495.ex.push([g, v]); Object.defineProperty(g, "examples", { configurable: true, enumerable: true, get(){ me.trip(); return v; } }); } }
+      const C = Object.create(Object.prototype); for (const k of this.CAT495) Object.defineProperty(C, k, get()); for (const b of CATECHISM) for (const it of b.items || []) Object.setPrototypeOf(it, C); }
+    for (const n of (window.__qissaSlices341 || {}).late495 || []) if (!Object.getOwnPropertyDescriptor(window, n)) Object.defineProperty(window, n, get()); },
+  untrap495(){ const T = this.T495; if (!T || !T.ex) return; for (const g of Object.values(GRAMMAR).concat(CATECHISM.flatMap(b => b.items || []))) if (Object.getPrototypeOf(g) !== Object.prototype) Object.setPrototypeOf(g, Object.prototype); for (const [g, v] of T.ex) Object.defineProperty(g, "examples", { value: v, writable: true, configurable: true, enumerable: true }); T.ex = null; },
   // a block of the card that may read the shelf. sure: it always does
   hold(k, fn, sure){ if (this.tail) { if (!this.held.has(k)) return fn(); this.tail.push(fn()); return ""; } if (!this.on) return fn(); let h = ""; const a = this.asked; if (!sure) { this.asked = false; h = fn(); if (!this.asked) { this.asked = a; return h; } this.back(true); this.asked = a; } this.held.add(k); return ""; },
   // the end of the card's text; false: not to be shown
   foot(html){ if (this.tail) return html + this.tail.join(""); if (!this.on) return html; if (this.asked) return null; return html + (this.held.size ? `<p class="sarf-note" id="qwait374" role="status">${Late374.line(true)}</p>` : ""); },
-  join(){ const c = this.card; if (!c) return; if (!Late374.warm492(14)) { next367(() => this.join()); return; } this.card = null; c.el = Kart493.live(c.el); if (!c.el.isConnected || c.el !== activeWordEl || !Kart493.at || !sheet.classList.contains("show") || sheetInner.querySelector(".rev-form")) { const q = document.getElementById("qwait374"); if (q && !q.dataset.lab) q.remove(); return; }
-    const y = sheet.scrollTop, F = "button,a,summary,[tabindex]", i = [...sheetInner.querySelectorAll(F)].indexOf(document.activeElement), open = [...sheetInner.querySelectorAll("details")].map(d => d.open), dn = sheetInner.querySelector("[data-down378]"); this.tail = Kart493.at === "half" ? null : [];   // half: only the head is in sight
+  // the tables are in, the shelf is not: the same card once more, its blocks in their own places
+  redo495(){ const c = this.card; if (!c || BODY341.ready()) return this.join(); this.join(true); },
+  join(part){ const c = this.card; if (!c) return; if (!part && !Late374.warm492(14)) { next367(() => this.join()); return; } this.card = null; c.el = Kart493.live(c.el); if (!c.el.isConnected || c.el !== activeWordEl || !Kart493.at || !sheet.classList.contains("show") || sheetInner.querySelector(".rev-form")) { const q = document.getElementById("qwait374"); if (q && !q.dataset.lab) q.remove(); return; }
+    const y = sheet.scrollTop, F = "button,a,summary,[tabindex]", i = [...sheetInner.querySelectorAll(F)].indexOf(document.activeElement), open = [...sheetInner.querySelectorAll("details")].map(d => d.open), dn = sheetInner.querySelector("[data-down378]"); this.tail = part || Kart493.at === "half" ? null : [];   // half: only the head is in sight
     try { openWord(c.tok, c.el, c.tab); } finally { this.tail = null; }
     [...sheetInner.querySelectorAll("details")].slice(0, open.length).forEach((d, j) => { if (open[j]) d.open = true; }); if (dn) { sheetInner.insertAdjacentHTML("beforeend", Down378.line()); Down378.bind(); } sheet.scrollTop = y; if (i >= 0) { const f = sheetInner.querySelectorAll(F)[i]; if (f) f.focus({ preventScroll: true }); } },
 };
@@ -25911,7 +25929,7 @@ function openWord(tok, el, tab, ctx){
         + (ziyadeExt(morph).length ? " " + ui().ziyadeNote : "")
       : ui().sarfNote}${
       tense === "nakil" ? "" : morph.note ? " " + morph.note : ""}</p>`;
-    if (!nm) html += Emsile359.sheetHtml(tense, tok);   // (v359-E) the open table → its level-one note
+    if (!nm) html += Part493.hold("ems", () => Emsile359.sheetHtml(tense, tok));   // (v359-E) the open table → its level-one note
     // Saving a verb adds a conjugation card, not a meaning card.
     if (muhtelife(morph)) {
       const savedV = cardSaved("verb:" + tok.lex);
@@ -25927,10 +25945,10 @@ function openWord(tok, el, tab, ctx){
       ${Review344.actionsHtml(tok)}${""/* (v350-S) below: a cold noun tagger (a tap right after the bodies trained it in the tap, 1.15 s at 4×) — the tab paints, the tagger trains in slices, the decision chain lands where it stands */}
       ${wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? Part493.hold("gov", () => GovView.blockHtml(wordCtx.sen, wordCtx.ti)) : ""}
       ${Part493.hold("dc", () => (tok.pos === "noun" || tok.pos === "propn") && wordCtx && wordCtx.sen && typeof IsmTagger !== "undefined" && !IsmTagger._model ? Late350.mark(() => decisionChainHtml(tok), b => parseStep343(b) && IsmTagger.trainStep(b)) : decisionChainHtml(tok), true)}
-      ${Khilaf344.rowsHtml(tok.grammar)}${Jana365.tokHtml(tok)/* v365-N */}
+      ${Khilaf344.rowsHtml(tok.grammar)}${Part493.hold("jana", () => Jana365.tokHtml(tok))/* v365-N */}
       <p class="sarf-note">${ui().irabNote}</p>`;
   } else {
-    Ilal348.compact = true; try { NotePoint379.of(tok, wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? wordCtx.sen.tokens[wordCtx.ti - 1] : null).forEach(gid => { html += renderNote(gid); }); } finally { Ilal348.compact = false; }   // (v348-F)
+    Ilal348.compact = true; try { NotePoint379.of(tok, wordCtx && wordCtx.sen && wordCtx.sen.tokens && wordCtx.sen.tokens[wordCtx.ti] === tok ? wordCtx.sen.tokens[wordCtx.ti - 1] : null).forEach(gid => { html += Part493.hold("note:" + gid, () => renderNote(gid)); });   /* (v495-HIZ) */ } finally { Ilal348.compact = false; }   // (v348-F)
   }
   if ((html = Part493.foot(html)) === null) return;   /* (v493-KRT) */
   sheetInner.innerHTML = html;
@@ -54632,6 +54650,8 @@ const Tur495 = {
   shopStep(b){ return this.step(this.shopKey(0), b); },
   shopMore(b){ const k = this.shopKey(9); if (!this.rows(k)) return []; return this.step(k, b) ? this.L.get(k) || [] : null; },
   shop(){ return (this.list(this.shopKey(0)) || []).concat(this.L.get(this.shopKey(9)) || []); },
+  // the ready questions join a list; their sentences are not read a second time
+  join(C, xs){ const had = new Set(C.items.map(it => it.sen)); for (const it of xs) { C.seen.add(it.st.id + "/" + (it.ch.n !== undefined ? it.ch.n : it.ch.chapter) + ":" + it.sen.id); if (!had.has(it.sen)) C.items.push(it); } },
   // the reading engines are warm: a sentence more may be read inside a tap
   hot(){ return Warm341.done || Warm341.k > 4 || window.__QISSA_RENDER_SYNC === true || window.__QISSA_QUIET_OFF === true; },
   // hadhf and wujuh ask the open story first: its own walk, in slices, and the library's list behind it
@@ -54650,8 +54670,6 @@ const Isin495 = {
     gShop: b => CUR || !Tur495.data() ? Warm341.step(b, 5) : Tur495.shopStep(b), gWajh: b => CUR || !Tur495.data() ? Warm341.step(b, 1) : Tur495.step("wajh", b),
     gKursi: b => parseStep343(b) && HamzaEngine.auditStep350(b), gTasgir: b => Warm341.stepFor343(b, ["parse", "nouns"]), gIsht: b => parseStep343(b) && RootFinder.indexStep491(b), gBab35: b => conjKnownStep(b), gDuel: b => Warm341.stepFor343(b, ["parse", "nouns", "sarf", "ism"]) && IrabModel.prewarmStep(b),
     gHamza: parseStep343, gBadi: parseStep343, gBahr: parseStep343,   // these three only unpack the texts
-  // the ready questions join a list; their sentences are not read a second time
-  join(C, xs){ const had = new Set(C.items.map(it => it.sen)); for (const it of xs) { C.seen.add(it.st.id + "/" + (it.ch.n !== undefined ? it.ch.n : it.ch.chapter) + ":" + it.sen.id); if (!had.has(it.sen)) C.items.push(it); } },
   },
   met(id, b){ try { return !!this.NEED[id](b); } catch (e) { return true; } },
   tap(id, go, el){ const P0 = this.pend, b = el || document.getElementById(id); if (P0 && P0.b === b && b) return; this.drop();
@@ -65371,7 +65389,7 @@ const Ders491 = {
   book(id){ if (id === "izhar") Izhar351.open(); else Alfiyya358.open(); },
   go(){ const n = Yol491.now(); if (n && n.s) this.play(n.s.id, n.k, true); else openGames("lessons"); },
   // ---- A SITTING. kind: «first», the whole of it; «second», four questions of the same rule on other words
-  play(id, kind, on){ if (codeGate491(() => this.play(id, kind, on), true)) return; const s = this.sit(id); if (!s) return; const q = [], p = this.before(id), r = Yol491.load()[p]; const me = Yol491.load()[id] || {}; if (kind === "second") Soru492.proof(s, me).forEach(x => q.push({ t: "q", q: x, real: 1 }));
+  play(id, kind, on){ if (codeGate491(() => this.play(id, kind, on), "small")) return; const s = this.sit(id); if (!s) return; const q = [], p = this.before(id), r = Yol491.load()[p]; const me = Yol491.load()[id] || {}; if (kind === "second") Soru492.proof(s, me).forEach(x => q.push({ t: "q", q: x, real: 1 }));
     else { if (r && Yol491.ago(r.d) >= 1) s.recall.forEach(x => q.push({ t: "q", q: x })); q.push({ t: "tale" }, { t: "rule" }, ...s.worked.map(w => ({ t: "work", w }))); if (s.table) q.push({ t: "table" }); Soru492.round(s, me.n || 0).forEach(x => q.push({ t: "q", q: x, real: 1 })); if (s.find) q.push({ t: "find" }); }
     this.G = { s, kind: kind || "first", q, i: 0, v: {}, log: [] }; if (on) Yol493.back(this.G); /* (v493-EMS) */ this.draw(); showSheet(); this.top(); },
   top(){ sheet.scrollTop = 0; try { this.$("il379H").focus({ preventScroll: true }); } catch (e) {} },
@@ -65652,7 +65670,7 @@ const Yol493 = {
   keep(G){ if (G.kind !== "first") return; const left = G.q.length - G.i - (G.log.length > (G.n0 || 0) ? 1 : 0); if (left < G.q.length) Yol491.put("at", { id: G.s.id, left, log: G.log, d: todayKey() }); },
   back(G){ const h = this.half(G.s.id, G.kind); if (!h) return; G.i = Math.max(0, G.q.length - h.left); G.log = h.log.slice(); G.n0 = G.log.length; },
   // the road's end needs the list that comes with the sittings' own text
-  wait(){ return !Yol491.now() && !Ders491.data() && codeGate491(() => openGames("lessons"), true); },
+  wait(){ return !Yol491.now() && !Ders491.data() && codeGate491(() => openGames("lessons"), "small"); },
   // THE STORY AFTER THE LAST READY LESSON: free, open, of level 1 or 2, the one with the most verbs in the learnt forms (counted by tools/lessons491.py); his own level first, one not read to its end first; there is always one
   after(){ const lv = Math.min(2, Math.max(1, state.myLevel || 1)), X = ((Ders491.data() || {}).next || []).map(([id, l, n]) => ({ st: STORIES.find(s => s.id === id), l, n })).filter(x => x.st && !storyLocked(x.st)), left = X.filter(x => { const c = storyStats(x.st); return c.read < c.total && Seri492.ok(x.st); });   /* of a serial only the part whose turn it is */
     const x = left.find(x => x.l === lv) || left[0] || X.find(x => x.l === lv) || X[0]; if (x) return x; const s = lessonStory(); return s ? { st: s.st } : null; },

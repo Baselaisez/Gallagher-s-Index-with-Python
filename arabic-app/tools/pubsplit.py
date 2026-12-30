@@ -127,9 +127,16 @@ def packjs(cmd,obj,*a):
         return json.loads(r.stdout)
 def tablist(text): return [[m[1],json.loads(m[2])] for m in re.finditer(r"^(?:const|var) (\w+) = (.*);$",text,re.M)]   # NAME = JSON;
 packs=None; tabs=None
+# (v495-HIZ) THE SMALL TABLES FIRST. A word's card, the engines and a lesson read 19 small tables (0.28 MB) that rode at the head of the grammar slice and among the labs' tables, 2.7 MB in
+# front of them. With QISSA_PACK they are a file of their own, data/g0, asked for right after the late code (BODY341.pump); late495: the names left for v1, which the page
+# watches until they are in (Part493.trip). Without QISSA_PACK nothing changes.
+SMALL495=("HERE491","IBARI365","MANA492","SILA365","USTAD491","VOTES491","PLAIN491","SLIP494","MASALA378")
+small495=[]; late495=[]; small=None
 if PACK:
     packs=packjs("build",{i:b for c in bodies for i,b in c})
-    if late: tabs=packjs("vars",tablist(late),"v1")["name"]
+    ts=tablist(late) if late else []
+    if CODESPLIT: small495=[x for x in ts if x[0] in SMALL495]; ts=[x for x in ts if x[0] not in SMALL495]; late495=[x[0] for x in ts]
+    if ts: tabs=packjs("vars",ts,"v1")["name"]
 body_list=packs["packs"] if PACK else []
 for k,chunk in enumerate([] if PACK else bodies):
     text=(late if k==len(bodies)-1 else "")+"__qissaBodies341("+jp({i:b for i,b in chunk})+");\n"
@@ -142,7 +149,7 @@ for k,chunk in enumerate([] if PACK else bodies):
 # the door and merges into the same objects in their original key order. Until it is in, BODY341.ready() is false, so every door that
 # reads the corpus (search, games, Atölye, deck, progress, a word's sheet, a grammar note, a story) waits exactly as for a story body.
 # A smoke check proves the door reads no missing field and that the merged tables equal the repository reader's.
-G_HEAVY=("explanation","question","mistakes","plain","statement","emsile359")+(("sources","related","amil","amilTr","mamul") if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice
+G_HEAVY=("explanation","question","mistakes","plain","statement","emsile359")+((("sources","related","amil","amilTr")+(() if PACK else ("mamul",))) if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice; (v495-HIZ) with g0 a card's reason comes before that slice and names a role's family (mamul, one word a note): it stays in the core
 C_KEEP=("n","id","story","chapter","verified","src","kind")
 # (v374-WEB) tables only the engines read (late code): they ride before the grammar slice's arrival call. A read before that is written down (__lateMiss374).
 DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","MUJAM490","FIGURE_MODEL","ISHTIQAQ_LAW","LESSONS491")
@@ -198,6 +205,7 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
     gtabs=tablist(glate)
     if glate: glate+="for (const k of "+json.dumps(DATA_LATE)+") delete window[k];\n"   # their traps go: the tables are in
     gtext=glate+"__qissaGrammar350("+jp(dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {})))+");\n"
+    if PACK and CODESPLIT: small=packjs("vars",gtabs+small495,"g0")["name"]; gtabs=[]
     if PACK: gsplit=packjs("vars",gtabs+[["=",dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {}))]],"g1")["name"]
     else: gsplit=hname("g1",gtext); open(os.path.join(out,gsplit),"w",encoding="utf-8").write(gtext)
 # ==== v492-HIZ BEGIN — the core slice carries nothing twice and nothing the core code does not read (hosted copy only: QISSA_CODESPLIT)
@@ -236,7 +244,7 @@ else: core_text=head+"const STORIES = "+jp(meta)+";\n"+rest
 # ==== v492-HIZ END
 core=hname("d1",core_text); open(os.path.join(out,core),"w",encoding="utf-8").write(core_text)
 ones=[packs["one"][i] for _,ids in body_list for i in ids] if PACK else []
-names=[core]+([gsplit] if gsplit else [])+([tabs] if tabs else [])+([packs["base"]] if PACK else [])+[b[0] for b in body_list]
+names=[core]+([small] if small else [])+([gsplit] if gsplit else [])+([tabs] if tabs else [])+([packs["base"]] if PACK else [])+[b[0] for b in body_list]
 tags="".join(f'<script src="{n}"></script>' for n in [core])
 page=t[:i]+"// data served from data/*.js for the hosted copy — the repository reader keeps it inline\n</script>"+tags+"<script>\n"+t[j:]
 # (wave 150) the CODE leaves the page too: an external classic script is compiled off the main thread as it streams in, and
@@ -277,11 +285,12 @@ if CODESPLIT:
     for k,x in enumerate(split492[1:]): y=minify(x); c=y.find("*/")+2 if y.startswith("/*!") else 0; late_names.append(appfile(y[:c]+("\n"+"\n".join(LATE492)+"\n" if not k and LATE492 else "")+("\n"+"\n".join(LAST493)+"\n" if k==len(split492)-2 and LAST493 else "")+y[c:]))   # (the rights line stays the first)
 appname=appfile(minify(app))
 data_names=list(names)
+assert small or not small495,"the small tables have no file"   # (v495-HIZ) (no grammar slice: QISSA_NO_GSPLIT)
 # (v492-HIZ) what each file weighs on the line, in KB: the waiting pill counts these (Late374.sum492); raw: the code files' bytes as the browser reads them
 import gzip as gz492
 def kb492(n): b=open(os.path.join(out,n),"rb").read(); return max(1,round((len(b) if n.endswith(".bin") else len(gz492.compress(b,6)))/1024))
-sizes492={"code":[kb492(n) for n in late_names],"raw":[os.path.getsize(os.path.join(out,n)) for n in late_names],"g":kb492(gsplit) if gsplit else 0,"t":kb492(tabs) if tabs else 0,"b":[kb492(b[0]) for b in body_list]} if late_names else None
-loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+",kb492:"+json.dumps(sizes492,separators=(",",":"))+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+",mb:"+str(max(1,round(sum(os.path.getsize(os.path.join(out,n)) for n in names[1:])/1e6)))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+sizes492={"code":[kb492(n) for n in late_names],"raw":[os.path.getsize(os.path.join(out,n)) for n in late_names],"s":kb492(small) if small else 0,"g":kb492(gsplit) if gsplit else 0,"t":kb492(tabs) if tabs else 0,"b":[kb492(b[0]) for b in body_list]} if late_names else None
+loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("small:"+json.dumps(small)+",late495:"+json.dumps(late495,separators=(",",":"))+"," if small else "")+("code:"+json.dumps(late_names)+",kb492:"+json.dumps(sizes492,separators=(",",":"))+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+",mb:"+str(max(1,round(sum(os.path.getsize(os.path.join(out,n)) for n in names[1:])/1e6)))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
         ("function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>" if not PACK else

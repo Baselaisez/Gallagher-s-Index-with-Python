@@ -117,9 +117,31 @@ async function indexCheck(browser, server, base) {   // the code is in, the shel
     const r = await p.evaluate(() => ({ early: !!document.getElementById('qawaidIn'), says: document.getElementById('labBody').textContent.trim(), miss: (window.__bodyMiss341 || []).length }));
     server.setRefuse(null); await p.waitForSelector('#qawaidIn', { timeout: 120000 }); ok('split: the Atölye\'s index opens on the code alone; a tool says it is loading and opens when the shelf is in', !r.early && r.says && !r.miss && !p.errs.length, JSON.stringify(r) + p.errs.slice(0, 3).join(' | '));
   } finally { server.setRefuse(null); await c.close(); }
-  await tableLabs(browser, server, base);
+  await tableLabs(browser, server, base); await smallChecks(browser, server, base);
 }
 /* (v375-WEB) the tables are in, the stories are not: a tool opens on what it has. The pages are compared with those of a visitor who has everything. */
+/* (v495-HIZ) THE SMALL TABLES FIRST (data/g0). With the grammar slice, the labs' tables and the stories refused a word's card and a lesson open; what the card cannot say yet is held behind its
+   waiting line and no late name is read. Then the two table files are let in: the open card fills itself and is, letter for letter, the card a new tap draws. Last, on a free line, the order. */
+async function smallChecks(browser, server, base) {
+  const S = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8'), g0 = (S.match(/small:"(data\/g0-[0-9a-f]{10}\.bin)"/) || [])[1]; if (!g0) return ok('small: the build has the file of small tables', !/"data\/v1-/.test(S), 'no g0');
+  const cut = h => h.replace(/(id="qwait374"[^>]*>)[^<]*</g, '$1<'), log = () => server.log.filter(x => /^data\/(g0|g1|v1|p\d+|b\d+)-/.test(x));
+  server.setRefuse(rel => /^data\/(g1|v1|s1|[bp]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false), at = f => p.evaluate(f);
+  try { await p.waitForFunction(() => Late374.ran && !BODY341.small495(), null, { timeout: 90000 });
+    await at(() => { const d = document.querySelector('.lib-card:not(.skel)'); d.click(); }); await p.waitForSelector('#story .sentence .word', { timeout: 60000 }); const seen = [];
+    for (const i of [1, 4, 7]) { await p.locator('#story .sentence .word').nth(i).click(); await p.waitForFunction(() => /show/.test(sheet.className) && !sheetInner.querySelector('.qw374') && sheetInner.innerText.length > 40, null, { timeout: 15000 }).catch(() => {}); seen.push(await at(() => [!sheetInner.querySelector('.qw374'), Part493.held.size, !!document.getElementById('qwait374')])); await at(() => closeSheet()); }
+    await p.locator('#story .sentence .word').nth(1).click(); await p.waitForSelector('#sheetInner .ws-tabs [data-tab="grammar"]', { timeout: 15000 }); await p.locator('#sheetInner .ws-tabs [data-tab="grammar"]').click(); await p.waitForTimeout(300);
+    const a = await at(() => [[...Part493.held].join(), !!document.getElementById('qwait374'), Lab375.tables(), sheetInner.innerText.length, [...new Set(window.__lateMiss374)].join(), (window.__bodyMiss341 || []).length]);
+    ok('small: on the small tables alone a word\'s card opens on its own story; the note\'s text is held behind the waiting line, and no late name and no other story is read', seen.every(x => x[0] && (!x[1] || x[2])) && /note:/.test(a[0]) && a[1] && !a[2] && !a[4] && !a[5] && !p.errs.length, JSON.stringify({ seen, a, errs: p.errs.slice(0, 3) }));
+    server.setRefuse(rel => /^data\/(s1|[bp]\d+)-/.test(rel)); await at(() => BODY341.pump()); await p.waitForFunction(() => Lab375.tables(), null, { timeout: 60000 }); await p.waitForFunction(n => sheetInner.innerText.length > n + 40, a[3], { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(400);
+    const own = cut(await at(() => sheetInner.innerHTML)), y = await at(() => BODY341.ready()); await at(() => closeSheet()); await p.locator('#story .sentence .word').nth(1).click(); await p.waitForSelector('#sheetInner .ws-tabs [data-tab="grammar"]', { timeout: 15000 }); await p.locator('#sheetInner .ws-tabs [data-tab="grammar"]').click(); await p.waitForTimeout(300); const now = cut(await at(() => sheetInner.innerHTML));
+    ok('small: … the tables come in, the stories do not: the open card fills itself, letter for letter as a new tap draws it', !y && own === now && own.length > 2000, JSON.stringify({ y, own: own.length, now: now.length }) + p.errs.slice(0, 2).join(' | '));
+  } finally { await c.close(); }
+  server.setRefuse(rel => /^data\/(g1|v1|s1|[bp]\d+)-/.test(rel)); const l = await visitor(browser, base, false); try { await l.p.waitForFunction(() => Late374.ran && !BODY341.small495(), null, { timeout: 90000 });
+    const r = await l.p.evaluate(async () => { const Z = ms => new Promise(r => setTimeout(r, ms)), out = []; for (const u of LESSIDX491) for (const s of u.sittings) { Ders491.play(s.id, 'lesson'); for (let k = 0; k < 60 && !Ders491.G; k++) await Z(50); await Z(60); out.push([s.id, !!Ders491.G, sheetInner.innerText.length]); closeSheet(); await Z(30); } return [out, [...new Set(window.__lateMiss374)].join(), (window.__bodyMiss341 || []).length]; });
+    ok(`small: every sitting of the lessons (${r[0].length}) opens on the small tables alone, and no late name is read`, r[0].length > 4 && r[0].every(x => x[1] && x[2] > 40) && !r[1] && !r[2] && !l.p.errs.length, JSON.stringify([r[0].filter(x => !x[1] || x[2] <= 40), r[1], r[2], l.p.errs.slice(0, 3)]));
+  } finally { server.setRefuse(null); await l.c.close(); }
+  server.log.length = 0; const f = await visitor(browser, base, false); try { await lateIn(f.p); const L = log(), i = x => L.findIndex(y => y.startsWith('data/' + x)); ok('small: the order on a free line: the small tables, the grammar slice, the labs\' tables, the stories; each file once', i('g0-') === 0 && i('g1-') === 1 && i('v1-') > 1 && L.length === new Set(L).size, L.slice(0, 6).join(' ')); } finally { await f.c.close(); }
+}
 async function tableLabs(browser, server, base) {
   const A = 'إِنَّ الْعِلْمَ نُورٌ', open = (p, t) => p.evaluate(t => { conjState.lab = t; openConjugator(); }, t), body = p => p.evaluate(() => document.getElementById('labBody').innerHTML), tag = p => p.evaluate(() => { Math.random = () => 0.5; });
   const FREE = ['adad', 'maqsud', 'nida', 'ilal', 'arud', 'khilaf', 'alfiyya', 'huruf', 'sila365', 'jana', 'qatr'];
@@ -173,7 +195,7 @@ async function firstChecks(browser, server, base) {
    to v490 two due cards were enough for an empty page: the deck's order asked a name of the late code, and every check here had a new or nearly new device. */
 async function wornChecks(browser, server, base, late) {
   const store = JSON.parse(fs.readFileSync(path.join(__dirname, 'used_device.json'), 'utf8')), n = JSON.parse(store['qissa-deck']).length, ids = Object.keys(JSON.parse(store['qissa-progress'])), bad = [];
-  server.setRefuse(rel => late.includes(rel) || late.some(f => f.replace(".b.", ".") === rel) || /^data\/g1-/.test(rel));
+  server.setRefuse(rel => late.includes(rel) || late.some(f => f.replace(".b.", ".") === rel) || /^data\/g[01]-/.test(rel));
   try { for (const [name, more] of [['as it is', {}], ['list, English', { 'qissa-libview': 'list', 'qissa-lang': 'en' }], ['every aid on, medium', { 'qissa-mode': 'medium', 'qissa-roles': '1', 'qissa-taqdir': '1', 'qissa-deep': '1', 'qissa-libsort': 'level' }]]) {
     const { c, p } = await visitor(browser, base, false, null, { ...store, ...more });
     try {
@@ -196,7 +218,7 @@ async function hubChecks(browser, server, base, late) {
     } finally { await c.close(); } }
   const off = f => f.replace('.b.', '.'), rest = late.slice(1).map(off), used = JSON.parse(fs.readFileSync(path.join(__dirname, 'used_device.json'), 'utf8')), bad = [];
   /* the packs are held back in BOTH passes: a story that arrives in one and not in the other puts his sentences on the progress page there only, and the two were never the same page */
-  const packs492 = /^data\/(g1|v1|s1|[bp]\d+)-/;
+  const packs492 = /^data\/(g[01]|v1|s1|[bp]\d+)-/;
   /* (v493-EMS) and the stories fetched alone (o…), which the games ask for by lot: the progress page is therefore looked at on a visit of its own, with those held back too. Before, it stood after
      the games and the deck, and one run in some showed his sentences in one pass and not in the other (278 / 299) */
   const visits493 = [['games', 'atolye', 'deck'], ['progress']], hold493 = D => rel => packs492.test(rel) || (D[0] === 'progress' && /^data\/o\d+-/.test(rel));
@@ -231,7 +253,7 @@ async function splitChecks(browser, server, base, late) {
   const gz = f => zl.gzipSync(Buffer.from(rdf(path.join(SITE, f))), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
   const core = html.match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f) && isB(f) === STORED), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
   ok(`split: the core code is ${a.toFixed(0)} KB (≤ ${CORE_KB}), all before the first card ${b.toFixed(0)} KB (≤ ${DOOR_KB})`, a <= CORE_KB && b <= DOOR_KB, 'measure the list again: node tools/split_measure.js');
-  server.setRefuse(rel => late.includes(rel) || late.some(f => f.replace(".b.", ".") === rel) || /^data\/g1-/.test(rel));
+  server.setRefuse(rel => late.includes(rel) || late.some(f => f.replace(".b.", ".") === rel) || /^data\/g[01]-/.test(rel));
   const { c, p } = await visitor(browser, base, true);
   try {
     // every control the core keeps for itself answers without the late code
@@ -489,7 +511,7 @@ async function prevChecks(browser, server, base, prev) {
   const readCsp = async () => { try { return await page.evaluate(() => window.__csp372.slice()); } catch (e) { return []; } };
   let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
   const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,worn,hub,index,covers,packs,stored,thin,keep,ways,mid,prev: those steps alone, while one of them is being worked on; never the proof of a release
-  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), worn: () => wornChecks(browser, server, base, LATE), hub: () => hubChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base), thin: () => thinChecks(browser, server, base), keep: () => keepChecks(browser, server, base), ways: () => waysChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))), mid: () => midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))),
+  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), small: () => smallChecks(browser, server, base), worn: () => wornChecks(browser, server, base, LATE), hub: () => hubChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base), thin: () => thinChecks(browser, server, base), keep: () => keepChecks(browser, server, base), ways: () => waysChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))), mid: () => midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))),
       prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1])); } };
     try { for (const k of only) await D[k](); } catch (e) { ok('the steps «' + only + '»', false, String(e).slice(0, 500)); } await browser.close(); if (server) server.srv.close(); console.log('\nONLY ' + only.join() + ': ' + failed + ' failure(s)'); process.exit(failed ? 1 : 0); }
   try {
