@@ -6,6 +6,7 @@ Every received word is from the older source named in the package and stands in 
   received()  a received text as a package of its own, in one chapter or in several (S = a list of chapters when `heads` is given)
 """
 import json
+import re
 import sabr494_common as _s      # first: its words for a print that is vowelled for the most part (it sets the date and the letter guard, which the next lines set again)
 import zaman494_common as _z
 from zaman494_common import *               # noqa: F401,F403
@@ -129,6 +130,27 @@ def TAWKID_P(full, lex, ref):
                 "Munfasıl zamir, mebnî, mahallen merfû: fiildeki gizli «ente»yi te'kîd eder (" + ref[2] + ").", ["tawkid", "al-mabni-wal-mudmar"], p=p, pos="pron")
 def HADHIHI(ref=None): return D("mubt", fem=True, note=MAQUL_N)
 def ILLA_IST(): return PART("إِلَّا", "illa", "أَدَاةُ اسْتِثْنَاءٍ مَبْنِيَّةٌ عَلَى السُّكُونِ.", "إِلَّا «except», the tool of exception.", "«İllâ», istisnâ edatı.", ["istithna"])
+_JP377 = JP                                                 # noqa: F405
+def JP(full, enc, hang, ref, pre=()):                       # noqa: F811
+    """a jarr letter with its pronoun; the shared one knows «عَنْ» by its first letter only and called it «عَلَى»"""
+    r = _JP377(full, enc, hang, ref, pre)
+    if re.sub("[\u064b-\u0652]", "", full).startswith("عن"):
+        r["lex"] = "an-jarr"
+        for g in r["segments"]: g["lex"] = "an-jarr" if g["lex"] == "ala" else g["lex"]
+    return r
+ROLE["ismsara"] = ("اسْمُ صَارَ", "The noun of ṣāra", "Sâra'nın ismi", ROLE["ismk"][3], ROLE["ismk"][4])
+IDHA_LAST = (IDHA_SHART[0] + "، وَجَوَابُ «إِذَا» مَحْذُوفٌ يَدُلُّ عَلَيْهِ مَا قَبْلَهُ", IDHA_SHART[1] + "; its answer is omitted, for what stands before it shows it", IDHA_SHART[2] + "; cevabı mahzûftur, öncesi onu gösterir")
+JARR495 = {"عن": "an-jarr", "على": "ala", "علي": "ala", "من": "min", "إلى": "ila", "إلي": "ila", "في": "fi"}
+def right495(slug, C):
+    """what the second reader found in this wave can not come back: a yāʾ that is written is not «dropped», and a jarr letter opens its own card"""
+    for S in C:
+        for s in S:
+            for t in flat(s["tokens"]):
+                w = re.sub("[\u064b-\u0652\u0670]", "", t["surface"]["full"] if isinstance(t.get("surface"), dict) else t["t"])
+                assert not (w.endswith("ي") and "الْيَاءِ الْمَحْذُوفَةِ" in t["irab"]["ar"]), (slug, w, "its yāʾ is written: sign=\"manqy\"")
+                for g in t.get("segments", []):
+                    f = re.sub("[\u064b-\u0652\u0670]", "", g["form"])
+                    assert g.get("pos") != "prep" or JARR495.get(f, g["lex"]) == g["lex"], (slug, w, f, g["lex"])
 def NC(t): t.pop("punctAfter", None); return t             # قَالَ whose colon stands after «لَهُ»
 def RE_(t, a, b):
     """our own Arabic line said better, once"""
@@ -179,9 +201,11 @@ def retell(slug, level, title, sub, book, where, changed, S, new=None, here=None
         for l, a, b in (("ar", OURS[0], vow2[0] + OURS[0] if vow2 else ""), ("en", OURS[1], "The vowels of chapter 1, the translations and every iʿrāb line are ours; " + vow2[1] + ";"), ("tr", OURS[2], "1. bölümün harekeleri, tercümeler ve bütün i'râb satırları bize aittir; " + vow2[2] + ";")):
             assert A_[l].count(a) == 1, (l, a); A_[l] = A_[l].replace(a, b)
     T_, C = [title], [SENS(S)]
+    right495(slug, C + ([SENS(text)] if text else []))
     if text: T_.append(text_title or CH2); C.append(SENS(text)); _span(slug, C[1], corr, chg)
     return finish377(slug, T_, C, new or {}, m, here_for(slug, C, new, here), vnew)
 def received(slug, level, title, sub, book, where, span, S, new=None, here=None, vnew=None, corr=(), chg=(), more=("", "", ""), heads=None, **kw):
     m = _k.manifest376(slug, level, title, sub, "u-" + book, where, span, changed=chg, corrections=corr, extra=series495(slug, more), **kw)
     C = [[dict(s, tokens=flat(s["tokens"])) for s in SENS(s_)] for s_ in (S if heads else [S])]
+    right495(slug, C)
     return _k.finish(slug, heads or [title], C, new or {}, m, here_for(slug, C, new, here), None, vnew, CORR=corr, CHANGED=chg)

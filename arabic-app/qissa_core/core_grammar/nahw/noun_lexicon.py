@@ -159,7 +159,7 @@ class _Use:
     """How many stories recite a lemma, and each of its senses (with the sense's first record)."""
 
     def __init__(self) -> None:
-        self.n = 0
+        self.n: float = 0
         self.last: Any = None
         self.lex: Dict[str, List[Any]] = {}
 
@@ -232,13 +232,16 @@ class NounLexicon:
                 v.common = c
 
     def _held378(self, word: Any, lex: str, rec: Entry, story: Any) -> None:
+        """One story recites the lemma, in this sense. (v495-ULA) A story that came after ``shelf_age.NOUNS`` has next to no vote, as in the verbs' counts: it adds its words and takes none."""
+        from ..sarf.shelf_age import NOUNS, vote      # here, not above: the sarf package reads this module
         b = letters(js_str(word))
         if not b:
             return
+        share = vote(story, NOUNS)
         u = self._use.setdefault(b, {}).setdefault(nfc(js_str(rec.lemma)), _Use())
         if u.last is not story:
-            u.n, u.last = u.n + 1, story
-        u.lex.setdefault(lex, [0, rec, lex])[0] += 1
+            u.n, u.last = u.n + share, story
+        u.lex.setdefault(lex, [0, rec, lex])[0] += share
 
     def gloss378(self) -> None:
         """One lexeme, several glosses: the one most stories write (``RootFinder.gloss378``); on equal counts the first."""
@@ -250,6 +253,7 @@ class NounLexicon:
     def order378(self) -> int:
         """The page's v378-FIX pass (``RootFinder.orderNouns378``): of the common nouns that share a key, the lemma — and of its senses, the
         one — that most stories recite holds it; on equal counts the sense with the plain name, then the older holder. Returns how many keys changed hands."""
+        from ..sarf.shelf_age import told
         moved = 0
         for b, by_lemma in self._use.items():
             v = self.index.get(b)
@@ -260,12 +264,12 @@ class NounLexicon:
                 continue
             lem = l0
             for k, u in by_lemma.items():
-                if u.n > by_lemma[lem].n and _LAST_VOWEL.sub("", k) != _LAST_VOWEL.sub("", l0):   # حِينَ / حِين is one word
+                if told(u.n) > told(by_lemma[lem].n) and _LAST_VOWEL.sub("", k) != _LAST_VOWEL.sub("", l0):   # حِينَ / حِين is one word
                     lem = k
             senses = list(by_lemma[lem].lex.values())
             best = senses[0]
             for q in senses[1:]:   # on equal counts the plain name (hafir) stands before the one made from it (hafir-digger)
-                if q[0] > best[0] or (q[0] == best[0] and best[2].startswith(q[2] + "-")):
+                if told(q[0]) > told(best[0]) or (told(q[0]) == told(best[0]) and best[2].startswith(q[2] + "-")):
                     best = q
             if lem == l0 and best is senses[0]:
                 continue

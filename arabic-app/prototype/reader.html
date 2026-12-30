@@ -6131,7 +6131,7 @@ function yanHCV495(y){
 }
 /* ==== v495-ULA BEGIN · a sentence of Abū Ghudda under a story of the scholars (content/quote495.json): his letters, his name and the place; it is no part of the story's text ==== */
 function quoteUla495(q){
-  const f = document.createElement("figure"), h = t => escapeAttr(t).replace(/ …/g, "\u00a0…"); f.className = "yan495 quote495";   /* the three dots never stand alone on a line */
+  const f = document.createElement("figure"), h = t => escapeAttr(t).replace(/ …/g, "\u00a0…").replace(/^… /, "…\u00a0"); f.className = "yan495 quote495";   /* the three dots never stand alone on a line */
   f.innerHTML = `<blockquote><p class="ar" lang="ar" dir="rtl">«${h(q.ar)}»</p><p>${h(T(q))}</p></blockquote><figcaption class="f">${h(T(q.by))}</figcaption>`;
   return f;
 }
@@ -14575,7 +14575,9 @@ class ShelfAge {
   /* (v491-STA) HOW OFTEN the shelf tells a verb and writes a word is counted on the stories up to COUNTED; a later story counts only for what no older one has, and then for next to nothing. One new tale with «ضَيَّعْتَ» made ضَيَّعَ's stories five against
      four, and six older words went from «يُضِيعُ» to «يُضَيِّعُ»; another with «رَبِحَ» took «رِبْحٍ» from its noun. Python twin: shelf_age.py. `offCount491 = true` before the indexes are built: every story counts alike */
   static COUNTED = "2026-12-24"; static offCount491 = false;
-  static vote(st){ return !this.off && !this.offCount491 && String((st && st.published) || "") > this.COUNTED ? 1 / 1024 : 1; }
+  static vote(st, till){ return !this.off && !this.offCount491 && String((st && st.published) || "") > (till || this.COUNTED) ? 1 / 1024 : 1; }
+  /* (v495-ULA) and WHICH NOUN holds a bare word that two of them share (RootFinder.held378): the stories up to v494 have settled it. خَلْق and خُلُق stood at ten stories each; one new text with «الْأَخْلَاقِ» made it eleven, and every «خلقكم» was «your character» */
+  static NOUNS = "2026-12-29";
   static told(n){ return n >= 1 ? Math.floor(n) : n; }
   static day(st){ const d = String((st && st.published) || ""); return d > this.BASE ? d : ""; }
   static order(S){ return this.off || !S.some(st => this.day(st)) ? S : S.map((st, i) => [this.day(st), i, st]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]); }
@@ -14916,7 +14918,7 @@ class RootFinder {
     const use378 = this.noun378 ? new Map() : null;   /* (v378-FIX) key → its lemmas, each { l, n: stories, last, lex: its senses [stories, first record, lexeme] } */
     /* (v378-FIX) THE SAME ENTRY AGAIN. Five glossary entries of six repeat one an earlier story already brought (same lexeme, lemma, root, class, plural and gloss): it can only raise the counts, so it raises
        them and is not split, stripped and laid down again. Its weak keys (plural, bracketed twin) are laid once more only when the key has meanwhile become a plain word's. `same378 = false`: every entry in full */
-    const known378 = this.same378 ? new Map() : null; let cnt378 = null;
+    const known378 = this.same378 ? new Map() : null; let cnt378 = null, vote495 = 1;
     const put = (k, v, isWeak) => { const b = stripAr(k || "").replace(/[^ء-ي]/g, "");
       if (!b) return "";
       if (!isWeak) { const hk = b + "|" + String(v.lemma || "").normalize("NFC"), hc = held373.get(hk) || [0, 0]; hc[v.pos === "propn" ? 0 : 1]++; held373.set(hk, hc); cnt378 = hc; }
@@ -14924,13 +14926,13 @@ class RootFinder {
       else if (!weak.has(b)) { const old = m.get(b); if (old && old !== v && String(old.lemma || "").normalize("NFC") === String(v.lemma || "").normalize("NFC") && (old.pos === "propn") !== (v.pos === "propn") && !old.twin337) old.twin337 = v;   /* (v337) one spelling, a NAME and a common noun (قَتَادَة the poet, قَتَادَة the thorn tree): the second is kept as a twin for the written ending to choose */
         if (old && old !== v && String(old.lemma || "").normalize("NFC") !== String(v.lemma || "").normalize("NFC") && !(old.alts || []).includes(v)) old.alts = (old.alts || []).concat([v]); } return b; };   /* (wave 54idx) جَارٍ (الْجَارِي) beside جَارّ: the weak homograph stays reachable whatever the walk order */   /* (wave 27j) قَسَم beside قِسْم: a refused homograph stays reachable as an alternate */   // (wave 20r) جَارٍ beside جَار: the manqus stays reachable
     for (const st of (typeof STORIES === "undefined" ? [] : ShelfAge.order(STORIES))) {
-      const gl = st.glossary || {};
+      const gl = st.glossary || {}; vote495 = ShelfAge.vote(st, ShelfAge.NOUNS);
       Object.keys(gl).forEach(lex => {
         const e = gl[lex];
         if (!e || !e.gloss || e.pos === "verb" || e.lahn) return;   /* (v491-STA) `lahn`: a word made up for a joke is no word of the language */
         const K378 = known378 ? known378.get(lex) : null;
         if (K378) for (const q of K378) { const a = q.e; if (a.lemma !== e.lemma || a.root !== e.root || a.pos !== e.pos || a.plural !== e.plural || a.gloss.en !== e.gloss.en || a.gloss.tr !== e.gloss.tr) continue;
-          if (q.hc) q.hc[q.pn]++; if (q.g) q.g[q.gi + 1]++; if (q.u) { q.u[1][0]++; if (q.u[0].last !== st) { q.u[0].n++; q.u[0].last = st; } }
+          if (q.hc) q.hc[q.pn]++; if (q.g) q.g[q.gi + 1]++; if (q.u) { q.u[1][0] += vote495; if (q.u[0].last !== st) { q.u[0].n += vote495; q.u[0].last = st; } }
           if (q.w) for (const z of q.w) if (!z[2] && z[0] && !weak.has(z[0])) { z[2] = 1; put(z[0], z[1], true); }
           return; }
         if (e.pos && /verb/.test(e.pos)) return;      // verbs answer from their paradigm
@@ -14959,7 +14961,7 @@ class RootFinder {
         else {
           const bracketed = parts.length > 1;
           const b378 = bracketed ? weak378(parts[0] || e.lemma, rec) : put(parts[0] || e.lemma, rec, false); if (Q378) Q378.hc = cnt378;
-          if (use378 && !bracketed && e.pos !== "propn") { const u = this.held378(use378, b378, lex, rec, st); if (Q378) Q378.u = u; }
+          if (use378 && !bracketed && e.pos !== "propn") { const u = this.held378(use378, b378, lex, rec, st, vote495); if (Q378) Q378.u = u; }
           const hb = stripAr(parts[0] || "").replace(/[^ء-ي]/g, "");
           parts.slice(1).forEach(v => {
             const vb = stripAr(v).replace(/[^ء-ي]/g, "");
@@ -14996,15 +14998,15 @@ class RootFinder {
      (weak) key is left as it was, and so are two spellings of one word (حِينَ / حِين); the word that yields stays the first alternate. Python twin: NounLexicon.order378. `noun378 = false` before the index is built */
   static noun378 = true;
   static same378 = true;
-  static held378(U, b, lex, rec, st){ if (!b) return null; const l = rec.lemma, s = [1, rec, lex]; let K = U.get(b); if (!K) U.set(b, K = []);
-    let L = null; for (const q of K) if (q.l === l) { L = q; break; } if (!L) { L = { l, n: 1, last: st, lex: [s] }; K.push(L); return [L, s]; }
-    if (L.last !== st) { L.n++; L.last = st; } for (const x of L.lex) if (x[2] === lex) { x[0]++; return [L, x]; } L.lex.push(s); return [L, s]; }
+  static held378(U, b, lex, rec, st, v){ if (!b) return null; const l = rec.lemma, s = [v, rec, lex]; let K = U.get(b); if (!K) U.set(b, K = []);
+    let L = null; for (const q of K) if (q.l === l) { L = q; break; } if (!L) { L = { l, n: v, last: st, lex: [s] }; K.push(L); return [L, s]; }
+    if (L.last !== st) { L.n += v; L.last = st; } for (const x of L.lex) if (x[2] === lex) { x[0] += v; return [L, x]; } L.lex.push(s); return [L, s]; }
   /* on equal counts of stories: a lexeme's name with a second part (hafir-digger) was given because the plain one (hafir) was taken — the plain one is the older sense */
   static plain378(a, b){ return b.startsWith(a + "-"); }
-  static orderNouns378(m, weak, U){ const N = x => String(x || "").normalize("NFC"), C = x => N(x).replace(/[\u064E-\u0650\u0652]$/, "");
+  static orderNouns378(m, weak, U){ const N = x => String(x || "").normalize("NFC"), C = x => N(x).replace(/[\u064E-\u0650\u0652]$/, ""), n = x => ShelfAge.told(x);
     for (const [b, K] of U) { if (K.length < 2 && K[0].lex.length < 2) continue; const v = m.get(b); if (!v || weak.has(b) || v.pos === "propn") continue;
-      const F = K.find(q => q.l === v.lemma); if (!F) continue; let L = F; for (const q of K) if (q.n > L.n && C(q.l) !== C(F.l)) L = q;
-      let x = null; for (const q of L.lex) if (!x || q[0] > x[0] || q[0] === x[0] && this.plain378(q[2], x[2])) x = q; const t = x[1]; if (L === F && F.lex[0] === x) continue;
+      const F = K.find(q => q.l === v.lemma); if (!F) continue; let L = F; for (const q of K) if (n(q.n) > n(L.n) && C(q.l) !== C(F.l)) L = q;
+      let x = null; for (const q of L.lex) if (!x || n(q[0]) > n(x[0]) || n(q[0]) === n(x[0]) && this.plain378(q[2], x[2])) x = q; const t = x[1]; if (L === F && F.lex[0] === x) continue;
       if (L === F) { if (v.verbal && !t.verbal) t.verbal = true;   /* (v488 gate) كَفّ «refraining (masdar)» and كَفّ «the palm» are one written word: the palm may hold the key, but a governor's word it stays («الْكَفُّ عَنِ الْفِعْلِ», Manār 8:s3) */
         t.alts = v.alts; t.twin337 = v.twin337; if (!t.twin337) delete t.twin337; if (!t.alts) delete t.alts; } else t.alts = [v].concat((v.alts || []).filter(a => a !== t && N(a.lemma) !== N(L.l)));
       delete v.alts; m.set(b, t); } }
