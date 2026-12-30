@@ -67065,22 +67065,23 @@ const Zabt492 = {
      may(k): the word as it would be written in that case, or "" (Slip494.may) */
   asked(w, i, x, y, z, end, takes, may){ const k = q => q && q.src !== "none" && q.src !== "kept" ? q.k0 || Slip494.kase(q.out) : "", Y = k(y); return { w, i, ok: x.ok, rule: x.rule || "", said: Slip494.kase(end), y: { k: Y, rule: Y && y.rule || "" }, z: { k: k(z) }, al: /^ال/.test(w.replace(/[\u064B-\u0652]/g, "")), takes, may }; },
   /* THE RULES OF THE GREEN AND THE RED, one object each (NahwQaida374; the names are those of Burhan495): trig(c) the cue, at(c) the verdict or nothing, `lowers`: it may take back a «right» that
-     stood before, `ex` a sentence and the place of the word whose verdict falls with the rule. In this order, the first answer wins. «right»; «open» = named as not judged; «blame» = the word in the
+     stood before, `ex` a sentence, the place of a word this rule answers and its verdict there. In this order, the first answer wins. «right»; «open» = named as not judged; «blame» = the word in the
      case that is expected; «leave» = nothing is said. A new exception is one more object, not one more `else if`. Off: a rule's `on = false`. Twin: qissa_core/zabt495.py; record: tools/zabt_page495.js */
   QAWAID: [
-    // «ضَرَبَ الْوَلَدُ الْكَبِير»: «الـ…» behind the doer of a verb that has no object yet is that object or a quality; only the ending tells, and in raf it cannot be told from a slip
-    new NahwQaida374({ id: "quality-or-object", lowers: true, ex: ["", 0], trig: c => /^(?:nat|badal)$/.test(c.y.rule) && c.al && c.said !== "jarr", at: c => !c.takes() ? null : c.said === "nasb" ? "right" : "open" }),
+    // «الـ…» behind the doer of a verb that has no object yet is that object or a quality of the doer; only the ending tells, and in raf it cannot be told from a slip
+    new NahwQaida374({ id: "quality-or-object", lowers: true, ex: ["شَرِبَ الْوَلَدُ الْحَلِيبَ", 2, "right"], trig: c => /^(?:nat|badal)$/.test(c.y.rule) && c.al && c.said !== "jarr", at: c => !c.takes() ? null : c.said === "nasb" ? "right" : "open" }),
     // «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right
-    new NahwQaida374({ id: "less-likely", lowers: true, ex: ["", 0], trig: c => !!c.y.k && c.y.k === c.said, at: c => c.z.k && c.z.k !== "nasb" ? "open" : null }),
-    new NahwQaida374({ id: "same-case", ex: ["", 0], at: c => c.y.k && c.y.k === c.said ? "right" : null }),
-    // «إِنَّ الْمُسْلِمِينَ إِخْوَةٌ»: with its ending written it was read as the khabar of «إِنَّ»
-    new NahwQaida374({ id: "khabar-inna", ex: ["", 0], trig: c => c.ok === true && c.rule === "innaKhabar", at: c => c.said === "raf" ? "leave" : null }),
+    new NahwQaida374({ id: "less-likely", lowers: true, ex: ["قَرَأْتُ الْكِتَابَ جَدِيدًا", 2, "open"], trig: c => !!c.y.k && c.y.k === c.said, at: c => c.z.k && c.z.k !== "nasb" ? "open" : null }),
+    new NahwQaida374({ id: "same-case", ex: ["هٰذَا قَلَمٌ أَحْمَرُ", 1, "right"], at: c => c.y.k && c.y.k === c.said ? "right" : null }),
+    // «إِنَّ الْمُسْلِمِينَ إِخْوَةٌ»: with its ending written it was read as the khabar of «إِنَّ». This rule and the next are second locks: since v494 Slip494.may is silent on such words by itself, and no
+    // sentence was found (654 looked at) in which switching one of the two off changes a verdict
+    new NahwQaida374({ id: "khabar-inna", ex: ["إِنَّ الْمُسْلِمِينَ إِخْوَةٌ", 2, "leave"], trig: c => c.ok === true && c.rule === "innaKhabar", at: c => c.said === "raf" ? "leave" : null }),
     // a fatḥa where jarr is asked, on a word without «الـ»: it may be a diptote
-    new NahwQaida374({ id: "fatha-for-jarr", ex: ["", 0], trig: c => c.y.k === "jarr" && /\u064E\u0651?ا?$/.test(c.w), at: c => /^(?:[وف]\u064E)?ال/.test(c.w) ? null : "open" }),
+    new NahwQaida374({ id: "fatha-for-jarr", ex: ["فِي بَيْتَ الرَّجُلِ كِتَابٌ", 1, "open"], trig: c => c.y.k === "jarr" && /\u064E\u0651?ا?$/.test(c.w), at: c => /^(?:[وف]\u064E)?ال/.test(c.w) ? null : "open" }),
     // (v494-CUM) an ending is blamed only where nothing in the sentence can carry it, and only with a word that can be written
-    new NahwQaida374({ id: "other-case", ex: ["", 0], trig: c => !!c.y.k && c.y.k !== c.said, at: c => c.may(c.y.k) ? "blame" : null }),
+    new NahwQaida374({ id: "other-case", ex: ["قَرَأْتُ كِتَابٍ", 1, "blame"], trig: c => !!c.y.k && c.y.k !== c.said, at: c => c.may(c.y.k) ? "blame" : null }),
     // no answer, or one that may not be said: the word is named, unless it was found right before
-    new NahwQaida374({ id: "not-judged", ex: ["", 0], at: c => c.ok === true ? "leave" : "open" }),
+    new NahwQaida374({ id: "not-judged", ex: ["خَرَجْتُ الْبَيْتَ", 1, "open"], at: c => c.ok === true ? "leave" : "open" }),
   ],
   /* could any answer of the engine end in «blame»? The same rules are asked with each case as the answer. Without the name of the engine's rule Slip494.may is at its loudest and the first two rules
      are silent, so what is refused here is refused whatever the engine says */
