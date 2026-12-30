@@ -851,6 +851,7 @@ def main():
         js("MANA492", (ROOT / "content/rules/mana492.json").read_text(encoding="utf-8").strip()),   # (v492-FIL)
         js("HOCA494", json.dumps({**hoca492.neden_page(), "irab": hoca492.cevap()["irab"]}, ensure_ascii=False, separators=(",", ":"))),   # (v494-KAV) the chains of «Neden» the hoca has judged
         js("SLIP494", (ROOT / "content/rules/slip494.json").read_text(encoding="utf-8").strip()),   # (v494-CUM) the words and verbs of «Cümleme bak»
+        js("TUR495", (ROOT / "content/rules/tur495.json").read_text(encoding="utf-8").strip()),   # (v495-HIZ) the ready questions of the seven games that walked the shelf (tools/tur495.js)
         js("NED494", json.dumps(neden494.page(), ensure_ascii=False, separators=(",", ":"))),   # (v494-HCV-N) singular or broken plural, and what governs a ẓarf: read word by word
         js("PLAIN491", json.dumps([{"id": t["id"], "tr": t["tr"], "en": t["en"], "f_tr": t["forms_tr"], "f_en": t["forms_en"], "p_tr": t["plain_tr"], "p_en": t["plain_en"], "n": t["note"], **({"only": t["only"]} if "only" in t else {}), **({"read": 1} if t["id"] in hoca492.cevap()["terms"] else {})}
                                    for t in json.loads((ROOT / "content/i18n/plain_terms.json").read_text(encoding="utf-8"))["terms"]], ensure_ascii=False, separators=(",", ":"))),   # (v491-ANL)

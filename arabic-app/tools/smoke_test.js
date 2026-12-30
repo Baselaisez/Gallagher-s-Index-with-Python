@@ -17502,8 +17502,8 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
       run("wujuhCore", () => { WujuhEngine._audit = null; WujuhEngine._g334ma = null; WujuhEngine._g334core = null; }, b => WujuhEngine.auditStep334(b), () => WujuhEngine.audit(0), J);
       const itemsProj = a => a.map(x => x.st.id + "/" + x.sen.id + "/" + x.ti + "/" + J(x.v)).join("|");
       CUR = null; GAME_SCOPE_FALLBACK = false;
-      run("hadhfItems", () => { HADHF_LIB334.g = null; HADHF_LIB334.items = null; HADHF_CACHE = { scope: null, items: null }; }, b => hadhfItemsStep334(b), () => hadhfItems(), itemsProj);
-      run("wujuhItems", () => { WUJUH_LIB334.g = null; WUJUH_LIB334.items = null; WUJUH_CACHE = { scope: null, items: null }; }, b => wujuhItemsStep334(b), () => wujuhItems(), itemsProj);
+      run("hadhfItems", () => { HADHF_LIB334.g = null; HADHF_LIB334.items = null; HADHF_CACHE = { scope: null, items: null }; }, b => hadhfItemsStep334(b), () => (HADHF_LIB334.items || Gen334.drain(HADHF_LIB334, "g", () => hadhfItemsWalk334(STORIES, true))), itemsProj);   /* (v495-HIZ) the walk itself: the game reads the table */
+      run("wujuhItems", () => { WUJUH_LIB334.g = null; WUJUH_LIB334.items = null; WUJUH_CACHE = { scope: null, items: null }; }, b => wujuhItemsStep334(b), () => (WUJUH_LIB334.items || Gen334.drain(WUJUH_LIB334, "g", () => wujuhItemsWalk334(STORIES, true))), itemsProj);   /* (v495-HIZ) the walk itself: the game reads the table */
       out.copy = hadhfItems() !== hadhfItems() || HADHF_LIB334.items !== hadhfItems();   // the lib walk hands out a copy (the games shuffle in place)
       // the hub: every other count known, these five owed and their walks unbegun — the counts fill from slices and equal supply()
       renderLibrary(); const ids = ["gSign", "gAdab", "gTartib", "gHadhf", "gWujuh"];
@@ -17560,7 +17560,7 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
       for (const x of rows) { if (foldAr(x.hay) !== foldAr0(x.hay) || x.fhay !== foldAr0(x.hay) || x.fBare !== foldAr0(x.tok.s.bare || "")) diff++; if (foldAr(x.hay) !== foldAr0(x.hay)) diff++; }
       out.fold = { diff, rows: rows.length, memo: FOLD_MEMO334.size, nonString: foldAr(undefined) === foldAr0(undefined) && foldAr(12) === foldAr0(12) };
       // (4) the idle queue: the search index and fold before the pools; the walks at the end
-      const src = bootWithData.toString(); out.order = src.indexOf('"search-index"') > 0 && src.indexOf('"search-index"') < src.indexOf("[DUEL_POOL") && src.indexOf('"audits334"') > src.indexOf("[DUEL_POOL");
+      const src = bootWithData.toString(); out.order = src.indexOf('"search-index"') > 0 && src.indexOf('"search-index"') < src.indexOf("[DUEL_POOL") && src.indexOf('"search-fold"') < src.indexOf("[DUEL_POOL") && !src.includes("audits334");   /* (v495-HIZ) the five corpus walks are no longer anybody's idle work */
       return out;
     });
     if (process.env.SMOKE_TRACE) console.log('  ' + JSON.stringify(r).slice(0, 1500));   // the measured numbers, for a triage run
@@ -17568,7 +17568,7 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
     if (!r.cloze.same || r.cloze.n < 1) throw new Error('the cloze walk differs from the v333 walk: ' + JSON.stringify(r.cloze));
     if (r.clozeMs > 400) throw new Error('the cloze walk is slow again: ' + r.clozeMs);   // a hub count re-walked all 78 texts' glossaries and sentences: 915 ms at 4× on a fresh profile
     if (r.fold.diff || r.fold.rows < 50000 || !r.fold.nonString) throw new Error('foldAr\'s memo differs from foldAr0: ' + JSON.stringify(r.fold));
-    if (!r.order) throw new Error('the search index must be queued before the game pools, the walks after them');
+    if (!r.order) throw new Error('the search index must be queued before the game pools, and the five corpus walks not at all');
   });
 
   await check('v334-S — a search typed before the index is built paints «…» at once and the hits follow from slices of the build — the same sheet the one-shot build gives; the shelf\'s cards are laid out only near the viewport', async () => {
@@ -17603,13 +17603,13 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
       let steps = 0, longest = 0; for (;;) { const t = performance.now(); const d = dedupStep334(10); longest = Math.max(longest, performance.now() - t); steps++; if (d) break; if (steps > 100000) break; }
       const after = sig(); const src = bootWithData.toString();
       return { same: before === after, steps, longest: Math.round(longest), dup: DEDUP334.dup, seen: DEDUP334.seen, n: STORIES.length,
-        order: src.indexOf('"stories-parse"') > 0 && src.indexOf('"stories-dedup334"') > src.indexOf('"audits334"') && src.indexOf('"audits334"') > src.indexOf('"stories-parse"') };
+        order: src.indexOf('"stories-parse"') > 0 && Math.max(...[...src.matchAll(/Quiet\.add\("([\w-]+)"/g)].filter(m => m[1] !== "stories-dedup334").map(m => m.index)) < src.indexOf('"stories-dedup334"') && !src.includes("audits334") };   /* (v495-HIZ) behind every other job; the five walks are gone */
     });
     if (process.env.SMOKE_TRACE) console.log('  ' + JSON.stringify(r));
     if (!r.same) throw new Error('a body serialises differently after the strings were pointed at one copy');
     if (r.dup < 300000 || r.seen < 50000 || r.steps < 5) throw new Error('the walk did not find the repeated strings: ' + JSON.stringify(r));   // 1.01 M repeats of 230 k strings on the v334 shelf
     if (r.longest > 300) throw new Error('a dedup slice held the thread: ' + JSON.stringify(r));
-    if (!r.order) throw new Error('the dedup walk must be queued last, after the bodies parse and the walks');
+    if (!r.order) throw new Error('the dedup walk must be queued last, after every other job, and the five corpus walks not at all');
   });
 
   // ---- v338 — «Bugünün dersi»: the first-time learner is led, and progress means learning ----
@@ -30567,6 +30567,45 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
     if (!/hangi hâlde olur\?/.test(r.both) || !/İki tanık/.test(r.both) || !/bir daha bakar mısın\?/.test(r.one) || !/#0$/.test(r.one) || !/bir daha bakar mısın\?/.test(r.half) || !/#0$/.test(r.half) || !/bir yanlış görmedim/.test(r.net) || !/hangi hâlde olur\?/.test(r.alone) || /İki tanık/.test(r.alone)) throw new Error('the endings: ' + JSON.stringify([r.both, r.one, r.half, r.net, r.alone]));
   });
   // <<< v494-CUM
+  // >>> v495-HIZ
+  await check('v495-HIZ — the ready questions: what the page holds for gSign, gHadhf, gWujuh, gTartib and gAdab is, item for item and in the same order, what the old walks over the shelf find today; every one has its sentence and its word; the shop\'s and the wajh game\'s stored readings are what the engines read now', async () => {
+    const r = await page.evaluate(([src]) => { const make = new Function('return (' + src + ')')(), o = { bad: [] }, W = make({ five: true }), C0 = [CUR, GAME_SCOPE_FALLBACK]; CUR = null; GAME_SCOPE_FALLBACK = false;
+      try { Tur495._d = undefined; Tur495.L.clear(); const D = Tur495.data(); if (!D) return { bad: ['no table in the page'] };
+        const at = new Map(); for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) if (!at.has(sen)) at.set(sen, st.id + '/' + (ch.n !== undefined ? ch.n : ch.chapter) + ':' + sen.id); const J = JSON.stringify;
+        const say = { sign: x => J([at.get(x.sen), x.ti, x.w, x.kase, x.sign, x.cls]), hadhf: x => J([at.get(x.sen), x.ti, x.v]), wujuh: x => J([at.get(x.sen), x.ti, x.v]), tartib: x => J([at.get(x.sen), x.ti, x.text, x.rule]), adab: x => J([at.get(x.sen), x.ti, x.w, x.line, x.rule]) };
+        const F = { sign: signItems, hadhf: hadhfItems, wujuh: wujuhItems, tartib: tartibItems, adab: adabItems }, clear = () => { SIGN_ITEMS = null; TARTIB_ITEMS = null; ADAB_CACHE = null; HADHF_CACHE = { scope: null, items: null }; WUJUH_CACHE = { scope: null, items: null }; };
+        o.n = {}; for (const k in F) { clear(); Tur495.off = true; const walk = F[k]().filter(x => x.sen).map(say[k]); clear(); Tur495.off = false; const table = F[k]().filter(x => x.sen).map(say[k]); o.n[k] = [walk.length, table.length];
+          if (J(walk) !== J(table)) o.bad.push(k + ': the walk finds ' + walk.length + ', the table gives ' + table.length + ', first other at ' + walk.findIndex((x, i) => x !== table[i])); if (J(W.q[k]) !== J(D.q[k].map(x => [W.s.indexOf(D.s[x[0]]), ...x.slice(1)]))) o.bad.push(k + ': the rows'); }
+        for (const k in D.q) { Tur495.L.delete(k); const R = D.q[k], got = Tur495.list(k); if (k !== 'wajh' && got.length !== R.length) o.bad.push(k + ': ' + (R.length - got.length) + ' questions without their sentence'); }
+        let read = 0; for (let l = 1; l <= 6; l++) { const xs = Tur495.list('shop' + l) || []; o.n['shop' + l] = xs.length; for (const it of xs.filter((x, i) => i % 5 === 0)) { const C = { seen: new Set(), items: [] }; shopReadSentence(it, C); const e = C.items.find(x => x.ti === it.ti); read++; if (it.st.level !== l || !e || e.sign !== it.sign || e.k !== it.k || J(e.e) !== J(it.e)) o.bad.push('shop' + l + ' ' + at.get(it.sen) + ':' + it.ti); } }
+        const S = new Map(STORIES.map(s => [s.id, s])); D.q.wajh.filter((x, i) => i % 12 === 0).forEach(x => { const c = S.get(D.s[x[0]]).chapters.find(c => c.n === x[1]), sen = c.sentences.find(s => s.id === x[2]), it = wajhItemOf(sen, x[7]); read++; if (!it || it.key !== x[5] || it.eng !== x[6]) o.bad.push('wajh ' + D.s[x[0]] + ' ' + x[2]); }); o.n.wajh = D.q.wajh.length; o.read = read; clear(); return o;
+      } finally { Tur495.off = false; CUR = C0[0]; GAME_SCOPE_FALLBACK = C0[1]; } }, [require('./tur495.js').make.toString()]);
+    console.log('      ' + JSON.stringify(r.n));
+    if (r.bad.length) throw new Error('run node tools/tur495.js and build again: ' + r.bad.slice(0, 6).join(' · '));
+    if (Object.values(r.n).some(n => !(Array.isArray(n) ? n[1] : n)) || r.read < 60) throw new Error('hardly anything compared: ' + JSON.stringify(r));
+  });
+  const fresh495 = async fn => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); try { await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-lang', 'tr'); localStorage.setItem('qissa-mylevel', '1'); } catch (e) {} });
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); const load = async () => { await p.goto(url, { timeout: 180000 }); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 }); }; await load(); const r = await fn(p, load); if (errs.length) throw new Error(errs.join(' | ')); return r; } finally { await ctx.close(); } };
+  await check('v495-HIZ — a fresh page, the first tap on gSign, gHadhf, gTartib, gAdab, gWujuh, gShop and gWajh: each asks its question and not one of them walks the shelf (the walks are counted, not timed)', async () => {
+    const r = await fresh495(async p => p.evaluate(async () => { const o = { calls: {}, bad: [] }, count = (h, k, n) => { const f = h[k]; h[k] = function () { o.calls[n]++; return f.apply(this, arguments); }; o.calls[n] = 0; };
+      count(SignEngine, 'auditGen334', 'sign'); count(TartibEngine, 'auditGen334', 'tartib'); count(AdabEngine, 'lintGen334', 'adab'); count(HadhfEngine, 'table', 'hadhf'); count(WujuhEngine, 'table', 'wujuh'); count(DabtEngine, 'vowel', 'dabt'); count(SentenceAnalyzer, 'analyze', 'analyze'); count(window, 'hadhfItemsWalk334', 'hadhfWalk'); count(window, 'wujuhItemsWalk334', 'wujuhWalk');
+      for (const id of ['gSign', 'gHadhf', 'gTartib', 'gAdab', 'gWujuh', 'gShop', 'gWajh']) { openGames('games'); const b = document.getElementById(id); if (!b) { o.bad.push(id + ' has no card'); continue; } b.click(); const t0 = Date.now(); while (!document.querySelector('.sheet.show .game-q') && Date.now() - t0 < 30000) await new Promise(z => setTimeout(z, 10)); if (!document.querySelector('.sheet.show .game-q')) o.bad.push(id + ' asked nothing'); if (!/\/8$/.test((document.querySelector('.tabs .on') || {}).textContent || '')) o.bad.push(id + ' has no round of eight: ' + (document.querySelector('.tabs .on') || {}).textContent); closeSheet(); }
+      return o; }));
+    if (r.bad.length) throw new Error(r.bad.join(' · ')); const n = Object.entries(r.calls).filter(x => x[1]); if (n.length || Object.keys(r.calls).length !== 9) throw new Error('the shelf is walked in the tap again: ' + JSON.stringify(r.calls));
+  });
+  await check('v495-HIZ — a game that needs something first: its card says so at once and it starts by itself; the hub closed, another card tapped or the hub drawn anew, and it starts nothing; the large card says it too', async () => {
+    const r = await fresh495(async (p, load) => { const o = {}, W = ms => new Promise(z => setTimeout(z, ms));
+      const one = (id, then) => p.evaluate(async ([id, then]) => { const o = {}, W = ms => new Promise(z => setTimeout(z, ms)), q = () => !!document.querySelector('.sheet.show .game-q'), was = Isin495.NEED[id]; openGames('games'); const b = document.getElementById(id), word = b && (b.closest('.kart492') || b).querySelector('.gd').textContent;
+        let n = 0; Isin495.NEED[id] = x => { n++; const t = performance.now(); while (performance.now() - t < 5); return n > 12 && was(x); };   // cold whatever the machine did before
+        const t0 = performance.now(); b.click(); o.tap = Math.round(performance.now() - t0); o.busy = b.getAttribute('aria-busy') === 'true' && (b.closest('.kart492') || b).querySelector('.gd').textContent === ui().g491Wait; o.early = q();
+        if (then === 'close') closeSheet(); if (then === 'other') document.getElementById('gKinds').click(); if (then === 'again') openGames('games'); if (then === 'twice') { b.click(); b.click(); }
+        const t1 = Date.now(), title = () => ((document.querySelector('.tabs .on') || {}).textContent || ''); while (Date.now() - t1 < (then && then !== 'twice' ? 1500 : 60000) && !((!then || then === 'twice') && q())) await W(20); await W(120); o.q = q(); o.title = title(); o.pend = !!Isin495.pend; o.n = n; o.left = document.querySelectorAll('[aria-busy=true]').length; const c = document.getElementById(id); o.word = !c || (c.closest('.kart492') || c).querySelector('.gd').textContent === word; Isin495.NEED[id] = was; closeSheet(); return o; }, [id, then || '']);
+      o.waits = await one('gKursi'); o.twice = await one('gBab35', 'twice'); o.close = await one('gDuel', 'close'); o.other = await one('gDuel', 'other'); o.again = await one('gDuel', 'again'); o.name = await p.evaluate(() => [ui().kindsGame || '', ui().duelGame || '']); return o; });
+    const bad = []; for (const k of ['waits', 'twice']) if (!r[k].busy || r[k].early || !r[k].q || r[k].pend || r[k].left || r[k].tap > 100) bad.push(k + ' ' + JSON.stringify(r[k]));
+    for (const k of ['close', 'again']) if (!r[k].busy || r[k].q || r[k].pend || r[k].left || !r[k].word || r[k].n > 13) bad.push(k + ' ' + JSON.stringify(r[k])); if (!r.other.busy || !r.other.q || r.other.pend || r.other.title.includes(r.name[1] || '\u0000')) bad.push('other ' + JSON.stringify([r.other, r.name]));
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  // <<< v495-HIZ
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

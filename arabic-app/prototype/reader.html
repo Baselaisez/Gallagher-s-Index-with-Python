@@ -6663,10 +6663,10 @@ const BODY341 = {
       this.src492.set(id, P); this.missing.delete(id); }
     this.settle350(); },
   /* (v492-HIZ) a story's chapters built one by one within a budget: the longest story was one task of 0.4 s at 4x CPU. true: they stand (the same objects, in the same order, as one reading of the field makes) */
-  src492: new Map(), j492: null,
-  parse492(st, b){ if (storyParsed148(st, "chapters")) return true; let J = this.j492; try { if (!J || J.st !== st) { const P = this.src492.get(st.id), g = P && P.each(st.id); if (!g) { void st.chapters; return true; } J = this.j492 = { st, g, out: [] }; }
+  src492: new Map(), j492: new Map(),   /* (v495-HIZ) one begun reading for each story: two walks taking turns threw each other's half-read story away and neither ended */
+  parse492(st, b){ if (storyParsed148(st, "chapters")) return true; let J = this.j492.get(st.id); try { if (!J) { const P = this.src492.get(st.id), g = P && P.each(st.id); if (!g) { void st.chapters; return true; } this.j492.set(st.id, J = { g, out: [] }); }
       for (const t0 = performance.now();;) { const n = J.g.next(); if (n.done) break; J.out.push(n.value); if (performance.now() - t0 > b) return false; }
-      this.j492 = null; st.chapters = J.out; (window.__parsed148 = window.__parsed148 || []).push(st.id + ":chapters"); } catch (e) { this.j492 = null; void st.chapters; } return true; },
+      this.j492.delete(st.id); st.chapters = J.out; (window.__parsed148 = window.__parsed148 || []).push(st.id + ":chapters"); } catch (e) { this.j492.delete(st.id); void st.chapters; } return true; },
   packGone(){ this.packs--; if (!this.packs && this.missing && !this.missing.size && this.slices.every((x, i) => this.state[i] === 2)) { this.base375 = null; this.src492.clear(); } },   // every story is built: the base goes too
   async pack(u, base){ const t = await Pack375.get(u), b = base ? await (this.base375 || (this.base375 = Pack375.get(base).then(x => Pack375.base(x)).catch(e => { this.base375 = null; throw e; }))) : null; this.packs++; this.arrivePack(Pack375.open(t, b)); },
   got(p, end){ this.inflight++; p.then(() => { this.inflight--; end(true); Late374.net(true); this.pump(); }, () => { this.inflight--; end(false); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); }); },
@@ -7219,17 +7219,17 @@ const Oyun492 = {
   later(){ const U = ui(), rs = G491.flatMap(g => this.here(g[2], false)).sort((a, b) => this.lv(a[0]) - this.lv(b[0])), ns = Object.keys(this.NOTE).filter(id => GRAMMAR[this.NOTE[id]]);
     return `<details class="ileri492"><summary><b>${rs.length ? U.dz492Later : U.dz492NoteH}</b> <span>${rs.length + ns.length}</span></summary>${rs.length ? `<p>${U.dz492LaterP}</p><section class="row491 open"><div class="g-row">${rs.map(r => this.card(r, `<span class="gd fade">${U.dz492Lv.replace("{n}", this.lv(r[0]))}</span>`)).join("")}</div></section>` : ""}
       <p>${rs.length ? `<b>${U.dz492NoteH}.</b> ` : ""}${U.dz492NoteP}</p><div class="tur492 not492">${ns.map(id => `<button type="button" data-note492="${this.NOTE[id]}">${this.name(Hub491.row(id))}</button>`).join("")}</div></details>`; },
-  bind(){ const go = this.GO(); for (const id in go) { const b = document.getElementById(id); if (b) b.addEventListener("click", () => go[id]()); } },
+  bind(){ const go = this.GO(); for (const id in go) { const b = document.getElementById(id); if (b) b.addEventListener("click", () => Isin495.tap(id, go[id])); /* (v495-HIZ) */ } },
   // a note's own game, one tap from its end; the round's way back leads to the note (or to the search it was found in)
   end(gid){ const id = Object.keys(this.NOTE).find(k => this.NOTE[k] === gid); return id ? `<div class="sheet-actions"><button type="button" class="btn primary oyn492" data-game492="${id}">${IconSet.svg("play", true)} ${ui().dz492Play}</button></div>` : ""; },
   run: null,
-  start(id, back, lbl){ const fn = this.GO()[id]; if (!fn || bodyGate341(() => this.start(id, back, lbl))) return; this.run = { fn, back, lbl }; fn(); },
+  start(id, back, lbl, el){ const fn = this.GO()[id]; if (!fn || bodyGate341(() => this.start(id, back, lbl, el))) return; Isin495.tap(id, () => { this.run = { fn, back, lbl }; fn(); }, el); /* (v495-HIZ) */ },
   dress(cfg){ const r = this.run; if (r && cfg.restart === r.fn && !cfg.back) { cfg.back = r.back; cfg.backLabel = `← ${r.lbl}`; } else if (r && cfg.restart !== r.fn) this.run = null; },
   fold(s){ return Names380.ws(String(s)).join(" "); },
   search(q){ const U = ui(), w = this.fold(q); if (w.length < 2) return ""; const hs = G491.flatMap(g => g[2]).filter(r => [U[r[2]], L.en[r[2]], L.tr[r[2]]].concat(this.NOTE[r[0]] && GRAMMAR[this.NOTE[r[0]]] ? [GRAMMAR[this.NOTE[r[0]]].title.tr, GRAMMAR[this.NOTE[r[0]]].title.en, GRAMMAR[this.NOTE[r[0]]].title.ar] : []).some(n => (" " + this.fold(n)).includes(" " + w))).slice(0, 4); if (!hs.length) return "";
     return `<section class="srch492"><div class="hit-lex" role="heading" aria-level="4"><span class="hl-gl">${U.dz492Hits}</span><span class="hl-n">${hs.length}</span></div>${hs.map(r => `<button type="button" class="txt-hit" data-game492="${r[0]}" data-from492="search"><div class="h-tr"><b>${this.name(r)}</b></div><div class="h-src">${arIn491(escapeAttr(Hub491.say(r)))}</div></button>`).join("")}</section>`; },
   on: (() => { document.addEventListener("click", e => { const t = e.target.closest ? e.target : null, g = t && t.closest("[data-game492]"), n = t && t.closest("[data-note492]"); if (n) { openRef(n.dataset.note492); return; } if (!g) return;
-      const id = g.dataset.game492, U = ui(); g.dataset.from492 ? Oyun492.start(id, () => openSearch(), U.dz492ToSearch) : Oyun492.start(id, () => openRef(Oyun492.NOTE[id]), U.dz492ToNote); }); return true; })(),
+      const id = g.dataset.game492, U = ui(); g.dataset.from492 ? Oyun492.start(id, () => openSearch(), U.dz492ToSearch, g) : Oyun492.start(id, () => openRef(Oyun492.NOTE[id]), U.dz492ToNote, g); }); return true; })(),
   /* ---- a round of his level: the questions up to one level above his own, while there are `min` of them; inside a story he opened, that story */
   near(items, min, of){ const my = state.myLevel || 0, lv = of || (it => Pick376.lvl(it)); if (!my || (CUR && !GAME_SCOPE_FALLBACK)) return items; for (let up = 1; up < 6; up++) { const xs = items.filter(it => (lv(it) || 0) <= my + up); if (xs.length >= min) return xs; } return items; },
   // a verb's own difficulty: three sound letters, nothing doubled, first pattern = where the forms are learnt
@@ -8665,11 +8665,12 @@ function wajhItems(need){
     const stored = Relax.get("wajh:" + scope, true); const items = [], seen = new Set();
     (stored || []).forEach(r => { const x = senFromRef32(r); if (!x) return; const tbl = r.eng === "insha" ? InshaEngine.DOC : IstifhamEngine.DOC; const doc = tbl && tbl[r.key]; if (!doc) return;
       seen.add(r.st + "/" + r.ch + ":" + r.sid); items.push({ sen: x.sen, key: r.key, doc, eng: r.eng, note: r.note, st: x.st, ch: x.ch }); });
-    const queue = shortFirst142(shuffle(wajhTaggedRefs().filter(x => !seen.has(x.st.id + "/" + (x.ch.n !== undefined ? x.ch.n : x.ch.chapter) + ":" + x.sen.id))));   /* (wave 142) */
-    WAJH_CACHE = { scope, items, seen, queue, dripping: false };
+    const T495 = scope === "__lib" && Tur495.list("wajh") || []; { const had = new Set(items.map(it => it.sen)); for (const it of T495) { const k = it.st.id + "/" + (it.ch.n !== undefined ? it.ch.n : it.ch.chapter) + ":" + it.sen.id; if (!had.has(it.sen)) items.push(it); seen.add(k); } }   /* (v495-HIZ) the ready ones; the tagged pool (every sentence of the shelf) is drawn up only when more are asked for */
+    let q495 = null; const draw495 = () => shortFirst142(shuffle(wajhTaggedRefs().filter(x => !seen.has(x.st.id + "/" + (x.ch.n !== undefined ? x.ch.n : x.ch.chapter) + ":" + x.sen.id))));   /* (wave 142) */
+    WAJH_CACHE = { scope, items, seen, get queue(){ return q495 || (q495 = draw495()); }, dripping: false };
   }
   const C = WAJH_CACHE;
-  const persist = () => { try { Relax.set("wajh:" + scope, C.items.slice(0, 60).map(it => ({ ...senRef32(it.st, it.ch, it.sen), key: it.key, eng: it.eng, note: it.note })), true); } catch (e) {} };
+  const persist = () => { try { Relax.set("wajh:" + scope, C.items.filter(it => !it.t495).slice(0, 60).map(it => ({ ...senRef32(it.st, it.ch, it.sen), key: it.key, eng: it.eng, note: it.note })), true); } catch (e) {} };
   const readOne = () => { const x = C.queue.shift(); if (!x) return; const key = x.st.id + "/" + (x.ch.n !== undefined ? x.ch.n : x.ch.chapter) + ":" + x.sen.id; if (C.seen.has(key)) return; C.seen.add(key);
     let it = null; try { it = wajhItemOf(x.sen, x.note); } catch (e) { it = null; } if (it) C.items.push({ ...it, st: x.st, ch: x.ch }); };
   C.readOne = readOne; C.persist = persist;   /* (wave 152) the round's own fill reads with them */
@@ -8679,7 +8680,7 @@ function wajhItems(need){
   const cap = want <= 8 ? 16 : want * 6;
   const t0w = performance.now(); let tried = 0; while (C.items.length < want && C.queue.length && tried < cap && (C.items.length < 2 || want > 8 || performance.now() - t0w < 40)) { readOne(); tried++; }   /* (wave 161) forty ms after the second item — the round's own fill reads the rest between taps */   /* (wave 152) two at the tap; the round fills the rest */   /* (wave 140) four items at least, then the clock decides */
   if (tried) persist();
-  if (!C.dripping && C.queue.length) { C.dripping = true;
+  if (!C.dripping && C.items.length < 60 && C.queue.length) { C.dripping = true;
     Quiet.add("wajh-drip", () => { if (WAJH_CACHE !== C) return true; if (!C.queue.length || C.items.length >= 60) { C.dripping = false; persist(); return true; }
       readOne(); if ((C.items.length % 6) === 0) persist(); return false; }); }
   return C.items;
@@ -53287,19 +53288,23 @@ function shopItems(need){
   if (SHOP_CACHE.scope !== scope || !SHOP_CACHE.items) {
     const stored = Relax.get("shop:" + scope, true); const items = [], seen = new Set();
     (stored || []).forEach(r => { const x = senFromRef32(r); if (!x || !x.sen.tokens[r.ti]) return; seen.add(r.st + "/" + r.ch + ":" + r.sid); items.push({ st: x.st, ch: x.ch, sen: x.sen, ti: r.ti, tok: x.sen.tokens[r.ti], e: r.e, sign: r.sign, k: r.k }); });
-    SHOP_CACHE = { scope, lv: state.myLevel, items, seen, queue: Oyun492.first(shortFirst142(shuffle(shopCandidates(16).slice()))), dripping: false, fallback: false, refilled: false, round: null };   /* (wave 152) sixteen candidates sampled at the tap — forty-eight cost 470 ms at 4× CPU before the pool was warm */
+    const T495 = scope === "__lib" ? Tur495.shop() : [], had495 = new Set(items.map(it => it.sen));   /* (v495-HIZ) the ready questions first; the pool is asked when they run short, or in idle time */
+    SHOP_CACHE = { scope, lv: state.myLevel, items: T495.filter(it => !had495.has(it.sen)).concat(items), seen, queue: T495.length >= 8 && want ? [] : Oyun492.first(shortFirst142(shuffle(shopCandidates(16).slice()))), dripping: false, fallback: false, refilled: false, round: null };   /* (wave 152) sixteen candidates sampled at the tap — forty-eight cost 470 ms at 4× CPU before the pool was warm */
   }
-  const C = SHOP_CACHE; if (C.lv !== state.myLevel) { C.lv = state.myLevel; C.queue = []; C.refilled = false; }   /* (v492-DIZ) he changed his level: the sentences still unread are drawn again */
-  const persist = () => { try { Relax.set("shop:" + scope, C.items.slice(0, 40).map(it => ({ ...senRef32(it.st, it.ch, it.sen), ti: it.ti, e: it.e, sign: it.sign, k: it.k })), true); } catch (e) {} };
+  const C = SHOP_CACHE; if (C.lv !== state.myLevel) { C.lv = state.myLevel; C.more495 = false; C.queue = []; C.refilled = false; if (scope === "__lib") { const had = new Set(C.items.map(it => it.sen)); C.items.push(...Tur495.shop().filter(it => !had.has(it.sen))); } }   /* (v492-DIZ) he changed his level: the sentences still unread are drawn again */
+  const persist = () => { try { Relax.set("shop:" + scope, C.items.filter(it => !it.t495).slice(0, 40).map(it => ({ ...senRef32(it.st, it.ch, it.sen), ti: it.ti, e: it.e, sign: it.sign, k: it.k })), true); } catch (e) {} };
   const refill = () => { if (C.refilled) return; C.refilled = true; const key = c => c.st.id + "/" + (c.ch.n !== undefined ? c.ch.n : c.ch.chapter) + ":" + c.sen.id; const whole = SHOPC_POOL._c && SHOPC_POOL._c.scope === GamePool.scope() && SHOPC_POOL._c.full; C.queue = Oyun492.first(shortFirst142(shuffle(shopCandidates(whole ? undefined : C.seen.size + 24).slice()).filter(c => !C.seen.has(key(c)))));   /* (v492-DIZ) his level first */ if (!whole && C.queue.length) C.refilled = false; };   /* (wave 152) the pool still building is sampled a little further, not swept whole mid-round */   /* (wave 142) the sampled list ran dry: the whole pool now */
   if (!C.queue.length && C.items.length < want) refill();
-  const t0w = performance.now(); let tried = 0; while (C.items.length < want && C.queue.length && tried < (C.items.length ? 8 : 24) && (C.items.length < 2 || performance.now() - t0w < 40)) { shopReadSentence(C.queue.shift(), C); tried++; }   /* (wave 161) forty ms after the second item */   /* a run of sentences the shop cannot read (the shortest first) is no empty round: up to twenty-four are tried until the first item */   /* (wave 152) two items at the tap, then the clock; the round fills the rest while it is played */   // (wave 140) the round's own need, now — four items at least, then the clock decides; the drip brings the rest
+  const t0w = performance.now(); let tried = 0; while (C.items.length < want && C.queue.length && (!C.items.length || Tur495.hot()) && tried < (C.items.length ? 8 : 24) && (C.items.length < 2 || performance.now() - t0w < 40)) { shopReadSentence(C.queue.shift(), C); tried++; }   /* (wave 161) forty ms after the second item */   /* a run of sentences the shop cannot read (the shortest first) is no empty round: up to twenty-four are tried until the first item */   /* (wave 152) two items at the tap, then the clock; the round fills the rest while it is played */   // (wave 140) the round's own need, now — four items at least, then the clock decides; the drip brings the rest
   if (tried) persist();
   const many = 24 + (C.used ? C.used.size : 0);   /* (v492-DIZ) what was asked in this visit is not counted */
-  if (!C.dripping && C.items.length < many && C.queue.length) { C.dripping = true;   // the rest in a drip — one sentence a slice, never during a round
-    (function step(){ if (SHOP_CACHE !== C) return; if (!C.queue.length) refill(); if (C.items.length >= many || !C.queue.length) { C.dripping = false; persist(); return; }
+  if (!C.dripping && C.items.length < many && (C.queue.length || !C.refilled)) { C.dripping = true;   // the rest in a drip — one sentence a slice, never during a round
+    (function step(){ if (SHOP_CACHE !== C) return; if (C.items.length >= many) { C.dripping = false; persist(); return; }
       const R = C.round, inRound = sheet.classList.contains("show") && !!document.querySelector(".game-q"), filling = !!R && inRound && R.items.length < R.want;   /* (wave 152) a round that started on two items takes the next ones as they are read */
       if (!filling && (inRound || !Quiet.ok() || (typeof Warm341 !== "undefined" && !Warm341.done))) { setTimeout(step, 600); return; }   /* (wave 130) (v354-S) and after the engines' warm-up: the first read paid DabtEngine's cold reading in one 0.4–0.9-s task */
+      if (scope === "__lib" && !C.more495) { const xs = Tur495.shopMore(16); if (xs) { C.more495 = true; const had = new Set(C.items.map(it => it.sen)); xs.forEach(it => { if (!had.has(it.sen)) C.items.push(it); }); } setTimeout(step, 30); return; }   /* (v495-HIZ) the table's second helping */
+      if (!Tur495.hot()) { Warm341.step(16, 5); setTimeout(step, 30); return; }   /* (v495-HIZ) a round that is short and engines still cold */
+      if (!C.queue.length) refill(); if (!C.queue.length) { C.dripping = false; persist(); return; }
       const n0 = C.items.length; shopReadSentence(C.queue.shift(), C); if (R && C.items.length > n0) { C.items.slice(n0).forEach(it => { if (R.items.length < R.want) R.items.push(it); }); roundCount152(R); } if ((C.items.length % 6) === 0) persist(); setTimeout(step, filling ? 300 : 400); })(); }
   if (C.items.length < 4 && !C.queue.length && (refill(), !C.queue.length) && CUR && !GAME_SCOPE_FALLBACK && !C.fallback) { C.fallback = true; GAME_SCOPE_FALLBACK = true; try { return shopItems(want); } finally { GAME_SCOPE_FALLBACK = false; } }   // a story that cannot feed the shop hands the round to the library
   return C.items;
@@ -53521,8 +53526,8 @@ function renderSignWord(){ const o = document.getElementById("signWordOut"); if 
 let SIGN_ITEMS = null;
 function signItems(){
   if (SIGN_ITEMS) return SIGN_ITEMS;
-  const out = [];
-  try { const a = SignEngine.audit(); for (const [k, X] of Object.entries(a.examples)) { const cls = k.split(":")[0]; for (const x of X.slice(0, 4)) { const sen = signFindSentence(x); if (sen) out.push({ sen, ti: x.i, w: x.w, kase: x.kase, sign: x.sign, cls }); } } } catch (e) {}
+  const out = Tur495.list("sign") || [];   /* (v495-HIZ) */
+  if (!out.length) try { const a = SignEngine.audit(); for (const [k, X] of Object.entries(a.examples)) { const cls = k.split(":")[0]; for (const x of X.slice(0, 4)) { const sen = signFindSentence(x); if (sen) out.push({ sen, ti: x.i, w: x.w, kase: x.kase, sign: x.sign, cls }); } } } catch (e) {}
   SIGN_ITEMS = out; return out;
 }
 function startSign(){
@@ -53675,7 +53680,8 @@ let TARTIB_ITEMS = null;
 function tartibItems(){
   if (TARTIB_ITEMS) return TARTIB_ITEMS;
   const out = TartibEngine.SEEDS.filter(s => s.rule !== "tanazu").map(s => ({ kind: "seed", ar: s.ar, rule: s.rule }));
-  try { const a = TartibEngine.audit(); for (const [k, X] of Object.entries(a.examples)) for (const x of X.slice(0, 6)) { const sen = tartibFindSentence(x); if (sen) out.push({ kind: "corpus", sen, ti: x.i, text: x.text, rule: k }); } } catch (e) {}
+  const T495 = Tur495.list("tartib"); if (T495) out.push(...T495);   /* (v495-HIZ) */
+  else try { const a = TartibEngine.audit(); for (const [k, X] of Object.entries(a.examples)) for (const x of X.slice(0, 6)) { const sen = tartibFindSentence(x); if (sen) out.push({ kind: "corpus", sen, ti: x.i, text: x.text, rule: k }); } } catch (e) {}
   TARTIB_ITEMS = out; return out;
 }
 function startTartib(){
@@ -53734,7 +53740,8 @@ let ADAB_CACHE = null;
 function adabItems(){
   if (ADAB_CACHE) return ADAB_CACHE;
   const out = AdabEngine.SEEDS.map(s => ({ kind: "seed", ar: s.ar, w: s.w, line: s.line, rule: s.rule, fix: s.fix }));
-  try { const l = AdabEngine.lint(); for (const k of ["failNamed", "khabarNamed", "silaNamed", "fullTerm", "mudafIrab"]) for (const e of l.rules[k].ex.slice(0, 8)) { const sen = adabFindSentence(e); if (sen) out.push({ kind: "corpus", sen, ti: e.i, w: e.w, line: e.line, rule: k }); } } catch (e) {}
+  const T495 = Tur495.list("adab"); if (T495) out.push(...T495);   /* (v495-HIZ) */
+  else try { const l = AdabEngine.lint(); for (const k of ["failNamed", "khabarNamed", "silaNamed", "fullTerm", "mudafIrab"]) for (const e of l.rules[k].ex.slice(0, 8)) { const sen = adabFindSentence(e); if (sen) out.push({ kind: "corpus", sen, ti: e.i, w: e.w, line: e.line, rule: k }); } } catch (e) {}
   ADAB_CACHE = out; return out;
 }
 function startAdab(){
@@ -53836,7 +53843,7 @@ function hadhfItems(){
   const scope = (typeof CUR !== "undefined" && CUR) ? CUR.id : "__lib";
   if (HADHF_CACHE.scope === scope && HADHF_CACHE.items) return HADHF_CACHE.items;
   const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : STORIES;
-  const out = stories === STORIES ? (HADHF_LIB334.items || Gen334.drain(HADHF_LIB334, "g", () => hadhfItemsWalk334(STORIES, true))).slice() : Gen334.drain(null, "", () => hadhfItemsWalk334(stories, false));   /* (v334-S) */
+  const out = stories === STORIES ? Tur495.list("hadhf") /* (v495-HIZ) */ || (HADHF_LIB334.items || Gen334.drain(HADHF_LIB334, "g", () => hadhfItemsWalk334(STORIES, true))).slice() : (Tur495.L.get("own:hadhf:" + CUR.id) || Gen334.drain(null, "", () => hadhfItemsWalk334(stories, false))).slice();   /* (v334-S) */
   if (out.length < 4 && CUR && !GAME_SCOPE_FALLBACK) { GAME_SCOPE_FALLBACK = true; try { return hadhfItems(); } finally { GAME_SCOPE_FALLBACK = false; } }
   HADHF_CACHE = { scope, items: out }; return out;
 }
@@ -53945,7 +53952,7 @@ function wujuhItems(){
   const scope = (typeof CUR !== "undefined" && CUR) ? CUR.id : "__lib";
   if (WUJUH_CACHE.scope === scope && WUJUH_CACHE.items) return WUJUH_CACHE.items;
   const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : STORIES;
-  const out = stories === STORIES ? (WUJUH_LIB334.items || Gen334.drain(WUJUH_LIB334, "g", () => wujuhItemsWalk334(STORIES, true))).slice() : Gen334.drain(null, "", () => wujuhItemsWalk334(stories, false));   /* (v334-S) */
+  const out = stories === STORIES ? Tur495.list("wujuh") /* (v495-HIZ) */ || (WUJUH_LIB334.items || Gen334.drain(WUJUH_LIB334, "g", () => wujuhItemsWalk334(STORIES, true))).slice() : (Tur495.L.get("own:wujuh:" + CUR.id) || Gen334.drain(null, "", () => wujuhItemsWalk334(stories, false))).slice();   /* (v334-S) */
   if (out.length < 4 && CUR && !GAME_SCOPE_FALLBACK) { GAME_SCOPE_FALLBACK = true; try { return wujuhItems(); } finally { GAME_SCOPE_FALLBACK = false; } }
   WUJUH_CACHE = { scope, items: out }; return out;
 }
@@ -54505,8 +54512,7 @@ let GAMES_GEN = 0;
    parses 83 bodies in its own task (the games hub's first count was a 1.1-s task at 4×) */
 function parseStep343(b){ const t0 = performance.now(); for (const st of STORIES) for (const k of ["morph", "chapters"]) if (!storyParsed148(st, k)) { if (k === "morph") void st[k]; else if (!BODY341.parse492(st, b || 8)) return false; if (performance.now() - t0 > (b || 8)) return false; } return true; }
 const SUPPLY_STEP334 = {
-  gSign: b => SignEngine.auditStep334(b), gAdab: b => AdabEngine.lintStep334(b), gTartib: b => TartibEngine.auditStep334(b),
-  gHadhf: b => hadhfItemsStep334(b), gWujuh: b => wujuhItemsStep334(b),   /* (v343-S) in a story's scope too: a story that cannot feed four items reads the library's walk, which was then drained in one task */
+  gSign: b => Isin495.NEED.gSign(b), gAdab: b => Isin495.NEED.gAdab(b), gTartib: b => Isin495.NEED.gTartib(b), gHadhf: b => Isin495.NEED.gHadhf(b), gWujuh: b => Isin495.NEED.gWujuh(b),   /* (v495-HIZ) from the table */   /* (v343-S) in a story's scope too: a story that cannot feed four items reads the library's walk, which was then drained in one task */
   /* (v341-S) the pool-backed counts: the pool is built a unit a step (stepFull148, the same steps full() takes) and then read */
   gSarf: b => SARF_POOL.stepFull148(b), gHarakat: b => HARAKAT_POOL.stepFull148(b), gCase: b => CASE_POOL.stepFull148(b), gRole: b => ROLE_POOL.stepFull148(b),
   gNida: b => NIDA_POOL.stepFull148(b), gWaqf: b => WAQF_POOL.stepFull148(b), gShop: b => SHOPC_POOL.stepFull148(b), gHizli: b => HARAKAT_POOL.stepFull148(b),
@@ -54586,6 +54592,76 @@ const Gen334 = {
   drain(o, k, make){ let g = o && o[k]; if (o) o[k] = null; if (!g) g = make(); for (;;) { const r = g.next(); if (r.done) return r.value; } },
   step(o, k, make, b){ const t0 = performance.now(); try { const g = o[k] || (o[k] = make()); do { if (g.next().done) { o[k] = null; return true; } } while (performance.now() - t0 < (b || 20)); return false; } catch (e) { o[k] = null; return true; } }
 };
+/* ==== v495-HIZ BEGIN ==== */
+/* THE QUESTIONS THAT ARE ALWAYS THE SAME. Five games (gSign, gHadhf, gWujuh, gTartib, gAdab) ask what a walk over the whole shelf finds; the walk took 4 to 13 s at 4x CPU
+   in the tap and finds the same few hundred questions on every phone. tools/tur495.js takes that walk when the page is built and writes them down (content/rules/tur495.json):
+   story, chapter, sentence, word, and what the round shows. The same questions in the same order; the walks stay for the labs, for a story of the reader's own, and for a page
+   without the table. The shop's first questions stand there too (forty for each level of story), and the wajh game's. A question whose sentence or word is gone is left out.
+   `off`: the lists are walked as before (the tool, the check). */
+const Tur495 = {
+  off: false, _d: undefined, L: new Map(), G: {},
+  data(){ if (this.off) return null; if (this._d === undefined) { if (typeof TUR495 !== "string") return null; try { this._d = JSON.parse(TUR495); } catch (e) { this._d = null; } } return this._d; },
+  R: {}, rows(k){ const d = this.data(); return (d && (d.q[k] || this.R[k])) || null; },
+  // a row: [story, chapter, sentence, word, the word as it is written, what the round shows …]
+  MAKE: {
+    sign: (st, ch, sen, ti, r) => ({ sen, ti, w: r[5], kase: r[6], sign: r[7], cls: r[8], st }),
+    hadhf: (st, ch, sen, ti, r) => ({ st, sen, ti, tok: sen.tokens[ti], v: r[5] }), wujuh: (st, ch, sen, ti, r) => ({ st, sen, ti, tok: sen.tokens[ti], v: r[5] }),
+    tartib: (st, ch, sen, ti, r) => ({ kind: "corpus", sen, ti, text: r[5], rule: r[6], st }), adab: (st, ch, sen, ti, r) => ({ kind: "corpus", sen, ti, w: r[5], line: r[6], rule: r[7], st }),
+    shop: (st, ch, sen, ti, r) => ({ st, ch, sen, ti, tok: sen.tokens[ti], e: r[5], sign: r[6], k: r[7], t495: 1 }),
+    wajh: (st, ch, sen, ti, r) => { const T0 = r[6] === "insha" ? InshaEngine.DOC : IstifhamEngine.DOC, doc = T0 && T0[r[5]]; return doc ? { sen, key: r[5], doc, eng: r[6], note: r[7], st, ch, t495: 1 } : null; },
+  },
+  // the sentences are found a story at a time: a text not read yet is unpacked in slices (parse492), never the shelf in one task
+  *gen(k){ const ids = this.data().s, S = new Map(STORIES.map(st => [st.id, st])), make = this.MAKE[/^shop/.test(k) ? "shop" : k], out = [];
+    for (const r of k === "wajh" ? this.some(this.rows(k)) : this.rows(k)) { const st = S.get(ids[r[0]]); if (!st) continue; if (!storyParsed148(st, "chapters")) { while (!BODY341.parse492(st, 6)) yield; yield; }
+      const ch = (st.chapters || []).find(c => String(c.n !== undefined ? c.n : c.chapter) === String(r[1])), sen = ch && ch.sentences.find(s => s.id === r[2]), tok = sen && sen.tokens[r[3]]; if (!tok || tok.s.full !== r[4]) continue;
+      const it = make(st, ch, sen, r[3], r); if (it) out.push(it); }
+    this.L.set(k, out); return out; },
+  // the wajh game has 301: a visit takes sixty, other ones each time, from as few texts as will do (at most eight a story)
+  some(R){ const by = new Map(), out = []; for (const r of R) { if (!by.has(r[0])) by.set(r[0], []); by.get(r[0]).push(r); } for (const xs of shuffle([...by.values()])) { if (out.length >= 60) break; out.push(...shuffle(xs).slice(0, 8)); } return shuffle(out.slice(0, 60)); },
+  step(k, b){ return this.L.has(k) || !this.rows(k) || Gen334.step(this.G, k, () => this.gen(k), b); },
+  // the list, whole (null: no table, or it speaks of another shelf: the caller walks)
+  list(k){ const R = this.rows(k); if (!R || !R.length) return null; if (!this.L.has(k)) try { Gen334.drain(this.G, k, () => this.gen(k)); } catch (e) { this.L.set(k, []); } const a = this.L.get(k); return a.length >= Math.min(4, R.length) ? a.slice() : null; },
+  sup(k, b, walk){ return this.rows(k) ? this.step(k, b) : walk(b); },
+  /* the shop's ready questions for his level, in two helpings: the first (sixteen: ten of his level, four of the next, two from below) out of as few texts as will do, those already
+     unpacked first — the tap waits for no more; the second (all the rest of his level, some of the others) comes in the drip while the round is played */
+  shopKey(n){ const my = state.myLevel || 1, d = this.data(), k = "shop" + n + ":" + my; if (!d || this.R[k]) return k; const by = l => { const m = new Map(), S = new Map(STORIES.map(s => [s.id, s])); for (const r of d.q["shop" + l] || []) { if (!m.has(r[0])) m.set(r[0], []); m.get(r[0]).push(r); }
+      return shuffle([...m]).sort((a, b) => { const p = x => { const st = S.get(d.s[x[0]]); return st && storyParsed148(st, "chapters") ? 0 : 1; }; return p(a) - p(b); }).flatMap(x => x[1]); };
+    const A = [], B = []; for (let l = 1; l <= 6; l++) { const xs = by(l), a = l === my ? 10 : l === my + 1 ? 4 : l === Math.max(1, my - 1) ? 2 : 0; A.push(...xs.slice(0, a)); B.push(...xs.slice(a, a + (l === my ? 40 : l === my + 1 ? 12 : l < my ? 6 : 0))); }
+    this.R["shop0:" + my] = A; this.R["shop9:" + my] = B; return k; },
+  shopStep(b){ return this.step(this.shopKey(0), b); },
+  shopMore(b){ const k = this.shopKey(9); if (!this.rows(k)) return []; return this.step(k, b) ? this.L.get(k) || [] : null; },
+  shop(){ return (this.list(this.shopKey(0)) || []).concat(this.L.get(this.shopKey(9)) || []); },
+  // the reading engines are warm: a sentence more may be read inside a tap
+  hot(){ return Warm341.done || Warm341.k > 4 || window.__QISSA_RENDER_SYNC === true || window.__QISSA_QUIET_OFF === true; },
+  // hadhf and wujuh ask the open story first: its own walk, in slices, and the library's list behind it
+  own(k, b){ if (!CUR || GAME_SCOPE_FALLBACK) return this.sup(k, b, k === "hadhf" ? hadhfItemsStep334 : wujuhItemsStep334); const st = CUR, key = "own:" + k + ":" + st.id; if (this.L.has(key)) return true;
+    if (!Warm341.step(b, 1) || !this.step(k, b)) return false; const T0 = this; return Gen334.step(this.G, key, function* (){ T0.L.set(key, yield* (k === "hadhf" ? hadhfItemsWalk334 : wujuhItemsWalk334)([st], false)); }, b) && this.L.has(key); },
+};
+window.Tur495 = Tur495;
+/* A GAME THAT NEEDS SOMETHING FIRST SAYS SO, AND THEN STARTS BY ITSELF. What the first question reads is built in slices of 16 ms, with the card's own sign («the questions are being
+   prepared»); it was built in the tap, in one task of 0.4 to 13 s at 4x CPU. The hub closed, another card tapped, the page redrawn: the wait is over and nothing starts.
+   NEED: one piece at a time, each the step the idle work takes too, so nothing is built twice. */
+const Isin495 = {
+  pend: null, MS: 16,
+  NEED: {
+    gSign: b => Tur495.sup("sign", b, x => SignEngine.auditStep334(x)), gTartib: b => Tur495.sup("tartib", b, x => TartibEngine.auditStep334(x)), gAdab: b => Tur495.sup("adab", b, x => AdabEngine.lintStep334(x)),
+    gHadhf: b => Tur495.own("hadhf", b), gWujuh: b => Tur495.own("wujuh", b),
+    gShop: b => CUR || !Tur495.data() ? Warm341.step(b, 5) : Tur495.shopStep(b), gWajh: b => CUR || !Tur495.data() ? Warm341.step(b, 1) : Tur495.step("wajh", b),
+    gKursi: b => parseStep343(b) && HamzaEngine.auditStep350(b), gTasgir: b => Warm341.stepFor343(b, ["parse", "nouns"]), gIsht: b => parseStep343(b) && RootFinder.indexStep491(b), gBab35: b => conjKnownStep(b), gDuel: b => Warm341.stepFor343(b, ["parse", "nouns", "sarf", "ism"]) && IrabModel.prewarmStep(b),
+    gHamza: parseStep343, gBadi: parseStep343, gBahr: parseStep343,   // these three only unpack the texts
+  },
+  met(id, b){ try { return !!this.NEED[id](b); } catch (e) { return true; } },
+  tap(id, go, el){ const P0 = this.pend, b = el || document.getElementById(id); if (P0 && P0.b === b && b) return; this.drop();
+    if (!this.NEED[id] || !b || window.__QISSA_RENDER_SYNC === true || this.met(id, 10)) return go();
+    const d = (b.closest(".kart492") || b).querySelector(".gd, .h-src") || b, P = this.pend = { b, d, was: d.innerHTML };
+    b.setAttribute("aria-busy", "true"); d.setAttribute("role", "status"); d.textContent = ui().g491Wait; if (b.id) Hub491.wait(b);
+    const here = () => this.pend === P && (P.b.isConnected && sheet.classList.contains("show") || (this.drop(), false)),
+      tick = () => { if (!here()) return; if (!this.met(id, this.MS)) return next367(tick); next367(() => { if (!here()) return; this.drop(); go(); }); };
+    let on = false; const start = () => { if (!on) { on = true; tick(); } }; requestAnimationFrame(() => requestAnimationFrame(start)); setTimeout(start, 150); },   // the sign is drawn before the first slice
+  drop(){ const p = this.pend; this.pend = null; if (!p) return; p.b.removeAttribute("aria-busy"); p.d.removeAttribute("role"); p.d.innerHTML = p.was; if (p.b.id) Hub491.done(); },
+};
+window.Isin495 = Isin495;
+/* ==== v495-HIZ END ==== */
 const Relax = {
   _mem: new Map(), _ver: null,
   /* (v334-S) later(), but the work runs as STEPS: step(budget) does at most a budget's work and says whether it is done, finish()
@@ -54832,7 +54908,7 @@ function khilafItems(){
     const same = all.filter(x => x.bab === r.bab && x.n !== r.n);
     for (const s of ["kufa", "basra"]) if (r[s + "_ar"] && same.length >= 2) out.push({ kind: "c", r, s });
   }
-  KHILAF_ITEMS = out; return out;
+  if (all.length) KHILAF_ITEMS = out; return out;
 }
 function startKhilaf(){
   const pool = khilafItems(); if (!pool.length) { openGames(); return; }
@@ -55693,7 +55769,7 @@ function openGames(tab){
     /* (v334-S) a count whose corpus walk is unfinished advances that walk a slice per task (SUPPLY_STEP334) and is read when it is whole */
     const sc343 = GameFactory.scopeKey(), gone343 = () => GAMES_GEN !== gen || GameFactory.scopeKey() !== sc343;   /* (v343-S) a count for a scope the hub no longer shows is not computed (a story opened after the hub drained the library's walk in one task);
        and none is read before the engines' data warm-up is whole (bodies, bare index, taggers…: gWaqf's first unit trained a tagger in its task, 2.6 s at 4×) */
-    Relax.chunkedReady334(owed, id => gone343() || (Warm341.step(8, 0) && (!SUPPLY_STEP334[id] || SUPPLY_STEP334[id](8))), id => { if (gone343()) return; const n = GameFactory.supplyOf(id); const b = document.getElementById(id); if (!b) return;
+    Relax.chunkedReady334(owed, id => gone343() || (!Isin495.pend && Warm341.step(8, 0) && (!SUPPLY_STEP334[id] || SUPPLY_STEP334[id](8))), id => { if (gone343()) return; const n = GameFactory.supplyOf(id); const b = document.getElementById(id); if (!b) return;
       const spec = GameFactory.get(id) || { min: 1 }; const num = b.querySelector(".g-n"); const dead = n !== null && n < 1, thin = !dead && n !== null && n < spec.min;
       if (num) { if (n === null || dead) num.remove(); else { num.textContent = n; num.classList.remove("g-wait"); } }
       if (dead) { b.disabled = true; b.dataset.empty = "1"; const d = b.querySelector(".gd"); if (d) d.textContent = Hub491.shut(); const x = b.querySelector(".g-thin"); if (x) x.remove(); }
@@ -57020,7 +57096,7 @@ const Khilaf344 = {
   _by: null,
   index(){ if (this._by) return this._by; const m = new Map();
     InsafData.all().forEach(r => (r.links || []).forEach(id => { if (!m.has(id)) m.set(id, []); if (!m.get(id).includes(r)) m.get(id).push(r); }));
-    return (this._by = m); },
+    return m.size ? (this._by = m) : m; },   /* (v495-HIZ) nothing is kept of a table that is not in yet */
   of(ids){ const out = []; (ids || []).forEach(id => (this.index().get(id) || []).forEach(r => { if (!out.includes(r)) out.push(r); })); return out.sort((a, b) => a.n - b.n); },
   rowsHtml(ids, gid){ const rs = this.of(ids); if (!rs.length) return ""; const U = ui(), E = escapeAttr, g = E(gid || (ids || [])[0] || "");
     return `<div class="kh344" data-khg="${g}">${rs.slice(0, 2).map(r => `<button class="kh344-row" data-khn="${r.n}" data-khg="${g}">${E(U.kh344Row)} <span lang="ar" dir="rtl">${E(InsafData.show(r.title_ar))}</span> →</button>`).join("")}${
@@ -57359,8 +57435,6 @@ function bootWithData(){
     Quiet.add("shop-pool", b => { try { if (!SHOPC_POOL.stepFull148(b)) return false; shopItems(0); } catch (e) {} return true; });
     Quiet.add("jinas-pool", () => { try { jinasItems(0); } catch (e) {} return true; });
     Quiet.add("maqsud-warm", b => { try { if (!MaqsudEngine.auditStep(b)) return false; maqsudItems(); } catch (e) {} return true; });
-    Quiet.add("audits334", b => { const t0 = performance.now(), left = () => Math.max(2, (b || 20) - (performance.now() - t0));   /* (v334-S) the five corpus walks the games and labs read */
-      try { return SignEngine.auditStep334(left()) && AdabEngine.lintStep334(left()) && TartibEngine.auditStep334(left()) && hadhfItemsStep334(left()) && wujuhItemsStep334(left()); } catch (e) { return true; } });
     Quiet.add("stories-dedup334", b => dedupStep334(b));   /* (v334-S) the parsed bodies' repeated strings, one copy each — last: memory waits, readiness does not (≈15 s of idle slices at 4×) */
   } catch (e) {} }, 1500));
 }
