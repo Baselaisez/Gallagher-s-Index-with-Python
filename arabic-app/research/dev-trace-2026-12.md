@@ -3386,3 +3386,21 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **Not to be had from here:** al-Nadwī's al-Qirāʾa al-rāshida 1–3 and Qiṣaṣ al-nabiyyīn 3 and 5. The owner was asked for the files.
 - **Disk:** eight clean, wholly merged worktrees removed and the git objects packed: 3.1 GB free before, 10.6 GB now.
 - **Waiting on the owner:** those files, the 1000 sentences, 336 of 403 questions (none new at 20:22).
+## 2026-12-30 22:22 UTC — v495 is being built: six streams, one of them built and with its second reader
+
+- **The owner:** no new message since about 20:16. He was told the plan table, the live faults below and the split in two releases; asked three questions (a hard father in the story of Abū al-Waqt; our easy retellings of the Prophet's ﷺ life; offices asked on the Sīra's sentences without ḥadīth), and later whether «Bu mübarek isimden küçültme yapılmaz» is the right line. Nothing waits for the answers.
+- **Planning is finished.** A judge refuted nine briefs (`$S/v495/ORDER.md`), a second critic the two on games and Atölye. Found: the round's 37 new packages would together break the core data budget (4,906 B left, about 8,300 needed by his estimate) though each stream passes alone, so one table goes late instead of the budget moving.
+- **Faults that are LIVE on qissapp.com today** (typed or drawn by the critic on the page of the same source):
+  - the Tasgîr room makes a diminutive of «الله», «الرحمن», «محمد», «موسى»; the Sarf room conjugates «الله» and «محمد» as verbs; Anla composes a false meaning of «قل هو الله أحد». The first three briefs' authors had missed these;
+  - of 4,839 game questions standing on a sentence 732 stand on a verse (the scout had written 371: his key lacked the chapter), 1,304 on sacred matter, 1,197 of them without the quiet frame;
+  - رأى is conjugated يَرِي; 79 first-form verbs of the shelf are said not to be on it.
+- **Decided: two releases.** v495 = scholars, al-Nadwī, rules, speed, sentence analysis, and all of the faults above (stream ad495). v496 straight after = the one field of the Atölye, the course of the games, keyboard, design, feeders and model, Kalīla, easy stories.
+- **Running** (worktrees `/home/user/q-<tag>`, branches `tmp/<tag>`, scratch `$S/<tag>/`; the figures are the builders' own, no second reader has confirmed any yet):
+  - **ula495** (0a3faf32) BUILT, now with its second reader: 13 packages in four series, 985 words, 2 of them at level 1 (there was none about a scholar), four scholars' mothers, three sentences of Abū Ghudda as named quotations. Missed: two easy texts are over the new-word limit when read alone (21.2 % against 21, 15.9 % against 12; in reading order inside). Of the shelf's spellings 42 are read otherwise, 22 of them worse. It leaves only 1,239 B of the core data slice without hiz495's room.
+  - **ndw495** (3af639ba): the guard of the Sīra first (d6b1b697), nine more chapters of al-Nadwī's Sīra (783 words), four easy retellings; last checks running.
+  - **mot495** (f6f8449e): proofs of certainty, readings that obey the written ending, causes left open; being measured, no figure yet.
+  - **hiz495** (e2f77dda): seven games ask from a ready table; the full word card on a slow line 14.7 s in its run (plan's figure before: 35.5 s). Step 4, the order of downloads, is still to come.
+  - **mim495** (f62ffbe9): one typed sentence is read once. 12,617 sentences, 0 verdicts differ; 14 vowelled words 640–841 → 81–100 ms at 4× CPU, three paired runs.
+  - **ad495** (no commit of its own yet): the guard of names is written, its check too.
+- **Not done or left out:** Abū Ghudda's paragraphs 145 and 155 (one has a doubtful word without a second copy); a weak second report on Ibn Sīrīn's mother; ula495's full hosted bundle (refused before the refit), so its start time is unmeasured.
+- **Nothing pushed but the trace.** No picture, sound or credit used. Reading page: 67 answers, none new. Newest Actions run still 52156989769 (27 December, success). Free disk 6.3 GB.
