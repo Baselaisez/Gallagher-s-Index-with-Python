@@ -61886,11 +61886,12 @@ const Alama371 = (() => {
   Murib.line = function (rows, i) { const L = L0.apply(this, arguments); if (A.off) return L; let v = null; try { v = post(rows, i, L); } catch (e) { v = null; A.err = String(e && e.message); } return v || L; };
   Murib.line.inner369 = L0.inner369 || L0;
   /* ---- the certainty: a line this block corrected by a SIGN that leaves two readings, or that rests on a guessed verb, is never «certain» ------------ */
-  try { const C0 = Yaqin369.card; Yaqin369.card = function (rows, i, mb, tv) { const y = C0.apply(this, arguments); try { if (A.off || !y || y.tier !== "certain") return y; const r = rows && rows[i];
+  /* (v495-MOT) no wrapper of its own any more: the registry Burhan495 runs it, after the proofs */
+  const cap = function (rows, i, mb, tv, y) { try { if (A.off || !y || y.tier !== "certain") return y; const r = rows && rows[i];
         if (mb && mb.cap371r && !NO[mb.cap371r]) { y.tier = "likely"; y.cap371 = mb.cap371r; return y; }
         if (r && on("lima") && limaSure(rows, i)) { const n = rows[i + 1], W = tv && Array.isArray(tv.w) && tv.w.length === rows.length ? tv.w : null; if (n && (n.fil371 && n.fil371.by === "rule" || W && W[i + 1] && W[i + 1].fil371 === "rule")) { y.tier = "likely"; y.cap371 = "limaGuess"; } }
-      } catch (e) {} return y; }; } catch (e) {}
-  const A = { off: false, no: NO, post, limaPass, limaSure, nunKept, nunDropped, doerSeat, predAfter, baKhabar, cutZarf, pastHe, err: null };
+      } catch (e) {} return y; };
+  const A = { off: false, no: NO, cap, post, limaPass, limaSure, nunKept, nunDropped, doerSeat, predAfter, baKhabar, cutZarf, pastHe, err: null };
   return A;
 })();
 /* ==== v371-R END ==== */
@@ -62416,7 +62417,6 @@ class Juft378 {
 DabtEngine.insan378 = true;
 { const V0 = DabtEngine.vowel, A0 = SentenceAnalyzer.analyze; DabtEngine.vowel = function (text, mode) { const v = V0.apply(this, arguments); try { return mode === "full" ? Juft378.words(v) : v; } catch (e) { return v; } }; SentenceAnalyzer.analyze = function () { const R = A0.apply(this, arguments); try { return Juft378.rows(R); } catch (e) { return R; } }; }
 CaseEngine.offHarf373 = false;   /* (v373-INT) on: MaEngine reads the two «مَا» of al-Uṣūl al-Munīfa it newly judged (3:s9 the extra bāʾ on the diptote elative; 24:s15 the question before the elative) */
-{ const C0373 = Yaqin369.card; Yaqin369.card = function (rows, i, mb, tv) { const y = C0373.apply(this, arguments); try { return Had373.guard(rows, i, mb, tv, y); } catch (e) { Had373.err = String(e && e.message); return y; } }; }
 /* ── Analyze373 · two verbs the analyzer typed as nouns (switch Analyze373.off; .noLam, .noBab):
    · THE LĀM BEFORE A MUḌĀRIʿ, WRITTEN WITHOUT ITS VOWEL in a vowelled word («لأَطُوفَنَّ اللَّيْلَةَ», the ḥadīth editions' habit): the analyzer peels «لَـ / لِـ» only
      with its vowel, so the word fell to a noun («لَأَطُوفَنَّ» with the fatḥa written was a verb). Where the lām is bare, the next letter is the muḍāriʿ's prefix with
@@ -63641,7 +63641,7 @@ class Nahw491 {
   ];
   static on492 = (() => { for (const q of this.RULES) q.trig = () => !(typeof DabtEngine !== "undefined" && DabtEngine._depth361 > 0); })();   /* no answer while a sentence is being vowelled */
   /* a rule never says «certain»: what one of these rules names is shown at most as likely */
-  static cap492 = (() => { try { const own = new Set(this.RULES.map(q => q.id)), C0 = Yaqin369.card; Yaqin369.card = function(rows, i, mb, tv){ const y = C0.apply(this, arguments); if (y && y.tier === "certain" && mb && own.has(mb.n374)) { y.tier = "likely"; y.cap491 = mb.n374; } return y; }; } catch (e) {} })();
+  static OWN = new Set(this.RULES.map(q => q.id));   /* a rule of this list is a reading of ours: never «certain» (the brake «qaida492» of Burhan495) */
   static TEXT = {
     manShart: w => ["اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ", "a noun of condition that gives jazm, built on its sukūn, in the place of rafʿ: the mubtadaʾ of its clause", "cezm eden şart ismi, sükûn üzere mebnî, mahallen merfû: cümlesinin mübtedâsı"],
     khabarKayf: w => ["اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ، خَبَرُ «" + w[0] + "» مُقَدَّمٌ وُجُوبًا", "a question noun built on its fatḥa, in the place of naṣb: the khabar of «" + w[0] + "», put first of necessity", "fetha üzere mebnî soru ismi, mahallen mansûb: «" + w[0] + "»nin vücûben öne geçmiş haberi"],
@@ -63655,6 +63655,21 @@ Nahw376.RULES.unshift(...Nahw491.RULES); Nahw374.RULES.push(...Nahw376.RULES); O
     return Object.assign({}, o, { ar: m[0] + " فِي مَحَلِّ " + k[0] + "، " + T[0] + rest + ".", en: lead(L.en) + " — in the seat of " + k[1] + ": " + T[1], tr: lead(L.tr) + " — " + k[2] + " mahallinde: " + T[2] }); }; }
 { const C0 = Nahw374.compose; Nahw374.compose = function (L, a, rows, R, i) { if (a.k !== "naibHid") return C0.apply(this, arguments); const q = this.RULES.find(x => x.id === a.rule), fem = /ت$/.test(R[i].b) && /ماض/.test(R[i].L) || /^[وف]?ت/.test(R[i].b) && /مضارع/.test(R[i].L), p = fem ? "هِيَ" : "هُوَ", ar = L.ar.replace(/وَنَائِبُ فَاعِلِهِ «[^»]+»/, "وَنَائِبُ الْفَاعِلِ ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «" + p + "»"); if (ar === L.ar) return null;
     const cut = t => String(t || "").split(" — ").filter(x => !/doer|deputy|nāʾib|NAʾIB|nâib|fâil/i.test(x)); return Object.assign({}, L, { ar, en: [...cut(L.en), "its deputy is a hidden pronoun, «" + (fem ? "she" : "he") + "»"].join(" — "), tr: [...cut(L.tr), "nâib-i fâili müstetir zamir: «o»"].join(" — "), n374: a.rule, qaida374: { rule: q.id, cite: q.cite, src: q.src, en: q.en, tr: q.tr } }); }; }
+/* ==== v495-MOT BEGIN · proofs and brakes, one object each (CLAUDE.md «v495-MOT»; twin qissa_core/core_grammar/nahw/burhan495.py). A PROOF holds where the written endings leave one
+   office and the line already names it: the word is then «certain». A BRAKE (`lowers`) takes certainty away and runs after every proof, so a brake always wins. Neither ever names an office. */
+class BurhanQaida495 { constructor(o){ Object.assign(this, { on: true, lowers: false, err: "" }, o); } }
+class Burhan495 {
+  static off = false;
+  static RULES = [
+    { id: "lafz371", lowers: true, at: (rows, i, mb, tv, y) => Alama371.cap(rows, i, mb, tv, y) },     /* a line corrected by a sign that leaves two readings, or that rests on a guessed verb */
+    { id: "had373", lowers: true, at: (rows, i, mb, tv, y) => Had373.guard(rows, i, mb, tv, y) },     /* the case the line names and the case its office needs are two; a word typed bare */
+    { id: "qaida492", lowers: true, at: (rows, i, mb, tv, y) => { if (y && y.tier === "certain" && mb && Nahw491.OWN.has(mb.n374)) { y.tier = "likely"; y.cap491 = mb.n374; } return y; } }
+  ].map(o => new BurhanQaida495(o));
+  static brake(rows, i, mb, tv, y){ for (const q of this.RULES) if (q.lowers && q.on) try { y = q.at(rows, i, mb, tv, y); } catch (e) { q.err = String(e && e.message || e); } return y; }
+  static card(rows, i, mb, tv, y){ return this.brake(rows, i, mb, tv, y); }
+}
+{ const C0 = Yaqin369.card; Yaqin369.card = function (rows, i, mb, tv) { return Burhan495.card(rows, i, mb, tv, C0.apply(this, arguments)); }; }
+/* ==== v495-MOT END ==== */
 /* (v376-RUL) THE ANSWER OF A CONDITION found by what the condition still needs, on a line that carries its vowels (a typed bare line is vowelled first).
    Alfiyya 702 (Ibn ʿAqīl 4:32) «فِعْلَيْنِ يَقْتَضِينَ شَرْطٌ قُدِّمَا ... يَتْلُو الْجَزَاءُ وَجَوَابًا وُسِمَا»: the tool asks for TWO verbs, the condition first, its answer after it. So the first
    verb behind the condition's own clause is the answer, and no naʿt of the noun before it («وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ») nor kāna's khabar where kāna has it already
