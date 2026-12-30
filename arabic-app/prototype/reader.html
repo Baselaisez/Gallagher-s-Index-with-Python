@@ -7063,7 +7063,7 @@ const Next380 = {
     const h = storyEl.querySelector(`.chapter-head[data-ch="${n}"]`); if (!h) return;
     /* the chapters above are drawn in the next frames and take their real height a little later still: the head is put back until it stands, or until the reader's hand is on the page */
     let on = true, still = 0; const t0 = performance.now(), off = () => { on = false; }, EV = ["wheel", "touchstart", "pointerdown", "keydown"], end = () => EV.forEach(e => removeEventListener(e, off, true));
-    const put = () => { if (!on || CUR !== s || !h.isConnected) return end(); const d = h.getBoundingClientRect().top - 40; if (Math.abs(d) > 1) { still = 0; window.scrollBy({ top: d, behavior: "instant" }); } else if (WIN362.settled || !WIN362.on) still++;
+    const put = () => { if (!on || CUR !== s || !h.isConnected) return end(); const bar = document.querySelector("nav.controls"), d = h.getBoundingClientRect().top - Math.min(innerHeight * .4, (bar ? bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0) : 0) + 12) /* under the bar that stands over the text */; if (Math.abs(d) > 1) { still = 0; window.scrollBy({ top: d, behavior: "instant" }); } else if (WIN362.settled || !WIN362.on) still++;
       if (still > 12 || performance.now() - t0 > 4000) return end(); requestAnimationFrame(put); };
     EV.forEach(e => addEventListener(e, off, { capture: true, passive: true })); put(); },   /* (v495-NDW) the book opens at that chapter, not at its beginning */
   ask(st){ const c = st.chapters[st.chapters.length - 1]; return c && chapterRead(st, c) && !chqOf(st, c) ? c : null; },

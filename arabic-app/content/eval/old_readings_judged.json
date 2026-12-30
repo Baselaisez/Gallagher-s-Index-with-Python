@@ -1,16 +1,11 @@
 {
  "note": "Read by tools/old_readings378.js. «records»: what new stories changed in an old sentence, each with its verdict. «known»: words the lexicon's order by use lost and that are left lost; the list can only become shorter (known_max).",
- "known_max": 12,
+ "known_max": 11,
  "known": [
   {
    "at": "al-kafiya:21:s9:10",
    "word": "وَالْعَرْضِ",
    "why": "عَرَض, the accident, is recited by more stories than عَرْض"
-  },
-  {
-   "at": "al-maqamat-birgivi:13:s3:8",
-   "word": "يُصَدِّقْهُ",
-   "why": "the jussive is found, the form shows the ḍamma"
   },
   {
    "at": "al-sira-al-nabawiyya-nadwi:103:s2:7",
@@ -148,6 +143,10 @@
   "أَسَف → أَسْفَى": {
    "verdict": "worse",
    "why": "the word is written right; the sense shown is the wind's verb of a new tale (أَسْفَى), not «my sorrow»"
+  },
+  "هَلَكَ → أَهْل": {
+   "verdict": "worse",
+   "why": "v495-NDW: a word of the Sira's own new sentence (149:s3 «أَوْ أَهْلِكَ دُونَهُ»), read with the older shelf's glossaries alone and with all; typed with no mark «أهلك» is «your people» nearly everywhere else on the shelf, and nothing in the bare letters says otherwise"
   }
  }
 }
