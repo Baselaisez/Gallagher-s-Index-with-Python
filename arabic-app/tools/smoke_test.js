@@ -29724,7 +29724,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'ulama-umm-sufyan': [1, 7, 44, 1, 'lawh', 'yeniden', 'retold', 'siyer', 'ours', 0, 1],
       'ulama-abu-hanifa-wa-al-muallim': [2, 12, 83, 2, 'rahle', 'yeniden', 'retold2', undefined, 'part', 2, 1],
       'ulama-umm-abi-hanifa': [2, 15, 138, 2, 'minaret', 'yeniden', 'retold2', 'bagdad', 'ours', 2, 0],
-      'ulama-umm-malik': [2, 10, 80, 2, 'minbarcloth', 'yeniden', 'retold2', 'camiravi', 'part', 2, 1],
+      'ulama-umm-malik': [2, 10, 80, 2, 'steps', 'yeniden', 'retold2', 'camiravi', 'part', 2, 1],
       'ulama-al-shafii-wa-al-jarra': [2, 12, 115, 2, 'shells', 'yeniden', 'retold2', 'adabsafii', 'part', 2, 0],
       'ulama-abu-hanifa-wa-al-thawb-sahl': [1, 9, 49, 2, 'garments', 'yeniden', 'retold', 'saymeri', 'ours', 0, 0],
       'ulama-abu-hanifa-wa-al-thawb': [2, 11, 97, 3, 'silk', 'asil', 'note', 'saymeri', 'part', 1, 0],

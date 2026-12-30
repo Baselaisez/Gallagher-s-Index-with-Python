@@ -27,6 +27,7 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from ..sarf.shelf_age import NOUNS, vote
 from .oracle import OracleMiss
 from .text import JS_WS, fold_alef, letters
 
@@ -74,6 +75,7 @@ class Use:
     doer: int
     dit: int
     both: int
+    late: bool = False   # (v495-ULA) told by a story that came after ``shelf_age.NOUNS``
 
 
 @dataclass(frozen=True)
@@ -120,6 +122,7 @@ class TransitivityLedger:
     @staticmethod
     def _mine_story(st: Mapping[str, Any], L: Dict[str, List[Use]]) -> None:
         G = st.get("glossary") or {}
+        late = vote(st, NOUNS) < 1
 
         def closes(u: Mapping[str, Any]) -> bool:   # (wave 154) punctuation closes the verb's clause
             return re.search("[:.؛!؟]", str(u.get("punctAfter") or "")) is not None
@@ -175,7 +178,7 @@ class TransitivityLedger:
                         if closes(u):
                             break
                         j += 1
-                    L.setdefault(k, []).append(Use(sen_key, obj, doer, dit, both))
+                    L.setdefault(k, []).append(Use(sen_key, obj, doer, dit, both, late))
 
     # -- the verdicts -----------------------------------------------------------------------------------------------------------
     def of(self, lemma: Any, exclude: Optional[str] = None) -> Counts:
@@ -220,6 +223,14 @@ class TransitivityLedger:
 
     def ditransitive(self, lemma: Any, exclude: Optional[str] = None) -> bool:
         return self.of(lemma, exclude).dit >= 2
+
+    def settled_two(self, lemma: Any) -> bool:
+        """(v495-ULA, ``LazimEngine.settledTwo495``) the same, asked of the stories up to v494 only: «بِعْنِي هَذَا الثَّوْبَ», told twice, made a bare «بيعها» «it was sold to her»."""
+        k = key(lemma)
+        rows = list(self.ledger.get(k) or ())
+        if not _MARK.search(str(lemma or "")):
+            rows += list(self.ledger.get(k + "\u0651") or ())
+        return sum(x.dit for x in rows if not x.late) >= 2
 
     def pattern_of(self, lemma: Any, root: Any) -> Optional[Mapping[str, str]]:
         """``LazimEngine.patternOf`` (v326 · Shudhūr R202): the four patterns that are lāzim by their wazn, the root framed by the pattern."""

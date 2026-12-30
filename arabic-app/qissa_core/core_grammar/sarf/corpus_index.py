@@ -668,7 +668,7 @@ class VerbIndex:
             return True
         if self._ledger is None and self._ledger_of is not None:
             self._ledger = self._ledger_of()
-        return self._ledger is not None and self._ledger.ditransitive(js_str(v.lemma))
+        return self._ledger is not None and self._ledger.settled_two(js_str(v.lemma))
 
     def noun_behind_pronoun(self, word: str) -> int:
         """How often the shelf writes the noun that an unmarked word is with its pronoun («ربك» → رَبّ); 0 when it is none (``pronN378``)."""

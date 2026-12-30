@@ -14815,7 +14815,7 @@ class RootFinder {
   static pass378 = true;
   static passObj378(v, word, cell){
     try { if (!this.pass378 || !/^majhul/.test(String((cell && cell.tense) || "")) || /[\u064B-\u0652\u0670]/.test(String(word || "").normalize("NFC"))) return false;
-      const lm = stripAr(String(v.lemma || "")).replace(/[^ء-ي]/g, ""), D = DabtEngine; return !(D.DITRANS.test(lm) || D.TWO_OBJ.test(lm) || D.MAFULAYN.test(lm) || D.QULUB_VERBS.test(lm) || LazimEngine.ditransitive(v.lemma || "")); } catch (e) { return false; } }
+      const lm = stripAr(String(v.lemma || "")).replace(/[^ء-ي]/g, ""), D = DabtEngine; return !(D.DITRANS.test(lm) || D.TWO_OBJ.test(lm) || D.MAFULAYN.test(lm) || D.QULUB_VERBS.test(lm) || LazimEngine.settledTwo495(v.lemma || "")); } catch (e) { return false; } }
   static common333(hit, v, over, word, pass){
     try { const F = this.lexFreq333(), n0 = F.get(v.lex) || 0; let best = null, bn = Math.max(20, 10 * n0);
       /* (v381-HOM) «وأشهد أن محمدا رسول الله», typed bare: «أشهد» is the speaker's muḍāriʿ of شَهِدَ and the Form-IV māḍī أَشْهَدَ alike. While one story told أَشْهَدَ the weight below gave the word to شَهِدَ; five tell it now, and the
@@ -32969,7 +32969,7 @@ class LazimEngine {
     const OBJ = /مَفْعُولٌ? (بِهِ|ثَانٍ|أَوَّلُ|أَوَّلٌ|ثَانٍ)|مَفْعُولُ (الْأَوَّلُ|الثَّانِي)/;
     const DOER = /فَاعِل/, NOT_DOER = /نَائِب|اسْمُ (الْ)?فَاعِل|▨/;
     const all = (typeof STORIES !== "undefined" ? STORIES : []);
-    while (P.i < all.length) { const st = all[P.i++]; try { const G = st.glossary || {};
+    while (P.i < all.length) { const st = all[P.i++], late495 = ShelfAge.vote(st, ShelfAge.NOUNS) < 1; try { const G = st.glossary || {};
         st.chapters.forEach(ch => (ch.sentences || []).forEach(sen => { const tk = sen.tokens || []; const senKey = tk.map(t => t.s.full).join(" ");
           tk.forEach((t, i) => {
             if (t.pos !== "verb") return;
@@ -32987,7 +32987,7 @@ class LazimEngine {
                 /* (wave 165) the object seated after the noun doer (دَخَلَ مُوسَى الْمَدِينَةَ): the row stays a doer row, and is marked as seating an object too */
                 for (let q = j + 1; q < tk.length && q <= j + 3 && !closes154(tk[q - 1]); q++) { const w = tk[q]; if (w.pos === "verb") break; const aq = String((w.irab || {}).ar || "").normalize("NFC").replace(/اسْم[ُِ]\s*(الْ)?(فَاعِل|مَفْعُول)\S*/g, "▨"); if (OBJ.test(aq)) { both = 1; break; } }
                 break; } if (closes154(u)) break; }
-            let e = L.get(k); if (!e) { e = []; L.set(k, e); } e.push({ s: senKey, obj, doer, dit, both }); }); })); } catch (e) {}
+            let e = L.get(k); if (!e) { e = []; L.set(k, e); } e.push(late495 ? { s: senKey, obj, doer, dit, both, late: 1 } : { s: senKey, obj, doer, dit, both }); }); })); } catch (e) {}
       if (performance.now() - t0 > (b || 20)) return false; }
     this._ledger = L; this._ledgerPart148 = null; return true;
   }
@@ -33013,6 +33013,8 @@ class LazimEngine {
   static seatsObject(lemma, ex){ if (this.faula(lemma)) return false; const o = this.of(lemma, ex); return o.obj + o.both >= 1 && o.obj + o.both >= o.doer - o.both; }
   /* the verb the text gave two objects at least twice (أَعْطَى، آتَى، جَعَلَ) */
   static ditransitive(lemma, ex){ return this.of(lemma, ex).dit >= 2; }
+  /* (v495-ULA) the same, asked of the stories up to v494 only, where a bare word of theirs hangs on it (RootFinder.passObj378): «بِعْنِي هَذَا الثَّوْبَ», told twice, made «بيعها» «it was sold to her» and no more «its sale» */
+  static settledTwo495(lemma){ let n = 0; for (const x of this.rows378(lemma) || []) if (!x.late) n += x.dit; return n >= 2; }
   /* (v326 · Shudhūr R202, triage T4) THE PATTERN PRIOR. Some verbs are lāzim by their WAZN, whatever the ledger has seen: «مَا لَا
      يَتَعَدَّى إِلَيْهِ أَصْلًا … كَالْمُوَازِنِ لِانْفَعَلَ … أَوْ فَعُلَ» (Shudhūr R202: انْكَسَرَ، ظَرُفَ), and the Maqṣūd's rule that every five-
      and six-letter bāb is lāzim save افْتَعَلَ، تَفَعَّلَ، تَفَاعَلَ and اسْتَفْعَلَ — which names افْعَلَّ (احْمَرَّ) and افْعَالَّ (احْمَارَّ). The

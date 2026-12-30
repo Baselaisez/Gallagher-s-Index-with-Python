@@ -30,17 +30,17 @@ Hocam, on bir haberi on üç metinde anlattık. **Her harf ilk kaynağındandır
 | 7 | Zenbil | «Zenbilli» lakabı bu kitapta yoktur. | yalnız notta | hiç söylenmesin |
 | 8 | Hoca | İki Hammâd vardır: hocası ve oğlu. Kaynak, oğluna hocasının adını verdiğini söylemez. | notta «iki ayrı kişi» dendi | metinde de söylensin |
 
-**Ebû Gudde'nin kendi sözleri.** Üç hikâyenin sonunda, çerçeve içinde, adı ve yeriyle birer cümlesi vardır (Safahât min sabri'l-ulemâ, sonsöz). «Bunu bu hikâye için değil, bütün âlimler için yazar» dedik. Bugünkü hemze ve harekeler bizimdir.
+**Ebû Gudde'nin kendi sözleri.** Üç hikâyenin sonunda, çerçeve içinde, adı ve yeriyle birer cümlesi vardır (Safahât min sabri'l-ulemâ, sonsöz). «Bunu bu hikâye için değil, bütün âlimler için yazar» dedik. Her biri onun bir cümlesinin içindendir («شهدنا من هذه الصفحات : ان …», «وهى تعرفنا ان …»); baştaki «…» bunu gösterir. Bugünkü hemze ve harekeler bizimdir.
 
 | No | Yer | Söz | A | B |
 |---|---|---|---|---|
-| 9 | Küp, §152 | **إِنَّ** طَالِبَ الْعِلْمِ … لَا يُخَيِّبُ اللَّهُ **مَسْعَاهُ** … فَالنُّبُوغُ صَبْرٌ طَوِيلٌ. | elimizdeki dijital nüshada «معاه» yazar; «مسعاه» okuduk | söz kaldırılsın |
-| 10 | Buhârî, §150 | **إِنَّ** عُلُومَ الْإِسْلَامِ الْعَظِيمِ، لَمْ تُدَوَّنْ عَلَى ضِفَافِ الْأَنْهَارِ … وَسَهَرِ اللَّيَالِي … | söz başında olduğu için «إِنَّ» | cümlenin içindeki gibi «أَنَّ» |
-| 11 | Hoca, §146 | إِنَّ نَيْلَ الْمَقَامَاتِ الْعِلْمِيَّةِ … بِقَدْرِ **جِدِّهِ** … | «çalışması» diye okuduk | başka |
+| 9 | Küp, §152 | … **أَنَّ** طَالِبَ الْعِلْمِ … لَا يُخَيِّبُ اللَّهُ **مَسْعَاهُ** … فَالنُّبُوغُ صَبْرٌ طَوِيلٌ. | «أَنَّ»; elimizdeki dijital nüshada «معاه» yazar, «مسعاه» okuduk (okuyucuya da söylenir) | «إِنَّ»; yahut söz kaldırılsın |
+| 10 | Buhârî, §150 | … **أَنَّ** عُلُومَ الْإِسْلَامِ الْعَظِيمِ، لَمْ تُدَوَّنْ عَلَى ضِفَافِ الْأَنْهَارِ … وَسَهَرِ اللَّيَالِي … | cümlenin içinde olduğu gibi «أَنَّ» | söz başı sayıp «إِنَّ» |
+| 11 | Hoca, §146 | … **أَنَّ** نَيْلَ الْمَقَامَاتِ الْعِلْمِيَّةِ … بِقَدْرِ **جِدِّهِ** … | «أَنَّ»; «جِدِّهِ»yi «çalışması» diye okuduk | «إِنَّ»; başka okuyuş |
 
 §155'teki «فالحلال الطيب القليل ارضى الله» sözünü almadık: ikinci bir nüsha görmeden «أَرْضَى لِلَّهِ» diyemeyiz.
 
-**Bize ait cümleler** (hepsi notta da yazılıdır; uygun olmayanı çizmeniz yeter). Kalem: «Kalem onun değil», «Şam Merv'e çok uzak». Süfyân: ne olduğunu söyleyen son cümle; «iğ ile çalışır, sana yemek veririm», «yorulma». Hoca: «Bu çok paradır», «başka bir hoca». Mâlik'in annesi: «Mâlik ilmi severdi»; Rebîa için «Medine'de bir âlim»; Rebîa'yı anlatan son iki cümle Tertîbü'l-medârik 1:130'dandır. Küp: «Hocaya gitti, ona Kur'ân okudu». Elbise: «Ebû Hanîfe elbise satan bir tüccardı». Zenbil: kâğıdı okuması ve «niçin» sorusu.
+**Bize ait cümleler** (hepsi notta da yazılıdır; uygun olmayanı çizmeniz yeter). Kalem: «Kalem onun değil», «Şam diyarı Merv'e çok uzak». Süfyân: ne olduğunu söyleyen son cümle; «iğ ile çalışır, sana yemek veririm», «yorulma». Hoca: «Bu çok paradır», «başka bir hoca». Mâlik'in annesi: «Mâlik ilmi severdi»; Rebîa için «Medine'de bir âlim»; Rebîa'yı anlatan son iki cümle Tertîbü'l-medârik 1:130'dandır. Küp: «Hocaya gitti, ona Kur'ân okudu». Elbise: «Ebû Hanîfe elbise satan bir tüccardı». Zenbil: kâğıdı okuması ve «niçin» sorusu.
 
 ## 2. Metin, hareke ve i'râb
 
