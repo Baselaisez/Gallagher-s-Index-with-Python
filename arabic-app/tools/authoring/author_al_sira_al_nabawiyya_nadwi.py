@@ -17,6 +17,7 @@ for n, heading, page in CHAPTER_IDS:
     CHAPS.append((n, m.S)); METAS.append(dict(m.META, n=n, title=m.TITLE))
     for k, e in getattr(m, "NEW", {}).items():
         assert k not in NEW or NEW[k] == e, ("one key, one entry", k); NEW[k] = e
+    if n > KEPT: LATE_NEW.append(getattr(m, "NEW", {})); LATE_GLOSS.append(getattr(m, "GLOSS_HERE", {}))
 HOCA = [h for n, *_ in CHAPTER_IDS for h in getattr(importlib.import_module("sira_ch%d" % n), "HOCA", [])]
 LEFT = [x for n, *_ in CHAPTER_IDS for x in getattr(importlib.import_module("sira_ch%d" % n), "LEFT", [])]
 GH = {}
