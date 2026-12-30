@@ -715,3 +715,13 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   - al-Tirmidhī (d. 279), «الشمائل المحمدية», Mecca 1413 (4793): `zaman-nass-amlihi-alayya-src.txt` p. 70, the report after no. 60; the ḥadīth itself is not copied.
   - Ibn al-Jawzī (d. 597), «صيد الخاطر», Dār al-Qalam 1425 (4435): `zaman-nass-ibn-al-jawzi-src.txt` p. 13, with the differing wording of p. 241 named.
   - al-Nawawī (d. 676), «بستان العارفين», Dār al-Rayyān (4620): `zaman-nass-al-siraj-src.txt` pp. 79–80.
+
+- v495 (2026-12-30), eleven reports of the scholars in four series (İlk ders, Âlimlerin anneleri, Hoca ile talebe, Doğruluk ve emanet), each from the older source and saved before the package was written, with its Shamela page (list: `research/stories495-ula.json`):
+  - al-Khaṭīb (d. 463), «تاريخ بغداد», ed. Bashshār (707): `ulama-qalam-ibn-al-mubarak-src.txt` 11:407; `ulama-umm-abi-hanifa-src.txt` 15:501; the second line of `ulama-abu-hanifa-wa-al-muallim-src.txt` 15:457.
+  - al-Khaṭīb, «الجامع لأخلاق الراوي», ed. al-Ṭaḥḥān (4770): `ulama-umm-malik-src.txt` 1:384, no. 892; the line on Rabīʿa is from al-Qāḍī ʿIyāḍ, «ترتيب المدارك» 1:130 (7069), quoted in the head of the file.
+  - al-Ṣaymarī (d. 436), «أخبار أبي حنيفة وأصحابه» (2328): `ulama-abu-hanifa-wa-al-muallim-src.txt` p. 58; `ulama-abu-hanifa-wa-al-thawb-src.txt` pp. 46, 50–51.
+  - al-Dhahabī (d. 748), «سير أعلام النبلاء» (3974): `ulama-umm-sufyan-src.txt` 7:269; `ulama-al-bukhari-wa-al-dakhili-src.txt` 12:393.
+  - Ibn Abī Ḥātim (d. 327), «آداب الشافعي ومناقبه» (1328): `ulama-al-shafii-wa-al-jarra-src.txt` p. 20; «الجرح والتعديل», the Taqdima (1615): `ulama-malik-la-uhsin-src.txt` 1:18.
+  - Ibn Saʿd (d. 230), «الطبقات الكبير», ed. al-Khānjī (137): `ulama-umm-ibn-sirin-src.txt` 9:197, the first report only.
+  - Ṭāshkubrī-zāda (d. 968), «الشقائق النعمانية» (2364): `ulama-al-mufti-wa-al-zanbil-src.txt` p. 174.
+  The two easy retellings (`ulama-*-sahl`) carry no source file of their own.

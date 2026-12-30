@@ -1,0 +1,18 @@
+{
+ "wave": "v495-ULA",
+ "published": "2026-12-30",
+ "series": [
+  { "key": "lesson", "ar": "الدَّرْسُ الْأَوَّلُ", "en": "The first lesson", "tr": "İlk ders",
+    "slugs": ["ulama-al-shafii-wa-al-jarra", "ulama-al-bukhari-wa-al-dakhili"] },
+  { "key": "mothers", "ar": "أُمَّهَاتُ الْعُلَمَاءِ", "en": "The mothers of scholars", "tr": "Âlimlerin anneleri",
+    "slugs": ["ulama-umm-abi-hanifa", "ulama-umm-malik", "ulama-umm-sufyan", "ulama-umm-ibn-sirin"] },
+  { "key": "teacher", "ar": "الْأُسْتَاذُ وَالتِّلْمِيذُ", "en": "Teacher and pupil", "tr": "Hoca ile talebe",
+    "slugs": ["ulama-abu-hanifa-wa-al-muallim"] },
+  { "key": "honest", "ar": "الصِّدْقُ وَالْأَمَانَةُ", "en": "Truth and trust", "tr": "Doğruluk ve emanet",
+    "slugs": ["ulama-qalam-ibn-al-mubarak", "ulama-abu-hanifa-wa-al-thawb-sahl", "ulama-abu-hanifa-wa-al-thawb", "ulama-malik-la-uhsin", "ulama-al-mufti-wa-al-zanbil-sahl", "ulama-al-mufti-wa-al-zanbil"] }
+ ],
+ "note": "Thirteen packages on the scholars, in four series; every received letter is from the older source named in the package (research/sources/<slug>-src.txt). Easy retellings in our own words stand alone (two at level 1), with the book's own words as a second chapter (four), or beside the received text as a package of its own (`received`).",
+ "slugs": ["ulama-qalam-ibn-al-mubarak", "ulama-umm-sufyan", "ulama-abu-hanifa-wa-al-muallim", "ulama-umm-abi-hanifa", "ulama-umm-malik", "ulama-al-shafii-wa-al-jarra", "ulama-abu-hanifa-wa-al-thawb-sahl", "ulama-al-mufti-wa-al-zanbil-sahl"],
+ "texts": ["ulama-abu-hanifa-wa-al-thawb", "ulama-umm-ibn-sirin", "ulama-malik-la-uhsin", "ulama-al-bukhari-wa-al-dakhili", "ulama-al-mufti-wa-al-zanbil"],
+ "received": { "ulama-abu-hanifa-wa-al-thawb-sahl": "ulama-abu-hanifa-wa-al-thawb", "ulama-al-mufti-wa-al-zanbil-sahl": "ulama-al-mufti-wa-al-zanbil" }
+}
