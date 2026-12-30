@@ -475,7 +475,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .yan495 { margin: var(--s2) .3rem 0; font: var(--t-sm)/1.55 var(--ui-font); color: var(--ink); } .yan495 p { margin: 0 0 var(--s2); } .yan495 .f { color: var(--muted); }
   details.yan495 { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--s3); } .yan495 summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
   .yan495 summary::after { content: "+"; font-size: 1.2em; color: var(--accent); } .yan495[open] summary::after { content: "–"; } .yan495 .ar { font-size: var(--ar-sm); line-height: 1.9; }
-  .quote495 { margin: var(--s6) 0 0; border-top: 1px solid var(--line); padding-top: var(--s4); } .quote495 blockquote { margin: 0; }   /* (v495-ULA) */
+  .quote495 { margin: var(--s6) 0 0; border-top: 1px solid var(--line); padding-top: var(--s4); } .quote495 blockquote { margin: 0; } .quote495 .ar { font-family: var(--ar-font); }   /* (v495-ULA) */
   section.sentence.playing { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
   /* The word currently being spoken. Only ever set while a boundary event is
      actually arriving — a browser that never fires one simply keeps the
@@ -6131,7 +6131,7 @@ function yanHCV495(y){
 }
 /* ==== v495-ULA BEGIN · a sentence of Abū Ghudda under a story of the scholars (content/quote495.json): his letters, his name and the place; it is no part of the story's text ==== */
 function quoteUla495(q){
-  const f = document.createElement("figure"), h = escapeAttr; f.className = "yan495 quote495";
+  const f = document.createElement("figure"), h = t => escapeAttr(t).replace(/ …/g, "\u00a0…"); f.className = "yan495 quote495";   /* the three dots never stand alone on a line */
   f.innerHTML = `<blockquote><p class="ar" lang="ar" dir="rtl">«${h(q.ar)}»</p><p>${h(T(q))}</p></blockquote><figcaption class="f">${h(T(q.by))}</figcaption>`;
   return f;
 }
