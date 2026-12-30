@@ -21460,7 +21460,7 @@ const Ad495 = {
   small(t){ return this.words(t).some(w => !!this.row(w)); },
   // the Sarf room: "" (a root like any other) · "note" (the root of a verb the shelf knows, its letters a name too) · "card"
   verb(t){ const L = this.words(t); if (L.length !== 1) return L.some(w => { const r = this.row(w); return r && !r.amb; }) ? "card" : ""; const w = L[0], r = this.row(w); if (!r) return ""; if (!r.amb) return "card"; const v = /[\u064B-\u0652]/.test(w), rs = this.fold(w); if (r.k === "اله") return /إ/.test(w) || /^ال../.test(rs) ? "card" : ""; if (v && this.is(w) || rs.length !== 3) return "card";
-    const c = sarfClassX({ root: rs.split("").join(" ") }); return c && c.rs && conjKnownMap()[conjKey(c)] ? "note" : "card"; },
+    const c = sarfClassX({ root: String(w).replace(/[^\u0621-\u064A]/g, "").split("").join(" ") }); return c && c.rs && conjKnownMap()[conjKey(c)] ? "note" : "card"; },
   ends(r){ const v = r.v, x = { t: ["\u064C", /ة$/.test(v) ? "\u064B" : "\u064Bا", "\u064D"], d: ["\u064F", "\u064E", "\u064E"], g: ["\u064F", "\u064E", "\u0650"], m: ["", "", ""] }[r.c]; return x ? ["raf", "nasb", "jarr"].map((k, i) => ({ k, w: (v + x[i]).normalize("NFC"), sign: ["الضَّمَّةُ", "الْفَتْحَةُ", r.c === "d" || r.c === "m" ? "الْفَتْحَةُ" : "الْكَسْرَةُ"][i] })) : []; },
   html(r, room){ const l = this.L(), E = escapeAttr, t = this.T[{ mizan: "jadhr", ilal: "sarf", tawkid: "sarf", sledger: "sarf" }[room] || room], e = this.ends(r); return `<div class="ad495" data-ad="${E(room)}">${t ? `<p class="ad-line">${E(t[l])}</p>` : ""}<p class="ad-name" lang="ar" dir="rtl">${E(r.v)}</p>${r[l] ? `<p class="ad-mean">${E(r[l])}</p>` : ""}
       ${e.length ? `<ul class="ad-ends">${e.map(x => `<li><small>${E(signCaseLabel(x.k, l))}</small><b lang="ar" dir="rtl">${E(x.w)}</b><small lang="ar" dir="rtl">${E(x.sign)}</small></li>`).join("")}</ul>${r.c === "m" ? `<p class="ad-wait">${E(this.T.taq[l])}</p>` : ""}` : ""}${room === "ism" ? this.nis(r) : ""}${t ? `<p class="ad-wait">${E(this.T.wait[l])}</p>` : ""}</div>`; },
@@ -21544,7 +21544,7 @@ function conjClass(){
 // silently defaulting to نَصَرَ. A Form I attestation outranks a derived one,
 // because the bab distinction is the whole pedagogical point of Form I.
 let _conjKnown = null;
-function conjKey(cls){ return cls.rs.join("").replace(/ى/g, "ي"); }
+function conjKey(cls){ return cls.rs.join("").replace(/ى/g, "ي").replace(/[أإؤئآ]/g, "ء"); }   // (v495-AD) one letter for every seat of the hamza
 let _conjKnownB = null;   /* (wave 152) the builder's progress — the STORIES index reached, the lexes seen, the map so far */
 function conjKnownStep(budget){   /* (wave 152) one slice of the attested-verb map: a story (its morph parsed) per step, under Quiet; the sarf lab's first paint paid 136 ms at 4× CPU for the whole walk */
   if (_conjKnown) return true;
@@ -21556,12 +21556,13 @@ function conjKnownStep(budget){   /* (wave 152) one slice of the attested-verb m
       if (m.jamid || B.seen.has(lex)) return;
       B.seen.add(lex);
       const e = st.glossary[lex];
-      const cls = nakilClass(e);
-      if (!cls) return;
+      const cls = nakilClass(e) || sarfClassX(e);   /* (v495-AD) the hamzated and the doubly weak are verbs of the shelf too: رَأَى يَرَى, أَخَذَ, أَبَى يَأْبَى, وَلِيَ يَلِي, 79 of Form I, were never looked up and the room put them in the first bāb */
+      if (!cls || cls.refuse) return;
       const at = sjAttested(m);
       if (!at) return;
       const key = conjKey(cls);
       if (B.map[key] && (B.map[key].form === "I" || at.form !== "I")) return;
+      if (cls.base === "ajwaf" && at.bab === 3) at.bab = 4;   /* شَاءَ يَشَاءُ: the kasra of its ʿayn is heard in شِئْتُ */
       B.map[key] = { ...at, mazi: sjN((m.mazi || [])[0] || ""), mudari: sjN((m.mudari || [])[0] || ""), masdar: sjN(m.masdar || ""),
                      gloss: e && e.gloss ? e.gloss : null };
     });
@@ -22546,7 +22547,7 @@ function renderIsmOut(){
     }
   }
   if (root) {
-    const key = root.join("").replace(/ى/g, "ي");
+    const key = conjKey({ rs: root });
     const hit = conjKnownMap()[key];
     const mk = (hit && hit.form === "I" && hit.bab) ? (hit.bab === 2 || hit.bab === 6) : null;
     const tf = IsmEngine.tafdil(root);
@@ -23713,7 +23714,7 @@ function renderTawkidOut(){
   h += `<h4 class="tw-h">${u.tawkidSeats}</h4><ul class="tw-seats">` + TawkidNunEngine.SEATS.map(s0 => `<li class="tw-${s0.ruling}"><span class="tw-rul">${E(u["tawkid" + s0.ruling.charAt(0).toUpperCase() + s0.ruling.slice(1)])}</span> <span lang="ar" dir="rtl">${s0.ar}</span> <small>${E(s0[lang])}</small>${s0.ex ? ` <b lang="ar" dir="rtl">${E(s0.ex)}</b>` : ""}</li>`).join("") + `</ul>`;
   const rs = (v.root || "").split(/\s+/).filter(Boolean);
   if (rs.length === 3 && rs[1] === rs[2] && (((m.mazi || [])[0] || "").normalize("NFC").replace(/[^ء-ي]/g, "").length === 2)) {
-    let bab = 1; try { const km = conjKnownMap(); const k = rs.map(x => x === "ى" ? "ي" : x).join(""); const kn = km instanceof Map ? km.get(k) : km[k]; if (kn && kn.bab) bab = kn.bab; } catch (e) {}
+    let bab = 1; try { const km = conjKnownMap(); const k = conjKey({ rs }); const kn = km instanceof Map ? km.get(k) : km[k]; if (kn && kn.bab) bab = kn.bab; } catch (e) {}
     let tb = []; try { tb = IdghamRuleEngine.table(v.root, bab); } catch (e) { tb = []; }
     if (tb.length) h += `<h4 class="tw-h">${u.idghamHead}</h4><div class="conj-wrap"><table class="conj idgham-table"><thead><tr><th>${u.idghamFakk}</th><th>${u.idghamIdgham}</th><th></th><th>${u.idghamAllowed}</th></tr></thead><tbody>` +
       tb.map(r => `<tr class="ig-${r.ruling}"><td lang="ar" dir="rtl">${E(r.fakk)}</td><td lang="ar" dir="rtl">${E(r.idgham)}</td><td class="ig-rul"><span lang="ar" dir="rtl">${r.rulingLbl.ar}</span><br><small>${E(r.rulingLbl[lang])}</small></td><td><b lang="ar" dir="rtl">${r.allowed.map(E).join(" / ")}</b><br><small>${E(r.reasonLbl[lang])}</small></td></tr>`).join("") + `</tbody></table></div>`;
@@ -32760,13 +32761,13 @@ class SarfLedger {
     let verified = null;
     try {
       const e = { root: hit.root, form: hit.form };
-      const c = nakilClass(e), at = sjAttested(m);
-      if (c && at) {
+      const c = nakilClass(e) || sarfClassX(e), at = sjAttested(m);   // (v495-AD)
+      if (c && !c.refuse && at) {
         const g = sarfDerive(c, at.form, at.bab);
         if (g && g.ok) {
           const list = g[tense] || (tense === "majhulMazi" || tense === "majhulMudari" ? null : null);
           const built = Array.isArray(list) ? list[cell.i] : typeof g[tense] === "string" ? g[tense] : null;
-          if (built) verified = sjN(built) === sjN(cell.form) ? true : false;
+          if (built) verified = sjN(built) === sjN(cell.form) ? true : c.x ? null : false;   /* (v495-AD) جَاؤُوا and جَاءُوا, اِيتِ and اِئْتِ are two spellings of one word, no fault */
         }
       }
     } catch (e) {}
@@ -39572,7 +39573,7 @@ class SarfMusahhih {
     const cls = nakilClass({ root });
     if (!cls) return { ok: null, word: w, root, reason: "class" };
     let tags = []; try { tags = SarfTagger.tag(w, 4) || []; } catch (e) {}
-    const known = (() => { try { const km = conjKnownMap(); const k = rs.map(x => x === "ى" ? "ي" : x).join(""); return km instanceof Map ? km.get(k) : km[k]; } catch (e) { return null; } })();
+    const known = (() => { try { const km = conjKnownMap(); const k = conjKey({ rs }); return km instanceof Map ? km.get(k) : km[k]; } catch (e) { return null; } })();
     const babs = [1, 2, 3, 4, 5, 6];   // sarfDerive counts its babs: نَصَرَ ١ … حَسِبَ ٦
     const cands = [];
     const forms = tags.map(t => t.form);
@@ -39924,7 +39925,7 @@ class IdghamRuleEngine {
     let hit = null; try { hit = RootFinder.fromCorpus(w); } catch (e) { hit = null; }
     if (!hit || !hit.root || !hit.cell) return { ok: null, word: w, reason: "no-cell" };
     const rs = hit.root.split(/\s+/).filter(Boolean); if (rs.length !== 3 || rs[1] !== rs[2]) return { ok: null, word: w, root: hit.root, reason: "not-gem" };
-    let bab = null; try { const km = conjKnownMap(); const k = rs.map(x => x === "ى" ? "ي" : x).join(""); const kn = km instanceof Map ? km.get(k) : km[k]; bab = kn && kn.bab || null; } catch (e) {}
+    let bab = null; try { const km = conjKnownMap(); const k = conjKey({ rs }); const kn = km instanceof Map ? km.get(k) : km[k]; bab = kn && kn.bab || null; } catch (e) {}
     const r = this.ruleFor(hit.root, bab || 1, hit.cell.tense, hit.cell.i || 0, hit.form);
     if (!r) return { ok: null, word: w, root: hit.root, reason: "no-rule" };
     return Object.assign({ ok: true, word: w, lemma: hit.lemma, cell: hit.cell, storedOk: r.allowed.includes(w) }, r);
@@ -39936,7 +39937,7 @@ class IdghamRuleEngine {
     for (const v of idx) {
       const root = v.root; if (!root) continue; const rs = root.split(/\s+/).filter(Boolean); if (rs.length !== 3 || rs[1] !== rs[2]) continue;
       if ((((v.m || {}).mazi || [])[0] || "").normalize("NFC").replace(/[^ء-ي]/g, "").length !== 2) continue;   // Form I only: the stored he-form is the two letters مَدَّ
-      const k = rs.map(x => x === "ى" ? "ي" : x).join(""); const kn = km ? (km instanceof Map ? km.get(k) : km[k]) : null; const bab = (kn && kn.bab) || v.bab || 1;
+      const k = conjKey({ rs }); const kn = km ? (km instanceof Map ? km.get(k) : km[k]) : null; const bab = (kn && kn.bab) || v.bab || 1;
       const m = v.m || {}; let any = false;
       for (const [t, n] of [["mazi", 14], ["mudari", 14], ["amr", 6], ["mansub", 1], ["majzum", 1], ["majzum2", 1]]) for (let i = 0; i < n; i++) {
         const stored = Array.isArray(m[t]) ? m[t][i] : (i === 0 ? m[t] : null); if (!stored) continue;
@@ -54476,7 +54477,7 @@ function idghamItems(need){
   const out = [];
   for (const v of idx) { const rs = (v.root || "").split(/\s+/).filter(Boolean); if (rs.length !== 3 || rs[1] !== rs[2]) continue; const m = v.m || {};
     if ((((m.mazi || [])[0] || "").normalize("NFC").replace(/[^ء-ي]/g, "")).length !== 2) continue;   // Form I only: the stored he-form is the two letters مَدَّ
-    const k = rs.map(x => x === "ى" ? "ي" : x).join(""); const kn = km ? (km instanceof Map ? km.get(k) : km[k]) : null; const bab = (kn && kn.bab) || 1;
+    const k = conjKey({ rs }); const kn = km ? (km instanceof Map ? km.get(k) : km[k]) : null; const bab = (kn && kn.bab) || 1;
     let tb = []; try { tb = IdghamRuleEngine.table(v.root, bab); } catch (e) { tb = []; }
     for (const r of tb) out.push({ lemma: v.lemma, gloss: v.gloss, r }); }
   __idghamItemsCache = { n: idx.length, items: out }; return out;
