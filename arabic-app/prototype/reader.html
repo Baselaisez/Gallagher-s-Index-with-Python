@@ -53289,10 +53289,10 @@ function shopItems(need){
   if (SHOP_CACHE.scope !== scope || !SHOP_CACHE.items) {
     const stored = Relax.get("shop:" + scope, true); const items = [], seen = new Set();
     (stored || []).forEach(r => { const x = senFromRef32(r); if (!x || !x.sen.tokens[r.ti]) return; seen.add(r.st + "/" + r.ch + ":" + r.sid); items.push({ st: x.st, ch: x.ch, sen: x.sen, ti: r.ti, tok: x.sen.tokens[r.ti], e: r.e, sign: r.sign, k: r.k }); });
-    const T495 = scope === "__lib" ? Tur495.shop() : [], had495 = new Set(items.map(it => it.sen));   /* (v495-HIZ) the ready questions first; the pool is asked when they run short, or in idle time */
+    const T495 = scope === "__lib" ? Tur495.shop() : [], had495 = new Set(items.map(it => it.sen)); T495.forEach(it => seen.add(it.st.id + "/" + (it.ch.n !== undefined ? it.ch.n : it.ch.chapter) + ":" + it.sen.id));   /* (v495-HIZ) the ready questions first; the pool is asked when they run short, or in idle time */
     SHOP_CACHE = { scope, lv: state.myLevel, items: T495.filter(it => !had495.has(it.sen)).concat(items), seen, queue: T495.length >= 8 && want ? [] : Oyun492.first(shortFirst142(shuffle(shopCandidates(16).slice()))), dripping: false, fallback: false, refilled: false, round: null };   /* (wave 152) sixteen candidates sampled at the tap — forty-eight cost 470 ms at 4× CPU before the pool was warm */
   }
-  const C = SHOP_CACHE; if (C.lv !== state.myLevel) { C.lv = state.myLevel; C.more495 = false; C.queue = []; C.refilled = false; if (scope === "__lib") { const had = new Set(C.items.map(it => it.sen)); C.items.push(...Tur495.shop().filter(it => !had.has(it.sen))); } }   /* (v492-DIZ) he changed his level: the sentences still unread are drawn again */
+  const C = SHOP_CACHE; if (C.lv !== state.myLevel) { C.lv = state.myLevel; C.more495 = false; C.queue = []; C.refilled = false; if (scope === "__lib") Tur495.join(C, Tur495.shop()); }   /* (v492-DIZ) he changed his level: the sentences still unread are drawn again */
   const persist = () => { try { Relax.set("shop:" + scope, C.items.filter(it => !it.t495).slice(0, 40).map(it => ({ ...senRef32(it.st, it.ch, it.sen), ti: it.ti, e: it.e, sign: it.sign, k: it.k })), true); } catch (e) {} };
   const refill = () => { if (C.refilled) return; C.refilled = true; const key = c => c.st.id + "/" + (c.ch.n !== undefined ? c.ch.n : c.ch.chapter) + ":" + c.sen.id; const whole = SHOPC_POOL._c && SHOPC_POOL._c.scope === GamePool.scope() && SHOPC_POOL._c.full; C.queue = Oyun492.first(shortFirst142(shuffle(shopCandidates(whole ? undefined : C.seen.size + 24).slice()).filter(c => !C.seen.has(key(c)))));   /* (v492-DIZ) his level first */ if (!whole && C.queue.length) C.refilled = false; };   /* (wave 152) the pool still building is sampled a little further, not swept whole mid-round */   /* (wave 142) the sampled list ran dry: the whole pool now */
   if (!C.queue.length && C.items.length < want) refill();
@@ -53303,7 +53303,7 @@ function shopItems(need){
     (function step(){ if (SHOP_CACHE !== C) return; if (C.items.length >= many) { C.dripping = false; persist(); return; }
       const R = C.round, inRound = sheet.classList.contains("show") && !!document.querySelector(".game-q"), filling = !!R && inRound && R.items.length < R.want;   /* (wave 152) a round that started on two items takes the next ones as they are read */
       if (!filling && (inRound || !Quiet.ok() || (typeof Warm341 !== "undefined" && !Warm341.done))) { setTimeout(step, 600); return; }   /* (wave 130) (v354-S) and after the engines' warm-up: the first read paid DabtEngine's cold reading in one 0.4–0.9-s task */
-      if (scope === "__lib" && !C.more495) { const xs = Tur495.shopMore(16); if (xs) { C.more495 = true; const had = new Set(C.items.map(it => it.sen)); xs.forEach(it => { if (!had.has(it.sen)) C.items.push(it); }); } setTimeout(step, 30); return; }   /* (v495-HIZ) the table's second helping */
+      if (scope === "__lib" && !C.more495) { const xs = Tur495.shopMore(16); if (xs) { C.more495 = true; Tur495.join(C, xs); } setTimeout(step, 30); return; }   /* (v495-HIZ) the table's second helping */
       if (!Tur495.hot()) { Warm341.step(16, 5); setTimeout(step, 30); return; }   /* (v495-HIZ) a round that is short and engines still cold */
       if (!C.queue.length) refill(); if (!C.queue.length) { C.dripping = false; persist(); return; }
       const n0 = C.items.length; shopReadSentence(C.queue.shift(), C); if (R && C.items.length > n0) { C.items.slice(n0).forEach(it => { if (R.items.length < R.want) R.items.push(it); }); roundCount152(R); } if ((C.items.length % 6) === 0) persist(); setTimeout(step, filling ? 300 : 400); })(); }
@@ -54650,6 +54650,8 @@ const Isin495 = {
     gShop: b => CUR || !Tur495.data() ? Warm341.step(b, 5) : Tur495.shopStep(b), gWajh: b => CUR || !Tur495.data() ? Warm341.step(b, 1) : Tur495.step("wajh", b),
     gKursi: b => parseStep343(b) && HamzaEngine.auditStep350(b), gTasgir: b => Warm341.stepFor343(b, ["parse", "nouns"]), gIsht: b => parseStep343(b) && RootFinder.indexStep491(b), gBab35: b => conjKnownStep(b), gDuel: b => Warm341.stepFor343(b, ["parse", "nouns", "sarf", "ism"]) && IrabModel.prewarmStep(b),
     gHamza: parseStep343, gBadi: parseStep343, gBahr: parseStep343,   // these three only unpack the texts
+  // the ready questions join a list; their sentences are not read a second time
+  join(C, xs){ const had = new Set(C.items.map(it => it.sen)); for (const it of xs) { C.seen.add(it.st.id + "/" + (it.ch.n !== undefined ? it.ch.n : it.ch.chapter) + ":" + it.sen.id); if (!had.has(it.sen)) C.items.push(it); } },
   },
   met(id, b){ try { return !!this.NEED[id](b); } catch (e) { return true; } },
   tap(id, go, el){ const P0 = this.pend, b = el || document.getElementById(id); if (P0 && P0.b === b && b) return; this.drop();
