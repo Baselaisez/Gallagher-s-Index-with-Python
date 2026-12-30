@@ -475,6 +475,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .yan495 { margin: var(--s2) .3rem 0; font: var(--t-sm)/1.55 var(--ui-font); color: var(--ink); } .yan495 p { margin: 0 0 var(--s2); } .yan495 .f { color: var(--muted); }
   details.yan495 { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--s3); } .yan495 summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
   .yan495 summary::after { content: "+"; font-size: 1.2em; color: var(--accent); } .yan495[open] summary::after { content: "–"; } .yan495 .ar { font-size: var(--ar-sm); line-height: 1.9; }
+  .quote495 { margin: var(--s6) 0 0; border-top: 1px solid var(--line); padding-top: var(--s4); } .quote495 blockquote { margin: 0; }   /* (v495-ULA) */
   section.sentence.playing { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
   /* The word currently being spoken. Only ever set while a boundary event is
      actually arriving — a browser that never fires one simply keeps the
@@ -6128,6 +6129,13 @@ function yanHCV495(y){
   d.innerHTML = `<summary>${h(U.yan495[y.k])}</summary>${y.ar ? `<p class="ar" lang="ar" dir="rtl">${h(y.ar)}</p>` : ""}<p>${h(T(y))}</p>${foot ? `<p class="f">${h(foot)}</p>` : ""}`;
   return d;
 }
+/* ==== v495-ULA BEGIN · a sentence of Abū Ghudda under a story of the scholars (content/quote495.json): his letters, his name and the place; it is no part of the story's text ==== */
+function quoteUla495(q){
+  const f = document.createElement("figure"), h = escapeAttr; f.className = "yan495 quote495";
+  f.innerHTML = `<blockquote><p class="ar" lang="ar" dir="rtl">«${h(q.ar)}»</p><p>${h(T(q))}</p></blockquote><figcaption class="f">${h(T(q.by))}</figcaption>`;
+  return f;
+}
+/* ==== v495-ULA END ==== */
 function renderStory(open362){
   if (!CUR) return;
   if (playAllActive) stopPlayAll(); // section elements are about to be replaced
@@ -6289,7 +6297,7 @@ function renderStory(open362){
     if (si === ch.sentences.length - 1 && !storyLocked(CUR)) storyEl.insertBefore(chEndEl(CUR, ch), at362w);   // (v338) the chapter's foot: its state, its three questions
   };
   const tail = () => {
-    if (!storyLocked(CUR)) { storyEl.appendChild(storyEndCta(CUR)); return; }
+    if (!storyLocked(CUR)) { const q = (CHAPTERS[CHAPTERS.length - 1] || {}).quote495; if (q) storyEl.appendChild(quoteUla495(q)); storyEl.appendChild(storyEndCta(CUR)); return; }
     const up = document.createElement("div");
     up.className = "upsell";
     up.innerHTML = `<div class="ut">${ui().upsellTitle}</div><p>${ui().upsellBody}</p>
@@ -56527,7 +56535,7 @@ const Seri492 = {
   ASL: { "sahl-al-ijl-wa-al-jarra": "hamqa-al-ijl-wa-al-jubb", "sahl-al-arnab-wa-al-dabb": "mathal-fi-baytihi-yuta-al-hakam", "sahl-nakhlat-urqub": "mathal-mawaid-urqub", "sahl-bair-habannaqa": "mathal-ahmaq-min-habannaqa", "sahl-al-sabi-wa-al-taam": "adhkiya-al-sabi-wa-al-taam", "sahl-al-qamis-al-ahmar": "hamqa-al-sabi-ala-atiqihi",
          ...Object.fromEntries(["samaka", "bukhari-wa-al-siraj", "ghazali-wa-al-lusus"].map(k => "sabr-al-" + k).concat("sabr-asad-wa-al-maa", "sabr-ibn-tahir-wa-al-dirham").map(k => [k + "-sahl", k])) /* v494-SAF: research/stories494saf.json */,
     "hadith-muallim-sahl-abu-umayr": "hadith-muallim-abu-umayr", "hadith-muallim-sahl-abu-rifaa": "hadith-muallim-abu-rifaa-wa-al-kursi", "hadith-muallim-sahl-al-nakhla": "hadith-muallim-al-nakhla", "hadith-muallim-sahl-muawiya": "hadith-muallim-muawiya-al-sulami",
-         "zaman-amlihi-alayya": "zaman-nass-amlihi-alayya", "zaman-ibn-al-jawzi-wa-al-zuwwar": "zaman-nass-ibn-al-jawzi", "zaman-al-siraj-fi-al-layl": "zaman-nass-al-siraj" /* v494-ZEM: research/stories494-zem.json */ },   // (v494-MUA)
+         "zaman-amlihi-alayya": "zaman-nass-amlihi-alayya", "zaman-ibn-al-jawzi-wa-al-zuwwar": "zaman-nass-ibn-al-jawzi", "zaman-al-siraj-fi-al-layl": "zaman-nass-al-siraj" /* v494-ZEM: research/stories494-zem.json */, "ulama-abu-hanifa-wa-al-thawb-sahl": "ulama-abu-hanifa-wa-al-thawb", "ulama-al-mufti-wa-al-zanbil-sahl": "ulama-al-mufti-wa-al-zanbil" /* v495-ULA: research/stories495-ula.json */ },   // (v494-MUA)
   twin(id){ return this.ASL[id] || Object.keys(this.ASL).find(k => this.ASL[k] === id) || ""; },
   kin(st){ const t = this.twin(st.id); return STORIES.filter(s => s !== st && (s.group === st.group || s.id === t)); },
   num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },

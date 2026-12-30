@@ -27,6 +27,8 @@ import neden494   # (v494-HCV-N)
 KUNYE492 = kunye492.data()
 import yaninda495   # (v495-HCV) what stands beside a sentence
 YANINDA495 = yaninda495.data()
+import quote495   # (v495-ULA) a sentence of Abū Ghudda under a story
+QUOTE495 = quote495.data()
 
 START = "// __DATA_START__"
 END = "// __DATA_END__"
@@ -159,6 +161,8 @@ def build_story(pkg: Path, irab_tr=None):
             # both halves exist.
             chapter["audioFile"] = ch["audioFile"]
         chapters.append(chapter)
+    if manifest["id"] in QUOTE495 and chapters:   # (v495-ULA)
+        chapters[-1]["quote495"] = QUOTE495[manifest["id"]]
 
     seal492 = hoca492.sealed(manifest["id"], pkg)   # (v492-KAY) a hoca has read this very text and analysis
     return {

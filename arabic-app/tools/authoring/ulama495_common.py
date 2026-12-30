@@ -6,6 +6,7 @@ Every received word is from the older source named in the package and stands in 
   received()  a received text as a package of its own, in one chapter or in several (S = a list of chapters when `heads` is given)
 """
 import json
+import sabr494_common as _s      # first: its words for a print that is vowelled for the most part (it sets the date and the letter guard, which the next lines set again)
 import zaman494_common as _z
 from zaman494_common import *               # noqa: F401,F403
 from zaman494_common import _w, _rns, _r, _k, _span
@@ -151,6 +152,10 @@ JAWAB_FA = (" — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ 
 
 # what a word means HERE: read against every place of the thirteen
 SIGN["mulhj"] = {"jarr": ("بِالْيَاءِ لِأَنَّهُ مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ", " by the ya (treated as a sound masculine plural)", " (yâ ile; cem'-i müzekker sâlime mülhak)")}
+
+
+_k.VOW["most"] = _s._k.VOW["most"]
+_k.VOW["bare"] = tuple(t.replace(x, "") for t, x in zip(_k.VOW["none"], ("", " (but for a tanwīn here and there, kept)", " (yer yer bir tenvin dışında; o korunmuştur)")))
 
 
 HERE495 = {"": {"kadha": ("such and such", "falan, şöyle şöyle"), "mal": ("wealth, money", "mal, para"), "qadim": ("old", "eski"), "thaman": ("price", "bedel, fiyat"), "akhar": ("another (a diptote)", "başka (gayr-i munsarif)"), "rajul": ("a man", "adam"), "kana": ("to be (defective verb); used to", "olmak (nâkıs fiil); yerine göre: idi, -dır, vardı, -rdı")}}
