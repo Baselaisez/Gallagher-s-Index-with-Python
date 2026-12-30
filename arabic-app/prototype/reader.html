@@ -67439,9 +67439,11 @@ const Cumle494 = {
   // the whole sentence with the new words; the marks between the words stay the learner's own. "" where the rules would still find fault with the new word
   mended(q, m){ let e = null; try { e = this.fix(q, m); } catch (x) {} if (!e) return ""; const vow = /[\u064B-\u0652]/.test(q.s), nx = q.W[e[0] + e[1]], L = e[2].length - 1; if (nx && /^ا(?:ل|[سنبم][\u0652])/.test(nx.normalize("NFC")) && /[^وي]\u0652$/.test(e[2][L])) e[2][L] = e[2][L].slice(0, -1) + (/^مِن/.test(e[2][L]) ? "\u064E" : "\u0650"); const N = e[2].map(w => vow ? w : this.bare(w)); let k = -1, out = "", done = false; for (const t of q.s.split(/(\s+|[:«»“”"؟?!.،,؛;()\[\]—–…])/)) { if (!t || /^\s+$/.test(t) || Slip494.CUT.test(t)) { if (!(done && k < e[0] + e[1] - 1)) out += t || ""; continue; } k++; if (k === e[0]) { out += N.join(" "); done = true; } else if (k > e[0] && k < e[0] + e[1]) continue; else out += t; }
     const s = out.replace(/\s+/g, " ").trim(), M = Slip494.check(s), ok = !M.some(x => x.kind === "fault" && x.r === m.r && Math.abs(x.i - m.i) < 2); Slip494._m = q; if (ok && vow && m.r === "naat") { try { const v = DabtEngine.vowel(s, "endings"); dabtCompare(v, s); Zabt492.gate(v, s, 0); if (v.words.some((x, i) => i !== m.i && x && x.ok === false)) return ""; } catch (x) {} } return ok ? s : ""; },
-  /* ── the matters of a sentence, in its order; a closed rule goes before Zabt492 on the same word. A generator: the lab's page stays free between the steps */
-  *look(s){ Slip494.data(); yield; const q = Slip494.read(s); yield; const o = { s, q, M: [], n: q.W.length, bare: !/[\u064B-\u0650]/.test(s) }; if (!q.F) return o; const M = Slip494.find(q.F, { ask: q.ask }); yield;
-    if (!o.bare) { let v = null; try { v = DabtEngine.vowel(s, "endings"); } catch (e) {} yield; if (v && v.words.length === q.W.length) { dabtCompare(v, s); Zabt492.gate(v, s, 0); yield; try { const g = Zabt492.ask(v, s, true); while (!g.next().done) yield; } catch (e) {}
+  /* ── the matters of a sentence, in its order; a closed rule goes before Zabt492 on the same word. A generator: the lab's page stays free between the steps.
+     (v495-MIM) Every step runs inside the object of this one sentence (Cumle495): what one step has analysed the next one is not made to analyse again */
+  *look(s){ const own = new Cumle495(s), g = this.matters(s); for (;;) { const r = own.step(() => g.next()); if (r.done) { r.value.own = own; return r.value; } yield; } },
+  *matters(s){ Slip494.data(); yield; const q = Slip494.read(s); yield; const o = { s, q, M: [], n: q.W.length, bare: !/[\u064B-\u0650]/.test(s) }; if (!q.F) return o; const M = Slip494.find(q.F, { ask: q.ask }); yield;
+    if (!o.bare) { Cumle495.ahead(s); yield; let v = null; try { v = DabtEngine.vowel(s, "endings"); } catch (e) {} yield; if (v && v.words.length === q.W.length) { dabtCompare(v, s); Zabt492.gate(v, s, 0); yield; try { const g = Zabt492.ask(v, s, true); while (!g.next().done) yield; } catch (e) {}
       v.words.forEach((x, i) => { if (!x || x.ok !== false || M.some(m => m.i === i && m.kind === "fault")) return; const to = Slip494.mend(s, i, x.out, x.rule), k = Slip494.kase(to); if (to && k) M.push({ r: "zabt", i, j: -1, kind: "fault", x: { to, k, rule: x.rule } }); }); } }
     M.sort((a, b) => (a.kind === "remark") - (b.kind === "remark") || a.i - b.i); o.M = M.filter(m => !this.GOD.test(q.F[m.i].c)); return o; },
   // the question of a matter as the small teacher takes it (a lesson's question); told = it is said at once, without choices
@@ -67456,11 +67458,11 @@ const Cumle494 = {
   first(s){ const g = this.look(s); let r; do r = g.next(); while (!r.done); const m = r.value.M[0]; return m ? Object.assign(this.item(r.value, m, null), { m }) : null; },
   key(o, m){ return (m.r === "zabt" && Tanik494.on() ? "2" : "") + m.r + "|" + m.i + "|" + o.q.W[m.i]; },
   text(host){ return String((host === "jumla" ? conjState.jumla : host === "fahm" ? conjState.fahm : conjState.dabt) || "").trim(); },
-  step(g){ return new Promise((ok, no) => { const go = () => { try { const t0 = performance.now(); let r; do r = g.next(); while (!r.done && performance.now() - t0 < 3); if (r.done) ok(r.value); else setTimeout(go); } catch (e) { no(e); } }; go(); }); },
-  async run(el){ const T = this.D(), box = el.querySelector(".cm-box"), go = el.querySelector(".cm-go"), host = el.dataset.cm, s = this.text(host), l = state.uiLang === "tr" ? "tr" : "en"; if (!T || !box) return; const me = el.__run = {}, seen = el.__s === s ? el.__seen : (el.__s = s, el.__seen = new Set());
+  step(g){ return new Promise((ok, no) => { const go = () => { try { const t0 = performance.now(); let r; do r = g.next(); while (!r.done && performance.now() - t0 < 3); if (r.done) ok(r.value); else next367(go); /* (v495-MIM) not a chain of timers: each is held back 4 ms after the fifth */ } catch (e) { no(e); } }; go(); }); },
+  async run(el){ const T = this.D(), box = el.querySelector(".cm-box"), go = el.querySelector(".cm-go"), host = el.dataset.cm, s = this.text(host), l = state.uiLang === "tr" ? "tr" : "en"; if (!T || !box) return; const me = el.__run = {}, seen = el.__s === s ? el.__seen : (el.__s = s, el.__look = null, el.__seen = new Set());
     const say = (t, foot) => { box.hidden = false; box.innerHTML = `<p class="cm-say" role="status" tabindex="-1">${Ilk379.mix(t)}</p>${foot ? this.foot(T, l) : ""}`; if (this.by) box.querySelector(".cm-say").focus({ preventScroll: true }); };
     if (s.split(/\s+/).filter(Boolean).length < 2) return say(T.short[l]); say(T.wait[l]); await new Promise(r => setTimeout(r)); const live = () => el.__run === me && el.isConnected && this.text(host) === s;
-    let o = null; try { if (!BODY341.ready()) await new Promise(r => BODY341.wait(r, undefined, "cumle494")); if (!Office491._q) await this.step(Office491.walk()); if (Tanik494.quiet(s)) return say(T.sacred[l]); await new Promise(r => setTimeout(r)); if (!live()) return; o = await this.step(this.look(s)); await new Promise(r => setTimeout(r)); } catch (e) { this.err = String(e && e.stack || e); } if (!live()) { if (el.__run === me && !el.isConnected && this.text(host) === s) { const x = document.querySelector(`.cm494[data-cm="${host}"]`); if (x) this.run(x); } return; } if (!o || !o.q.F) return say(T.unread[l]);
+    let o = Cumle495.off ? null : el.__look; /* (v495-MIM) «Bir daha bak» on the same text: it has been read already */ if (!o) try { if (!BODY341.ready()) await new Promise(r => BODY341.wait(r, undefined, "cumle494")); if (!Office491._q) await this.step(Office491.walk()); if (Tanik494.quiet(s)) return say(T.sacred[l]); await new Promise(r => setTimeout(r)); if (!live()) return; o = await this.step(this.look(s)); await new Promise(r => setTimeout(r)); } catch (e) { this.err = String(e && e.stack || e); } if (!live()) { if (el.__run === me && !el.isConnected && this.text(host) === s) { const x = document.querySelector(`.cm494[data-cm="${host}"]`); if (x) this.run(x); } return; } if (!o || !o.q.F) return say(T.unread[l]); el.__look = o; o.own.done();
     const m = o.M.find(x => !seen.has(this.key(o, x))); if (!m) return say((o.bare ? T.bare[l] + " " : "") + (seen.size ? T.more : T.none)[l], true); let two = null;
     if (m.r === "zabt" && o.n <= Tanik494.MAX && Tanik494.on()) { const a = await Tanik494.wait(o.q.W); if (!live()) return; if (a && a.d) { const p = Tanik494.ending(o.q.W[m.i], a.d[m.i]); two = p !== null && p < Tanik494.LOW ? 1 : 0; } }
     const it = this.item(o, m, two); await new Promise(r => setTimeout(r)); if (!live()) return; if (!it) return say(T.none[l], true); seen.add(this.key(o, m)); box.hidden = false; box.innerHTML = `<div class="cm-us"></div>${m.r === "zabt" && two === null ? `<div class="cm-hk"></div>` : ""}${it.note ? `<p class="cm-f">${escapeAttr(it.note[l])}</p>` : ""}${this.foot(T, l)}`; const u = box.querySelector(".cm-us");
@@ -67476,6 +67478,33 @@ const Cumle494 = {
 };
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".cm-go,.cm-re"), el = b && b.closest(".cm494"); if (el) { Cumle494.by = true; Cumle494.run(el); } });
 /* ==== v494-CUM END ==== */
+/* ==== v495-MIM BEGIN · one typed sentence is read once (CLAUDE.md «v495-MIM»; proof: tools/cumle_equal495.js) ====
+   Cumle495: the object that holds one sentence while it is being looked at. «Cümleme bak» asks the engine about the same letters again and again: once for the closed rules, once for the
+   vowelling, once more for every ending that is taken off, and a sentence without its endings is the same text each time. `step(fn)` runs one step with this object as the current one;
+   only inside such a step is an analysis kept, and only for this sentence. There is no keep for the page: checks and labs switch rules on and off and ask the same text again.
+   What is kept: the analysis (SentenceAnalyzer.analyze) of a text, always handed out as a copy, because its readers write on the rows. What is NOT kept: DabtEngine.vowel and decide. A
+   vowelling leaves _rows135 and _full135 behind, which the next sentence reads, and a keep of decisions by their words was wrong three times (CLAUDE.md «v371-T», «v372-ENG»).
+   Off: Cumle495.off = true. */
+class Cumle495 {
+  static off = false;
+  static now = null;                                                                   // the object whose step is running
+  /* the text AND whether a vowelling is under way: inside one, Taalluq378.of and the rules of Nahw376 are silent, so the same text has two analyses */
+  static key(text){ return (DabtEngine._depth361 > 0 ? "v|" : "|") + text; }
+  constructor(text){ this.text = text; this.kept = new Map(); this.read = 0; this.again = 0; }
+  step(fn){ const was = Cumle495.now; Cumle495.now = Cumle495.off ? null : this; try { return fn(); } finally { Cumle495.now = was; } }
+  /* the rows of a text: read once by `read`, a copy ever after */
+  rows(text, read){ const key = Cumle495.key(text), k = this.kept.get(key); if (k) { this.again++; return Cumle495.copy(k.rows); } const r = read(); this.read++; if (Array.isArray(r)) this.kept.set(key, { text, inside: DabtEngine._depth361 > 0, rows: Cumle495.copy(r) }); return r; }
+  done(){ this.kept.clear(); }
+  /* plain objects and lists are copied to the bottom, with what stands on a list beside its members (rows.sh492 is not enumerable) and with one copy for one object; an object of a class is passed as it is */
+  static copy(x, seen = new Map()){ if (!x || typeof x !== "object") return x; const p = Object.getPrototypeOf(x), list = Array.isArray(x); if (!list && p !== Object.prototype && p !== null) return x; const had = seen.get(x); if (had) return had; const o = list ? new Array(x.length) : Object.create(p); seen.set(x, o);
+    for (const k of Object.getOwnPropertyNames(x)) { if (list && k === "length") continue; const d = Object.getOwnPropertyDescriptor(x, k); if ("value" in d && d.enumerable && d.writable && d.configurable) o[k] = this.copy(d.value, seen); else { if ("value" in d) d.value = this.copy(d.value, seen); Object.defineProperty(o, k, d); } } return o; }
+  /* the analysis the vowelling of `s` is about to ask for, as a step of its own: reading and deciding are then two tasks and not one */
+  static ahead(s){ if (!this.now) return; try { const q = Vekil492.memo.get(Vekil492.n(s).trim()), t = String(q ? q.text : s).replace(/[.!؟]+\s*$/, "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim(); if (!t) return; DabtEngine._depth361++; try { SentenceAnalyzer.analyze(DabtEngine.stripSentence(t, "endings")); } finally { DabtEngine._depth361--; } } catch (e) {} }
+}
+/* the outermost layer of the analysis: any new layer stands BEFORE this block, or what it adds is not kept. An analysis asked for inside an analysis is not kept either */
+{ const A0 = SentenceAnalyzer.analyze; let d = 0; SentenceAnalyzer.analyze = Object.assign(function (text) { const c = Cumle495.now; if (!c || d || arguments.length !== 1 || typeof text !== "string" || DabtEngine._receiptsOn136) return A0.apply(this, arguments); return c.rows(text, () => { d++; try { return A0.call(this, text); } finally { d--; } }); }, A0); }
+window.Cumle495 = Cumle495;
+/* ==== v495-MIM END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(e){
   if (Bag492.open(!e)) return;   // (v492-KAY)
