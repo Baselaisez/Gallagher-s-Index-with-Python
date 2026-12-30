@@ -85,6 +85,6 @@ NEW = {"sabahah": NN("صَبَاحَاهْ", "ص ب ح", "in «يَا صَبَا
        "ghafla": NN("غَفْلَة", "غ ف ل", "heedlessness, being unaware", "gaflet, habersizlik", level=4),
        "talbiya-answer": NN("تَلْبِيَة", "ل ب ي", "answering (a call), responding", "(bir çağrıya) karşılık verme, icabet", level=5),
        "safh": NN("سَفْح", "س ف ح", "the foot, the lower slope of a mountain", "dağın eteği, alt yamacı", level=5)}
-V = {"aghara": cells("aqama", (("ق", "غ"), ("م", "ر")), masdar="إِغَارَة", ismFail="مُغِير", ismMaful="مُغَار", note="أَجْوَفُ مِنَ الْإِفْعَالِ: أَغَارَ عَلَى الْعَدُوِّ يُغِيرُ إِغَارَةً: هَجَمَ عَلَيْهِ عَلَى غِرَّةٍ.")}
-assert V["aghara"]["mazi"][0] == "أَغَارَ" and V["aghara"]["mudari"][0] == "يُغِيرُ" and V["aghara"]["mansub"] == "يُغِيرَ", (V["aghara"]["mazi"], V["aghara"]["mudari"])
+V = {"saada-climb": cells("saada-climb", (), note="مِنْ بَابِ سَمِعَ: صَعِدَ عَلَى الْجَبَلِ يَصْعَدُ صُعُودًا: عَلَاهُ."), "aghara": cells("arada", (("ر", "غ"), ("د", "ر")), bab="الْبَابُ الرَّابِعُ: أَفْعَلَ يُفْعِلُ إِفْعَالًا — أَجْوَف، أَصْلُهُ أَغْوَرَ", masdar="إِغَارَة", ismFail="مُغِير", ismMaful="مُغَار", note="أَجْوَفُ مِنَ الْإِفْعَالِ: أَغَارَ عَلَى الْعَدُوِّ يُغِيرُ إِغَارَةً: هَجَمَ عَلَيْهِ عَلَى غِرَّةٍ.")}
+assert V["aghara"]["mazi"][0] == "أَغَارَ" and V["aghara"]["mudari"][0] == "يُغِيرُ" and V["aghara"]["mansub"] == "يُغِيرَ" and V["aghara"]["mazi"][8] == "أَغَرْتُمْ", (V["aghara"]["mazi"], V["aghara"]["mudari"])
 GLOSS_HERE = {}

@@ -97,5 +97,5 @@ NEW = {
  "ammar-ibn-yasir": _co("عَمَّار", "ʿAmmār ibn Yāsir, the Companion", "Ammâr b. Yâsir, sahâbî"), "yasir-name": _co("يَاسِر", "Yāsir, the father of ʿAmmār, the Companion", "Yâsir, Hz. Ammâr'ın babası, sahâbî", 3),
  "suhayb-rumi": _co("صُهَيْب", "Ṣuhayb al-Rūmī, the Companion", "Suheyb er-Rûmî, sahâbî"),
 }
-V = {}
+V = {"tala-follow": cells("tala-follow", (), masdar="تُلُوّ")}
 GLOSS_HERE = {}

@@ -254,6 +254,7 @@ def LAMMA(pre="fa", ans="", p=None):
 # --- paradigms: a stored verb of the shelf with its radicals changed (the way of ch135 / ch139)
 def cells(key, subs, **up):
     """the paradigm of `key` anywhere on the shelf, each (old, new) letter changed in every cell; `up` = masdar, ismFail, ismMaful, note …"""
+    assert not any(a in "متنويا" for a, _ in subs), (key, "a letter of the endings is not a radical to swap: «أَقَمْتُمْ» would give «أَغَرْتُرْ»")
     for f in sorted((ROOT / "content/samples").glob("*/morphology.json")):
         v = _json.loads(f.read_text(encoding="utf-8")).get("verbs", {})
         if key in v: d = _json.loads(_json.dumps(v[key], ensure_ascii=False)); break

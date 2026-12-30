@@ -67,5 +67,5 @@ NEW = {"bakr-siddiq": NP("بَكْر", "Bakr — in «Abū Bakr» al-Ṣiddīq, 
        "sahl-gentle": NN("سَهْل", "س ه ل", "easy, gentle in character", "yumuşak huylu, kolay geçinilen", level=4),
        "jaala-began": NV("جَعَلَ", "ج ع ل", "I", "to begin to … (one of the verbs of beginning, before a present verb)", "…maya başlamak (muzâriden önce, ef'âl-i şurû'dan)", level=3),
        "ghashiya-visit": NV("غَشِيَ", "غ ش ي", "I", "to come to, to visit (someone)", "(birinin) yanına gelmek, ona gelip gitmek", level=5)}
-V = {"jaala-began": cells("jaala", ()), "ghashiya-visit": cells("ghashiya", ())}
+V = {"jaala-began": cells("jaala", (), note="جَعَلَ يَفْعَلُ كَذَا: شَرَعَ فِيهِ — مِنْ أَفْعَالِ الشُّرُوعِ، تَرْفَعُ الِاسْمَ وَتَنْصِبُ الْخَبَرَ."), "ghashiya-visit": cells("ghashiya", ())}
 GLOSS_HERE = {}
