@@ -64221,6 +64221,11 @@ function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x 
   sheetInner.querySelectorAll("[data-rh]").forEach(b => b.addEventListener("click", () => { closeSheet(); if (CUR) renderLibrary(); Door368.seeAll("lv", +b.dataset.rh); }));
   const g = document.getElementById("rh378Go"); if (g) g.addEventListener("click", () => Rihle378.go(x)); showSheet(); sheet.scrollTop = 0;
   const h = sheetInner.querySelector(".rh-st.here"), f = sheetInner.querySelector(".rh-foot"); if (h) sheet.scrollTop = Math.max(0, h.offsetTop + h.offsetHeight / 2 - (sheet.clientHeight - (f ? f.offsetHeight : 0)) / 2); try { document.getElementById("rh378T").focus({ preventScroll: true }); } catch (e) {} }
+/* ==== v495-NDW BEGIN · sacred ground: is this story the Qurʾan, a ḥadīth, a tafsīr or the life of the Prophet ﷺ? THE one answer for whoever would take a sentence
+   apart, move or sound over it. al-Nadwī's Sīra has no «hadith» in its id, so 20 of its 230 sentences stood in the word-order game. A new package of that kind needs one of
+   these words in its id. It does not silence the Ustadh (Office491, Olgu491, Verse379 ask in their own way): that is the hoca's to say. Late code. */
+const KUTSI495 = { RE: /quran|hadith|deeds-are|tafsir|sira-al-nabawiyya/i, is(st){ return this.RE.test(typeof st === "string" ? st : st && st.id || ""); } };
+/* ==== v495-NDW END ==== */
 // A slip comes back: the office missed in a game becomes ONE card in the learner's own deck (never more than the eight offices), due the next day, and is
 // asked in another form: a sentence not seen in that round, «which word here is the fāʿil?». The answer is the authored iʿrāb: only a sentence every word of
 // which is analysed, with exactly one bearer of the office and no other line that names it, is asked. FSRS then spaces it like any card.
@@ -64237,7 +64242,7 @@ const Slip378 = {
   // said once, at the end of the round, with where it can be switched off or taken out
   said(G){ return G.slips && G.slips.size ? `<p class="sl-said">${ui().sl378Said.replace("{r}", [...G.slips].map(k => `<bdi lang="ar" dir="rtl">${ROLE_BY_KEY[k].ar}</bdi>`).join(", "))}</p>` : ""; },
   ask(c){ const s = ensureSrs(c).srs, id = [c.k, s.seen || 0, s.reps, s.lapses].join("|"); if (this.q && this.q.id === id && BODY341.ready(this.q.st.id)) return this.q; const my = state.myLevel || 2;
-    for (const d of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) for (const st of shuffle(STORIES.filter(x => x.level === my + d && BODY341.ready(x.id) && !/quran|hadith|deeds-are|tafsir/i.test(x.id)))) for (const ch of shuffle((st.chapters || []).slice())) for (const sen of shuffle(ch.sentences.slice())) { if (sen.id === c.last) continue; const i = this.at(sen, c.k); if (i >= 0) return (this.q = { id, st, ch, sen, i, pick: -1 }); }
+    for (const d of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) for (const st of shuffle(STORIES.filter(x => x.level === my + d && BODY341.ready(x.id) && !KUTSI495.is(x)))) for (const ch of shuffle((st.chapters || []).slice())) for (const sen of shuffle(ch.sentences.slice())) { if (sen.id === c.last) continue; const i = this.at(sen, c.k); if (i >= 0) return (this.q = { id, st, ch, sen, i, pick: -1 }); }
     return null; },
   html(c, n){ const q = this.ask(c), U = ui(), r = ROLE_BY_KEY[c.k], tr = state.uiLang === "tr"; if (!q || !r) return ""; const done = q.pick >= 0, ok = q.pick === q.i, nm = x => `<b lang="ar" dir="rtl">${x.ar}</b> (${tr ? x.tr : x.en})`, w = i => `<bdi lang="ar" dir="rtl">${q.sen.tokens[i].s.full}</bdi>`, k = done && !ok ? this.key(q.sen.tokens[q.pick]) : "";
     return `<section class="deck-card slip378" id="slipCard378"><p class="sl-ask" id="sl378Q">${U.sl378Ask.replace("{r}", nm(r))}</p>${r.q ? `<p class="sl-q">${escapeAttr(tr ? r.q.tr : r.q.en)}</p>` : ""}
@@ -64563,7 +64568,7 @@ const Build378 = {
   s: null, N: 3,
   w(t){ return t.s.full; },
   fit(sen){ const ts = sen.tokens; return ts.length >= 3 && ts.length <= 7 && !Lahn491.any(sen) && !!sen.translation && !!T(sen.translation) && new Set(ts.map(this.w)).size > 2 && !Pick376.hard(sen) && !Joy376.sacred(Chap376.text(sen)) && !/["«»“”﴿]/.test(Chap376.text(sen)); },
-  pool(st, ch){ if (/quran|hadith|deeds-are|tafsir/i.test(st.id)) return []; return (ch ? [ch] : st.chapters || []).flatMap(c => c.sentences).filter(s => this.fit(s)); },
+  pool(st, ch){ if (KUTSI495.is(st)) return []; return (ch ? [ch] : st.chapters || []).flatMap(c => c.sentences).filter(s => this.fit(s)); },
   btn(st, ch){ return this.pool(st, ch).length >= this.N ? `<button class="btn" data-bd378>${ui().bd378Go}</button>` : ""; },
   bind(st, ch, back){ const b = sheetInner.querySelector("[data-bd378]"); if (b) b.addEventListener("click", () => this.open(st, ch, back)); },
   open(st, ch, back){ this.s = { items: shuffle(this.pool(st, ch)).slice(0, this.N).sort((a, b) => a.tokens.length - b.tokens.length), i: 0, back, up: [], tiles: null, done: false }; this.deal(); this.draw(); },
@@ -64670,7 +64675,7 @@ const Chap376 = {
   nextHtml(st, ch){ const x = this.next(st, ch); return x ? `<button class="btn" data-ce-next="${chN(x)}">${ui().jy376Next}${x.title && T(x.title) ? `: ${escapeAttr(T(x.title))}` : ""}</button>` : ""; },
   bind(st, ch){ const b = sheetInner.querySelector("[data-ce-next]"); sheetInner.classList.toggle("fx376", Fx376.get().fx && !this.calm(st, ch)); if (b) b.addEventListener("click", () => { const p = storyEl.querySelector(`.ch-pill[data-ch="${b.dataset.ceNext}"]`); closeSheet(); if (p) p.click(); }); },
   text(s){ return (s.tokens || []).map(t => (t.quoteBefore || "") + (t.surface || (t.s && t.s.full) || "") + (t.punctAfter || "")).join(" "); },
-  calm(st, ch){ return /quran|hadith|deeds-are|tafsir/i.test(st.id) || ch.sentences.some(s => Joy376.sacred(this.text(s))); },   // a verse or a ḥadīth anywhere in the chapter: no motion, no sound
+  calm(st, ch){ return KUTSI495.is(st) || ch.sentences.some(s => Joy376.sacred(this.text(s))); },   // a verse or a ḥadīth anywhere in the chapter: no motion, no sound
   fresh(st, ch){ const d = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"]`); if (!d || this.calm(st, ch)) return; if (Fx376.get().fx) d.classList.add("fresh376"); Joy376.feel(true); },
 };
 // The next level, by the level suggestion's own measure (v344): twelve answers at that level in fourteen days, three in four right.
