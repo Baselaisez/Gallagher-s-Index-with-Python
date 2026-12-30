@@ -3372,3 +3372,17 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **Not checked:** the site on a real phone, and an iPhone older than iOS 16.4 (v491 could not start there; mended since v492, never tried on a device). The owner was given four things to look at.
 - **At 18:22** nothing had changed, so no entry was written.
 - **Running:** nothing; no new round is started. **Waiting on the owner:** a look at the live site, the 1000 sentences, 336 of 403 questions (none new at 20:22).
+## 2026-12-30 20:22 UTC — a new round, v495, is open: twelve scouts plan, nothing is built yet
+
+- **No entries between 27 December 20:22 and now**: at every firing nothing had changed.
+- **The owner, 30 December, about 19:10 UTC:** «Keep developing / Optimisation / Better model engine and ooo / New stories / New resources / New feeders / Better design go on». Read as a new round («ooo» as OOP); it lifts his stop of 26 December.
+- **The owner, about 19:55:** «New stories from Tabaqat from Siyar of Zahabi from Nadwi texts and Abu Ghuddah stories of ulama is also crucial. Keep doing better model speed and engine-ooğ architect for Arabic rules and sentence analyses».
+- **The owner, about 20:15:** «We can put Abu Ghuddas own sentences also it is fine. Also keep fixing improving developing games and engines in atölye. Huge improvements I seek», then «Speed and optimisation included». Decided: Abū Ghudda's own sentences enter as quotations with his name and book, not whole chapters; the report itself from its classical source. That the rights are settled is the owner's word; it cannot be checked from here, and he was told so.
+- **Running: planning only** (Workflow tool, the session's setting for it is on since tonight). Base: worktree q-m495, branch tmp/v495, cut from 6d250e05. Common brief and all plans: `$S/v495/`. No agent may push, order pictures or sound, or change the source now.
+  - Briefs written (9): hiz495 speed, mot495 rules for misread sentences, bes495 feeders and model, kel495 Kalīla, yen495 new sources and easy tales, tas495 design, klv495 Arabic keyboard, ula495 scholars, ndw495 al-Nadwī. Not judged yet, so no figure of theirs is repeated as sure.
+  - Still working (3): mim495 architecture and speed of the sentence analysis, oyn495 all 51 games played by script, aty495 all Atölye tools tested by content.
+  - After them a judge refutes the plans and fixes order and overlaps; then building, at most four at a time.
+- **Found on the way, to be proved in the build:** the covers stand at 211,968 of 212,000 bytes, so no new picture fits; al-Nadwī's Sīra is not kept out of the word-order game as the ḥadīth stories are (20 of its 230 sentences could be drawn), and 11 of its 40 chapters end with motion and sound.
+- **Not to be had from here:** al-Nadwī's al-Qirāʾa al-rāshida 1–3 and Qiṣaṣ al-nabiyyīn 3 and 5. The owner was asked for the files.
+- **Disk:** eight clean, wholly merged worktrees removed and the git objects packed: 3.1 GB free before, 10.6 GB now.
+- **Waiting on the owner:** those files, the 1000 sentences, 336 of 403 questions (none new at 20:22).
