@@ -62,4 +62,4 @@ S = [
 ]
 NEW = {"waqii": NN("وَاقِعِيّ", "و ق ع", "realistic, one who goes by facts", "gerçekçi, vâkıaya bakan", level=4), "amali-practical": NN("عَمَلِيّ", "ع م ل", "practical, one who looks to deeds", "iş bilir, amelî", level=3),
        "bidai": NN("بِدَائِيّ", "ب د ء", "of the beginning, first", "başlangıca ait, ilk", level=4), "mustami": NN("مُسْتَمِع", "س م ع", "a hearer, one who listens (active participle of اسْتَمَعَ)", "dinleyen (istemea'nın ism-i fâili)", level=3)}
-V, GLOSS_HERE = {}, {"marhala": ("a stage", "merhale, aşama")}
+V, GLOSS_HERE = {}, {"marhala": ("a stage; a day's journey", "merhale, aşama; konak (bir günlük yol)")}
