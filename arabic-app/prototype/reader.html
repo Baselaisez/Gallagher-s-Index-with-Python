@@ -2240,9 +2240,11 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .tabs [data-lab="sledger"]::before { content: "📒"; }
   .tabs [data-lab="dabt"]::before    { content: "✍️"; }
   .tabs [data-lab="fahm"]::before    { content: "🧭"; }
-  .fahm-meaning { border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--r-md); background: var(--panel); padding: .6rem .8rem; margin: .6rem 0; }
-  .fahm-meaning p { margin: .2rem 0; font-size: var(--t-lg); line-height: 1.5; }
-  .fahm-meaning small, .fahm-sure { color: var(--muted); font-size: var(--t-xs); }
+  .ad495 { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: 1rem; margin: .8rem 0; text-align: center; }   /* (v495-AD) */
+  .ad495 p { margin: .3rem 0; } .ad-line { font-size: var(--t-lg); line-height: 1.5; } .ad495 .ad-name { font-size: 2rem; line-height: 1.8; } .ad-wait { color: var(--muted); font-size: var(--t-xs); }
+  .ad-ends { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .6rem 0; padding: 0; } .ad-ends li { flex: 1 1 5.5rem; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md); padding: .4rem; }
+  .ad-ends b, .ad-nis b { font-size: 1.5rem; font-weight: 400; line-height: 1.8; } .ad-ends small { color: var(--muted); font-size: var(--t-xs); } .ad-ends small[lang="ar"] { font-size: 1.25rem; line-height: 1.7; }
+  .fahm-sure { color: var(--muted); font-size: var(--t-xs); }
   .fahm-struct { font-size: var(--t-sm); color: var(--muted); margin: .2rem 0 .5rem; line-height: 1.6; }
   .fahm-struct b { color: var(--ink); font-weight: 600; }
   .fahm-words { width: 100%; border-collapse: collapse; margin: .5rem 0; font-size: var(--t-sm); }
@@ -4768,7 +4770,7 @@ const L = {
         atlasIntro:"The notes as a sky: each bab a sector, each level a ring outward, each note a star sized by the corpus sentences that anchor it, each dependency a line. Tap a star to open it; the search box dims what it does not match.",
         atlasLegend:"star size = corpus anchors · lines = related notes",
         fahmTab:"Understand", fahmIntro:"Type ANY Arabic sentence, with or without its marks. The rules read it: every word is sought in the shelf\'s lexicon and paradigms, the governors decide the seats, and the sentence is glossed word by word into an approximate meaning. Below it, the grammar it carries with its notes, and the closest sentences the shelf has already analysed — the evidence the reading leans on. No outside model: the rules and the 46 analysed texts alone.",
-        fahmPh:"e.g. ذهب الطالب الى المدرسة ورأى معلمه فيها", fahmEmpty:"Type a sentence to have it read.", fahmMeaning:"Approximate meaning", fahmApprox:"word glosses in the sentence\'s order of sense — a reading, not a translation",
+        fahmPh:"e.g. ذهب الطالب الى المدرسة ورأى معلمه فيها", fahmEmpty:"Type a sentence to have it read.",
         fahmStruct:"Structure", fahmWords:"Word by word", fahmColWord:"word", fahmColGloss:"lemma · gloss", fahmColSeat:"seat", fahmColSarf:"ṣarf", fahmByShape:"a verb by its vowel-shape (the lexicon lacks it)", fahmMutaaddi:"mutaʿaddī by the shelf: an object after it in {o} of {n} uses", fahmLazim:"lāzim by the shelf: {n} uses, never an object", fahmDitrans:"takes two objects by the shelf ({o} objects / {n} uses)", fahmLedgerMixed:"the shelf: {o} objects, {d} noun doers in {n} uses", fahmFeatures:"Grammar it carries", fahmNear:"Closest analysed sentences", fahmNearNone:"no analysed sentence shares a word with this one yet",
         fahmSure:"{k} of {n} words known to the lexicon · {d} seats decided by rule · {u} read by root only", fahmByRoot:"by root only", fahmByPattern:"read by its pattern {w} on the root", fahmUnknown:"unknown", fahmShared:"shares: {w}", fahmJump:"open in its text", fahmSeeds:"try a sentence",
         fahmNearFeat:"seen in the closest sentences", fahmPast:"past", fahmPresent:"present", fahmAmr:"command", fahmPassive:"passive", fahmVerbal:"verbal sentence", fahmNominal:"nominal sentence", fahmClauses:"{n} clauses",
@@ -5206,7 +5208,7 @@ const L = {
         atlasIntro:"Notlar bir gökyüzü olarak: her bâb bir dilim, her seviye dışa doğru bir halka, her not onu destekleyen külliyat cümleleri kadar büyük bir yıldız, her bağımlılık bir çizgi. Bir yıldıza dokunup açın; arama kutusu uymayanı soldurur.",
         atlasLegend:"yıldız büyüklüğü = külliyat şahitleri · çizgiler = ilgili notlar",
         fahmTab:"Anla", fahmIntro:"Harekeli ya da harekesiz HERHANGİ bir Arapça cümle yazın. Kurallar okur: her kelime rafın sözlüğünde ve çekim tablolarında aranır, âmiller mahalleri belirler, cümle kelime kelime yaklaşık bir anlama çevrilir. Altında taşıdığı gramer notlarıyla, ve rafın zaten tahlil ettiği en yakın cümleler — okumanın dayandığı deliller. Dış model yok: yalnız kurallar ve tahlil edilmiş 46 metin.",
-        fahmPh:"örn. ذهب الطالب الى المدرسة ورأى معلمه فيها", fahmEmpty:"Okunması için bir cümle yazın.", fahmMeaning:"Yaklaşık anlam", fahmApprox:"kelime karşılıkları anlam sırasıyla — bir okuma, tercüme değil",
+        fahmPh:"örn. ذهب الطالب الى المدرسة ورأى معلمه فيها", fahmEmpty:"Okunması için bir cümle yazın.",
         fahmStruct:"Yapı", fahmWords:"Kelime kelime", fahmColWord:"kelime", fahmColGloss:"kök · karşılık", fahmColSeat:"mahal", fahmColSarf:"sarf", fahmByShape:"harekesinin vezniyle fiil (sözlükte yok)", fahmMutaaddi:"rafa göre müteaddî: {n} kullanımın {o}\'unda ardında mef\'ûl", fahmLazim:"rafa göre lâzım: {n} kullanım, hiç mef\'ûl yok", fahmDitrans:"rafa göre iki mef\'ûl alır ({o} mef\'ûl / {n} kullanım)", fahmLedgerMixed:"raf: {n} kullanımda {o} mef\'ûl, {d} isim fâil", fahmFeatures:"Taşıdığı gramer", fahmNear:"En yakın tahlilli cümleler", fahmNearNone:"henüz bu cümleyle kelime paylaşan tahlilli cümle yok",
         fahmSure:"{n} kelimeden {k}\'ü sözlükte · {d} mahal kuralla kararlaştırıldı · {u} yalnız kökten okundu", fahmByRoot:"yalnız kökten", fahmByPattern:"{w} vezniyle kökünden okundu", fahmUnknown:"bilinmiyor", fahmShared:"ortak: {w}", fahmJump:"metninde aç", fahmSeeds:"bir cümle dene",
         fahmNearFeat:"en yakın cümlelerde görülen", fahmPast:"mazi", fahmPresent:"muzari", fahmAmr:"emir", fahmPassive:"meçhul", fahmVerbal:"fiil cümlesi", fahmNominal:"isim cümlesi", fahmClauses:"{n} cümlecik",
@@ -12704,6 +12706,7 @@ function renderIshtOut(){
   const out = document.getElementById("ishtOut"); if (!out) return;
   const txt = (conjState.isht || "").trim(), E = escapeAttr, tr = state.uiLang === "tr";
   if (!txt) { out.innerHTML = ""; return; }
+  { const a = Ad495.card(txt, "isht"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   const bareRoot = !/[\u064b-\u0652]/.test(txt) && IshtiqaqEngine.rootKey(txt).length === 3 && txt.replace(/\s+/g, "").length === 3;
   if (bareRoot) {   // three bare letters are a ROOT: everything it bears in the babs its verbs are recited in
     const fam = IshtiqaqEngine.family(txt), L = IshtiqaqEngine.law();
@@ -16013,7 +16016,8 @@ class IsmEngine {
     "بصرة": "بَصْرِيّ", "كوفة": "كُوفِيّ", "حنيفة": "حَنَفِيّ",
     // radical-ha words: the ha is a ROOT letter, so the silent-ha rule below
     // must not touch them — the table answers first.
-    "فقه": "فِقْهِيّ", "وجه": "وَجْهِيّ", "له": "إِلَهِيّ", "اله": "إِلَهِيّ",
+    "فقه": "فِقْهِيّ", "وجه": "وَجْهِيّ", "له": "إِلَهِيّ", "اله": "إِلَهِيّ", "إله": "إِلَهِيّ",
+    "عثمان": "عُثْمَانِيّ", "علي": "عَلَوِيّ",   // (v495-AD) of two blessed names the Muġnī notes recite the nisba itself
   };
   static parts(word){
     const b = stripAr(word || "").replace(/[^ء-ي]/g, "").replace(/^ال/, "");
@@ -16137,6 +16141,7 @@ class IsmEngine {
       const r = String(n.root || "").replace(/[^ء-ي]/g, ""); return r.length === 3 && r[1] === r[2]; } catch (e) { return false; }
   }
   static tasgir2(word){
+    if (Ad495.small(word)) return null;   // (v495-AD) no diminutive of a blessed name, wherever it is asked
     { const r374 = Saghir374.tasgir(word); if (r374) return r374; }   // (v374-QWD)
     if (!SaghirNasab373.off) { const r373 = SaghirNasab373.tasgir(word); if (r373) return r373; word = String(word || "").normalize("NFC").replace(/^(ال)?إِ?/, "$1أ"); /* إِبِل → أُبَيْل, no «إُ» */ }   // (v373-RULE) the Alfiyya's chapter first
     const raw = String(word || "").normalize("NFC").replace(/[«»،.:!؟\s]/g, ""), v = this.vow(word), L = this.letters2(word), b = L.join(""), ta = /ة$/.test(b), core = ta ? L.slice(0, -1) : L.slice(), cb = core.join("");
@@ -16182,6 +16187,8 @@ class IsmEngine {
     return r;
   }
   static nisba2(word){
+    if ((Ad495.row(word) || {}).k === "اله") return this.nisba1("إله");
+    if (Ad495.is(word) && !this.SEMAI_NISBA[this.parts(word).b]) return null;   // (v495-AD) of a blessed name only the received nisba (عِيسَوِيّ، إِلَهِيّ)
     { const r374 = Saghir374.nisba(word); if (r374) return r374; }   // (v374-QWD)
     if (!SaghirNasab373.off) { const r373 = SaghirNasab373.nisba(word); if (r373) return r373; }   // (v373-RULE)
     const raw = String(word || "").normalize("NFC").replace(/[«»،.:!؟\s]/g, ""), v = this.vow(word), L = this.letters2(word), b = L.join(""), ta = /ة$/.test(b), core = ta ? L.slice(0, -1) : L.slice(), cb = core.join("");
@@ -16231,10 +16238,12 @@ class IsmEngine {
     return va.every((v, i) => !v || !vb[i] || v === vb[i]);
   }
   static mughniAudit(){
-    const bad = []; let n = 0;
+    const bad = [], on = Ad495.on; let n = 0; Ad495.on = false;   // (v495-AD) the book's rule is graded on its own examples; the rooms never show them of a blessed name (held)
+    try {
     for (const [w, exp] of this.MUGHNI_SEEDS.tasgir) { n++; const r = this.tasgir(w); if (!r || !this.agreeForm(r.out, exp)) bad.push("tasgir " + w + " → " + (r ? r.out : "∅") + " ≠ " + exp); }
     for (const [w, exp] of this.MUGHNI_SEEDS.nisba) { n++; const r = this.nisba(w); if (!r || !this.agreeForm(r.out, exp)) bad.push("nisba " + w + " → " + (r ? r.out : "∅") + " ≠ " + exp); }
-    return { n, bad };
+    } finally { Ad495.on = on; }
+    return { n, bad, held: this.MUGHNI_SEEDS.tasgir.map(x => x[0]).filter(w => !this.tasgir(w)) };
   }
   // ---- التَّثْنِيَةُ وَالْجَمْعُ السَّالِمُ: the dual and the sound plurals, by rule -----
   // The dual and the two sound plurals are the ONE part of the plural chapter
@@ -21397,7 +21406,69 @@ const CONJ_NAME493 = { I: ["Sülâsî", "Thulāthī"], IV: ["İf'âl", "Ifʿāl"
   V: ["Tefe''ul", "Tafaʿʿul"], VI: ["Tefâul", "Tafāʿul"], X: ["İstif'âl", "Istifʿāl"], XII: ["İf'îâl", "Ifʿīʿāl"], XIII: ["İf'ivvâl", "Ifʿiwwāl"], XI: ["İf'îlâl", "Ifʿīlāl"] };
 const CONJ_LATE = ["IX", "XI", "XII", "XIII"];   // (wave 38) the four augmented triliteral doors derived by mazidDerive
 const CONJ_MULHAQ = ["R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17"];   // the attached doors: a three-letter root + the recipe
+/* ==== v495-AD BEGIN · THE ONE GUARD OF BLESSED NAMES (the hoca, 26 Dec: «Böyle adâba dair şeylere azami dikkat edelim»). God's names, the prophets, the angels, the Companions:
+   no diminutive is ever made of them, no verb table, no guessed root or pattern, no made-up gloss. A room that is given such a word shows one calm line and what is
+   true: what it means and its three endings. It asks the WORD; the sentence is Verse379's, the story KUTSI495's. The two lists of Cumle494 are asked, not copied:
+   N gives a name its vowels, class (t tanwīn · d diptote · m maqṣūr diptote · g with ال) and meaning. A name that is a common word too (amb: عمر، علي، حسن، رسول) is a
+   name only where the shelf's entry says propn, or where its vowels leave nothing else. Lines and meanings: pending-scholarly-review. */
+const Ad495 = {
+  on: true,
+  N: (() => { const N = {}, A = "(a.s.)", P = "peygamber", put = (k, v, c, tr, en, amb) => { N[k] = { k, v, c, tr, en, amb: !!amb }; }, pr = (k, v, c, tr, en, amb) => put(k, v, c, `Hz. ${tr} (a.s.), ${P}`, `${en}, peace be upon him, a prophet`, amb),
+      an = (k, v, tr, en) => put(k, v, "d", `Hz. ${tr} (a.s.), melek`, `${en}, peace be upon him, an angel`), sa = (k, v, c, tr, en, amb) => put(k, v, c, `Hz. ${tr} (r.a.), sahâbî`, `${en}, may Allah be pleased with him, a Companion`, amb), ha = (k, v, tr, en, amb, x, y) => put(k, v, "d", `Hz. ${tr} (r.a.), ${x || "hanım sahâbî"}`, `${en}, may Allah be pleased with her, ${y || "a Companion"}`, amb);
+    put("الله", "اللّٰه", "g", "Allah", "Allah"); put("اللهم", "اللّٰهُمَّ", "", "Allah'ım", "O Allah"); put("الرحمن", "الرَّحْمٰن", "g", "Rahmân: Allah'ın ismi", "al-Raḥmān, the Most Merciful: a name of Allah"); put("الرحيم", "الرَّحِيم", "g", "Rahîm: Allah'ın ismi", "al-Raḥīm, the Compassionate: a name of Allah");
+    put("القدوس", "الْقُدُّوس", "g", "Kuddûs: Allah'ın ismi", "al-Quddūs, the Holy: a name of Allah"); put("القيوم", "الْقَيُّوم", "g", "Kayyûm: Allah'ın ismi", "al-Qayyūm, the Sustainer of all: a name of Allah"); put("الصمد", "الصَّمَد", "g", "Samed: Allah'ın ismi", "al-Ṣamad: a name of Allah"); put("المهيمن", "الْمُهَيْمِن", "g", "Müheymin: Allah'ın ismi", "al-Muhaymin: a name of Allah"); put("الرزاق", "الرَّزَّاق", "g", "Rezzâk: Allah'ın ismi", "al-Razzāq, the Provider: a name of Allah"); put("الخلاق", "الْخَلَّاق", "g", "Hallâk: Allah'ın ismi", "al-Khallāq, the Creator: a name of Allah");
+    put("رب", "رَبّ", "t", "Rab", "Lord"); for (const k of Object.keys(N)) N[k].god = true; put("اله", "إِلٰه", "t", "ilâh", "a god", true);
+    put("محمد", "مُحَمَّد", "t", "Hz. Muhammed ﷺ, Allah'ın elçisi", "Muḥammad ﷺ, the Messenger of Allah"); put("احمد", "أَحْمَد", "d", "Ahmed: Hz. Peygamber'in ﷺ isimlerindendir", "Aḥmad: one of the Prophet's ﷺ names", true); put("مصطفي", "مُصْطَفًى", "", "seçilmiş; Hz. Peygamber'in ﷺ isimlerindendir", "chosen; one of the Prophet's ﷺ names", true);
+    put("النبي", "النَّبِيّ", "g", "Peygamber ﷺ", "the Prophet ﷺ"); put("الرسول", "الرَّسُول", "g", "Resûl ﷺ, Allah'ın elçisi", "the Messenger of Allah ﷺ"); put("نبي", "نَبِيّ", "t", "nebî, peygamber", "a prophet", true); put("رسول", "رَسُول", "t", "resûl, elçi", "a messenger", true); put("القران", "الْقُرْآن", "g", "Kur'ân-ı Kerîm", "the Noble Qurʾan"); put("قران", "قُرْآن", "t", "Kur'ân-ı Kerîm", "the Noble Qurʾan");
+    pr("ادم", "آدَم", "d", "Âdem", "Ādam (Adam)"); pr("ادريس", "إِدْرِيس", "d", "İdrîs", "Idrīs"); pr("نوح", "نُوح", "t", "Nûh", "Nūḥ (Noah)"); pr("هود", "هُود", "t", "Hûd", "Hūd", true); pr("صالح", "صَالِح", "t", "Sâlih", "Ṣāliḥ", true); N["صالح"].tr = "sâlih, iyi; Hz. Sâlih (a.s.) bir peygamberdir"; N["صالح"].en = "righteous; Ṣāliḥ, peace be upon him, is a prophet";
+    pr("ابراهيم", "إِبْرَاهِيم", "d", "İbrâhim", "Ibrāhīm (Abraham)"); pr("لوط", "لُوط", "t", "Lût", "Lūṭ (Lot)"); pr("اسماعيل", "إِسْمَاعِيل", "d", "İsmâil", "Ismāʿīl (Ishmael)"); pr("اسحاق", "إِسْحَاق", "d", "İshâk", "Isḥāq (Isaac)"); pr("يعقوب", "يَعْقُوب", "d", "Ya'kūb", "Yaʿqūb (Jacob)"); pr("يوسف", "يُوسُف", "d", "Yûsuf", "Yūsuf (Joseph)"); pr("شعيب", "شُعَيْب", "t", "Şuayb", "Shuʿayb"); pr("ايوب", "أَيُّوب", "d", "Eyyûb", "Ayyūb (Job)");
+    pr("موسي", "مُوسَى", "m", "Mûsâ", "Mūsā (Moses)"); pr("هارون", "هَارُون", "d", "Hârûn", "Hārūn (Aaron)"); pr("داود", "دَاوُد", "d", "Dâvûd", "Dāwūd (David)"); pr("سليمان", "سُلَيْمَان", "d", "Süleyman", "Sulaymān (Solomon)"); pr("الياس", "إِلْيَاس", "d", "İlyâs", "Ilyās (Elijah)"); pr("اليسع", "الْيَسَع", "g", "Elyesa", "al-Yasaʿ (Elisha)"); pr("يونس", "يُونُس", "d", "Yûnus", "Yūnus (Jonah)"); pr("زكريا", "زَكَرِيَّا", "m", "Zekeriyyâ", "Zakariyyā"); pr("يحيي", "يَحْيَى", "m", "Yahyâ", "Yaḥyā (John)"); pr("عيسي", "عِيسَى", "m", "Îsâ", "ʿĪsā (Jesus)");
+    put("لقمان", "لُقْمَان", "d", "Hz. Lokman, kendisine hikmet verilen kul", "Luqmān, the servant who was given wisdom"); an("جبريل", "جِبْرِيل", "Cebrâil", "Jibrīl (Gabriel)"); an("جبرائيل", "جَبْرَائِيل", "Cebrâil", "Jibrīl (Gabriel)"); an("ميكائيل", "مِيكَائِيل", "Mîkâil", "Mīkāʾīl (Michael)"); an("ميكال", "مِيكَال", "Mîkâil", "Mīkāʾīl (Michael)"); an("اسرافيل", "إِسْرَافِيل", "İsrâfil", "Isrāfīl"); an("عزرائيل", "عِزْرَائِيل", "Azrâil", "ʿIzrāʾīl");
+    put("حواء", "حَوَّاء", "d", "Hz. Havvâ, Hz. Âdem'in eşi", "Ḥawwāʾ (Eve), the wife of Ādam"); put("هاجر", "هَاجَر", "d", "Hz. Hâcer, Hz. İsmâil'in annesi", "Hājar, the mother of Ismāʿīl", true); put("سارة", "سَارَة", "d", "Hz. Sâre, Hz. İshâk'ın annesi", "Sāra, the mother of Isḥāq", true); put("مريم", "مَرْيَم", "d", "Hz. Meryem, Hz. Îsâ'nın annesi", "Maryam, the mother of ʿĪsā"); put("امنة", "آمِنَة", "d", "Hz. Âmine, Peygamberimizin ﷺ annesi", "Āmina, the mother of the Prophet ﷺ", true);
+    ha("خديجة", "خَدِيجَة", "Hatîce", "Khadīja", false, "Peygamberimizin ﷺ hanımı", "the wife of the Prophet ﷺ"); ha("عائشة", "عَائِشَة", "Âişe", "ʿĀʾisha", false, "Peygamberimizin ﷺ hanımı", "the wife of the Prophet ﷺ"); ha("حفصة", "حَفْصَة", "Hafsa", "Ḥafṣa", false, "Peygamberimizin ﷺ hanımı", "the wife of the Prophet ﷺ"); ha("سودة", "سَوْدَة", "Sevde", "Sawda", false, "Peygamberimizin ﷺ hanımı", "the wife of the Prophet ﷺ"); ha("ميمونة", "مَيْمُونَة", "Meymûne", "Maymūna", false, "Peygamberimizin ﷺ hanımı", "the wife of the Prophet ﷺ");
+    ha("زينب", "زَيْنَب", "Zeyneb", "Zaynab"); ha("فاطمة", "فَاطِمَة", "Fâtıma", "Fāṭima", false, "Peygamberimizin ﷺ kızı", "the daughter of the Prophet ﷺ"); ha("رقية", "رُقَيَّة", "Rukıyye", "Ruqayya", true, "Peygamberimizin ﷺ kızı", "the daughter of the Prophet ﷺ"); ha("سمية", "سُمَيَّة", "Sümeyye", "Sumayya");
+    sa("عمر", "عُمَر", "d", "Ömer", "ʿUmar", true); sa("عثمان", "عُثْمَان", "d", "Osman", "ʿUthmān"); sa("علي", "عَلِيّ", "t", "Ali", "ʿAlī", true); sa("حسن", "حَسَن", "t", "Hasan", "al-Ḥasan", true); N["حسن"].tr = "güzel; Hz. Hasan (r.a.), Peygamberimizin ﷺ torunu"; N["حسن"].en = "good, beautiful; al-Ḥasan, the grandson of the Prophet ﷺ"; sa("حسين", "حُسَيْن", "t", "Hüseyin", "al-Ḥusayn"); sa("حمزة", "حَمْزَة", "d", "Hamza", "Ḥamza"); sa("عباس", "عَبَّاس", "t", "Abbas", "al-ʿAbbās"); sa("بلال", "بِلَال", "t", "Bilâl", "Bilāl");
+    sa("طلحة", "طَلْحَة", "d", "Talha", "Ṭalḥa"); sa("زبير", "زُبَيْر", "t", "Zübeyr", "al-Zubayr"); sa("معاذ", "مُعَاذ", "t", "Muâz", "Muʿādh", true); sa("سلمان", "سَلْمَان", "d", "Selmân", "Salmān"); sa("صهيب", "صُهَيْب", "t", "Suheyb", "Ṣuhayb"); sa("مصعب", "مُصْعَب", "t", "Mus'ab", "Muṣʿab"); sa("حذيفة", "حُذَيْفَة", "d", "Huzeyfe", "Ḥudhayfa"); sa("خباب", "خَبَّاب", "t", "Habbâb", "Khabbāb"); sa("عمار", "عَمَّار", "t", "Ammâr", "ʿAmmār"); sa("هريرة", "هُرَيْرَة", "d", "Ebû Hüreyre", "Abū Hurayra (in his name)"); sa("انس", "أَنَس", "t", "Enes", "Anas", true); sa("اسامة", "أُسَامَة", "d", "Üsâme", "Usāma");
+    return N; })(),
+  ALT: { "ابرهيم": "ابراهيم", "اسمعيل": "اسماعيل", "اسحق": "اسحاق", "سليمن": "سليمان", "داوود": "داود", "هرون": "هارون", "الرحمان": "الرحمن", "عايشة": "عائشة", "زكرياء": "زكريا", "لله": "الله" },
+  T: { ism: { tr: "Bu mübarek isimden küçültme yapılmaz.", en: "No diminutive is made from this blessed name." }, sarf: { tr: "Bu mübarek isim fiil değildir, çekilmez.", en: "This blessed name is not a verb; it is not conjugated." }, isht: { tr: "Bu mübarek isimden kelime türetilmez.", en: "No words are derived from this blessed name here." },
+    jadhr: { tr: "Bu mübarek isimde kök ve vezin aranmaz.", en: "No root or pattern is guessed for this blessed name." }, idafa: { tr: "Bu mübarek isim muzâf olmaz.", en: "This blessed name is not annexed to another noun." }, soft: { tr: "Bu kelime mübarek bir isimdir de; ondan küçültme yapılmaz.", en: "This word is also a blessed name; no diminutive is made from it." }, ilah: { tr: "Bu kelimeden küçültme yapılmaz.", en: "No diminutive is made from this word." },
+    note: { tr: "Bu tablo {r} kökünün fiilidir; mübarek isim çekilmez.", en: "This table is the verb of the root {r}; the blessed name is not conjugated." }, wait: { tr: "Hoca onayı bekliyor", en: "Waiting for the teacher's approval" }, taq: { tr: "harekesi elifin üstünde takdir edilir", en: "the vowel is understood on the alif, not written" } },
+  L(){ return state.uiLang === "tr" ? "tr" : "en"; },
+  fold(w){ return String(w || "").normalize("NFC").replace(/[^\u0621-\u063A\u0641-\u064A]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي"); },
+  seg(w){ const o = []; for (const c of String(w || "").normalize("NFC")) { if (/[\u0621-\u063A\u0641-\u064A]/.test(c)) o.push([c, ""]); else if (/[\u064B-\u0652]/.test(c) && o.length) o[o.length - 1][1] += c; } return o; },
+  // the vowels that were typed do not make another word of it (نَوْح، عُمْر، عَلَيَّ); the last letter carries the case and is not asked
+  fits(w, r){ const a = this.seg(w), b = this.seg(r.v), v = x => (x.replace(/[\u064B-\u064D]/g, "\u064E").match(/[\u064E-\u0650\u0652]/) || [""])[0], n = Math.min(a.length - ((this.fold(w).match(/^([وف]?ل)ل/) || ["", ""])[1].length), b.length); for (let i = 2; i <= n; i++) { const p = v(a[a.length - i][1]), q = v(b[b.length - i][1]); if (p && p !== q && (q || p !== "\u0652")) return false; } if (r.k === "رب" && /\u064F[^\u0621-\u064A]*ب/.test(String(w))) return false; return !(/[يى]$/.test(this.fold(w)) && /ي[\u0651]?\u064E[\u0651]?$/.test(String(w).normalize("NFC")) && r.k === "علي"); },
+  // the row of a typed word: whole first (لُوط، بِلَال), then without the joined letters و ف · ب ك ل · ال
+  row(w){ if (!this.on) return null; w = String(w || "").normalize("NFC"); const f = this.fold(w); if (/^...+ا$/.test(f)) { const k = f.slice(0, -1).replace(/^[وف]?[بكل]?/, ""), t = /\u064B\u0651?ا$|ا\u064B$/.test(w); if (t || [f.slice(0, -1), k].some(x => this.N[x] && !this.N[x].amb && this.N[x].c === "t")) w = w.replace(/\u064B?(\u0651?)ا\u064B?$/, "$1"); }   // محمدًا، نوحًا
+    const b0 = this.fold(w); if (b0.length < 2 || b0.length > 12 || /^أ\S*دم$/.test(String(w).replace(/[\u064B-\u0652]/g, "")) || /^[^\u0621-\u064A]*عل[\u064B-\u0652]*ى/.test(String(w))) return null;
+    const T = [b0]; for (const re of [/^[وف]/, /^[بكلت]/, /^[وف][بكلت]/]) if (re.test(b0)) T.push(b0.replace(re, "")); for (let b of T.slice()) if (/^لل/.test(b)) T.push("ال" + b.slice(2)); for (const b of T) for (const c of [b, this.ALT[b], b.replace(/ه$/, "ة"), /^ال/.test(b) ? b.slice(2) : ""]) { const r = c && Object.prototype.hasOwnProperty.call(this.N, c) ? this.N[c] : null; if (r && (c === this.ALT[b] && c !== "الله" || this.fits(w, r))) return r; }
+    if (Cumle494.GOD.test(b0)) return this.N["الله"]; if (/^[وفبلك]?رب(?:ي|ك|ه|ها|نا|كم|هم|كما|هما|كن|هن)$/.test(b0) && !/\u064F[^\u0621-\u064A]*ب/.test(String(w))) return this.N["رب"]; if (Cumle494.NAMES.test(b0) && !T.some(b => this.N[b])) return { k: b0, v: String(w), c: "", tr: "", en: "", amb: /^[وفبلك]?(?:عمر|علي|حسن|رسول|نبي|امنة)$/.test(b0) }; return null; },
+  god(w){ const r = this.row(w); return !!r && !!r.god; },
+  // a name of a prophet, an angel, a Companion: of itself, or by the entry of the dictionary where the word is a common word too
+  holy(w, entry){ const r = this.row(w); return !!r && !r.god && (!r.amb || !!entry && /propn/.test(entry.pos || "") && this.fold(String(entry.lemma || "").split(/[()\s]/)[0]).replace(/^ال(?=...)/, "") === r.k); },
+  entry(w){ try { return RootFinder.nounFromCorpus(w); } catch (e) { return null; } },
+  is(w){ const r = this.row(w); return !!r && (r.god || !r.amb || this.holy(w, this.entry(w)) || this.holy(w, this.entry(r.v))); },
+  words(t){ return String(t || "").trim().split(/[\s،.؛:!؟«»]+/).filter(Boolean); },
+  // no diminutive: of a name, and of a word that is a name too
+  small(t){ return this.words(t).some(w => !!this.row(w)); },
+  // the Sarf room: "" (a root like any other) · "note" (the root of a verb the shelf knows, its letters a name too) · "card"
+  verb(t){ const L = this.words(t); if (L.length !== 1) return L.some(w => { const r = this.row(w); return r && !r.amb; }) ? "card" : ""; const w = L[0], r = this.row(w); if (!r) return ""; if (!r.amb) return "card"; const v = /[\u064B-\u0652]/.test(w), rs = this.fold(w); if (r.k === "اله") return /إ/.test(w) || /^ال../.test(rs) ? "card" : ""; if (v && this.is(w) || rs.length !== 3) return "card";
+    const c = sarfClassX({ root: rs.split("").join(" ") }); return c && c.rs && conjKnownMap()[conjKey(c)] ? "note" : "card"; },
+  ends(r){ const v = r.v, x = { t: ["\u064C", /ة$/.test(v) ? "\u064B" : "\u064Bا", "\u064D"], d: ["\u064F", "\u064E", "\u064E"], g: ["\u064F", "\u064E", "\u0650"], m: ["", "", ""] }[r.c]; return x ? ["raf", "nasb", "jarr"].map((k, i) => ({ k, w: (v + x[i]).normalize("NFC"), sign: ["الضَّمَّةُ", "الْفَتْحَةُ", r.c === "d" || r.c === "m" ? "الْفَتْحَةُ" : "الْكَسْرَةُ"][i] })) : []; },
+  html(r, room){ const l = this.L(), E = escapeAttr, t = this.T[{ mizan: "jadhr", ilal: "sarf", tawkid: "sarf", sledger: "sarf" }[room] || room], e = this.ends(r); return `<div class="ad495" data-ad="${E(room)}">${t ? `<p class="ad-line">${E(t[l])}</p>` : ""}<p class="ad-name" lang="ar" dir="rtl">${E(r.v)}</p>${r[l] ? `<p class="ad-mean">${E(r[l])}</p>` : ""}
+      ${e.length ? `<ul class="ad-ends">${e.map(x => `<li><small>${E(signCaseLabel(x.k, l))}</small><b lang="ar" dir="rtl">${E(x.w)}</b><small lang="ar" dir="rtl">${E(x.sign)}</small></li>`).join("")}</ul>${r.c === "m" ? `<p class="ad-wait">${E(this.T.taq[l])}</p>` : ""}` : ""}${room === "ism" ? this.nis(r) : ""}${t ? `<p class="ad-wait">${E(this.T.wait[l])}</p>` : ""}</div>`; },
+  nis(r){ let n = null; try { n = IsmEngine.nisba2(r.v); } catch (e) {} return n && n.out ? `<p class="ad-nis">${ui().nisbaLbl} <b lang="ar" dir="rtl">${escapeAttr(n.out)}</b></p>` : ""; },
+  // what a room draws instead of its answer; "" = the room goes on as always
+  card(t, room){ const L = this.words(t).filter(w => this.row(w)); if (!L.length) return ""; const root = /^(?:isht|ilal|tawkid)$/.test(room), w = L.find(x => { const r = this.row(x); if (r.god || !r.amb) return true; if (root && !/[\u064B-\u0652]/.test(x)) return false; if (/^(?:jadhr|mizan)$/.test(room)) { try { if (RootFinder.lab(x).r.cell) return false; } catch (e) {} } return this.is(x); }); return w ? this.html(this.row(w), room) : ""; },
+  say(k, r){ const l = this.L(); return `<p class="ad-line soft">${escapeAttr(this.T[k][l].replace("{r}", r || ""))} <small class="ad-wait">${escapeAttr(this.T.wait[l])}</small></p>`; },
+  // one word at the kernel's door: its meaning and its endings, and the reason for the silence of the rest
+  kernel(w){ const r = this.is(w) ? this.row(w) : null; if (!r) return null; const l = this.L(), F = [], t = this.T; if (r.tr) F.push({ k: "lex", how: "corpus", title: { ar: "الْمَعْنَى", en: "What it means", tr: "Manası" }, rows: [[r.v, `${r[l]} (${t.wait[l].toLowerCase()})`]] });
+    const e = this.ends(r); if (e.length) F.push({ k: "sign", how: "rule", title: { ar: "عَلَامَةُ إِعْرَابِهِ", en: "The sign of its iʿrāb", tr: "İ'rab alâmeti" }, rows: e.map(x => [x.w, signCaseLabel(x.k, l) + (r.c === "m" ? " · " + t.taq[l] : "")]) }); return { mode: "word", input: w, findings: F, undecided: [], ad: true }; },
+};
+/* ==== v495-AD END ==== */
 function conjClass(){
+  if (Ad495.verb(conjState.root) === "card") return { err: "ad" };   // (v495-AD) no verb is made of a blessed name
   const letters = conjState.root.replace(/[^ء-ي]/g, "").split("");
   // four letters are not an error but a DIFFERENT CHAPTER of the same book:
   // the seventeen quadriliteral babs, which the ruba'i engine answers.
@@ -21460,24 +21531,24 @@ function syncConjSeg(){
   const kn = conjState.known;
   // a four-letter root hands the controls over to the quadriliteral babs:
   // the triliteral forms and their six babs have nothing to say about it.
-  const quad = conjState.root.replace(/[^ء-ي]/g, "").length === 4;
+  const quad = conjState.root.replace(/[^ء-ي]/g, "").length === 4, ad = Ad495.verb(conjState.root) === "card";   // (v495-AD) no bāb is offered for a blessed name
   const rSeg = document.getElementById("conjRubaiSeg");
   if (rSeg) {
-    rSeg.hidden = !quad;
+    rSeg.hidden = !quad || ad;
     rSeg.querySelectorAll("[data-cr]").forEach(x =>
       x.classList.toggle("on", x.dataset.cr === conjState.rubai));
   }
   const fSeg = document.getElementById("conjFormSeg");
-  if (fSeg) fSeg.hidden = quad;
+  if (fSeg) fSeg.hidden = quad || ad;
   const mSeg = document.getElementById("conjMulhaqSeg");
-  if (mSeg) { mSeg.hidden = quad; if (mSeg.parentNode.id === "conjMulhaq493") { mSeg.parentNode.hidden = quad; if (conjState.mulhaq) mSeg.parentNode.open = true; } mSeg.querySelectorAll("[data-cm]").forEach(x => x.classList.toggle("on", (x.dataset.cm || "") === (conjState.mulhaq || ""))); }
+  if (mSeg) { mSeg.hidden = quad || ad; if (mSeg.parentNode.id === "conjMulhaq493") { mSeg.parentNode.hidden = quad || ad; if (conjState.mulhaq) mSeg.parentNode.open = true; } mSeg.querySelectorAll("[data-cm]").forEach(x => x.classList.toggle("on", (x.dataset.cm || "") === (conjState.mulhaq || ""))); }
   document.querySelectorAll("#conjFormSeg [data-cf]").forEach(x => {
     x.classList.toggle("on", x.dataset.cf === conjState.form);
     x.classList.toggle("attested", !!kn && x.dataset.cf === kn.form);
   });
   const babSeg = document.getElementById("conjBabSeg");
   if (!babSeg) return;
-  babSeg.hidden = quad || conjState.form !== "I" || !!conjState.mulhaq;
+  babSeg.hidden = quad || ad || conjState.form !== "I" || !!conjState.mulhaq;
   babSeg.querySelectorAll("[data-cb]").forEach(x => {
     x.classList.toggle("on", +x.dataset.cb === conjState.bab);
     x.classList.toggle("attested", !!kn && kn.bab === +x.dataset.cb);
@@ -21519,7 +21590,7 @@ function renderConjOut(){
   if (!out) return;
   const cls = conjClass();
   if (cls.err) {
-    out.innerHTML = `<p class="empty">${cls.err === "len" ? ui().conjBad : ui().conjHamza}</p>`;
+    out.innerHTML = cls.err === "ad" ? Ad495.html(Ad495.row(Ad495.words(conjState.root).find(w => Ad495.row(w))), "sarf") : `<p class="empty">${cls.err === "len" ? ui().conjBad : ui().conjHamza}</p>`;
     return;
   }
   const r = cls.rubai ? rubai17Derive(cls.letters, conjState.rubai)
@@ -21552,7 +21623,7 @@ function renderConjOut(){
   if (!(kn && kn.mazi && kn.form === "I") && conjState.form === "I" && typeof BabModel !== "undefined" && cls.rs) { try { hint += BabModel.badge(cls.rs); } catch (e) {} }
   const labChain = conjState.form === "I" && !cls.x
     ? ilalSteps(cls, conjState.bab, r.mazi[0], r.mudari[0]) : null;
-  let h = `<p class="bab-line">${r.wazn}</p>${/other/.test(hint) ? hint : ""}${Sarf493.html(r, own && kn.masdar)}${/other/.test(hint) ? "" : hint}${Sarf493.head(1)}
+  let h = `<p class="bab-line">${r.wazn}</p>${Ad495.verb(conjState.root) === "note" ? Ad495.say("note", cls.rs.join(" ")) : ""}${/other/.test(hint) ? hint : ""}${Sarf493.html(r, own && kn.masdar)}${/other/.test(hint) ? "" : hint}${Sarf493.head(1)}
   <h4 class="conj-h" lang="ar">الْمَاضِي</h4>${conjTable(r.mazi, PERSON_ROWS, "")}
   <h4 class="conj-h" lang="ar">الْمُضَارِعُ</h4>${conjTable(r.mudari, PERSON_ROWS, "")}
   <h4 class="conj-h" lang="ar">الْأَمْرُ</h4>${conjTable(r.amr, AMR_ROWS, "")}
@@ -21658,6 +21729,7 @@ function labWaznNotes(L){
   return h;
 }
 function jadhrOne(w){
+  { const a = Ad495.card(w, "jadhr"); if (a) return a; }   // (v495-AD)
   const E = escapeAttr, u = ui(), tr = state.uiLang === "tr";
   const L = RootFinder.lab(w), r = L.r;
   if (!r) return labNone(w, "jadhrNone");
@@ -22026,6 +22098,7 @@ function renderIdafaOut(){
   const out = document.getElementById("idafaOut");
   if (!out) return;
   const E = escapeAttr;
+  { const a = Ad495.card(conjState.idafaA, "idafa"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   const r = IdafaEngine.build(conjState.idafaA, conjState.idafaB, conjState.idafaCase);
   if (!r) { out.innerHTML = `<p class="empty">${ui().idafaNone}</p>`; return; }
   if (!r.ok) {
@@ -22058,6 +22131,7 @@ function renderAlamaOut(){
     out.innerHTML = `<p class="empty">${ui().alamaNone}</p>`;
     return;
   }
+  { const a = Ad495.card(w, "alama"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   const opt = { definite: conjState.alamaDef, mudaf: conjState.alamaMudaf };
   if (conjState.alamaMamnu !== null) opt.mamnu = conjState.alamaMamnu;
   // A mamdud noun cannot be settled from its spelling, only from its root — so
@@ -22096,6 +22170,7 @@ function renderIlalOut(){
   const out = document.getElementById("ilalOut");
   if (!out) return;
   const E = escapeAttr;
+  { const a = Ad495.card(conjState.ilalRoot, "ilal"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   const raw = (conjState.ilalRoot || "").normalize("NFC").replace(/[^ء-ي]/g, "");
   if (raw.length !== 3) { out.innerHTML = `<p class="empty">${ui().jadhrBad}</p>`; return; }
   if (conjState.ilalBabRoot !== raw) { conjState.ilalBabRoot = raw; conjState.ilalBab = 0; }   // a learner's bāb pick belongs to the root it was made for
@@ -22175,6 +22250,7 @@ function ilalAslRead(text){
 }
 function renderIlalAsl(){
   const box = document.getElementById("ilalAslOut"); if (!box) return;
+  { const a = Ad495.card(conjState.ilalAsl, "ilal"); if (a) { box.innerHTML = a; return; } }   // (v495-AD)
   const E = escapeAttr, r = ilalAslRead(conjState.ilalAsl || "");
   box.innerHTML = r.map(x => `<div class="ilal-flow">
       <div class="if-end"><span class="if-lbl">${ui().ilalAsl}</span><b lang="ar">${E(x.w)}</b></div>
@@ -22338,13 +22414,14 @@ function renderIsmOut(){
     out.innerHTML = `<p class="empty">${ui().jadhrBad}</p>`;
     return;
   }
+  { const a = Ad495.card(w, "ism"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   let t = null, n = null; try { t = IsmEngine.tasgir2(w); } catch (e) { t = null; } try { n = IsmEngine.nisba2(w); } catch (e) { n = null; }
   let h = "";
   const refused = (lbl, r) => `<p class="sarf-note" lang="ar" dir="rtl">${lbl} ✗ ${r.refuse.ar}</p><p class="sarf-note">${escapeAttr(state.uiLang === "tr" ? r.refuse.tr : r.refuse.en)}</p>`;
   if (t && t.refuse) h += refused(ui().tasgirLbl, t);
   else if (t) h += `<div class="adad-phrase" lang="ar" dir="rtl">${ui().tasgirLbl} ${t.out}${t.alt ? ` <small>— ${ui().labOr} ${[t.alt, ...(t.also || [])].join(" · ")}${t.who ? ` (${t.who.join(" / ")})` : ""}</small>` : ""}</div>
     <p class="bab-line" lang="ar">${t.rule}</p>${t.en ? `<p class="sarf-note">${escapeAttr(state.uiLang === "tr" ? t.tr : t.en)}</p>` : ""}`;
-  else h += `<p class="empty">${ui().tasgirNone}</p>`;
+  else h += Ad495.small(w) ? Ad495.say(Ad495.row(w) && Ad495.row(w).k !== "اله" ? "soft" : "ilah") : `<p class="empty">${ui().tasgirNone}</p>`;
   if (n && n.refuse) h += refused(ui().nisbaLbl, n);
   else if (n) h += `<div class="adad-phrase" lang="ar" dir="rtl">${ui().nisbaLbl} ${n.out}${n.alt ? ` <small>— ${ui().labOr} ${[n.alt, ...(n.also || [])].join(" · ")}${n.who ? ` (${n.who.join(" / ")})` : ""}</small>` : ""}</div>
     <p class="bab-line" lang="ar">${n.rule}</p>${n.en ? `<p class="sarf-note">${escapeAttr(state.uiLang === "tr" ? n.tr : n.en)}</p>` : ""}
@@ -22353,7 +22430,7 @@ function renderIsmOut(){
   { const x = [t, n].filter(z => z && z.cite); if (x.some(z => z.src === "alfiyya")) h += `<p class="sarf-note">${ui().saghirSrc}</p>`; }   // (v373-RULE)
   try { const pk = IsmKindsEngine.profile(w); const lg = state.uiLang === "tr" ? "tr" : "en";
     h += `<div class="kinds15"><h4>${ui().kinds15Title}</h4><ol class="kinds15-list">${Object.entries(IsmKindsEngine.L).map(([k, L]) => { const hit = pk.kinds.find(x => x.k === k); return `<li class="${hit ? "on" : "off"}"><span class="k-ar" lang="ar" dir="rtl">${L.ar}</span><span class="k-name">${L[lg]}${hit && hit.sub ? " — " + escapeAttr(hit.sub[lg]) : ""}</span>${hit ? `<span class="k-def">${escapeAttr(L.def[lg])}</span>` : ""}</li>`; }).join("")}</ol></div>`; } catch (e) {}   /* (wave 36d) */
-  h += `<div class="qw-seeds"><div class="sub">${ui().mughniSeeds}</div><ul>${IsmEngine.MUGHNI_SEEDS.tasgir.filter((x, k) => k % 2 === 0).concat(IsmEngine.MUGHNI_SEEDS.nisba.filter((x, k) => k % 2 === 1)).map(([w0]) => `<li><button class="qw-seed" data-seed="${escapeAttr(w0)}" lang="ar" dir="rtl">${escapeAttr(w0)}</button></li>`).join("")}</ul></div>`;
+  h += `<div class="qw-seeds"><div class="sub">${ui().mughniSeeds}</div><ul>${IsmEngine.MUGHNI_SEEDS.tasgir.filter((x, k) => k % 2 === 0).concat(IsmEngine.MUGHNI_SEEDS.nisba.filter((x, k) => k % 2 === 1)).filter(([w0]) => !Ad495.row(w0)).map(([w0]) => `<li><button class="qw-seed" data-seed="${escapeAttr(w0)}" lang="ar" dir="rtl">${escapeAttr(w0)}</button></li>`).join("")}</ul></div>`;
   // ---- the dual and the sound plurals: exact rules, and the construct forms beside them
   try {
     const d = IsmEngine.dual(w), j = IsmEngine.jamSalim(w);
@@ -22429,6 +22506,7 @@ function renderIsmOut(){
   out.querySelectorAll("[data-seed]").forEach(b => b.addEventListener("click", () => { conjState.ism = b.dataset.seed; const inp = document.getElementById("ismIn"); if (inp) inp.value = b.dataset.seed; renderIsmOut(); }));   /* (wave 36c) */
 }
 function mizanOne(w){
+  { const a = Ad495.card(w, "mizan"); if (a) return a; }   // (v495-AD)
   const E = escapeAttr, u = ui(), tr = state.uiLang === "tr";
   const L = RootFinder.lab(w), r = L.r;
   if (!r) return labNone(w, "mizanNone");
@@ -23390,7 +23468,7 @@ class FahmEngine {
     return { v, items, type: this.sentenceType(items), meaning: { en: this.meaning(items, "en"), tr: this.meaning(items, "tr") }, structure: this.structure(items, lang), features: this.features(items, lang), near, nearFeatures: this.nearFeatures(near, lang, 6), known, byRoot, decided, n: items.length, clauses: this.clauses(items).length };
   }
 }
-const FAHM_SEEDS = ["ذهب الطالب الى المدرسة ورأى معلمه فيها", "ان الله غفور رحيم", "كان الرجل تاجرا في البصرة", "لم يأكل الولد طعامه", "يا أبي لماذا تسجد لهذه الأصنام", "جاء المعلم وفي يده كتاب كبير"];
+const FAHM_SEEDS = ["ذهب الطالب الى المدرسة ورأى معلمه فيها", "كان الرجل تاجرا في البصرة", "لم يأكل الولد طعامه", "جاء المعلم وفي يده كتاب كبير", "رأيت رجلا كريما في المسجد الكبير", "قرأت الطالبة الدرس في البيت"];
 function renderFahmOut(){
   const out = document.getElementById("fahmOut"); if (!out) return; const old494 = out.querySelector(".cm494");
   const txt = (conjState.fahm || "").trim(); const lang = state.uiLang === "tr" ? "tr" : "en", u = ui(), E = escapeAttr;
@@ -23407,8 +23485,7 @@ function renderFahmOut(){
       const sharedSet = new Set(a.near.flatMap(n => n.shared));
       const near = a.near.length ? a.near.map(n => `<li><button class="fahm-jump qw-note" data-jump="${E(n.st.id)}|${E(n.sn.id)}|${n.ch.n}" title="${E(u.fahmJump)}">↗</button><span class="ar">${(n.sn.tokens || []).map(t => sharedSet.has(t.s.full) ? `<mark>${E(t.s.full)}</mark>` : E(t.s.full)).join(" ")}</span><small>${E(T(n.st.title))}${n.sn.translation ? " — " + E(T(n.sn.translation)) : ""}</small></li>`).join("") : `<li><small>${u.fahmNearNone}</small></li>`;
       out.innerHTML = dabtLineHtml(a.v, { compare: false, pick }) + Zabt492.says(txt) +
-        `<div class="fahm-meaning"><div class="qw-head">${u.fahmMeaning} · ${a.type === "verbal" ? u.fahmVerbal : u.fahmNominal}${a.clauses > 1 ? " · " + u.fahmClauses.replace("{n}", a.clauses) : ""}</div><p class="fahm-${lang}" dir="ltr">${E(a.meaning[lang])}</p>${lang === "en" ? `<p class="fahm-tr" dir="ltr"><small>TR</small> ${E(a.meaning.tr)}</p>` : `<p class="fahm-en" dir="ltr"><small>EN</small> ${E(a.meaning.en)}</p>`}<small>${u.fahmApprox}</small></div>
-         <p class="fahm-sure">${u.fahmSure.replace("{k}", a.known).replace("{n}", a.n).replace("{d}", a.decided).replace("{u}", a.byRoot)}</p>
+        `<p class="fahm-sure">${u.fahmSure.replace("{k}", a.known).replace("{n}", a.n).replace("{d}", a.decided).replace("{u}", a.byRoot)}</p>
          <div class="fahm-struct">${a.structure.map(s0 => `<b lang="ar">${E(s0.w)}</b> ${E(s0.lbl)}`).join(" · ")}</div>
          <div class="qw-head">${u.fahmWords}</div>
          <table class="fahm-words"><thead><tr><th>${u.fahmColWord}</th><th>${u.fahmColGloss}</th><th>${u.fahmColSeat}</th><th>${u.fahmColSarf}</th></tr></thead><tbody>${rows}</tbody></table>
@@ -23552,6 +23629,7 @@ function renderTawkidOut(){
   const out = document.getElementById("tawkidOut"); if (!out) return;
   const txt = (conjState.tawkid || "").trim(); const u = ui(); const lang = state.uiLang === "tr" ? "tr" : "en"; const E = escapeAttr;
   if (!txt) { out.innerHTML = ""; return; }
+  { const a = Ad495.card(txt, "tawkid"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   const w = txt.normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim().split(/\s+/).pop();
   let rd = null; try { rd = TawkidNunEngine.read(w); } catch (e) { rd = null; }
   let hit = rd && rd.ok ? { lemma: rd.lemma, root: rd.root } : null;
@@ -23594,6 +23672,7 @@ function renderSarfLedgerOut(){
   const lang = state.uiLang === "tr" ? "tr" : "en";
   const E = escapeAttr;
   if (!txt) { out.innerHTML = ""; return; }
+  { const a = Ad495.card(txt, "sledger"); if (a) { out.innerHTML = a; return; } }   // (v495-AD)
   let r = null; try { r = SarfLedger.read(txt); } catch (e) {}
   const fixHtml = () => {
     let f = null; try { f = SarfMusahhih.check(txt); } catch (e) { f = null; }
@@ -52628,6 +52707,7 @@ class GrammarKernel {
   }
   // ---- one word: every engine that can say something about a single form
   static askWord(w){
+    { const a = Ad495.kernel(w); if (a) return a; }   // (v495-AD)
     const F = [], miss = [];
     const add = (k, how, title, rows) => F.push({ k, how, title, rows });
     const bare = stripAr(w).replace(/[^ء-ي]/g, "");
@@ -53496,7 +53576,7 @@ function signOpt334(word){
   return { w: w0, opt };
 }
 function signWordHtml(word, lang){
-  const E = escapeAttr, u = ui(); const w = String(word || "").trim(); if (!w) return "";
+  const E = escapeAttr, u = ui(); const w = String(word || "").trim(); if (!w) return ""; { const a = Ad495.card(w, "sign"); if (a) return a; }   // (v495-AD)
   let so = null; try { so = signOpt334(w); } catch (e) { so = null; }
   const t = so ? SignEngine.table(so.w, so.opt) : SignEngine.table(w); if (!t) return `<p class="ref-intro">${E(u.signNoWord)}</p>`;
   const C = t.info;
@@ -54286,7 +54366,7 @@ function tasgirItems(need){
     if (some && (pool.length >= need * 4 || (pool.length >= need * 2 && performance.now() - t491 > 40))) break;
     if (!e || !/^noun/.test(e.pos || "") || /propn|pron|adj/.test(e.pos || "")) continue;
     const lemma = nfc(String(e.lemma || "").split(/[()\s]/)[0]); const b = bareOf(lemma).replace(/^ال/, "");
-    if (b.length < 3 || b.length > 6 || seen.has(b) || tried.has(lemma) || /[ًٌٍ]/.test(lemma)) continue; tried.add(lemma);   /* (v491-FST) a noun is done when it gave a question: «الدُّنْيَا», which the rule cannot read, used to shut out «دُنْيَا» */
+    if (b.length < 3 || b.length > 6 || seen.has(b) || tried.has(lemma) || /[ًٌٍ]/.test(lemma) || Ad495.row(lemma)) continue;   /* (v495-AD) no question is made of a blessed name */ tried.add(lemma);   /* (v491-FST) a noun is done when it gave a question: «الدُّنْيَا», which the rule cannot read, used to shut out «دُنْيَا» */
     let t = null, n = null; try { t = IsmEngine.tasgir(lemma); n = IsmEngine.nisba(lemma); } catch (err) { continue; }
     if (t && t.out || n && n.out && !n.semai) seen.add(b);
     if (t && t.out) pool.push({ lemma, gloss: e.gloss, kind: "tasgir", right: nfc(t.out), rule: t.rule, src: t.src, other: n ? nfc(n.out) : null });
@@ -54297,7 +54377,7 @@ function tasgirItems(need){
     else { if (it.other) ds.add(it.other); ds.add(r.replace(/ّ$/, "")); ds.add(/وِيّ$/.test(r) ? r.replace(/َ?وِيّ$/, "ِيّ") : r.replace(/ِيّ$/, "َوِيّ")); ds.add(r.replace(/ِيّ$/, "ِيَّة")); }
     ds.delete(r); const d3 = [...ds].filter(x => x && stripAr(x) !== stripAr(r) || x !== r).slice(0, 3);
     if (d3.length < 3) { const nb = pool.find(x => x !== it && x.kind === it.kind && !d3.includes(x.right) && x.right !== r); if (nb) d3.push(nb.right); }
-    if (d3.length >= 3) out.push({ ...it, ds: d3 }); }
+    if (d3.length >= 3 && ![r, ...d3].some(x => Ad495.is(x))) out.push({ ...it, ds: d3 }); }   // (v495-AD) nor does one stand among the choices
   if (out.length < 4 && CUR && !GAME_SCOPE_FALLBACK) { GAME_SCOPE_FALLBACK = true; try { return tasgirItems(need); } finally { GAME_SCOPE_FALLBACK = false; } }
   if (some) return out;
   __tasgirItemsCache = { scope, items: out }; return out;
