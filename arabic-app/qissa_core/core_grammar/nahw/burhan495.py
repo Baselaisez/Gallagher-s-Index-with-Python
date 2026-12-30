@@ -37,7 +37,7 @@ def marked(w: str) -> bool:
 
 
 def tan(r: Word) -> bool:
-    return t("[\u064B-\u064D]\u0651?[اى]?$|[اى]\u064B$", r.w)
+    return t("[\u064B-\u064D]\u0651?[اى]?$|[اى]\u064B$|[\u064C\u064D]و$", r.w)
 
 
 def clean(r: Optional[Word], needs: str = "") -> bool:
@@ -247,7 +247,7 @@ class Atf(BurhanQaida):
 
     def at(self, s, i, r):
         p = s[i - 1]
-        ok = (p and not p.stop and r.joined and r.b.startswith("و") and p.noun and not p.pron and marked(p.w) and p.v and p.v == r.v and p.al == r.al and p.propn == r.propn
+        ok = (p and not p.stop and (r.joined and r.b.startswith("و") or r.al and r.b.startswith("وال")) and p.noun and not p.pron and marked(p.w) and p.v and p.v == r.v and p.al == r.al and p.propn == r.propn
               and (i == len(s) - 1 or r.stop) and any(x.verb for x in s.w[:i]))
         return ("atf", i - 1) if ok else None
 
@@ -315,7 +315,7 @@ def cases(r: Word) -> Optional[List[str]]:
         if r.enc == "ي" or not r.v or t("[اوي]ه|[اويى](?:ك|نا|هم|ها)", r.b[-4:]):
             return None
         return ["nasb", "jarr"] if r.v == "jarr" and t("ات(?:ه|ها|هم|هما|ك|كم|نا)$", r.b) else [r.v]
-    if t("[\u064C\u064F]\u0651?$", w):
+    if t("[\u064C\u064F]\u0651?$|\u064Cو$", w):
         return ["raf"]
     if "\u064B" in w[-3:]:
         return ["nasb"]

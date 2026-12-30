@@ -112,7 +112,7 @@ def wajh(b: str) -> str:
 
 def soal(s: Sentence, i: int) -> Reading:
     r = s[i]
-    if not r or not t(SOAL, r.b) or not r.noun or r.stop or tan(r) or i > 0 and not s[i - 1].stop and (Z.letter(s[i - 1]) or s[i - 1].b == "بلا"):
+    if not r or not t(SOAL, r.b) or not r.noun or r.stop or t("شرط|معطوف", r.L) or tan(r) or i > 0 and not s[i - 1].stop and (Z.letter(s[i - 1]) or s[i - 1].b == "بلا"):
         return None
     n, j, kf = s[i + 1], fil(s, i), r.b.endswith("كيف")
     if j >= 0:
@@ -218,6 +218,32 @@ class MaKhabar(Qaida):
         return self.say("maKhabar", h) if p.noun and not p.fused and (pron or (p.al or p.propn or h < i - 1) and p.v == "raf" and "مبتدا" in Z.office(p)) else None
 
 
+JAM = "^(?:ناس|قوم|رهط|نفر|فريق|جماعه|طائفه|فئه|اهل|جيش|عرب|معشر)$"
+
+
+def mufrad(r: Word) -> bool:
+    """One thing or one person: «الَّذِينَ» does not describe it."""
+    b = re.sub("^[وف]?(?:[بك]?ال|لل)", "", r.b)
+    return t("(?:^|[وفبكت])(?:ا?لله)$", r.b) or r.propn or not r.enc and bool(r.lem) and b == r.lem and not t(JAM, b) and not t("^ا..(?:ا.|ياء)$", b)
+
+
+def host(s: Sentence, i: int) -> int:
+    """The place of the noun «الَّذِي» describes; -1 where «الَّذِينَ» has no plural before it and is an office of its own."""
+    r, p, q = s[i], s[i - 1], s[i - 2]
+    at = bool(q) and not q.stop and q.noun
+    if p.b == "السلام" and q and not q.stop and not q.noun and q.b.startswith("علي"):
+        return i - 3 if s[i - 3] and s[i - 3].noun and not s[i - 3].stop else -1
+    m, gen = mufrad(p) and not t("^[وف]?[بل]?(?:كل|جميع|بعض|سائر|اكثر)$", q.b if q else ""), at and "مضاف اليه" in p.L
+    if r.b == "الذين" and m:
+        return i - 2 if gen and (t(JAM, q.lem) or not mufrad(q) and not q.b.endswith("ه")) else -1
+    if r.b == "التي" and m and gen and not p.b.endswith("ه") and q.b.endswith("ه"):
+        return i - 2
+    j = i - 1
+    while j > 0 and s[j].al and "نعت" in s[j].L and s[j - 1].noun and not s[j - 1].stop and (s[j - 1].al or s[j - 1].enc) and s[j - 1].v == s[j].v:
+        j -= 1
+    return j
+
+
 class NisbiNaat(Qaida):
     id, cite, src = "nisbi-naat", "والذي وضع وصلة إلى وصف المعارف بالجمل", "mufassal:1019"
     word, ex = NISBI, "جَاءَ الرَّجُلُ الَّذِي نَصَرَ زَيْدًا"
@@ -228,6 +254,13 @@ class NisbiNaat(Qaida):
             return None
         if p.v == "raf" and "فاعل" in p.L and i > 1 and (Z.qala(q) or p.propn and q.tr) or not (p.al or p.enc or p.propn or Z.name(p) or "مضاف اليه" in p.L) or tan(p) and not p.propn:
             return None
+        j = host(s, i)
+        if j < 0:
+            return None
+        if j < i - 1:
+            h = s[j]
+            shown = h.v and (h.al or h.enc or "مضاف اليه" not in h.L) and not h.propn
+            return self.say("naatNisbi" + ({"raf": "R", "nasb": "N", "jarr": "J"}["jarr" if h.jarr or h.fused else h.v] if shown else ""), j)
         fem = p.b.endswith("ه") and not p.enc and not Z.name(p) and not p.propn
         if r.b == "الذي" and fem and not (q and "مضاف اليه" in p.L) or r.b == "التي" and p.act and not fem and not p.enc and not p.b.endswith("ات"):
             return None
@@ -244,7 +277,7 @@ class KanaIsm(Qaida):
         if (not v or v.stop or not naqis(v) or not t(KANA, v.lem) or v.enc or t("ضمير متصل|(?:الواو|الالف|النون|التاء) ضمير|و«?نا»? ضمير", v.L) or not r.noun or r.fused or r.jarr
                 or not (r.v == "raf" or not r.v and not t(SOAL, r.b)) or not t("فاعل|يحتمل", r.L) or r.joined):
             return None
-        whole = i > 1 and t("^[وف]?(?:اذا|لما)$", s[i - 2].b) and not any("خبر كان" in x.L for x in s.w[i + 1:])      # «فَإِذَا كَانَتْ نَوْبَةُ النَّاقَةِ»: it may be whole
+        whole = i > 1 and t("^[وف]?(?:اذا|لما|ما)$", s[i - 2].b) and not any("خبر كان" in x.L for x in s.w[i + 1:])      # «فَإِذَا كَانَتْ نَوْبَةُ النَّاقَةِ»: it may be whole
         return None if whole else self.say("ismKanaQ", i - 1)
 
 
@@ -266,7 +299,7 @@ class HalLazim(Qaida):
 
     def at(self, s, i):
         r = s[i]
-        if (i == 0 or not r.noun or r.al or r.enc or r.fused or r.jarr or r.v != "nasb" and not t("[َي]ي?نَ$", r.w) or not (tan(r) or t("ِينَ$", r.w)) or not (r.act or r.fayl)
+        if (i == 0 or not r.noun or r.al or r.enc or r.fused or r.jarr or r.v != "nasb" and not t("[َي]ي?نَ$", r.w) or not (tan(r) or t("ِينَ$", r.w)) or not (r.act or r.fayl or t("^مُ[^\u0650]*\u0650\u0651?[^\u0650]\u064Bا$", r.w))
                 or t("^(?:كثير|قليل|طويل|شديد|بعيد|قريب|سريع)ا$", r.b) or r.joined or "مفعول به" not in r.L):
             return None
         j = i - 1
@@ -276,7 +309,7 @@ class HalLazim(Qaida):
                 return None
             if x.verb:
                 break
-            if not (x.pron or Z.letter(x) or x.b == "الا" or Z.in_jarr(x) or x.noun and x.v == "raf" and "فاعل" in x.L):
+            if not (x.pron or Z.letter(x) or x.b == "الا" or Z.in_jarr(x) or x.noun and t("فاعل|مضاف اليه|بدل|عطف بيان", x.L)):
                 return None
             j -= 1
         v = s[j]
@@ -339,7 +372,7 @@ class NaatNakira(Qaida):
     def at(self, s, i):
         r, p, n = s[i], s[i - 1], s[i + 1]
         if (not p or p.stop or not r.noun or not p.noun or r.fused or r.enc or p.enc or p.propn or r.al or p.al or r.joined or not ism(p) or _zaman(p.b) or Z.sample(s, i) or n and n.b == "كان"
-                or not sifa(r) or not tan(r) or not tan(p) or r.v != p.v or r.v not in ("raf", "nasb") or t("بدل|توكيد", r.L) or "نعت" in r.L and "خبر" not in p.L):
+                or not sifa(r) or not tan(r) or not tan(p) or r.v != p.v or r.v not in ("raf", "nasb") or t("بدل|توكيد|خبر ثان", r.L) or "نعت" in r.L and "خبر" not in p.L):
             return None
         return self.say("naatRaf" if r.v == "raf" else "naat", i - 1)
 
@@ -412,6 +445,17 @@ class QawlMubtada(Qaida):
         return self.say("khabar", i - 1) if p and not p.stop and self.head(s, i - 1) else None
 
 
+class WawLahu(Qaida):
+    id, cite, src = "waw-lahu", "ويجوز تقديم الخبر على المبتدأ", "mufassal:186"
+    ex = "جَارِي عَالِمٌ وَلَهُ أُخْتٌ"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        ok = (p and not p.stop and r.noun and not r.al and not r.fused and not r.jarr and r.v == "raf" and tan(r) and not r.joined and "خبر" in r.L and "مبتدا" not in r.L
+              and t("^[وف](?:ل|عند|في|علي|من|مع|ب)(?:ه|ها|هم|هما|ك|كم|نا|ي)$", p.b) and not any(Z.nasikh(x) for x in s.w[:i]))
+        return self.say("mubLateJ", i - 1) if ok else None
+
+
 class WawMubtada(Qaida):
     id, cite, src = "waw-mubtada", "المبتدأ هو الاسم المرفوع العاري عن العوامل اللفظية", "ajurrumiyya:76"
     ex = "الدِّينَارُ يَرْجِعُ وَالْوَقْتُ لَا يَرْجِعُ"
@@ -453,4 +497,4 @@ class Risala(Qaida):
 
 
 OWN = (SoalJarr, SoalZarf, KamMubtada, MaManMubtada, MaKhabar, NisbiNaat, KanaIsm, InnaMabni, HalLazim, NaatMuthanna, NaatMamnu, NaatJarr, NaatNakira, MafulYa, ZarfQatt, QailFail, FailYa, QawlMubtada,
-       WawMubtada, Risala)
+       WawLahu, WawMubtada, Risala)
