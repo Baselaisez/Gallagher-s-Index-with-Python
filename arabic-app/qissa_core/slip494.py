@@ -149,6 +149,15 @@ def who(f):
     return [i]
 
 
+# (v495-AD) «ـون» that belongs to the word: زَيْتُون، قَانُون، مَجْنُون are single nouns and take the three vowels; الْوَلَدَانِ is a dual though the glossary has وِلْدَان
+ONE = re.compile("^(?:زيتون|قانون|ليمون|صابون|مجنون|مسجون|طاعون|كمون|مضمون|مخزون|مدفون|ملعون|عربون|كانون|مليون|بليون|تلفزيون|تلفون|ماعون|هارون|قارون|فرعون|زبون|حلزون|عرجون|ميمون|مامون|خلدون|حمدون|سعدون|جيحون|سيحون|مديون|معجون|غليون|شمعون|افلاطون|بطليون)$")
+NUN = re.compile("^(?:(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع|سن|بن|اهل|ارض|عالم|علي|مئ|مائ|ذو|اول)ون)$")
+def one(f): return f.c.endswith("ون") and not NUN.search(f.c) and (ONE.search(f.c) is not None or f.l == f.c and not data().known(f.c[:-2]) or has("م\u064E.\u0652.\u064Fون", f.w) or has("ون[\u064B-\u064D\u064F\u0650]ا?\\Z", f.w))
+def dual(f): return f.c.endswith("ان") and len(f.c) >= 5 and f.l != f.c and data().known(f.c[:-2]) and not data().known(f.c) and has("\u064Eان\u0650?\\Z", f.w) and not has("[ء-ي][\u064F\u0650](?:[ء-ي]\u0652|[ء-ي]?\u0651|[وي])[ء-ي]?\u064E?ان\u0650?\\Z", f.w)
+# «تِسْعَةَ عَشَرَ»: a compound number is built on the fatḥa and may be the doer
+def teen(F, k): return k + 1 < len(F) and F[k].k == "n" and F[k + 1].c.startswith("عشر") and len(F[k + 1].c) < 5 and not F[k + 1].al and (re.sub("ة$", "", F[k].c) in NUM or has("^(?:احد|احدى|اثن[اي]|اثنت[اي])$", F[k].c))
+
+
 def state(f):
     if f.k != "n" or f.pk: return ""
     w, c = f.w, f.c
@@ -156,10 +165,10 @@ def state(f):
     if f.c5: return f.c5
     if f.e:
         m = ENC.search(w); return "" if not m or m[1] == "\u0652" or c.endswith("ا") else "r" if m[1] == "\u064F" else "a" if m[1] == "\u064E" else "aj" if c.endswith("ات") else "j"
-    if has("ون\u064E?\\Z", w) and len(c) >= 5: return "r"
+    if has("ون\u064E?\\Z", w) and len(c) >= 5 and not one(f): return "r"
     if has("\u0650\u0651?ين\u064E?\\Z", w) and len(c) >= 4: return "aj"
     if has("ي\u0652ن\u0650?\\Z", w) and len(c) >= 4 and f.l != c: return "aj"
-    if w.endswith("ان\u0650") and len(c) >= 5: return "rj" if f.pl else ("rj" if has("^ا..ان$", c) else "j") if f.l == c else "r" if f.l else "rj"
+    if w.endswith("ان\u0650") and len(c) >= 5: return "r" if dual(f) else "rj" if f.pl else ("rj" if has("^ا..ان$", c) else "j") if f.l == c else "r" if f.l else "rj"
     m = re.search("([\u064B-\u0650])\u0651?[اى]?\\Z", w)
     if not m: return ""
     v = m[1]
@@ -200,7 +209,7 @@ def sex(f):
     if c in D.nameM and not f.al and not f.e: return Sex("m", "s", 1)
     if c in D.manTa: return Sex("m", "s", 1)
     if c in D.both or l in D.both and not f.pl: return Sex()
-    if c.endswith("ون") and len(c) >= 5 and l != c: return Sex("m", "p", 1)
+    if c.endswith("ون") and len(c) >= 5 and l != c and not one(f): return Sex("m", "p", 1)
     if c.endswith("ين") and len(c) >= 5 and l != c: return Sex("m", "p", 1) if "\u0650ين" in f.w else Sex()
     if c.endswith("ان") and len(c) >= 5 and l and l != c: return Sex()
     if c.endswith("ات") and len(c) >= 5:
@@ -284,11 +293,17 @@ def own495(F, i):
     w = who(F[v])
     return not w or any(x < 6 for x in w) and not any(q.k == "n" and "r" in state(q) for q in F[v + 1:i - 1])
 
+
+# «كَانَ الطُّلَّابُ مُجْتَهِدُونَ»: the khabar of kāna in the wāw or the alif of rafʿ
+def many495(f): return not f.al and not f.e and (has("\u064Fونَ\\Z", f.w) and len(f.c) >= 5 and not one(f) or f.w.endswith("\u064Eان\u0650") and len(f.c) >= 5 and state(f) == "r")
+def adj495(f): b = f.c[:-2]; D = data(); return b in D.adj or b in D.trade or f.l == b and (f.po == "adj" or has("^(?:م..?.|.ا..)$", b)) or has("^(?:م..?.|.ا..)$", b) and has("^(?:م\u064F|[ء-ي]\u064Eا[ء-ي]\u0650)", f.w)
+
+
 def ending(F, i):
     f = F[i]; st = state(f)
     if not st: return None
     p, nx, g, a, tn = at(F, i - 1), at(F, i + 1), at(F, i - 2), asks(F, i), tan(f)
-    if a and "j" not in st and not f.e and not (tn and st == "a" and has("^(?:غالب|مثل|ايض|دائم|ابد|جد|كثير|قليل)$", f.c)) and (f.al or tn) and not (a == "letter" and (f.po == "propn" and not f.al and not (tn and st == "r" and f.l == f.c) or has("^[وف]?ك.*ون$", key(f.w)))): return "jarr", a
+    if a and "j" not in st and not f.e and not (tn and st == "a" and has("^(?:غالب|مثل|ايض|دائم|ابد|جد|كثير|قليل)$", f.c)) and (f.al or tn) and not (a == "letter" and (f.po == "propn" and not f.al and not (tn and st == "r" and f.l == f.c) or has("^[وف]?ك.*(?:ون|ان)$", key(f.w)))): return "jarr", a
     if NEAR.search(f.c) and "إ" not in f.w and not f.al and not tn and st == "r" and nx and not nx.bd and nx.k == "n" and not nx.j and (nx.al or nx.e) and "j" in state(nx): return "nasb", "zarf"
     if not p or f.bd: return None
     D = data()
@@ -301,7 +316,9 @@ def ending(F, i):
     if p.k == "v" and p.s and not p.e and not p.kn and not f.j and not f.jp and not D.known(p.c) and not has("^(?:سيما|اولو|اولي|ساقا)$", p.c) and not (g and g.k == "p" and (INNA.search(g.c) or g.pk == "jarr")) and st == "j" and not f.e and (f.al or tn and not weak(f)) and not adj(f) and not PRAISE.search(p.l) and not (p.t.startswith("mudari") and p.c[0] == "ا") and not (g and g.k == "v" and not p.j) and not (has("^[بلك]", f.c) and f.l != f.c) and (D.known(f.c) or f.al and f.l == f.c or all(x > 5 for x in wh)) and wh: return ("nasb" if all(x > 5 for x in wh) else ""), "object"
     q = g
     if q and q.k == "v" and q.s and q.tr and not q.e and not q.kn and not q.t.startswith("majhul") and not SAY.search(q.l) and any(x in (0, 3) for x in who(q)) and p.k == "n" and not p.bd and sex(p).h and sex(p).n == "s" and state(p) == "r" and (p.al or name(p)) and not f.j and st == "r" and (f.al or tn) and not adj(f) and not sex(f).h and (f.c in D.masc or f.c in D.place or f.c in D.thingF) and f.c not in D.time and not nx: return "nasb", "object"
-    if g and g.k == "v" and g.kn and not g.e and all(x in (0, 3) for x in who(g)) and p.k == "n" and state(p) == "r" and (p.al or name(p)) and not p.bd and st == "r" and tn and adj(f) and not any(q.k == "n" and state(q) == "a" for q in F[i + 1:]): return "nasb", "kana"
+    many = many495(f)
+    if p.k == "v" and p.kn and not p.e and not f.j and st == "r" and many and adj495(f) and wh and all(x in (2, 5, 1, 4, 12, 13) for x in wh): return "nasb", "kana"
+    if g and g.k == "v" and g.kn and not g.e and all(x in (0, 3) for x in who(g)) and p.k == "n" and state(p) == "r" and (p.al or name(p) or p.e) and not p.bd and not f.j and st == "r" and (tn and adj(f) or many and adj495(f)) and not any(q.k == "n" and state(q) == "a" for q in F[i + 1:]): return "nasb", "kana"
     if g and g.k == "p" and INNA.search(g.c) and not g.e and "\u0651" in g.w and p.k == "n" and not p.pk and state(p) == "a" and p.al and st == "a" and tn and adj(f) and not any(q.k != "p" and not (q.k == "n" and state(q) == "j") for q in F[i + 1:]): return "raf", "innaKhabar"
     if p.k == "n" and not p.pk and not p.e and not f.j and not has("^[وف]?\u064E?ل\u064E", f.w) and adj(f) and not adj(p) and not (g and g.k == "n" and mudaf(g)) and not (state(p) == "j" and st != "a") and not (state(p) == "j" and not f.al):
         sp = state(p)
@@ -336,7 +353,7 @@ def defend(F, i):
         if tn and not v and not front and i and all(N(q) and S(q) or q.pk == "jarr" or q.jp for q in F[:i]) and any(q.pk == "jarr" for q in F[:i]) and not adj(f) and not any(k != i and N(q) and S(q) == "r" and not adj(q) for k, q in enumerate(F)): return False
         if p and p.e and adj(f) and f.al and not v and i == 1: return False
         if v and third and vi == i - 1 and not f.j and not f.bd:
-            cut = next((k for k in range(i + 1, len(F)) if F[k].bd or F[k].k == "v"), len(F)); rest = F[i + 1:cut]; z = sex(f); o = next((q for q in rest if N(q)), None); late = any(N(q) and S(q) == "r" and not q.j and not adj(q) for q in rest)
+            cut = next((k for k in range(i + 1, len(F)) if F[k].bd or F[k].k == "v"), len(F)); rest = F[i + 1:cut]; z = sex(f); o = next((q for q in rest if N(q)), None); late = any(N(q) and S(q) == "r" and not q.j and not adj(q) for q in rest) or any(teen(rest, k) for k in range(len(rest)))
             if has("ليس|كان", key(v.w)): return not (f.al and any(N(q) and S(q) == "a" and tn != tan(q) for q in rest))
             if late: return True
             if passive and not v.dt and (f.al or name(f)): return False
@@ -507,7 +524,7 @@ def find(F, ask=False):
                     else: put("naatAl", i, i - 1, {"to": 1})
             if adj(f) and tn and nb and N(n) and not n.j and not n.jp and tan(n) and not n.al and S(n) == st and (n.c in D.masc or n.c in D.thingF) and not adj(n) and not (p and N(p) and not f.bd and tan(p)) and not f.j and adj(f) == sex(n).g: put("adjFirst", i, i + 1)
             num = re.sub("ة$", "", f.c)
-            if has("^(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)$", f.c) and not f.e and nb and N(n) and not n.al and not n.e and not n.j and not n.jp and sex(n).n in ("p", "t"): put("countMany", i + 1, i)
+            if has("^(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)$", f.c) and not f.e and not f.al and not (p and N(p) and not f.bd and not f.j and sex(p).n in ("p", "t")) and nb and N(n) and not n.al and not n.e and not n.j and not n.jp and sex(n).n in ("p", "t"): put("countMany", i + 1, i)
             if num in NUM and not f.al and not f.e and not tn and nb and N(n) and not n.al and not n.e:
                 y = sex(n); teen = p and N(p) and (f.c.startswith("عشر") or re.sub("ة$", "", p.c) in NUM)
                 if not teen and not n.pl and S(n) not in ("r", "a") and (n.l != "" or D.known(n.c)) and y.n == "s" and (n.c in D.masc or n.c in D.thingF or y.h) and n.c not in D.both: put("countOne", i + 1, i)
@@ -542,10 +559,10 @@ def write(f, k):
     w = f.w; T = {"raf": "\u064F\u064C", "nasb": "\u064E\u064B", "jarr": "\u0650\u064D"}.get(k)
     if not T or f.k != "n": return ""
     if f.c5: return re.sub("([بخ])[\u064E\u064F\u0650]?[واي]\u0652?(\u0647[\u064F\u0650])?", lambda m: m[1] + {"raf": "\u064Fو", "nasb": "\u064Eا", "jarr": "\u0650ي"}[k] + (("ه\u0650" if k == "jarr" else "ه\u064F") if m[2] else ""), w, count=1)
-    if has("\u064Fونَ?\\Z", w) and len(f.c) >= 5: return w if k == "raf" else re.sub("\u064Fون(\u064E?)\\Z", "\u0650ين\\1", w)
+    if has("\u064Fونَ?\\Z", w) and len(f.c) >= 5 and not one(f): return w if k == "raf" else re.sub("\u064Fون(\u064E?)\\Z", "\u0650ين\\1", w)
     if has("\u0650\u0651?ينَ?\\Z", w) and len(f.c) >= 5 and f.l != f.c: return re.sub("\u0650(\u0651?)ين(\u064E?)\\Z", "\u064F\\1ون\\2", w) if k == "raf" else w
     if has("ي\u0652نِ?\\Z", w) and len(f.c) >= 4 and f.l != f.c: return re.sub("ي\u0652ن(\u0650?)\\Z", "ان\\1", w) if k == "raf" else w
-    if w.endswith("انِ") and len(f.c) >= 5 and not f.pl and f.l != f.c: return w if k == "raf" else re.sub("ان(\u0650?)\\Z", "ي\u0652ن\\1", w)
+    if w.endswith("انِ") and len(f.c) >= 5 and (not f.pl or dual(f)) and f.l != f.c: return w if k == "raf" else re.sub("ان(\u0650?)\\Z", "ي\u0652ن\\1", w)
     fem = f.c.endswith("ات") and len(f.c) >= 4 and k == "nasb"
     if f.e:
         m = ENC.search(w)
