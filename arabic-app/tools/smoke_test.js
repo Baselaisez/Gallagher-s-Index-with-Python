@@ -29695,6 +29695,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.ours < 300 || r.n.CASE < 50000 || r.n.NIDA < 300 || r.cloze < 5 || [120, 144, 149].some(n => r.asked[n] < 24) || r.hub[0] !== null || r.hub[1] !== true) throw new Error(JSON.stringify(r).slice(0, 400));
     console.log(`      ${r.ours} sentences kept out of ${Object.values(r.n).reduce((a, b) => a + b, 0)} items; the gap game after the whole Sīra and one tale: ${r.cloze} gaps, all from the tale; the chapters still ask ${Object.values(r.asked).join('/')} times in 24 rounds`);
   });
+  await check('v495-NDW words — a word of the new chapters spoils no common one: «كتب» stays the verb with its doer and its object (the head «تَبّ» alone made it «كَـ» + «تَبّ»: the object of «كتب الطالب درسا» was called a khabar)', async () => {
+    const r = await page.evaluate(() => ['كتب الطالب درسا', 'كتب الولد رسالة', 'كتب درسا'].map(s => { const R = SentenceAnalyzer.analyze(s), n = R.length - 1; return [s, n > 1 ? (Murib.line(R, 1) || {}).ar || '' : 'فَاعِل', (Murib.line(R, n) || {}).ar || '']; }));
+    const bad = r.filter(x => !/فَاعِل/.test(x[1]) || /خَبَر/.test(x[1]) || !/مَفْعُولٌ بِهِ/.test(x[2])); if (bad.length) throw new Error(bad.map(x => x.join(' | ')).join(' · '));
+  });
   await check('v495-NDW — four easy retellings after al-Nadwī\'s Sīra: they say so, no sentence of ours is longer than twelve words, every word of the Prophet ﷺ is the received one, vowel for vowel (a planted vowel is seen); beside the Sīra on the shelf; at 390 px «Şimdi aslını oku» opens the Sīra at ITS chapter, and nothing plays there', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), bad = [], P = 'hadith-sira-sahl-', B = 'al-sira-al-nabawiyya-nadwi';
     // [sentences, tokens, the chapter it retells, its picture, the sentences whose words are received]

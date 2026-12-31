@@ -90,7 +90,7 @@ S = [
 ]
 NEW = {"infarada": NV("انْفَرَدَ", "ف ر د", "VII", "to be alone in, to have a thing to oneself (with بِـ)", "tek kalmak; bir şeye yalnız kendisi sahip olmak («bi» ile)", level=5),
        "wahbi": NN("وَهْبِيّ", "و ه ب", "given (by Allah), not earned", "vehbî: Allah vergisi, çalışmakla kazanılmayan", level=5), "awdah": NN("أَوْضَح", "و ض ح", "clearer, clearest (a comparative)", "daha açık (ism-i tafdîl)", level=3),
-       "tabb": NN("تَبّ", "ت ب ب", "perdition; «تَبًّا لَكَ»: may you perish", "helâk; «تَبًّا لَكَ»: yazıklar olsun, helâk olasın", level=5), "ladud": NN("لَدُود", "ل د د", "sworn, stubborn (in enmity)", "azılı, amansız (düşman)", level=5),
+       "tabb": NN("تَبًّا", "ت ب ب", "perdition; «تَبًّا لَكَ»: may you perish", "helâk; «تَبًّا لَكَ»: yazıklar olsun, helâk olasın", level=5), "ladud": NN("لَدُود", "ل د د", "sworn, stubborn (in enmity)", "azılı, amansız (düşman)", level=5),
        "kamin": NN("كَامِن", "ك م ن", "hidden, lying low (active participle of كَمَنَ)", "gizlenmiş, saklı (kemene'nin ism-i fâili)", level=5), "kamina": NN("كَمِين", "ك م ن", "hidden in ambush", "pusuya yatmış, gizli", level=5),
        "mutarassid": NN("مُتَرَصِّد", "ر ص د", "lying in wait (active participle of تَرَصَّدَ)", "pusuda bekleyen, gözetleyen (terassade'nin ism-i fâili)", level=5), "udda": NN("عُدَّة", "ع د د", "gear, what is made ready (for a need)", "hazırlık, donanım", level=5),
        "kawn-universe": NN("كَوْن", "ك و ن", "the universe, all that exists", "kâinat, evren", level=3), "sifa-allah": NN("صِفَة", "و ص ف", "an attribute (of Allah)", "sıfat (Allah'ın sıfatı)", level=3),
