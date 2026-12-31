@@ -3518,3 +3518,27 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 **Next.** Merge mot495, ad495 and ilk495 into the release tree as each closes, then the ready tables, the refit, the records, the whole suite.
 
 **Waiting on people.** The owner's open questions as in the entries before; nothing in the work waits for them.
+## 2026-12-31 14:37 UTC — v495: the rule engine is merged and four older checks it broke are being mended; v496 has its joined tree and two new builds
+
+(The trigger fired at 14:22 and was read at 14:37.)
+
+**Landed since 12:25 (local branches, nothing of the code pushed)**
+- `tmp/rel495` (v495, 323 texts), head 465ae073: the names guard's difference and the first-letter work (11db36ed) merged; no star at the end of a recited text (v495-YLD); 17 case judgements; now the rule engine's five frames (mot495, 52484e1c).
+- mot495 closed: on 3,805 SEEN sentences 0 false «kesin» of its own (73 before the last turn), 1,256 true; the older gauge 26 false, 4,157 true. The frame of joined nouns in jarr is switched off whole. No reader has seen the page after its last turn.
+- `tmp/rel496` (v496, 343 texts), head 48b0c829: keyboard (klv495), new look (tas495), eight originals of Kalīla (kel495), twelve easy tales (yen495) merged; the games' ready tables made again.
+
+**Failed or found wrong**
+- mot495 had broken four older checks and said so: two attachments nobody had judged (now judged, both the engine's mistake), a comma inside «فِي مَحَلِّ رَفْعٍ خَبَرٌ مُقَدَّمٌ», «غَفُورٌ رَحِيمٌ» read as noun and quality instead of two khabars, «وَالزَّيْدَانِ الْأَفْضَلَانِ» read without a khabar. Mended in page and twin, not yet proved: the checks run now.
+- A breach the mot495 agent reported itself: its filter «^v371» also started the locked check «v371-R roles» once, on an intermediate page; it saw in the listing that the check FAILED, did not read its result line and used nothing; the filter was corrected. The check runs again in the whole suite.
+- On the joined v496 tree the first typed letter in the Atölye holds the page 12 to 20 s at 4x CPU (v495's tree: 158 to 370 ms, measured the same quarter of an hour). Cause not proved; the suspicion is the i'rab model, which is not yet fitted on the 343 texts.
+- «v377-ART served» is red only in the weeks in which qisas-al-nabiyyin-2 is the free story: its first sentence then stands 33 px lower (478 px, limit 460). Measured with the clock set to 27 Dec, 31 Dec and 6 Jan. It would be red for v494 too this week.
+- «Cümleme bak», before and after the rule engine, 1,144 sentences: 5 differ, all five now name a real fault that was missed before.
+- One proof run of mine (3,805 sentences on the merged page) stopped at a 10-minute wait for the page; to be repeated.
+
+**Running**
+- ad495, closing turn (`$S/ad495`): calm lines around a blessed name written (Edeb495); by its own count 0 of 1,500 ordinary sentences changed; checks, then commit.
+- ilk495, second reader (`$S/ilk495`): its report CHECK.md stands since 13:55, mending or still reading.
+- oyn496 (`$S/oyn496`): v496 games; baseline: 55.3 % of 2,110 wrong taps get no reply or the same one; first commit A3 in work.
+- aty496 (`$S/aty496`): v496 Atölye; the one reader of a typed word written in page and Python, being held against the shelf.
+
+**Waiting on people:** nothing blocks the work. The owner has written nothing since 30 December. Newest Actions run is still 52156989769 (success, 27 Dec).
