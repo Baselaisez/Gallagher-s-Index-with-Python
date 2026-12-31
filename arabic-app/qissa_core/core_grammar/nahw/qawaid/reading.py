@@ -11,6 +11,7 @@ import re
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from .engines import EngineError, Engines
+from ....slip494 import own5
 from .letters import bare, core, nfc, sub1, t
 from .model import Finding, Sentence, Word
 
@@ -39,7 +40,9 @@ class Reading:
         """``QawaidEngine.ck``: the case the surface settled for word ``i`` — never guessed here."""
         if i not in self._ck:
             try:
-                self._ck[i] = self.engines.claim(i).k or None
+                k = self.engines.claim(i).k or None
+                w = self.words[i] if 0 <= i < self.n else None
+                self._ck[i] = own5(w.w, w.lemma) or k if k == "raf" and w is not None and w.is_noun else k   # (v495-AD) الْعُيُونَ is no sound plural
             except EngineError:
                 self._ck[i] = None
         return self._ck[i]

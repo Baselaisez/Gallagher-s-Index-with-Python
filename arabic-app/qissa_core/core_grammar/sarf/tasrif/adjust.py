@@ -163,12 +163,17 @@ class HamzatedAndLafif:
                 d["amrRefused"] = {**rf, "w": self._seat(rf["w"])}
             if d.get("note"):
                 d["note"] = re.sub("[^\\s،.:«»]*ء[^\\s،.:«»]*", lambda m: self._seat(m.group(0)), d["note"])
+        if cls.hamza == "a" and re.search("naqis|lafif", cls.base or ""):
+            # (v495-AD) the last letter falls for the jazm: the hamza keeps the seat of its own vowel (لَمْ يَنْأَ، اِنْأَ، لَمْ يُنْئِ)
+            each(d, lambda x, k: re.sub("ْءِ\\Z", "ْئِ", re.sub("ْءَ\\Z", "ْأَ", x)))
         each(d, lambda x, k: re.sub("يَّى\\Z", "يَّا", re.sub("يَ(ّ?)ى\\Z", r"يَ\1ا", x)))
         if form == "I" and H.get("amr"):
             st = re.sub("ْ\\Z", "", H["amr"])
             d["amr"] = [nfc(x) for x in (st + "ْ", st + "َا", st + "ُوا", st + "ِي", st + "َا", st + "ْنَ")]
         if form == "I" and (H.get("alt") or H.get("wasl")):
             d["amrAlt"] = [nfc(x) for x in H.get("alt", [])]
+            if H.get("rasm"):
+                d["amrRasm"] = [nfc(x) for x in H["rasm"]]
             if H.get("wasl"):
                 d["amrWasl"] = nfc(H["wasl"])
         if form == "I" and cls.hamza == "f" and not d.get("amrWasl") and re.match("^ا[ُِ][وي]", d["amr"][0]):
