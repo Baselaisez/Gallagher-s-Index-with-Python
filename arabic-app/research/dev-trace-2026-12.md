@@ -3447,3 +3447,19 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **Running:** **hiz495** mending (ee0f8635): with a story open the rounds are now ≤ 180 ms by its own measure, and no question comes twice in a round. **klv495** keyboard and the table filled by hand (7b66491c first commit), for v496.
 - **Next:** the third reader for mot495 (only: provoke a false «kesin»), merge of ndw495 and the judge into `/home/user/q-rel495`, then hiz495 and ad495, refit, whole suite.
 - **Nothing pushed but the trace.** Newest Actions run still 52156989769 (27 December, success). Free disk 5.9 GB.
+
+## 2026-12-31 06:31 UTC — v495: the names guard and the walls of the games merged; «kesin» now only inside twelve named frames; the merged tree's slowness has one cause
+
+- **The owner:** no new message; reading page 67 answers, none new. He was shown the list of the chosen stories: 13 of the scholars, 4 of the Sīra (v495); 8 originals of Kalīla and 12 easy tales (v496, in the making).
+- **Merged into the release tree** (`tmp/rel495`, worktree `/home/user/q-rel495`, head c1192b22; nothing of it is pushed): ndw495 (31720b59), the judge of typed vowels (602acfd4), hiz495 (bbe28dac), ad495 (4a2772cb). With ula495 and mim495 before them only **mot495** is still outside.
+- **Checks on the merged tree:** after hiz 105 PASS, 7 FAIL; after ad 105 PASS, 3 FAIL.
+  - The slow ones have one cause: the iʿrāb model is stale (fitted on 306 packages, the shelf holds 323), so the page trains it itself in one task of 11–15 s. It goes with the refit after the last merge.
+  - **A real fault, also on the live site:** three packages (wasiyyat-abi-hanifa-L2, -L4, wasiyyat-abi-yusuf-L5) carry another id than their folder, so the list of verses never answered for them and the games asked nothing there. Mended in `tools/verse_sentences.py` (c1192b22).
+  - The floor of the vocative game went down 300 → 240, with the proof: 419 questions without the wall, 245 with it; what goes out is a verse, a prayer or a blessed name.
+  - Still open: «games: role game» fails when only that group is run; the base page is being asked the same.
+- **mot495** (94da871f, `$S/mot495`). Two fresh readers wrote 1,605 new sentences and got 353 false «kesin», 299 of them not on the base page. The first way, holds added one after another, had failed for the second time and was dropped. New way: «kesin» only inside one of twelve frames that account for every word of the clause. On the 1,630 regression sentences: false 332 → 0, right 729 → 331 (that is the price). Shelf, levels 1–3: 4,759 «kesin», 3,355 on the base page. A fresh reader is trying it now.
+- **ad495:** mended after its second reader's 12 findings (af84b688). Its own checks had been green while the guard failed, because their words came from its own table; so two fresh readers now try the merged tree with words from outside it (run wf_ba0e7c96-72e, `$S/ad495/READ4*`).
+- **klv495 keyboard** (72287fd3, for v496): the second reader says mend first, five faults: the first letter written twice while Zabt starts, a field left without any keyboard, one line of the table that says a form twice, the phone on its side, a cut line at 320 px. Mender at work.
+- **kel495** (efe9baac): eight originals written, own checks green, hosted copy next. **yen495** (ea125db5): twelve tales written and read, last audits queued.
+- **Not reached by hiz495:** single first questions over 200 ms on a loaded machine; the shop's answer 790 ms in 1 of 8 runs; gKinds 784 ms as in v494; the complete word card about 69 s at 1.6 Mbps.
+- **Next:** mot495 merged after its reader, refit chain, whole suite on the merged tree. Newest Actions run still 52156989769 (27 December, success). Free disk 5.1 GB.
