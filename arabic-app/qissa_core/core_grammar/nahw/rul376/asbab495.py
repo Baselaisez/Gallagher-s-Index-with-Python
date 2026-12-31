@@ -19,7 +19,7 @@ NAS = "^[وف]?(?:رجل|انسان|احد|شيخ|اعرابي|غلام|شاب|�
 KANA = "^(?:كان|صار|ليس|اصبح|امسي|اضحي|ظل|بات|زال|دام|برح|انفك|كاد|عسي|اوشك)$"
 QARIB = "^(?:اب|اخ|ام|ابن|عم|خال|جد|زوج|سيد|شيخ|صاحب|صديق|استاذ)ي$"
 #: qualities the measures do not show, and the numbers, which are no thing described
-VASF = "^[وف]?(?:حر|جواد|شجاع|جبان|ناعمه?|صعبه?|سهله?|اربعه?|خمسه|سته|ثلاثه|سبعه|ثمانيه|تسعه|عشره)ا?$"
+VASF = "^[وف]?(?:حر|جواد|شجاع|جبان|ناعمه?|صعبه?|سهله?|اربعه?|خمسه|سته|ثلاثه|سبعه|ثمانيه|تسعه|عشره|غفور|شكور|صبور|ودود|عفو|كذوب|جهول|ظلوم|كفور|حقود|حسود|غيور|خجول|عجول|كسول|وقور|حنون|عطوف|غضوب|فخور|جسور|طموح|كتوم|لحوح|خووف|رووف|رءوف|رؤوف|ملول|يؤوس|يءوس|قنوط|كنود|ذلول|طهور|نصوح)ا?$"
 AL = "^(?:[وف][\u064B-\u0652]*)?(?:(?:[بك][\u064B-\u0652]*)?[اٱ][\u064B-\u0652]*ل|ل[\u064B-\u0652]*ل)"
 QALA = "^[وف]?(?:ي|ت)?[قف]ا?و?ل?[اوي]?لت?$"
 
@@ -348,7 +348,12 @@ class NaatMuthanna(Qaida):
         r, p, n = s[i], s[i - 1], s[i + 1]
         if not r.noun:
             return None
-        if p and not p.stop and dual(p) and dual(r) and not r.joined and p.al == r.al and not Z.built(p) and not t("^[وف]?هذان$", p.b):
+        h = i - 1
+        while h > 0 and not s[h - 1].stop and not s[h].joined:
+            h -= 1
+        # «وَالزَّيْدَانِ الْأَفْضَلَانِ.»: two words, the head and what is said of it: the khabar
+        alone = p and p.al and (n is None or r.stop) and h == i - 1
+        if p and not p.stop and dual(p) and dual(r) and not alone and not r.joined and p.al == r.al and not Z.built(p) and not t("^[وف]?هذان$", p.b):
             return self.say("naatRaf", i - 1)
         if (p and not p.stop and dual(p, True) and dual(r, True) and not r.b.startswith("و") and not r.fused and not r.joined and "نعت" not in r.L and p.al == r.al
                 and not _uqud(p.b) and not t("^[وف]?هذين$", p.b)):

@@ -1,0 +1,32 @@
+{
+ "tag": "mot495",
+ "wave": "v495-MOT",
+ "date": "2026-12-31",
+ "note": "Two attachments the page reads otherwise than their lines since the rule engine of v495 (mot495) is in; read on their sentences while merging. E = the engine is mistaken.",
+ "records": [
+  {
+   "engine": "taalluq",
+   "key": "siyar-ibn-al-mubarak:1:s2:8",
+   "pkg": "siyar-ibn-al-mubarak",
+   "ch": "1",
+   "sen": "s2",
+   "word": "فِي",
+   "verdict": "E",
+   "cite": null,
+   "why": "«وَأَمِيرُ الْأَتْقِيَاءِ فِي وَقْتِهِ»: the time belongs to the title next to it, «أَمِيرُ», as the line says; it is no khabar, for the titles are themselves khabars of a dropped «هُوَ», and «عَالِمُ» has its own time, «زَمَانِهِ».",
+   "round": "v495 merge"
+  },
+  {
+   "engine": "taalluq",
+   "key": "tariq-ibn-ziyad:1:s1:10",
+   "pkg": "tariq-ibn-ziyad",
+   "ch": "1",
+   "sen": "s1",
+   "word": "عَلَيْهَا",
+   "verdict": "E",
+   "cite": null,
+   "why": "«وَكَانَ أَمِيرَهُمْ عَلَيْهَا مُوسَى»: one is a commander over a land, so «عَلَى» hangs on «أَمِيرَ», as the line says; the defective verb only joins the two.",
+   "round": "v495 merge"
+  }
+ ]
+}

@@ -3741,6 +3741,9 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
   .pic377 .ch-nav + .chapter-head, .pic377 #story > .chapter-head:first-child { margin-top: var(--s3); } .pic377 .ch-nav + .chapter-head + .sentence, .pic377 #story > .chapter-head:first-child + .sentence { margin-top: 0; padding-top: 0; } }
 .wk377n { display: none; } @media (max-width: 860px) { .pic377 .wk377n { display: block; margin: var(--s2) 0 0; font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); } .pic377 .meta-row > .wk377 { display: none; } .pic377 .meta-row > .chs377 { display: none; } }   /* the row of chapters under it says how many there are */
 .chapter-head > span:first-child { flex: none; white-space: nowrap; }   /* «Chapter 1» stays whole beside a long title */
+@media (max-width: 860px) {
+  .pic377 #story > .ch-nav:first-child + .chapter-head.long > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* (v495) a long title under the painting: «Chapter 1» stands in the row of chapters right above it, so the title keeps to its one line and the first sentence its place */
+  .pic377 #story > .ch-nav:first-child + .chapter-head.long { position: relative; } }
 /* (v494-HIZ) the heads of the chapters that are not drawn yet, below the drawn ones, are laid out when they come near the screen: a text of forty chapters laid out every one of them, two and
    three lines each, on every opening. The heads ABOVE the drawn chapter keep their true height, so a deep link lands where it did; a head whose own chapter or the one before it is drawn is an ordinary one again. */
 #story > .sentence ~ .chapter-head + .chapter-head { content-visibility: auto; contain-intrinsic-size: auto 3.9rem; } @media (min-width: 861px) { #story > .sentence ~ .chapter-head + .chapter-head { contain-intrinsic-size: auto 1.95rem; } }
@@ -6174,7 +6177,7 @@ function renderStory(open362){
   });
   const renderHead = ch => {
     const head = document.createElement("div");
-    head.className = "chapter-head";
+    head.className = "chapter-head" + (String((ch.title || {}).ar || "").replace(/[\u064B-\u0652\u0670]/g, "").length > 24 ? " long" : "");
     head.dataset.ch = ch.n;   // the chapter pills scroll to this
     const cnum = document.createElement("span"); cnum.textContent = ui().chapter + " " + chOrd362(CUR, ch);   // (v362-S) the display ordinal
     const ctit = document.createElement("span"); ctit.className = "chapter-title-ar"; ctit.lang = "ar"; ctit.dir = "rtl"; ctit.textContent = ch.title.ar;   // (v377-ART) its own direction: a «!» at the end of a title stood at its beginning
@@ -64920,7 +64923,7 @@ class Nahw495 {
   /* a quality by its form: a participle, «فَعِيل», a nisba, a colour or an elative, or a word the dictionary calls an adjective that is no noun of a place or a thing */
   static sifa(r){ return !!r && r.noun && (!!r.act || r.fayl || r.nis || r.elat || /ِي[\u064B-\u0650]?\u0651(?:َة)?[\u064B-\u0650]?ا?$/.test(r.w) && r.b.length > 4 || /^(?:ال)?.[\u064E]ي[\u0650]\u0651/.test(r.w) || r.adj && !/^م..?.ه$/.test(r.b)); }
   /* a noun that is a thing or a person, not a quality */
-  static VASF = /^[وف]?(?:حر|جواد|شجاع|جبان|ناعمه?|صعبه?|سهله?|اربعه?|خمسه|سته|ثلاثه|سبعه|ثمانيه|تسعه|عشره)ا?$/;
+  static VASF = /^[وف]?(?:حر|جواد|شجاع|جبان|ناعمه?|صعبه?|سهله?|اربعه?|خمسه|سته|ثلاثه|سبعه|ثمانيه|تسعه|عشره|غفور|شكور|صبور|ودود|عفو|كذوب|جهول|ظلوم|كفور|حقود|حسود|غيور|خجول|عجول|كسول|وقور|حنون|عطوف|غضوب|فخور|جسور|طموح|كتوم|لحوح|خووف|رووف|رءوف|رؤوف|ملول|يؤوس|يءوس|قنوط|كنود|ذلول|طهور|نصوح)ا?$/;   // (v495) «فَعُول» that says a quality: «غَفُورٌ رَحِيمٌ» are two khabars
   static ism(r){ return !!r && !this.VASF.test(r.b) && r.noun && !r.act && !r.fayl && !r.nis && !r.elat; }
   static def(r){ return Nahw491.def(r) && !this.tan(r) || r.propn; }
   static raf(r){ return !!r && r.noun && !r.fused && !r.jarr && (r.v === "raf" || !r.v && !/مجرور|منصوب/.test(r.L) && (!!r.enc || /[اي]$/.test(r.b))); }
@@ -64962,11 +64965,11 @@ class Nahw495 {
     kayfHal: this.Q(1, "n", w => "، حَالٌ مُقَدَّمَةٌ", w => "a ḥāl put before its verb «" + w[0] + "»; it asks in what state", w => "«" + w[0] + "» fiilinden öne geçmiş hâl; ne hâlde olduğunu sorar"),
     aynaZarf: this.Q(1, "n", w => "، ظَرْفُ مَكَانٍ لِـ«" + w[0] + "»", w => "a ẓarf of place; it asks where «" + w[0] + "» takes place", w => "mekân zarfı; «" + w[0] + "» işinin yerini sorar"),
     mataZarf: this.Q(0, "n", w => "، ظَرْفُ زَمَانٍ لِـ«" + w[0] + "»", w => "a ẓarf of time; it asks when «" + w[0] + "» takes place", w => "zaman zarfı; «" + w[0] + "» işinin vaktini sorar"),
-    soalKhabarKayf: this.Q(1, "r", w => "، خَبَرٌ مُقَدَّمٌ، وَالْمُبْتَدَأُ «" + w[0] + "»", w => "the khabar put first; the mubtadaʾ is «" + w[0] + "»", w => "mukaddem haber; mübtedâ «" + w[0] + "»"),
+    soalKhabarKayf: this.Q(1, "r", w => " خَبَرٌ مُقَدَّمٌ، وَالْمُبْتَدَأُ «" + w[0] + "»", w => "the khabar put first; the mubtadaʾ is «" + w[0] + "»", w => "mukaddem haber; mübtedâ «" + w[0] + "»"),
     soalKhabarAyna: this.Q(1, "n", w => "، ظَرْفُ مَكَانٍ مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ مُقَدَّمٌ، وَالْمُبْتَدَأُ «" + w[0] + "»", w => "a ẓarf of place tied to a dropped khabar put first; the mubtadaʾ is «" + w[0] + "»", w => "mahzûf mukaddem habere müteallik mekân zarfı; mübtedâ «" + w[0] + "»"),
     soalKhabarMata: this.Q(0, "n", w => "، ظَرْفُ زَمَانٍ مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٌ مُقَدَّمٌ، وَالْمُبْتَدَأُ «" + w[0] + "»", w => "a ẓarf of time tied to a dropped khabar put first; the mubtadaʾ is «" + w[0] + "»", w => "mahzûf mukaddem habere müteallik zaman zarfı; mübtedâ «" + w[0] + "»"),
     soalJarr: w => ["اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ بِـ«" + w[0] + "»", "a question noun, built, in the place of jarr by «" + w[0] + "»", "mebnî soru ismi, «" + w[0] + "» ile mahallen mecrûr"],
-    khabarKam: this.Q(0, "r", w => "، خَبَرٌ مُقَدَّمٌ، وَالْمُبْتَدَأُ «" + w[0] + "»", w => "the khabar put first; the mubtadaʾ is «" + w[0] + "»", w => "mukaddem haber; mübtedâ «" + w[0] + "»"),
+    khabarKam: this.Q(0, "r", w => " خَبَرٌ مُقَدَّمٌ، وَالْمُبْتَدَأُ «" + w[0] + "»", w => "the khabar put first; the mubtadaʾ is «" + w[0] + "»", w => "mukaddem haber; mübtedâ «" + w[0] + "»"),
     kamMub: this.Q(0, "r", w => " مُبْتَدَأٌ، وَتَمْيِيزُهُ «" + w[0] + "»", w => "the mubtadaʾ; its tamyīz is «" + w[0] + "»", w => "mübtedâ; temyîzi «" + w[0] + "»"),
     kamKathir: w => ["«كَمْ» الْخَبَرِيَّةُ، اسْمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَتَمْيِيزُهُ «" + w[0] + "»", "the «كَمْ» of «how many a …!», built on its sukūn, in the place of rafʿ: the mubtadaʾ; what it counts is «" + w[0] + "»", "«nice …» anlamındaki «كَمْ», sükûn üzere mebnî, mahallen merfû: mübtedâ; saydığı şey «" + w[0] + "»"],
     maMub: this.Q(0, "r", w => " مُبْتَدَأٌ", w => "the mubtadaʾ; its khabar begins at «" + w[0] + "»", w => "mübtedâ; haberi «" + w[0] + "» ile başlar"),
@@ -65036,7 +65039,8 @@ class Nahw495 {
       en: "A dual quality right after a dual noun, in the same case and as definite as it, is its naʿt; a dual that keeps its nūn is no muḍāf.", tr: "Tesniye bir ismin hemen ardında, i‘râbı ve belirliliği onunla aynı olan tesniye vasıf onun na‘tıdır; nûnunu koruyan tesniye muzâf değildir.",
       ex: "هٰذَانِ كِتَابَانِ مُفِيدَانِ", may: R => R.some(x => /(?:\u064Eا|\u064Eيْ)نِ$/.test(x.w)),
       at(R, i){ const r = R[i], p = R[i - 1], N = Nahw495; if (!r.noun) return null; const d = (x, y) => !!x && x.noun && !x.enc && (y ? /\u064Eيْنِ$/ : /َانِ$/).test(x.w) && x.b.length > 4;
-        if (p && !p.stop && d(p) && d(r) && !Nahw374.joined(r) && p.al === r.al && !Nahw491.built(p) && !/^[وف]?هذان$/.test(p.b) && !Nahw374.joined(r)) return { k: "naatRaf", o: [i - 1] }; if (p && !p.stop && d(p, 1) && d(r, 1) && !/^و/.test(r.b) && !r.fused && !Nahw374.joined(r) && !/نعت/.test(r.L) && p.al === r.al && !Nahw374.UQUD.test(p.b) && !/^[وف]?هذين$/.test(p.b)) return { k: "naatYa", o: [i - 1] };
+        const alone = p && p.al && (i === R.length - 1 || r.stop) && (() => { let h = i - 1; while (h > 0 && !R[h - 1].stop && !Nahw374.joined(R[h])) h--; return h === i - 1; })();   // «وَالزَّيْدَانِ الْأَفْضَلَانِ.»: two words, the head and what is said of it: the khabar
+        if (p && !p.stop && d(p) && d(r) && !alone && !Nahw374.joined(r) && p.al === r.al && !Nahw491.built(p) && !/^[وف]?هذان$/.test(p.b) && !Nahw374.joined(r)) return { k: "naatRaf", o: [i - 1] }; if (p && !p.stop && d(p, 1) && d(r, 1) && !/^و/.test(r.b) && !r.fused && !Nahw374.joined(r) && !/نعت/.test(r.L) && p.al === r.al && !Nahw374.UQUD.test(p.b) && !/^[وف]?هذين$/.test(p.b)) return { k: "naatYa", o: [i - 1] };
         const n = R[i + 1]; return d(r) && n && !r.stop && (n.noun && d(n)) && /وهو مضاف/.test(r.L) ? { k: "notMudaf", o: [i + 1] } : null; } }),
     new NahwQaida374({ id: "naat-mamnu", cite: "وأما الفتحة فتكون علامة للخفض في الاسم الذي لا ينصرف", src: "ajurrumiyya:29",
       en: "A noun that takes no tanwīn shows its jarr by fatḥa; the quality after it still shows its own by kasra, and is its naʿt.", tr: "Gayr-i munsarif isim cerrini fetha ile gösterir; ardındaki vasıf ise kesresini açıkça taşır ve onun na‘tıdır.",
