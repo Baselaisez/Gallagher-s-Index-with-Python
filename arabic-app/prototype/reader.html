@@ -21547,6 +21547,42 @@ const Kavaid495 = {
     const said = new Set([...(box ? box.querySelectorAll(".qw-row.bad .qw-w small") : [])].map(x => +x.textContent.replace(/\D/g, "") - 1)), R = this.find(o, l).filter(x => x.r !== "zabt" || !said.has(x.i)); if (R.length) L.insertAdjacentHTML("beforebegin", this.html(R, l)); if (!box || !o) return; box.classList.remove("kv-wait"); if (!R.length) return;
     const p = box.querySelector(".qw-score.ok"); if (p) { p.classList.remove("ok"); p.textContent = this.T.pass[l].replace("{t}", box.querySelectorAll(".qw-row").length); } const at = new Set(R.flatMap(x => [x.i, x.j])); box.querySelectorAll(".qw-row.ok").forEach(x => { if (at.has(+x.querySelector(".qw-w small").textContent.replace(/\D/g, "") - 1)) x.querySelector(".qw-mark").textContent = "·"; }); },
 };
+/* (v495-AD) A WORD WITHOUT VOWELS IS NOT CERTAIN. Alâmet, İşaretler and the Kernel read the class of a noun from its written shape, so «مسلمون» became مسلمونٌ, «أبوك» أبوكٌ, «القاضي» القاضيُ, each as a
+   certain table. Where the letters leave more than one class open, or the dictionary's class is another than the table's, one calm line says so and no table is drawn. A vowelled word is never asked. */
+const Yalin495 = {
+  on: true, _lx: null,
+  L: { sahih: ["sonu üç harekeyi alan isim", "a noun that takes the three vowels"], mamnu: ["tenvin almayan isim (gayr-ı munsarif)", "a noun without tanwīn (diptote)"], muthanna: ["ikil (tesniye)", "a dual"], jamMudhakkar: ["cem-i müzekker sâlim ya da ona katılan", "a sound masculine plural or one of its kind"], jamMuannath: ["cem-i müennes sâlim", "a sound feminine plural"], khamsa: ["altı isimden biri", "one of the six nouns"], maqsur: ["sonu elif olan isim (maksûr)", "a noun ending in alif (maqṣūr)"], manqus: ["sonu ي olan isim (mankûs)", "a noun ending in ي (manqūṣ)"], mudafYa: ["sonunda «benim» ي'si olan isim", "a noun with the ي of “my”"], fil: ["fiil", "a verb"], harf: ["harf", "a particle"], mabni: ["sonu değişmeyen kelime (mebnî)", "a built word (mabnī)"] },
+  T: { many: { tr: "{W} harekesiz yazılınca birden çok türe uyar: {L}. Tablosu için harekesini de yaz.", en: "Without its vowels {W} fits more than one kind: {L}. Write its vowels too to see its table." }, one: { tr: "{W} harekesiz yazıldı, kesin konuşamam. Şuna benziyor: {L}. Tablosu için harekesini de yaz.", en: "{W} has no vowels, so I cannot be certain. It looks like this: {L}. Write its vowels too to see its table." }, self: { tr: "{W} harekesiz yazıldı, kesin konuşamam. Şuna benziyor: {L}.", en: "{W} has no vowels, so I cannot be certain. It looks like this: {L}." }, wait: { tr: "Hoca onayı bekliyor", en: "Awaiting a teacher's approval" } },
+  SHAPE: { "jam-mudhakkar": "jamMudhakkar", "jam-muannath": "jamMuannath", "mudaf-ya": "mudafYa" },
+  bare(w){ return !/[\u064B-\u0652\u0670]/.test(String(w || "").normalize("NFC")); }, raw(w){ return String(w || "").normalize("NFC").replace(/[^\u0621-\u063A\u0641-\u064A]/g, ""); },
+  // the nouns of the shelf's glossaries by their letters: letters → [the lemma or plural, its pos, a weak last radical]. A story a step, with the warm-up
+  *lexGen(){ const n = STORIES.length; if (this._lx && this._lx.n === n) return; const m = new Map(), seen = new Set(), put = (v, pos, weak) => { const a = v.normalize("NFC").split(/[(\s،,]/)[0], k = this.raw(a).replace(/^ال(?=...)/, ""); if (!k) return ""; const L = m.get(k); if (!L) m.set(k, [[a, pos, weak]]); else if (!L.some(x => x[0] === a)) L.push([a, pos, weak]); return k; };
+    for (const st of STORIES) { const G = st.glossary || {}; for (const id in G) { const e = G[id]; if (!e || !e.lemma || !/noun|adj|propn|masdar|participle/.test(e.pos || "")) continue; const q = e.lemma + "|" + (e.plural || ""); if (seen.has(q)) continue; seen.add(q); const w = /[ويى]\s*$/.test(e.root || ""), k = put(e.lemma, e.pos, w); if (e.plural) { const p = String(e.plural), r = this.raw(p.split(/[(\s،,]/)[0]).replace(/^ال(?=...)/, ""); put(p, r.length > 3 && (r.slice(0, -2) === k || /[ةىا]$/.test(k) && r.slice(0, -2) === k.slice(0, -1)) ? "plural" : "broken", w); } } yield; } this._lx = { n, m }; },
+  lex(){ if (!this._lx || this._lx.n !== STORIES.length) for (const _ of this.lexGen()); return this._lx.m; },
+  id(c){ return this.SHAPE[c] || (/^(?:mudari|khamsaV)/.test(c) ? "fil" : c); },
+  // the class of a vowelled dictionary form
+  of(v, pos, weak){ const x = this.raw(v); if (/ويه$/.test(x)) return "mabni"; if (/^(?:plural|broken)$/.test(pos) && /(?:ات|ون|ين)$/.test(x)) return pos === "broken" ? (/^..?ا..?ين$/.test(x) ? "mamnu" : "sahih") : /ات$/.test(x) ? "jamMuannath" : "jamMudhakkar"; if (/ة$/.test(x) && !/propn/.test(pos || "")) return "sahih"; if (/^(?:plural|broken)$/.test(pos) && /^.\u064E.\u064Eا.(?:\u0650|\u0651)/.test(v) && !/[\u064Dي]$/.test(v)) return "mamnu"; if (weak && /\u064D$/.test(v) || /[^\u064Eاوي]\u0650ي\u0652?$/.test(v)) return "manqus"; if (/ي\u0651/.test(v.slice(-3))) return "sahih"; if (/[ىا]$/.test(x) && x.length > 2) return "maqsur"; try { const t = SignEngine.table(v, { pos: /propn/.test(pos || "") ? "propn" : "noun" }); return t ? this.id(t.cls) : ""; } catch (e) { return ""; } },
+  // every class the bare word can have; own = the class the room was about to show
+  classes(w, own){ const W = String(w || "").trim().split(/\s+/), first = this.raw(W[0]), f = first.replace(/[أإآ]/g, "ا"); if (!this.bare(w) || !first) return []; own = this.id(own || ""); if (/^[وف]?(?:(?:اب|اخ|حم)[واي]|ف[وا])(?:ه|ها|هما|هم|هن|ك|كما|كم|كن|نا)$/.test(f) || W.length > 1 && /^[وف]?(?:(?:اب|اخ|حم|ذ)[واي]|ف[وا])$/.test(f)) return ["khamsa"]; if (W.length > 1) return [];
+    if (/^[وف]?(?:كلا|كلي|كلتا|كلتي)(?:هما|كما|نا)$/.test(f)) return ["muthanna"]; if (/^(?:كلا|كلتا)$/.test(f)) return ["muthanna", "maqsur"]; if (/^(?:ابي|اخي)$/.test(f)) return ["khamsa", "mudafYa"]; const S = new Set(), lx = this.lex(), al = /^ال..../.test(first), b = first.replace(/^ال(?=...)/, ""), here = lx.get(b) || [], FEM = /^(?:بنات|أخوات|أمهات|أدوات)$|^[^أ]..?وات$/, has = k => k.length > 1 && (lx.get(k) || lx.get(k.replace(/^[وف](?=...)/, "")) || []).length > 0, fem = k => has(k + "ة"), cut = n => b.slice(0, -n);
+    for (const x of here) S.add(this.of(...x)); if (own === "mabni") return []; const V = al ? [] : (Fahm495.read(first).at.get(Fahm495.fold(first)) || []).filter(o => this.raw(o.tok.s.full) === first), share = p => V.length && V.filter(o => p.test(o.tok.pos || "")).length / V.length; if (V.length > 9 && share(/^verb$/) > .97) S.delete("manqus"); if (S.has("sahih") && /ات$/.test(b) && b.length > 3 && (has(cut(2)) || fem(cut(2)) || FEM.test(b)) && here.some(x => x[1] !== "broken")) { S.delete("sahih"); S.add("jamMuannath"); } if (share(/^verb$/) >= .03) S.add("fil"); if (/ويه$/.test(b)) return ["mabni"]; if (share(/^(?:prep|part|conj)$/) >= .9) return [/^(?:ل|ب|في|من|عن|إلي|علي|مع|إن|أن)(?:ه|ها|هما|هم|هن|ك|كما|كم|كن|نا)$/.test(first) ? "mabni" : "harf"];
+    if (own === "fil" && !S.size && /(?:ون|ين|ات)$/.test(b) && !/^[يت]/.test(b)) own = ""; if (own === "fil") S.add("fil"); else if (!S.size && /^[يتن]..+(?:ون|ين|ان)$/.test(b) && !has(cut(2))) { try { if (signOpt334(first).opt.pos === "verb") return ["fil"]; } catch (e) {} }
+    if (/ات$/.test(b) && b.length > 3 && !here.length && (FEM.test(b) || !/^أ..ات$/.test(b) && (fem(cut(2)) || has(cut(2))))) return ["jamMuannath"]; if (own === "fil" || S.size) { S.delete(""); if (/ي$/.test(b) && !al && S.size && !S.has("fil") && this.of(b, "") !== "" && has(cut(1)) && lx.get(cut(1)).some(x => !/\u064D$/.test(x[0])) && here.length && here.every(x => !/ي\u0651/.test(x[0]))) S.add("mudafYa"); return S.size ? [...S] : [own]; }
+    // the dictionary has not the word itself: its ending is asked, and the word before the ending
+    if (/ون$/.test(b) && b.length > 3) { if (SignEngine.MULHAQ_JAM.test(b)) return ["jamMudhakkar"]; S.add("jamMudhakkar"); S.add("sahih"); }
+    else if (/ين$/.test(b) && b.length > 3) { if (SignEngine.MULHAQ_JAM.test(b)) return ["jamMudhakkar"]; S.add("jamMudhakkar"); S.add("muthanna"); if (!has(cut(2)) && !fem(cut(2))) S.add("sahih"); }
+    else if (/ان$/.test(b) && b.length > 3) { S.add("muthanna"); if (!has(cut(2)) && !(/ت$/.test(cut(2)) && has(cut(3) + "ة"))) { S.add("sahih"); S.add("mamnu"); } }
+    else if (/ات$/.test(b) && b.length > 3) { S.add("jamMuannath"); S.add("sahih"); }
+    else if (/ي$/.test(b) && b.length > 2) { const m = lx.get(cut(1)) || []; if (m.some(x => this.of(...x) === "manqus")) S.add("manqus"); else if (m.length) S.add(al ? "sahih" : "mudafYa"); else { S.add("manqus"); S.add("sahih"); if (!al) S.add("mudafYa"); } }
+    else if (/[^اةى]$/.test(b) && (lx.get(b + "ي") || []).some(x => this.of(...x) === "manqus")) S.add("manqus");
+    else if (/ا$/.test(b) && b.length > 2 && has(cut(1))) S.add("sahih");
+    S.delete(""); if (!S.size && own) S.add(own); return [...S]; },
+  // the calm words, or "" where the room may show its table
+  say(w, own, k){ if (!this.on || !this.bare(w)) return ""; let C = []; try { C = this.classes(w, own); } catch (e) { return ""; } if (!C.length || C.length === 1 && C[0] === this.id(own || "")) return ""; return this.T[C.length > 1 ? "many" : /^(?:khamsa|harf|fil|mabni)$/.test(C[0]) || /كلا|كلي|كلت/.test(w) ? "self" : "one"][k].replace("{W}", String(w).trim()).replace("{L}", C.map(c => (this.L[c] || [c, c])[k === "tr" ? 0 : 1]).join(" · ")); },
+  // the Kernel: what is not certain goes to its own card «مَا لَا يُقْطَعُ بِهِ»
+  kernel(w, F, miss, own){ const tr = this.say(w, own, "tr"); if (!tr) return; for (let i = F.length - 1; i >= 0; i--) if (/^(?:irab|sign)$/.test(F[i].k)) F.splice(i, 1); miss.unshift({ ar: "نَوْعُ إِعْرَابِهِ", tr: tr + " (" + this.T.wait.tr.toLowerCase() + ")", en: this.say(w, own, "en") + " (" + this.T.wait.en.toLowerCase() + ")" }); },
+  line(w, own){ const k = state.uiLang === "tr" ? "tr" : "en", t = this.say(w, own, k); return !t ? "" : `<div class="ad495 yl495" role="status"><p class="ad-line">${Ilk379.mix(t)}</p><p class="ad-wait">${escapeAttr(this.T.wait[k])}</p></div>`; },
+};
 /* ==== v495-AD END ==== */
 function conjClass(){
   if (Ad495.verb(conjState.root) === "card") return { err: "ad" };   // (v495-AD) no verb is made of a blessed name
@@ -22227,6 +22263,7 @@ function renderAlamaOut(){
   if (!t) { out.innerHTML = `<p class="empty">${ui().alamaNone}</p>`; return; }
   if (t.mabni) { const L = state.uiLang === "tr" ? "mebnîdir: sonu âmillerle değişmez, bu yüzden i'râb tablosu yoktur (İzhâr s. 192). İşaret, mevsûl ve zamirler için İşaretler laboratuvarına bakın." : "is MABNĪ: its ending never changes with the governors, so it has no case table (Iẓhār L192). See the Signs lab for built words.";
     out.innerHTML = `<p class="empty"><b lang="ar" dir="rtl">${E(w)}</b> — <span lang="ar" dir="rtl">مَبْنِيٌّ لَا يُعْرَبُ</span> — ${L}</p>`; return; }
+  { const y = Yalin495.line(w, t.mamnu && t.shape === "sahih" ? "mamnu" : t.shape); if (y) { out.innerHTML = y; return; } }   // (v495-AD)
   const shapeLbl = (ui().alamaShape || {})[t.shape] || (t.shape === "mudaf-ya" ? "الْمُضَافُ إِلَى يَاءِ الْمُتَكَلِّمِ" : t.shape);
   out.innerHTML = `<p class="conj-known"><b lang="ar" dir="rtl">${E(w)}</b> — ${shapeLbl}${
       opt.root ? ` · <span lang="ar">${E(opt.root)}</span>` : ""}${
@@ -23470,7 +23507,7 @@ class FahmEngine {
     items.forEach(x => { const R = L[x.rule]; if (!R) return; const key = R.note || x.rule; if (!seen.has(key)) seen.set(key, { note: R.note && GRAMMAR[R.note] ? R.note : null, ar: R.ar, lbl: R[lang] || R.en, words: [] }); seen.get(key).words.push(x.out); });
     return Array.from(seen.values());
   }
-  static *nearGen493(){ for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { this.nearest([{ lemma: "رَجُل", pos: "noun" }], 1, [st]); yield; } yield* Fahm495.warm(); this._near493 = true; }   // (v493-SES) the first walk over every sentence, for the warm-up: a story a step
+  static *nearGen493(){ for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { this.nearest([{ lemma: "رَجُل", pos: "noun" }], 1, [st]); yield; } yield* Fahm495.warm(); yield* Yalin495.lexGen(); this._near493 = true; }   // (v493-SES) the first walk over every sentence, for the warm-up: a story a step
   static nearest(items, limit, S493){
     const { byKey, lemmaOf } = this.index(); const want = new Map();
     items.forEach(x => { if (!x.lemma) return; const b = this.bare(x.lemma); if (!b) return; want.set(b, x.pos === "verb" ? 2 : /^(part|prep|conj|pron)$/.test(x.pos || "") ? 0.25 : 1); });
@@ -52880,6 +52917,7 @@ class GrammarKernel {
     if (bare === "ما" || bare === "مَا") miss.push(
       { ar: "وَجْهُ «مَا»", en: "which of ma's twelve readings — that needs the sentence around it",
         tr: "«mâ»nın hangi vechi — bunun için etrafındaki cümle gerekir" });
+    Yalin495.kernel(w, F, miss, verb334 ? "fil" : sg334 ? sg334.cls : "");   // (v495-AD)
     return { mode: "word", input: w, findings: F, undecided: miss };
   }
   // ---- more than one word: the sentence engines
@@ -53662,6 +53700,7 @@ function signWordHtml(word, lang){
   const E = escapeAttr, u = ui(); const w = String(word || "").trim(); if (!w) return ""; { const a = Ad495.card(w, "sign"); if (a) return a; }   // (v495-AD)
   let so = null; try { so = signOpt334(w); } catch (e) { so = null; }
   const t = so ? SignEngine.table(so.w, so.opt) : SignEngine.table(w); if (!t) return `<p class="ref-intro">${E(u.signNoWord)}</p>`;
+  { const y = Yalin495.line(w, so && so.opt.pos === "verb" ? "fil" : t.cls); if (y) return y; }   // (v495-AD)
   const C = t.info;
   return `<div class="sign-word"><div class="sign-head"><span class="sign-word-w" lang="ar" dir="rtl">${E(w)}</span><span class="sign-ar" lang="ar" dir="rtl">${E(C.ar)}</span><small class="sign-why">${E(t.why)}${t.mamnu ? " · " + E(u.signMamnuNote) : ""}</small></div>
     <div class="sign-doc"><small>${E(C[lang] || C.en)}</small></div>
