@@ -127,6 +127,26 @@ def soal(s: Sentence, i: int) -> Reading:
     return None
 
 
+def answered(s: Sentence, i: int) -> bool:
+    """«مَنْ أَطَاعَنِي دَخَلَ الْجَنَّةَ», «مَنْ وَجَدَ بَعِيرِي فَهُوَ لَهُ»: a second verb or a «فَ» answers the first: a condition, no question."""
+    k, q = t("^[وف]?(?:كان|كانت)$", s[i + 1].b), Z.qala(s[i + 1])
+    if s[i].b.startswith("ف"):
+        return False
+    for j in range(i + 2, len(s)):
+        x, p = s[j], s[j - 1]
+        if p.stop:
+            break
+        if x.w.startswith("ف\u064E") and (x.verb or x.joined or t("^ف(?:قد|هو|هي|هم|ان|انه|انها|انهم|ل|لا|لن|لم|ما|سوف|له|لها|لهم)$", x.b)):
+            return True
+        if not q and x.w.startswith("إ\u0650ن") and x.b.startswith("ان"):
+            return True
+        if x.verb and not q and not x.w.startswith("و\u064E") and not (k and j == i + 2) and not t("^[وفبلك]?(?:ان|لان|انه|الذي|التي|الذين|ما|من|او|ثم|حتي|لم|لا|كي|لكي|قد|و)$", p.b):
+            return True
+        if x.verb and p.b == "لم" and not t("^[وف]", p.w) and not (k and j == i + 3):
+            return True
+    return False
+
+
 def maman(s: Sentence, i: int) -> Reading:
     r, n = s[i], s[i + 1]
     if not r:
@@ -145,7 +165,7 @@ def maman(s: Sentence, i: int) -> Reading:
     if not ma and n.verb:
         p = s[i - 1]
         led = bool(i) and not p.stop and (t("^(?:اجاب|نادي)$", p.lem) or Z.is_open(p) or p.noun and not t("^[^،]*،[^،]*(?:فاعل|منادي)", p.L))
-        ok = (not t("^[وف]", r.b) and not led and "مجزوم" not in n.L and "للمجهول" not in n.L and not Z.wears(n)
+        ok = (not t("^[وف]", r.b) and not answered(s, i) and not led and "مجزوم" not in n.L and "للمجهول" not in n.L and not Z.wears(n)
               and (bool(n.enc) or not n.tr or any(x.noun and (x.v == "nasb" or t(Z.ISHARA, x.b)) for x in s.w[i + 2:i + 5])))
         return {"k": "manMubQ", "o": [i + 1]} if ok else None
     return {"k": "maMub", "o": [i + 1]} if ma and (n.pron or Z.letter(n)) and not Z.letter(s[i - 1]) else None
@@ -475,7 +495,7 @@ class WawMubtada(Qaida):
         r, n, p = s[i], s[i + 1], s[i - 1]
         # «وَالْوَقْتُ»: the lemma's own wāw does not hide the one before the article
         if (not r or not p or p.stop or not r.noun or r.stop or not n or not (r.joined or r.al and t("^[وف]ال", r.b)) or r.v != "raf" or not (r.al or Z.name(r) or r.enc)
-                or not t("معطوف|فاعل", r.L) or p.noun and p.v == "raf" and p.al == r.al and not t("(?:^|، )خبر", p.L) or n.b == "نحو" or WawMubtada.coupled(s, i)):
+                or not t("معطوف|فاعل", r.L) or p.noun and p.v == "raf" and p.al == r.al and (p.al or not t("(?:^|، )خبر", p.L)) or n.b == "نحو" or WawMubtada.coupled(s, i)):
             return False
         if khabar_after(s, i):
             return True
