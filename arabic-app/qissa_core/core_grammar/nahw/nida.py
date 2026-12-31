@@ -31,6 +31,8 @@ from .text import JS_WS, nfc, split_ws, strip_ar, t, trim
 _FLAT_DROP = re.compile("[^ء-ي]")
 _END_PUNCT = re.compile("[«»،.:!؟" + JS_WS + "]")
 _SHORT = {"ُ": "damma", "ٌ": "dammatan", "َ": "fatha", "ً": "fathatan", "ِ": "kasra", "ٍ": "kasratan", "ْ": "sukun"}
+# (v495) proper names on an alif: a closed list, so that a call asks no glossary (the page's NidaEngine.MAQSUR495)
+_MAQSUR = frozenset("موسي عيسي يحيي مصطفي مرتضي مجتبي مثني ليلي سلمي بشري هدي لبني نجوي سلوي يعلي كسري بحيري اعشي".split())
 # يَا فَاطِمَ، يَا حَارِ: the name clipped — the page's own short list of the clipped names whose full form is not the tāʾ
 _CLIPPED = {"حار": "حارث", "مال": "مالك", "عام": "عامر", "جعف": "جعفر", "عثم": "عثمان", "منص": "منصور", "صاح": "صاحب", "سعا": "سعاد"}
 
@@ -122,11 +124,7 @@ class NidaReader:
             return N(particle=pf, munada=w0, kind="mudaf", ruling="mansub", sign="yaPlural" if plural else "fathaTaqdiri" if single else "yaDual",
                      mudafIlayh="ي" if "\u0651" in w0[-2:] else rest[1], tail=tail)
         if len(rest) > 1 and t("ى$", w0) and len(f0) >= 3:   # (v495) يَا مُوسَى إِنَّا …: a proper name on an alif, whatever follows it
-            try:
-                pn = oracle.noun(w0)
-            except EngineError:
-                pn = None
-            if pn and t("propn", pn.get("pos") or ""):
+            if f0 in _MAQSUR:
                 return N(particle=pf, munada=w0, kind="mufrad", ruling="mabni", sign="dammaMuqaddar", tail=tail)
         if f0 in ("ايها", "ايتها"):
             return N(particle=pf, munada=w0, kind="ayyuha", ruling="mabni", sign="damma", tabi=rest[1] if len(rest) > 1 and rest[1] else None, tail=tail)

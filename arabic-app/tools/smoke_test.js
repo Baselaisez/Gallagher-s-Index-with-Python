@@ -26339,14 +26339,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
           for (const off of [true, false]) {
             state.progress = JSON.parse(pj); window.__QISSA_JUMP371 = off ? false : undefined; renderLibrary(); window.scrollTo(0, 0);
             jumpTo(st.id, ms.id, 0, mc.n); const o = res[off ? 'off' : 'on'] = { y: window.scrollY, task: sentOf(), sheet: !!sheetInner.querySelector('.ws-head') };
-            await settleW(); Object.assign(o, { y2: window.scrollY, html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); closeSheet(); }
+            const at = () => { const i = sentOf().indexOf(mc.n + ':' + ms.id), b = i >= 0 && storyEl.querySelectorAll('.sentence')[i].getBoundingClientRect(); return b ? b.top + b.height / 2 - innerHeight / 2 - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) / 2 : 1e6; };
+            o.m = at(); await settleW(); Object.assign(o, { y2: window.scrollY, m2: at(), html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); for (let i = 0, q = null; i < 90; i++) { await new Promise(r => requestAnimationFrame(r)); q = at(); o.m3 = q; } { const se = document.scrollingElement; o.end = se.scrollTop + se.clientHeight >= se.scrollHeight - 1 || storyEl.querySelectorAll('.sentence')[sentOf().indexOf(mc.n + ':' + ms.id)].getBoundingClientRect().height > innerHeight * .75; } closeSheet(); }
           delete window.__QISSA_JUMP371; const { on, off } = res, tag = ' (ch ' + mc.n + ')';
           if (!on.sheet) bad('the mid deep link opened no word' + tag);
           if (on.task.some(k => k.split(':')[0] !== String(mc.n)) || on.task.length !== Math.min(mc.sentences.length, 40)) bad('the mid deep link drew more than its chapter in its task: ' + on.task.length + tag);
           if (JSON.stringify(on.later) !== JSON.stringify(off.later)) bad('the window after the mid deep link did not arrive as drawn at once: ' + on.later.length + ' vs ' + off.later.length + tag);
           if (on.html !== off.html) bad('the page after the mid deep link\'s window differs' + tag);
           if (on.flat !== off.flat) bad('SENTENCE_FLAT after the mid deep link differs' + tag);
-          if (on.y !== off.y || on.y2 !== off.y2) bad('the mid deep link scrolled elsewhere: ' + JSON.stringify([on.y, on.y2, off.y, off.y2]) + tag);
+          /* (v495) what the reader sees is asked, not the page's scroll number alone: a head above drawn for the first time is a pixel taller, the number follows it and the sentence does not move. In the middle at once, when the window is in, and 90 frames later (the late chapters above it). */
+          const M = [on.m, on.m2, on.m3, off.m, off.m2, off.m3]; if (Math.abs(on.y - off.y) > 1 || Math.abs(on.y2 - off.y2) > 1 || Math.max(...M) - Math.min(...M) > 1.5 || !(on.end && off.end) /* the page ends there, or the sentence is taller than the room: its asked word is shown instead of its middle */ && M.some(x => Math.abs(x) > 2)) bad('the mid deep link scrolled elsewhere: ' + JSON.stringify([on.y, on.y2, off.y, off.y2, ...M.map(x => +x.toFixed(2))]) + tag);
         }
         state.progress = JSON.parse(pj);
         // «continue reading»: every chapter but the last read
@@ -26370,7 +26372,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
             window.__QISSA_REVIEW372 = off ? false : undefined; renderLibrary(); window.scrollTo(0, 0);
             ReviewNotes.goto({ story: st.id, ch: mc.n, sid: ms.id }); const o = res[off ? 'off' : 'on'] = { task: sentOf() };
             await still(); const el = [...storyEl.querySelectorAll('.sentence')].find(e => { if (e.dataset.id !== ms.id) return false; let h = e.previousElementSibling; while (h && !h.classList.contains('chapter-head')) h = h.previousElementSibling; return h && h.dataset.ch === String(mc.n); }), b = el && el.getBoundingClientRect(), se = document.scrollingElement;
-            Object.assign(o, { y: window.scrollY, mid: !b ? 'none' : se.scrollTop + se.clientHeight >= se.scrollHeight - 1 ? 0 : Math.round(b.top + b.height / 2 - innerHeight / 2), html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); }
+            Object.assign(o, { y: window.scrollY, mid: !b ? 'none' : se.scrollTop + se.clientHeight >= se.scrollHeight - 1 ? 0 : Math.round(b.top + b.height / 2 - innerHeight / 2 - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) / 2), html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); }
           delete window.__QISSA_REVIEW372; const { on, off } = res, tag = ' (review note, ch ' + mc.n + ')';
           const alone = !on.task.some(k => k.split(':')[0] !== String(mc.n)); out.revAlone = (out.revAlone || 0) + (alone ? 1 : 0); out.revN = (out.revN || 0) + 1;
           if (!alone && JSON.stringify(on.task) !== JSON.stringify(off.task)) bad('the review note drew more than its chapter in its task, and not the window the page needs below it: ' + on.task.length + tag);

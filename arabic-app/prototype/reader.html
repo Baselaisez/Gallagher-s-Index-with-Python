@@ -5982,7 +5982,7 @@ const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, a
      about one jump in six ended 60 to 380 px off. The anchoring is off from the jump on, and each frame puts the sentence back until the page has stood still for a third of a second; a scroll that is not ours gives it a new place, out of sight it is let go. */
   free(){ this.pin = null; this.y = null; document.documentElement.style.overflowAnchor = ""; },
   top(){ const e = this.pin, b = e && e.isConnected && e.getBoundingClientRect(); const moved = this.y == null || Math.abs(window.scrollY - this.sy) > 1; if (!b || moved && (b.bottom < 0 || b.top > innerHeight)) { this.free(); return null; } if (moved) this.y = b.top; return b.top; },
-  back(){ const t = this.top(); if (t === null) return false; const d = t - this.y, far = Math.abs(d) >= .5; if (far) window.scrollBy({ top: d, behavior: "instant" }); this.sy = window.scrollY; return far; },
+  back(){ const t = this.top(); if (t === null) return false; const d = t - this.y, far = Math.abs(d) >= 1; /* not half a pixel: the page's scroll is whole pixels, and a sentence centred on a half swung between two of them */ if (far) window.scrollBy({ top: d, behavior: "instant" }); this.sy = window.scrollY; return far; },
   center(e, how){ this.pin = e; this.y = null; document.documentElement.style.overflowAnchor = "none"; e.scrollIntoView(Object.assign({ block: "center" }, how)); this.sy = window.scrollY; this.top(); this.watch(); },
   watch(){ this.still = 0; if (this.run || !this.pin) return; const gen = ++this.gen, step = () => { this.run = 0; if (gen !== this.gen || !this.pin) return; this.still = this.back() ? 0 : this.still + 1; if (!this.pin) return; if (this.settled && this.still > 20) { document.documentElement.style.overflowAnchor = ""; return; } this.run = requestAnimationFrame(step); }; this.run = requestAnimationFrame(step); }, gen: 0,
   hold(draw){ if (this.pin && this.top() !== null) document.documentElement.style.overflowAnchor = "none";
@@ -8585,7 +8585,7 @@ const NIDA_POOL = new GamePool("nida", { units: GamePool.chapters, scan: (u, out
   })) });
 /* (v495-AD) A TRUE MUNADA ONLY: «أَيْ» of explanation and «أَيُّ» of asking call nobody. The token's own iʿrāb line says that the word is called, and it must not
    contradict the sign the round would teach («يَا مُوسَى» is built on a ḍamma, «يَا أَبَانَا» stands by its alif) */
-NIDA_POOL.called495 = (t, m, v) => { const b = x => Joy376.bare(((x || {}).irab || {}).ar), I = b(m).split(/ضمير|في محل/)[0]; if (!/مناد/.test(I) || /استفهام|شرط/.test(b(t))) return false;
+NIDA_POOL.called495 = (t, m, v) => { const b = x => Joy376.bare(((x || {}).irab || {}).ar), I = b(m).split(/ضمير|في محل/)[0]; if (!/مناد/.test(I) || /يجوز/.test(I) /* «يَا عِيسَى ابْنَ مَرْيَمَ»: its line allows two readings */ || /استفهام|شرط/.test(b(t))) return false;
   const s = v.sign || "", mab = /مبني|بناو/.test(I); return !(mab && v.ruling !== "mabni" || /منصوب/.test(I) && !mab && v.ruling !== "mansub" || /بالالف/.test(I.replace(/[أإآ]/g, "ا")) && s === "fatha" || /بالياء/.test(I) && s === "fatha"); };
 const WAQF_POOL = new GamePool("waqf", { units: GamePool.chapters, scan: (u, out, c) => (u.late491 ? [u.late491] : Verse379.free(u)).forEach(sen => {   /* (v379-BEG) no verse gets another ending */
     const t = sen.tokens[sen.tokens.length - 1]; if (!t) return;
@@ -45420,6 +45420,7 @@ class NidaEngine {
   }
   /* (v489) «يَا فَتَى، مَا يُبْكِيكَ؟»: the comma is gone when the call is read, and a word that opens a clause of its own (مَا، هَلْ، لَا، لِمَ، كَيْفَ …) is no muḍāf ilayh — the caller's word stands single before it. «مَنْ» is not in the list: «يَا مَوْلَى مَنْ لَا مَوْلَى لَهُ» annexes it. Switch NidaEngine.off489 */
   static off489 = false;
+  static MAQSUR495 = new Set("موسي عيسي يحيي مصطفي مرتضي مجتبي مثني ليلي سلمي بشري هدي لبني نجوي سلوي يعلي كسري بحيري اعشي".split(" "));   // proper names on an alif: a closed list, so a call asks no glossary (the games open before the shelf is whole)
   static OPENS489 = /^[وف]?(ما|هل|لا|لم|لن|لماذا|ماذا|كيف|اين|متي|اني|قد|لقد|الا|ان|انما|لو|اذا|ليس|سوف)$/;
   // What the last letter of a munada actually shows. Tanwin is kept apart from
   // the plain vowel here — the whole chapter turns on that difference.
@@ -45459,7 +45460,7 @@ class NidaEngine {
     if (!this.offSitta495 && (/^\u0628\u064E\u0646\u0650\u064A$/.test(w0) && rest.length > 1 || /\u064A\u064E?\u0651\u064E?$/.test(w0) && f0.length >= 3)) { const spk = /\u0651/.test(w0.slice(-2));
       return N({ particle: P, munada: w0, kind: "mudaf", ruling: "mansub", sign: /^\u0628\u064E\u0646\u0650\u064A/.test(w0) ? "yaPlural" : /^.\u064F.\u064E\u064A/.test(w0) || !/\u064E\u064A\u064E?\u0651/.test(w0) ? "fathaTaqdiri" : "yaDual", mudafIlayh: spk ? "ي" : rest[1], tail }); }
     /* (v495) «يَا مُوسَى إِنَّا …»: a proper name on an alif is built on the estimated ḍamma whatever follows it */
-    if (!this.offSitta495 && rest.length > 1 && /ى$/.test(w0) && f0.length >= 3) { let n = null; try { n = RootFinder.nounFromCorpus(w0); } catch (e) {} if (n && /propn/.test(n.pos || "")) return N({ particle: P, munada: w0, kind: "mufrad", ruling: "mabni", sign: "dammaMuqaddar", tail }); }
+    if (!this.offSitta495 && rest.length > 1 && /ى$/.test(w0) && f0.length >= 3) { if (this.MAQSUR495.has(f0)) return N({ particle: P, munada: w0, kind: "mufrad", ruling: "mabni", sign: "dammaMuqaddar", tail }); }
     if (f0 === "ايها" || f0 === "ايتها")
       return N({ particle: P, munada: w0, kind: "ayyuha", ruling: "mabni", sign: "damma",
                  tabi: rest[1] || null, tail });
