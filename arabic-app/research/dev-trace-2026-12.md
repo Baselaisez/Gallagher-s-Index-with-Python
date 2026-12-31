@@ -3479,3 +3479,19 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
   - kel495 (51684045): four verb tables and three verbal nouns of its own put right; the originals still with their builder.
   - tas495 started 08:05 in `/home/user/q-tas495`: step 2 of 5 (f061578a).
 - **Not pushed:** all of v495 and v496. **Next:** mot495 and ad495 into `tmp/rel495`, records, figures, whole suite. Newest Actions run still 52156989769 (27 December, success). Free disk 4.6 GB.
+## 2026-12-31 10:24 UTC — v495: both closing turns running (names guard, «kesin»); a freeze of 4–5 s at the first typed letter found in the live page; v496: keyboard, tales, originals and the new look built
+
+- **The owner:** no new message; reading page 67 answers, none new.
+- **Names guard (ad495, 8c632958 + work in the tree, `$S/ad495`):**
+  - 08:36 mended (4b1dc83c): the readers' file 1,751 → 2,178 of 2,201; names 13 → 70 of 70; ordinary words taken for blessed names 10 → 17 of 17 right; gCatechism no longer asks 77 questions that quote the Qurʾān; gGhost 7,176 → 5,864. Price: the green tick on right sentences 619 → 457 of 866.
+  - 09:32 its last reader (READ5: 853 inputs, 2,285 questions) said **mend first**. Of about 125 bare sentences «verb + الله» about 45 come out wrong, most of them made wrong by this stream itself: غفر الله لي → «bağışlandı | Allah», أغرق الله فرعون → «boğulurum». المسيح الدجال was given Îsâ's title, النبي الكاذب the ﷺ, and a Name was read where the word is only the object (هزم الله الجبار). The owner had been told at 08:50 that all names were known; he was told at 09:38 that this was not the end of it.
+  - Since 09:38 the last mend, by rule and not by list: the readers' file of READ5 now 817 of 821, the older one unchanged at 2,178 of 2,201; the sweep over every verb of the lexicon is being written.
+- **Rule engine (mot495):** the two last readers: 749 + 1,027 new sentences, 1,154 + 1,879 «kesin», 27 + 40 false ones of this stream (109 with the older gauge's). Frames that fall on ordinary sentences: nidāʾ, mafʿūl bih, doer, naʿt in jarr, iḍāfa. The closing turn narrows or silences them; no reading follows it. Its own count now: 0 false on the regression file, 1,255 right; ʿaṭf in jarr silenced; the live fault «بَيْتِي الْجَدِيدِ» (read as muḍāf ilayh) mended with it.
+- **A live fault of speed, found 08:37:** typing the first letter in Zabt, Anla or Tertîb straight after opening the page holds it 3.9–5.1 s in ONE task at 4x CPU, on the live page and on the merged one. After six seconds of rest nothing is long. Cause: the typed reading does the whole warm-up itself. `ilk495` (`/home/user/q-ilk495`) works on it since 08:52, still measuring. The 2.4–2.9 s that klv495 saw at 1x came from the stale model and are gone with the fitted one (0.35–0.68 s).
+- **v496, nothing of it merged:**
+  - klv495 f8383430: keyboard and table, done.
+  - yen495 7a37add3: twelve easy tales, mended after the second reader (63 checks green).
+  - kel495 91694cdd: eight originals of Kalīla; second reader: mend first, eleven findings, the main ones cards that say another word than the iʿrāb line («بَعْدَ» glossed «some»); mender at work.
+  - tas495 de5b1b4a: the new look of Deck, Progress, story head and story end, five steps built; two second readers at work.
+- **Disk:** 3.4 GB free; the voice trial's Python environment (1.7 GB, list of packages kept) removed.
+- **Not pushed:** all of v495 and v496. **Next:** the three v495 streams into `tmp/rel495`, records, figures, whole suite. Newest Actions run 52156989769 (27 December, success).
