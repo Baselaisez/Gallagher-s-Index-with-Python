@@ -1,7 +1,7 @@
 {
  "tag": "sira",
  "wave": "v359-S",
- "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's. Instalment 3 (v371-N, chapters 113–116): the audit listed 7 new records on the package, judged here (5 E, 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on the opening letters, «بَيْنَ» two taʿalluqs); none was the author's. Instalment 4 (v371-N, chapters 117–120): the audit listed 7 new records; one was the author's (117:s2:10 «الْمُسْلِمِينَ» after «مِنْ» given the kasra by the kit's MJ helper — corrected to the yāʾ of the sound plural; listed under «corrected»), the other 6 judged E here. Instalments 5–6 (v371-N, chapters 121–125): ONE audit after both listed 11 new records, judged here (7 E; 4 C with book lines — the name «الْعَاصِ» written without its yāʾ, Ibn ʿAqīl l. 760 on the manqūṣ; three ẓurūf with two taʿalluqs); none the author's. Round 4 (v371-N2, chapters 126–128): ONE audit listed 3 new records on the package (and none gone elsewhere), judged here (2 E; 1 C with a book line — «بَعْدَ» with two taʿalluqs); none the author's. ROUND 5 (v372-STO, chapters 129–131): one audit after the three; 2 new records, both the case layer on 130:s3 (E), none the author's, none gone.",
+ "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's. Instalment 3 (v371-N, chapters 113–116): the audit listed 7 new records on the package, judged here (5 E, 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on the opening letters, «بَيْنَ» two taʿalluqs); none was the author's. Instalment 4 (v371-N, chapters 117–120): the audit listed 7 new records; one was the author's (117:s2:10 «الْمُسْلِمِينَ» after «مِنْ» given the kasra by the kit's MJ helper — corrected to the yāʾ of the sound plural; listed under «corrected»), the other 6 judged E here. Instalments 5–6 (v371-N, chapters 121–125): ONE audit after both listed 11 new records, judged here (7 E; 4 C with book lines — the name «الْعَاصِ» written without its yāʾ, Ibn ʿAqīl l. 760 on the manqūṣ; three ẓurūf with two taʿalluqs); none the author's. Round 4 (v371-N2, chapters 126–128): ONE audit listed 3 new records on the package (and none gone elsewhere), judged here (2 E; 1 C with a book line — «بَعْدَ» with two taʿalluqs); none the author's. ROUND 5 (v372-STO, chapters 129–131): one audit after the three; 2 new records, both the case layer on 130:s3 (E), none the author's, none gone. ROUND 8 (v495-NDW, chapters 141–149 and the four easy retellings hadith-sira-sahl-*): one audit after all; 15 new records on them, 14 judged here (13 E, 1 C with a book line), one the author's and mended (146:s7:1).",
  "corrected": [
   {
    "engine": "jumla",
@@ -32,6 +32,13 @@
    "engine": "sign",
    "key": "al-sira-al-nabawiyya-nadwi:117:s2:10",
    "word": "الْمُسْلِمِينَ"
+  },
+  {
+   "key": "al-sira-al-nabawiyya-nadwi:146:s7:1",
+   "engine": "adab",
+   "word": "فَالْجَهْلُ",
+   "why": "the line named the mubtadaʾ and not where its khabar is (two sentences on, «أَكْثَرُ» 146:s9:0); it says so now",
+   "wave": "v495-NDW round 8"
   }
  ],
  "records": [
@@ -765,6 +772,155 @@
    "verdict": "E",
    "why": "«كَانَ يَعْرِفُ مَنْزِلَتَهُ عِنْدَ قُرَيْشٍ» — what is «with Quraysh» is his standing, not the knowing: the ẓarf hangs on «مَنْزِلَتَهُ», a noun of the verb's meaning (نَزَلَ), as the line says; the engine takes the verb «يَعْرِفُ», the nearest written governor.",
    "round": "v373-INT"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:144:s3:1",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "144",
+   "sen": "s3",
+   "word": "كُلَّمَا",
+   "verdict": "E",
+   "why": "«كُلَّمَا أَحَسَّ … نَادَى»: «كُلَّمَا» hangs on its answer «نَادَى», written later in the sentence; the engine finds no written governor and offers an omitted one.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:144:s5:3",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "144",
+   "sen": "s5",
+   "word": "بَيْنَ",
+   "verdict": "C",
+   "why": "«وَاجْتَمَعُوا إِلَيْهِ بَيْنَ رَجُلٍ يَجِيءُ … وَبَيْنَ رَجُلٍ يَبْعَثُ»: the ẓarf may hang on an omitted ḥāl of the wāw (the line: some coming, some sending) or on «اجْتَمَعُوا»; the sense is the same.",
+   "wave": "v495-NDW round 8",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:145:s3:5",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "145",
+   "sen": "s3",
+   "word": "يَرَى",
+   "verdict": "E",
+   "why": "«قَدْ وَقَفَ عَلَى جَبَلٍ يَرَى مَا أَمَامَهُ»: it is the man who sees, not the mountain; the clause is a ḥāl of the doer of «وَقَفَ», as the line says.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:146:s3:10",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "146",
+   "sen": "s3",
+   "word": "أَوْضَحَ",
+   "verdict": "E",
+   "why": "«فَلَمْ تَكُنْ طَرِيقٌ أَقْصَرَ … وَلَا أُسْلُوبٌ أَوْضَحَ»: conjoined to «أَقْصَرَ», the khabar of «تَكُنْ», so in nasb; the engine reads it the naʿt of «أُسْلُوبٌ». (With «كَانَ» taken as complete both words would be a naʿt in rafʿ; asked in research/hoca-ndw495.md.)",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:146:s5:12",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "146",
+   "sen": "s5",
+   "word": "حِكْمَةَ",
+   "verdict": "E",
+   "why": "«بِحِكْمَةٍ لَا حِكْمَةَ فَوْقَهَا»: the noun of the «لَا» that denies the kind, built on the fatḥa; the engine takes «لَا» for a conjunction.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:149:s1:19",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "149",
+   "sen": "s1",
+   "word": "مَعَهُ",
+   "verdict": "E",
+   "why": "«ضَعُفَ عَنْ نُصْرَتِهِ وَالْقِيَامِ مَعَهُ»: what is «with him» is the standing, a maṣdar; the engine takes the verb «ضَعُفَ».",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:149:s3:6",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "149",
+   "sen": "s3",
+   "word": "حَتَّى",
+   "verdict": "E",
+   "why": "«… عَلَى أَنْ أَتْرُكَ هٰذَا الْأَمْرَ حَتَّى يُظْهِرَهُ اللهُ … مَا تَرَكْتُهُ»: the end-point is of the not leaving (I will not leave it until …), which the answer shows; hung on «أَتْرُكَ», as the engine has it, the sense is turned round.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "sign",
+   "key": "al-sira-al-nabawiyya-nadwi:149:s7:2",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "149",
+   "sen": "s7",
+   "word": "اللهِ",
+   "verdict": "E",
+   "why": "«فَوَ اللهِ»: the line names the letter («وَاوِ الْقَسَمِ») and the sign after it («الْكَسْرَةُ»); the engine reads the letter's name as the sign.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:149:s7:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "149",
+   "sen": "s7",
+   "word": "أُسْلِمُكَ",
+   "verdict": "E",
+   "why": "«فَوَ اللهِ لَا أُسْلِمُكَ»: the answer of the oath, without a seat; the engine takes the noun sworn by for a mubtadaʾ.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:149:s7:6",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "149",
+   "sen": "s7",
+   "word": "أَبَدًا",
+   "verdict": "E",
+   "why": "«لَا أُسْلِمُكَ لِشَيْءٍ أَبَدًا»: the ẓarf of time hangs on the written verb «أُسْلِمُ»; nothing is left out.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "sign",
+   "key": "hadith-sira-sahl-al-safa:1:s7:13",
+   "pkg": "hadith-sira-sahl-al-safa",
+   "ch": "1",
+   "sen": "s7",
+   "word": "مُصَدِّقِيَّ",
+   "verdict": "E",
+   "why": "«مُصَدِّقِيَّ»: a sound plural joined to the yāʾ of «me»: its nasb is by the yāʾ, its nūn dropped, the two yāʾs one; the fatḥa the engine reads is the pronoun's.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "jumla",
+   "key": "hadith-sira-sahl-hilf-al-fudul:1:s1:5",
+   "pkg": "hadith-sira-sahl-hilf-al-fudul",
+   "ch": "1",
+   "sen": "s1",
+   "word": "جَاءَ",
+   "verdict": "E",
+   "why": "«أَنَّ رَجُلًا غَرِيبًا جَاءَ»: the clause is the khabar of «أَنَّ», which has no other; the engine makes it a second naʿt.",
+   "wave": "v495-NDW round 8"
+  },
+  {
+   "engine": "taalluq",
+   "key": "hadith-sira-sahl-hilf-al-fudul:1:s10:7",
+   "pkg": "hadith-sira-sahl-hilf-al-fudul",
+   "ch": "1",
+   "sen": "s10",
+   "word": "مَعَهُمْ",
+   "verdict": "E",
+   "why": "«وَكَانَ النَّبِيُّ … مَعَهُمْ فِي ذَلِكَ الْعَهْدِ»: the ẓarf is the khabar of «كَانَ» and hangs on what is left out, as the line says; the engine hangs it on «كَانَ» itself.",
+   "wave": "v495-NDW round 8"
   }
  ]
 }

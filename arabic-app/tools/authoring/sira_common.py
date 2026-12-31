@@ -25,9 +25,10 @@ certain from the lexicon and the grammar is left unwritten and listed for the ho
 (letters and received marks), honorifics as printed.
 """
 import pathlib, sys, json, re, unicodedata
+from collections import Counter
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from khasais_common import *          # noqa: F401,F403 — tok, seg, X, SEN, NOTE, NN/NV/NP, the house wordings …
-from amthal_common import finish as _finish, ROOT, OUT_ROOT, N, PRON, PRON_AR
+from amthal_common import ROOT, OUT_ROOT, N, PRON, PRON_AR
 
 SLUG = "al-sira-al-nabawiyya-nadwi"
 SRC = ROOT / "research/sources/al-sira-al-nabawiyya-nadwi-src.txt"
@@ -80,6 +81,16 @@ CHAPTER_IDS = [
     (138, "بين يدي ورقة بن نوفل", 173),
     (139, "إسلام خديجة رضي الله عنها وأخلاقها", 174),
     (140, "إسلام علي بن أبي طالب، وزيد بن حارثة رضي الله عنهما", 174),
+    # (v495-NDW, round 8) appended:
+    (141, "إسلام أبي بكر بن أبي قحافة وفضله في الدعوة إلى الإسلام", 174),
+    (142, "إسلام أشراف من قريش", 175),
+    (143, "الدعوة جهارا على جبل الصفا", 175),
+    (144, "الدعوة جهارا على جبل الصفا", 176),
+    (145, "الدعوة جهارا على جبل الصفا", 176),
+    (146, "الحكمة البليغة في الدعوة والتعليم", 176),
+    (147, "إظهار قومه العداوة وحدب أبي طالب عليه", 177),
+    (148, "بين رسول الله صلى الله عليه وسلم وأبي طالب", 178),
+    (149, "بين رسول الله صلى الله عليه وسلم وأبي طالب", 178),   # his own section goes on; the editor's bracketed heading quotes the weak report, and that is no title of ours
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "
@@ -180,9 +191,10 @@ def manifest(chapters_meta, hoca=(), left=(), extra=("", "", "")):
     pages), the chapter-id scheme, what is left out and why, the vowelling, the points left for the hoca and the owner's permission"""
     K = len(chapters_meta)
     last = chapters_meta[-1]
-    parts_en = "; ".join(f"ch. {m['n']} «{m['title']['ar']}» (printed pp. {m['pages']}): {m['en']}" for m in chapters_meta)
-    parts_tr = "; ".join(f"Bölüm {m['n']} «{m['title']['ar']}» (matbû s. {m['pages']}): {m['tr']}" for m in chapters_meta)
-    parts_ar = "؛ ".join(f"الْفَصْلُ {m['n']} «{m['title']['ar']}» (ص {m['pages']})" for m in chapters_meta)
+    inner = lambda m: m['title']['ar'].replace("«", "‹").replace("»", "›")              # a name quoted inside a quoted title (ch. 143–145: «الصفا»)
+    parts_en = "; ".join(f"ch. {m['n']} «{inner(m)}» (printed pp. {m['pages']}): {m['en']}" for m in chapters_meta)
+    parts_tr = "; ".join(f"Bölüm {m['n']} «{inner(m)}» (matbû s. {m['pages']}): {m['tr']}" for m in chapters_meta)
+    parts_ar = "؛ ".join(f"الْفَصْلُ {m['n']} «{inner(m)}» (ص {m['pages']})" for m in chapters_meta)
     hz_en = ("LEFT FOR THE SCHOLAR: " + "; ".join(h[0] for h in hoca) + ". ") if hoca else ""
     hz_tr = ("HOCAYA BIRAKILANLAR: " + "; ".join(h[1] for h in hoca) + ". ") if hoca else ""
     hz_ar = ("وَتُرِكَ لِلْعَالِمِ الْمُرَاجِعِ " + str(len(hoca)) + " مَوَاضِعَ مَذْكُورَةٌ فِي الْإِنْكِلِيزِيَّةِ وَالتُّرْكِيَّةِ. ") if hoca else ""
@@ -244,30 +256,71 @@ def finish(CHAPS, metas, NEW_GLOSS, MANIFEST, **kw):
         assert fold(m["title"]["ar"]) == fold(led[1]), ("the heading is the ledger's", n, m["title"]["ar"])
     guard(CHAPS)
     TITLES = [m["title"] for m in metas]
-    # (v371-N) a key the Sīra coined and a LATER package reused for the SAME lemma (kinana — v365-S2's ʿIqd took it with the same
-    # lemma) is one claim, not a clash: the proverbs' finish refuses any other holder, so such a key is handed to it as an old key
-    # and the Sīra's own entry is written back unchanged afterwards (the built glossary is byte-identical to the one before).
-    SAMPLES = ROOT / "content/samples"
-    OTHER = {d.name: json.loads((d / "glossary.json").read_text(encoding="utf-8"))["entries"] for d in SAMPLES.iterdir()
-             if d.name != SLUG and (d / "glossary.json").exists()}
-    _lid = lambda e: re.sub("[ً-ٰ]", "", unicodedata.normalize("NFC", e.get("lemma", "")))
-    SHARED = {k: e for k, e in NEW_GLOSS.items() if [p for p in OTHER if k in OTHER[p]] and e.get("pos") != "verb"
-              and all(_lid(OTHER[p][k]) == _lid(e) for p in OTHER if k in OTHER[p])}
-    PKG = _finish(SLUG, TITLES, [S for n, S in CHAPS], {k: e for k, e in NEW_GLOSS.items() if k not in SHARED}, MANIFEST, **kw)
-    if SHARED:
-        gl = json.loads((PKG / "glossary.json").read_text(encoding="utf-8"))
-        for k, e in SHARED.items(): gl["entries"][k] = e
-        (PKG / "glossary.json").write_text(json.dumps(gl, ensure_ascii=False, indent=1), encoding="utf-8")
-    man = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
-    for i, (n, S) in enumerate(CHAPS, 1):
-        (PKG / f"chapters/{i}.json").rename(PKG / f"chapters/tmp{n}.json")
+    return _write(CHAPS, TITLES, NEW_GLOSS, MANIFEST, **kw)
+
+# (v495-NDW) THE CHAPTERS UP TO `KEPT` ARE TAKEN AS THEY STAND ON THE SHELF. Since v373 the hoca's approved mends went into the package's JSON itself (words of
+# chapters 117 and 120, some glosses and paradigms), and later packages hold keys the Sīra coined: a rebuild from the modules would undo the first and stops
+# on the second. So the installed files of those chapters are written back byte for byte, every glossary entry and paradigm they use is the installed one,
+# and only the later chapters are built from their modules. A later wave raises KEPT when its own chapters have been read and mended on the shelf.
+KEPT = 140
+def _write(CHAPS, TITLES, NEW_GLOSS, MANIFEST, GLOSS_HERE=None, V_NEW=None):
+    GLOSS_HERE, V_NEW = GLOSS_HERE or {}, V_NEW or {}
+    SAMPLES, PKG = ROOT / "content/samples", OUT_ROOT / SLUG
+    load = lambda f: json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    lid = lambda e: re.sub("[ً-ٰ]", "", unicodedata.normalize("NFC", e.get("lemma", "")))
+    keys = lambda S: {x["lex"] for s in S for t in s["tokens"] for x in [t, *t.get("segments", [])]}
+    kept = {n: (SAMPLES / SLUG / f"chapters/{n}.json").read_bytes() for n, S in CHAPS if n <= KEPT}
+    old_g, old_v = load(SAMPLES / SLUG / "glossary.json")["entries"], load(SAMPLES / SLUG / "morphology.json")["verbs"]
+    old = set().union(*(keys(json.loads(b)["sentences"]) for b in kept.values()))
+    GLOSS, VERBS = {k: e for k, e in old_g.items() if k in old}, {k: v for k, v in old_v.items() if k in old}
+    assert old <= set(GLOSS), sorted(old - set(GLOSS))
+    G = {d.name: load(d / "glossary.json").get("entries", {}) for d in sorted(SAMPLES.iterdir()) if d.name != SLUG and not d.name.startswith("hadith-sira-") and (d / "glossary.json").exists()}
+    M = {p: load(SAMPLES / p / "morphology.json").get("verbs", {}) for p in G}
+    new = set().union(*(keys(S) for n, S in CHAPS if n > KEPT)) if any(n > KEPT for n, S in CHAPS) else set()
     for n, S in CHAPS:
-        f = PKG / f"chapters/tmp{n}.json"
-        d = json.loads(f.read_text(encoding="utf-8")); d["chapter"] = n
-        (PKG / f"chapters/{n}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8"); f.unlink()
+        if n > KEPT: S[:] = _tidy(S)
+    clash = sorted(k for g in LATE_GLOSS for k in g if k in old)
+    assert not clash, ("the kept chapters use this key: a new sense needs a key of its own", clash)
+    for k in sorted(new - old):
+        if k in NEW_GLOSS:
+            hit = [p for p in G if k in G[p] and lid(G[p][k]) != lid(NEW_GLOSS[k])]
+            assert not hit, ("a key is a global claim — taken", k, hit)
+            GLOSS[k] = NEW_GLOSS[k]
+        else:
+            holders = [(p, G[p][k]) for p in G if k in G[p]]
+            assert holders, ("no entry on the shelf and none in NEW", k)
+            best = Counter(lid(e) for p, e in holders).most_common(1)[0][0]; group = [(p, e) for p, e in holders if lid(e) == best]
+            gl = Counter(json.dumps(e.get("gloss"), ensure_ascii=False, sort_keys=True) for p, e in group).most_common(1)[0][0]
+            GLOSS[k] = json.loads(json.dumps(next(e for p, e in group if json.dumps(e.get("gloss"), ensure_ascii=False, sort_keys=True) == gl)))
+            if k in GLOSS_HERE: GLOSS[k]["gloss"] = {"en": GLOSS_HERE[k][0], "tr": GLOSS_HERE[k][1]}
+        if GLOSS[k].get("pos") == "verb":
+            VERBS[k] = V_NEW.get(k) or next(M[p][k] for p in G if k in M[p] and lid(G[p].get(k, {})) == lid(GLOSS[k]))
+    late = {k for m in LATE_NEW for k in m}
+    assert not (late - new), ("unused new keys", sorted(late - new)); assert not (late & old), ("a new key the kept chapters hold", sorted(late & old))
+    (PKG / "chapters").mkdir(parents=True, exist_ok=True)
+    for f in (PKG / "chapters").glob("*.json"): f.unlink()
+    for n, S in CHAPS:
+        b = kept.get(n) or json.dumps({"chapter": n, "sentences": S}, ensure_ascii=False, indent=1).encode()
+        (PKG / f"chapters/{n}.json").write_bytes(b)
+    man = dict(MANIFEST); man.setdefault("id", SLUG); man.setdefault("storyGroup", SLUG)
     man["chapters"] = [{"n": n, "title": t} for (n, S), t in zip(CHAPS, TITLES)]
-    (PKG / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    was = load(SAMPLES / SLUG / "manifest.json")
+    for k in was:                                    # what later waves set on the shelf (published, reviewed, …) stays
+        if k not in man: man[k] = was[k]
+    for name, d in (("manifest", man), ("glossary", {"entries": GLOSS}), ("morphology", {"verbs": VERBS})):
+        (PKG / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(SLUG, "chapters", len(CHAPS), "of them kept", len(kept), "gloss", len(GLOSS), "verbs", len(VERBS), "new keys", len(set(GLOSS) - old), "->", PKG)
     return PKG
+
+LATE_NEW, LATE_GLOSS = [], []   # the NEW and GLOSS_HERE dictionaries of the chapters after KEPT (the driver fills them)
+def _tidy(S):
+    """the proverbs' finish does the same: a derived verb carries its own form's page and not the trilateral one; no segment opens on a bare mark"""
+    DERIVED = {"form-ii-verbs", "form-iii-verbs", "form-iv-verbs", "form-v-verbs", "form-vi-verbs", "form-vii-verbs", "form-viii-verbs", "form-x-verbs", "rubai-babs"}
+    for s in S:
+        for t in s["tokens"]:
+            if DERIVED & set(t.get("grammar", [])) and "thulathi-mujarrad-babs" in t["grammar"]: t["grammar"].remove("thulathi-mujarrad-babs")
+            for x in t.get("segments", []): x["form"] = x["form"].lstrip("ًٌٍَُِّْ")
+    return S
 
 def T(full, lex, pos, g, ar, en, tr, p=None, pre=(), enc=None, s=None, spos=None, segs=None):
     """one token (khasais_common.X) — or with its segments given whole (`segs`: [(form, lex, pos), …]) for shapes X does not cut"""

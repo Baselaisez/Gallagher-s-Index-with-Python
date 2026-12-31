@@ -1,0 +1,12 @@
+# hadith-sira-sahl-* — the received sayings quoted in the four easy retellings (v495-NDW), copied كما هو from al-Maktaba al-Shamela (shamela.ws), book 1681:
+#   «صحيح البخاري» — أبو عبد الله محمد بن إسماعيل البخاري (ت ٢٥٦ هـ)؛ الطبعة السلطانية، بولاق ١٣١١ هـ، صوّرتها دار طوق النجاة
+# The e-text's own letters, vowels and punctuation are untouched; ⦗n⦘ is its mark of a new printed page, «﵁» «﵄» «ﷺ» its signs.
+# A line «[…]» marks where the passage goes on. tools/authoring/author_sira_sahl.py stops when a word of a saying differs from these lines by a letter or a vowel
+# (the spelling of the shelf apart: «اللَّهُ» for «اللهُ»). Saved BEFORE authoring, 2026-12-30.
+# The third saying (the pact of al-Fuḍūl) is al-Nadwī's own quotation and is taken token by token from «al-sira-al-nabawiyya-nadwi», ch. 125 s2.
+
+# no. 2262 — https://shamela.ws/book/1681/3586 — printed 3:88 (كتاب الإجارة، باب رعي الغنم على قراريط)
+[…] عَنِ النَّبِيِّ ﷺ قَالَ: «مَا بَعَثَ اللهُ نَبِيًّا إِلَّا رَعَى الْغَنَمَ. فَقَالَ أَصْحَابُهُ: وَأَنْتَ، فَقَالَ: نَعَمْ، كُنْتُ أَرْعَاهَا عَلَى قَرَارِيطَ لِأَهْلِ مَكَّةَ.»
+
+# no. 4971 — https://shamela.ws/book/1681/7409 — printed 6:179 (كتاب التفسير، سورة تبت)
+[…] خَرَجَ رَسُولُ اللهِ ﷺ حَتَّى صَعِدَ الصَّفَا، فَهَتَفَ: يَا صَبَاحَاهْ، فَقَالُوا: مَنْ هَذَا؟ فَاجْتَمَعُوا إِلَيْهِ، فَقَالَ: أَرَأَيْتُمْ إِنْ أَخْبَرْتُكُمْ أَنَّ خَيْلًا تَخْرُجُ مِنْ سَفْحِ هَذَا الْجَبَلِ، أَكُنْتُمْ مُصَدِّقِيَّ؟ قَالُوا: مَا جَرَّبْنَا عَلَيْكَ كَذِبًا، قَالَ: فَإِنِّي نَذِيرٌ لَكُمْ بَيْنَ يَدَيْ عَذَابٍ شَدِيدٍ، […]
