@@ -10604,10 +10604,10 @@ function formCandidates(surface){
 // because the comparison below is per-LETTER, and a string comparison cannot
 // tell which letter a stray mark belongs to.
 function sjMarks(s){
-  const out = [];
-  for (const ch of (s || "").normalize("NFC")) {
-    if (/[ء-يٱ]/.test(ch)) out.push({ l: ch, m: "" });
-    else if (/[ً-ٰٕ]/.test(ch) && out.length) out[out.length - 1].m += ch;
+  const out = []; s = (s || "").normalize("NFC");
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i);   /* (v495-ILK) the two classes ء-ي ٱ and U+064B–0670 by number: this runs a hundred thousand times when the shelf's verbs are read */
+    if (c >= 0x621 && c <= 0x64A || c === 0x671) out.push({ l: s[i], m: "" });
+    else if (c >= 0x64B && c <= 0x670 && out.length) out[out.length - 1].m += s[i];
   }
   return out;
 }
@@ -10906,6 +10906,40 @@ function findFormInParadigm(morph, surface, exactOnly){
   }
   return null;
 }
+/* ==== v495-ILK BEGIN (late) ==== */
+/* the letters of a written word (ء-ي, ٱ read as ا): stripAr(f).replace(/[^ء-يٱ]/g, "") in one walk, without the two expressions */
+function bare495(f){ let s = "", a = -1; const n = f.length; for (let i = 0; i < n; i++) { const c = f.charCodeAt(i); if (c >= 0x621 && c <= 0x64A) { if (a < 0) a = i; } else { if (a >= 0) { s += f.slice(a, i); a = -1; } if (c === 0x671) s += "\u0627"; } } return a < 0 ? s : a ? s + f.slice(a) : s + f; }
+/* the letters of sjMajhul(f, past), f in NFC, without writing that passive out: each letter and which marks stand on it. A cell with a sign that is no
+   letter and no plain mark, or with a mark twice, goes the long way (null) */
+const _pl495 = new Uint16Array(64), _pm495 = new Uint8Array(64);
+function passBare495(f, past){
+  const L = _pl495, K = _pm495, len = f.length; let n = 0; if (len > 60) return null;
+  for (let i = 0; i < len; i++) { const c = f.charCodeAt(i); if (c >= 0x621 && c <= 0x64A) { L[n] = c; K[n++] = 0; } else if (c >= 0x64B && c <= 0x652 && n) { const b = 1 << (c - 0x64B); if (K[n - 1] & b) return null; K[n - 1] |= b; } else return null; }
+  if (n < 3) return "";
+  const A = 8, U = 16, I = 32, SH = 64, O = 128, F = SH;   // fatḥa, ḍamma, kasra, shadda, sukūn; only the shadda stays when a vowel is set
+  let suf = 0; if (past) { const a = L[n - 1], ka = K[n - 1], b = L[n - 2], kb = K[n - 2], N = 0x646, T = 0x62A;   // the person's ending: ْ then نَ تُ تَ تِ نَا تُمْ تُمَا تُنَّ
+    if (a === N && ka === A || a === T && (ka === U || ka === A || ka === I)) suf = 1;
+    else if (a === 0x627 && !ka && b === N && kb === A || a === 0x645 && ka === O && b === T && kb === U || a === N && ka === (A | SH) && b === T && kb === U) suf = 2;
+    else if (a === 0x627 && !ka && b === 0x645 && kb === A && L[n - 3] === T && K[n - 3] === U) suf = 3;
+    if (suf && (n - suf < 2 || !(K[n - suf - 1] & O))) { if (n - suf < 2) return null; suf = 0; } }
+  if (past && n >= 4) {
+    if (L[0] === 0x62A && K[0] & A && K[1] & A && !(K[1] & SH) && (K[2] & SH || L[2] === 0x627)) { K[1] = K[1] & F | U; if (L[2] === 0x627) L[2] = 0x648; }
+    else if (L[0] === 0x627 && K[1] & O && K[2] & A && n >= 5) K[2] = K[2] & F | U; }
+  K[0] = K[0] & F | U;
+  let k = n - 2; const w = L[n - 2], z = L[n - 1], long = c => c === 0x648 || c === 0x64A;
+  if (n >= 5 && ((long(w) || w === 0x627) && z === 0x646 || w === 0x648 && z === 0x627)) k = n - 4;
+  if (suf) k = n - suf - 2;
+  if (k < 0) return null; if (L[k] === 0x627 && k > 0) k--;
+  K[k] = K[k] & F | (past ? I : A);
+  // the nāqiṣ: a fatḥa (and its shadda), then ي or و at the end, or before نَ، انِ، ونَ
+  const fat = i => i >= 0 && !!(K[i] & A) && !(K[i] & (U | I | O));
+  if (long(L[n - 1]) && !K[n - 1] && fat(n - 2)) L[n - 1] = 0x649;
+  else if (L[n - 1] === 0x646) { if (K[n - 1] === A && L[n - 2] === 0x648 && !K[n - 2] && n >= 4 && long(L[n - 3]) && fat(n - 4)) { L[n - 3] = 0x648; L[n - 2] = 0x646; n--; }
+    else if (K[n - 1] === I && L[n - 2] === 0x627 && !K[n - 2] && n >= 4 && long(L[n - 3]) && fat(n - 4)) L[n - 3] = 0x64A;
+    else if (K[n - 1] === A && long(L[n - 2]) && fat(n - 3)) L[n - 2] = 0x64A; }
+  let s = ""; for (let i = 0; i < n; i++) s += String.fromCharCode(L[i]); return s;
+}
+/* ==== v495-ILK END ==== */
 /* (wave 136) every BARE skeleton findFormInParadigm can match for a paradigm: the stored cells, the passive the
    matcher builds from each active cell (sjMajhul), and each derivation it tries beside a cell — the group's wāw plural
    and the ت/أ/ن persons of the stored majhūl muḍāriʿ, the dual / plural / she / you / we / women's forms of the stored
@@ -10917,17 +10951,14 @@ function paradigmBares136(m){
   const out = new Set(); if (!m) return out;
   const nfc = f => String(f || "").normalize("NFC");
   const add = b => { if (b) out.add(b); };
-  const stored = [];
-  for (const k of ["amr", "mazi", "mudari"]) if (Array.isArray(m[k])) m[k].forEach((f, i) => { if (f) stored.push([k, nfc(f), i]); });
-  for (const k of ["mansub", "majzum", "majzum2", "majhulMazi", "majhulMudari"]) if (typeof m[k] === "string" && m[k]) stored.push([k, nfc(m[k]), 0]);
-  for (const [k, f, i] of stored) {
-    const B = stripAr(f).replace(/[^ء-يٱ]/g, ""); add(B);
-    if (k === "mazi" || k === "mudari") { let mj = null; try { mj = sjMajhul(f, k === "mazi"); } catch (e) { mj = null; } if (mj) add(stripAr(mj).replace(/[^ء-يٱ]/g, "")); }
+  const cell = (k, f) => { const B = bare495(f); add(B);
+    if (k === "mazi" || k === "mudari") { let p = passBare495(f, k === "mazi"); if (p === null) { let mj = null; try { mj = sjMajhul0(f, k === "mazi"); } catch (e) { mj = null; } p = mj ? bare495(mj) : ""; } add(p); }   /* (v495-ILK) */
     if (k === "majhulMudari") { add(B + "ون"); if (/^ي/.test(B)) for (const p of ["ت", "أ", "ن"]) add(p + B.slice(1)); }
     if (k === "majhulMazi") { add(B + "ا"); add(B + "وا"); if (/ي$/.test(B)) add(B.slice(0, -1) + "وا"); add(B + "ت"); add(B + "نا"); add(B + "ن"); }
     if (/^majzum2?$/.test(k) && /^[يت]/.test(B)) { add("أ" + B.slice(1)); add("ن" + B.slice(1)); }
-    if (/^(majzum|mansub|majzum2)$/.test(k) && /^ي/.test(B)) for (const p of ["ن", "أ", "ت"]) add(p + B.slice(1));
-  }
+    if (/^(majzum|mansub|majzum2)$/.test(k) && /^ي/.test(B)) for (const p of ["ن", "أ", "ت"]) add(p + B.slice(1)); };
+  for (const k of ["amr", "mazi", "mudari"]) if (Array.isArray(m[k])) for (const f of m[k]) if (f) cell(k, nfc(f));
+  for (const k of ["mansub", "majzum", "majzum2", "majhulMazi", "majhulMudari"]) if (typeof m[k] === "string" && m[k]) cell(k, nfc(m[k]));
   return out;
 }
 // The cell's name, madrasah-style: tense + person, in all three tongues.
@@ -15015,12 +15046,12 @@ class RootFinder {
        is its twin. Python twin: NounLexicon.majority373. Switch RootFinder.offMaj373 (before the index is built) */
     if (!this.offMaj373) for (const [b, v] of m) { const t = v.twin337; if (!t || v.pos !== "propn" || !t.verbal) continue; const hc = held373.get(b + "|" + String(v.lemma || "").normalize("NFC")) || [0, 0];
       if (hc[1] > hc[0]) { t.twin337 = v; t.alts = v.alts; delete v.twin337; delete v.alts; m.set(b, t); } }
-    if (use378) this.orderNouns378(m, weak, use378);
+    yield; if (use378) this.orderNouns378(m, weak, use378); yield;   /* (v495-ILK) the end of the walk in pieces too */
     /* >>> v380-RUL (d) «يُبْنَى عَلَى الفتح», typed bare: one story brought the man الْفَتْح and the noun فَتْح, which ten times as many glossaries hold, lost its article's form to him (eight times: الْمَلِك 4, مَلِك 32). A name of at most five glossaries that is a common noun
        with «ال», vowel for vowel (not الصِّدِّيق, صَدِيق), gives the UNMARKED word to that noun; the word with its marks keeps the name. Python twin: NounLexicon.common380. Switch RootFinder.offCommon380 (before the index is built) <<< */
     if (!this.offCommon380) for (const [b, v] of m) { if (v.pos !== "propn" || !b.startsWith("ال")) continue; const c = m.get(b.slice(2)); if (!c || c.viaPlural || !/^(noun|adj)/.test(c.pos || "")) continue; const h = (k, q) => held373.get(k + "|" + String(q.lemma || "").normalize("NFC")) || [0, 0], n = h(b, v)[0], q = h(b.slice(2), c)[1];
       if (n <= 5 && q >= 8 * Math.max(1, n) && String(v.lemma).normalize("NFC").replace(/^[اٱ]ل\u0652?/, "") === String(c.lemma).normalize("NFC")) Object.defineProperty(v, "common380", { value: c, enumerable: false, configurable: true }); }
-    for (let i = 0; i < of378.length; i += 2) of378[i + 1].gloss = this.topGloss378(gl378, of378[i], of378[i + 1].lemma) || of378[i + 1].gloss;
+    yield; for (let i = 0; i < of378.length; i += 2) of378[i + 1].gloss = this.topGloss378(gl378, of378[i], of378[i + 1].lemma) || of378[i + 1].gloss;
     // a plural is a WEAK key: أُسُود (the lions) and أَسْوَد (black) bare to the
     // same letters, and the first entry walked was taking the word — so a
     // lemma anywhere in the corpus wins the key over any entry's plural
@@ -22573,10 +22604,10 @@ function renderDamirOut(){
     if (!r.ok) { box.innerHTML = `<div class="idf-refuse"><span class="idf-x" aria-hidden="true">✕</span>${r.refused.ar ? `<p lang="ar" dir="rtl" class="idf-ar">${r.refused.ar}</p>` : ""}<p>${T(r.refused)}</p></div>`; return; }
     box.innerHTML = `<div class="idf-out" lang="ar" dir="rtl"><b class="idf-head">${E(r.host)}</b><b class="idf-tail">${E(r.pron)}</b></div>
       ${r.steps.length ? `<ol class="idf-steps">${r.steps.map(st => `<li><span lang="ar" dir="rtl" class="idf-rule">${st.ar}</span> <span class="idf-why">${T(st)}</span></li>`).join("")}</ol>` : `<p class="sarf-note">${ui().damirNoRule}</p>`}`; };
-  const drawRead = () => { const box = document.getElementById("damirRead"); if (!box) return; const w = conjState.damir || "";
+  const drawRead = () => Ilk495.ask("damirRead", conjState.damir, () => { const box = document.getElementById("damirRead"); if (!box) return; const w = conjState.damir || "";
     if (!w.trim()) { box.innerHTML = ""; return; }
     const rs = DamirEngine.read(w);
-    box.innerHTML = rs.length ? `<ul class="idf-steps">${rs.map(x => `<li><span lang="ar" dir="rtl" class="idf-rule">${x.kind.ar} — ${x.seats.map(i => DamirEngine.SEATS[i].ar).join(" / ")}</span> <span class="idf-why">${T(x.kind)} · ${DamirEngine.seatLabel(x.seats, lang)}${x.note === "hidden" ? " · " + ui().damirHidden : ""}</span></li>`).join("")}</ul>` : `<p class="empty">${ui().damirNone}</p>`; };
+    box.innerHTML = rs.length ? `<ul class="idf-steps">${rs.map(x => `<li><span lang="ar" dir="rtl" class="idf-rule">${x.kind.ar} — ${x.seats.map(i => DamirEngine.SEATS[i].ar).join(" / ")}</span> <span class="idf-why">${T(x.kind)} · ${DamirEngine.seatLabel(x.seats, lang)}${x.note === "hidden" ? " · " + ui().damirHidden : ""}</span></li>`).join("")}</ul>` : `<p class="empty">${ui().damirNone}</p>`; });   /* (v495-ILK) */
   out.querySelectorAll("[data-dv]").forEach(b => b.addEventListener("click", () => { conjState.damirVerb = +b.dataset.dv; renderDamirOut(); }));
   out.querySelectorAll("[data-dk]").forEach(b => b.addEventListener("click", () => { conjState.damirKind = b.dataset.dk; out.querySelectorAll("[data-dk]").forEach(x => x.classList.toggle("on", x === b)); drawAttach(); }));
   out.querySelectorAll("[data-ds]").forEach(b => b.addEventListener("click", () => { conjState.damirSeat = +b.dataset.ds; out.querySelectorAll("[data-ds]").forEach(x => x.classList.toggle("on", x === b)); drawAttach(); }));
@@ -22849,7 +22880,7 @@ const LabFrame = {
       body.querySelectorAll(".tool-foot [data-note]").forEach(b => b.addEventListener("click", () => openRef(b.dataset.note))); }
   },
 };
-function renderLabBody(){ Lab376.prep(); renderLabBody0(); try { LabFrame.decorate(); } catch (e) {} }   /* (v376-GAM) an example worked on an empty lab */
+function renderLabBody(){ Lab376.prep(); renderLabBody0(); try { LabFrame.decorate(); } catch (e) {} if (conjState.lab !== "home" && !Late374.code()) try { Ilk495.open(); } catch (e) {} }   /* (v376-GAM) an example worked on an empty lab */
 function renderLabBody0(){
   const body = document.getElementById("labBody");
   if (!body) return;
@@ -23396,7 +23427,9 @@ function dabtCompare(v, text){
 // seats dictate — honest about being approximate, and said so on the panel.
 class FahmEngine {
   static _idx = null; static _root = null;
-  static bare(t){ return String(t || "").normalize("NFC").replace(/[ً-ْٰ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة$/, "ه"); }
+  static bare(t){ const w = String(t || "").normalize("NFC"); let s = "", a = 0;   /* (v495-ILK) without U+064B–0652 and U+0670; أ إ آ ٱ → ا, ى → ي, a last ة → ه */
+    for (let i = 0; i < w.length; i++) { const c = w.charCodeAt(i), m = c >= 0x64B && c <= 0x652 || c === 0x670, r = m ? "" : c === 0x622 || c === 0x623 || c === 0x625 || c === 0x671 ? "\u0627" : c === 0x649 ? "\u064A" : null; if (r === null) continue; if (i > a) s += w.slice(a, i); s += r; a = i + 1; }
+    s = a ? s + w.slice(a) : w; return s.charCodeAt(s.length - 1) === 0x629 ? s.slice(0, -1) + "\u0647" : s; }
   static index(){ if (!this._idx) Gen334.drain(this, "_idxG493", () => this.indexGen493()); return this._idx; }
   static *indexGen493(){   // (v493-SES) the same walk, a story a step
     const byKey = new Map(), byBare = new Map(), lemmaOf = new Map();
@@ -24122,7 +24155,7 @@ const GovView = {
   KIND: { amil: "amilLafzi", manevi: "amilManevi", tabi: "amilTabi", self: "amilSelf", hidden: "amilHidden", mebni: "amilMebni", none: "amilNone" },
   WHY: { amil: "govWhyAmil", manevi: "govWhyManevi", tabi: "govWhyTabi", self: "govWhySelf", hidden: "govWhyHidden", mebni: "govWhyMebni", none: "govWhyNone" },
   _idx: null,
-  key(words){ return words.map(w => stripAr(String(w || "")).replace(/[^ء-ي]/g, "")).filter(Boolean).join(" "); },
+  key(words){ return words.map(w => bare495(String(w || ""))).filter(Boolean).join(" "); },   /* (v495-ILK) the same letters, one walk */
   index(){ if (this._idx) return this._idx; return Gen334.drain(this, "_g350", () => this.indexGen350()); },
   /* (v350-S) the shelf's sentence index as a generator, a chapter a step: the Jumla lab's first analysis (v346's reason chain under each
      engine line reads it) built it in its task — 0.3–0.4 s of the 0.9-s task at 4×; Warm341.step now builds it in slices, the same map */
@@ -33292,8 +33325,8 @@ class LazimEngine {
     const OBJ = /مَفْعُولٌ? (بِهِ|ثَانٍ|أَوَّلُ|أَوَّلٌ|ثَانٍ)|مَفْعُولُ (الْأَوَّلُ|الثَّانِي)/;
     const DOER = /فَاعِل/, NOT_DOER = /نَائِب|اسْمُ (الْ)?فَاعِل|▨/;
     const all = (typeof STORIES !== "undefined" ? STORIES : []);
-    while (P.i < all.length) { const st = all[P.i++], late495 = ShelfAge.vote(st, ShelfAge.NOUNS) < 1; try { const G = st.glossary || {};
-        st.chapters.forEach(ch => (ch.sentences || []).forEach(sen => { const tk = sen.tokens || []; const senKey = tk.map(t => t.s.full).join(" ");
+    while (P.i < all.length) { const st = all[P.i], late495 = ShelfAge.vote(st, ShelfAge.NOUNS) < 1; let more495 = false; try { const G = st.glossary || {}, C = st.chapters, c0 = P.c || 0;   /* (v495-ILK) a chapter a step: the longest story was one step of 0.1 s at 4x CPU */
+        P.c = c0 + 1; more495 = P.c < C.length; if (c0 < C.length) [C[c0]].forEach(ch => (ch.sentences || []).forEach(sen => { const tk = sen.tokens || []; const senKey = tk.map(t => t.s.full).join(" ");
           tk.forEach((t, i) => {
             if (t.pos !== "verb") return;
             if (/^[وف]?(تعالى|سبحانه|تبارك|تقدس|جل|عز|وجل)$/.test(this.key(t.s.full).replace("\u0651", ""))) return;   // (wave 154) the praise parenthesis after the Name (اللهُ تَعَالَى) is a clause of its own: the object that follows belongs to the sentence's verb (فَأَجَابَ اللهُ تَعَالَى دُعَاءَهُ), not to the praise
@@ -33310,8 +33343,8 @@ class LazimEngine {
                 /* (wave 165) the object seated after the noun doer (دَخَلَ مُوسَى الْمَدِينَةَ): the row stays a doer row, and is marked as seating an object too */
                 for (let q = j + 1; q < tk.length && q <= j + 3 && !closes154(tk[q - 1]); q++) { const w = tk[q]; if (w.pos === "verb") break; const aq = String((w.irab || {}).ar || "").normalize("NFC").replace(/اسْم[ُِ]\s*(الْ)?(فَاعِل|مَفْعُول)\S*/g, "▨"); if (OBJ.test(aq)) { both = 1; break; } }
                 break; } if (closes154(u)) break; }
-            let e = L.get(k); if (!e) { e = []; L.set(k, e); } e.push(late495 ? { s: senKey, obj, doer, dit, both, late: 1 } : { s: senKey, obj, doer, dit, both }); }); })); } catch (e) {}
-      if (performance.now() - t0 > (b || 20)) return false; }
+            let e = L.get(k); if (!e) { e = []; L.set(k, e); } e.push(late495 ? { s: senKey, obj, doer, dit, both, late: 1 } : { s: senKey, obj, doer, dit, both }); }); })); } catch (e) { more495 = false; }
+      if (!more495) { P.i++; P.c = 0; } if (performance.now() - t0 > (b || 20)) return false; }
     this._ledger = L; this._ledgerPart148 = null; return true;
   }
   static of(lemma, excludeSen){
@@ -34029,6 +34062,7 @@ class DabtEngine {
   static PERSON100 = /^[وف]?(رجل|امراة|امرأة|شيخ|غلام|ولد|فتى|ملك|نبي|رسول|صبي|عجوز|جار|صديق|تاجر|راع|سائل|قوم|احد|أحد|ناس|اعرابي|أعرابي|حكيم|عالم|فقير|غني)$/;   /* (wave 100) سَأَلَهُ رَجُلٌ: the person noun after the pronoun-object is the doer */
   static TAAJJUB = new Set(["احسن", "اقبح", "اجمل", "اكرم", "اكثر", "اقل", "اعظم", "اشد", "ابعد", "اقرب", "اسرع", "ابطا", "اطول", "اقصر", "اصدق", "اكذب", "افضل", "اعز", "اذل", "اجود", "اعلم", "اظلم", "اخف", "اثقل", "اجهل", "اوسع", "اضيق", "اسهل", "اصعب", "اشرف", "اسعد", "اشقى", "احلى", "امر", "احب", "ابغض"]);
   static FUSED_PRON = /^[وف]?(اليه|اليها|اليهم|اليهن|اليك|اليكم|الينا|له|لها|لهم|لهن|لهما|لك|لكم|لكما|لي|لنا|فيه|فيها|فيهم|فيهن|فيكم|منه|منها|منهم|منك|منكم|مني|منا|عليه|عليها|عليهم|عليك|عليكم|علي|علينا|عنده|عندها|عندهم|عندك|عندي|عندنا|لديه|لديها|لديهم|لدي|معه|معها|معهم|معك|معي|معنا|به|بها|بهم|بك|بكم|بي|بنا)$/;
+  static decide495 = this.decide;   /* (v495-ILK) the function without its later wrappers: Ilk495 has it translated in a task of its own */
   static decide(rows){
     rows.forEach(r => { if (r && r.w && !stripAr(String(r.w)).replace(/[^ء-ي]/g, "")) { r.kind = "particle"; if (!r.pk) r.pk = "symbol"; } });
     { const o31 = this._orig24; if (Array.isArray(o31) && o31.length) { let hit31 = 0, n31 = 0; rows.forEach((r, i) => { if (!r || !r.w) return; n31++; if (o31[i] && this.bare(o31[i]) === this.bare(r.w)) hit31++; }); if (n31 && hit31 < n31 * 0.6) this._orig24 = null; } }
@@ -39745,10 +39779,13 @@ class SarfMusahhih {
     return null;
   }
   static storedExact(w){   /* (wave 32r) every stored cell of every story, keyed by its exact NFC form — built once */
-    if (!this._exact) { const M = new Map(); STORIES.forEach(st => Object.entries(st.morph || {}).forEach(([lex, m]) => { if (m.jamid) return; const e = (st.glossary || {})[lex] || {};
-      ["mazi", "mudari", "amr", "majhulMazi", "majhulMudari"].forEach(t => (Array.isArray(m[t]) ? m[t] : []).forEach((f, i) => { if (typeof f === "string" && f && !M.has(f.normalize("NFC"))) M.set(f.normalize("NFC"), { lemma: e.lemma || lex, root: e.root || null, cell: { tense: t, i, form: f } }); }));
-      ["mansub", "majzum", "majzum2"].forEach(t => { const f = m[t]; if (f && typeof f === "string" && !M.has(f.normalize("NFC"))) M.set(f.normalize("NFC"), { lemma: e.lemma || lex, root: e.root || null, cell: { tense: t, i: 0, form: f } }); }); })); this._exact = M; }
+    if (!this._exact) Gen334.drain(this, "_exG495", () => this.exactGen495());
     return this._exact.get(w) || null;
+  }
+  static *exactGen495(){   /* (v495-ILK) a story a step */
+    if (!this._exact) { const M = new Map(); for (const st of STORIES) { Object.entries(st.morph || {}).forEach(([lex, m]) => { if (m.jamid) return; const e = (st.glossary || {})[lex] || {};
+      ["mazi", "mudari", "amr", "majhulMazi", "majhulMudari"].forEach(t => (Array.isArray(m[t]) ? m[t] : []).forEach((f, i) => { if (typeof f === "string" && f && !M.has(f.normalize("NFC"))) M.set(f.normalize("NFC"), { lemma: e.lemma || lex, root: e.root || null, cell: { tense: t, i, form: f } }); }));
+      ["mansub", "majzum", "majzum2"].forEach(t => { const f = m[t]; if (f && typeof f === "string" && !M.has(f.normalize("NFC"))) M.set(f.normalize("NFC"), { lemma: e.lemma || lex, root: e.root || null, cell: { tense: t, i: 0, form: f } }); }); }); yield; } this._exact = M; }
   }
   static check(word){
     const w = (word || "").normalize("NFC").replace(/[«»،.:!؟\s]/g, "");
@@ -46506,10 +46543,9 @@ class SarfTagger {
   static FORMS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "X"];
   static _rows = null; static _model = null; static _eval = null;
   // ---- FEED: the rules write their own training set
-  static rows(){
-    if (this._rows) return this._rows;
-    const out = [];
-    this.ROOTS.forEach(r => {
+  static rows(){ if (this._rows) return this._rows; return Gen334.drain(this, "_rowsG495", () => this.rowsGen495()); }
+  static *rowsGen495(){   /* (v495-ILK) a root a step */
+    const out = [], one = r => {
       let cls = null;
       try { cls = nakilClass({ root: r.split("").join(" ") }); } catch (e) { return; }
       if (!cls || !cls.rs) return;
@@ -46522,7 +46558,8 @@ class SarfTagger {
             if (cell) out.push({ root: r, w: cell, y: f + "|" + tense + "|" + i });
           }));
       }));
-    });
+    };
+    for (const r of this.ROOTS) { one(r); yield; }
     this._rows = out;
     return out;
   }
@@ -46564,7 +46601,7 @@ class SarfTagger {
   }
   static train(){ if (this._model) return this._model; while (!this.trainStep(1e9)) {} return this._model; }
   /* (wave 148) fit(rows()) a slice at a time: the idle job trains the model before the first tap asks for it */
-  static trainStep(b){ if (this._model) return true; const P = this._trainPart148 || (this._trainPart148 = { rows: this.rows(), i: 0, m: { n: {}, f: {}, total: 0, L: [] }, seen: new Set() }); const t0 = performance.now(), m = P.m;
+  static trainStep(b){ if (this._model) return true; if (!this._rows && !Gen334.step(this, "_rowsG495", () => this.rowsGen495(), b)) return false; const P = this._trainPart148 || (this._trainPart148 = { rows: this.rows(), i: 0, m: { n: {}, f: {}, total: 0, L: [] }, seen: new Set() }); const t0 = performance.now(), m = P.m;
     while (P.i < P.rows.length) { const x = P.rows[P.i++]; if (!P.seen.has(x.y)) { P.seen.add(x.y); m.L.push(x.y); } m.n[x.y] = (m.n[x.y] || 0) + 1; m.total++; m.f[x.y] = m.f[x.y] || {}; this.feats(x.w).forEach(k => { m.f[x.y][k] = (m.f[x.y][k] || 0) + 1; }); if (performance.now() - t0 > (b || 20)) return false; }
     this._model = m; this._trainPart148 = null; return true; }
   // ---- ranked guesses, with probabilities so the UI can show its confidence
@@ -53184,14 +53221,12 @@ class GrammarKernel {
     const inner = w => String(w || "").normalize("NFC").replace(/[^ء-يً-ْ]/g, "").replace(/[ًٌٍَُِْ]+$/, "").replace(/ّ/g, "");
     const vowelled = ws.some(w => /[َُِ]/.test(String(w).replace(/[ًٌٍَُِْ]+$/, "")));
     const sameVow = toks => !vowelled || toks.every((t, j) => { const a = inner(ws[j]), b = inner(t.s.full); return !/[َُِ]/.test(a) || a.replace(/[ً-ْ]/g, "") !== b.replace(/[ً-ْ]/g, "") || a === b || b.replace(/ْ/g, "") === a.replace(/ْ/g, ""); });
-    let hit = null;
-    STORIES.forEach(st => (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => {
-      if (hit) return;
-      const T0 = sen.tokens.map(t => stripAr(t.s.full).replace(/[^ء-ي]/g, "")), k = T0.join(" ");
-      if (k === key && sameVow(sen.tokens)) { hit = { st, sen, start: 0, exact: true }; return; }
-      if (k.includes(key)) for (let s = 0; s + ws.length <= T0.length; s++) if (T0.slice(s, s + ws.length).join(" ") === key && sameVow(sen.tokens.slice(s, s + ws.length))) { hit = { st, sen, start: s, exact: false }; return; }   // (v334) whole words only, and the typed vowels must be the stored ones (ضَرَبَ is not ضَرْبُ)
-    })));
-    return hit;
+    for (const st of STORIES) for (const ch of st.chapters || []) for (const sen of ch.sentences) {   // (v495-ILK) every sentence typed walks the shelf here: the letters in one walk each (59 ms of 77 before)
+      const T0 = sen.tokens.map(t => bare495(t.s.full || "")), k = T0.join(" ");
+      if (k === key && sameVow(sen.tokens)) return { st, sen, start: 0, exact: true };
+      if (k.includes(key)) for (let s = 0; s + ws.length <= T0.length; s++) if (T0.slice(s, s + ws.length).join(" ") === key && sameVow(sen.tokens.slice(s, s + ws.length))) return { st, sen, start: s, exact: false };   // (v334) whole words only, and the typed vowels must be the stored ones (ضَرَبَ is not ضَرْبُ)
+    }
+    return null;
   }
 }
 
@@ -54853,7 +54888,7 @@ const Warm341 = {
     if (this.k < this.W.length) return true;   /* what this caller needs is ready; Quiet finishes the rest */
     return (this.done = true); },
   /* (v493-SES) what a reading of W would build whole in its own task, built before it in slices: the two taggers' tables, the homographs and the plurals, the lemmas by their letters, the glossary's index, the first walk over the sentences */
-  P493: { 0: b => nbStep493(SarfTagger._model, b) && nbStep493(IsmTagger._model, b), 2: b => (!!RootFinder._homo194 || Gen334.step(RootFinder, "_homoG493", () => RootFinder.homoGen493(), b)) && (!!DabtEngine._pl || Gen334.step(DabtEngine, "_plG493", () => DabtEngine.plGen493(), b)),
+  P493: { 0: b => nbStep493(SarfTagger._model, b) && nbStep493(IsmTagger._model, b), 1: () => Ilk495.once("dc"), 2: b => (!!RootFinder._homo194 || Gen334.step(RootFinder, "_homoG493", () => RootFinder.homoGen493(), b)) && (!!DabtEngine._pl || Gen334.step(DabtEngine, "_plG493", () => DabtEngine.plGen493(), b)),
     6: b => !!FahmEngine._idx || Gen334.step(FahmEngine, "_idxG493", () => FahmEngine.indexGen493(), b), 5: b => !!RootFinder._ll489 || Gen334.step(RootFinder, "_llG493", () => RootFinder.llGen493(), b), 7: b => !!FahmEngine._near493 || Gen334.step(FahmEngine, "_neG493", () => FahmEngine.nearGen493(), b) },
   /* (v379-WEB) THE SENTENCE'S SHEET waits for what its blocks read (measured: the bodies, the bare and the noun index, the word
      counts, the two taggers, the ledger) for the two lazy indexes
@@ -54882,20 +54917,77 @@ const Warm341 = {
      nothing else of the warm-up (measured: the taggers, the ledger and the noun index stay unbuilt after a cold answer), so its
      first answer waits for those three; the taggers, the ledger and the rest follow (Early343, Quiet). The same answer. */
   PIECES343: { parse: b => parseStep343(b), bare: b => RootFinder.bareIndexStep(b), lexf: b => RootFinder.lexFreqStep341(b), nouns: b => RootFinder.nounIndexStep341(b) /* (v368-S) */,
-    sarf: b => SarfTagger.trainStep(b), ism: b => IsmTagger.trainStep(b), ledger: b => LazimEngine.ledgerStep(b) /* (v379-WEB) */, lex: b => IshtiqaqEngine.lexStep(b), inv: b => IshtiqaqEngine.inverseStep(b) /* (v492-HIZ) */ },
-  stepFor343(b, need){ const t0 = performance.now(); for (const k of need) { if (!this.PIECES343[k](Math.max(1, b - (performance.now() - t0)))) return false; if (performance.now() - t0 > b) return false; } return true; },
+    sarf: b => SarfTagger.trainStep(b), ism: b => IsmTagger.trainStep(b), ledger: b => LazimEngine.ledgerStep(b) /* (v379-WEB) */, lex: b => IshtiqaqEngine.lexStep(b), inv: b => IshtiqaqEngine.inverseStep(b) /* (v492-HIZ) */,
+    /* (v495-ILK) the rest of what a typed reading reads, and the first run of the long functions, each a task of its own */
+    nb: b => Warm341.P493[0](b), names: b => Warm341.P493[2](b), gov: b => GovView.indexStep350(b), ll: b => Warm341.P493[5](b), fidx: b => Warm341.P493[6](b),
+    words: b => { const n = Fahm495.size(); return !!(Fahm495._ix && Fahm495._ix.n === n) || Gen334.step(Fahm495, "_g495", () => Fahm495.warm(), b); },
+    yalin: b => !!(Yalin495._lx && Yalin495._lx.n === STORIES.length) || Gen334.step(Yalin495, "_g495", () => Yalin495.lexGen(), b),
+    exact: b => !!SarfMusahhih._exact || Gen334.step(SarfMusahhih, "_exG495", () => SarfMusahhih.exactGen495(), b),
+    /* Anla's reading of a sentence, a task before its page is drawn (the page finds it in the engine's memo) */
+    fread: () => { const t = String(conjState.fahm || "").trim(); if (Ilk495.fr === t || !/\s/.test(t)) return true; Ilk495.fr = t; try { FahmEngine.analyze(t, state.uiLang === "tr" ? "tr" : "en"); } catch (e) {} return false; },
+    njad: b => Ilk495.told() || RootFinder.nounIndexStep341(b), an0: () => Ilk495.once("an0"), an: () => Ilk495.once("an"), dc: () => Ilk495.once("dc"), d0: () => Ilk495.once("d0"), dv: () => Ilk495.once("dv"), dv1: () => Ilk495.once("dv1"), an2: () => Ilk495.once("an2"), dv2: () => Ilk495.once("dv2") },
+  stepFor343(b, need){ const t0 = performance.now(); for (const k of need) { if (Ilk495.RUN[k] && !Ilk495.ran.has(k) && performance.now() - t0 > b / 4) return false; if (!this.PIECES343[k](Math.max(1, b - (performance.now() - t0)))) return false; if (performance.now() - t0 > b) return false; } return true; },
   then(outId, render, wN, need){ if (Lab375.waits()) { if (!Lab375.out(outId, () => this.then(outId, render, wN, need))) render(); return; }   /* (v375-WEB) no index is begun on half a shelf */
     if (this.done || window.__QISSA_RENDER_SYNC === true) { render(); return; }
     const out = document.getElementById(outId); if (out && !out.children.length) out.innerHTML = `<p class="ref-intro warm341" aria-busy="true">…</p>`;
-    this.q.set(outId, { render, need }); if (!need) this.wN = Math.max(this.wN || 0, wN || 0); if (this._t) return;
-    const tick = () => { for (const [id, e] of [...this.q]) if (e.need) { let met = true; try { met = this.stepFor343(24, e.need); } catch (x) {} if (!met) { this._t = 1; next367(tick); return; } this.q.delete(id); try { e.render(); } catch (x) {} }   /* (v343-S) */
-      if (!this.q.size) { this._t = null; return; }
-      let ok = true; try { ok = this.step(24, this.wN); } catch (e) { ok = true; } if (!ok) { this._t = 1; next367(tick); return; } this._t = null;
-      const q = [...this.q.values()]; this.q.clear(); q.forEach(e => { try { e.render(); } catch (x) {} }); };
+    this.q.set(outId, { render, need }); if (!need) this.wN = Math.max(this.wN || 0, wN || 0); this.go(); },
+  /* (v495-ILK) one slice, one task: first what a reading needs that somebody waits for, then the readings that take the whole warm-up, and only then (idle) what the open room will need */
+  go(){ if (this._t) return;
+    const tick = () => { this._t = 1; const E = [...this.q], x = E.find(e => e[1].need && !e[1].idle) || E.find(e => !e[1].need) || E[0]; if (!x) { this._t = null; return; }
+      const [id, e] = x, run = f => { try { f(); } catch (err) {} };
+      if (e.need) { let met = true; if (e.idle && !e.idle()) { this.q.delete(id); next367(tick); return; } try { met = this.stepFor343(e.idle ? 16 : 24, e.need); } catch (err) {} if (met) { this.q.delete(id); run(e.render); } next367(tick); return; }   /* (v343-S) */
+      let ok = true; try { ok = this.step(24, this.wN); } catch (err) { ok = true; } if (ok) { const L = E.filter(y => !y[1].need); L.forEach(y => this.q.delete(y[0])); L.forEach(y => run(y[1].render)); } next367(tick); };
     /* (v491) the first slice waits for the frame the tap asked for: one long story parsed in it (25 ms, 100 at 4× CPU) stood before the lab's first picture */
     this._t = 1; let on = false; const go = () => { if (!on) { on = true; tick(); } }; requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 150); /* a hidden page draws no frame */ },
 };
 window.Warm341 = Warm341;
+/* ==== v495-ILK BEGIN (late) ==== */
+/* THE FIRST TYPED LETTER. Thirty-four rooms of the Atölye have a field; two of them (the sentence, the root) waited for the shelf's tables through Warm341.then, the others called their engine
+   at once, and the first letter typed soon after the page opened built every table in its own task: 3 to 6 s at 4x CPU in which nothing answered, not even the next letter. Now each room
+   names what its answer reads (measured: which tables a cold answer leaves behind, tools/ilk495.js), Warm341.then builds exactly that in slices, and then the same function gives the same answer.
+   The waiting sign stands in the answer box; a newer letter takes the older one's place in the queue, and the text is read when the answer is drawn, so the last letter counts. The room begins
+   with its tables when it is opened, not at the first letter (after everything somebody waits for, and only while the room stays open). */
+const Ilk495 = {
+  off: false, ran: new Set(), fr: null,
+  // the first run of the long functions; keep341: no trace in the engine's fields. dc: decide alone is 4,400 lines, its translation is a task of its own
+  RUN: { an0: () => { RootFinder.find("كتاب"); SarfTagger.tag("كتاب"); IsmTagger.tag("كتاب"); SentenceAnalyzer.analyze("وَ"); }, an: () => SentenceAnalyzer.analyze("كتاب"), dc: () => DabtEngine.decide495.call({}, { forEach(){ throw 0; } }), d0: () => Warm341.keep341(() => { DabtEngine.decide([]); DabtEngine.vowel("وَ", "endings"); }), dv: () => Warm341.keep341(() => DabtEngine.vowel("كتاب", "endings")), an2: () => SentenceAnalyzer.analyze("ذَهَبَ الْوَلَدُ"), dv1: () => Warm341.W[3](), dv2: () => Warm341.W[4]() },
+  once(k){ if (!this.ran.has(k)) { this.ran.add(k); try { this.RUN[k](); } catch (e) {} } return true; },
+  /* what an answer reads: of one or two letters; of a word («قال» asks which verbs take an object, «بعدا» how often a word is said: the ledger and the counts); of a sentence. The answer box → [the room's
+     text, what it reads besides, a word leaves the ledger alone] or [the text, null, its own list, its list from three letters on] */
+  LETTER: ["parse", "bare", "sarf", "ism", "nb", "nouns", "names", "an0", "an", "dc", "d0", "dv"],
+  ROOM: {
+    dabtOut: ["dabt", ["gov"]], fahmOut: ["fahm", ["fidx", "words", "yalin", "lex", "inv"]], tartibSenOut: ["tartib", []], shopOut: ["shop", []], signWordOut: ["sign", ["words", "yalin"], 1], hadhfOut: ["hadhf", [], 1],
+    kernOut: ["kernel", ["words", "yalin"], 1], tashbihOut: ["tashbih", []], majazOut: ["majaz", []], kinayaOut: ["kinaya", []], badiOut: ["badi", []], qawaidOut: ["qawaid", []], sledgerOut: ["sledger", ["exact"], 1],
+    alamaOut: ["alama", ["words", "yalin"]], damirRead: ["damir", []], waqfOut: ["waqf", null, ["parse", "bare", "ism", "nb", "nouns"]], ismOut: ["ism", null, ["parse", "bare", "nouns", "names"], ["lexf"]], mizanOut: ["mizan", null, ["parse", "bare", "nouns", "names"], ["lex", "inv"]],
+    ishtOut: ["isht", null, ["parse", "lex", "inv", "nouns"]], tawkidOut: ["tawkid", null, ["parse", "bare"]], idafaOut: ["idafaA", null, ["parse", "nouns"]], jadhrOut: ["jadhr", null, ["parse", "bare", "lexf", "njad"]],
+  },
+  TWO: new Set(["alamaOut", "ismOut"]),   // these ask for two letters and read nothing before
+  EMPTY: new Set(["kinayaOut", "badiOut"]),   // their empty page shows the shelf's own sentences: every body is read for it
+  LAB: { jumla: "dabtOut", wujuh: "shopOut" },
+  // a room's count over the shelf stands behind the tables somebody waits for (it would build them in its own first step)
+  first(){ return Warm341.q.size > 0; },
+  need(id, text){ const R = this.ROOM[id], t = String(text || "").trim(), long = /\s/.test(t), few = !long && t.replace(/[^\u0621-\u064A]/g, "").length < 3; if (!R[1]) return few || !R[3] ? R[2] : R[2].concat(R[3]);
+    return this.LETTER.slice(0, 7).concat(few ? R[1].filter(k => k !== "lex" && k !== "inv") : R[1], few ? [] : R[2] && !long ? ["lexf", "ll"] : ["ledger", "lexf", "ll"], this.LETTER.slice(7), few || R[2] && !long ? [] : ["dv1"], long ? ["an2", "dv2"] : [], long && id === "fahmOut" ? ["fread"] : []); },
+  has: { parse: () => Warm341.k > 0 || !!Ilk495.all, bare: () => !!RootFinder._bareIdx && RootFinder._bareIdxFor === RootFinder._index, sarf: () => !!SarfTagger._model, ism: () => !!IsmTagger._model, nb: () => !!(SarfTagger._model && SarfTagger._model._v334 && IsmTagger._model && IsmTagger._model._v334),
+    nouns: () => !!RootFinder._nouns, njad: () => !!RootFinder._nouns || Ilk495.told(), fread: () => true, names: () => !!RootFinder._homo194 && !!DabtEngine._pl, gov: () => !!GovView._idx, ledger: () => !!LazimEngine._ledger, lexf: () => !!RootFinder._lf333 && RootFinder._lf333For === RootFinder._index, ll: () => !!RootFinder._ll489,
+    exact: () => !!SarfMusahhih._exact, fidx: () => !!FahmEngine._idx, words: () => !!Fahm495._ix, yalin: () => !!Yalin495._lx, lex: () => !!IshtiqaqEngine._lex, inv: () => !!IshtiqaqEngine._inv },
+  // the root room reads the nouns only for a word that is no form of a verb
+  told(){ const M = RootFinder._bareIdx; return !!M && String(conjState.jadhr || "").trim().split(/\s+/).every(w => M.has(bare495(w.normalize("NFC")))); },
+  ready(L){ return Warm341.done || L.every(k => this.has[k] ? this.has[k]() : this.ran.has(k)); },
+  sync(){ return this.off || window.__QISSA_RENDER_SYNC === true || typeof STORIES === "undefined"; },
+  // the one way to an answer: at once when its tables stand, else in the queue
+  ask(id, text, draw){ const t = String(text || "").trim(); if (!t && !this.EMPTY.has(id) || this.sync() || t && this.TWO.has(id) && t.replace(/[^\u0621-\u064A]/g, "").length < 2) { Warm341.q.delete(id); return draw(); }
+    const L = t ? this.need(id, t) : ["parse"]; if (this.ready(L)) { Warm341.q.delete(id); return draw(); }
+    const box = document.getElementById(id); if (box && box.children.length && !box.querySelector(".warm341")) box.insertAdjacentHTML("afterbegin", `<p class="ref-intro warm341" aria-busy="true">…</p>`);
+    Warm341.then(id, () => { if (L.includes("parse")) this.all = true; if (document.getElementById(id) === box) draw(); }, 0, L); },
+  wrap(id, f){ const g = function () { return Ilk495.ask(id, conjState[Ilk495.ROOM[id][0]], () => f.apply(this, arguments)); }; return Object.assign(g, f); },
+  // a room with a field was opened: its tables begin, for as long as it stays open
+  open(){ const lab = conjState.lab; if (this.sync() || window.__QISSA_QUIET_OFF === true || Warm341.done) return; if (Lab375.waits()) { if (this.held !== lab) { this.held = lab; BODY341.wait(() => { this.held = null; this.open(); }, undefined, "ilk495"); } return; }
+    const id = this.LAB[lab] || Object.keys(this.ROOM).find(k => this.ROOM[k][0].replace(/A$/, "") === ({ irabshop: "shop" }[lab] || lab)); if (!id || !document.getElementById("labBody")) return; const L = this.need(id, "ذهب الولد"); if (this.ready(L)) return;
+    Warm341.q.delete("ilk495"); Warm341.q.set("ilk495", { need: L, idle: () => !!document.getElementById("labBody") && conjState.lab === lab, render: () => { this.all = true; } }); Warm341.go(); },
+};
+window.Ilk495 = Ilk495;
+/* ==== v495-ILK END ==== */
 const Gen334 = {
   drain(o, k, make){ let g = o && o[k]; if (o) o[k] = null; if (!g) g = make(); for (;;) { const r = g.next(); if (r.done) return r.value; } },
   step(o, k, make, b){ const t0 = performance.now(); try { const g = o[k] || (o[k] = make()); do { if (g.next().done) { o[k] = null; return true; } } while (performance.now() - t0 < (b || 20)); return false; } catch (e) { o[k] = null; return true; } }
@@ -55052,7 +55144,8 @@ const Relax = {
   /* (v334-S) later(), but the work runs as STEPS: step(budget) does at most a budget's work and says whether it is done, finish()
      reads the value (the old fn, now instant) — the panel paints, then fills, and no task is longer than a slice */
   laterUntil334(k, step, finish, render, opts = {}){ const have = this.get(k, !!opts.persist); if (have !== undefined) { render(have); return; }
-    render(null); Lab375.count(() => setTimeout(() => { const tick = () => { let done = false; try { done = !!step(opts.budget || 24); } catch (e) { done = true; }
+    render(null); Lab375.count(() => setTimeout(() => { const tick = () => { let wait = false; try { wait = Ilk495.first(); } catch (e) {} if (wait) { setTimeout(tick, 60); return; }   /* (v495-ILK) */
+      let done = false; try { done = !!step(opts.budget || 24); } catch (e) { done = true; }
       if (!done) { setTimeout(tick, 0); return; } let v = null; try { v = finish(); } catch (e) { v = null; } if (v !== null && v !== undefined) this.set(k, v, !!opts.persist); render(v); }; tick(); }, opts.delay || 40)); },
   ver(){ if (this._ver) return this._ver; let n = 0; try { STORIES.forEach(st => { if (st.stats && typeof st.stats.sentences === "number") n += st.stats.sentences; else st.chapters.forEach(c => { n += c.sentences.length; }); }); } catch (e) {}   /* (wave 148) the build's count, no body parsed */
     this._ver = STORIES.length + "-" + n + "-" + String(document.lastModified || "").replace(/\W/g, ""); return this._ver; },
@@ -68161,6 +68254,9 @@ function openFromHash(e){
 window.addEventListener("hashchange", e => Late374.need(() => openFromHash(e)));
 // (wave 127) the data is either already here (an old single-script layout) or arrives in the next script
 if (typeof STORIES !== "undefined") bootWithData(); else renderLibrarySkeleton();
+/* (v495-ILK) every typed room asks for its answer by one way; outermost, so that whatever hangs on an answer (Yaqin369, Harekele377 …) runs with the answer and not with the waiting sign */
+{ const W = (id, f) => Ilk495.wrap(id, f);
+  renderDabtOut = W("dabtOut", renderDabtOut); renderFahmOut = W("fahmOut", renderFahmOut); renderTartibSentence = W("tartibSenOut", renderTartibSentence); renderShopOut = W("shopOut", renderShopOut); renderSignWord = W("signWordOut", renderSignWord); renderHadhfOut = W("hadhfOut", renderHadhfOut); renderKernelOut = W("kernOut", renderKernelOut); renderTashbihOut = W("tashbihOut", renderTashbihOut); renderMajazOut = W("majazOut", renderMajazOut); renderKinayaOut = W("kinayaOut", renderKinayaOut); renderBadiOut = W("badiOut", renderBadiOut); renderQawaidOut = W("qawaidOut", renderQawaidOut); renderSarfLedgerOut = W("sledgerOut", renderSarfLedgerOut); renderAlamaOut = W("alamaOut", renderAlamaOut); renderWaqfOut = W("waqfOut", renderWaqfOut); renderIsmOut = W("ismOut", renderIsmOut); renderMizanOut = W("mizanOut", renderMizanOut); renderIshtOut = W("ishtOut", renderIshtOut); renderTawkidOut = W("tawkidOut", renderTawkidOut); renderIdafaOut = W("idafaOut", renderIdafaOut); renderJadhrOut = W("jadhrOut", renderJadhrOut); }
 /* (v375-WEB) the lab answers that read the shelf wait for it in their own place (Lab375); in every other copy, and once the stories are in, the plain call */
 if (Late374.on) { const W = (id, f) => { const g = function () { const a = arguments; return Lab375.out(id, () => g.apply(this, a)) ? undefined : f.apply(this, a); }; return Object.assign(g, f); };
   renderJadhrOut = W("jadhrOut", renderJadhrOut); renderMizanOut = W("mizanOut", renderMizanOut); renderIsmOut = W("ismOut", renderIsmOut); renderAlamaOut = W("alamaOut", renderAlamaOut);
