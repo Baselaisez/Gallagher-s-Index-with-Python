@@ -2248,6 +2248,7 @@ body.late491{--ar-font:"Qissa fallback device", "Qissa fallback FreeSerif", "Qis
   .fahm-row li { flex: 0 1 auto; min-width: 4.2rem; max-width: 11rem; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: .4rem .6rem; }
   .fahm-row b { font-size: 1.5rem; font-weight: 400; line-height: 1.8; } .fahm-row span { direction: ltr; font-size: var(--t-sm); line-height: 1.4; } .fahm-row small { direction: ltr; color: var(--muted); font-size: var(--t-xs); }
   .fahm-shelf { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: .8rem 1rem; margin: .7rem 0; } .fahm-shelf p { margin: .3rem 0; } .fahm-shelf .ar { font-family: var(--ar-font); font-size: 1.5rem; line-height: 1.9; } .fs-tr { font-size: var(--t-lg); line-height: 1.5; } .fs-src { color: var(--muted); font-size: var(--t-sm); }
+  .kv495 { margin-top: var(--s4); } .kv-wait .qw-score.ok, .kv-wait .qw-row.ok .qw-mark { visibility: hidden; }
   .fahm-note { color: var(--muted); font-size: var(--t-sm); line-height: 1.5; margin: .4rem 0; }
   .fahm-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); font-weight: 600; }
   .fahm-sure { color: var(--muted); font-size: var(--t-xs); }
@@ -21528,6 +21529,24 @@ const Fahm495 = {
     if (S) { const L = S.sen.tokens; return `<div class="fahm-shelf"><p class="ar" lang="ar" dir="rtl">${E(L.map(t => t.s.full + (t.punctAfter || "")).join(" "))}</p><p class="fs-tr">${E(of(S.sen.translation))}</p><p class="fs-src"><span>${E(of(S.st.title))}</span> <button class="qw-note fahm-jump" data-jump="${E(S.st.id)}|${E(S.sen.id)}|${S.ch.n}" aria-label="${E(ui().fahmJump)}" title="${E(ui().fahmJump)}">↗</button></p></div><ul class="fahm-row">${L.map((t, i) => { const q = this.say({ st: S.st, sen: S.sen, i, tok: t }, l); return cell(t.s.full, q && { ...q, sarf: this.label(q, l) }); }).join("")}</ul>`; }
     return `<ul class="fahm-row">${a.items.map((x, i) => cell(Imla377.text(x.out), O[i])).join("")}</ul><p class="fahm-note">${l === "tr" ? "Cümlenin bütününe tercüme uydurulmaz. Kelimelere ve aşağıdaki yakın cümlelere bakın." : "No translation is made up for the whole sentence. Read the words and the near sentences below."}</p>`; },
 };
+/* (v495-AD) KAVÂİD HEARS Cumle494 TOO. The ledger grades the rules it knows and said «hepsi korunmuş» under «ذَهَبَ فَاطِمَةُ», «ثَلَاثَةَ كِتَابٍ», «الطُّلَّابُ يَكْتُبَانِ», where Cumle494 sees the
+   fault. Its findings now stand above the ledger, in its own words; the ledger's ✓ is drawn only after it has looked, and none stands beside a word it names. Cumle494.look is only called. */
+const Kavaid495 = {
+  on: true, T: { head: { tr: "Bir daha bakılacak yer: {n}", en: "Places to look at once more: {n}" }, pass: { tr: "Bu defterdeki {t} kaide tutuyor; yukarıdaki yere de bak.", en: "The {t} rules of this ledger hold; look at the place above too." },
+    doer: { tr: "{W} nasb ve cer biçimidir. Fiili yapan o ise {N} yazılır; yapan söylenmemiş bir «o» ise cümle doğrudur.", en: "{W} is the form of naṣb and jarr. If it is the doer of the verb, it is written {N}; if the doer is an unnamed “he”, the sentence is right." }, look: { tr: "{W} kelimesine bir daha bakar mısın?", en: "Will you look at the word {W} once more?" }, wait: { tr: "Hoca onayı bekliyor", en: "Awaiting a teacher's approval" } },
+  // «جَاءَ الْمُسْلِمِينَ»: a verb of one, then the sound plural or the dual in ي, and no doer named: [the word's place, the word in rafʿ] or null
+  doer(q){ const F = q.F, i = F.findIndex(f => f.t); if (i !== 0 || F.length < 2) return null; const f = F[0], g = F[1], w = String(q.W[1]).normalize("NFC"), b = Cumle494.bare(w); if (!/^(?:mazi|mudari)$/.test(f.t) || ![0, 3].includes(f.i) || g.t || /^[بكل]ال|^لل/.test(b) || !/^ال..+ين$/.test(b)) return null;
+    if (F[2] && !/^(?:الى|إلى|من|في|عن|على)$/.test(Cumle494.bare(q.W[2])) && !/^[بلك]/.test(Cumle494.bare(q.W[2]))) return null; const two = /\u064Eي\u0652?ن\u0650?$/.test(w), v = /[\u064B-\u0652]/.test(w); if (/[\u064E]?ي\u0652?ن$/.test(w) && !v) return [1, w.slice(0, -2) + "ون"]; return [1, two ? w.replace(/\u064Eي\u0652?ن\u0650?$/, "\u064Eان\u0650") : w.replace(/\u0650?ي\u0652?ن\u064E?$/, "\u064Fون\u064E")]; },
+  // the findings of one text: [{ i, j, text }]
+  find(o, l){ if (!o || !o.q.F) return []; const q = o.q, R = o.M.filter(m => m.kind === "fault").map(m => { let it = null; try { it = Cumle494.item(o, m, null); } catch (e) {} return { i: m.i, j: m.j, r: m.r, text: it && it.tell && it.tell[l] || this.T.look[l].replace("{W}", q.W[m.i]) }; });
+    let d = null; try { d = this.doer(q); } catch (e) {} if (d && !R.some(x => x.i === d[0])) R.push({ i: d[0], j: 0, r: "doer", soft: true, text: this.T.doer[l].replace("{W}", q.W[d[0]]).replace("{N}", d[1]) }); return R; },
+  html(R, l){ return `<div class="kv495" role="status"><p class="qw-score bad">${escapeAttr(this.T.head[l].replace("{n}", R.length))}</p>${R.map(x => `<p class="cm-say">${Ilk379.mix(x.text)}</p>`).join("")}<p class="cm-f">${escapeAttr(this.T.wait[l])}</p></div>`; },
+  async run(out, s, rows){ if (!this.on) return; const L = out.querySelector(".qw-ledger,.qw-none"), l = state.uiLang === "tr" ? "tr" : "en", me = out.__kv495 = {}, live = () => out.__kv495 === me && out.isConnected; if (!L) return; const box = L.classList.contains("qw-ledger") ? L : null; if (box) box.classList.add("kv-wait");
+    let o = null, quiet = false; try { if (!BODY341.ready()) await new Promise(r => BODY341.wait(r, undefined, "kavaid495")); if (!live()) return; if (!Office491._q) await Cumle494.step(Office491.walk()); if (!live()) return; quiet = Tanik494.quiet(s); if (!quiet) o = await Cumle494.step(Cumle494.look(s)); } catch (e) { this.err = String(e && e.stack || e); } if (!live()) return; out.dataset.kv495 = "1";
+    if (quiet) { if (box) { box.classList.remove("kv-wait"); if (box.querySelector(".qw-row.bad")) { box.querySelectorAll(".qw-row.bad,.qw-score").forEach(x => x.remove()); box.querySelector(".qw-head").insertAdjacentHTML("afterend", `<p class="cm-say">${escapeAttr(Cumle494.D().sacred[l])}</p>`); } } return; }
+    const said = new Set([...(box ? box.querySelectorAll(".qw-row.bad .qw-w small") : [])].map(x => +x.textContent.replace(/\D/g, "") - 1)), R = this.find(o, l).filter(x => x.r !== "zabt" || !said.has(x.i)); if (R.length) L.insertAdjacentHTML("beforebegin", this.html(R, l)); if (!box || !o) return; box.classList.remove("kv-wait"); if (!R.length) return;
+    const p = box.querySelector(".qw-score.ok"); if (p) { p.classList.remove("ok"); p.textContent = this.T.pass[l].replace("{t}", box.querySelectorAll(".qw-row").length); } const at = new Set(R.flatMap(x => [x.i, x.j])); box.querySelectorAll(".qw-row.ok").forEach(x => { if (at.has(+x.querySelector(".qw-w small").textContent.replace(/\D/g, "") - 1)) x.querySelector(".qw-mark").textContent = "·"; }); },
+};
 /* ==== v495-AD END ==== */
 function conjClass(){
   if (Ad495.verb(conjState.root) === "card") return { err: "ad" };   // (v495-AD) no verb is made of a blessed name
@@ -23685,6 +23704,7 @@ function renderQawaidOut(){
     const inp = document.getElementById("qawaidIn"); if (inp) inp.value = b.dataset.seed;
     renderQawaidOut();
   }));
+  Kavaid495.run(out, txt, rows);   // (v495-AD)
 }
 const this_bare = w => stripAr(w || "").replace(/[^ء-ي]/g, "");
 // the Tawkīd lab (wave 26): the ʿIzzī's nūn table on a stored paradigm, the idghām rulings of a doubled root, the primer's steps
