@@ -112,6 +112,22 @@ class NidaReader:
         w0, f0, tail = rest[0], self.flat(rest[0]), " ".join(rest[1:])
         if P["dist"] == "nadb":
             return N(particle=pf, munada=w0, kind="nadb", ruling="mabni", sign="damma", tail=tail)
+        # (v495) يَا أَبَا بَكْرٍ، يَا أَبَانَا، يَا ذَا الْجَلَالِ: a muḍāf of the six nouns stands by its alif
+        alone, own = t("^(ابا|اخا|حما|فا)$", f0) and len(rest) > 1, t("^(ابا|اخا|حما|فا)(ه|ها|هم|هما|هن|ك|كم|كما|كن|نا)$", f0) and t("َا[ء-ي]", w0)
+        if alone or own or f0 == "ذا" and len(rest) > 1 and not t("[ٌُ]$", rest[1]):
+            return N(particle=pf, munada=w0, kind="mudaf", ruling="mansub", sign="alifSitta", mudafIlayh=re.sub("^(ابا|اخا|حما|فا)", "", f0) if own else rest[1], tail=tail)
+        # (v495) يَا بَنِي كَعْبٍ، يَا بَنِيَّ: the yāʾ of the plural; يَا بُنَيَّ: an estimated fatḥa; يَا صَاحِبَيَّ: a dual
+        if t("^\u0628\u064E\u0646\u0650\u064A$", w0) and len(rest) > 1 or t("\u064A\u064E?\u0651\u064E?$", w0) and len(f0) >= 3:
+            plural, single = t("^\u0628\u064E\u0646\u0650\u064A", w0), t("^.\u064F.\u064E\u064A", w0) or not t("\u064E\u064A\u064E?\u0651", w0)
+            return N(particle=pf, munada=w0, kind="mudaf", ruling="mansub", sign="yaPlural" if plural else "fathaTaqdiri" if single else "yaDual",
+                     mudafIlayh="ي" if "\u0651" in w0[-2:] else rest[1], tail=tail)
+        if len(rest) > 1 and t("ى$", w0) and len(f0) >= 3:   # (v495) يَا مُوسَى إِنَّا …: a proper name on an alif, whatever follows it
+            try:
+                pn = oracle.noun(w0)
+            except EngineError:
+                pn = None
+            if pn and t("propn", pn.get("pos") or ""):
+                return N(particle=pf, munada=w0, kind="mufrad", ruling="mabni", sign="dammaMuqaddar", tail=tail)
         if f0 in ("ايها", "ايتها"):
             return N(particle=pf, munada=w0, kind="ayyuha", ruling="mabni", sign="damma", tabi=rest[1] if len(rest) > 1 and rest[1] else None, tail=tail)
         if t("^لَ", w0) and len(f0) > 2:

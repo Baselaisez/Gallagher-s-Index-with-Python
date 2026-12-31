@@ -5977,10 +5977,17 @@ window.flushStoryRender = flushStoryRender;
    __QISSA_JUMP371 === false keeps the jump's window drawn in its task (the check's comparison). */
 /* (v494-HIZ) the sentence a jump or a review note opened the text for (`pin`) stands still while the chapters around it are drawn: the card's smooth step under the word ended on a stale
    offset when a chapter was drawn above it meanwhile (phone width: 2 search hits of 274 ended a screen or more away). Once the reader has scrolled it out of sight the page is the browser's again. */
-const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, at: null, alone: false, story: null, pin: null, y: null,
-  hold(draw){ const e = this.pin, root = document.documentElement; let y = 0; if (e) { const b = e.isConnected && e.getBoundingClientRect(); if (!b || b.bottom < 0 || b.top > innerHeight) { this.pin = null; root.style.overflowAnchor = ""; } else { y = this.y != null && Math.abs(b.top - this.y) < 1.5 ? this.y : b.top; this.y = y; root.style.overflowAnchor = "none"; } }
-    const v = draw(); if (this.pin) { const d = e.getBoundingClientRect().top - y; if (Math.abs(d) >= .5) window.scrollBy({ top: d, behavior: "instant" }); } return v; },
-  reset(){ this.y = null; if (this.pin) { this.pin = null; document.documentElement.style.overflowAnchor = ""; } if (this.io) { try { this.io.disconnect(); } catch (e) {} } this.io = null; this.on = false; this.settled = true; this.ensure = null; this.fill = null; } };
+const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, at: null, alone: false, story: null, pin: null, y: null, sy: 0, run: 0, still: 0,
+  /* (v495) the sentence a deep link brought to the middle STAYS there. A head above it that is laid out only near the screen (content-visibility) grew after the last chapter was drawn, with the browser's own anchoring switched off, or on for one frame too long:
+     about one jump in six ended 60 to 380 px off. The anchoring is off from the jump on, and each frame puts the sentence back until the page has stood still for a third of a second; a scroll that is not ours gives it a new place, out of sight it is let go. */
+  free(){ this.pin = null; this.y = null; document.documentElement.style.overflowAnchor = ""; },
+  top(){ const e = this.pin, b = e && e.isConnected && e.getBoundingClientRect(); const moved = this.y == null || Math.abs(window.scrollY - this.sy) > 1; if (!b || moved && (b.bottom < 0 || b.top > innerHeight)) { this.free(); return null; } if (moved) this.y = b.top; return b.top; },
+  back(){ const t = this.top(); if (t === null) return false; const d = t - this.y, far = Math.abs(d) >= .5; if (far) window.scrollBy({ top: d, behavior: "instant" }); this.sy = window.scrollY; return far; },
+  center(e, how){ this.pin = e; this.y = null; document.documentElement.style.overflowAnchor = "none"; e.scrollIntoView(Object.assign({ block: "center" }, how)); this.sy = window.scrollY; this.top(); this.watch(); },
+  watch(){ this.still = 0; if (this.run || !this.pin) return; const gen = ++this.gen, step = () => { this.run = 0; if (gen !== this.gen || !this.pin) return; this.still = this.back() ? 0 : this.still + 1; if (!this.pin) return; if (this.settled && this.still > 20) { document.documentElement.style.overflowAnchor = ""; return; } this.run = requestAnimationFrame(step); }; this.run = requestAnimationFrame(step); }, gen: 0,
+  hold(draw){ if (this.pin && this.top() !== null) document.documentElement.style.overflowAnchor = "none";
+    const v = draw(); if (this.pin) { this.back(); this.watch(); } return v; },
+  reset(){ this.y = null; this.gen++; if (this.run) { cancelAnimationFrame(this.run); this.run = 0; } if (this.pin) this.free(); if (this.io) { try { this.io.disconnect(); } catch (e) {} } this.io = null; this.on = false; this.settled = true; this.ensure = null; this.fill = null; } };
 const WIN362_CH = 10;   // (v362-S) a text is windowed above RENDER_SYNC_MAX sentences, or from this many chapters (the Sīra: 12 today, ~150 whole)
 let STORY_JOBS362 = [];   // [{sen, ch, si}] of the text being read, in reading order — SENTENCE_FLAT's order once everything is in
 function ensureChapter362(n){ if (WIN362.on && WIN362.ensure) WIN362.ensure(n); }
@@ -6092,7 +6099,7 @@ const ReviewNotes = {
     const sec = [...document.querySelectorAll("#story .chapter-head")].filter(h => String(h.dataset.ch) === String(n.ch)).map(h => { let e = h.nextElementSibling; while (e && !e.classList.contains("chapter-head")) { if (e.classList.contains("sentence") && e.dataset.id === n.sid) return e; e = e.nextElementSibling; } return null; })[0];
     if (sec && alone372 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement, r = sec.getBoundingClientRect();
       if (se.scrollTop + r.top + r.height / 2 - se.clientHeight / 2 > se.scrollHeight - se.clientHeight - 1) WIN362.fill(); }
-    if (sec) { if (opened && WIN362.on) WIN362.pin = sec; sec.scrollIntoView({ behavior: opened && WIN362.on ? "auto" : "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
+    if (sec) { if (opened && WIN362.on) WIN362.center(sec, { behavior: "auto" }); else sec.scrollIntoView({ behavior: "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
   // the Progress section
   statsHtml(){ const E = escapeAttr, d = this.load(), notes = this.all();
     const row = n => `<div class="rev-note"><span class="ar" lang="ar">${E(n.ar || "")}</span><span class="kind ${n.kind === "ok" ? "ok" : ""}">${E(this.kindLbl(n.kind))}</span>${n.word ? `<b lang="ar">${E(n.word)}</b> ` : ""}${n.problem ? E(n.problem) : ""}${n.fix ? ` → <i>${E(n.fix)}</i>` : ""}
@@ -14805,6 +14812,9 @@ class RootFinder {
        the unmarked word goes to a verb whose full muḍāriʿ has these letters, where there is one. Not where the lexicon has a noun of these letters («تِسْع»), nor the first person («أَسَد»: its lone jussive is what proves the noun). Switch RootFinder.offJazm380 <<< */
     if (!this.offJazm380 && !prefer && r && r.cell && /^majzum/.test(r.cell.tense) && /^[وف]?[يتن]/.test(key) && !/[\u064B-\u0652\u0670]/.test(key) && !this.nounFromCorpus(word)) {
       const s = this._fromCorpusWalk(word, idx, prefer, c380.filter(v => v.lemma !== r.lemma), pron); if (s && s.cell && s.cell.tense === "mudari") r = s; }
+    /* >>> v495 (madd) «تُولِنِي» with its last vowel taken off was وَلَّى's «تُوَلِّ»: a ḍamma written before a bare wāw is the long ū, so the word goes to a verb of these letters that has it (أَوْلَى's «تُولِ»), where there is one. Switch RootFinder.offMadd495 <<< */
+    if (!this.offMadd495 && r && r.cell && /[يتنأ]\u064Fو[ء-ي]/.test(key) && /[يتنأ]\u064Fو\u064E/.test(String(r.cell.form || "").normalize("NFC"))) {
+      const s = this._fromCorpusWalk(word, idx, prefer, c380.filter(v => v.lemma !== r.lemma), pron); if (s && s.cell && /[يتنأ]\u064Fو[ء-ي]/.test(String(s.cell.form || "").normalize("NFC"))) r = s; }
     if (this._fcMemo.size > 6000) this._fcMemo.clear();
     this._fcMemo.set(key, copy(r));
     return r;
@@ -27292,7 +27302,7 @@ function jumpTo(storyId, senId, ti, chN){
     setTimeout(() => { openSearch(); }, 0);
     return;
   }
-  found.sec.scrollIntoView({ block: "center" }); if (opened && WIN362.on) WIN362.pin = found.sec;
+  if (opened && WIN362.on) WIN362.center(found.sec); else found.sec.scrollIntoView({ block: "center" });
   /* (v371-W) the chapters after the target arrive a frame later: if the page ran out below it (the scroll stopped at the bottom, so the
      target is not where the whole window would put it), draw the window now and scroll again — the same place as before */
   if (alone371 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement;
@@ -35270,7 +35280,7 @@ class DabtEngine {
       /* (wave 24h) فَإِنْ تُولِنِي، لَمْ يُعْطِهِ: after a jazm particle a word the lexicon does not own as a noun, whose weak last letter was dropped before its object clitic, is that verb's jussive */
       if (!isVerb(r) && pv && (pv.kind || "") === "particle" && /^[وف]?(ان|إن|لم|لما|الم|لا)$/.test(bareOf(pv)) && /^[تينأا]/.test(b0) && !hasAl(r) && !r.afterJarr) {
         try { const en9 = this.guessEnc(r, r.w || ""); const h9 = en9 ? this.split(r.w || "", en9)[0] : null;
-          if (h9 && en9) { for (const tail of ["ي", "و", "ى"]) { const cand = (h9.normalize("NFC").replace(/[ً-ٰ]$/, "") + (tail === "ى" ? "َى" : tail === "ي" ? "ِي" : "ُو")); let v9 = null; try { v9 = RootFinder.fromCorpus(this.bare(cand)); } catch (e) {}
+          if (h9 && en9) { for (const tail of ["ي", "و", "ى"]) { const cand = (h9.normalize("NFC").replace(/[ً-ٰ]$/, "") + (tail === "ى" ? "َى" : tail === "ي" ? "ِي" : "ُو")); let v9 = null; try { v9 = RootFinder.fromCorpus(cand); if (!(v9 && v9.cell && /mudari/i.test(v9.cell.tense || ""))) v9 = RootFinder.fromCorpus(this.bare(cand)); } catch (e) {}   /* (v495) the vowels the word was typed with first: تُولِنِي is أَوْلَى, not وَلَّى */
             if (v9 && v9.cell && /mudari/i.test(v9.cell.tense || "")) { r.kind = "verb"; r.__kindNoun = false; r.cell = { ...v9.cell }; r.lemma = v9.lemma || r.lemma; if (v9.gloss) r.gloss = v9.gloss; if (v9.root) r.root = v9.root; r.enc = en9; r.seg = [h9, en9]; r.__jazmNaqis24 = tail; if (/^(ني|نا)$/.test(en9)) { r.__personYou24 = true; r.__twoObj24 = true; } break; } } } } catch (e) {} }
       /* (wave 25b) al-Kafiya ch2 — the muʿrab, the iʿrab and the declension classes */
       { const o25bf = (x => (x && this.bare(x) === bareOf(r)) ? x : "")(((this._orig24 || [])[i] || "").normalize("NFC")); const o25b = o25bf.replace(/ّ/g, "");
@@ -45375,6 +45385,10 @@ class NidaEngine {
              ar: "مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ فَتْحَةٌ مُقَدَّرَةٌ قَبْلَ يَاءِ الْمُتَكَلِّمِ",
              en: "mansub by an ESTIMATED fatha, before the ya of the speaker",
              tr: "mütekellim yâsından önce TAKDÎRÎ fetha ile mansub" },
+    alifSitta: { short: { ar: "مَنْصُوبٌ بِالْأَلِفِ", en: "mansub by the alif", tr: "elif ile mansub" },
+             ar: "مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْأَلِفُ لِأَنَّهُ مِنَ الْأَسْمَاءِ السِّتَّةِ",
+             en: "mansub, and the sign of its nasb is the ALIF — it is one of the six nouns",
+             tr: "mansubdur, nasb alâmeti eliftir — altı isimdendir (esmâ-i sitte)" },
     dammaMuqaddar: { short: { ar: "مَبْنِيٌّ عَلَى ضَمٍّ مُقَدَّرٍ", en: "fixed on an estimated damma", tr: "takdîrî damme üzere mebnî" },
              ar: "مَبْنِيٌّ عَلَى ضَمٍّ مُقَدَّرٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ فِي مَحَلِّ نَصْبٍ",
              en: "fixed on a DAMMA ESTIMATED on the alif (it can carry no vowel), in the position of nasb",
@@ -45438,6 +45452,14 @@ class NidaEngine {
     const w0 = rest[0], f0 = this.flat(w0), tail = rest.slice(1).join(" ");
     if (P.dist === "nadb")
       return N({ particle: P, munada: w0, kind: "nadb", ruling: "mabni", sign: "damma", tail });
+    /* (v495) «يَا أَبَا بَكْرٍ، يَا أَبَانَا، يَا ذَا الْجَلَالِ»: a muḍāf of the SIX NOUNS stands by its alif, not by a fatḥa; «يَا ذَا الرَّجُلُ» (a noun in rafʿ after it) is the pointing word and stays built. Switch NidaEngine.offSitta495 */
+    if (!this.offSitta495 && (/^(ابا|اخا|حما|فا)$/.test(f0) && rest.length > 1 || /^(ابا|اخا|حما|فا)(ه|ها|هم|هما|هن|ك|كم|كما|كن|نا)$/.test(f0) && /َا[ء-ي]/.test(w0) || f0 === "ذا" && rest.length > 1 && !/[ٌُ]$/.test(rest[1])))
+      return N({ particle: P, munada: w0, kind: "mudaf", ruling: "mansub", sign: "alifSitta", mudafIlayh: /^(ابا|اخا|حما|فا|ذا)$/.test(f0) ? rest[1] : f0.replace(/^(ابا|اخا|حما|فا)/, ""), tail });
+    /* (v495) «يَا بَنِي كَعْبٍ» and «يَا بَنِيَّ» are the sound plural with its nūn dropped: the yāʾ. «يَا بُنَيَّ، يَا أُخَيَّ» is one son: an estimated fatḥa before the speaker's yāʾ; «يَا صَاحِبَيَّ» is a dual */
+    if (!this.offSitta495 && (/^\u0628\u064E\u0646\u0650\u064A$/.test(w0) && rest.length > 1 || /\u064A\u064E?\u0651\u064E?$/.test(w0) && f0.length >= 3)) { const spk = /\u0651/.test(w0.slice(-2));
+      return N({ particle: P, munada: w0, kind: "mudaf", ruling: "mansub", sign: /^\u0628\u064E\u0646\u0650\u064A/.test(w0) ? "yaPlural" : /^.\u064F.\u064E\u064A/.test(w0) || !/\u064E\u064A\u064E?\u0651/.test(w0) ? "fathaTaqdiri" : "yaDual", mudafIlayh: spk ? "ي" : rest[1], tail }); }
+    /* (v495) «يَا مُوسَى إِنَّا …»: a proper name on an alif is built on the estimated ḍamma whatever follows it */
+    if (!this.offSitta495 && rest.length > 1 && /ى$/.test(w0) && f0.length >= 3) { let n = null; try { n = RootFinder.nounFromCorpus(w0); } catch (e) {} if (n && /propn/.test(n.pos || "")) return N({ particle: P, munada: w0, kind: "mufrad", ruling: "mabni", sign: "dammaMuqaddar", tail }); }
     if (f0 === "ايها" || f0 === "ايتها")
       return N({ particle: P, munada: w0, kind: "ayyuha", ruling: "mabni", sign: "damma",
                  tabi: rest[1] || null, tail });
@@ -47560,6 +47582,7 @@ class TaalluqEngine {
     if (!row) return null;
     if (row.cell && (row.kind || "").startsWith("verb")) return null;
     const f = this.flatOf(row.w);
+    if (!this.offKullama495 && /^[وف]?كلما$/.test(f) && row.kind === "particle") return null;   // (v495) كُلَّمَا is no kāf on «لَمَا»: a ẓarf that hangs on its answer (zarf334)
     if (/^[وف]?(لكن|لعل|كأن|لئن|لقد)/.test(f)) return null;     // لٰكِنَّ، لَعَلَّ، كَأَنَّ، لَئِنْ are no jarr letter
     if (row.seg && row.seg.length > 1 && this.flatOf(row.seg[0]) === "رب" && this.PRON328.test(this.flatOf(row.seg[row.seg.length - 1]))) return null;   // رَبَّنَا is «our Lord», not رُبَّ
     if (row.kind === "particle" && this.JARR.has(f.replace(/^[وف](?=..)/, "")) && rows[i + 1] && rows[i + 1].kind !== "particle" && this.isPhrase328(rows[i + 1]) && /^لل|^ل/.test(this.flatOf(rows[i + 1].w))) return null;   // وَرُبَّ لِلتَّقْلِيلِ: a letter before a letter is a cited name
@@ -47637,6 +47660,11 @@ class TaalluqEngine {
       if (!(fr && fr.jawab > i) && i > 0 && !/[.؟!؛:]/.test(String(rows[i - 1].punct || ""))) { const g = this.governs(rows[i - 1]); if (g) return { kind: "found", at: i - 1, word: rows[i - 1].w, ...g, lbl: this.HOW_LBL[g.how], state: this.STATE_LBL.laghw, why334: "jawab" }; }
       return null; }
     if (b === "لما" && /ّ/.test(w) && isV(rows[i + 1])) { for (let k = i + 2; k < rows.length; k++) if (isV(rows[k]) && !/^[و]/.test(this.flatOf(rows[k].w)) && !this.prayer363(rows, k, i) && !this.naming363(rows, k)) return this.jawabOk345(rows, i, k) ? found(k, "jawab") : null; return null; }
+    /* (v495) «كُلَّمَا أَحَسَّ إِنْسَانٌ بِخَطَرٍ نَادَى»: كُلَّمَا hangs on its answer, a past verb as the first is; and a «حِينَ» annexed to a past verb, behind أَنَّ and its ism («أَنَّ أَبَا حَنِيفَةَ حِينَ حَذَقَ
+       ابْنُهُ وَهَبَ …»), hangs on the past verb that closes the clause. Switch TaalluqEngine.offKullama495 */
+    if (!this.offKullama495 && (b === "كلما" || b === "حين" && /َ$/.test(w)) && isV(rows[i + 1])) { const past = x => isV(x) && (x.cell || {}).tense === "mazi";
+      const wall = b === "كلما" || rows.slice(0, i).some((x, q) => this.isInna328(x) && q < i - 1 && !rows.slice(q + 1, i).some(isV));
+      if (wall && past(rows[i + 1])) for (let k = i + 2; k < rows.length; k++) { if (this.isMawsul(rows[k])) break; if (past(rows[k]) && !this.prayer363(rows, k, i) && !this.naming363(rows, k)) { if (this.jawabOk345(rows, i, k)) return found(k, "jawab"); break; } } }
     if (/^(متى|ايان|أيان|اين|أين|حيثما|اينما|أينما|انى|أنى)$/.test(b)) { const k = isV(rows[i + 1]) ? i + 1 : (rows[i + 1] && /^ما$/.test(this.flatOf(rows[i + 1].w)) && isV(rows[i + 2]) ? i + 2 : -1);
       if (k > 0) return found(k, "shart"); return /^(اين|أين|متى|ايان|أيان|انى|أنى)$/.test(b) && rows[i + 1] ? { kind: "mahdhuf", state: this.STATE_LBL.mustaqarr, text: this.MAHDHUF_TEXT } : null; }
     if (/^(اذ|إذ)$/.test(b)) { for (let k = i - 1; k >= 0; k--) if (isV(rows[k])) return found(k, "idh"); return null; }
@@ -56525,6 +56553,9 @@ function nidaWhyNot(it, picked){
   if (isMabni(right) && isMabni(got))
     return tr ? "Mebnî olduğu doğru; fakat münâdâ KENDİSİYLE MERFÛ OLACAĞI ŞEY üzere mebnîdir. Bu kelime tesniye yahut cem'-i müzekker-i sâlim değildir, öyleyse damme üzeredir."
               : "Fixed — that much is right; but a munada is fixed on WHAT WOULD RAISE IT. This word is no dual and no sound plural, so that is the damma.";
+  if (right === "alifSitta")
+    return tr ? "Mansub olduğu doğru; fakat bu kelime altı isimdendir (esmâ-i sitte): nasb alâmeti fetha değil eliftir."
+              : "Mansub — that much is right; but this word is one of the six nouns: the sign of its nasb is the alif, not a fatha.";
   if (got === "fathatan" && right !== "fathatan")
     return tr ? "Tenvin yalnız nekire-i gayr-i maksûdede kalır. Bu münâdâ ya muzâftır ya marifedir; her ikisinde de tenvin yoktur."
               : "The tanwin stays only on an indefinite meant of no one in particular. This munada is either a mudaf or definite — neither keeps it.";
@@ -61522,7 +61553,7 @@ I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
       if (t.kind === "found" && t.at !== i - 1 && namedPhrase(p) && (T.zarfBase328(r) || T.ZARF328.has(fw))) return mahdhuf(t, "hal", p.w, "afterNamed");
       /* (E5) the phrase whose majrūr is itself a NAMED particle hangs like any phrase on the verb of its clause: «وَيَغْلِبُ لِكَأَنَّ مَا وَجَبَ لِأَنَّ» (43:s4), «وَأَنْ لَا يَقْتَرِنَ
               اسْمُ مَا بِإِنِ الزَّائِدَةِ» (28:s3) — or the maṣdar that heads it, «وَالْأَحْسَنُ عَطْفُ هَذِهِ الثَّلَاثَةِ بِبَلْ» (65:s3) */
-      const laNoun = k => !!rows[k] && /^[وف]?لا$/.test(B((rows[k - 1] || {}).w)) && /َ$/.test(clean(rows[k].w)) && !/[ًٌٍ]/.test(clean(rows[k].w)) && !/^[يتن][َُ]/.test(clean(rows[k].w)) && !/^(ان|أن)$/.test(B((rows[k - 2] || {}).w));
+      const laNoun = k => !!rows[k] && /^[وف]?لا$/.test(B((rows[k - 1] || {}).w)) && /َ$/.test(clean(rows[k].w)) && !/[ًٌٍ]/.test(clean(rows[k].w)) && !/^[يتن][َُ]/.test(clean(rows[k].w)) && !(isV(rows[k]) && (rows[k].enc || /^[وف]?كان$/.test(B(rows[k].w)))) /* (v495) «لَا أُسْلِمُكَ … أَبَدًا», «لَا كَانَ ذٰلِكَ أَبَدًا»: a verb with its pronoun is no noun of the genus */ && !/^(ان|أن)$/.test(B((rows[k - 2] || {}).w));
       /* (E11b) the noun of lā of the genus governs nothing that comes after its khabar (built on the fatḥa: a governing noun would be «like the muḍāf» and wear
               the tanwīn — v328): «فَلَا أَثَرَ فِيهِ لِإِلَّا» (41:s2), where the analyzer took «أَثَرَ» for a verb */
       if (t.kind === "found" && t.at < i - 1 && laNoun(t.at) && isV(rows[t.at]) && !rows.slice(t.at + 1, i).some(isV)) return mahdhuf(t, null, "", "laNoun");
@@ -64878,6 +64909,7 @@ class Burhan495 {
     mithl: { ex: ["يَجِيءُ نَحْوُ زَيْدٍ", 1], at: (R, i, r) => /^(?:نحو|اي|اصل(?:ه|ها))$/.test(r.b) || /^مِثْل/.test(r.w) },          /* «نَحْوُ، مِثْلُ» bring an example: khabar of a word left out */
     wasfRaf: { ex: ["إِدْغَامُ اتَّخَذَ مَعْرُوفٌ", 2], at: (R, i, r) => Burhan495.tan(r) && (r.act === "pass" || /^(?:شاذ|جائز|واجب|لازم|ضعيف|صحيح)$/.test(r.b)) },   /* a judgement on what was said before: khabar */
     tamyiz: { ex: ["كَانَ أَرْفَقَ بِهِ وَأَكْثَرَ مَالًا", 4], at: (R, i, r, j) => j === i - 1 && Burhan495.tan(r) && /^(?:[وف]َ)?أَ[^اوي]ْ[^اوي]َ[^اوي]َ$/.test(R[j].w) && (/^[وف]/.test(R[j].w) || !!R[j - 1] && (R[j - 1].noun || Burhan495.NEG.test(R[j - 1].b))) },   /* «أَفْعَلَ» may be an elative: the noun after it is then its tamyīz */
+    dukhul: { ex: ["دَخَلَ الْمُعَلِّمُ الْمَسْجِدَ", 2], at: (R, i, r, j) => /^[وف]?[اأيتن]?(?:دخل|سكن|نزل|صعد)/.test(R[j].b) },   /* «دَخَلَ» and its place: the grammarians differ, a ẓarf or an object */
     tikrar: { ex: ["قَرَأْتُ صَفْحَةً صَفْحَةً", 1], at: (R, i, r) => !!R[i + 1] && R[i + 1].b === r.b },                             /* said twice, it tells the order: «page by page» */
     tamm: { ex: ["فَأَصْبَحَ الْغَنِيُّ فَرَأَى جَنَّتَيْهِ", 1], at: (R, i) => Burhan495.whole(R, i) },                               /* «كَانَ» with no khabar in sight */
     yawm: { ex: ["كُنْتُ يَوْمًا جَالِسًا", 2], at: (R, i, r, j) => R[j].v === "nasb" && Burhan495.zarf(R[j]) && !/^[وف]?(?:مكان|مقام|وقت|مره)/.test(R[j].b) && !/^(?:ثاني|ثالث|رابع|خامس|كامل|طويل|اخر|واحد|مبارك|مشهود)/.test(r.b) },   /* a quality after a word of time belongs to the person */
@@ -64893,7 +64925,7 @@ class Burhan495 {
     { id: "naib", office: "naib", tier: "likely", needs: "raf", silent: ["waw", "baid", "qawl"], cite: "وهو الاسم المرفوع الذي لم يذكر معه فاعله", src: "ajurrumiyya:71", ex: ["فُتِحَ الْبَابُ", 1],
       en: "The noun in rafʿ after a passive verb stands for the doer that is not named.", tr: "Meçhûl fiilden sonra gelen merfû isim, söylenmeyen fâilin yerini tutar.",
       at(R, i, r){ const B = Burhan495, j = B.seat(R, i), v = R[j]; return j >= 0 && B.verb(v) && B.passive(v) && B.third(v) ? { k: "naib", o: [j] } : null; } },
-    { id: "maful", office: "maful", bare: true, needs: "nasb", silent: ["waw", "mabni", "zarf", "ithnan", "wasf", "tamyiz", "tikrar"], cite: "وهو الاسم المنصوب الذي يقع به الفعل", src: "ajurrumiyya:127", ex: ["نَصَرَ زَيْدٌ عَمْرًا", 2],
+    { id: "maful", office: "maful", bare: true, needs: "nasb", silent: ["waw", "mabni", "zarf", "ithnan", "wasf", "tamyiz", "dukhul", "tikrar"], cite: "وهو الاسم المنصوب الذي يقع به الفعل", src: "ajurrumiyya:127", ex: ["نَصَرَ زَيْدٌ عَمْرًا", 2],
       en: "The noun in naṣb after a verb that takes an object, or after its doer, is what the act falls on.", tr: "Mef'ûl alan bir fiilden ya da onun fâilinden sonra gelen mansûb isim, işin üzerine düştüğü mef'ûldür.",
       at(R, i, r){ const B = Burhan495, d = R[i - 1]; if (!d || d.stop) return null; let j = i - 1; if (d.noun && d.v === "raf" && B.clean(d) && /فاعل/.test(d.L) && !/نائب/.test(d.L)) j--; const v = R[j];
         if (!B.verb(v) || B.passive(v) || !v.tr || v.enc && !/نَا$/.test(v.w) || j === i - 1 && /وفاعله «/.test(v.L) || j < i - 1 && /ين$/.test(r.b) && !d.al && !d.enc && !B.tan(d)) return null; return { k: "maful", o: [j] }; } },
@@ -65183,7 +65215,7 @@ class Nahw495 {
       ex: "هٰذَانِ كِتَابَانِ مُفِيدَانِ", may: R => R.some(x => /(?:\u064Eا|\u064Eيْ)نِ$/.test(x.w)),
       at(R, i){ const r = R[i], p = R[i - 1], N = Nahw495; if (!r.noun) return null; const d = (x, y) => !!x && x.noun && !x.enc && (y ? /\u064Eيْنِ$/ : /َانِ$/).test(x.w) && x.b.length > 4;
         const alone = p && p.al && (i === R.length - 1 || r.stop) && (() => { let h = i - 1; while (h > 0 && !R[h - 1].stop && !Nahw374.joined(R[h])) h--; return h === i - 1; })();   // «وَالزَّيْدَانِ الْأَفْضَلَانِ.»: two words, the head and what is said of it: the khabar
-        if (p && !p.stop && d(p) && d(r) && !alone && !Nahw374.joined(r) && p.al === r.al && !Nahw491.built(p) && !/^[وف]?هذان$/.test(p.b) && !Nahw374.joined(r)) return { k: "naatRaf", o: [i - 1] }; if (p && !p.stop && d(p, 1) && d(r, 1) && !/^و/.test(r.b) && !r.fused && !Nahw374.joined(r) && !/نعت/.test(r.L) && p.al === r.al && !Nahw374.UQUD.test(p.b) && !/^[وف]?هذين$/.test(p.b)) return { k: "naatYa", o: [i - 1] };
+        if (p && !p.stop && d(p) && d(r) && !alone && !/نعت/.test(r.L) /* its line says so already, with its sign */ && !Nahw374.joined(r) && p.al === r.al && !Nahw491.built(p) && !/^[وف]?هذان$/.test(p.b) && !Nahw374.joined(r)) return { k: "naatRaf", o: [i - 1] }; if (p && !p.stop && d(p, 1) && d(r, 1) && !/^و/.test(r.b) && !r.fused && !Nahw374.joined(r) && !/نعت/.test(r.L) && p.al === r.al && !Nahw374.UQUD.test(p.b) && !/^[وف]?هذين$/.test(p.b)) return { k: "naatYa", o: [i - 1] };
         const n = R[i + 1]; return d(r) && n && !r.stop && (n.noun && d(n)) && /وهو مضاف/.test(r.L) ? { k: "notMudaf", o: [i + 1] } : null; } }),
     new NahwQaida374({ id: "naat-mamnu", cite: "وأما الفتحة فتكون علامة للخفض في الاسم الذي لا ينصرف", src: "ajurrumiyya:29",
       en: "A noun that takes no tanwīn shows its jarr by fatḥa; the quality after it still shows its own by kasra, and is its naʿt.", tr: "Gayr-i munsarif isim cerrini fetha ile gösterir; ardındaki vasıf ise kesresini açıkça taşır ve onun na‘tıdır.",

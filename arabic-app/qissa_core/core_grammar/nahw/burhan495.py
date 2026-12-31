@@ -168,6 +168,7 @@ HOLD: Dict[str, Hold] = {
     "mithl": Hold(("يَجِيءُ نَحْوُ زَيْدٍ", 1), lambda s, i, r, j: t("^(?:نحو|اي|اصل(?:ه|ها))$", r.b) or r.w.startswith("مِثْل")),
     "wasfRaf": Hold(("إِدْغَامُ اتَّخَذَ مَعْرُوفٌ", 2), lambda s, i, r, j: tan(r) and (r.act == "pass" or t("^(?:شاذ|جائز|واجب|لازم|ضعيف|صحيح)$", r.b))),
     "tamyiz": Hold(("كَانَ أَرْفَقَ بِهِ وَأَكْثَرَ مَالًا", 4), lambda s, i, r, j: j == i - 1 and tan(r) and t("^(?:[وف]َ)?أَ[^اوي]ْ[^اوي]َ[^اوي]َ$", s[j].w) and (s[j].w[0] in "وف" or bool(s[j - 1]) and (s[j - 1].noun or t(NEG, s[j - 1].b)))),
+    "dukhul": Hold(("دَخَلَ الْمُعَلِّمُ الْمَسْجِدَ", 2), lambda s, i, r, j: t("^[وف]?[اأيتن]?(?:دخل|سكن|نزل|صعد)", s[j].b)),
     "tikrar": Hold(("قَرَأْتُ صَفْحَةً صَفْحَةً", 1), lambda s, i, r, j: bool(s[i + 1]) and s[i + 1].b == r.b),
     "tamm": Hold(("فَأَصْبَحَ الْغَنِيُّ فَرَأَى جَنَّتَيْهِ", 1), lambda s, i, r, j: whole(s, i)),
     "yawm": Hold(("كُنْتُ يَوْمًا جَالِسًا", 2), lambda s, i, r, j: s[j].v == "nasb" and zarf(s[j]) and not t("^[وف]?(?:مكان|مقام|وقت|مره)", s[j].b) and not t("^(?:ثاني|ثالث|رابع|خامس|كامل|طويل|اخر|واحد|مبارك|مشهود)", r.b)),
@@ -228,7 +229,7 @@ class Naib(BurhanQaida):
 class Maful(BurhanQaida):
     id = office = "maful"
     cite, src, needs, bare = "وهو الاسم المنصوب الذي يقع به الفعل", "ajurrumiyya:127", "nasb", True
-    silent, ex = ("waw", "mabni", "zarf", "ithnan", "wasf", "tamyiz", "tikrar"), ("نَصَرَ زَيْدٌ عَمْرًا", 2)
+    silent, ex = ("waw", "mabni", "zarf", "ithnan", "wasf", "tamyiz", "dukhul", "tikrar"), ("نَصَرَ زَيْدٌ عَمْرًا", 2)
 
     def at(self, s, i, r):
         d, j = s[i - 1], i - 1

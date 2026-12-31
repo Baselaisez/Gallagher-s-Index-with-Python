@@ -353,7 +353,7 @@ class NaatMuthanna(Qaida):
             h -= 1
         # «وَالزَّيْدَانِ الْأَفْضَلَانِ.»: two words, the head and what is said of it: the khabar
         alone = p and p.al and (n is None or r.stop) and h == i - 1
-        if p and not p.stop and dual(p) and dual(r) and not alone and not r.joined and p.al == r.al and not Z.built(p) and not t("^[وف]?هذان$", p.b):
+        if p and not p.stop and dual(p) and dual(r) and not alone and "نعت" not in r.L and not r.joined and p.al == r.al and not Z.built(p) and not t("^[وف]?هذان$", p.b):
             return self.say("naatRaf", i - 1)
         if (p and not p.stop and dual(p, True) and dual(r, True) and not r.b.startswith("و") and not r.fused and not r.joined and "نعت" not in r.L and p.al == r.al
                 and not _uqud(p.b) and not t("^[وف]?هذين$", p.b)):
