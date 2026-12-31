@@ -438,7 +438,7 @@ class QailFail(Qaida):
 
 class FailYa(Qaida):
     id, cite, src = "fail-ya", "الفاعل هو الاسم المرفوع المذكور قبله فعله", "ajurrumiyya:64"
-    ex = "جَاءَ أَخِي وَأَبِي"
+    ex = "جَاءَ صَاحِبِي وَأَبِي"
 
     def at(self, s, i):
         r, v = s[i], s[i - 1]

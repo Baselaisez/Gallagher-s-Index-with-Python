@@ -65,6 +65,7 @@ class Burhan495Test(unittest.TestCase):
         self.assertEqual({k: list(h.ex) for k, h in B.HOLD.items()}, self.d["order"]["holds"])
         self.assertEqual(list(e.BRAKES), self.d["order"]["brakes"])
         self.assertEqual([[[q.id, list(q.ex)] for q in L] for L in (I.CLAUSE, I.PHRASE)], [self.d["order"]["clause"], self.d["order"]["phrase"]])
+        self.assertEqual([q.id for q in [*I.CLAUSE, *I.PHRASE] if not q.on], self.d["order"]["shut"])
         self.assertEqual([[q.id, list(q.ex)] for q in Q.RULES], self.d["order"]["qadim"])
         self.assertEqual({q.id: [q.cite, q.src] for q in [*e.rules, *self.causes]}, self.d["cite"])
         self.assertEqual(B.NEED, self.d["need"])
@@ -111,6 +112,10 @@ class Burhan495Test(unittest.TestCase):
     def test_each_frame_has_its_switch(self):
         for q in [*I.CLAUSE, *I.PHRASE]:
             s, (_, i, office) = self.high(self.by("frame", q.id)), q.ex
+            if not q.on:                                                        # silenced: it says nothing, though its plan still finds its own word
+                self.assertNotIn(q.id, [f for v in I.read(s).values() for _, _, f in v])
+                self.assertIn(office, [w[1] for k in range(len(s)) for x in [q.at(s, k)] if x for w in x[1] if w[0] == i])
+                continue
             self.assertIn((office, q.id), [(o, f) for o, _, f in I.read(s).get(i, [])], q.id)
             self.assertNotIn(q.id, [f for v in I.read(s, (q.id,)).values() for _, _, f in v], q.id)
 

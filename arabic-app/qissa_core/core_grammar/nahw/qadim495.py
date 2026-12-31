@@ -17,7 +17,7 @@ from .nahw374 import Sentence, Word
 from .rul376.harf import t
 
 #: names on the pattern of a verb in the present; one of the pattern «أَفْعَلُ» is known by its form
-ALAM = I.words("[وف]?(?:يزيد|تغلب|ينبع|يشكر|يعيش|يعمر|يثرب|تدمر|يحيي|يعرب|يسوع|تماضر|يحصب|يشجب|تريم|ياسر|يافع|يامن|يزن)")
+ALAM = I.words("[وف]?(?:يزيد|تغلب|ينبع|يشكر|يعيش|يعمر|يثرب|تدمر|يحيي|يعرب|يسوع|تماضر|يحصب|يشجب|تريم|ياسر|يافع|يامن|يزن|تبوك|يلملم|تنوخ|يزدجرد|يرموك)")
 #: what stands before a verb only
 LIFIIL = I.words("[وف]?(?:قد|سوف|لا|لم|لن|ما|كي|ان|لو|هلا|لكي)")
 #: a letter of jarr may not stand after another: the later one is then a noun («مِنْ عَلَى الْفَرَسِ» from the top of the horse)
@@ -25,6 +25,11 @@ MIN = I.words("[وف]?(?:من|عن|الي|في|علي)")
 ISMI = I.words("في|علي|عن")
 #: a cry: what follows may be all that was cried
 SIHA = I.words("صاح صرخ هتف نادي")
+#: what a word is, when it is the word that is spoken of
+TERM = I.words("فعل اسم حرف كلمه لفظ مصدر اداه ظرف")
+TERM2 = I.words("فعل اسم حرف كلمه لفظ مصدر اصل مضارع ماضي مثال خبر وزن")
+#: what a word does to another
+AMAL = I.words("[تي](?:دخل|رفع|نصب|عمل|فيد|جر|جزم)")
 RAF = ("fail", "naib", "ismKana", "mubtada", "khabar", "khabarInna")
 
 
@@ -36,7 +41,7 @@ def elative(r: Word) -> bool:
 def fiil(s: Sentence, i: int, kind: str) -> bool:
     """A word that is a verb by its line and may be an elative or a name by its form.  What follows excludes the noun only where it is a definite noun in naṣb that no elative and no name can govern, or a clause with «أَنَّ»."""
     r, n = s[i], s[i + 1]
-    if kind != "verb" or not (elative(r) or t(ALAM, r.b)) or "فعل مضارع" not in r.L or i and not s[i - 1].stop and t(LIFIIL, s[i - 1].b):
+    if kind != "verb" or not (elative(r) or t(ALAM, r.b) or n and not r.stop and n.b == "بن") or "فعل مضارع" not in r.L or i and not s[i - 1].stop and t(LIFIIL, s[i - 1].b):
         return False
     if r.enc:
         return r.enc not in ("ك", "ني")             # «أَحْفَظُهُمْ» the best of them; none is the best of one man
@@ -60,14 +65,19 @@ def kasra(s: Sentence, i: int, kind: str) -> bool:
 
 
 def mudaf(s: Sentence, i: int, kind: str) -> bool:
-    """A noun with «ال», or one in jarr on a fatḥa, is annexed to nothing: «الْخَلِيفَةِ عُمَرَ», «فِي حَقَائِبَ الْمَلَفَّاتِ»."""
+    """A noun with «ال», one in jarr on a fatḥa, one that carries a pronoun and a dual that keeps its nūn are annexed to nothing more: «الْخَلِيفَةِ عُمَرَ», «فِي حَقَائِبَ الْمَلَفَّاتِ», «بَيْتِي الْجَدِيدِ»,
+    «قِسْمَيْنِ وَاجِبٍ وَمَنْدُوبٍ»."""
     from .burhan495 import zarf
     p = s[i - 1]
     if kind != "mudafIlayh" or not p or not p.noun or p.stop:
         return False
     if p.al and t("^(?:[وفبك][\u064E\u0650])*(?:ال|لِل(?:\u0652|.[\u064B-\u0650]?\u0651))", p.w):
         return True
-    return not p.enc and t("\u064E\u0651?$", p.w) and (p.jarr or t("^[^«]*مجرور", p.L)) and not zarf(p) and not t(I.MUDAF.re, I.stem(p))
+    if p.enc and not t("\u064Eي[\u0652\u0650]?$", p.w) or t("^....*ين$", p.b[1:] if p.joined or p.fused else p.b) and t("\u064Eي\u0652?ن\u0650$", p.w):
+        return True
+    if t("\u0650\u0651?$", p.w) and I.known(p) and not I.MUDAF.has(p) and not s[i].propn and I.tan(s[i]) and not s[i].enc and I.quality(s[i]) and not t(I.SHAKHS.re, I.stem(s[i])) and I.agrees(p, s[i]):
+        return True                                  # «فِي بَيْتِ كَبِيرٍ»: a tanwīn left out before the noun's own quality looks the same
+    return t("\u064E\u0651?$", p.w) and (p.jarr or t("^[^«]*مجرور", p.L)) and not zarf(p) and not t(I.MUDAF.re, I.stem(p))
 
 
 def harf(s: Sentence, i: int, kind: str) -> bool:
@@ -125,6 +135,16 @@ def sila(s: Sentence, i: int, kind: str) -> bool:
     return False
 
 
+def lafz(s: Sentence, i: int, kind: str) -> bool:
+    """«ضَرَبَ فِعْلٌ مَاضٍ، كَانَ فِعْلٌ نَاقِصٌ»: the word itself is spoken of, and a term of grammar is its khabar."""
+    r, n, p = s[i], s[i + 1], s[i - 1]
+    if kind == "verb" and p and p.verb and not p.stop and r.b == "كان" and t(AMAL, p.b) or kind == "ismInna" and p and p.b == "ان" and s[i - 2] and not s[i - 2].stop and t(AMAL, s[i - 2].b):
+        return True                                  # «تَدْخُلُ كَانَ عَلَى الْمُبْتَدَإِ، تَنْصِبُ إِنَّ الِاسْمَ»
+    if not i and not r.joined and kind == "verb" and n and not r.stop and not r.enc and n.noun and n.v == "raf" and not n.al and not n.joined and t(TERM2, I.stem(n)):
+        return True                                  # «بَاعَ أَصْلُهُ بَيَعَ، ضَرَبَ خَبَرُ الْمُبْتَدَإِ»
+    return kind in ("verb", "particle") and bool(n) and not r.stop and not r.pron and not r.enc and n.noun and n.v == "raf" and I.tan(n) and not n.al and not n.joined and t(TERM, I.stem(n))
+
+
 class Qadim(NamedTuple):
     id: str
     ex: Tuple[str, int, str]                         # a sentence, the word, and the kind its line gives it
@@ -142,6 +162,7 @@ RULES: List[Qadim] = [
     Qadim("ta", ("تَكْتُبُ حَمْزَةُ الدَّرْسَ", 1, "fail"), ta),
     Qadim("aid", ("قَامَ عَيْنَاهُ دَامِعَتَانِ", 1, "fail"), aid),
     Qadim("sila", ("الَّذِي شَرِبَ ثُمَّ نَامَ أَخُوكَ", 4, "fail"), sila),
+    Qadim("lafz", ("ضَرَبَ فِعْلٌ مَاضٍ", 0, "verb"), lafz),
 ]
 
 

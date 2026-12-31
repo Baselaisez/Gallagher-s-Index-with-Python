@@ -88,6 +88,15 @@ SHAKHS = Vowelled("وَلَد أَوْلَاد بِنْت بَنَات رَجُ�
 #: without «ال» or an annexed noun a person may be the state of the doer («زَارَ الرَّجُلُ ضَيْفًا»): an object only for these, after a verb that falls upon a person
 RAJUL = words("رجل امراه ولد بنت لص")
 NAS = words("ضرب قتل نصر ساعد اعان اكرم شكر مدح ذم سال لقي قابل استقبل وجد راي شاهد رحم انقذ دعا كلم نادي خدع غلب هزم ظلم حسد احب كره ابغض صاحب انتظر حبس حرس حمي")
+#: other living beings among the things: they too do what a verb tells
+HAYY = words("سمك سمكه كلب قط قطه حصان فرس ناقه جمل بقره غنم شاه خروف كبش عجل ثور حمار اسد ذئب ثعلب ارنب طائر طير عصفور حمامه دجاجه غراب هدهد حوت نمله حيوان الله رب")
+#: one man, or one animal that is a «he»; one woman
+MUDHAKKAR = words("ولد رجل طفل طالب تلميذ معلم مدرس استاذ شيخ امام ملك امير وزير قاضي طبيب مهندس تاجر فلاح نجار خباز خياط حارس خادم لص سارق صديق جار ضيف مسافر مريض فقير مسكين يتيم غني غلام صبي فتي شاب اب اخ عم خال جد ابن والد رسول نبي "
+                  "شاعر كاتب عالم عامل مدير رئيس سائق عبد كلب سمك قط حصان جمل خروف كبش عجل ثور حمار اسد ذئب ثعلب")
+MARA = words("امراه مراه طفله طالبه معلمه طبيبه صديقه جاره زوجه والده بنت اخت ام")
+#: terms of grammar.  A verb before one of them may be the word that is spoken of: «قَامَ فِعْلٌ لَازِمٌ»
+LAFZ = words("فعل اسم حرف كلمه لفظ مصدر خبر صفه ضمير اداه ظرف فاعل نائب مبتدا مفعول مضاف مثال جمله نعت حال تمييز بدل صيغه وزن باب جواب شرط جزاء معني اصل جذر ماضي مضارع امر نوع قسم علامه اعراب مبني معرب مرفوع منصوب مجرور مجزوم "
+             "صحيح معتل اجوف ناقص لفيف مضاعف مهموز لازم متعدي متعد ثلاثي رباعي خماسي سداسي مجرد مزيد معلوم مجهول ماض")
 #: verbs that take one object and no measure, no second object, no new state of their subject
 FIIL = words("كتب قرا حفظ فهم اكل شرب فتح اغلق اقفل اخذ حمل كسر قطع غسل طبخ لبس خلع باع اشتري زرع حصد سقي ذبح صاد بني هدم حفر رسم نظف رتب مزق حرق احرق اطفا اوقد فقد نسي ترجم شرح درس تعلم راجع سمع "
              "ركب دخل زار نصر ضرب قتل شكر مدح ذم كلم خاطب نادي ساعد اعان اكرم احب كره ابغض احترم اطاع عصي لقي قابل استقبل ودع دعا سال حرس حمي انقذ خدم رحم ظلم حسد خدع غلب هزم اسر حبس قبل صاحب رافق تبع انتظر "
@@ -130,6 +139,8 @@ JAMAD = words("كتب دروس اقلام دفاتر رسائل قصص بيوت 
 MAMNU = words("ابراهيم اسماعيل اسحاق يعقوب يوسف ادريس ايوب هارون داود يونس الياس فرعون قارون هامان جبريل ميكائيل ابليس ادم عمر زفر مضر يزيد تغلب يشكر قابيل هابيل جالوت طالوت هاروت ماروت ازر بنيامين نمرود اسرافيل عزرائيل")
 #: nouns that women are called by, without the «ة»: as a name such a word wears no tanwīn
 ALAM = words("نور شمس قمر سماء ورد زهر بدر نجم امل فجر سحر ملك")
+#: words that ask, and pronouns that stand alone: none is ever annexed to
+SUAL = words("[وف]?(?:ما|ماذا|لماذا|من|متي|اين|اني|كيف|كم|انا|انت|انتم|نحن)")
 HURUF = "^[وف]?(?:من|الي|عن|علي|في)$"
 QADIMA = words("[وف]?(?:قد|لقد|سوف|لم|لن|لا|هل|ثم)")
 KAN = "^[وف]?(?:كان|كانت|يكون|تكون|ليس|ليست)$"
@@ -249,16 +260,38 @@ def addressed(v: Word) -> bool:
     return "فعل امر" in v.L or "فعل مضارع" in v.L and t("^[وف]?س?ت", v.b) or t("ت[\u064E\u0650]$|تُم", v.w)
 
 
+def carries(v: Word) -> bool:
+    """Its form says who does it («كَتَبْتُ، كَتَبُوا، أَكْتُبُ، اُكْتُبْ»); «كَتَبَ، يَكْتُبُ، تَكْتُبُ» may still wait for a doer."""
+    L = re.sub("التاء للتانيث|تاء التانيث", "", v.L)
+    return t("ضمير متصل|التاء ضمير|الواو ضمير|فعل امر", L) or "فعل مضارع" in L and t("^[وف]?س?[ان]", v.b)
+
+
+def able(v: Word, r: Word) -> bool:
+    """A person, an animal or a name that could be the doer of the verb.  A «she» is no act of one man («سَأَلَتِ الْمُعَلِّمَ»), nor a «he» of one woman («سَأَلَ الْمُعَلِّمَةَ»): the form excludes it."""
+    x = stem(r)
+    if r.propn:
+        return True
+    if not (t(SHAKHS.re, x) or t(HAYY, x)):
+        return False
+    return not t(MUDHAKKAR if she(v) else MARA, x)
+
+
 #: nouns that are mostly heard annexed
 MUDAF = Vowelled("كُلّ بَعْض جَمِيع غَيْر أَهْل صَاحِب أَصْحَاب اسْم حَرْف عِلْم طَلَب قَوْل فِعْل عَمَل حَقّ نُور ضَوْء صَوْت لَوْن طَعْم رَائِحَة أَوَّل آخِر وَقْت زَمَن شَهْر سَنَة عَام يَوْم لَيْلَة سَاعَة رَبّ عَبْد ابْن "
                  "بِنْت رَأْس قَلْب وَجْه أَرْض دَار سُوق وَسَط أَخِي أَبِي ذُو ذَا ذِي ذَات أَحَد إِحْدَى نِصْف مَعْنَى سَبَب بَاب حُبّ خَوْف عَدَد")
 
 
 # ── the phrases
+def parted(s: Sentence, k: int) -> bool:
+    """Another is joined to the quality at k: «ثَلَاثَةِ أَقْسَامٍ طَاهِرٍ وَنَجِسٍ» names the parts of a whole (badal), and describes nothing."""
+    n = s[k + 1]
+    return bool(n) and (n.joined and (tan(n) or n.noun and not built(n)) and not t("[\u064C\u064F]\u0651?$", n.w) or t("^(?:او|ثم|ام|بل|لا|اما)$", n.b) and not (s[k + 2] and s[k + 2].verb))
+
+
 def naat(s: Sentence, h: int, k: int, case: str) -> bool:
     """Word k is a quality of the noun h: written in the same case, as definite as it, and agreeing with it; after an object only a quality that lasts."""
     n, q = s[h], s[k]
-    if not q or not shows(q, case) or q.joined or q.fused or q.enc or not quality(q) or quality(n) and not known(n) or t(SHAKHS.re, stem(q)) or not agrees(n, q) or two(q):
+    if not q or not shows(q, case) or q.joined or q.fused or q.enc or not quality(q) or quality(n) and not known(n) or t(SHAKHS.re, stem(q)) or not agrees(n, q) or two(q) or parted(s, k):
         return False
     d = n.al or bool(n.enc) or n.propn or h + 1 < k and s[h + 1].noun and s[h + 1].v == "jarr" and not tan(s[h + 1])
     if d:
@@ -300,6 +333,8 @@ def idafa(s: Sentence, i: int) -> bool:
     if not p or p.stop or not p.noun or p.pron or p.al or p.enc or tan(p) or built(p) or not shows(r, "jarr") or r.fused or r.joined or r.b == "امس":
         return False
     call = bool(q) and not q.stop and q.b == "يا"
+    if q and q.noun and q.enc == "ي" and not sarf(p):
+        return False                                # «أُخْتِي جَمِيلَةَ الصَّغِيرَةِ»: «ي» hides the case, so the name may stand in jarr beside it (badal), and what follows be the quality of «my sister»
     if t("\u0650\u0651?$", p.w):
         return not t("^[وفبلك]?امس$", p.b) and not p.propn and not t("انِ$|\u064Eي\u0652نِ$", p.w) and not call and (not two(r) or held(s, i - 1))
     up, down = t("\u064F\u0651?$", p.w), t("\u064E\u0651?$", p.w)
@@ -308,8 +343,8 @@ def idafa(s: Sentence, i: int) -> bool:
     if two(r):
         return sarf(p) and not (up and (t(MAKAN, p.b) or bool(q) and q.verb and she(q) and not fem(p) and not t(JAMAD, stem(p)))) and not (down and bool(q) and q.b == "لا")
     if down and not sarf(p):
-        return not p.fused and not p.joined and not p.jarr and p.b[-1:] != "ن" and (
-            not q or q.stop or q.verb or q.b == "ان" or q.noun and (q.v == "raf" and q.propn or q.v != "jarr" and (q.al or bool(q.enc) or tan(q))))
+        return not p.fused and not p.joined and not p.jarr and not p.propn and p.b[-1:] != "ن" and bool(q) and not q.stop and (
+            q.verb or q.b == "ان" or q.noun and ((shows(q, "raf") or q.v == "raf" and t("\u064F\u0651?$", q.w)) and (q.propn or q.al or bool(q.enc) or tan(q)) or shows(q, "nasb") and not two(q) and (q.al or bool(q.enc) or tan(q))))
     if not up and not down:
         return common(p) and not t("^[وفبلك]?(?:ابي|اخي)$", p.b)       # «أَبِي» is «my father» as well
     return down or not p.propn
@@ -428,8 +463,9 @@ def qadima(s: Sentence, k: int, doer: bool = True) -> int:
     return k if s[k] and s[k].verb else -1
 
 
-def sets(s: Sentence, k: int) -> Span:
-    """The verb has said its doer in itself, or hides it: its object, if it has one, and the rest."""
+def sets(s: Sentence, k: int, lone: bool = False) -> Span:
+    """The verb has said its doer in itself, or hides it: its object, if it has one, and the rest.  ``lone``: no doer stands before it either; then one who could do the act himself
+    is not proved to be its object («شَرِبَ الرَّجُلَ مِنَ الْبِئْرِ»: a doer with a wrong ending)."""
     from .burhan495 import third
     v = s[k]
     if not verb(v):
@@ -437,6 +473,8 @@ def sets(s: Sentence, k: int) -> Span:
     if v.stop:
         return k + 1, []
     x = obj(s, k, k + 1) if not third(v) or "وفاعله" not in v.L else None
+    if x and lone and not carries(v) and able(v, s[k + 1]):
+        return None
     if x:
         y = rest(s, x[0], k + 1, "nasb")
         return (y[0], x[1] + y[1]) if y else None
@@ -475,6 +513,7 @@ class Itar(NamedTuple):
     id: str
     ex: Tuple[str, int, str]                        # a sentence, the word and the office it is asked of
     at: Callable[[Sentence, int], Span]
+    on: bool = True                                 # a frame that is off says nothing: its words are «likely»
 
 
 def f_fail(s: Sentence, k: int) -> Span:
@@ -494,6 +533,8 @@ def f_fail(s: Sentence, k: int) -> Span:
     if not d or s[i].joined or t("^(?:نحو|مثل)$", s[i].b) or called(s, i) or not gender(v, s[i]):
         return None
     r, e = s[i], d[0]
+    if t(LAFZ, stem(r)):
+        return None                                 # «قَامَ فِعْلٌ لَازِمٌ، نَصَرَ مَبْنِيٌّ»: the verb is the word spoken of, and this its khabar
     if far and (t(KALAM, v.lem) or quality(r) and not r.al or not (known(r) or r.propn) or not closes(s, e)):
         return None
     out = out + [(i, "fail", j)] + d[1]
@@ -515,7 +556,7 @@ def f_fail(s: Sentence, k: int) -> Span:
 def f_maful(s: Sentence, k: int) -> Span:
     """[قَدْ، لَمْ …] a verb that carries its doer + object + rest"""
     j = qadima(s, k)
-    return sets(s, j) if j >= 0 else None
+    return sets(s, j, True) if j >= 0 else None
 
 
 def f_ism(s: Sentence, k: int) -> Span:
@@ -649,11 +690,14 @@ def p_atf(s: Sentence, k: int) -> Span:
 
 
 def p_nida(s: Sentence, k: int) -> Span:
-    """«يَا» + a noun on ḍamma, or in naṣb and annexed: one we know, or a quality, for «يَا وَيْحَ زَيْدٍ» calls nobody"""
-    p, r = s[k], s[k + 1]
+    """«يَا» + a noun in naṣb and annexed: one we know, or a quality, for «يَا وَيْحَ زَيْدٍ» calls nobody; or a noun on ḍamma, which annexes nothing: so no noun may follow it but a word that asks or «أَنْتَ».
+    «يَا رَسُولُ اللَّهِ» is written wrongly, «يَا لَعْنَةُ اللَّهِ عَلَيْهِ» calls nobody, and in «يَا أُسْتَاذُ عِنْدِي سُؤَالٌ» the line would annex the one who is called"""
+    p, r, n = s[k], s[k + 1], s[k + 2]
     if not p or p.b != "يا" or p.stop or not r or not r.noun or r.al or built(r) or tan(r):
         return None
-    return (k + 2, [(k + 1, "munada", k)]) if t("\u064F\u0651?$", r.w) or r.v == "nasb" and (r.enc or s[k + 2] and idafa(s, k + 2) and (common(r) or quality(r) or r.propn or t("^ا?بن", r.b))) else None
+    if t("\u064F\u0651?$", r.w):
+        return (k + 2, [(k + 1, "munada", k)]) if (r.stop or not n or not n.noun or t(SUAL, n.b)) and not t("^(?:ا?بن|اهل|اصحاب|عبد|رب)$", stem(r)) and "وهو مضاف" not in r.L else None
+    return (k + 2, [(k + 1, "munada", k)]) if r.v == "nasb" and (r.enc or s[k + 2] and idafa(s, k + 2) and (common(r) or quality(r) or r.propn or t("^ا?بن", r.b))) else None
 
 
 #: the plans of a whole clause, asked in this order where a clause opens
@@ -670,7 +714,7 @@ PHRASE = [
     Itar("jarr", ("الْكِتَابُ فِي الْبَيْتِ", 2, "majrur"), p_jarr),
     Itar("idafa", ("كِتَابُ الْوَلَدِ جَدِيدٌ", 1, "mudafIlayh"), p_idafa),
     Itar("nat-jarr", ("الْوَلَدُ فِي بَيْتٍ كَبِيرٍ", 3, "nat"), p_nat),
-    Itar("atf-jarr", ("ذَهَبَ الْوَلَدُ إِلَى الْبَيْتِ وَالْمَدْرَسَةِ", 4, "atf"), p_atf),
+    Itar("atf-jarr", ("ذَهَبَ الْوَلَدُ إِلَى الْبَيْتِ وَالْمَدْرَسَةِ", 4, "atf"), p_atf, False),     # off: in jarr «وَ» may always be the letter of an oath («مَا سَجَدْتُ لِلصَّنَمِ وَالْبَيْتِ»)
     Itar("anna", ("عَلِمْتُ أَنَّ الْوَلَدَ نَائِمٌ", 2, "ismInna"), f_inna),
     Itar("nida", ("يَا زَيْدُ", 1, "munada"), p_nida),
 ]
@@ -693,7 +737,7 @@ def read(s: Sentence, off: Tuple[str, ...] = ()) -> Dict[int, List[Tuple[str, in
             k = e[0] if e else x[0]
             continue
         for f in CLAUSE:
-            x = f.at(s, k) if f.id not in off else None
+            x = f.at(s, k) if f.on and f.id not in off else None
             if x and x[0] > k:
                 put(f, x[1])
                 break
@@ -705,7 +749,7 @@ def read(s: Sentence, off: Tuple[str, ...] = ()) -> Dict[int, List[Tuple[str, in
         k = x[0]
     for k in range(len(s)):
         for f in PHRASE:
-            x = f.at(s, k) if f.id not in off else None
+            x = f.at(s, k) if f.on and f.id not in off else None
             if x:
                 put(f, x[1])
     return out
