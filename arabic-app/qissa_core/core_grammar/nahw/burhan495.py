@@ -401,8 +401,8 @@ class Burhan495:
     """The proofs in the page's order."""
 
     RULES = (Fail, Naib, Maful, Mubtada, Khabar, Idafa, Nat, Jarr, Atf, Kana1, Kana2, Inna1, Inna2, Nida)
-    #: the brakes of the page, asked after every proof, in their order (they read the page's own state, so only their names are kept here)
-    BRAKES = ("lafz371", "had373", "qaida492", "shakk495")
+    #: the brakes of the page, asked after every proof, in their order (they read the page's own state, so only their names are kept here; the last has its twin in ``qadim495``)
+    BRAKES = ("lafz371", "had373", "qaida492", "shakk495", "qadim495")
 
     def __init__(self) -> None:
         self.rules: List[BurhanQaida] = [c() for c in self.RULES]

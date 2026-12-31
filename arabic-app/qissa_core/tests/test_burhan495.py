@@ -7,6 +7,7 @@ from pathlib import Path
 
 from qissa_core.core_grammar.nahw import burhan495 as B
 from qissa_core.core_grammar.nahw import itar495 as I
+from qissa_core.core_grammar.nahw import qadim495 as Q
 from qissa_core.core_grammar.nahw.nahw374 import Sentence, Word
 from qissa_core.core_grammar.nahw.rul376 import asbab495
 
@@ -53,7 +54,8 @@ class Burhan495Test(unittest.TestCase):
     def by(self, kind, name):
         """The recorded sentence of an object; one sentence may serve several."""
         ex = {"ex": dict((k, e) for k, e in self.d["order"]["causes"]), "proof": {p[0]: p[6][0] for p in self.d["order"]["proofs"]},
-              "hold": {k: e[0] for k, e in self.d["order"]["holds"].items()}, "frame": {k: e[0] for k, e in self.d["order"]["clause"] + self.d["order"]["phrase"]}}[kind][name]
+              "hold": {k: e[0] for k, e in self.d["order"]["holds"].items()}, "frame": {k: e[0] for k, e in self.d["order"]["clause"] + self.d["order"]["phrase"]},
+              "qadim": {k: e[0] for k, e in self.d["order"]["qadim"]}}[kind][name]
         return next(x for x in self.d["out"] if x["x"] == ex and x["id"] != "bare")
 
     def test_the_registry(self):
@@ -63,6 +65,7 @@ class Burhan495Test(unittest.TestCase):
         self.assertEqual({k: list(h.ex) for k, h in B.HOLD.items()}, self.d["order"]["holds"])
         self.assertEqual(list(e.BRAKES), self.d["order"]["brakes"])
         self.assertEqual([[[q.id, list(q.ex)] for q in L] for L in (I.CLAUSE, I.PHRASE)], [self.d["order"]["clause"], self.d["order"]["phrase"]])
+        self.assertEqual([[q.id, list(q.ex)] for q in Q.RULES], self.d["order"]["qadim"])
         self.assertEqual({q.id: [q.cite, q.src] for q in [*e.rules, *self.causes]}, self.d["cite"])
         self.assertEqual(B.NEED, self.d["need"])
         self.assertEqual(self.d["err"], "")
@@ -110,6 +113,31 @@ class Burhan495Test(unittest.TestCase):
             s, (_, i, office) = self.high(self.by("frame", q.id)), q.ex
             self.assertIn((office, q.id), [(o, f) for o, _, f in I.read(s).get(i, [])], q.id)
             self.assertNotIn(q.id, [f for v in I.read(s, (q.id,)).values() for _, _, f in v], q.id)
+
+    def test_the_older_gauge_word_by_word(self):
+        bad = []
+        for x in self.d["out"]:
+            s = self.high(x)
+            got = [[i, q.id, Q.tier(s, i, k, "certain")] for i, k in enumerate(x["kinds"]) for q in [Q.of(s, i, k)] if q]
+            if got != x["qadim"]:
+                bad.append((x["id"], x["x"][:120], got, x["qadim"]))
+        self.assertEqual(bad[:3], [], len(bad))
+
+    def test_each_rule_of_the_older_gauge_has_its_switch(self):
+        for q in Q.RULES:
+            s, (_, i, kind) = self.high(self.by("qadim", q.id)), q.ex
+            self.assertEqual(Q.of(s, i, kind).id, q.id)
+            self.assertIn(Q.tier(s, i, kind, "certain"), ("likely", "open"))
+            self.assertEqual(Q.tier(s, i, kind, "open"), "open")                # it only lowers
+            self.assertEqual(Q.tier(s, i, kind, "certain", (q.id,)), "certain", q.id)
+
+    def test_a_word_is_asked_with_its_vowels(self):
+        w = lambda x, b: Word.of({"w": x, "b": b, "noun": True, "v": "nasb"})
+        for x, b, ok in (("قِدْرَ", "قدر", True), ("قَدْرَ", "قدر", False), ("عِقْدًا", "عقدا", True), ("عَقْدًا", "عقدا", False), ("طَبَقًا", "طبقا", True), ("طِبْقَ", "طبق", False), ("حَيَّةً", "حيه", False), ("الشَّمْسَ", "الشمس", True), ("كِتابَ", "كتاب", True)):
+            r = w(x, b)
+            if b.startswith("ال"):
+                r = Word.of({"w": x, "b": b, "noun": True, "v": "nasb", "al": True})
+            self.assertEqual(I.SHAY.has(r), ok, x)
 
     def test_no_frame_no_certainty(self):
         """A proof that holds is «likely» where no frame accounts for the clause."""

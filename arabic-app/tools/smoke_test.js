@@ -30630,6 +30630,14 @@ print(json.dumps([same, bool(on), gone is None, a['k']['l']['tr'], a['k']['r']['
       const t = 'نَصَرَ زَيْدٌ عَمْرًا', c = () => [tier(t, 1), tier(t, 2)].join(' '), was = c(); for (const q of I.ALL) q.on = false; try { if (was !== 'certain certain' || c() !== 'likely likely') bad.push('no frame, no certainty: ' + was + ' / ' + c()); } finally { for (const q of I.ALL) q.on = true; } return { bad, err: B.err }; }, [T.LOOSE, T.FAST]);
     if (r.bad.length || r.err) throw new Error(r.bad.join(' | ') + ' ' + r.err);
   });
+  await check('v495-MOT — the older gauge says «kesin» of no word that may be another by its form: each rule of Qadim495 lowers it in its own sentence, falls with its switch and moves no line; «أَحْفَظُ الدَّرْسَ» keeps its verb; a word list is asked with the vowels that stand', async () => {
+    const T = require('./burhan_page495.js'), r = await page.evaluate(FIRM => { const Q = Qadim495, bad = [], say = (t, i) => { const r = SentenceAnalyzer.analyze(t), L = Murib.line(r, i); return [(Yaqin369.card(r, i, L) || {}).tier, JSON.stringify(L)]; };
+      for (const q of Q.RULES) { const [t, i] = q.ex, a = say(t, i); q.on = false; try { const b = say(t, i); if (a[0] === 'certain') bad.push(q.id + ' is silent in «' + t + '»'); if (b[0] !== 'certain') bad.push(q.id + ' has no switch: ' + b[0]); if (a[1] !== b[1]) bad.push(q.id + ' moves a line'); } finally { q.on = true; } }
+      for (const [t, i] of FIRM) if (say(t, i)[0] !== 'certain') bad.push('lost: ' + t + ' ' + i);
+      for (const [w, b, ok] of [['قِدْرَ', 'قدر', 1], ['قَدْرَ', 'قدر', 0], ['عِقْدًا', 'عقدا', 1], ['عَقْدًا', 'عقدا', 0], ['طَبَقًا', 'طبقا', 1], ['طِبْقَ', 'طبق', 0], ['حَيَّةً', 'حيه', 0], ['كِتابَ', 'كتاب', 1]]) if (Itar495.SHAY.has({ w, b, noun: true, v: 'nasb', enc: '' }) !== !!ok) bad.push('the list says otherwise of ' + w);
+      return { bad, n: Q.RULES.length, err: Burhan495.err }; }, T.FIRM);
+    if (r.bad.length || r.n < 8 || r.err) throw new Error(r.bad.join(' | ') + ' ' + JSON.stringify(r));
+  });
   // <<< v495-MOT
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
