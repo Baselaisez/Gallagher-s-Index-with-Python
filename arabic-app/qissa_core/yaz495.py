@@ -15,7 +15,8 @@ from functools import lru_cache
 
 AN, A, SHADDA, SUKUN = "\u064B", "\u064E", "\u0651", "\u0652"
 _MARK = re.compile("[\u064B-\u0652]")
-_LETTER = re.compile("[\u0621-\u063A\u0641-\u064A\u0671]")
+_NOT = "\u0640\u06E5\u06E6"                          # the stroke, the small waw and ya
+_KEYS = str.maketrans("\u06CC\u06A9", "يك")      # the ye and the kaf of a Persian or Urdu keyboard
 _ALIF = "اأإآ"
 
 
@@ -23,7 +24,7 @@ _ALIF = "اأإآ"
 def cut(word):
     """the word as ((letter, its vowel, 1 with a shadda), ...)"""
     out = []
-    for c in unicodedata.normalize("NFC", word or ""):
+    for c in unicodedata.normalize("NFC", (word or "").translate(_KEYS)):
         if _MARK.match(c):
             if not out:
                 continue
@@ -31,7 +32,7 @@ def cut(word):
                 out[-1][2] = 1
             elif c not in out[-1][1]:
                 out[-1][1] += c
-        elif _LETTER.match(c):
+        elif unicodedata.category(c)[0] in "LN" and c not in _NOT:    # a letter that is not Arabic is still a letter, and a wrong one
             out.append(["ا" if c == "\u0671" else c, "", 0])
     if len(out) > 1:
         p, e = out[-2:]

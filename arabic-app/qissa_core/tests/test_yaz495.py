@@ -45,6 +45,9 @@ class Yaz495(unittest.TestCase):
         self.assertEqual(J("اُنْصُرْ", "انْصُرْ"), ("ok", False))       # leaving that vowel out is right ...
         self.assertEqual(J("اُنْصُرْ", "اِنْصُرْ"), ("mark", 0))        # ... a wrong one typed is not
         self.assertEqual(J("النَّاقَةَ", "الناقةُ"), ("mark", 5))
+        self.assertEqual(J("يَنْصُرُ", "\u06CCَنْصُرُ"), ("ok", False))   # the ye of a Persian keyboard ...
+        self.assertEqual(J("كَتَبُوا", "\u06A9تبوا"), ("ok", True))     # ... and its kaf
+        self.assertEqual(Y.judge("نَصَرُوا", "نَصَرَ\u067E", [(0, "نَصَرَ")]), ("letter", 3, "و", "\u067E", [], []))   # another letter is never dropped
         self.assertEqual(J("اُنْصُرْ", "أُنصر"), ("letter", 0))
         self.assertEqual(J("اُنْصُرْ", "أُنصر", loose=True), ("ok", True))
 
