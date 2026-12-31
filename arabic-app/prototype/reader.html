@@ -6905,7 +6905,7 @@ const Lab375 = {
 const Part491 = {
   N: 8, MIN: 6, ROUND: 8, list: null, pend: null,
   FEW: { gMatch: null, gSarf: () => sarfItems(8), gHarakat: () => harakatItems(8), gCase: () => caseItems(8), gRole: () => roleItems(8), gNida: () => nidaItems(8), gGhost: () => ghostItems(8), gIbaraTr: () => ibaraItems(24), gIbaraAr: () => ibaraItems(24), gTawkid: () => tawkidItems(8), gIdgham: () => idghamItems(8) },
-  VERSE: new Set(["gHarakat"]), NONE: new Set(["gAdad", "gDamir"]), TABLES: new Set(["gCase", "gRole", "gHarakat"]), chain: null,
+  VERSE: new Set(["gHarakat", "gCase", "gRole", "gNida", "gGhost", "gIbaraTr", "gIbaraAr"]) /* (v495-OYN) */, NONE: new Set(["gAdad", "gDamir"]), TABLES: new Set(["gCase", "gRole", "gHarakat"]), chain: null,
   on(){ return !!BODY341.missing && !BODY341.ready(); },
   stories(){ return this.on() ? STORIES.filter(st => BODY341.ready(st.id)) : STORIES; },
   // the few: near the level, short, no sūra and no ḥadīth text; the same ones until they are in
@@ -8127,6 +8127,7 @@ function gameScopeBanner(){
 }
 function runQuiz(cfg){
   Oyun492.dress(cfg);   /* (v492-DIZ) */
+  if (cfg.area !== null && Duvar495.NINE.has(Duvar495.gid(cfg))) Duvar495.sift(cfg.items);   /* (v495-OYN) the games no pool feeds; never a chapter's questions, the course or the lesson of the day */
   Lahn491.sift(cfg.items);   /* (v491-STA) the last wall: whoever drew the round, a quoted mistake is no answer key */
   // combo counts CONSECUTIVE right answers (drawn in the dock since v376-GAM); it survives a resume because it
   // lives in G with the round, and it resets on the first miss — the little
@@ -8145,9 +8146,10 @@ function runQuiz(cfg){
       document.getElementById("qAgain").addEventListener("click", () => { QUIZ_RESUME = null; cfg.restart(); });
       return;
     }
-    const it = cfg.items[G.i];
     // options are drawn ONCE per question — a resume must not reshuffle them
-    if (G.optsFor !== G.i) { G.opts = cfg.options(it); G.opts.forEach(o => { o.html = Sual492.clean(o.html); }); G.optsFor = G.i; G.answered = null; }
+    const new495 = G.optsFor !== G.i; if (new495) G.opts = Duvar495.next(cfg, G);   /* (v495-OYN) before the question is read: one whose choices do not hold gives its place to another */
+    const it = cfg.items[G.i];
+    if (new495) { G.opts.forEach(o => { o.html = Sual492.clean(o.html); }); G.optsFor = G.i; G.answered = null; }
     const opts = G.opts;
     const done = G.answered != null;
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${cfg.backLabel || ui().back2}</button></div>
@@ -8480,10 +8482,10 @@ class GamePool {
   /* (v491-FST) the units are named, not read: a chapter's text is parsed when scan() asks for it. The order of a round looks at the level alone, and listing the
      units used to parse every story of the shelf inside the tap (1.2 s of a 1.4-s task at 4×) */
   static chapters(){ return gameStories().flatMap(st => Array.from({ length: storyParsed148(st, "chapters") ? (st.chapters || []).length : chapterCount148(st) }, (_, i) => ({ st, i, get ch(){ return st.chapters[i]; } }))); }
-  _state(){ const sc = GamePool.scope(), lv = state.myLevel; if (this._c.scope !== sc) this._c = { scope: sc, lv, at: 0, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() };
+  _state(){ const sc = GamePool.scope(), lv = state.myLevel; if (this._c.scope !== sc || (this._c.blind && Verse379.data()) /* (v495-OYN) read before the verses were known: read again */) this._c = { scope: sc, lv, at: 0, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() };
     else if (this._c.lv !== lv) { const c = this._c; c.lv = lv; c.at = c.items.length; if (!c.full) c.order = c.order.slice(0, c.done).concat(Pick376.order(c.order.slice(c.done))); }   /* (v492-DIZ) he changed his level: what is still unread is ordered for the new one, and a round reads as many again */
     return this._c; }
-  _step(c){ if (c.done >= c.order.length) return false; const u = c.order[c.done++]; try { this.scan(u, c.items, c); } catch (e) {} return true; }
+  _step(c){ if (c.done >= c.order.length) return false; const u = c.order[c.done++], n = c.items.length; try { this.scan(u, c.items, c); } catch (e) {} if (this.id !== "bahr") { if (!Verse379.data()) c.blind = true; Duvar495.sift(c.items, n, u.st || u, u.ch); } return true; }   /* (v495-OYN) the wall stands here and not in scan(): a chapter's questions ask scan() */
   complete(c){ return c.done >= c.order.length; }
   full(){ const c = this._state(); if (c.full) return c.full; while (this._step(c)) {} c.full = c.items; return c.full; }
   sample(n){ const c = this._state(); if (c.full) return c.full; const t0 = performance.now(), want = Math.max(n, this.minSample);
@@ -8709,7 +8711,7 @@ function wajhSupply(){
 // call before the drip finishes simply builds fresh and wins.
 /* (wave 130) the Wajh pool warms under Quiet (see bootWithData); the boot-time sweep that stood here is gone */
 function startWajh(){
-  const items = Pick376.round(wajhItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(wajhItems(8), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   if (items.length < 8 && WAJH_CACHE && WAJH_CACHE.queue && WAJH_CACHE.queue.length && WAJH_CACHE.readOne) {   /* (wave 152) a round that started on two items reads the next ones between the player's taps, one sentence a slice */
     const C = WAJH_CACHE, R = { items, want: 8 }; let tries = 0;
@@ -8756,7 +8758,7 @@ function hamzaItems(){
           sen.tokens.length >= 3)
         items.push({ sen, ti, tok: t, inna: b === "إن", st });
     }))));
-  return Lahn491.sift(items);
+  return Duvar495.sift(Lahn491.sift(items));   /* (v495-OYN) */
 }
 function startHamza(){
   const items = Pick376.round(hamzaItems(), 8);   /* (v376-GAM) */
@@ -8859,7 +8861,7 @@ function alaqaItems(){
   return ALAQAT.filter(a => a.ex && a.haqiqi && a.majazi);
 }
 function startAlaqa(){
-  const items = Pick376.round(alaqaItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(alaqaItems(), 8, null, true);   /* (v376-GAM) */
   if (items.length < 4) { openGames(); return; }
   const lang = () => state.uiLang === "tr" ? "tr" : "en";
   runQuiz({
@@ -25814,7 +25816,7 @@ Object.assign(L.tr, {
 });
 // ── v371-D END
 let ILAL_ITEMS = null;
-function limadhaItems(){ return ILAL_ITEMS || (ILAL_ITEMS = Ilal348.gameItems()); }
+function limadhaItems(){ return ILAL_ITEMS || (ILAL_ITEMS = Duvar495.only(Ilal348.gameItems()) /* (v495-OYN) */); }
 function startLimadha(){
   const pool = limadhaItems(); if (!pool.length) { openGames(); return; }
   const items = Usul352.mixKind(shuffle(pool.slice()).slice(0, 8)), u = ui(), E = escapeAttr, I = Ilal348, l = I.L();
@@ -53479,7 +53481,7 @@ function shopReadSentence(c, C){   // the engine's table for ONE sentence → th
   if (!vv || vv.words.length !== claims.length) return;
   const T0 = IrabShopEngine.table(vv);
   for (let i = 0; i < claims.length; i++) { const cl = claims[i], e = T0.words[i];
-    if (!cl || !e || !e.sign || e.k !== cl.k || e.sign !== cl.sign) continue;
+    if (!cl || !e || !e.sign || e.k !== cl.k || e.sign !== cl.sign || !Duvar495.ok({ sen, ti: i }, st, ch)) continue;   /* (v495-OYN) */
     C.items.push({ st, ch, sen, ti: i, tok: sen.tokens[i], e, sign: cl.sign, k: cl.k }); }
 }
 function shopItems(need){
@@ -53725,7 +53727,7 @@ function signItems(){
   if (SIGN_ITEMS) return SIGN_ITEMS;
   const out = [];
   try { const a = SignEngine.audit(); for (const [k, X] of Object.entries(a.examples)) { const cls = k.split(":")[0]; for (const x of X.slice(0, 4)) { const sen = signFindSentence(x); if (sen) out.push({ sen, ti: x.i, w: x.w, kase: x.kase, sign: x.sign, cls }); } } } catch (e) {}
-  SIGN_ITEMS = out; return out;
+  SIGN_ITEMS = Duvar495.sift(out); return out;   /* (v495-OYN) */
 }
 function startSign(){
   const items = Pick376.round(signItems(), 8, Sure491.of("gSign"));   /* (v376-GAM) */
@@ -53878,7 +53880,7 @@ function tartibItems(){
   if (TARTIB_ITEMS) return TARTIB_ITEMS;
   const out = TartibEngine.SEEDS.filter(s => s.rule !== "tanazu").map(s => ({ kind: "seed", ar: s.ar, rule: s.rule }));
   try { const a = TartibEngine.audit(); for (const [k, X] of Object.entries(a.examples)) for (const x of X.slice(0, 6)) { const sen = tartibFindSentence(x); if (sen) out.push({ kind: "corpus", sen, ti: x.i, text: x.text, rule: k }); } } catch (e) {}
-  TARTIB_ITEMS = out; return out;
+  TARTIB_ITEMS = Duvar495.sift(out); return out;   /* (v495-OYN) */
 }
 function startTartib(){
   const items = Pick376.round(tartibItems(), 8);   /* (v376-GAM) */
@@ -53937,7 +53939,7 @@ function adabItems(){
   if (ADAB_CACHE) return ADAB_CACHE;
   const out = AdabEngine.SEEDS.map(s => ({ kind: "seed", ar: s.ar, w: s.w, line: s.line, rule: s.rule, fix: s.fix }));
   try { const l = AdabEngine.lint(); for (const k of ["failNamed", "khabarNamed", "silaNamed", "fullTerm", "mudafIrab"]) for (const e of l.rules[k].ex.slice(0, 8)) { const sen = adabFindSentence(e); if (sen) out.push({ kind: "corpus", sen, ti: e.i, w: e.w, line: e.line, rule: k }); } } catch (e) {}
-  ADAB_CACHE = out; return out;
+  ADAB_CACHE = Duvar495.sift(out); return out;   /* (v495-OYN) */
 }
 function startAdab(){
   const items = Pick376.round(adabItems(), 8);   /* (v376-GAM) */
@@ -54050,10 +54052,10 @@ function* hadhfItemsWalk334(stories, lib){
   const out = []; const perSeat = {};
   const re = /مَحْذُوف|اشْتِغَال|تَحْذِير|إِغْرَاء|الِاخْتِصَاص|اسْتِغَاثَة|نُدْبَة|مُنَادًى/;
   outer: for (const st of stories) for (const ch of st.chapters) for (const sen of ch.sentences) { yield;
-    if (!(sen.tokens || []).some(t => re.test(String((t.irab || {}).ar || "").normalize("NFC")))) continue;
+    if (!(sen.tokens || []).some(t => re.test(String((t.irab || {}).ar || "").normalize("NFC"))) || !Duvar495.ok({ sen }, st, ch)) continue;
     let T0 = null; try { T0 = HadhfEngine.table(sen); } catch (e) { continue; }
     for (const v of T0.items) {
-      if (v.agree !== true || v.seat === "munada") continue;
+      if (v.agree !== true || v.seat === "munada" || !Duvar495.ok({ sen, ti: v.i }, st, ch)) continue;   /* (v495-OYN) before the caps, so the shelf fills the places */
       const c = perSeat[v.seat] || 0; if (c >= 8) continue; perSeat[v.seat] = c + 1;
       out.push({ st, sen, ti: v.i, tok: sen.tokens[v.i], v });
       if (out.length >= 64) break outer;
@@ -54161,7 +54163,7 @@ function* wujuhItemsWalk334(stories, lib){
     if (!(sen.tokens || []).some(t => /^[وف]?(من|ما|إن|أن|لا|لو|إذا|إذ|لما|أي|قد|كلا|لولا|لكن|بل|حتى)$/.test(stripAr(t.s.full).replace(/[^ء-ي]/g, "")))) continue;
     let T0 = null; try { T0 = WujuhEngine.table(sen); } catch (e) { continue; }
     for (const v of T0.items) {
-      if (v.agree !== true || v.face === "none" || v.faces.length < 2 || v.key === "waw") continue;
+      if (v.agree !== true || v.face === "none" || v.faces.length < 2 || v.key === "waw" || !Duvar495.ok({ sen, ti: v.i }, st, ch)) continue;   /* (v495-OYN) */
       const c = perWord[v.key] || 0; if (c >= 6) continue; perWord[v.key] = c + 1;
       out.push({ st, sen, ti: v.i, tok: sen.tokens[v.i], v });
       if (out.length >= 60) break outer;
@@ -54197,7 +54199,7 @@ function innaItems(){
   const out = [];
   const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : STORIES;
   outer: for (const st of stories) for (const ch of st.chapters) for (const sen of ch.sentences) {
-    if (!(sen.tokens || []).some(t => InnaEngine.isInna(t.s.full))) continue;
+    if (!(sen.tokens || []).some(t => InnaEngine.isInna(t.s.full)) || !Duvar495.ok({ sen }, st, ch)) continue;   /* (v495-OYN) */
     let T0 = null; try { T0 = InnaEngine.table(sen, { isnadTail363: InnaEngine.isnadTail363(ch, sen) }); } catch (e) { continue; }   // (v363-E)
     for (const v of T0.inna) {
       if (v.quoted || v.hamza === "both" || v.hamza !== v.authored || v.seat === "atf") continue;
@@ -54254,7 +54256,7 @@ function badiItems(){
   return out;
 }
 function startBadi(){
-  const items = Pick376.round(badiItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(badiItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const KINDS = Object.keys(BadiEngine.NOTE_OF);
   runQuiz({
@@ -54294,7 +54296,7 @@ function jinasItems(need){
   return C.items;
 }
 function startJinas(){
-  const items = Pick376.round(jinasItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(jinasItems(8), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const SUBS = ["tamm", "muharraf", "naqis", "mutarraf", "mudari", "lahiq", "qalb", "ishtiqaq"]; const L = JinasEngine.LBL;
   runQuiz({
@@ -54316,7 +54318,7 @@ function taqsimItems(){
   return out;
 }
 function startTaqsim(){
-  const items = Pick376.round(taqsimItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(taqsimItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const tw = (sen, i) => (sen.tokens[i] && sen.tokens[i].s.full) || "";
   runQuiz({
@@ -54340,7 +54342,7 @@ function tafriqItems(){
   return out;
 }
 function startTafriq(){
-  const items = Pick376.round(tafriqItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(tafriqItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const tw = (sen, ids) => ids.map(i => (sen.tokens[i] && sen.tokens[i].s.full) || "").join(" ");
   runQuiz({
@@ -54363,7 +54365,7 @@ function mubalaghaItems(){
   return out;
 }
 function startMubalagha(){
-  const items = Pick376.round(mubalaghaItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(mubalaghaItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const L = BadiEngine.LBL, DEG = ["tabligh", "ighraq", "ghuluww"];
   runQuiz({
@@ -54379,7 +54381,7 @@ function startMubalagha(){
 // gBahr — WHICH baḥr? A bayt from the corpus; the learner names its metre; the reveal cuts it into its tafāʿīl (wave 24)
 function bahrItems(need){ return BAHR_POOL.items(need); }   /* (wave 142) */
 function startBahr(){
-  const items = Pick376.round(bahrItems(8), 8);   /* (v376-GAM) */
+  const items = Pick376.round(bahrItems(8), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const lg = () => state.uiLang === "tr" ? "tr" : "en"; const POOL = ["tawil", "basit", "kamil", "wafir", "khafif", "rajaz", "ramal", "mutaqarib", "sari", "munsarih", "hazaj", "mutadarik"];
   const lbl = k => `<span lang="ar">${ArudEngine.BAHR_AR[k]}</span> <span class="fr-doc">${escapeAttr((BAHR_LBL[k] || {})[lg()] || (BAHR_LBL[k] || {}).en || k)}</span>`;
@@ -54567,7 +54569,7 @@ function sajItems(){
   return out;
 }
 function startSaj(){
-  const items = Pick376.round(sajItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(sajItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const SL = SajEngine.LBL; const KINDS = ["mutarraf", "mutawazi", "murassa"]; const tw = (sen, i) => (sen.tokens[i] && sen.tokens[i].s.full) || ""; const lg = () => state.uiLang === "tr" ? "tr" : "en";
   const lbl = k => `<span lang="ar">${SL[k].ar}</span> <span class="fr-doc">${escapeAttr(String(SL[k][lg()] || SL[k].en).split(" — ")[0])}</span>`;
@@ -54585,7 +54587,7 @@ function startSaj(){
 // gRadd — the close is brought back upon the head: WHICH earlier word does the marked close return to? (wave 22) Fed by the authored `radd-ajuz` frames; the kind (the same word, the two in jinas, the mulhaq) and the seat are the reveal.
 function raddItems(){
   const out = []; const stories = (CUR && !GAME_SCOPE_FALLBACK) ? [CUR] : STORIES;
-  stories.forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => { if (!sen.badi) return; (Array.isArray(sen.badi) ? sen.badi : [sen.badi]).forEach(h => {
+  stories.forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => { if (!sen.badi || (Duvar495.on && Duvar495.kind(sen, st, ch)) /* (v495-OYN) no word of a verse is offered in another's place */) return; (Array.isArray(sen.badi) ? sen.badi : [sen.badi]).forEach(h => {
     if (h.kind !== "radd-ajuz" || !Array.isArray(h.pair) || h.pair.length !== 2) return;
     const others = sen.tokens.map((t, i) => (i !== h.pair[0] && i !== h.pair[1] && !/^(part|pron|conj|prep)/.test(t.pos || "") && (t.s.full || "").length > 2) ? i : -1).filter(i => i >= 0);
     if (others.length < 3) return; out.push({ sen, h, others }); }); })));
@@ -54593,7 +54595,7 @@ function raddItems(){
   return out;
 }
 function startRadd(){
-  const items = Pick376.round(raddItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(raddItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const RL = RaddEngine.LBL; const tw = (sen, i) => (sen.tokens[i] && sen.tokens[i].s.full) || ""; const lg = () => state.uiLang === "tr" ? "tr" : "en";
   runQuiz({
@@ -54617,7 +54619,7 @@ function talilItems(){
   return out;
 }
 function startTalil(){
-  const items = Pick376.round(talilItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(talilItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const L = BadiEngine.LBL; const tw = (sen, i) => (sen.tokens[i] && sen.tokens[i].s.full) || "";
   runQuiz({
@@ -54638,7 +54640,7 @@ function takidItems(){
   return out;
 }
 function startTakid(){
-  const items = Pick376.round(takidItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(takidItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const L = BadiEngine.LBL; const KINDS = ["istithna-min-dhamm", "madh-thumma-istithna", "nafy-illa", "istithna-min-madh", "dhamm-thumma-istithna"];
   const polar = k => /-min-dhamm$|^madh-|^nafy/.test(k) ? "takid-madh" : "takid-dhamm";
@@ -54660,7 +54662,7 @@ function tajahulItems(){
   return out;
 }
 function startTajahul(){
-  const items = Pick376.round(tajahulItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(tajahulItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const L = BadiEngine.LBL; const AIMS = ["tawbikh", "mubalagha-madh", "mubalagha-dhamm", "hayra"];
   runQuiz({
@@ -54681,7 +54683,7 @@ function kinayaItems(){
   return out;
 }
 function startKinaya(){
-  const items = Pick376.round(kinayaItems(), 8);   /* (v376-GAM) */
+  const items = Pick376.round(kinayaItems(), 8, null, true);   /* (v376-GAM) */
   if (!items.length) { openGames(); return; }
   const L = KinayaEngine.LBL; const KINDS = ["sifa", "mawsuf", "nisba"];
   runQuiz({
@@ -55034,7 +55036,7 @@ function khilafItems(){
     const same = all.filter(x => x.bab === r.bab && x.n !== r.n);
     for (const s of ["kufa", "basra"]) if (r[s + "_ar"] && same.length >= 2) out.push({ kind: "c", r, s });
   }
-  KHILAF_ITEMS = out; return out;
+  KHILAF_ITEMS = Duvar495.sift(out); return out;   /* (v495-OYN) */
 }
 function startKhilaf(){
   const pool = khilafItems(); if (!pool.length) { openGames(); return; }
@@ -55586,7 +55588,7 @@ class GameFactory {
     // and that is correct. The audit reports it and does not count it against
     // a new upload.
     { id: "gCloze",   group: "vocab",   emblem: "✏️", min: 4, needsProgress: true,
-      supply: () => clozeItems().length },
+      supply: () => Duvar495.only(clozeItems()).length },
     { id: "gSarf",    group: "sarf",    emblem: "⚙️", min: 4, supply: () => sarfItems().length },
     { id: "gAdad",    group: "sarf",    emblem: "🔢", min: 1, supply: null },   // generated, never scarce
     { id: "gDamir",   group: "sarf",    emblem: "هُوَ", min: 1, supply: null },   // wave 186: the sixty pronouns, built by DamirEngine
@@ -55742,6 +55744,7 @@ const IBARA_POOL = new GamePool("ibara", { minSample: 240, units: GamePool.chapt
     if (words < 3 || words > 12) return;            // long enough to parse, short enough to hold
     const pairs = AmilEngine.pairs(sen).filter(p => !p.self);
     if (!pairs.length) return;                       // nothing to explain = nothing to teach
+    if (Duvar495.on && (Duvar495.names(sen.tokens.map(t => t.s.full).join(" ")) || Duvar495.names(sen.translation.tr, "tr") || Duvar495.names(sen.translation.en, "en"))) return;   /* (v495-OYN) every sentence here is another one's wrong answer */
     // ismiyya or fi'liyya, from the first open-class token's own pos label —
     // computed ONCE here rather than per comparison in the scorer
     const head = sen.tokens.find(t => t.pos && !/part|prep|conj/.test(t.pos));
@@ -55773,7 +55776,7 @@ function startIbara(dir){
   runQuiz({
     title: toAr ? ui().ibaraToAr : ui().ibaraToTr,
     ask: toAr ? ui().ibaraAskAr : ui().ibaraAskTr,
-    items, restart: () => startIbara(dir),
+    items, restart: () => startIbara(dir), gid: toAr ? "gIbaraAr" : "gIbaraTr",
     area: "nahw", lvl: it => Math.min(5, 2 + it.pairs.length), reads: () => true,   /* (v380-ID) the whole sentence's meaning */
     itemKey: it => "ibara#" + it.sen.id,
     question: it => toAr
@@ -55906,7 +55909,7 @@ function openGames(tab){
 }
 
 let M = null;
-const matchable = ([k, e]) => learn492(e) && e.gloss && e.lemma && e.lemma.length > 1;
+const matchable = ([k, e]) => learn492(e) && e.gloss && e.lemma && e.lemma.length > 1 && Duvar495.ok(e);   /* (v495-OYN) */
 // The lexicon a round draws on: the open story's own glossary, or every
 // story's merged when none is open. Same rule as gameStories(), one level up.
 function gameGlossary(){
@@ -56005,7 +56008,7 @@ function startHarakat(){
 
 // (v380-ID) the notes' classic mistakes, each with its note (`st`: Pick376 reads the level there) and the science of the note's group
 const Spot380 = {
-  items(){ const out = []; Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => out.push({ wrong: m.wrong, right: m.right, wrongEn: m.wrongEn, rightEn: m.rightEn, why: m.why, noteId: id, title: g.title, st: g }))); return out; },
+  items(){ const out = []; Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => out.push({ wrong: m.wrong, right: m.right, wrongEn: m.wrongEn, rightEn: m.rightEn, why: m.why, noteId: id, title: g.title, st: g }))); return Duvar495.sift(out); /* (v495-OYN) no blessed name in a sentence that is written wrong */ },
   area(it){ const G = RuleDay344.AREA_GROUPS; return ["sarf", "nahw"].find(a => G[a].includes(it.st.group)) || "balagha"; },   // prosody's own games count there too
 };
 function startSpot(){
@@ -56128,7 +56131,7 @@ function clozePool(it){
 // those, in the sentences the learner already read them in.
 function clozeRound(n){
   const fade = new Set(fadingWords(n).map(f => f.lex));
-  const all = shuffle(clozeItems());
+  const all = Duvar495.sift(shuffle(clozeItems()));   /* (v495-OYN) here, not in clozeItems(): a chapter's questions ask it too */
   // fading words keep their reserved seats; everyone else queues by closeness
   // to the learner's desirable-difficulty band (the Elo model's ~75% line).
   const rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab",
@@ -64229,8 +64232,8 @@ const Joy376 = {
     let s = ""; for (const x of w) { if ((s + " " + x).length > 72) { s += " …"; break; } s = (s + " " + x).trim(); } return s; },
   // one line of the round's own record, written while the question is still on the page
   mark(cfg, it, opts, G){ const ok = !!opts[G.answered].ok, right = opts.find(o => o.ok) || opts[G.answered]; (G.log = G.log || []).push({ it, ok, right, picked: opts[G.answered], clue: this.clue(right.html), q: G.i });
-    G.best = Math.max(G.best || 0, G.combo); G.fresh = true; G.calm = this.sacred(sheetInner.textContent); G.anyCalm = G.anyCalm || G.calm;
-    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, G.combo); const g = ok && Quest376.games().get(cfg.restart); if (!ok) { Slip378.add(cfg, it, G); Mix494.game(cfg, opts, G); } if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
+    G.fresh = true; G.calm = this.sacred(sheetInner.textContent); const q495 = !!Duvar495.gid(cfg) && (G.calm = G.calm || Duvar495.calm(it, sheetInner.textContent)); if (q495 && ok) G.combo = Math.max(0, G.combo - 1); /* (v495-OYN) no run is counted over it */ G.best = Math.max(G.best || 0, G.combo); G.anyCalm = G.anyCalm || G.calm;
+    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, q495 ? 0 : G.combo); const g = ok && Quest376.games().get(cfg.restart); if (!ok) { Slip378.add(cfg, it, G); Mix494.game(cfg, opts, G); } if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
   segs(log, n, now){ return Array.from({ length: n }, (_, i) => `<s style="--i:${i}" class="${log[i] ? (log[i].ok ? "ok" : "no") + (i === log.length - 1 ? " last" : "") : i === now ? "now" : ""}"></s>`).join(""); },
   ends(cfg){ return Fx376.get().end && !cfg.chq && !cfg.deadline && !cfg.back && !cfg.doneLabel && typeof cfg.restart === "function"; },
   // called at the foot of every draw: the string of answers, the reading direction of the options, the dock
@@ -64240,7 +64243,7 @@ const Joy376 = {
     const fresh = done && G.fresh && !G.calm && Fx376.get().fx; sheetInner.classList.toggle("fx376", !!fresh); if (!done) return;
     G.fresh = false; Step378.put(cfg, G, opts); const picked = opts[G.answered], right = opts.find(o => o.ok), next = document.getElementById("qNext"), run = picked.ok && !G.calm && G.combo >= 2;
     if (G.i + 1 >= n && this.ends(cfg) && !(typeof LESSON !== "undefined" && LESSON && LESSON.step === "strong")) next.textContent = U.jy376See;
-    sheetInner.insertAdjacentHTML("beforeend", `<div class="dock-pad376"></div><div class="dock376 ${picked.ok ? "ok" : "no"}${run && G.combo % 3 === 0 ? " run376" : ""}">${this.icon(picked.ok)}<button class="d-t" type="button"><span role="status"><b>${picked.ok ? U.qRight340 : U.jy376No}</b> ${
+    sheetInner.insertAdjacentHTML("beforeend", `<div class="dock-pad376"></div><div class="dock376 ${picked.ok ? "ok" : "no"}${run && G.combo % 3 === 0 ? " run376" : ""}">${G.calm && Duvar495.gid(cfg) ? "" /* (v495-OYN) */ : this.icon(picked.ok)}<button class="d-t" type="button"><span role="status"><b>${picked.ok ? U.qRight340 : U.jy376No}</b> ${
       picked.ok ? (run ? `<span class="combo">${U.jy376Run.replace("{n}", G.combo)}</span>` : "") : this.wrap(this.short(right.html))}</span><span class="d-w">${U.jy376Why}</span></button></div>`);
     const dock = sheetInner.lastElementChild; dock.appendChild(next);
     dock.querySelector(".d-t").addEventListener("click", () => { const w = document.getElementById("qWhy"); if (w) w.scrollIntoView({ block: "start", behavior: Fx376.get().fx && matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto" }); }); },
@@ -64278,7 +64281,7 @@ const Joy376 = {
     const whyOf = x => { try { return cfg.why(x.it); } catch (e) { return ""; } };
     sheetInner.classList.toggle("fx376", Fx376.get().fx && !G.anyCalm);
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${U.back2}</button></div><section class="end376" aria-labelledby="end376T"><div class="e-top378">${G.anyCalm ? "" : this.pic("end-round")}${this.star(log.length - miss.length, log.length, log.length - miss.length)}<h3 id="end376T" tabindex="-1">${miss.length ? U.jy376Got.replace("{n}", log.length).replace("{k}", log.length - miss.length) : U.jy376All.replace("{n}", log.length)}</h3></div>
-      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>${this.learnt491(held, miss)}${G.anyCalm ? "" : Xp.told376()}
+      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 && !(G.anyCalm && Duvar495.gid(cfg)) ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>${this.learnt491(held, miss)}${G.anyCalm ? "" : Xp.told376()}
       ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}${Slip378.said(G)}
       ${held.size ? `<h4>${U.jy376Held}</h4><ul class="e-held">${[...held.values()].map(h => `<li>${A(h.right)}${C(h.clues)}</li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="end376Go">${miss.length ? U.jy376Again.replace("{n}", miss.length) : U.jy376More}</button><button class="btn" id="end376Alt">${miss.length ? U.jy376More : U.jy376Games}</button></div></section>`;
@@ -64323,7 +64326,7 @@ const Pick376 = {
   // a round: the pool shuffled and put in heaps by distance from the learner's level; the nearest heaps are joined until three rounds' worth of
   // sentences is there (or a small level would ask the same eight every time), then drawn in shuffled order. `hard` is asked only of what is drawn.
   // `sure` (v491-OYN): a question whose own line does not settle it is asked last of all
-  round(items, n, sure){ items = Lahn491.sift(items.slice()); const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
+  round(items, n, sure, quiet){ items = Lahn491.sift(items.slice()); if (!quiet) Duvar495.sift(items); /* (v495-OYN) */ const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
     for (const it of shuffle(items.slice())) { const f = this.far(this.lvl(it)); if (!heaps.has(f)) heaps.set(f, []); heaps.get(f).push(it); }
     const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen) || (sure && !sure(it))) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
     if (my && my < 6 && n >= 4) take((heaps.get(1) || []).filter(it => this.lvl(it) === my + 1), Math.floor(n / 4));   // a quarter of the round reaches one level up: the way to the next level is counted there
@@ -64332,7 +64335,7 @@ const Pick376 = {
       near = near.concat(hs); for (const it of hs) if (it.sen) sens.add(it.sen); if (f >= 1 || sens.size >= n * 3 || !hs.some(it => it.sen)) { take(shuffle(near), n); near = []; if (out.length >= n) break; } }
     if (near.length) take(shuffle(near), n);
     for (const it of last) { if (out.length >= n) break; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); }
-    return shuffle(out.concat(shuffle(rest).slice(0, Math.max(0, n - out.length)))); },
+    return Duvar495.keep(shuffle(out.concat(shuffle(rest).slice(0, Math.max(0, n - out.length)))), items); },
 };
 // Where do I start? Six to ten questions from the shelf's own sentences: what a word means (the story's own glossary) and what it does (its authored
 // iʿrāb line, one office only). The next question's level is chosen by all the answers so far; it ends on a level and a first story. No score is kept,
@@ -64428,6 +64431,59 @@ function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x 
    these words in its id. It does not silence the Ustadh (Office491, Olgu491, Verse379 ask in their own way): that is the hoca's to say. Late code. */
 const KUTSI495 = { RE: /quran|hadith|deeds-are|tafsir|sira-al-nabawiyya/i, is(st){ return this.RE.test(typeof st === "string" ? st : st && st.id || ""); } };
 /* ==== v495-NDW END ==== */
+/* ==== v495-OYN BEGIN ==== */
+/* THE WALL OF THE GAMES. No game asks about a verse, a ḥadīth or the Sīra, nor about God's name, a prophet's, an angel's or a Companion's; and no such name
+   stands in a wrong choice. Which sentence is a verse says Verse379, which story is received matter KUTSI495, which word is a blessed name Ad495: there is no
+   list here. What the table does not know is not asked. The questions after a chapter, the course's rounds and the lesson of the day are not games and do not
+   pass here. The balāgha games that ask what a figure is keep their verses, with every word as it stands, and are answered quietly. */
+const Duvar495 = {
+  on: true, _k: new WeakMap(), _v: new WeakMap(), _w: new Map(), _sp: new WeakMap(), _g: null, _l: {},
+  NINE: new Set(["gAdad", "gCloze", "gDamir", "gHizli", "gIsht", "gKhilaf", "gKursi", "gLimadha", "gMatch"]),   // what no pool and no Pick376.round gives them
+  WORDS: ["lemma", "word", "w"], TEXTS: ["ar", "text", "wrong", "right", "kufa_ar", "basra_ar", "title_ar"],
+  // why a sentence is not asked about: "v" a verse · "k" a story of received matter · "s" the marks of one · "?" not known; "" = it may be
+  kind(sen, st, ch){ if (!sen || !sen.tokens) return ""; let k = this._k.get(sen); if (k !== undefined) return k; st = st && st.chapters ? st : Pick376.story(sen);
+    if (Joy376.sacred(sen.tokens.map(t => t.s.full).join(" ")) || sen.tokens.some(t => /[۝﴾﴿ﷺ]/.test(t.punctAfter || ""))) k = "s"; else if (st && KUTSI495.is(st)) k = "k";
+    else { ch = ch && ch.sentences ? ch : st && (st.chapters || []).find(c => (c.sentences || []).includes(sen)); if (!Verse379.data() || !ch) return "?"; let x = this._v.get(ch); if (x === undefined) { x = Verse379.ids(st, ch); this._v.set(ch, x); } k = !x ? "?" : x.has(sen.id) ? "v" : ""; }
+    this._k.set(sen, k); return k; },
+  // a blessed name; a word that is a common word too (صالح، حسن) only where the dictionary entry says it is the name
+  guard(w, e){ let r = this._w.get(w); if (r === undefined) { r = Ad495.row(w); this._w.set(w, r); } return !!r && (r.god || !r.amb || Ad495.holy(w, e)); },
+  god(w){ this.guard(w); const r = this._w.get(w); return !!r && !!r.god; },
+  ok(it, st, ch){ if (!this.on || !it) return true; if (it.it && it.it !== it) return this.ok(it.it); const r = it.r && it.r.title_ar ? it.r : it, T = it.sen && it.sen.tokens; st = st || it.st;
+    if (T) { if (this.kind(it.sen, st, ch || it.ch)) return false; const G = ((st && st.glossary) || (Pick376.story(it.sen) || {}).glossary) || {}; for (const i of [it.ti, it.mi]) if (T[i] && this.guard(T[i].s.full, G[T[i].lex])) return false; }
+    if (this.WORDS.some(k => typeof it[k] === "string" && this.guard(it[k], it.right === "alam" ? { pos: "propn", lemma: it[k] } : it.entry || it))) return false;
+    if (T) return true; const S = this.TEXTS.map(k => r[k]).filter(x => typeof x === "string"); return !S.some(x => Joy376.sacred(x) || this.ay(x)) && !(it.wrong && it.right && [it.wrong, it.right].some(x => typeof x === "string" && this.names(x))); },
+  sift(xs, n, st, ch){ if (this.on) for (let i = xs.length - 1; i >= (n || 0); i--) if (!this.ok(xs[i], st, ch)) xs.splice(i, 1); return xs; },
+  only(xs){ return this.sift(xs.slice()); },
+  /* What the notes and the banks quote of the Qurʾān: fingerprints, written by tools/duvar495.js. Of the texts: a mistake's right side, a question of the catechism
+     with its answer, an example of a book. AYN: how many texts it read; another number means the tool must run again */
+  AY: "0205ba0da0720e4c9310097014c25914c8a514cef11708cf184f601ab1a31cf36020f5c5227d5923be6e27d6f7315d4235940d36413637b4383fa1153fa8f4469ddf4712ad49afd14d2c5e4e7be54f654950bfd45bfd5f67534b67b0aa6d8a536d955870b4c070be3271ca5f72e25272e89e72eeea73cb02750626750c72750e05750f9875112b76431e78194278e94a7a596c7a5aff7a5c927b27157bce077d02f67d061c7d07af7d09427d0ad57d0dfb7ee19f7ee97e7eee37802ba284acd98946a18a462e93fd13940039940685955153970b76971e5a976f4c984b7a995838995b5e995cf19ba68d9dded89de1fe9de3919eff969f0a9b9f10e79f140da021bfa0e084a1479fa14f7ea182a7a466bdac4726b50621b5c2a8b907b4ba10bac1e4f1c30814c37d83c4b767c6cda0c6d0c6c6d3ecc6d57fc6da38c6dbcbcb5440cb55d3cb5766cb58f9cb5c1fcb6bddce6110ce6da8ce6f3bd082e7d11400d2ff4dd4271cd428afd433b4d98d04d9a3c3dae2dfdb05abe00397e0cfabeca2f5ed953bef622cf14ec8f31b0cf40945f67246f790be", AYN: 1542, _ay: null, mark(k){ return fnv344(Joy376.bare(k)).slice(-6); },
+  ay(k){ if (!this._ay) this._ay = new Set(this.AY.match(/.{6}/g) || []); return this._ay.has(this.mark(k)); },
+  quoted(){ return [...Spot380.items().map(x => ({ from: "spot", key: x.right, texts: [x.right, x.wrong] })), ...[...adabItems(), ...tartibItems()].filter(x => !x.sen).map(x => ({ from: "seed", key: x.ar, texts: [x.ar] })), ...catechismItems().map(x => ({ from: "catechism", key: x.id, texts: [x.q.tr, x.q.en, x.a.tr, x.a.en, ...CatechismEngine.arAll(x)].map(t => String(t || "").replace(/[^\u0600-\u06FF\s]+/g, " | ")).flatMap(t => t.split("|")).filter(t => t.trim()) }))]; },
+  // the blessed names as a translation writes them, read off Ad495's own rows; «Allah» also inside another word (inşallah)
+  latin(l){ if (this._l[l]) return this._l[l]; const xs = new Set(["Rabb"]); if (l === "en") xs.add("God"); for (const r of Object.values(Ad495.N)) for (const p of this.flat(r[l]).split(/[,;:()\uFDFA]|\bin his\b/)) { const w = p.trim().replace(/^(?:Hz\.|the|O|an?) /, ""); if (/^(?:al-|Abu |Ebu )?\p{Lu}[\p{L}']+$/u.test(w)) xs.add(w); }
+    return this._l[l] = new RegExp("allah|resul|peygamber|prophet|(?:^|[^\\p{L}])(?:" + [...xs].sort((a, b) => b.length - a.length).join("|") + ")(?!\\p{L})", "u"); },
+  flat(t){ return String(t || "").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g, "").replace(/[\u2018\u2019]/g, "'"); },
+  names(t, l){ const f = this.flat(t); return this.latin(l || (state.uiLang === "tr" ? "tr" : "en")).test(f) || /allah|peygamber|resul|prophet/i.test(f) || Ad495.words(String(t || "").replace(/[^\u0621-\u0652\u0670\u0671\s]/g, " ")).some((w, i, W) => this.guard(w) || /^[وفبلك]?[اأ]ب[ويا]$/.test(Joy376.bare(W[i - 1] || "")) && Joy376.bare(w) === "بكر"); },
+  /* THE CHOICES. A wrong one goes when it holds a blessed name, says the same as another, or is written as no word can be: two vowels on one letter, or a
+     tanwīn under «ال» where the word itself has none. */
+  TWO: /[\u064B-\u0650\u0652][\u0651\u0653-\u0655\u0670]*[\u064B-\u0650\u0652]/, FREE: new Set(["gAdab"]),   // the rules of iʿrāb's own adab speak of «the book of Allah»
+  tx(h){ return Joy376.text(String(h || "")).normalize("NFC"); },
+  opts(xs, it){ if (!this.on) return xs; const R = xs.find(o => o.ok), r = R ? this.tx(R.html) : "", seen = new Set([r]), tan = /[\u064B-\u064D]/;
+    return xs.filter(o => { if (o.ok) return true; const t = this.tx(o.html), bad = seen.has(t) || this.TWO.test(t) || this.names(t) || (!/\s/.test(t) && /^[وف]?[بك]?ال/.test(Joy376.bare(t)) && tan.test(t) && !tan.test(r) && Joy376.bare(t) === Joy376.bare(r)); seen.add(t); return !bad; }); },
+  // which game a round is; "" for a chapter's questions, the course and the lesson of the day
+  gid(cfg){ if (cfg.gid) return cfg.gid; if (cfg.chq || typeof cfg.restart !== "function") return ""; this._g = this._g || new Map(Object.entries(Oyun492.GO()).map(x => [x[1], x[0]])); return this._g.get(cfg.restart) || ""; },
+  keep(round, items){ this._sp.set(round, items); return round; },
+  // another question of the same pool: a sentence this round does not hold, as near the learner's level as there is
+  other(X){ const P = this._sp.get(X) || [], had = new Set(X.map(x => x.sen || x)); let best = null, f = 99; for (const it of P) if (!had.has(it.sen || it)) { const d = Pick376.far(Pick376.lvl(it)) + Math.random() * .5; if (d < f) { f = d; best = it; } } if (best) this._sp.set(X, P.filter(x => x !== best)); return best; },
+  // the choices of the question that stands next. One that keeps too few gives its place to another
+  next(cfg, G){ const X = cfg.items, id = this.gid(cfg); if (!this.on || !id || this.FREE.has(id)) return cfg.options(X[G.i]); let last = null;
+    for (let t = 0; t < 30; t++) { const it = X[G.i]; last = null; for (let k = 0; k < 5; k++) { const raw = cfg.options(it), x = this.opts(raw, it); if (!last || x.length > last.length) last = x; if (x.length >= Math.min(3, raw.length)) return x; }
+      const y = this.other(X); if (y) X[G.i] = y; else if (X.length > G.i + 1) X.splice(G.i, 1); else break; } return last; },
+  // received matter, or God's name on the page: the answer is taken quietly
+  calm(it, text){ return this.on && (!!(it && (it.sen && this.kind(it.sen, it.st) || it.bank && this.ay(it.id))) || /allah/i.test(this.flat(text)) || Ad495.words(text).some(w => /[\u0621-\u064A]/.test(w) && this.god(w))); },
+};
+window.Duvar495 = Duvar495;
+/* ==== v495-OYN END ==== */
 // A slip comes back: the office missed in a game becomes ONE card in the learner's own deck (never more than the eight offices), due the next day, and is
 // asked in another form: a sentence not seen in that round, «which word here is the fāʿil?». The answer is the authored iʿrāb: only a sentence every word of
 // which is analysed, with exactly one bearer of the office and no other line that names it, is asked. FSRS then spaces it like any card.
@@ -65154,7 +65210,7 @@ const Easy379 = {
   why(it){ return `<span lang="ar" dir="rtl" style="font-family:var(--ar-font);font-size:1.3em">${Mana492.headOf(it)}</span> — ${Mana492.why(it, escapeAttr(this.gl(it.entry)))}${this.tr(it.sen)}`; },
   whyNot(it, k){ const o = k && it.easy && it.easy.find(x => x.w === k.html); return o ? Ilk379.mix(ui().il379Is.replace("{w}", o.w).replace("{g}", this.gl(o.e))) : ""; },
   // the gap game's round: the same sentences the game would ask, the words about to be forgotten first
-  round(n){ const fade = new Set(fadingWords(n).map(f => f.lex)), all = shuffle(clozeItems()), out = [], seen = new Set(), rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab", it => it.entry && it.entry.level);
+  round(n){ const fade = new Set(fadingWords(n).map(f => f.lex)), all = Duvar495.sift(shuffle(clozeItems())) /* (v495-OYN) */, out = [], seen = new Set(), rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab", it => it.entry && it.entry.level);
     for (const it of [...all.filter(it => fade.has(it.tok.lex)), ...rest]) { if (out.length >= n) break; if (seen.has(it.sen)) continue; const st = STORIES.find(s => s.id === it.storyId), ch = st && st.chapters.find(c => c.sentences.includes(it.sen)), easy = ch && this.gap(st, ch, it.sen, it.ti);
       if (easy) { seen.add(it.sen); out.push({ ...it, easy, fading: fade.has(it.tok.lex) }); } } return out; },
   // the three questions after a chapter: a gap, a meaning, and the word's office — at level 1 only among offices whose names the steps have shown, else one more meaning
