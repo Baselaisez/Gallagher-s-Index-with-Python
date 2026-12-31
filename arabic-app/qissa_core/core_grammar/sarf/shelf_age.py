@@ -16,6 +16,7 @@ from typing import Any, List, Mapping, Sequence
 
 BASE = "2026-12-23"
 COUNTED = "2026-12-24"
+NOUNS = "2026-12-29"      # (v495-ULA) which of two nouns holds a bare word they share: the stories up to v494 have settled it («خلق» is خَلْق, ten stories to خُلُق's ten; an eleventh turned every «خلقكم» into «your character»)
 
 
 def arrival_day(story: Mapping[str, Any]) -> str:
@@ -30,9 +31,9 @@ def by_arrival(stories: Sequence[Mapping[str, Any]]) -> Sequence[Mapping[str, An
     return out
 
 
-def vote(story: Mapping[str, Any]) -> float:
-    """What one story adds to a count: 1, or next to nothing when it came after ``COUNTED``."""
-    return 1 / 1024 if str(story.get("published") or "") > COUNTED else 1
+def vote(story: Mapping[str, Any], till: str = "") -> float:
+    """What one story adds to a count: 1, or next to nothing when it came after ``till`` (``COUNTED``)."""
+    return 1 / 1024 if str(story.get("published") or "") > (till or COUNTED) else 1
 
 
 def told(n: float) -> float:
@@ -40,4 +41,4 @@ def told(n: float) -> float:
     return int(n) if n >= 1 else n
 
 
-__all__ = ["BASE", "COUNTED", "arrival_day", "by_arrival", "told", "vote"]
+__all__ = ["BASE", "COUNTED", "NOUNS", "arrival_day", "by_arrival", "told", "vote"]

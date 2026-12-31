@@ -1,0 +1,278 @@
+{
+ "tag": "ula495",
+ "wave": "v495-ULA",
+ "date": "2026-12-30",
+ "note": "What the engines say against the lines of the thirteen new texts, each read on its sentence: E = the engine is mistaken, L = the line, C = two readings that the books know. `spellings` = the 16 of 61,097 spellings of the shelf that a reader may type and that are read otherwise with the thirteen texts on the shelf; on the page itself every one of these words is linked by hand. To be asked again on the merged shelf.",
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "ulama-abu-hanifa-wa-al-thawb:2:s1:5",
+   "pkg": "ulama-abu-hanifa-wa-al-thawb",
+   "ch": "2",
+   "sen": "s1",
+   "word": "تَطْلُبُ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«أَتَتِ امْرَأَةٌ أَبَا حَنِيفَةَ تَطْلُبُ مِنْهُ»: the verb is feminine and «مِنْهُ» goes back to Abū Ḥanīfa, so the clause describes «امْرَأَةٌ», an indefinite: a naʿt, as the line has it. The engine took the nearest name and offered a ḥāl of «حَنِيفَةَ».",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "jumla",
+   "key": "ulama-al-mufti-wa-al-zanbil:1:s3:5",
+   "pkg": "ulama-al-mufti-wa-al-zanbil",
+   "ch": "1",
+   "sen": "s3",
+   "word": "يَذْكُرُ",
+   "verdict": "C",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2444,
+    "ar": "وأخبروا باثنين أو بأكثرا ... عن واحد كهم سراة شعرا"
+   },
+   "why": "«وَكَانَ لِسَانُهُ طَاهِرًا لَا يَذْكُرُ أَحَدًا»: the line reads a second khabar of «كَانَ» or a ḥāl («وأخبروا باثنين أو بأكثرا عن واحد»); the engine a naʿt of the indefinite khabar, or a ḥāl. The two agree on the ḥāl; the authored one is kept.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "jumla",
+   "key": "ulama-umm-abi-hanifa:2:s3:10",
+   "pkg": "ulama-umm-abi-hanifa",
+   "ch": "2",
+   "sen": "s3",
+   "word": "تَسْتَفْتِيكَ",
+   "verdict": "C",
+   "cite": {
+    "file": "research/sources/al-tibyan-fi-iarab-al-quran-ukbari-src.txt",
+    "line": 6783,
+    "ar": "وَهَذَا بَعْلِي شَيْخًا"
+   },
+   "why": "«هَذِهِ أُمِّي تَسْتَفْتِيكَ»: a second khabar of «هَذِهِ» (the line) or a ḥāl of «أُمِّي» with the demonstrative as its governor (the engine, as in «وَهَذَا بَعْلِي شَيْخًا»). Both are named by the grammarians; the authored one is kept.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "jumla",
+   "key": "ulama-umm-ibn-sirin:1:s2:7",
+   "pkg": "ulama-umm-ibn-sirin",
+   "ch": "1",
+   "sen": "s2",
+   "word": "اشْتَرَى",
+   "verdict": "E",
+   "cite": null,
+   "why": "«إِذَا اشْتَرَى لَهَا ثَوْبًا اشْتَرَى أَلْيَنَ مَا يَجِدُ»: the second «اشْتَرَى» is the answer of «إِذَا», as the line says; the engine offered a naʿt of «ثَوْبًا» and says itself that «إِذَا» may claim it.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "jumla",
+   "key": "ulama-umm-ibn-sirin:1:s2:12",
+   "pkg": "ulama-umm-ibn-sirin",
+   "ch": "1",
+   "sen": "s2",
+   "word": "يَنْظُرُ",
+   "verdict": "E",
+   "cite": null,
+   "why": "the answer of «إِذَا» is «اشْتَرَى أَلْيَنَ مَا يَجِدُ» before it; «لَا يَنْظُرُ فِي بَقَائِهِ» follows a complete answer and is a ḥāl of its doer, as the line says.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "jumla",
+   "key": "ulama-umm-malik:2:s1:9",
+   "pkg": "ulama-umm-malik",
+   "ch": "2",
+   "sen": "s1",
+   "word": "تَعَالَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«فَقَالَتْ لِي أُمِّي: تَعَالَ»: «أُمِّي» is the doer of «قَالَتْ», not a mubtadaʾ, and «تَعَالَ» is what she said.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "sign",
+   "key": "ulama-abu-hanifa-wa-al-muallim:2:s1:11",
+   "pkg": "ulama-abu-hanifa-wa-al-muallim",
+   "ch": "2",
+   "sen": "s1",
+   "word": "وَالِدَيَّ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«وَالِدَيَّ» is the dual «وَالِدَيْنِ» without its nūn before the yāʾ of the speaker: its sign is the yāʾ. The engine read a singular.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "case",
+   "key": "ulama-abu-hanifa-wa-al-muallim:2:s1:11",
+   "pkg": "ulama-abu-hanifa-wa-al-muallim",
+   "ch": "2",
+   "sen": "s1",
+   "word": "وَالِدَيَّ",
+   "verdict": "E",
+   "cite": null,
+   "why": "the same word: a dual joined to the yāʾ of the speaker, «وَالِدَيَّ», and not a singular in «ـيِ».",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "case",
+   "key": "ulama-umm-malik:1:s6:2",
+   "pkg": "ulama-umm-malik",
+   "ch": "1",
+   "sen": "s6",
+   "word": "قَالَتِ",
+   "verdict": "E",
+   "cite": null,
+   "why": "the kasra of «قَالَتِ» stands because a quiet letter follows («اذْهَبِ»), across the colon; the line says so.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "case",
+   "key": "ulama-umm-malik:2:s1:4",
+   "pkg": "ulama-umm-malik",
+   "ch": "2",
+   "sen": "s1",
+   "word": "فَأَكْتُبَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«أَذْهَبُ فَأَكْتُبَ الْعِلْمَ؟»: the fāʾ of cause after a question puts the verb in the naṣb; the print itself writes the fatḥa.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "case",
+   "key": "ulama-umm-malik:2:s2:13",
+   "pkg": "ulama-umm-malik",
+   "ch": "2",
+   "sen": "s2",
+   "word": "قَالَتِ",
+   "verdict": "E",
+   "cite": null,
+   "why": "the same: «قَالَتِ: اذْهَبِ», the kasra of the meeting of two quiet letters; the print has it.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "taalluq",
+   "key": "ulama-abu-hanifa-wa-al-muallim:2:s3:4",
+   "pkg": "ulama-abu-hanifa-wa-al-muallim",
+   "ch": "2",
+   "sen": "s3",
+   "word": "حِينَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«حِينَ حَذَقَ … وَهَبَ»: the time belongs to the verb «وَهَبَ», which is the khabar of «أَنَّ» after it.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "taalluq",
+   "key": "ulama-al-bukhari-wa-al-dakhili:1:s11:6",
+   "pkg": "ulama-al-bukhari-wa-al-dakhili",
+   "ch": "1",
+   "sen": "s11",
+   "word": "حِينَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«ابْنُ كَمْ كُنْتَ حِينَ رَدَدْتَ عَلَيْهِ؟»: the khabar of «كُنْتَ» is «ابْنُ كَمْ», which the question put first; the ẓarf gives its time and hangs on «كُنْتَ».",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "taalluq",
+   "key": "ulama-al-shafii-wa-al-jarra:1:s1:5",
+   "pkg": "ulama-al-shafii-wa-al-jarra",
+   "ch": "1",
+   "sen": "s1",
+   "word": "مَعَ",
+   "verdict": "E",
+   "cite": null,
+   "why": "«وَكَانَ مَعَ أُمِّهِ»: nothing else is told of him, so the ẓarf is the khabar and hangs on what is left out, as the line says.",
+   "round": "v495-ULA"
+  },
+  {
+   "engine": "inna",
+   "key": "ulama-abu-hanifa-wa-al-muallim:2:s3:1",
+   "pkg": "ulama-abu-hanifa-wa-al-muallim",
+   "ch": "2",
+   "sen": "s3",
+   "word": "أَنَّ",
+   "verdict": "E",
+   "cite": null,
+   "why": "the source opens the report with «أَنَّ» after its isnād («… أَنَّ أَبَا حَنِيفَةَ»); the isnād is not in our text, and the line names the verb left out («رُوِيَ»). It is no beginning of speech.",
+   "round": "v495-ULA"
+  }
+ ],
+ "spellings": [
+  {
+   "w": "قَلَانِسُ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "قلانس",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "الْقَلَانِسُ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "القلانس",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "الْقَلَانِسَ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "الْقَلَانِسِ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "الْقَلَنْسُوَةَ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "القلنسوة",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "قَلَانِسِهِ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "قلانسه",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "دَلُّ",
+   "verdict": "worse",
+   "why": "the noun is right; a verb «دَلَّى» («to let down») that this wave brings is now offered beside it"
+  },
+  {
+   "w": "الْفَاتِحَةُ",
+   "verdict": "better",
+   "why": "with its article the word is the name of the sūra, no more «an opening»"
+  },
+  {
+   "w": "الفاتحة",
+   "verdict": "better",
+   "why": "with its article the word is the name of the sūra, no more «an opening»"
+  },
+  {
+   "w": "قَلَنْسُوَةٌ",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "قلنسوة",
+   "verdict": "same",
+   "why": "only the Turkish wording of the same headword"
+  },
+  {
+   "w": "بجلي",
+   "verdict": "worse",
+   "why": "bare: the noun «جَلِيّ» is still found, the verb «بَجَّلَ» stands beside it"
+  }
+ ]
+}
