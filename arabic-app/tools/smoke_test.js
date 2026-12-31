@@ -17222,7 +17222,8 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
     /* (v493 gate, 26 December) counted apart: the 276 older stories 3483/1325/1 (v492: 3481/1325/1; two more agree in lines the hoca completed), sabr-* 53/17/0, zaman-* 23/23/0, hadith-muallim-* 10/6/0 (they ARE audited) */
     /* (v494, 26 December) 3569/1371/1 → 3569/1372/1: counted story by story on both pages, 291 of the 292 read alike; al-Kāfiya alone 59/114/0 → 59/115/0, in the lines the hoca gave back to the matn; NO violation more */
     /* (v495-NDW, 31 December) 3569/1372/1 → 3628/1377/1; with the Sīra's chapters 141–149 and its four easy retellings taken out of the page's own list it audits 3569/1372/1, unit for unit: they add 42 + 17 clauses, 4 + 1 reported lines and NO violation */
-    if (r.audit !== '3628/1377/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v495, merged) the thirteen packages of v495-ULA alone had moved it 3569/1372/1 → 3630/1384/1 on their own page: 3569 + 61 + 59 = 3689, 1372 + 12 + 5 = 1389, one violation as before */
+    if (r.audit !== '3689/1389/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
