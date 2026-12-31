@@ -153,6 +153,12 @@ def who(f):
 ONE = re.compile("^(?:زيتون|قانون|ليمون|صابون|مجنون|مسجون|طاعون|كمون|مضمون|مخزون|مدفون|ملعون|عربون|كانون|مليون|بليون|تلفزيون|تلفون|ماعون|هارون|قارون|فرعون|زبون|حلزون|عرجون|ميمون|مامون|خلدون|حمدون|سعدون|جيحون|سيحون|مديون|معجون|غليون|شمعون|افلاطون|بطليون)$")
 NUN = re.compile("^(?:(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع|سن|بن|اهل|ارض|عالم|علي|مئ|مائ|ذو|اول)ون)$")
 def one(f): return f.c.endswith("ون") and not NUN.search(f.c) and (ONE.search(f.c) is not None or f.l == f.c and not data().known(f.c[:-2]) or has("م\u064E.\u0652.\u064Fون", f.w) or has("ون[\u064B-\u064D\u064F\u0650]ا?\\Z", f.w))
+def own5(w, l):
+    """The page's ``Slip494.own5``: «ـون» with a fatḥa that is the word's own (الْعُيُونَ) is a naṣb, no sound plural's rafʿ (asked by the Qawāʿid checker)."""
+    w = re.sub("[«»،.:!؟]", "", nfc(w or ""))
+    if not has("\u064Fون\u064E\\Z", w): return ""
+    f = Fact(); f.w = w; f.c = re.sub("^[وف]?[بك]?ال(?=...)", "", key(w)); f.l = re.sub("^ال(?=...)", "", key(re.split(r"[()\s]", l or "")[0]))
+    return "nasb" if has("(?:^|[ء-ي\u0652\u0651])[ء-ي]\u0651?\u064F[ء-ي]\u064Fون\u064E\\Z", w) and len(f.c) == 4 or one(f) else ""
 def dual(f): return f.c.endswith("ان") and len(f.c) >= 5 and f.l != f.c and data().known(f.c[:-2]) and not data().known(f.c) and has("\u064Eان\u0650?\\Z", f.w) and not has("[ء-ي][\u064F\u0650](?:[ء-ي]\u0652|[ء-ي]?\u0651|[وي])[ء-ي]?\u064E?ان\u0650?\\Z", f.w)
 # «تِسْعَةَ عَشَرَ»: a compound number is built on the fatḥa and may be the doer
 def teen(F, k): return k + 1 < len(F) and F[k].k == "n" and F[k + 1].c.startswith("عشر") and len(F[k + 1].c) < 5 and not F[k + 1].al and (re.sub("ة$", "", F[k].c) in NUM or has("^(?:احد|احدى|اثن[اي]|اثنت[اي])$", F[k].c))
