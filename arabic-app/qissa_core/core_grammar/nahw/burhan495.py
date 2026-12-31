@@ -22,6 +22,15 @@ INNA = "^[وف]?(?:ان|لكن|كان|لعل|ليت|لان|بان)$"
 NEG = "^[وف]?ا?(?:ما|لا|هل|لم|ليس|غير|كم|كاين|لن)$"
 ISM = ("^[وفبلك]?(?:هذ(?:ا|ه|ي|ان|ين)|ها?تان|هاتين|ذ(?:لك|لكم|اك)|ت(?:لك|لكم)|هؤلاء|اولئك|الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللائي|اللواتي"
        "|من|ما|ماذا|كيف|اين|متي|كم|ايان)$")
+PRON = "^[وفل]?(?:هو|هي|هم|هن|هما|انا|انت|انتم|انتما|انتن|نحن)$"
+NISBI = "^[وفبلك]?(?:الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللائي|اللواتي)$"
+KAWN = "^[وف]?(?:س?[ايتن]كو?ن|كنت?|كانت?)$"
+#: times, turns and ways that stand in naṣb of themselves; the older lists of times lack them
+HIN = ("^[وف]?(?:(?:ال)?(?:رمضان|شعبان|رجب|شوال|محرم|سبت|اثنين|ثلاثاء|اربعاء|خميس|جمعه|بارحه|شتاء|صيف|ربيع|خريف|ظهر|عصر|فجر|ضحي|سحر)ا?|احيانا|مطلقا|دائما|ابدا|مرارا"
+       "|مره|مرات|مرتين|تاره|ايضا|جدا|معا|جميعا|غالبا|عاده|اخيرا|اولا|ثانيا|ثالثا|فجاه|انفا|سنوات|شهورا|لحظه|لحظات|دقيقه|دقائق|ساعات|(?:مكان|مقام)(?:ا|ه|ها|هم)?|(?:ثلاث|اربع|خمس|ست|سبع|ثمان|تسع|عشر)ي?ا?)$")
+#: maṣdars the lexicon does not mark as such: with a verb they are as well its cause, its manner or its own maṣdar
+MASDAR = ("^[وف]?(?:نقد|عمد|سهو|خطا|جهر|سر|علن|غيب|نظر|غصب|قهر|قسر|ظلم|عدوان|طوع|كره|خوف|طمع|رغب[هة]|رهب[هة]|عبث|شفاه|حفظ|صبر|حق|صدق|كذب|شكر|فور|حال|مجان|هدر|جزاف|يقين|قطع|طبع"
+          "|حزن|حب|جهل|ندم|ادب|كرم|جوع|تعب|عجل|هزل|سخري[هة]|مزاح|سرع[هة]|عجب|تعليم|بخل|جبن|حياء|وفاء|رياء)ا?$")
 #: the case an office needs (the page's ``Tutarli492.NEED``)
 NEED = {"mubtada": "raf", "khabar": "raf", "fail": "raf", "naib": "raf", "ismKana": "raf", "khabarInna": "raf", "maful": "nasb", "mutlaq": "nasb",
         "lah": "nasb", "maah": "nasb", "zarf": "nasb", "khabarKana": "nasb", "ismInna": "nasb", "hal": "nasb", "mudafIlayh": "jarr", "majrur": "jarr"}
@@ -41,7 +50,8 @@ def tan(r: Word) -> bool:
 
 
 def clean(r: Optional[Word], needs: str = "") -> bool:
-    return bool(r) and r.noun and not r.pron and marked(r.w) and not r.fused and (needs == "jarr" or not r.jarr)
+    return bool(r) and r.noun and not r.pron and marked(r.w) and not r.fused and (needs == "jarr" or not r.jarr) and not (
+        r.enc and r.v == "raf" and not r.dual and t("ا(?:ه|ها|هم|هما|ك|كم|نا)$", r.b))      # «مَعْنَاهُ»: the alif shows no case
 
 
 def definite(r: Word) -> bool:
@@ -62,11 +72,16 @@ def third(v: Word) -> bool:
 
 
 def sifa(r: Word) -> bool:
-    return r.adj or bool(r.act) or r.fayl or r.nis or r.b.endswith("ين")
+    return r.adj or bool(r.act) or r.fayl or r.nis or r.b.endswith("ين") or t("^(?:[وف]\u064E)?مُ.*\u0650يً", r.w)
 
 
 def masdar(r: Word) -> bool:
     return t("^.?ت..?ي.ا?$|^.?ا...?ا.ا?$", r.b)
+
+
+def root(r: Word) -> str:
+    """Its root, the seats of the hamza made one: the dictionary writes «ء ك ل», the verb «أ ك ل»."""
+    return re.sub("[أإؤئآ]", "ء", r.root)
 
 
 def seat(s: Sentence, i: int) -> int:
@@ -90,7 +105,42 @@ def seat(s: Sentence, i: int) -> int:
 
 def zarf(r: Word) -> bool:
     from .rul376 import nahw376
-    return t(nahw376.ZARF, re.sub("^ال", "", r.b)) or t(pair491.ZARF, r.b) or bool(ZAMAN.match(r.b))
+    if t("^(?:[وف]\u064E)?إِمَام", r.w):
+        return False
+    return t(nahw376.ZARF, re.sub("^ال", "", r.b)) or t(pair491.ZARF, r.b) or bool(ZAMAN.match(r.b)) or t(HIN, r.b)
+
+
+def sila(s: Sentence, r: Word, j: int) -> bool:
+    """The verb belongs to «الَّذِي» or «مَنْ» (over «لا، لم، قد»): its doer may be hidden in it, and the noun after it be the khabar.  «ما» may be a negation: there only an indefinite noun is held."""
+    k = j - 1
+    while k >= 0 and not s[k].stop and t("^[وف]?(?:لا|لم|لن|قد|سوف|كان|كانت)$", s[k].b):
+        k -= 1
+    x = s[k] if k >= 0 else None
+    return bool(x) and not x.stop and (t(NISBI, x.b) or t("^[وفبلك]?من$", x.b) and not t("^(?:[وفبلك][\u064B-\u0652]*)?مِ", x.w) or t("^[وف]?ما$", x.b) and tan(r))
+
+
+def qata(s: Sentence, i: int, j: int) -> bool:
+    """A new clause may begin at the word: after the words of blessing, after «و، ف» at the head of the phrase between, or after what was written «on the wall»."""
+    if t("^تعالي$", s[j].b) or t("^[وف]?سلم$", s[j].b) and any(t("^علي(?:ه|ها|هم|هما)$", x.b) for x in s.w[max(0, j - 3):j]):
+        return True
+    n = s[j + 1]
+    return j < i - 1 and (n.joined or t("^[وف](?:في|من|علي|عن|الي|عند|ل|ب)", n.b) or t("^[وف]?ي?(?:كتب|نقش|قرا|وجد|راي)ت?$", s[j].b) and t("^[وف]?(?:علي|في)$", n.b))
+
+
+def whole(s: Sentence, i: int) -> bool:
+    """«كَانَ» with no khabar in sight: the speech stops at its noun, or a clause of its own follows («فَأَصْبَحَ الْغَنِيُّ فَرَأَى»)."""
+    k = i
+    while k < len(s) - 1 and not s[k].stop and s[k + 1].noun and s[k + 1].al and s[k + 1].v == "raf" and not s[k + 1].joined:
+        k += 1
+    n = None if s[k].stop else s[k + 1]
+    return not n or n.verb and (n.b.startswith("ف") or t("^فعل ماض", n.L) and not t("^و?(?:صلي|رضي|رحم)", n.b))
+
+
+def governed(s: Sentence, j: int) -> bool:
+    """The noun in rafʿ is a doer, or the khabar of a pronoun that opens the sentence; elsewhere the quality after it may be a second khabar («حَقٌّ كَائِنٌ»)."""
+    k = seat(s, j)
+    p = s[j - 1]
+    return k >= 0 and verb(s[k]) or bool(p) and not p.stop and s.start(j - 1) and t("^(?:هو|هي|هذا|هذه|ذلك|تلك|انا|انت)$", p.b)
 
 
 class Hold(NamedTuple):
@@ -103,14 +153,26 @@ class Hold(NamedTuple):
 HOLD: Dict[str, Hold] = {
     "qawl": Hold(("قَالَ رَجُلٌ صَالِحٌ", 1), lambda s, i, r, j: t(SAY, s[j].b)),
     "tamma": Hold(("كَانَ رَجُلٌ فِي الْبَيْتِ", 1), lambda s, i, r, j: not definite(r)),
-    "minZaid": Hold(("مَا جَاءَ مِنْ رَجُلٍ", 3), lambda s, i, r, j: s[j].b.endswith("من") and (not definite(r) or tan(r)) and any(t(NEG, x.b) for x in s.w[max(0, j - 7):j])),
-    "mabni": Hold(("كِتَابُ هٰذِهِ الْبِنْتِ", 1), lambda s, i, r, j: t(ISM, r.b)),
-    "wasf": Hold(("كَتَبَ الْوَلَدُ مَسْرُورًا", 2), lambda s, i, r, j: not definite(r) and (sifa(r) or r.elat or masdar(r) or bool(r.root) and r.root == s[j].root)),
+    "minZaid": Hold(("مَا جَاءَ مِنْ رَجُلٍ", 3), lambda s, i, r, j: s[j].b.endswith("من") and (not definite(r) or tan(r)) and any(t(NEG, x.b) for x in s.w[max(0, j - 7):j]) or s[j].b == "من" and tan(r) and bool(s[j - 1]) and s[j - 1].pron and s[j - 1].b.startswith("ل")),
+    "mabni": Hold(("كِتَابُ هٰذِهِ الْبِنْتِ", 1), lambda s, i, r, j: t(ISM, r.b) or t(PRON, r.b)),
+    "wasf": Hold(("كَتَبَ الْوَلَدُ مَسْرُورًا", 2), lambda s, i, r, j: not definite(r) and (sifa(r) or r.elat or masdar(r) or r.msd or tan(r) and t(MASDAR, r.b) or bool(r.root) and root(r) == root(s[j]))),
     "zarf": Hold(("قَرَأَ الْوَلَدُ يَوْمًا", 2), lambda s, i, r, j: zarf(r)),
     "ithnan": Hold(("أَعْطَى الرَّجُلُ الْوَلَدَ كِتَابًا", 2), lambda s, i, r, j: s[j].dit),
     "baid": Hold(("دَخَلَ فِي الْبَيْتِ كَبِيرٌ", 3), lambda s, i, r, j: j < i - 1 and (not definite(r) and sifa(r) or r.enc.startswith("ه"))),
     "waw": Hold(("وَالْوَلَدُ نَائِمٌ", 0), lambda s, i, r, j: r.joined or r.al and t("^[وف]ال", r.b)),
     "jiha": Hold(("خَرَجَ الْمَاءُ مِنْ تَحْتِ الْأَرْضِ", 3), lambda s, i, r, j: s[j].b.endswith("من") and t("^(?:تحت|فوق|بعد|قبل|عند|دون|خلف|بين|حول|وراء|امام|لدن|غير)", r.b)),
+    "sila": Hold(("الَّذِي فَازَ التَّاجِرُ", 2), lambda s, i, r, j: sila(s, r, j)),
+    "kawn": Hold(("كَانَ الْمَطَرُ", 1), lambda s, i, r, j: t(KAWN, s[j].b)),
+    "qata": Hold(("كَتَبَ عَلَى الْجِدَارِ الصَّبْرُ جَمِيلٌ", 3), lambda s, i, r, j: qata(s, i, j)),
+    "mithl": Hold(("يَجِيءُ نَحْوُ زَيْدٍ", 1), lambda s, i, r, j: t("^(?:نحو|اي|اصل(?:ه|ها))$", r.b) or r.w.startswith("مِثْل")),
+    "wasfRaf": Hold(("إِدْغَامُ اتَّخَذَ مَعْرُوفٌ", 2), lambda s, i, r, j: tan(r) and (r.act == "pass" or t("^(?:شاذ|جائز|واجب|لازم|ضعيف|صحيح)$", r.b))),
+    "tamyiz": Hold(("كَانَ أَرْفَقَ بِهِ وَأَكْثَرَ مَالًا", 4), lambda s, i, r, j: j == i - 1 and tan(r) and t("^(?:[وف]َ)?أَ[^اوي]ْ[^اوي]َ[^اوي]َ$", s[j].w) and (s[j].w[0] in "وف" or bool(s[j - 1]) and (s[j - 1].noun or t(NEG, s[j - 1].b)))),
+    "tikrar": Hold(("قَرَأْتُ صَفْحَةً صَفْحَةً", 1), lambda s, i, r, j: bool(s[i + 1]) and s[i + 1].b == r.b),
+    "tamm": Hold(("فَأَصْبَحَ الْغَنِيُّ فَرَأَى جَنَّتَيْهِ", 1), lambda s, i, r, j: whole(s, i)),
+    "yawm": Hold(("كُنْتُ يَوْمًا جَالِسًا", 2), lambda s, i, r, j: s[j].v == "nasb" and zarf(s[j]) and not t("^[وف]?(?:مكان|مقام|وقت|مره)", s[j].b) and not t("^(?:ثاني|ثالث|رابع|خامس|كامل|طويل|اخر|واحد|مبارك|مشهود)", r.b)),
+    "khabar2": Hold(("عَمَلُ الْوَلَدِ شَيْءٌ ظَاهِرٌ", 3), lambda s, i, r, j: r.v == "raf" and tan(r) and not governed(s, j)),
+    "nun": Hold(("بَعْدَ سِنِينَ قَلِيلَةٍ", 2), lambda s, i, r, j: t("\u0650ينَ$", s[j].w) and s[j].v != "raf" and not t("^(?:دين|حين|تين|طين|عين|سكين|يمين|جبين|مسكين|امين)", re.sub("^[وفبلك]", "", s[j].b))),
+    "manu": Hold(("كَلَّمَ لِأَعْجَمَ طِمْطِمٍ", 2), lambda s, i, r, j: not r.al and t("^(?:[وفبلك][\u064E\u0650])*(?:آخَرَ|أَ[^اوي]ْ[^اوي]َ[^اوي]َ|أَ[^اوي]َ[^اوي]\u0651َ|.َ.ْ.َاءَ)$", s[j].w) and (s[j].jarr or s[j].fused or j > 0 and not s[j - 1].stop and s[j - 1].v == "jarr" and tan(s[j - 1]))),
     "baqiya": Hold(("بَقِيَ الْوَلَدُ يَبْكِي", 1), lambda s, i, r, j: t("^[وف]?[يت]?بق[ايت]ت?$", s[j].b)),
 }
 
@@ -145,7 +207,7 @@ class BurhanQaida:
 class Fail(BurhanQaida):
     id = office = "fail"
     cite, src, needs, bare = "الفاعل هو الاسم المرفوع المذكور قبله فعله", "ajurrumiyya:64", "raf", True
-    silent, ex = ("qawl", "waw", "baid", "baqiya"), ("نَصَرَ زَيْدٌ عَمْرًا", 1)
+    silent, ex = ("qawl", "waw", "baid", "baqiya", "sila", "kawn", "qata", "mithl", "wasfRaf"), ("نَصَرَ زَيْدٌ عَمْرًا", 1)
 
     def at(self, s, i, r):
         j = seat(s, i)
@@ -165,7 +227,7 @@ class Naib(BurhanQaida):
 class Maful(BurhanQaida):
     id = office = "maful"
     cite, src, needs, bare = "وهو الاسم المنصوب الذي يقع به الفعل", "ajurrumiyya:127", "nasb", True
-    silent, ex = ("waw", "mabni", "zarf", "ithnan", "wasf"), ("نَصَرَ زَيْدٌ عَمْرًا", 2)
+    silent, ex = ("waw", "mabni", "zarf", "ithnan", "wasf", "tamyiz", "tikrar"), ("نَصَرَ زَيْدٌ عَمْرًا", 2)
 
     def at(self, s, i, r):
         d, j = s[i - 1], i - 1
@@ -203,7 +265,7 @@ class Khabar(BurhanQaida):
 class Idafa(BurhanQaida):
     id, office = "idafa", "mudafIlayh"
     cite, src, needs, bare = "وأما ما يخفض بالإضافة فنحو قولك غلام زيد", "ajurrumiyya:193", "jarr", True
-    silent, ex = ("waw", "mabni"), ("كِتَابُ الْوَلَدِ جَدِيدٌ", 1)
+    silent, ex = ("waw", "mabni", "nun", "manu"), ("كِتَابُ الْوَلَدِ جَدِيدٌ", 1)
 
     def at(self, s, i, r):
         p = s[i - 1]
@@ -221,7 +283,7 @@ class Idafa(BurhanQaida):
 class Nat(BurhanQaida):
     id = office = "nat"
     cite, src, bare = "النعت تابع للمنعوت في رفعه ونصبه وخفضه وتعريفه وتنكيره", "ajurrumiyya:99", True
-    silent, ex = ("waw",), ("جَاءَ رَجُلٌ صَالِحٌ", 2)
+    silent, ex = ("waw", "yawm", "khabar2", "zarf"), ("جَاءَ رَجُلٌ صَالِحٌ", 2)
 
     def at(self, s, i, r):
         p = s[i - 1]
@@ -237,7 +299,7 @@ class Jarr(BurhanQaida):
 
     def at(self, s, i, r):
         p = s[i - 1]
-        return ("majrur", i - 1) if p and not p.stop and t("[\u0650\u064D]\u0651?$", r.w) and t("^[وف]?(?:من|في|الي|علي|عن)$", p.b) else None
+        return ("majrur", i - 1) if p and not p.stop and t("[\u0650\u064D]\u0651?$", r.w) and t("^[وف]?(?:من|في|الي|علي|عن)$", p.b) and not t("\u0651\u064E$", p.w) else None
 
 
 class Atf(BurhanQaida):
@@ -255,7 +317,7 @@ class Atf(BurhanQaida):
 class Kana1(BurhanQaida):
     id, office = "kana1", "ismKana"
     cite, src, needs, bare = "فأما كان وأخواتها فإنها ترفع الاسم", "ajurrumiyya:91", "raf", True
-    silent, ex = ("waw", "tamma"), ("كَانَ الْوَلَدُ نَائِمًا", 1)
+    silent, ex = ("waw", "tamma", "tamm"), ("كَانَ الْوَلَدُ نَائِمًا", 1)
 
     def at(self, s, i, r):
         v = s[i - 1]
@@ -265,7 +327,7 @@ class Kana1(BurhanQaida):
 class Kana2(BurhanQaida):
     id, office = "kana2", "khabarKana"
     cite, src, needs, bare = "وتنصب الخبر وهي كان وأمسى وأصبح", "ajurrumiyya:91", "nasb", True
-    silent, ex = ("waw",), ("كَانَ الْوَلَدُ نَائِمًا", 2)
+    silent, ex = ("waw", "zarf"), ("كَانَ الْوَلَدُ نَائِمًا", 2)
 
     def at(self, s, i, r):
         p, v = s[i - 1], s[i - 2]
@@ -339,7 +401,7 @@ class Burhan495:
 
     RULES = (Fail, Naib, Maful, Mubtada, Khabar, Idafa, Nat, Jarr, Atf, Kana1, Kana2, Inna1, Inna2, Nida)
     #: the brakes of the page, asked after every proof, in their order (they read the page's own state, so only their names are kept here)
-    BRAKES = ("lafz371", "had373", "qaida492")
+    BRAKES = ("lafz371", "had373", "qaida492", "shakk495")
 
     def __init__(self) -> None:
         self.rules: List[BurhanQaida] = [c() for c in self.RULES]
