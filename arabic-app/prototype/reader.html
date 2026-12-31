@@ -55247,23 +55247,26 @@ const Warm341 = {
   PIECES343: { parse: b => parseStep343(b), bare: b => RootFinder.bareIndexStep(b), lexf: b => RootFinder.lexFreqStep341(b), nouns: b => RootFinder.nounIndexStep341(b) /* (v368-S) */,
     sarf: b => SarfTagger.trainStep(b), ism: b => IsmTagger.trainStep(b), ledger: b => LazimEngine.ledgerStep(b) /* (v379-WEB) */, lex: b => IshtiqaqEngine.lexStep(b), inv: b => IshtiqaqEngine.inverseStep(b) /* (v492-HIZ) */,
     /* (v495-ILK) the rest of what a typed reading reads, and the first run of the long functions, each a task of its own */
-    nb: b => Warm341.P493[0](b), names: b => Warm341.P493[2](b), gov: b => GovView.indexStep350(b), ll: b => Warm341.P493[5](b), fidx: b => Warm341.P493[6](b),
+    nb: b => Warm341.P493[0](b), nbi: b => nbStep493(IsmTagger._model, b), names: b => Warm341.P493[2](b), gov: b => GovView.indexStep350(b), ll: b => Warm341.P493[5](b), fidx: b => Warm341.P493[6](b),
     words: b => { const n = Fahm495.size(); return !!(Fahm495._ix && Fahm495._ix.n === n) || Gen334.step(Fahm495, "_g495", () => Fahm495.warm(), b); },
     yalin: b => !!(Yalin495._lx && Yalin495._lx.n === STORIES.length) || Gen334.step(Yalin495, "_g495", () => Yalin495.lexGen(), b),
     exact: b => !!SarfMusahhih._exact || Gen334.step(SarfMusahhih, "_exG495", () => SarfMusahhih.exactGen495(), b),
-    /* Anla's reading of a sentence, a task before its page is drawn (the page finds it in the engine's memo) */
-    fread: () => { const t = String(conjState.fahm || "").trim(); if (Ilk495.fr === t || !/\s/.test(t)) return true; Ilk495.fr = t; try { FahmEngine.analyze(t, state.uiLang === "tr" ? "tr" : "en"); } catch (e) {} return false; },
-    njad: b => Ilk495.told() || RootFinder.nounIndexStep341(b), an0: () => Ilk495.once("an0"), an: () => Ilk495.once("an"), dc: () => Ilk495.once("dc"), d0: () => Ilk495.once("d0"), dv: () => Ilk495.once("dv"), dv1: () => Ilk495.once("dv1"), an2: () => Ilk495.once("an2"), dv2: () => Ilk495.once("dv2") },
-  stepFor343(b, need){ const t0 = performance.now(); for (const k of need) { if (Ilk495.RUN[k] && !Ilk495.ran.has(k) && performance.now() - t0 > b / 4) return false; if (!this.PIECES343[k](Math.max(1, b - (performance.now() - t0)))) return false; if (performance.now() - t0 > b) return false; } return true; },
+    /* Anla's reading, a task before its page is drawn (the page finds it in the engine's memo) */
+    fread: () => { const t = String(conjState.fahm || "").trim(); if (Ilk495.fr === t) return true; Ilk495.fr = t; try { FahmEngine.analyze(t, state.uiLang === "tr" ? "tr" : "en"); } catch (e) {} return false; },
+    an0: () => Ilk495.once("an0"), an1: () => Ilk495.once("an1"), an: () => Ilk495.once("an"), dc: () => Ilk495.once("dc"), d0: () => Ilk495.once("d0"), d1: () => Ilk495.once("d1"), dv: () => Ilk495.once("dv"), dv1: () => Ilk495.once("dv1"), an2: () => Ilk495.once("an2"), dv2: () => Ilk495.once("dv2"), fr0: () => Ilk495.once("fr0") },
+  /* (v495-ILK) a piece that throws is written down (bad: tools/smoke_test.js asks that it stay empty) and the rest of the list goes on; before, the throw ended the list and passed for «ready» */
+  bad: new Map(),
+  stepFor343(b, need){ const t0 = performance.now(); for (const k of need) { if (Ilk495.RUN[k] && !Ilk495.ran.has(k) && performance.now() - t0 > b / 4) return false; let ok = true; try { ok = this.PIECES343[k](Math.max(1, b - (performance.now() - t0))); } catch (e) { this.bad.set(k, String(e)); } if (!ok) return false; if (performance.now() - t0 > b) return false; } return true; },
   then(outId, render, wN, need){ if (Lab375.waits()) { if (!Lab375.out(outId, () => this.then(outId, render, wN, need))) render(); return; }   /* (v375-WEB) no index is begun on half a shelf */
     if (this.done || window.__QISSA_RENDER_SYNC === true) { render(); return; }
     const out = document.getElementById(outId); if (out && !out.children.length) out.innerHTML = `<p class="ref-intro warm341" aria-busy="true">…</p>`;
     this.q.set(outId, { render, need }); if (!need) this.wN = Math.max(this.wN || 0, wN || 0); this.go(); },
   /* (v495-ILK) one slice, one task: first what a reading needs that somebody waits for, then the readings that take the whole warm-up, and only then (idle) what the open room will need */
   go(){ if (this._t) return;
-    const tick = () => { this._t = 1; const E = [...this.q], x = E.find(e => e[1].need && !e[1].idle) || E.find(e => !e[1].need) || E[0]; if (!x) { this._t = null; return; }
+    const tick = () => { this._t = 1; for (const [id, e] of this.q) if (!(e.idle ? e.idle() : document.getElementById(id))) this.q.delete(id);   /* a room that was left: nobody waits for its answer */
+      const E = [...this.q], x = E.find(e => e[1].need && !e[1].idle) || E.find(e => !e[1].need) || E[0]; if (!x) { this._t = null; return; }
       const [id, e] = x, run = f => { try { f(); } catch (err) {} };
-      if (e.need) { let met = true; if (e.idle && !e.idle()) { this.q.delete(id); next367(tick); return; } try { met = this.stepFor343(e.idle ? 16 : 24, e.need); } catch (err) {} if (met) { this.q.delete(id); run(e.render); } next367(tick); return; }   /* (v343-S) */
+      if (e.need) { const met = this.stepFor343(e.idle ? 16 : 24, e.need); if (met) { this.q.delete(id); run(e.render); } next367(tick); return; }   /* (v343-S) */
       let ok = true; try { ok = this.step(24, this.wN); } catch (err) { ok = true; } if (ok) { const L = E.filter(y => !y[1].need); L.forEach(y => this.q.delete(y[0])); L.forEach(y => run(y[1].render)); } next367(tick); };
     /* (v491) the first slice waits for the frame the tap asked for: one long story parsed in it (25 ms, 100 at 4× CPU) stood before the lab's first picture */
     this._t = 1; let on = false; const go = () => { if (!on) { on = true; tick(); } }; requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 150); /* a hidden page draws no frame */ },
@@ -55278,40 +55281,60 @@ window.Warm341 = Warm341;
 const Ilk495 = {
   off: false, ran: new Set(), fr: null,
   // the first run of the long functions; keep341: no trace in the engine's fields. dc: decide alone is 4,400 lines, its translation is a task of its own
-  RUN: { an0: () => { RootFinder.find("كتاب"); SarfTagger.tag("كتاب"); IsmTagger.tag("كتاب"); SentenceAnalyzer.analyze("وَ"); }, an: () => SentenceAnalyzer.analyze("كتاب"), dc: () => DabtEngine.decide495.call({}, { forEach(){ throw 0; } }), d0: () => Warm341.keep341(() => { DabtEngine.decide([]); DabtEngine.vowel("وَ", "endings"); }), dv: () => Warm341.keep341(() => DabtEngine.vowel("كتاب", "endings")), an2: () => SentenceAnalyzer.analyze("ذَهَبَ الْوَلَدُ"), dv1: () => Warm341.W[3](), dv2: () => Warm341.W[4]() },
-  once(k){ if (!this.ran.has(k)) { this.ran.add(k); try { this.RUN[k](); } catch (e) {} } return true; },
-  /* what an answer reads: of one or two letters; of a word («قال» asks which verbs take an object, «بعدا» how often a word is said: the ledger and the counts); of a sentence. The answer box → [the room's
-     text, what it reads besides, a word leaves the ledger alone] or [the text, null, its own list, its list from three letters on] */
-  LETTER: ["parse", "bare", "sarf", "ism", "nb", "nouns", "names", "an0", "an", "dc", "d0", "dv"],
+  RUN: { an0: () => { RootFinder.find("كتاب"); SarfTagger.tag("كتاب"); IsmTagger.tag("كتاب"); }, an1: () => SentenceAnalyzer.analyze("وَ"), an: () => SentenceAnalyzer.analyze("كتاب"), dc: () => DabtEngine.decide495.call({}, { forEach(){ throw 0; } }), d0: () => Warm341.keep341(() => DabtEngine.decide([])), d1: () => Warm341.keep341(() => DabtEngine.vowel("وَ", "endings")), dv: () => Warm341.keep341(() => DabtEngine.vowel("كتاب", "endings")), an2: () => SentenceAnalyzer.analyze("ذَهَبَ الْوَلَدُ"), dv1: () => Warm341.W[3](), dv2: () => Warm341.W[4](),
+    // Anla's own code on one letter; it sees one story only (_warm493), so the engine must not remember it
+    fr0: () => Warm341.keep341(() => { FahmEngine._warm493 = true; try { FahmEngine.analyze("وَ", "en"); } finally { FahmEngine._warm493 = false; if (FahmEngine._memo144) FahmEngine._memo144.delete("en|وَ"); } }) },
+  once(k){ if (!this.ran.has(k)) { this.ran.add(k); try { this.RUN[k](); } catch (e) { if (e !== 0) Warm341.bad.set(k, String(e)); } } return true; },
+  /* WHAT AN ANSWER READS, measured with a trap on each table's field (tools/ilk495.js --reads: 700 texts a room; a table that one answer in ten reads is in the list, a table that none reads is not).
+     The answer box → [the room's text, how it reads, what it reads besides]. "z": the vowel engine and all it stands on. "a": the analyzer alone; the vowel engine and the ledger of the verbs only for a
+     sentence (one in seven asks which verbs take an object; of 1,641 words one did). A function: a room of few tables, and where the text itself tells what more it will read, that is asked once the first
+     tables stand (more). */
+  AN: ["parse", "bare", "sarf", "ism", "nb", "nouns"],
   ROOM: {
-    dabtOut: ["dabt", ["gov"]], fahmOut: ["fahm", ["fidx", "words", "yalin", "lex", "inv"]], tartibSenOut: ["tartib", []], shopOut: ["shop", []], signWordOut: ["sign", ["words", "yalin"], 1], hadhfOut: ["hadhf", [], 1],
-    kernOut: ["kernel", ["words", "yalin"], 1], tashbihOut: ["tashbih", []], majazOut: ["majaz", []], kinayaOut: ["kinaya", []], badiOut: ["badi", []], qawaidOut: ["qawaid", []], sledgerOut: ["sledger", ["exact"], 1],
-    alamaOut: ["alama", ["words", "yalin"]], damirRead: ["damir", []], waqfOut: ["waqf", null, ["parse", "bare", "ism", "nb", "nouns"]], ismOut: ["ism", null, ["parse", "bare", "nouns", "names"], ["lexf"]], mizanOut: ["mizan", null, ["parse", "bare", "nouns", "names"], ["lex", "inv"]],
-    ishtOut: ["isht", null, ["parse", "lex", "inv", "nouns"]], tawkidOut: ["tawkid", null, ["parse", "bare"]], idafaOut: ["idafaA", null, ["parse", "nouns"]], jadhrOut: ["jadhr", null, ["parse", "bare", "lexf", "njad"]],
+    dabtOut: ["dabt", "z", ["gov"]], fahmOut: ["fahm", "z", ["fidx", "words"]], tartibSenOut: ["tartib", "z"], shopOut: ["shop", "z"], tashbihOut: ["tashbih", "z"], majazOut: ["majaz", "z"], kinayaOut: ["kinaya", "z"], badiOut: ["badi", "z"], qawaidOut: ["qawaid", "z"],
+    signWordOut: ["sign", "a", ["words", "yalin"]], kernOut: ["kernel", "a", ["words", "yalin"]], hadhfOut: ["hadhf", "a"], damirRead: ["damir", "a"], sledgerOut: ["sledger", "a", ["exact"]],
+    // the analyzer reads a word only when the shelf's nouns give it no root (alama), or when the pause hides a case (waqf: else it reads nothing at all)
+    alamaOut: ["alama", (t, n, all) => Ilk495.more(["parse", "nouns", "ism"].concat(n > 8 ? [] : ["nbi", "words", "yalin"]), all, () => !(RootFinder.nounFromCorpus(t) || {}).root, ["bare", "sarf", "nb", "names", "lexf", "ll", "an0", "an1", "an"])],
+    waqfOut: ["waqf", (t, n, all) => all || Ilk495.pause(t) ? Ilk495.AN.concat(["names", "lexf", "ll", "an0", "an1", "an"]) : []],
+    // a form of a verb the shelf knows well is answered by the verbs' index alone; for the others the nouns are asked, and where one stands there the scales (lex, inv), in Mîzân the noun tagger too
+    mizanOut: ["mizan", (t, n, all) => n < 2 ? ["parse", "bare", "nouns"].concat(Ilk495.few(t, n)) : Ilk495.verb(t, all, ["ism", "nbi", "lex", "inv"])],
+    jadhrOut: ["jadhr", (t, n, all) => n < 2 ? ["parse", "bare", "nouns"].concat(Ilk495.few(t, n)) : Ilk495.verb(t, all, ["lex", "inv"])],
+    ismOut: ["ism", (t, n) => ["parse", "bare", "nouns"].concat(n > 8 ? [] : ["names", "lexf", "ll"])], ishtOut: ["isht", (t, n) => n < 3 ? ["parse", "lex", "inv"] : ["parse", "lex", "inv", "nouns"]], tawkidOut: ["tawkid", (t, n) => ["parse", "bare"].concat(n > 1 || Ilk495.few(t, n).length ? ["nouns", "lexf", "ll"] : [])], idafaOut: ["idafaA", () => ["parse", "nouns"]],
   },
   TWO: new Set(["alamaOut", "ismOut"]),   // these ask for two letters and read nothing before
   EMPTY: new Set(["kinayaOut", "badiOut"]),   // their empty page shows the shelf's own sentences: every body is read for it
   LAB: { jumla: "dabtOut", wujuh: "shopOut" },
   // a room's count over the shelf stands behind the tables somebody waits for (it would build them in its own first step)
   first(){ return Warm341.q.size > 0; },
-  need(id, text){ const R = this.ROOM[id], t = String(text || "").trim(), long = /\s/.test(t), few = !long && t.replace(/[^\u0621-\u064A]/g, "").length < 3; if (!R[1]) return few || !R[3] ? R[2] : R[2].concat(R[3]);
-    return this.LETTER.slice(0, 7).concat(few ? R[1].filter(k => k !== "lex" && k !== "inv") : R[1], few ? [] : R[2] && !long ? ["lexf", "ll"] : ["ledger", "lexf", "ll"], this.LETTER.slice(7), few || R[2] && !long ? [] : ["dv1"], long ? ["an2", "dv2"] : [], long && id === "fahmOut" ? ["fread"] : []); },
+  letters(t){ return t.replace(/[^\u0621-\u064A]/g, "").length; },
+  more(L, all, ask, M){ let on = all; if (!on && this.ready(L)) try { on = ask(); } catch (e) { on = true; } return on ? L.concat(M) : L; },
+  // the counts of words weigh a verb against a noun: for one letter only where it is a command («قِ», «لِ», «عِ» …)
+  few(t, n){ return n > 1 || /[رشعفقلنإ]/.test(t) ? ["lexf", "ll"] : []; },
+  verb(t, all, M){ const L = this.more(["parse", "bare", "lexf", "ll"], all, () => this.rare(t), ["nouns"]); return L.includes("nouns") ? this.more(L, all, () => this.noun(t), M) : L; },
+  // a tanwīn (no verb wears it), no verb of these letters, or only verbs so rare that a lemma of the same letters may take the word (nounRare489's own sums), or a bare form that could be a shortened one (offJazm380): the shelf's nouns are asked
+  rare(t){ const I = RootFinder.corpusIndex(), F = RootFinder.lexFreq333(); return t.split(/\s+/).some(w => { const b = bare495(w.normalize("NFC")), a = RootFinder._bareIdx.get(b); return !a || /[\u064B-\u064D]/.test(w.normalize("NFC")) || !a.some(i => { const l = I[i].lex, k = F.get(l) || 0; return k > 20 || k > 2 && RootFinder.lemLetters489(b, l) < Math.max(20, 10 * k); }) || !/[\u064B-\u0652\u0670]/.test(w) && /^[وف]?[يتن]/.test(b); }); },
+  noun(t){ const M = RootFinder._bareIdx; return t.split(/\s+/).some(w => !M.has(bare495(w.normalize("NFC"))) || !!RootFinder.nounFromCorpus(w)); },
+  pause(t){ return t.split(/\s+/).some(w => { if (WaqfEngine.asks491(w)) return true; const d = Object.getOwnPropertyDescriptor(WaqfEngine.pause(w), "taqdiri"); return !!(d && d.get); }); },
+  need(id, text, all){ const [, how, own = []] = this.ROOM[id], t = String(text || "").trim(), long = /\s/.test(t), n = this.letters(t); if (typeof how === "function") return how(t, long ? 9 : n, all);
+    const z = how === "z" || long, word = long || n > 2;
+    const few = this.few(t, n);
+    return this.AN.concat(z || n > 1 ? ["names"] : [], long && how === "a" ? own.filter(k => k !== "words" && k !== "yalin") : own, id === "fahmOut" && word ? ["lex", "inv"] : [], z && word || id === "fahmOut" && few.length && n < 2 ? ["ledger"] : [], few,
+      ["an0", "an1", "an"], z ? ["dc", "d0", "d1", "dv"] : [], z && word ? ["dv1"] : [], long ? ["an2", "dv2"] : [], id === "fahmOut" ? ["fr0", "fread"] : []); },
   has: { parse: () => Warm341.k > 0 || !!Ilk495.all, bare: () => !!RootFinder._bareIdx && RootFinder._bareIdxFor === RootFinder._index, sarf: () => !!SarfTagger._model, ism: () => !!IsmTagger._model, nb: () => !!(SarfTagger._model && SarfTagger._model._v334 && IsmTagger._model && IsmTagger._model._v334),
-    nouns: () => !!RootFinder._nouns, njad: () => !!RootFinder._nouns || Ilk495.told(), fread: () => true, names: () => !!RootFinder._homo194 && !!DabtEngine._pl, gov: () => !!GovView._idx, ledger: () => !!LazimEngine._ledger, lexf: () => !!RootFinder._lf333 && RootFinder._lf333For === RootFinder._index, ll: () => !!RootFinder._ll489,
+    nbi: () => !!(IsmTagger._model && IsmTagger._model._v334), nouns: () => !!RootFinder._nouns, fread: () => true, names: () => !!RootFinder._homo194 && !!DabtEngine._pl, gov: () => !!GovView._idx, ledger: () => !!LazimEngine._ledger, lexf: () => !!RootFinder._lf333 && RootFinder._lf333For === RootFinder._index, ll: () => !!RootFinder._ll489,
     exact: () => !!SarfMusahhih._exact, fidx: () => !!FahmEngine._idx, words: () => !!Fahm495._ix, yalin: () => !!Yalin495._lx, lex: () => !!IshtiqaqEngine._lex, inv: () => !!IshtiqaqEngine._inv },
-  // the root room reads the nouns only for a word that is no form of a verb
-  told(){ const M = RootFinder._bareIdx; return !!M && String(conjState.jadhr || "").trim().split(/\s+/).every(w => M.has(bare495(w.normalize("NFC")))); },
   ready(L){ return Warm341.done || L.every(k => this.has[k] ? this.has[k]() : this.ran.has(k)); },
   sync(){ return this.off || window.__QISSA_RENDER_SYNC === true || typeof STORIES === "undefined"; },
   // the one way to an answer: at once when its tables stand, else in the queue
-  ask(id, text, draw){ const t = String(text || "").trim(); if (!t && !this.EMPTY.has(id) || this.sync() || t && this.TWO.has(id) && t.replace(/[^\u0621-\u064A]/g, "").length < 2) { Warm341.q.delete(id); return draw(); }
+  ask(id, text, draw){ const t = String(text || "").trim(); if (!t && !this.EMPTY.has(id) || this.sync() || t && this.TWO.has(id) && this.letters(t) < 2) { Warm341.q.delete(id); return draw(); }
     const L = t ? this.need(id, t) : ["parse"]; if (this.ready(L)) { Warm341.q.delete(id); return draw(); }
     const box = document.getElementById(id); if (box && box.children.length && !box.querySelector(".warm341")) box.insertAdjacentHTML("afterbegin", `<p class="ref-intro warm341" aria-busy="true">…</p>`);
-    Warm341.then(id, () => { if (L.includes("parse")) this.all = true; if (document.getElementById(id) === box) draw(); }, 0, L); },
+    const got = new Set(), wait = L => Warm341.then(id, () => { if (L.includes("parse")) this.all = true; if (document.getElementById(id) !== box) return; L.forEach(k => got.add(k));
+      const t = String(conjState[this.ROOM[id][0]] || "").trim(), N = t ? this.need(id, t) : []; if (N.every(k => got.has(k)) || this.ready(N)) draw(); else wait(N); }, 0, L); wait(L); },   // what the first tables say of the text may ask for more
   wrap(id, f){ const g = function () { return Ilk495.ask(id, conjState[Ilk495.ROOM[id][0]], () => f.apply(this, arguments)); }; return Object.assign(g, f); },
   // a room with a field was opened: its tables begin, for as long as it stays open
-  open(){ const lab = conjState.lab; if (this.sync() || window.__QISSA_QUIET_OFF === true || Warm341.done) return; if (Lab375.waits()) { if (this.held !== lab) { this.held = lab; BODY341.wait(() => { this.held = null; this.open(); }, undefined, "ilk495"); } return; }
-    const id = this.LAB[lab] || Object.keys(this.ROOM).find(k => this.ROOM[k][0].replace(/A$/, "") === ({ irabshop: "shop" }[lab] || lab)); if (!id || !document.getElementById("labBody")) return; const L = this.need(id, "ذهب الولد"); if (this.ready(L)) return;
+  open(){ const lab = conjState.lab; if (this.sync() || window.__QISSA_QUIET_OFF === true || Warm341.done) return; if (Lab375.waits()) { if (this.held !== lab) { this.held = lab; BODY341.wait(() => { this.held = null; this.open(); }, undefined, "count:ilk495"); /* «count»: nobody asked for the shelf yet, on a metered line it is not fetched for this (BODY341.wait), and no line says «coming» */ } return; }
+    const id = this.LAB[lab] || Object.keys(this.ROOM).find(k => this.ROOM[k][0].replace(/A$/, "") === ({ irabshop: "shop" }[lab] || lab)); if (!id || !document.getElementById("labBody")) return; const L = this.need(id, "ذهب الولد", true); if (this.ready(L)) return;
     Warm341.q.delete("ilk495"); Warm341.q.set("ilk495", { need: L, idle: () => !!document.getElementById("labBody") && conjState.lab === lab, render: () => { this.all = true; } }); Warm341.go(); },
 };
 window.Ilk495 = Ilk495;
