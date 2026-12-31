@@ -11882,7 +11882,7 @@ const SJ_HEARD_X = {
   "ثءر": { viii: [/ثْت/g, "ثّ"], line: "Marāḥ L543 «وَيَجُوزُ الْإِدْغَامُ إِذَا وَقَعَ قَبْلَ تَاءِ الِافْتِعَالِ مِنْ حُرُوفِ اتثدذز …» — اِثَّأَرَ" },
   "حيي": { maziAlt: ["حَيَّ", "حَيَّا", "حَيُّوا", "حَيِيُوا"], sifa: "حَيٌّ", line: "ʿIzzī L268–L270 «وَحَيَّ يَحْيَا حَيَاةً فَهُوَ حَيٌّ، وَحَيَّا وَحَيِيَا فَهُمَا حَيَّانِ، وَحَيُّوا وَحَيِيُوا … وَيَجُوزُ فِيهِ حَيُوا بِالتَّخْفِيفِ»; X: «اسْتَحَى يَسْتَحِي اسْتَحِ … لِكَثْرَةِ الِاسْتِعْمَالِ» (L275)" },
   "روي": { sifa: "رَيَّانُ، وَامْرَأَةٌ رَيَّا", line: "ʿIzzī L267 «وَرَوِيَ يَرْوَى رَيًّا … فَهُوَ رَيَّانُ، وَامْرَأَةٌ رَيَّا»" },
-  "رءي": { raa: true, alt: ["اِرْأَ"], line: "ʿIzzī L312–L316 «لٰكِنَّ الْعَرَبَ قَدِ اجْتَمَعَتْ عَلَى حَذْفِ الْهَمْزَةِ مِنْ مُضَارِعِهِ … اِرْءَ كَارْعَ، وَعَلَى الْحَذْفِ: رَ»" },
+  "رءي": { raa: true, alt: ["اِرْأَ"], rasm: ["اِرْءَ"] /* so the ʿIzzī prints it */, line: "ʿIzzī L312–L316 «لٰكِنَّ الْعَرَبَ قَدِ اجْتَمَعَتْ عَلَى حَذْفِ الْهَمْزَةِ مِنْ مُضَارِعِهِ … اِرْءَ كَارْعَ، وَعَلَى الْحَذْفِ: رَ»" },
 };
 /* the seat of every hamza in a cell: first the two-hamza rule (ʿIzzī L290: the second, sākin, turns to the letter of the first's vowel —
    اُءْ → اُو، اِءْ → اِي، أَءْ → آ، أُءْ → أُو، إِءْ → إِي), then the hamza's chair by the five rules of Marāḥ (sjSeatHamza → HamzaEngine.laterSeat). */
@@ -11928,7 +11928,7 @@ function sarfDeriveX(cls, form, bab){
   /* the alif of a verb behind a yāʾ: the ʿIzzī writes حَيِيَ يَحْيَا، أَحْيَا، حَايَا، اسْتَحْيَا (L268–L274) — two yāʾs are not written at a word's end */
   each(x => x.replace(/يَ(ّ?)ى$/, "يَ$1ا").replace(/يَّى$/, "يَّا"));
   if (form === "I" && H.amr) { const st = H.amr.replace(/ْ$/, ""); d.amr = [st + "ْ", st + "َا", st + "ُوا", st + "ِي", st + "َا", st + "ْنَ"].map(sjN); }
-  if (form === "I" && (H.alt || H.wasl)) { d.amrAlt = (H.alt || []).map(sjN); if (H.wasl) d.amrWasl = sjN(H.wasl); }
+  if (form === "I" && (H.alt || H.wasl)) { d.amrAlt = (H.alt || []).map(sjN); if (H.rasm) d.amrRasm = H.rasm.map(sjN); if (H.wasl) d.amrWasl = sjN(H.wasl); }
   /* after a wāw or a fāʾ the waṣl hamza falls and the root's hamza comes back (ʿIzzī L291 «تَعُودُ الثَّانِيَةُ هَمْزَةً عِنْدَ الْوَصْلِ … وَأْمُلْ») */
   if (form === "I" && cls.hamza === "f" && !d.amrWasl && /^ا[ُِ][وي]/.test(d.amr[0])) d.amrWasl = sjN("أْ" + d.amr[0].replace(/^ا[ُِ][وي]/, ""));
   if (form === "I" && H.maziAlt) d.maziAlt = H.maziAlt.map(sjN);
@@ -21461,7 +21461,7 @@ const Ad495 = {
   seg(w){ const o = []; for (const c of String(w || "").normalize("NFC")) { if (/[\u0621-\u063A\u0641-\u064A]/.test(c)) o.push([c, ""]); else if (/[\u064B-\u0652\u0670]/.test(c) && o.length) o[o.length - 1][1] += c; } return o; },
   put99(){ for (const x of this.ASMA.split(";")) { const [k, v, tr, en, one] = x.split("|"); if (!this.N[k]) this.N[k] = { k, v, c: /[يى]$/.test(k) && !/[يو]\u0651?$/.test(v.normalize("NFC")) ? "" : "g", tr: tr + ": Allah'ın ismi", en: en + ": a name of Allah", amb: !one, god: !!one, asma: true }; } this._99 = true; },
   // does a word written S (its letters with their marks) say the name r? Every typed vowel, shadda and hamza is asked, the last letter's too: هَاجَرَ is «he emigrated», آمِنَةً «safe», يُحْيِي «gives life»
-  fits(S, r){ const B = this.seg(r.v), v = m => (m.replace(/\u0670/g, "\u064E").match(/[\u064E-\u0650\u0652]/) || [""])[0], n = B.length, al = r.c === "g" || r.asma; if (S.length !== n) return false;
+  fits(S, r){ const nl = X => { const n = X.length; return n > 1 && X[n - 1][0] === "ى" && /\u064B/.test(X[n - 2][1]) ? X.map((x, i) => i === n - 2 ? [x[0], x[1].replace("\u064B", "\u064E")] : x) : X; }, B = nl(this.seg(r.v)); S = nl(S); const v = m => (m.replace(/\u0670/g, "\u064E").match(/[\u064E-\u0650\u0652]/) || [""])[0], n = B.length, al = r.c === "g" || r.asma; if (S.length !== n) return false;
     for (let i = 0; i < n; i++) { const [a, m] = S[i], [b, q] = B[i], end = i === n - 1, h = /[أإآ]/;
       if (a !== b) { if (end && b === "ة" && a === "ه") { if (r.amb || n < 5) return false; } else if (end && b === "ى" && a === "ي") { if (r.k === "يحيي") return false; } else if (h.test(a) && h.test(b)) { if (r.amb || n < 5 || r.k === "قران") return false; } else if (end && b === "ي" && a === "ى") return false; else if (h.test(a) && !h.test(b)) return false; }
       if (end) { if (/\u0651/.test(m) && !/\u0651/.test(q)) return false; if (/ى/.test(b) && /[\u064F\u0650\u064C\u064D]/.test(m) || r.past && /\u064E/.test(m) || r.k === "احمد" && S[0][0] === "ا" && /[\u0650\u0652]/.test(m) || r.amb && r.c === "d" && /ة/.test(b) && /[\u064B-\u064D\u0650]/.test(m)) return false; continue; }
@@ -67594,7 +67594,7 @@ const Slip494 = {
   asks(F, i){ const p = F[i - 1], f = F[i]; if (f.jp && !(F[i + 1] && /^عشر/.test(F[i + 1].c)) && !/^(?:[وف]\u064E?)?ل[\u064E]/.test(f.w) && /^(?:[وف]\u064E?)?[بلك][\u064E\u0650]?/.test(f.w)) return "letter"; if (!p || f.bd) return ""; if (p.k === "p" && p.pk === "jarr" && !p.e && this.JAR.test(p.c) && !/^مَ/.test(p.w)) return "letter";
     if (p.k !== "n" || p.al || p.e || p.pk || this.tan(p) || !this.state(p) || !p.l || p.po === "propn" || F[i - 2] && F[i - 2].k === "p" && /^(?:يا|لا)$/.test(F[i - 2].c)) return ""; if (this.NEAR.test(p.c) && !/إ/.test(p.w) && this.state(p) !== "r") return "mudaf"; if (this.two(p) || /^(?:قبل|بعد|حيث|كل|اي|غير|مثل|اكثر|كم|عل|هات|[وف]?(?:حيهل|بله|رويد))$/.test(p.c) || /^ا..[ء-ي]$/.test(p.c) || this.adj(p)) return ""; return p.s && p.po === "noun" && f.al && !f.j && !/ية$/.test(f.c) ? "mudaf" : ""; },
   /* (v495-AD) «إِنَّ زَيْدًا كَرِيمٌ», «ضَرَبَ رَجُلًا كَرِيمٌ»: the raised word after a noun in naṣb is the khabar, or the doer; a name is known and takes no unknown naʿt */
-  own495(F, i){ const f = F[i], p = F[i - 1]; if (this.name(p) && !f.al || F.slice(0, i - 1).some(q => q.k === "p" && this.INNA.test(q.c))) return true; let v = i - 2; while (v >= 0 && F[v].k !== "v") v--; if (v < 0) return false; const w = this.who(F[v]); return !w.length || w.some(x => x < 6) && !F.slice(v + 1, i - 1).some(q => q.k === "n" && this.state(q).includes("r")); },
+  own495(F, i){ const f = F[i], p = F[i - 1]; if (this.name(p) && !f.al || F.slice(0, i - 1).some(q => q.k === "p" && this.INNA.test(q.c))) return true; let v = i - 2; while (v >= 0 && F[v].k !== "v") v--; if (v < 0 || F[v].kn) return false; const w = this.who(F[v]); return !w.length || w.some(x => x < 6) && !F.slice(v + 1, i - 1).some(q => q.k === "n" && this.state(q).includes("r")); },
   same(a, b){ return a.length === 1 && b.length === 1 && a === b; },
   /* the ending rules that need no engine: {i, x: the state expected, y: the reason} or null */
   ending(F, i){ const f = F[i], st = this.state(f); if (!st || f.bd && i) { if (!st) return null; } const p = F[i - 1], a = this.asks(F, i), tn = this.tan(f);

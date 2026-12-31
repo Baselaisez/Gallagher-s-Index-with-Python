@@ -234,6 +234,7 @@ def jarr_ok(F, i, d=0):
     if f.jp or f.pk == "waw": return True
     if d > 6: return False
     if not p: return bool(f.j)
+    if has("^(?:[وف]?(?:اثن|ثن)ت?[اي]|كلت?[اي])$", p.c) or has("^(?:ا?بن|بنت|ابنة)$", f.c) and name(p) and state(p) == "aj": return p.k != "n" or not name(p) or jarr_ok(F, i - 1, d + 1)   # (v495-AD) as the page
     if p.k == "v" and not p.kn and not PRAISE.search(p.l): return False
     if p.k == "p":
         if p.pk == "jarr" or has("^(?:حتى|منذ|مذ|رب|خلا|عدا|حاشا|يا|كاين|سوى|غير)$", p.c): return True
@@ -273,6 +274,16 @@ def asks(F, i):
     return "mudaf" if p.s and p.po == "noun" and f.al and not f.j and not f.c.endswith("ية") else ""
 
 
+def own495(F, i):
+    """(v495-AD) the raised word after a noun in nasb is the khabar of inna or a late doer, not its naat; a name takes no indefinite naat (the page: Slip494.own495)"""
+    f, p = F[i], F[i - 1]
+    if name(p) and not f.al or any(q.k == "p" and INNA.search(q.c) for q in F[:max(i - 1, 0)]): return True
+    v = i - 2
+    while v >= 0 and F[v].k != "v": v -= 1
+    if v < 0 or F[v].kn: return False
+    w = who(F[v])
+    return not w or any(x < 6 for x in w) and not any(q.k == "n" and "r" in state(q) for q in F[v + 1:i - 1])
+
 def ending(F, i):
     f = F[i]; st = state(f)
     if not st: return None
@@ -295,7 +306,7 @@ def ending(F, i):
         sp = state(p)
         if len(sp) == 1 and len(st) == 1 and sp != st and (tan(p) and tn or p.al and f.al) and not any(q.kn or q.k == "p" and has("^(?:ما|لا|يا)$", q.c) for q in F[:i]):
             z = sex(p); v = any(q.k in "vx" for q in F[:i - 1])
-            if z.g == adj(f) and z.n != "p" and ((st == "a" and not v or st == "j" and not jarr_ok(F, i)) if sp == "r" else (st == "r" or st == "j" and not jarr_ok(F, i)) if sp == "a" else False if st == "r" and p.al and not v else st != "a"): return {"r": "raf", "a": "nasb", "j": "jarr"}[sp], "naat"
+            if z.g == adj(f) and z.n != "p" and ((st == "a" and not v or st == "j" and not jarr_ok(F, i)) if sp == "r" else (st == "r" and not own495(F, i) or st == "j" and not jarr_ok(F, i)) if sp == "a" else False if st == "r" and p.al and not v else st != "a"): return {"r": "raf", "a": "nasb", "j": "jarr"}[sp], "naat"
     return None
 
 
@@ -324,7 +335,7 @@ def defend(F, i):
         if tn and not v and not front and i and all(N(q) and S(q) or q.pk == "jarr" or q.jp for q in F[:i]) and any(q.pk == "jarr" for q in F[:i]) and not adj(f) and not any(k != i and N(q) and S(q) == "r" and not adj(q) for k, q in enumerate(F)): return False
         if p and p.e and adj(f) and f.al and not v and i == 1: return False
         if v and third and vi == i - 1 and not f.j and not f.bd:
-            rest = F[i + 1:]; z = sex(f); o = next((q for q in rest if N(q)), None); late = any(N(q) and S(q) == "r" and not q.j and not adj(q) for q in rest)
+            cut = next((k for k in range(i + 1, len(F)) if F[k].bd or F[k].k == "v"), len(F)); rest = F[i + 1:cut]; z = sex(f); o = next((q for q in rest if N(q)), None); late = any(N(q) and S(q) == "r" and not q.j and not adj(q) for q in rest)
             if has("ليس|كان", key(v.w)): return not (f.al and any(N(q) and S(q) == "a" and tn != tan(q) for q in rest))
             if late: return True
             if passive and not v.dt and (f.al or name(f)): return False
@@ -333,7 +344,7 @@ def defend(F, i):
             if z.h and z.n and o and not v.dt and not o.j and not adj(o) and o.c not in D.time and not o.jp and not (o.e and S(o) == "j") and (o.e or S(o) == "a" and (o.al or o.c in D.masc or sex(o).g)) and not has("^(?:نفس|كل|جميع)$", o.c): return False
         return True
     if st == "r":
-        if like and S(p) == "a": return False
+        if like and S(p) == "a" and not own495(F, i): return False
         if like and S(p) == "j" and v and not v.kn and not any(N(q) and (S(q) == "r" or not S(q)) and not q.jp and sex(q).g == adj(f) for q in F[vi + 1:max(i - 1, vi + 1)]): return False
         if v and v.tr and vi == i - 1 and not v.e and w == [0] and tn and not sex(f).h and (f.c in D.thingF or f.c in D.masc) and vi > 0 and N(F[vi - 1]) and sex(F[vi - 1]).h: return False
         if f.al == 0 and not tn and n and not n.bd and N(n) and n.al and S(n) == "j" and p and p.k == "p" and p.c == "يا": return False
