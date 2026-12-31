@@ -5,7 +5,8 @@
    row, letter for letter without vowels, in one sūra, or a text of two words that both stand so. Only fingerprints are kept, no text.
 
      . env; node tools/duvar495.js --quran quran_bare.jsonl     read every text again and write Duvar495.AY into prototype/reader.html
-   A new note or a new bank: run it again. tools/smoke_test.js («v495-OYN») compares with the verses the shelf itself holds. */
+   It writes Duvar495.SH too: the chapters that hold a conditional which one particle alone can fill (gShart), so that the tap need not read the shelf.
+   A new note, bank or story: run it again (after verse_sentences.py). tools/smoke_test.js («v495-OYN») compares with the verses the shelf itself holds. */
 const fs = require('fs'), path = require('path'); let pw; try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 const PAGE = path.resolve(__dirname, '..', 'prototype', 'reader.html'), q = process.argv[process.argv.indexOf('--quran') + 1];
 if (!process.argv.includes('--quran') || !q) { console.error('usage: duvar495.js --quran quran_bare.jsonl'); process.exit(2); }
@@ -17,8 +18,9 @@ const verse = t => { const w = words(t); for (let i = 0; i + 3 <= w.length; i++)
 (async () => {
   const b = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] }), p = await b.newPage();
   await p.goto('file://' + PAGE, { timeout: 300000 }); await p.waitForFunction(() => typeof Duvar495 !== 'undefined' && STORIES.length > 10 && (!window.BODY341 || BODY341.ready()), null, { timeout: 300000 });
-  const X = await p.evaluate(() => { const D = Duvar495, had = D.on; D.on = false; ADAB_CACHE = TARTIB_ITEMS = ILAL_ITEMS = KHILAF_ITEMS = null; const xs = D.quoted().map(x => ({ ...x, h: D.mark(x.key) })); D.on = had; return xs; }); await b.close();
-  const hit = X.map(x => ({ ...x, v: x.texts.map(verse).find(Boolean) })).filter(x => x.v), ay = [...new Set(hit.map(x => x.h))].sort().join(''), src = fs.readFileSync(PAGE, 'utf8'), out = src.replace(/AY: "[0-9a-f]*", AYN: \d+/, `AY: "${ay}", AYN: ${X.length}`);
+  const X = await p.evaluate(() => { const D = Duvar495, had = D.on; D.on = false; ADAB_CACHE = TARTIB_ITEMS = ILAL_ITEMS = KHILAF_ITEMS = null; const xs = D.quoted().map(x => ({ ...x, h: D.mark(x.key) })); D.on = had; return xs; });
+  const SH = await p.evaluate(() => Duvar495.shRead()); await b.close();
+  const hit = X.map(x => ({ ...x, v: x.texts.map(verse).find(Boolean) })).filter(x => x.v), ay = [...new Set(hit.map(x => x.h))].sort().join(''), src = fs.readFileSync(PAGE, 'utf8'), out = src.replace(/AY: "[0-9a-f]*", AYN: \d+/, `AY: "${ay}", AYN: ${X.length}`).replace(/SH: "[^"]*"/, `SH: "${SH}"`);
   const n = {}; for (const x of hit) (n[x.from] = n[x.from] || []).push(x); for (const k in n) { console.log(k, n[k].length, 'of', X.filter(x => x.from === k).length); if (process.argv.includes('--list')) n[k].forEach(x => console.log('   ', x.key.slice(0, 90), '|', x.v)); }
-  fs.writeFileSync(PAGE, out); console.log('AY', ay.length / 6, out === src ? '(unchanged)' : 'written');
+  fs.writeFileSync(PAGE, out); console.log('AY', ay.length / 6, out === src ? '(unchanged)' : 'written'); console.log('SH', SH.split(' ').length, 'chapters with a conditional that only one particle can fill');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -7277,7 +7277,7 @@ const Sual492 = {
   pairs(it){ const f = it.h.first, s = it.h.second, len = f.length, used = new Set([...f, ...s]), n = it.sen.tokens.length, runs = []; for (let i = this.from(it); i + len <= n; i++) { const r = Array.from({ length: len }, (_, k) => i + k); if (r.some(x => used.has(x))) continue; runs.push(r); i += len - 1; }
     const w = runs.length > 1 ? [[runs[0], runs[runs.length - 1]]] : []; if (runs.length) { w.push([f, runs[runs.length - 1]], [runs[0], s]); } return w; },
   // the endings a gap may offer: no stillness where the voice may stop (it would be right there), no tanwīn on a verb or after «ال»
-  ends(it){ const t = it.sen.tokens[it.ti], stop = !!t.punctAfter || it.ti === it.sen.tokens.length - 1, noTan = /^[وفبكل]?ال/.test(stripAr(it.base)) || /^لل/.test(stripAr(it.base)) || /فِعْل|مُضَارِع|مَاض|أَمْر|مَبْنِيّ|حَرْف|ظَرْف|مُضَافٌ(?! إِلَيْهِ)|ضَمِير/.test((it.irab && it.irab.ar) || "") && !/[\u064B-\u064D]/.test(it.last); return HARAKAT_SET.filter(x => x !== it.last && !(noTan && TANWIN_SET.includes(x)) && !(stop && x === "\u0652")); },
+  ends(it){ const t = it.sen.tokens[it.ti], stop = !!t.punctAfter || it.ti === it.sen.tokens.length - 1, noTan = /^[وفبكل]?ال/.test(stripAr(it.base)) || /^لل/.test(stripAr(it.base)) || /فِعْل|مُضَارِع|مَاض|أَمْر|مَبْنِيّ|حَرْف|ظَرْف|مُضَافٌ(?! إِلَيْهِ)|ضَمِير/.test((it.irab && it.irab.ar) || "") && !/[\u064B-\u064D]/.test(it.last); return HARAKAT_SET.filter(x => x !== it.last && !(noTan && TANWIN_SET.includes(x)) && !(stop && x === "\u0652") && (!Duvar495.on || Duvar495.can(it, x))); },
   // which form of the doubled verb is asked about: its tense and its person
   TENSE: { mazi: ["mâzî", "past"], mudari: ["muzâri", "present"], amr: ["emir", "command"], mansub: ["mansub muzâri", "present, manṣūb"], majzum: ["cezimli muzâri", "present, majzūm"], majzum2: ["cezimli muzâri", "present, majzūm"] },
   WHO: ["هُوَ", "هُمَا", "هُمْ", "هِيَ", "هُمَا", "هُنَّ", "أَنْتَ", "أَنْتُمَا", "أَنْتُمْ", "أَنْتِ", "أَنْتُمَا", "أَنْتُنَّ", "أَنَا", "نَحْنُ"],
@@ -8314,7 +8314,7 @@ function startCaseGame(){
       t => `<b class="target">${t.s.full}</b>`)}</div>`,
     // The four cases in a fixed order, never shuffled: the learner should find
     // marfu' in the same place every round, like the columns of the table.
-    options: it => ["marfu", "mansub", "majrur", "majzum"].map(k => ({
+    options: it => (Duvar495.on ? Duvar495.cases(it) : ["marfu", "mansub", "majrur", "majzum"]).map(k => ({   /* (v495-OYN) no jazm for a noun, no jarr for a verb */
       html: `<span lang="ar">${MAMUL_LABEL[k].ar}</span> · ${MAMUL_LABEL[k][state.uiLang === "tr" ? "tr" : "en"]}`,
       ok: k === it.key, k,
     })),
@@ -8520,6 +8520,7 @@ const CASE_POOL = new GamePool("case", { units: GamePool.chapters, scan: (u, out
       if (!t.irab || !t.irab.ar) return;
       const hits = CASE_KEYS.filter(c => c.re.test(t.irab.ar));
       if (hits.length !== 1) return;          // skip tokens naming two cases
+      if (Duvar495.on && Duvar495.other495(t, hits[0].k)) return;   /* (v495-OYN) the line names ANOTHER word's case: a past verb, a particle or a pronoun has none to ask */
       out.push({ sen, ti, tok: t, key: hits[0].k, story: u.st.id });
     })) });
 const ROLE_POOL = new GamePool("role", { units: GamePool.chapters, scan: (u, out) => u.ch.sentences.forEach(sen =>
@@ -8801,7 +8802,7 @@ function startHamza(){
 // (a doubled إِنَّ, the fuja'iyya idha whose next word is a noun), and every
 // wrong pick is refuted by the doctrine of the adat it claimed.
 const SHART_ADS144 = { "ان": "in", "إن": "in", "اذا": "idha", "إذا": "idha", "لو": "law", "كلما": "kullama" };
-const SHART_POOL = new GamePool("shart", { minSample: 8, units: GamePool.chapters, scan: (u, out) => shartScan144(u.st, u.ch, out) });   /* (wave 144) */
+const SHART_POOL = new GamePool("shart", { minSample: 8, units: () => GamePool.scope() === "__lib" && Duvar495.on ? GamePool.chapters().filter(u => Duvar495.sh(u)) : GamePool.chapters() /* (v495-OYN) the chapters that hold such a frame: the tap does not read the shelf for fifty sentences */, scan: (u, out) => shartScan144(u.st, u.ch, out) });   /* (wave 144) */
 function shartItems(need){ return SHART_POOL.items(need); }
 function shartScan144(st, ch, items){
   const ADS = SHART_ADS144;
@@ -8816,7 +8817,8 @@ function shartScan144(st, ch, items){
         const nx = sen.tokens[ti + 1];
         if (!nx || nx.pos !== "verb") return;                // the fuja'iyya conditions nothing
       }
-      items.push({ sen, ti, tok: t, k, st });
+      const frame = Duvar495.on ? Duvar495.frame(sen, ti, k) : "all"; if (!frame) return;   /* (v495-OYN) only where one particle can stand */
+      items.push({ sen, ti, tok: t, k, st, frame });
     })));
   return items;
 }
@@ -8834,7 +8836,7 @@ function startShart(){
     itemKey: it => "shart:" + it.sen.id + ":" + it.ti,
     question: it => `<div class="game-q" lang="ar">${senWithSlot(it.sen, it.ti, () => "«ـــــ»")}</div>
       <p class="ref-intro">${T(it.sen.translation)}</p>`,
-    options: it => shuffle(OPTS.map(o =>
+    options: it => shuffle(OPTS.filter(o => !(it.frame === "hatta" && o.k === "law")).map(o =>   /* (v495-OYN) «حَتَّى لَوْ» can be said */
       ({ html: o.ar, ok: o.k === it.k, ar: true, k: o.k }))),
     // the refutation is the DOCTRINE of the adat the learner claimed,
     // set against the doctrine of the one the text used — the engine's own
@@ -39862,11 +39864,11 @@ class TawkidNunEngine {
   }
   // wrong answers a learner actually writes — for the game and the drills; never equal to the right form
   static distractors(right, cls, kind, base){
-    const out = new Set(); const r = this.N(right); const add = x => { x = this.N(x); if (x && x !== r) out.add(x); };
-    if (cls === "sg") { add(r.replace(/َنَّ$/, "ُنَّ")); add(r.replace(/َنَّ$/, "ْنَّ")); add(r.replace(/َنَّ$/, "ِنَّ")); add(r.replace(/َنَّ$/, "َانِّ")); }
+    const out = new Set(); const r = this.N(right); const add = x => { x = this.N(x); if (x && x !== r && !/[\u064B-\u0650\u0652]\u0651?[\u064B-\u0650\u0652]/.test(x)) out.add(x); };   /* (v495-OYN) no form with two vowels on one letter */
+    if (cls === "sg") { add(r.replace(/َ(\u0651?)نَّ$/, "ُ$1نَّ")); if (!/َ\u0651نَّ$/.test(r)) add(r.replace(/َنَّ$/, "ْنَّ")); add(r.replace(/َ(\u0651?)نَّ$/, "ِ$1نَّ")); add(r.replace(/َ(\u0651?)نَّ$/, "َ$1انِّ")); }
     if (cls === "pl") { add(this.N(base).replace(/نَ$/, "") + "نَّ"); add(r.replace(/ُنَّ$/, "َنَّ")); add(r.replace(/ُنَّ$/, "ُونَّ")); add(r.replace(/وُنَّ$/, "وْنَّ")); }
     if (cls === "f2") { add(this.N(base).replace(/نَ$/, "") + "نَّ"); add(r.replace(/ِنَّ$/, "َنَّ")); add(r.replace(/ِنَّ$/, "ِينَّ")); add(r.replace(/يِنَّ$/, "يْنَّ")); }
-    if (cls === "du") { add(r.replace(/انِّ$/, "انْ")); add(r.replace(/انِّ$/, "انَّ")); add(r.replace(/انِّ$/, "َنَّ")); add(r.replace(/انِّ$/, "انِنَّ")); }
+    if (cls === "du") { add(r.replace(/انِّ$/, "انْ")); add(r.replace(/انِّ$/, "انَّ")); add(r.replace(/انِّ$/, "نَّ")); add(r.replace(/انِّ$/, "انِنَّ")); }
     if (cls === "fpl") { add(r.replace(/نَانِّ$/, "نَّ")); add(r.replace(/نَانِّ$/, "نَانَّ")); add(r.replace(/نَانِّ$/, "نَانْ")); add(r.replace(/نَانِّ$/, "نَنَّ")); }
     if (out.size < 3) { add(/نَّ$/.test(r) ? r.replace(/نَّ$/, "نْ") : r.replace(/نْ$/, "نَّ")); add(this.N(base) + (/نَّ$/.test(r) ? "نَّ" : "نْ")); add(r.replace(/ن([ً-ْ]+)$/, "نَّ$1").replace(/ّّ/, "ّ")); }
     return [...out].slice(0, 3);
@@ -54232,7 +54234,7 @@ function startInna(){
 let GHOST_CACHE = { scope: null, items: null };   // kept for the harness; the pool below is the memory (wave 140)
 const GHOST_POOL = new GamePool("ghost", { units: GamePool.chapters, scan: (u, out, c) => u.ch.sentences.forEach(sen => sen.tokens.forEach((t, i) => {
     const ex = TaqdirEngine.expected(t); if (!ex || !ex.text) return; if (!/verb/.test(t.pos || "")) return;
-    const k = u.st.id + ":" + sen.id + ":" + i; if (c.seen.has(k)) return; c.seen.add(k);
+    const k = u.st.id + ":" + sen.id + ":" + i; if (c.seen.has(k) || !Duvar495.ok({ sen, ti: i }, u.st, u.ch)) return; c.seen.add(k);   /* (v495-OYN) before it is counted as seen: two chapters may share a sentence id */
     out.push({ st: u.st, sen, ti: i, tok: t, want: ex.text, naib: !!ex.naib, wujub: /وُجُوبًا/.test(String((t.irab || {}).ar || "")) }); })) });
 function ghostItems(need){ return GHOST_POOL.items(need); }
 function startGhost(){
@@ -55981,8 +55983,8 @@ const HARAKAT_SET = ["\u064E", "\u064F", "\u0650", "\u0652", "\u064B", "\u064C",
 const TANWIN_SET = ["\u064B", "\u064C", "\u064D"].map(s => JSON.parse('"' + s + '"'));
 const HARAKAT_POOL = new GamePool("harakat", { units: GamePool.chapters, scan: (u, out) => Verse379.free(u).forEach(sen => sen.tokens.forEach((t, ti) => {   /* (v379-BEG) no verse gets another ending */
     const full = t.s.full;
-    if (HARAKAT_SET.includes(full.slice(-1)) && t.irab && full.length > 3) {
-      out.push({sen, ti, full, base: full.slice(0, -1), last: full.slice(-1), irab: t.irab});
+    if (HARAKAT_SET.includes(full.slice(-1)) && t.irab && full.length > 3 && Duvar495.ending(sen, ti, u.st)) {   /* (v495-OYN) the last letter carries the case, and three endings are possible */
+      const it = {sen, ti, full, base: full.slice(0, -1), last: full.slice(-1), irab: t.irab}; if (!Duvar495.on || Sual492.ends(it).length > 1) out.push(it);
     }
   })) });
 function harakatItems(need){ return HARAKAT_POOL.items(need); }
@@ -56000,7 +56002,7 @@ function startHarakat(){
       // is excluded from the pool, so a distractor can never equal the answer.
       const candidates = Sual492.ends(it);   /* (v492-DIZ) nor a stillness where the voice may stop, nor a tanwin on a verb */
       return shuffle([{ html: it.full, ok: true, ar: true },
-        ...shuffle(candidates).slice(0, 2).map(x => ({ html: it.base + x, ok: false, ar: true }))]);
+        ...shuffle(candidates).slice(0, 2).map(x => ({ html: it.base + Duvar495.seat(it.base, x), ok: false, ar: true }))]);
     },
     why: it => irabWhy(it.irab),
   });
@@ -56008,11 +56010,11 @@ function startHarakat(){
 
 // (v380-ID) the notes' classic mistakes, each with its note (`st`: Pick376 reads the level there) and the science of the note's group
 const Spot380 = {
-  items(){ const out = []; Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => out.push({ wrong: m.wrong, right: m.right, wrongEn: m.wrongEn, rightEn: m.rightEn, why: m.why, noteId: id, title: g.title, st: g }))); return Duvar495.sift(out); /* (v495-OYN) no blessed name in a sentence that is written wrong */ },
+  items(raw){ const out = []; Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => out.push({ wrong: m.wrong, right: m.right, wrongEn: m.wrongEn, rightEn: m.rightEn, why: m.why, noteId: id, title: g.title, st: g }))); return raw ? out : Duvar495.sift(out); /* (v495-OYN) no blessed name in a sentence that is written wrong; a round asks that itself, of what it draws */ },
   area(it){ const G = RuleDay344.AREA_GROUPS; return ["sarf", "nahw"].find(a => G[a].includes(it.st.group)) || "balagha"; },   // prosody's own games count there too
 };
 function startSpot(){
-  const items = Pick376.round(Spot380.items(), 8);   /* (v380-ID) near the learner's level: most of the notes stand above level 3 */
+  const items = Pick376.round(Spot380.items(true), 8);   /* (v380-ID) near the learner's level: most of the notes stand above level 3 */
   if (!items.length) { openGames(); return; }
   runQuiz({
     title: ui().spot, ask: ui().whichCorrect, items, restart: startSpot,
@@ -56032,7 +56034,7 @@ function startSpot(){
 function hizliItems(){
   const out = [];
   Pick376.round(harakatItems(14), 14).forEach(it => out.push({ k: "harakat", it }));   /* (v380-ID) both near the learner's level, as in their own games */
-  Pick376.round(Spot380.items(), 8).forEach(it => out.push({ k: "spot", it }));
+  Pick376.round(Spot380.items(true), 8).forEach(it => out.push({ k: "spot", it }));
   const pool = Oyun492.near(ibaraItems(24), 16);   /* (v492-DIZ) */
   if (pool.length >= 4) Pick376.round(pool, 8).forEach(it => out.push({ k: "ibara", it, pool }));
   return shuffle(out);
@@ -56050,7 +56052,7 @@ function startHizli(){
     options: x => {
       if (x.k === "harakat") {
         const it = x.it, candidates = Sual492.ends(it);
-        return shuffle([{ html: it.full, ok: true, ar: true }, ...shuffle(candidates).slice(0, 2).map(c => ({ html: it.base + c, ok: false, ar: true }))]);
+        return shuffle([{ html: it.full, ok: true, ar: true }, ...shuffle(candidates).slice(0, 2).map(c => ({ html: it.base + Duvar495.seat(it.base, c), ok: false, ar: true }))]);
       }
       if (x.k === "spot") return shuffle([NoteText379.opt(x.it, "right"), NoteText379.opt(x.it, "wrong")]);
       const others = DistractorEngine.near(x.pool, x.it, 3); const mk = y => ({ html: escapeAttr(y.tr), ok: y === x.it });
@@ -64326,16 +64328,16 @@ const Pick376 = {
   // a round: the pool shuffled and put in heaps by distance from the learner's level; the nearest heaps are joined until three rounds' worth of
   // sentences is there (or a small level would ask the same eight every time), then drawn in shuffled order. `hard` is asked only of what is drawn.
   // `sure` (v491-OYN): a question whose own line does not settle it is asked last of all
-  round(items, n, sure, quiet){ items = Lahn491.sift(items.slice()); if (!quiet) Duvar495.sift(items); /* (v495-OYN) */ const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
+  round(items, n, sure, quiet){ items = Lahn491.sift(items.slice()); const shut = it => !quiet && !Duvar495.pass(it); /* (v495-OYN) asked of what is drawn: the whole of a long list would cost a tap 0.2 s */ const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
     for (const it of shuffle(items.slice())) { const f = this.far(this.lvl(it)); if (!heaps.has(f)) heaps.set(f, []); heaps.get(f).push(it); }
-    const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen) || (sure && !sure(it))) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
+    const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (shut(it)) continue; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen) || (sure && !sure(it))) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
     if (my && my < 6 && n >= 4) take((heaps.get(1) || []).filter(it => this.lvl(it) === my + 1), Math.floor(n / 4));   // a quarter of the round reaches one level up: the way to the next level is counted there
     const had = new Set(out), fs = [...heaps.keys()].sort((x, y) => x - y); let near = [], sens = new Set();
     for (const f of fs) { const hs = heaps.get(f).filter(it => !had.has(it)); if (f >= 1 && near.length) { take(shuffle(near), n); near = []; if (out.length >= n) break; }
       near = near.concat(hs); for (const it of hs) if (it.sen) sens.add(it.sen); if (f >= 1 || sens.size >= n * 3 || !hs.some(it => it.sen)) { take(shuffle(near), n); near = []; if (out.length >= n) break; } }
     if (near.length) take(shuffle(near), n);
     for (const it of last) { if (out.length >= n) break; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); }
-    return Duvar495.keep(shuffle(out.concat(shuffle(rest).slice(0, Math.max(0, n - out.length)))), items); },
+    return Duvar495.keep(shuffle(out.concat(shuffle(rest).slice(0, Math.max(0, n - out.length)))), items, shut); },
 };
 // Where do I start? Six to ten questions from the shelf's own sentences: what a word means (the story's own glossary) and what it does (its authored
 // iʿrāb line, one office only). The next question's level is chosen by all the answers so far; it ends on a level and a first story. No score is kept,
@@ -64437,7 +64439,7 @@ const KUTSI495 = { RE: /quran|hadith|deeds-are|tafsir|sira-al-nabawiyya/i, is(st
    list here. What the table does not know is not asked. The questions after a chapter, the course's rounds and the lesson of the day are not games and do not
    pass here. The balāgha games that ask what a figure is keep their verses, with every word as it stands, and are answered quietly. */
 const Duvar495 = {
-  on: true, _k: new WeakMap(), _v: new WeakMap(), _w: new Map(), _sp: new WeakMap(), _g: null, _l: {},
+  on: true, _ok: new WeakSet(), _k: new WeakMap(), _v: new WeakMap(), _w: new Map(), _sp: new WeakMap(), _no: new WeakMap(), _g: null, _l: {},
   NINE: new Set(["gAdad", "gCloze", "gDamir", "gHizli", "gIsht", "gKhilaf", "gKursi", "gLimadha", "gMatch"]),   // what no pool and no Pick376.round gives them
   WORDS: ["lemma", "word", "w"], TEXTS: ["ar", "text", "wrong", "right", "kufa_ar", "basra_ar", "title_ar"],
   // why a sentence is not asked about: "v" a verse · "k" a story of received matter · "s" the marks of one · "?" not known; "" = it may be
@@ -64452,7 +64454,9 @@ const Duvar495 = {
     if (T) { if (this.kind(it.sen, st, ch || it.ch)) return false; const G = ((st && st.glossary) || (Pick376.story(it.sen) || {}).glossary) || {}; for (const i of [it.ti, it.mi]) if (T[i] && this.guard(T[i].s.full, G[T[i].lex])) return false; }
     if (this.WORDS.some(k => typeof it[k] === "string" && this.guard(it[k], it.right === "alam" ? { pos: "propn", lemma: it[k] } : it.entry || it))) return false;
     if (T) return true; const S = this.TEXTS.map(k => r[k]).filter(x => typeof x === "string"); return !S.some(x => Joy376.sacred(x) || this.ay(x)) && !(it.wrong && it.right && [it.wrong, it.right].some(x => typeof x === "string" && this.names(x))); },
-  sift(xs, n, st, ch){ if (this.on) for (let i = xs.length - 1; i >= (n || 0); i--) if (!this.ok(xs[i], st, ch)) xs.splice(i, 1); return xs; },
+  // an item that has passed once is not read again: a pool, a round and the quiz ask in turn
+  pass(x, st, ch){ if (!this.on || this._ok.has(x)) return true; const y = this.ok(x, st, ch); if (y && x && typeof x === "object") this._ok.add(x); return y; },
+  sift(xs, n, st, ch){ if (this.on) for (let i = xs.length - 1; i >= (n || 0); i--) if (!this.pass(xs[i], st, ch)) xs.splice(i, 1); return xs; },
   only(xs){ return this.sift(xs.slice()); },
   /* What the notes and the banks quote of the Qurʾān: fingerprints, written by tools/duvar495.js. Of the texts: a mistake's right side, a question of the catechism
      with its answer, an example of a book. AYN: how many texts it read; another number means the tool must run again */
@@ -64463,18 +64467,38 @@ const Duvar495 = {
   latin(l){ if (this._l[l]) return this._l[l]; const xs = new Set(["Rabb"]); if (l === "en") xs.add("God"); for (const r of Object.values(Ad495.N)) for (const p of this.flat(r[l]).split(/[,;:()\uFDFA]|\bin his\b/)) { const w = p.trim().replace(/^(?:Hz\.|the|O|an?) /, ""); if (/^(?:al-|Abu |Ebu )?\p{Lu}[\p{L}']+$/u.test(w)) xs.add(w); }
     return this._l[l] = new RegExp("allah|resul|peygamber|prophet|(?:^|[^\\p{L}])(?:" + [...xs].sort((a, b) => b.length - a.length).join("|") + ")(?!\\p{L})", "u"); },
   flat(t){ return String(t || "").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g, "").replace(/[\u2018\u2019]/g, "'"); },
-  names(t, l){ const f = this.flat(t); return this.latin(l || (state.uiLang === "tr" ? "tr" : "en")).test(f) || /allah|peygamber|resul|prophet/i.test(f) || Ad495.words(String(t || "").replace(/[^\u0621-\u0652\u0670\u0671\s]/g, " ")).some((w, i, W) => this.guard(w) || /^[وفبلك]?[اأ]ب[ويا]$/.test(Joy376.bare(W[i - 1] || "")) && Joy376.bare(w) === "بكر"); },
+  names(t, l){ const f = /[A-Za-z]/.test(t || "") ? this.flat(t) : ""; return !!f && (this.latin(l || (state.uiLang === "tr" ? "tr" : "en")).test(f) || /allah|peygamber|resul|prophet/i.test(f)) || Ad495.words(String(t || "").replace(/[^\u0621-\u0652\u0670\u0671\s]/g, " ")).some((w, i, W) => this.guard(w) || /ب[^\u0621-\u064A]*ك[^\u0621-\u064A]*ر/.test(w) && /^[وفبلك]?[اأ]ب[ويا]$/.test(Joy376.bare(W[i - 1] || "")) && Joy376.bare(w) === "بكر"); },
   /* THE CHOICES. A wrong one goes when it holds a blessed name, says the same as another, or is written as no word can be: two vowels on one letter, or a
      tanwīn under «ال» where the word itself has none. */
   TWO: /[\u064B-\u0650\u0652][\u0651\u0653-\u0655\u0670]*[\u064B-\u0650\u0652]/, FREE: new Set(["gAdab"]),   // the rules of iʿrāb's own adab speak of «the book of Allah»
   tx(h){ return Joy376.text(String(h || "")).normalize("NFC"); },
   opts(xs, it){ if (!this.on) return xs; const R = xs.find(o => o.ok), r = R ? this.tx(R.html) : "", seen = new Set([r]), tan = /[\u064B-\u064D]/;
-    return xs.filter(o => { if (o.ok) return true; const t = this.tx(o.html), bad = seen.has(t) || this.TWO.test(t) || this.names(t) || (!/\s/.test(t) && /^[وف]?[بك]?ال/.test(Joy376.bare(t)) && tan.test(t) && !tan.test(r) && Joy376.bare(t) === Joy376.bare(r)); seen.add(t); return !bad; }); },
+    return xs.filter(o => { if (o.ok) return true; const t = this.tx(o.html), bad = seen.has(t) || this.TWO.test(t) || this.names(t) || !/\s/.test(t) && this.guard(Joy376.bare(t)) /* «مُرِيم»: a name's letters under other vowels */ || (!/\s/.test(t) && /^[وف]?[بك]?ال/.test(Joy376.bare(t)) && tan.test(t) && !tan.test(r) && Joy376.bare(t) === Joy376.bare(r)); seen.add(t); return !bad; }); },
+  /* THE ENDINGS. A noun has no jazm and a verb no jarr; a word that always ends alike is not asked; a tanwīn stands against a tanwīn, a vowel against a vowel. */
+  verb(t){ return t.pos === "verb" || /فعل مضارع/.test(Joy376.bare((t.irab || {}).ar)); },
+  other495(t, k){ const I = Joy376.bare(t.irab.ar), v = this.verb(t); return v ? k === "majrur" || /ماض|فعل امر|فعل أمر/.test(I) && !/مضارع/.test(I) : k === "majzum"; },
+  cases(it){ return ["marfu", "mansub", this.verb(it.tok) ? "majzum" : "majrur"]; },
+  can(it, x){ const v = this.verb(it.sen.tokens[it.ti]), tan = /[\u064B-\u064D]/; return v ? !tan.test(x) && x !== "\u0650" : x !== "\u0652" && tan.test(x) === tan.test(it.last); },
+  seat(b, x){ return x === "\u064B" && !/(?:[ةىأ]|اء)[\u0651]?$/.test(b) ? x + "ا" : x; },   // «كِتَابًا», «رَحْمَةً», «سَمَاءً»
+  ending(sen, ti, st){ if (!this.on) return true; const t = sen.tokens[ti], w = t.s.full.normalize("NFC"), ir = String(t.irab.ar || "").normalize("NFC"), I = Joy376.bare(ir), last = t.s.full.slice(-1), raw = Joy376.bare(w), b = Ad495.fold(w), e = st && st.glossary ? st.glossary[t.lex] : null, L = Ad495.fold(e && e.lemma || ""), v = this.verb(t), hit = CASE_KEYS.filter(c => c.re.test(ir));
+    if (hit.length !== 1 || /مبني|ضمير|حرف|موصول|اشار|ماض|مستعار|محكي|مقدر/.test(I.split(/[،.]/)[0]) || /مبني|مقدر|ثبوت النون|حذف النون|الافعال الخمسه|الأفعال الخمسة/.test(I)) return false;
+    if (!{ marfu: "\u064F\u064C", mansub: "\u064E\u064B", majrur: "\u0650\u064D", majzum: "\u0652" }[hit[0].k].includes(last) && !(hit[0].k === "majrur" && last === "\u064E" && !v) || (v ? hit[0].k === "majrur" : hit[0].k === "majzum")) return false;
+    if (/[ؤئ]$|[^ا]ء$/.test(raw)) return false;   // «شَيْءٌ»: its naṣb is written on another seat
+    if (!L || /[هكني]$/.test(b) && b.slice(-1) !== L.slice(-1) || /[ويا]$/.test(b) || (v ? /[\u0651]/.test(w.slice(-3)) || last !== "\u0652" && (!!t.punctAfter || ti === sen.tokens.length - 1) : false)) return false; return true; },
+  /* ONE PARTICLE. إِنْ where the verb stands in jazm; إِذَا after «حَتَّى» and of an hour that comes; لَوْ before «أَنَّ» and where the answer wears its lām; none
+     after a wish (that لَوْ makes a maṣdar), none of a word only named. SH: the chapters that hold one, written by tools/duvar495.js */
+  SH: "al-kafiya:18 al-kafiya:25 al-kafiya:34 al-kafiya:35 al-usul-al-munifa:23 fiqh-hidaya-waqt-al-zuhr:0 ilm-al-qubbara-wa-al-khisal:0 izhar-al-asrar:4 izhar-al-asrar:19 izhar-al-asrar:43 khasais-al-irab:0 kitab-al-salat-al-mawaqit:0 kitab-al-salat-al-mawaqit:1 mathal-ati-al-qaws-bariha:0 mathal-inda-al-sabah:0 mathal-yadaka-awkata:0 muallaqat-antara:6 muallaqat-antara:11 muallaqat-imri-al-qays:4 muallaqat-labid:4 muallaqat-labid:7 muallaqat-labid:8 muallaqat-labid:10 muallaqat-tarafa:7 muallaqat-tarafa:11 muallaqat-tarafa:12 muallaqat-zuhayr:3 muallaqat-zuhayr:6 qisas-al-nabiyyin-2:0 qisas-al-nabiyyin-2:1 qisas-al-nabiyyin-2:37 salah-al-din-wa-al-quds:2 sibawayh-fi-al-basra:4 siyar-ya-abid-al-haramayn:0 tabaqat-said-wa-al-sakran:0 talkhis-al-miftah:16 talkhis-al-miftah:63 talkhis-al-miftah:64 talkhis-al-miftah:65 talkhis-al-miftah:66 talkhis-al-miftah:73 talkhis-al-miftah:75 umar-ibn-abd-al-aziz-wa-al-siraj:0", _sh: null, shRead(){ const out = []; for (const st of STORIES) st.chapters.forEach((ch, i) => { if (Duvar495.sift(shartScan144(st, ch, []), 0, st, ch).length) out.push(st.id + ":" + i); }); return out.join(" "); }, sh(u){ if (!this._sh) this._sh = new Set(this.SH.split(" ")); return this._sh.has(u.st.id + ":" + u.i); },
+  frame(sen, ti, k){ const T = sen.tokens, B = i => T[i] ? Ad495.fold(T[i].s.full) : "", I = i => T[i] && T[i].irab ? Joy376.bare(T[i].irab.ar) : "", ir = I(ti), nx = I(ti + 1); if (/محكي|لفظ|وصلي|مصدري|زائد|نافي|مخفف/.test(ir)) return "";
+    if (k === "in") return /شرط/.test(ir) && /مضارع/.test(nx) && /مجزوم/.test(nx) ? "jazm" : "";
+    if (k === "idha") { if (!/ماض/.test(nx) || /^(?:كان|قيل)/.test(B(ti + 1))) return ""; return B(ti - 1) === "حتي" ? (/ْتَ$|ْتُمْ$/.test(T[ti + 1].s.full.normalize("NFC")) ? "" /* «when you go out» may be an «if» */ : "hatta") : /^(?:ال)?(?:شمس|فجر|وقت)$/.test(B(ti + 2)) && B(ti - 2) === "وقت" ? "waqt" : ""; }
+    if (k !== "law" || [1, 2, 3].some(d => /^[وف]?(?:[اينت]?ود(?:ت|وا|ون|نا)?$|[اينت]?ريد|اراد|[اينت]?تمن|[اينت]?حب)/.test(B(ti - d))) || this.god(T[ti - 1] ? T[ti - 1].s.full : "")) return "";
+    if (/^ان/.test(B(ti + 1)) && /\u0651/.test(T[ti + 1].s.full.normalize("NFC"))) return "anna";
+    for (let j = ti + 2; j < T.length; j++) { if (/^[وف]?(?:ان|اذا|لو|لولا|كلما|من|مهما)$/.test(B(j))) return ""; if (/جواب/.test(I(j)) && /اللام/.test(I(j)) && /^[وف]?ل/.test(B(j))) return "lam"; } return ""; },
   // which game a round is; "" for a chapter's questions, the course and the lesson of the day
   gid(cfg){ if (cfg.gid) return cfg.gid; if (cfg.chq || typeof cfg.restart !== "function") return ""; this._g = this._g || new Map(Object.entries(Oyun492.GO()).map(x => [x[1], x[0]])); return this._g.get(cfg.restart) || ""; },
-  keep(round, items){ this._sp.set(round, items); return round; },
+  keep(round, items, shut){ this._sp.set(round, items); if (shut) this._no.set(round, shut); return round; },
   // another question of the same pool: a sentence this round does not hold, as near the learner's level as there is
-  other(X){ const P = this._sp.get(X) || [], had = new Set(X.map(x => x.sen || x)); let best = null, f = 99; for (const it of P) if (!had.has(it.sen || it)) { const d = Pick376.far(Pick376.lvl(it)) + Math.random() * .5; if (d < f) { f = d; best = it; } } if (best) this._sp.set(X, P.filter(x => x !== best)); return best; },
+  other(X){ const P = this._sp.get(X) || [], had = new Set(X.map(x => x.sen || x)); let best = null, f = 99; const shut = this._no.get(X); for (const it of P) if (!had.has(it.sen || it)) { const d = Pick376.far(Pick376.lvl(it)) + Math.random() * .5; if (d < f && !(shut && shut(it))) { f = d; best = it; } } if (best) this._sp.set(X, P.filter(x => x !== best)); return best; },
   // the choices of the question that stands next. One that keeps too few gives its place to another
   next(cfg, G){ const X = cfg.items, id = this.gid(cfg); if (!this.on || !id || this.FREE.has(id)) return cfg.options(X[G.i]); let last = null;
     for (let t = 0; t < 30; t++) { const it = X[G.i]; last = null; for (let k = 0; k < 5; k++) { const raw = cfg.options(it), x = this.opts(raw, it); if (!last || x.length > last.length) last = x; if (x.length >= Math.min(3, raw.length)) return x; }
