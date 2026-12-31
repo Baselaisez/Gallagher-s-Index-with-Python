@@ -8116,7 +8116,7 @@ function scopeFallback(fn){
     return r;
   };
 }
-function gameScopeName(){ return CUR ? (T(CUR.title) || CUR.title.ar) : null; }
+function gameScopeName(){ return CUR && !KUTSI495.still(CUR) /* (v495-NDW) */ ? (T(CUR.title) || CUR.title.ar) : null; }
 // The banner the hub wears, so the learner is never guessing what a round
 // will ask about.
 function gameScopeBanner(){
@@ -8484,7 +8484,7 @@ class GamePool {
   _state(){ const sc = GamePool.scope(), lv = state.myLevel; if (this._c.scope !== sc) this._c = { scope: sc, lv, at: 0, full: null, items: [], done: 0, order: Pick376.order(this.units()) /* (v376-GAM) the learner's level first */, seen: new Set() };
     else if (this._c.lv !== lv) { const c = this._c; c.lv = lv; c.at = c.items.length; if (!c.full) c.order = c.order.slice(0, c.done).concat(Pick376.order(c.order.slice(c.done))); }   /* (v492-DIZ) he changed his level: what is still unread is ordered for the new one, and a round reads as many again */
     return this._c; }
-  _step(c){ if (c.done >= c.order.length) return false; const u = c.order[c.done++]; try { this.scan(u, c.items, c); } catch (e) {} return true; }
+  _step(c){ if (c.done >= c.order.length) return false; const u = c.order[c.done++]; if (u.st && KUTSI495.still(u.st)) return true; /* (v495-NDW) */ try { this.scan(u, c.items, c); } catch (e) {} return true; }
   complete(c){ return c.done >= c.order.length; }
   full(){ const c = this._state(); if (c.full) return c.full; while (this._step(c)) {} c.full = c.items; return c.full; }
   sample(n){ const c = this._state(); if (c.full) return c.full; const t0 = performance.now(), want = Math.max(n, this.minSample);
@@ -55936,7 +55936,7 @@ function clozePool(it){
 // those, in the sentences the learner already read them in.
 function clozeRound(n){
   const fade = new Set(fadingWords(n).map(f => f.lex));
-  const all = shuffle(clozeItems());
+  const all = shuffle(KUTSI495.sift(kutsiLib495(clozeItems)()));   /* (v495-NDW) */
   // fading words keep their reserved seats; everyone else queues by closeness
   // to the learner's desirable-difficulty band (the Elo model's ~75% line).
   const rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab",
@@ -56270,6 +56270,11 @@ function syncTabbar(){
 ["sarfItems", "caseItems", "roleItems", "hamzaItems", "shartItems", "nidaItems",
  "harakatItems", "clozeItems", "tahlilSentences", "ibaraItems"].forEach(fn => {
   if (typeof window[fn] === "function") window[fn] = scopeFallback(window[fn]);
+});
+/* (v495-NDW) the Sīra is open: a game that asks SENTENCES plays from the whole shelf, as if no story were open (its words may still feed the word games) */
+["caseItems", "roleItems", "duelItems", "wajhItems", "hamzaItems", "shartItems", "tahlilSentences", "shopCandidates", "shopItems", "hadhfItems", "wujuhItems", "innaItems", "ghostItems", "badiItems", "jinasItems",
+ "taqsimItems", "tafriqItems", "mubalaghaItems", "sajItems", "raddItems", "talilItems", "takidItems", "tajahulItems", "kinayaItems", "ibaraItems", "nidaItems", "waqfItems", "harakatItems"].forEach(fn => {
+  if (typeof window[fn] === "function") window[fn] = kutsiLib495(window[fn]);
 });
 document.querySelectorAll("#tabbar [data-nav]").forEach(b =>
   b.addEventListener("click", () => { const f = TAB_NAV[b.dataset.nav]; if (f) f(); syncTabbar(); }));
@@ -56811,6 +56816,7 @@ const AlfToday358 = {
 // the answer; (3) the role game's item on a token of the chapter whose role has a grammar note — a token TAGGED with
 // that note first. A chapter that cannot feed one of them asks fewer; nothing is composed, every answer is a stored line.
 function chapterCheckItems(st, ch){
+  ch = KUTSI495.sound(ch);   /* (v495-NDW) */
   const inCh = new Set(ch.sentences), out = [];
   const savedCur = CUR, savedFb = GAME_SCOPE_FALLBACK;
   let cl = [];
@@ -64131,7 +64137,7 @@ const Pick376 = {
   // a round: the pool shuffled and put in heaps by distance from the learner's level; the nearest heaps are joined until three rounds' worth of
   // sentences is there (or a small level would ask the same eight every time), then drawn in shuffled order. `hard` is asked only of what is drawn.
   // `sure` (v491-OYN): a question whose own line does not settle it is asked last of all
-  round(items, n, sure){ items = Lahn491.sift(items.slice()); const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
+  round(items, n, sure){ items = KUTSI495.sift(Lahn491.sift(items.slice())); /* (v495-NDW) */ const my = state.myLevel || 0, heaps = new Map(), seen = new Set(), out = [], last = [], rest = [];
     for (const it of shuffle(items.slice())) { const f = this.far(this.lvl(it)); if (!heaps.has(f)) heaps.set(f, []); heaps.get(f).push(it); }
     const take = (xs, max) => { for (const it of xs) { if (out.length >= max) return; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (this.hard(it.sen) || (sure && !sure(it))) { last.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); } };
     if (my && my < 6 && n >= 4) take((heaps.get(1) || []).filter(it => this.lvl(it) === my + 1), Math.floor(n / 4));   // a quarter of the round reaches one level up: the way to the next level is counted there
@@ -64233,8 +64239,20 @@ function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x 
   const h = sheetInner.querySelector(".rh-st.here"), f = sheetInner.querySelector(".rh-foot"); if (h) sheet.scrollTop = Math.max(0, h.offsetTop + h.offsetHeight / 2 - (sheet.clientHeight - (f ? f.offsetHeight : 0)) / 2); try { document.getElementById("rh378T").focus({ preventScroll: true }); } catch (e) {} }
 /* ==== v495-NDW BEGIN · sacred ground: is this story the Qurʾan, a ḥadīth, a tafsīr or the life of the Prophet ﷺ? THE one answer for whoever would take a sentence
    apart, move or sound over it. al-Nadwī's Sīra has no «hadith» in its id, so 20 of its 230 sentences stood in the word-order game. A new package of that kind needs one of
-   these words in its id. It does not silence the Ustadh (Office491, Olgu491, Verse379 ask in their own way): that is the hoca's to say. Late code. */
-const KUTSI495 = { RE: /quran|hadith|deeds-are|tafsir|sira-al-nabawiyya/i, is(st){ return this.RE.test(typeof st === "string" ? st : st && st.id || ""); } };
+   these words in its id. It does not silence the Ustadh (Office491, Olgu491, Verse379 ask in their own way): that is the hoca's to say. Late code.
+   AND NO GAME ASKS THE LIFE OF THE PROPHET ﷺ: gHarakat put wrong endings on God's name inside the weak report of ch. 149, seventeen games drew from the Sīra. The pools
+   step over its chapters (GamePool._step), a round drops what still comes from it (Pick376.round), and a game opened from it plays from the whole shelf (kutsiLib495). The
+   chapter's own three questions stay, but never on a sentence that says «Zayıf hadis» beside it (sound). */
+const KUTSI495 = {
+  RE: /quran|hadith|deeds-are|tafsir|sira-al-nabawiyya/i, is(st){ return this.RE.test(typeof st === "string" ? st : st && st.id || ""); },
+  GAME: /(^|-)sira-/i, still(st){ return !!st && this.GAME.test(typeof st === "string" ? st : st.id || ""); },
+  _l: null, _k: "", _s: new WeakSet(),
+  sens(){ if (!this._l || this._l.of !== STORIES.length) { this._l = STORIES.filter(st => this.still(st)); this._l.of = STORIES.length; } const on = this._l.filter(st => storyParsed148(st, "chapters")), k = this._l.of + "|" + on.length;
+    if (k !== this._k) { this._k = k; for (const st of on) for (const ch of st.chapters) for (const s of ch.sentences) this._s.add(s); } return this._s; },
+  sift(xs){ const S = this.sens(); return xs.filter(it => !(it && (S.has(it.sen) || (it.sen && this.still(it.st))))); },
+  sound(ch){ const weak = s => s.yan495 && s.yan495.k === "zayif"; return ch.sentences.some(weak) ? { ...ch, sentences: ch.sentences.filter(s => !weak(s)) } : ch; },
+};
+function kutsiLib495(fn){ return function(...a){ const c = CUR; if (!KUTSI495.still(c)) return fn.apply(this, a); CUR = null; try { return fn.apply(this, a); } finally { CUR = c; } }; }   // hoisted: the wrappers are put on long before this line
 /* ==== v495-NDW END ==== */
 // A slip comes back: the office missed in a game becomes ONE card in the learner's own deck (never more than the eight offices), due the next day, and is
 // asked in another form: a sentence not seen in that round, «which word here is the fāʿil?». The answer is the authored iʿrāb: only a sentence every word of
@@ -64962,11 +64980,11 @@ const Easy379 = {
   why(it){ return `<span lang="ar" dir="rtl" style="font-family:var(--ar-font);font-size:1.3em">${Mana492.headOf(it)}</span> — ${Mana492.why(it, escapeAttr(this.gl(it.entry)))}${this.tr(it.sen)}`; },
   whyNot(it, k){ const o = k && it.easy && it.easy.find(x => x.w === k.html); return o ? Ilk379.mix(ui().il379Is.replace("{w}", o.w).replace("{g}", this.gl(o.e))) : ""; },
   // the gap game's round: the same sentences the game would ask, the words about to be forgotten first
-  round(n){ const fade = new Set(fadingWords(n).map(f => f.lex)), all = shuffle(clozeItems()), out = [], seen = new Set(), rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab", it => it.entry && it.entry.level);
+  round(n){ const fade = new Set(fadingWords(n).map(f => f.lex)), all = shuffle(KUTSI495.sift(kutsiLib495(clozeItems)())), out = [], seen = new Set(), rest = EloModel.rank(all.filter(it => !fade.has(it.tok.lex)), "vocab", it => it.entry && it.entry.level);
     for (const it of [...all.filter(it => fade.has(it.tok.lex)), ...rest]) { if (out.length >= n) break; if (seen.has(it.sen)) continue; const st = STORIES.find(s => s.id === it.storyId), ch = st && st.chapters.find(c => c.sentences.includes(it.sen)), easy = ch && this.gap(st, ch, it.sen, it.ti);
       if (easy) { seen.add(it.sen); out.push({ ...it, easy, fading: fade.has(it.tok.lex) }); } } return out; },
   // the three questions after a chapter: a gap, a meaning, and the word's office — at level 1 only among offices whose names the steps have shown, else one more meaning
-  check(st, ch){ const out = [], used = new Set(), V = Verse379.ids(st, ch), cand = shuffle(ch.sentences.flatMap(sen => sen.tokens.map((tok, ti) => ({ sen, tok, ti, entry: st.glossary[tok.lex] }))).filter(x => !Lahn491.tok(x.tok) && x.entry && x.entry.level && x.entry.lemma && x.entry.gloss));
+  check(st, ch){ ch = KUTSI495.sound(ch); /* (v495-NDW) */ const out = [], used = new Set(), V = Verse379.ids(st, ch), cand = shuffle(ch.sentences.flatMap(sen => sen.tokens.map((tok, ti) => ({ sen, tok, ti, entry: st.glossary[tok.lex] }))).filter(x => !Lahn491.tok(x.tok) && x.entry && x.entry.level && x.entry.lemma && x.entry.gloss));
     for (const x of cand) { const easy = this.gap(st, ch, x.sen, x.ti); if (easy) { out.push({ kind: "cloze", ...x, easy }); used.add(x.tok.lex); break; } }
     const mean = () => { for (const x of cand) { if (used.has(x.tok.lex) || !/^(noun|verb)$/.test(x.entry.pos) || phraseAt(x.sen, x.ti) || !this.gl(x.entry) || !V || V.has(x.sen.id) || Joy376.sacred(this.text(x.sen)) || !this.shape(x.tok, x.entry)) continue; const pool = [], g0 = this.gl(x.entry), here = new Set(x.sen.tokens.map(t => t.lex));
         for (const [lex, e] of shuffle(Object.entries(st.glossary))) { const g = e.lemma && e.level && e.pos === x.entry.pos && e.gloss ? this.gl(e) : ""; if (!g || g === g0 || here.has(lex) || this.FUNC.has(this.bare(e.lemma)) || this.near(e, x.entry) || pool.some(p => this.gl(p) === g || this.near(p, e))) continue; pool.push({ lex, ...e }); if (pool.length === 3) break; }

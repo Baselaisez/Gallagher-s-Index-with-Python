@@ -22547,7 +22547,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // Quraysh and Abū Ṭālib (147–149). They stand on the shelf before the four easy retellings that send the reader to them.
       [141, 'إسلام أبي بكر بن أبي قحافة وفضله في الدعوة إلى الإسلام', 'واسلمابوبكر'], [142, 'إسلام أشراف من قريش', 'واسلمبدعوتهاشر'], [143, 'الدعوة جهارا على جبل «الصفا»', 'وكانرسولالله'], [144, 'الدعوة جهارا على جبل «الصفا»', 'فخرجرسولالله'],
       [145, 'الدعوة جهارا على جبل «الصفا»', 'كانالعربواقعيي'], [146, 'الحكمة البليغة في الدعوة والتعليم', 'وكانذلكتعريفا'], [147, 'إظهار قومه العداوة وحدب أبي طالب عليه', 'ولمااظهررسول'],
-      [148, 'بين رسول الله صلى الله عليه وسلم وأبي طالب', 'واكثرتقريشذكر'], [149, 'لو وضعوا الشمس في يميني والقمر في يساري', 'وظنرسولالله']];
+      [148, 'بين رسول الله صلى الله عليه وسلم وأبي طالب', 'واكثرتقريشذكر'], [149, 'بين رسول الله صلى الله عليه وسلم وأبي طالب', 'وظنرسولالله']];
     // (v373-SRC, round 7) [33, 194, 3025] → [35, 206, 3174]: WITHOUT chapters 134–135 the package is the round-6 one (33 chapters, 194 / 3025);
     // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed;
     // then [35, 206, 3174] → [36, 211, 3233]: chapter 136 (+5 sentences, +59 tokens), the same proof;
@@ -29676,6 +29676,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.build.length || r.loud.length || r.slip.length) throw new Error(`taken apart ${r.build.length} (${r.build.slice(0, 3)}) · loud ${r.loud.length} (${r.loud.slice(0, 4)}) · asked ${r.slip.length} (${r.slip.slice(0, 3)})`);
     if (r.sira < 40 || r.ids < 12 || r.asked < 4000 || r.free < 100 || r.plain !== 'false,false,false,false') throw new Error(JSON.stringify(r).slice(0, 300));
     console.log(`      ${r.ids} stories, ${r.sira} chapters of the Sīra; the slip card looked at ${r.asked} other sentences; ${r.free} sentences of the Sīra stay open to the Ustadh`);
+  });
+  await check('v495-NDW games — no game asks a sentence of al-Nadwī\'s Sīra or of its easy retellings: none in the whole pools, none in any round (the Sīra open, a retelling open, nothing open), and no game opened there is empty; the chapter\'s own questions stay, but none on the weak report of ch. 149', async () => {
+    const r = await page.evaluate(() => { const o = { ours: 0, pool: {}, n: {}, held: [], dead: [], weak: [], asked: {}, hub: [] }, own = new Map(), cur0 = CUR, lv0 = state.myLevel, pr0 = state.progress;
+      for (const st of STORIES) if (/sira-al-nabawiyya|hadith-sira-/.test(st.id)) for (const ch of st.chapters) for (const s of ch.sentences) { own.set(s, st.id + ' ' + ch.n + ':' + s.id); o.ours++; }
+      const G = { DUEL: DUEL_POOL, CASE: CASE_POOL, ROLE: ROLE_POOL, NIDA: NIDA_POOL, WAQF: WAQF_POOL, SHOPC: SHOPC_POOL, SHART: SHART_POOL, GHOST: GHOST_POOL, IBARA: IBARA_POOL, HARAKAT: HARAKAT_POOL }, of = it => own.get(it && (it.sen || (it.it && it.it.sen) || (Array.isArray(it) && it[0] && it[0].sen)));
+      const rq = runQuiz, og = openGames; let cap = null; runQuiz = c => { cap = c; }; openGames = () => {}; state.myLevel = 5;
+      const S0 = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), T = [startCaseGame, startRoleGame, startDuel, startHamza, startShart, startTahlil, startShop, startHadhf, startWujuh, startInna, startGhost, startIbara, startNida, startWaqf, startHarakat, startWajh, startTartib, startHizli];
+      try { CUR = null; for (const k in G) { const f = G[k].full(), h = f.filter(of); o.n[k] = f.length; if (h.length) o.pool[k] = h.length; }
+        for (const id of [S0.id, 'hadith-sira-sahl-al-safa', '']) for (const go of T) for (let i = 0; i < 3; i++) { CUR = STORIES.find(s => s.id === id) || null; GAME_SCOPE_FALLBACK = false; cap = null; go(); if (!cap || !cap.items || cap.items.length < 3) o.dead.push(go.name + ' ' + (id || 'nothing')); else for (const it of cap.items) if (of(it)) o.held.push(go.name + ' ' + of(it)); }
+        // the gap game, all of the Sīra and one tale read
+        state.progress = {}; for (const st of [STORIES.find(s => s.id === 'juha-wa-al-himar'), S0]) { CUR = st; for (const c of st.chapters) for (const s of c.sentences) markRead(s, c); } const cz = clozeRound(60); o.cloze = cz.length; for (const it of cz) if (of(it)) o.held.push('cloze ' + of(it));
+        o.hub = [gameScopeName(), (CUR = STORIES.find(s => s.id === 'juha-wa-al-himar'), !!gameScopeName())]; CUR = S0;
+        for (const n of [120, 144, 149]) { const ch = S0.chapters.find(c => c.n === n); let k = 0; for (let i = 0; i < 12; i++) for (const q of chapterCheckItems(S0, ch).concat(Easy379.check(S0, ch))) { k++; if (n === 149 && /^s[23]$/.test(q.sen.id)) o.weak.push(q.kind + ' ' + q.sen.id); } o.asked[n] = k; }
+      } finally { runQuiz = rq; openGames = og; CUR = cur0; state.myLevel = lv0; state.progress = pr0; GAME_SCOPE_FALLBACK = false; } return o; });
+    if (Object.keys(r.pool).length || r.held.length || r.dead.length || r.weak.length) throw new Error(`in the pools ${JSON.stringify(r.pool)} · in the rounds ${r.held.length} (${r.held.slice(0, 3)}) · empty ${r.dead.length} (${r.dead.slice(0, 3)}) · the weak report asked ${r.weak.length} (${r.weak.slice(0, 2)})`);
+    if (r.ours < 300 || r.n.CASE < 50000 || r.n.NIDA < 300 || r.cloze < 5 || [120, 144, 149].some(n => r.asked[n] < 24) || r.hub[0] !== null || r.hub[1] !== true) throw new Error(JSON.stringify(r).slice(0, 400));
+    console.log(`      ${r.ours} sentences kept out of ${Object.values(r.n).reduce((a, b) => a + b, 0)} items; the gap game after the whole Sīra and one tale: ${r.cloze} gaps, all from the tale; the chapters still ask ${Object.values(r.asked).join('/')} times in 24 rounds`);
   });
   await check('v495-NDW — four easy retellings after al-Nadwī\'s Sīra: they say so, no sentence of ours is longer than twelve words, every word of the Prophet ﷺ is the received one, vowel for vowel (a planted vowel is seen); beside the Sīra on the shelf; at 390 px «Şimdi aslını oku» opens the Sīra at ITS chapter, and nothing plays there', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), bad = [], P = 'hadith-sira-sahl-', B = 'al-sira-al-nabawiyya-nadwi';
