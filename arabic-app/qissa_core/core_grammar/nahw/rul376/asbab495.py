@@ -112,7 +112,7 @@ def wajh(b: str) -> str:
 
 def soal(s: Sentence, i: int) -> Reading:
     r = s[i]
-    if not r or not t(SOAL, r.b) or not r.noun or r.stop or t("شرط|معطوف", r.L) or tan(r) or i > 0 and not s[i - 1].stop and (Z.letter(s[i - 1]) or s[i - 1].b == "بلا"):
+    if not r or not t(SOAL, r.b) or not r.noun or r.stop or "متي" in r.b and t("^[وف]?\u064E?أُ|\u0651", r.w) or t("شرط|معطوف", r.L) or tan(r) or i > 0 and not s[i - 1].stop and (Z.letter(s[i - 1]) or s[i - 1].b == "بلا"):
         return None
     n, j, kf = s[i + 1], fil(s, i), r.b.endswith("كيف")
     if j >= 0:
@@ -435,6 +435,8 @@ class QawlMubtada(Qaida):
         x, q, v = s[h], s[h - 1], s[h - 2]
         if (not x or not q or q.stop or not x.noun or not raf(x) or x.stop or t("^اي", x.b) or Z.built(x) or x.joined or not (x.al or x.enc or x.propn) or not khabar_after(s, h)):
             return False
+        if Z.qala(q) and v and not v.stop and t("^[وفبلك]?(?:الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللائي|اللواتي|ما)$", v.b):   # the doer inside the relative clause
+            return False
         return Z.qala(q) or x.al and not sifa(x) and q.noun and q.v == "raf" and "فاعل" in q.L and bool(v) and Z.qala(v) and not v.stop
 
     def at(self, s, i):
@@ -462,11 +464,18 @@ class WawMubtada(Qaida):
     ex = "الدِّينَارُ يَرْجِعُ وَالْوَقْتُ لَا يَرْجِعُ"
 
     @staticmethod
+    def coupled(s: Sentence, i: int) -> bool:
+        """«عَبْدُهُ وَرَسُولُهُ», «شَعْرُ الْمَيْتَةِ وَعَظْمُهَا طَاهِرٌ»: joined to the noun before it, no new sentence."""
+        r, p, q = s[i], s[i - 1], s[i - 2]
+        return bool(r.enc) and (p.noun and p.v == "raf" and p.enc == r.enc
+                                or p.noun and p.v == "jarr" and not p.jarr and bool(q) and q.noun and q.v == "raf" and not q.stop and not t("(?:^|، )خبر|فاعل", q.L))
+
+    @staticmethod
     def head(s: Sentence, i: int) -> bool:
         r, n, p = s[i], s[i + 1], s[i - 1]
         # «وَالْوَقْتُ»: the lemma's own wāw does not hide the one before the article
         if (not r or not p or p.stop or not r.noun or r.stop or not n or not (r.joined or r.al and t("^[وف]ال", r.b)) or r.v != "raf" or not (r.al or Z.name(r) or r.enc)
-                or not t("معطوف|فاعل", r.L) or p.noun and p.v == "raf" and p.al == r.al and "خبر" not in p.L or n.b == "نحو"):
+                or not t("معطوف|فاعل", r.L) or p.noun and p.v == "raf" and p.al == r.al and not t("(?:^|، )خبر", p.L) or n.b == "نحو" or WawMubtada.coupled(s, i)):
             return False
         if khabar_after(s, i):
             return True
