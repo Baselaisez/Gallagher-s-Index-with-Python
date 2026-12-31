@@ -29659,6 +29659,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      6 received reports and 4 retellings, ' + tokens + ' tokens; ' + printed + ' printed vowel marks, 1 left out and named; ' + fresh.size + ' new keys');
   });
   // <<< v494-MUA
+  // >>> v495-NDW
+  await check('v495-NDW guard — the life of the Prophet ﷺ is sacred ground like a ḥadīth: on every story of the Qurʾan, of ḥadīth, of tafsīr and on al-Nadwī\'s Sīra the word-order game takes no sentence, no chapter ends with motion or sound, and the card of a slip asks none of them; the Ustadh is not silenced there', async () => {
+    const r = await page.evaluate(() => { const o = { ids: 0, sira: 0, build: [], loud: [], slip: [], asked: 0, free: 0 }, T0 = st => typeof KUTSI495 !== 'undefined' ? KUTSI495.is(st) : false;
+      const holy = STORIES.filter(st => /(^|-)(quran|hadith|tafsir)(-|$)|^deeds-are-|^al-sira-al-nabawiyya/i.test(st.id)), own = new Map(); for (const st of holy) for (const ch of st.chapters) for (const s of ch.sentences) own.set(s, st.id + ' ' + ch.n + ':' + s.id);
+      for (const st of holy) { o.ids++; if (!T0(st) || !T0(st.id)) o.loud.push('KUTSI495 ' + st.id); for (const ch of st.chapters) { if (/^al-sira/.test(st.id)) { o.sira++; o.free += Verse379.free({ st, ch }).length; } for (const s of Build378.pool(st, ch)) o.build.push(own.get(s)); if (Chap376.calm(st, ch) !== true) o.loud.push(st.id + ' ' + ch.n); } }
+      const at = Slip378.at, q = Slip378.q; Slip378.q = null; Slip378.at = s => { o.asked++; if (own.has(s)) o.slip.push(own.get(s)); return -1; }; try { Slip378.ask({ k: 'fail', lex: 'slip:fail', last: '', srs: { due: 0, ivl: 0 } }); } finally { Slip378.at = at; Slip378.q = q; }
+      o.plain = [T0('juha-wa-al-himar'), T0('qisas-al-nabiyyin-4'), T0('sirat-x'), T0(null)].join(); return o; });
+    if (r.build.length || r.loud.length || r.slip.length) throw new Error(`taken apart ${r.build.length} (${r.build.slice(0, 3)}) · loud ${r.loud.length} (${r.loud.slice(0, 4)}) · asked ${r.slip.length} (${r.slip.slice(0, 3)})`);
+    if (r.sira < 40 || r.ids < 12 || r.asked < 4000 || r.free < 100 || r.plain !== 'false,false,false,false') throw new Error(JSON.stringify(r).slice(0, 300));
+    console.log(`      ${r.ids} stories, ${r.sira} chapters of the Sīra; the slip card looked at ${r.asked} other sentences; ${r.free} sentences of the Sīra stay open to the Ustadh`);
+  });
+  // <<< v495-NDW
   // >>> v494-ZEM
   await check('v494-ZEM — the worth of time: six stories after the subject of Abū Ghudda\'s book, every letter from the older source; three carry the book\'s words as a second chapter, three open their received text as a text of its own; the received words are the source file\'s own (three misprints and one vowel changed, all named), a three-language iʿrāb line for every word, the four spelling rules, one citation line of its right kind, at least two questions at the end of every chapter, a picture of objects; the ḥadīth asked about is never told', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..'), rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), bad = [], W = rd('research/stories494-zem.json');
