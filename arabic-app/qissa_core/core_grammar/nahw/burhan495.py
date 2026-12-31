@@ -1,7 +1,7 @@
 """``Burhan495``: proofs and brakes of the certainty of an office, one object each (v495-MOT).
 
 A **proof** holds where the written endings leave a word one office only and the line already names that office: the word is then «certain»
-(kesin).  A **brake** takes certainty away and is asked after every proof, so a brake always wins.  Neither ever names an office.  A sentence
+(kesin), if a **frame** of ``itar495`` accounts for every word of its clause; else «likely».  A **brake** takes certainty away and is asked after every proof, so a brake always wins.  Neither ever names an office.  A sentence
 typed bare has the engine's own endings, so nothing in it is proved: there a proof may lift an *open* word to «likely», never higher.
 
 Twin of the page's class of the same name.  Both read the same plain facts (``nahw374.Word``); ``tools/burhan_page495.js`` writes what the
@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
+from . import itar495
 from .nahw374 import ZAMAN, Sentence, Word
 from .rul376 import asbab495, pair491
 from .rul376.harf import t
@@ -406,6 +407,7 @@ class Burhan495:
     def __init__(self) -> None:
         self.rules: List[BurhanQaida] = [c() for c in self.RULES]
         self.off: List[str] = []      # holds switched off
+        self.shut: List[str] = []     # frames switched off
 
     def __getitem__(self, rid: str) -> BurhanQaida:
         return next(q for q in self.rules if q.id == rid)
@@ -427,6 +429,10 @@ class Burhan495:
                     return q, a[1]
         return None
 
+    def framed(self, s: Sentence, i: int, office: str, g: int) -> str:
+        """The frame of ``itar495`` that places the word with this office and this governor: without one a proof is «likely» at most."""
+        return next((f for o, k, f in itar495.read(s, tuple(self.shut)).get(i, []) if SAME.get(o, o) == SAME.get(office, office) and k == g), "")
+
     def letter(self, s: Sentence, i: int) -> bool:
         """The other half of the proof «jarr»: the noun after it is proved to be in jarr by this very letter, so the letter is no other word."""
         r = s[i]
@@ -442,7 +448,9 @@ class Burhan495:
         a = self.of(s, i, role)
         if not a or bare and (not a[0].bare or a[0].loose(s, i)):
             return now
-        return "certain" if a[0].tier == "certain" and not bare else "likely"
+        if a[0].tier == "certain" and not bare and self.framed(s, i, a[0].office, a[1]):
+            return "certain"
+        return "likely"
 
 
 #: the causes asked before the older rules stand in their own module

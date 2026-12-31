@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from qissa_core.core_grammar.nahw import burhan495 as B
+from qissa_core.core_grammar.nahw import itar495 as I
 from qissa_core.core_grammar.nahw.nahw374 import Sentence, Word
 from qissa_core.core_grammar.nahw.rul376 import asbab495
 
@@ -52,7 +53,7 @@ class Burhan495Test(unittest.TestCase):
     def by(self, kind, name):
         """The recorded sentence of an object; one sentence may serve several."""
         ex = {"ex": dict((k, e) for k, e in self.d["order"]["causes"]), "proof": {p[0]: p[6][0] for p in self.d["order"]["proofs"]},
-              "hold": {k: e[0] for k, e in self.d["order"]["holds"].items()}}[kind][name]
+              "hold": {k: e[0] for k, e in self.d["order"]["holds"].items()}, "frame": {k: e[0] for k, e in self.d["order"]["clause"] + self.d["order"]["phrase"]}}[kind][name]
         return next(x for x in self.d["out"] if x["x"] == ex and x["id"] != "bare")
 
     def test_the_registry(self):
@@ -61,6 +62,7 @@ class Burhan495Test(unittest.TestCase):
         self.assertEqual([[q.id, q.ex] for q in self.causes], self.d["order"]["causes"])
         self.assertEqual({k: list(h.ex) for k, h in B.HOLD.items()}, self.d["order"]["holds"])
         self.assertEqual(list(e.BRAKES), self.d["order"]["brakes"])
+        self.assertEqual([[[q.id, list(q.ex)] for q in L] for L in (I.CLAUSE, I.PHRASE)], [self.d["order"]["clause"], self.d["order"]["phrase"]])
         self.assertEqual({q.id: [q.cite, q.src] for q in [*e.rules, *self.causes]}, self.d["cite"])
         self.assertEqual(B.NEED, self.d["need"])
         self.assertEqual(self.d["err"], "")
@@ -92,6 +94,31 @@ class Burhan495Test(unittest.TestCase):
                     bad.append((x["id"], s[i].w, got, [proof, rule, cases], x["x"][:120]))
         self.assertEqual(bad[:3], [], len(bad))
         self.assertGreater(n, 2000)
+
+    def test_the_frames_word_by_word(self):
+        bad, n = [], 0
+        for x in self.d["out"]:
+            got = {str(i): [list(z) for z in v] for i, v in I.read(self.high(x)).items()}
+            n += len(got)
+            if got != x["frames"]:
+                bad.append((x["id"], x["x"][:120], got, x["frames"]))
+        self.assertEqual(bad[:3], [], len(bad))
+        self.assertGreater(n, 500)
+
+    def test_each_frame_has_its_switch(self):
+        for q in [*I.CLAUSE, *I.PHRASE]:
+            s, (_, i, office) = self.high(self.by("frame", q.id)), q.ex
+            self.assertIn((office, q.id), [(o, f) for o, _, f in I.read(s).get(i, [])], q.id)
+            self.assertNotIn(q.id, [f for v in I.read(s, (q.id,)).values() for _, _, f in v], q.id)
+
+    def test_no_frame_no_certainty(self):
+        """A proof that holds is «likely» where no frame accounts for the clause."""
+        e = B.Burhan495()
+        s = self.high(self.by("proof", "maful"))
+        i = e["maful"].ex[1]
+        self.assertEqual(e.tier(s, i, "maful", "open"), "certain")
+        e.shut = [q.id for q in I.CLAUSE]
+        self.assertEqual(e.tier(s, i, "maful", "open"), "likely")
 
     def test_each_cause_has_its_switch(self):
         for q in self.causes:

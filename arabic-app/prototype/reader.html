@@ -63665,6 +63665,177 @@ class BurhanQaida495 {
   read(R, i){ const r = R[i]; if (!this.on || !r || this.needs && r.v !== this.needs || !Burhan495.clean(r, this.needs)) return null; const a = this.at(R, i, r); if (!a) return null;
     return this.silent.some(h => !Burhan495.HOLD[h].off && Burhan495.HOLD[h].at(R, i, r, a.o[0])) ? null : a; }
 }
+/* THE FRAMES (إِطَار) a certain office stands in (v495-MOT, third reading; twin qissa_core/core_grammar/nahw/itar495.py). A proof of Burhan495 may say «certain» only of a word one of these frames places, with the same office and the
+   same governor. A frame is a short sentence plan that accounts for EVERY word of its clause: from where the clause opens (the start of the sentence, or the end of a clause a frame has read) to where it ends (the end, a stop, or
+   «و، ف، ثم» before a new verb). One word it cannot place and it says nothing; what stands outside every frame is «likely». The PHRASE frames (a letter and its noun, an annexation, a quality or a joined noun in jarr, a call, «أَنَّ» with its
+   two nouns) are closed in themselves. A new certainty is a new frame here, never a wider proof. A plan answers [where it has come to, [[word, office, governor], …]] or null. */
+class Itar495 {
+  static words(x){ return new RegExp("^(?:" + x.trim().split(/\s+/).join("|") + ")$"); }
+  /* things that can be seen or handled, and what is read, said or learnt: as an object they are nothing else */
+  static SHAY = this.words("كتاب كتب درس دروس قلم اقلام دفتر دفاتر رساله رسائل قصه قصص حكايه جمله كلمه كلمات سوره ايه قصيده بيت بيوت باب ابواب نافذه مفتاح كرسي طاوله سرير غرفه صندوق سفينه سياره سيارات سفن دراجه طائره حقيبه حقائب كيس شبكه حبل سكين سيف قوس رمح ثوب ثياب قميص حذاء عمامه رداء خاتم سوار قلاده مراه ساعتي خبز لحم سمك سمكه ارز لبن حليب ماء شاي قهوه عصير عسل زيت ملح سكر تفاحه تفاح تمر تمره موز موزه برتقاله عنب تين رمان بيض بيضه جبن طعام فاكهه ثمر ثمره حبه قمح شجره شجر اشجار ورده زهره ازهار ورق ورقه غصن عشب حجر حجاره طين حطب خشب جدار سور قصر قصور مسجد مدرسه مستشفي مدينه قريه بئر جسر نهر بحر جبل كلب قط قطه حصان فرس ناقه جمل بقره غنم شاه خروف كبش عجل ثور حمار اسد ذئب ثعلب ارنب طائر طير عصفور حمامه دجاجه غراب هدهد حيه حوت نمله صنم اصنام هديه جائزه نقود دينار درهم كنز صوره لوحه خريطه مجله صحيفه جريده كوب كاس طبق قدر ملعقه مصباح شمعه نار شمس قمر نجم سماء كعبه قران توراه انجيل سؤال جواب خبر نصيحه راس وجه يد قلب عين لسان فم كره لعبه هاتف حاسوب بستان حديقه حقل مزرعه طريق سجن فاس وتر عقد جره منبر حمامه");
+  /* what is heard, owned or believed: an object only where it is definite or annexed, and never of a verb of its own root */
+  static MANA = this.words("الله رب كلام صوت علم مال رزق اسم حديث دين عذاب نعمه بلد حيوان امر قول خير حرث حبال عظم حديد صنم كوكب");
+  /* persons; without «ال» or an annexed noun only those no one is «while a …» */
+  static SHAKHS = this.words("ولد اولاد بنت بنات رجل رجال امراه نساء طفل اطفال طفله طالب طلاب طالبه طالبات تلميذ تلاميذ معلم معلمه معلمين مدرس استاذ شيخ امام ملك امير وزير قاضي طبيب طبيبه مهندس تاجر فلاح نجار خباز خياط حارس خادم جندي جنود جيش عدو لص سارق صديق صديقه اصدقاء جار جاره جيران ضيف ضيوف مسافر مريض فقير فقراء مسكين يتيم غني غلام صبي فتي شاب ناس قوم اب ام اخ اخت عم خال جد ابن زوج زوجه والد والده رسول نبي اسره عائله امه شاعر كاتب عالم علماء عامل عمال مدير رئيس سائق عبد خليفه مؤمن كافر كفار اخوه ابناء");
+  static RAJUL = this.words("رجل امراه ولد بنت ضيف لص");
+  /* verbs that take one object and no measure, no second object, no new state of their subject */
+  static FIIL = this.words("كتب قرا حفظ فهم اكل شرب فتح اغلق اقفل اخذ حمل كسر قطع غسل طبخ لبس خلع باع اشتري زرع حصد سقي ذبح صاد بني هدم حفر رسم نظف رتب مزق حرق احرق اطفا اوقد فقد نسي ترجم شرح درس تعلم راجع سمع ركب دخل زار نصر ضرب قتل شكر مدح ذم كلم خاطب نادي ساعد اعان اكرم احب كره ابغض احترم اطاع عصي لقي قابل استقبل ودع دعا سال حرس حمي انقذ خدم رحم ظلم حسد خدع غلب هزم اسر حبس قبل صاحب رافق تبع انتظر عرف نقل دفع جمع رمي سرق وجد راي شاهد رعي قاد ساق ذكر حمد خاف بلع قصد ورث اخرج ادخل اراد طلب نصح نفع علق استعمل استعار امسك صنع عبد");
+  /* verbs whose noun in rafʿ is no plain doer: they are, or may be used as, sisters of «كَانَ», «كَادَ», «نِعْمَ»; and forms that are names as well */
+  static MASHKUK = this.words("كان ليس صار اصبح امسي اضحي ظل بات زال دام برح فتئ انفك بقي عاد رجع غدا راح اض استحال تحول انقلب ارتد كاد اوشك كرب عسي طفق جعل انشا هب شرع علق حري اخلولق نعم بئس ساء حبذا كفي زاد نقص امتلا ملا فاض قال زعم حكي قيل تعالي");
+  static ISMFIIL = this.words("[وف]?(?:يزيد|يحيي|يعيش|يعمر|تغلب|احمد|اشرف|اكرم|اسعد|ينبع|ايمن|امجد|انور|ياسر|ينع)");
+  /* what is said, written or read may begin right after these */
+  static KALAM = this.words("كتب قرا انشد اجاب نادي صاح روي ذكر سمع علم راي وجد كرر ردد هتف سال اخبر تلا نقش اعلن ظن همس دعا غني");
+  /* words of time and place that stand in naṣb of themselves, and take the noun after them in jarr */
+  static MAKAN = this.words("[وف]?(?:امام|خلف|تحت|فوق|بين|عند|مع|حول|وراء|جنب|قرب|قبل|بعد|داخل|خارج|وسط|يوم|ليله|كل|طوال|خلال|اثناء|نصف|ربع)");
+  /* and those that stand alone */
+  static WAQT = this.words("(?:اليوم|الليله|امس|غدا|الان|صباحا|مساء|ليلا|نهارا|ظهرا|عصرا|فجرا|يوما|كثيرا|قليلا|جيدا|سنين|سنوات|اياما|عاما|شهرا|شهورا|ساعه|سنه|جدا|ايضا|سريعا|احيانا|دائما|مبكرا|معا)");
+  /* qualities that last: no one is «while large, while new», so after an object they are its naʿt */
+  static SABIT = this.words("كبير صغير جديد قديم طويل قصير جميل قبيح عظيم واسع ضيق سهل صعب مفيد نافع لذيذ ثقيل خفيف رخيص ثمين عميق عالي مرتفع ممتع واضح رائع عجيب ابيض اسود احمر اخضر ازرق اصفر حلو مر طيب مشهور");
+  /* qualities the lexicon does not always mark */
+  static SIFA = this.words("مريض وحيد حار بارد امين حفيظ عليم كريم بخيل فقير غني سعيد حزين فرح غضبان نائم جالس واقف قوي ضعيف كثير قليل قريب بعيد مظلم نظيف وسخ حاضر غائب صادق كاذب شجاع جبان رحيم ذكي غبي تعب جائع شبعان عطشان عاقل جاهل");
+  /* qualities that are as well said of the act («كَانَ قَلِيلًا يَضْحَكُ»): khabar only where the sentence ends with them */
+  static HALUHU = this.words("قديم حديث كثير قليل نادر سريع بطيء قريب بعيد دائم مبكر متاخر غالب تقريب طويل قصير وحيد سوي حقيقي ظاهر");
+  /* parts and measures that, without «ال», are as well the manner of the act («يَدًا بِيَدٍ، وَجْهًا لِوَجْهٍ، جُمْلَةً») */
+  static ADAWAT = this.words("يد وجه راس عين فم لسان قلب جمله كلمه حرف باب بيت خبر سر جدار حب حبه قدر كاس طبق كيس صندوق حجر دينار درهم نقود هديه جائزه غصن ورقه");
+  /* names an oath is sworn by: «وَ» before them may be the letter of the oath */
+  static QASAM = this.words("الله رحمن رب نبي رسول كعبه قران مصحف سماء شمس قمر ليل نهار نجم فجر ضحي عصر طور تين زيتون سلام");
+  /* nouns that are feminine without a sign */
+  static MUANNATH = this.words("صحراء شمس نار ارض سماء عين يد اذن نفس روح حرب بئر دار ريح طريق سوق سكين كاس عصا بنت اخت ام");
+  /* nouns that are mostly heard annexed */
+  static MUDAF = this.words("كل بعض جميع غير اهل صاحب اصحاب اسم حرف علم طلب قول فعل عمل حق نور ضوء صوت لون طعم رائحه اول اخر وقت زمن شهر سنه عام يوم ليله ساعه رب عبد ابن بنت راس قلب وجه ارض دار سوق وسط اخي ابي ذو ذا ذي ذات احد احدي نصف معني سبب باب حب خوف عدد");
+  static QADIMA = this.words("[وف]?(?:قد|لقد|سوف|لم|لن|لا|هل|ثم)");
+  static HURUF = /^[وف]?(?:من|الي|عن|علي|في)$/;
+  static KAN = /^[وف]?(?:كان|كانت|يكون|تكون|ليس|ليست)$/;
+  /* the words */
+  static tan(r){ return Burhan495.tan(r); }
+  static jn(r){ return Nahw374.joined(r); }
+  /* its letters without «و، ال», the pronoun and the alif of the tanwīn */
+  static stem(r){ let b = r.b; if (/^[وفبلك]?الله$/.test(b)) return "الله"; if (this.jn(r) && (r.al || !this.SHAY.test(b) && !this.SHAKHS.test(b))) b = b.slice(1); if (r.fused) b = b.replace(/^[بلك]/, ""); b = b.replace(/^ال|^لل/, "");
+    if (r.enc && b.endsWith(r.enc)) { b = b.slice(0, -r.enc.length); return /[^ا]ت$/.test(b) && !/^(?:صوت|بيت|بنت|اخت|وقت|حوت|زيت|موت)$/.test(b) ? b.replace(/ت$/, "ه") : /^(?:اب|اخ)[اوي]$/.test(b) ? b.slice(0, -1) : b; }
+    return /\u064B[اى]$|[اى]\u064B$/.test(r.w) ? b.replace(/ا$/, "") : b; }
+  static bare(r){ return r ? this.stem(r).replace(/ه$/, "") : ""; }
+  static quality(r){ const b = this.bare(r); return !!(r.adj || r.act || r.fayl || r.nis || this.SABIT.test(b) || this.SIFA.test(b)) && !r.verb; }
+  static built(r){ return r.pron || Burhan495.ISM.test(r.b) || Burhan495.PRON.test(r.b); }
+  /* the case is written on the word and is this one */
+  static shows(r, c){ return !!r && r.noun && !this.built(r) && (Burhan495.marked(r.w) || !!r.enc) && r.v === c && !(r.enc && c === "raf" && /ا(?:ه|ها|هم|هما|ك|كم|نا)$/.test(r.b)) && r.enc !== "ي"; }
+  static owned(r){ return !!r.enc || /[\u064E\u064F\u0650]ه[\u064F\u0650]$|[\u064E\u064F\u0650]ه[\u064F\u0650]م\u0652?$/.test(r.w); }   /* a pronoun is annexed to it, whether the page found it or not («يَدِهِ») */
+  static raji(r){ return /^ه/.test(r.enc || "") || this.owned(r) && !r.enc || (r.pron || r.verb) && /..?ه(?:ا|م|ما|ن)?$/.test(r.b); }   /* a pronoun of the absent, which may go back to a noun before it */
+  static fem(r){ return /ة/.test(r.w) || /ات$/.test(r.b) || this.MUANNATH.test(this.stem(r)) || !!r.enc && r.b.endsWith("ت" + r.enc); }
+  static agrees(n, q){ return this.fem(n) === this.fem(q); }
+  static known(r){ const x = this.stem(r); return this.SHAY.test(x) || this.SHAKHS.test(x); }
+  static common(p){ const x = this.stem(p); return this.known(p) || this.MANA.test(x) || this.MAKAN.test(x) || this.MUDAF.test(x) && !/^(?:[وف]\u064E)?أُخَر/.test(p.w); }   /* a noun we know, and no name: with no tanwīn and no «ال» it is annexed to what follows */
+  /* the phrases */
+  static naat(R, h, k, c){ const n = R[h], q = R[k]; if (!this.shows(q, c) || this.jn(q) || q.fused || q.enc || !this.quality(q) || this.quality(n) && !this.known(n) || this.SHAKHS.test(this.stem(q)) || !this.agrees(n, q)) return false;
+    if (n.al || n.enc || n.propn || h + 1 < k && R[h + 1].noun && R[h + 1].v === "jarr" && !this.tan(R[h + 1])) return q.al;
+    return !q.al && this.tan(q) && (h + 1 < k || this.tan(n)) && (c !== "nasb" || this.SABIT.test(this.bare(q))); }
+  /* a noun with its case written, the nouns it is annexed to, and its qualities */
+  static np(R, k, c){ const r = R[k], n = R[k + 1]; if (!r) return null; if ((c === "jarr" ? /^[بلك]?(?:هذا|هذه|ذلك|تلك)$/ : /^(?:هذا|هذه|ذلك|تلك)$/).test(r.b) && n && n.al && this.shows(n, c) && !r.stop) return [k + 2, []];
+    if (!this.shows(r, c)) return null; let out = [], e = k + 1;
+    if (!(this.tan(r) || r.al || this.owned(r) || r.propn)) { if (r.stop || !n || n.fused || this.jn(n)) return null; const x = this.np(R, k + 1, "jarr"); if (!x || !this.idafa(R, k + 1)) return null; out = [[k + 1, "mudafIlayh", k], ...x[1]]; e = x[0]; }
+    while (e < R.length && !R[e - 1].stop && this.naat(R, k, e, c)) out.push([e++, "nat", k]); return [e, out]; }
+  /* the noun in jarr at i can be in jarr by nothing but the noun before it, which has dropped its tanwīn: on a kasra, on a ḍamma, or on a fatḥa where nothing puts it in jarr itself
+     (a diptote in jarr wears a fatḥa and is annexed to nothing: «أَسْوَاقُ إِسْطَنْبُولَ الْقَدِيمَةِ») */
+  static idafa(R, i){ const r = R[i], p = R[i - 1], q = R[i - 2]; if (!r || !p || p.stop || !p.noun || p.pron || p.al || p.enc || this.tan(p) || this.built(p) || !this.shows(r, "jarr") || r.fused || this.jn(r) || r.b === "امس") return false;
+    if (/\u0650\u0651?$/.test(p.w)) return !/^[وفبلك]?امس$/.test(p.b) && !p.propn && !/انِ$|\u064Eي\u0652نِ$/.test(p.w) && !(q && q.b === "يا"); if (this.common(p)) return true;
+    if (p.propn || /ات$/.test(r.b) || r.enc && r.b.endsWith("ات" + r.enc)) return false;
+    return /\u064F\u0651?$/.test(p.w) || /[^ن]\u064E\u0651?$/.test(p.w) && !p.fused && !this.jn(p) && !p.jarr && (!q || q.stop || q.verb || q.noun && q.v !== "jarr" && (q.al || !!q.enc || this.tan(q))); }
+  /* a letter of jarr and its noun, a letter with its pronoun, or a word of place or time with the noun annexed to it */
+  static pp(R, k){ const r = R[k]; if (!r || this.jn(r) && !this.HURUF.test(r.b) && !r.pron) return null; if (r.pron) return [k + 1, []];
+    if (!r.noun && !r.verb && this.HURUF.test(r.b) && !r.stop) { const n = R[k + 1]; if (n && n.noun && n.propn && !n.al && !n.enc && /\u064E$/.test(n.w)) return [k + 2, []] /* «إِلَى مِصْرَ» */; const x = this.np(R, k + 1, "jarr"); return x ? [x[0], [[k + 1, "majrur", k], ...x[1]]] : null; }
+    if (r.noun && r.fused) return this.np(R, k, "jarr"); if (r.noun && this.MAKAN.test(r.b) && r.v === "nasb" && !this.tan(r) && !r.stop) { const x = this.np(R, k + 1, "jarr"); return x ? [x[0], [[k + 1, "mudafIlayh", k], ...x[1]]] : null; }
+    return r.noun && r.enc && this.MAKAN.test(r.b.slice(0, -r.enc.length)) ? [k + 1, []] : null; }
+  static lam(v){ return /^لِ[يتن]/.test(v.w) && /منصوب/.test(v.L); }   /* «لِيَدْرُسَ»: a clause of purpose, that hangs on the act before it */
+  /* the clause is over at k */
+  static closes(R, k){ if (k >= R.length || R[k - 1].stop) return true; const x = R[k], y = R[k + 1]; if (/^و(?:لكن|هو$|هي$|هم$)/.test(x.b)) return true;
+    return x.verb && (this.jn(x) || this.lam(x) || /^[وف]\u064E[وف]/.test(x.w)) || /^(?:ثم|[وف](?:قد|لم|لن|لا|ما))$/.test(x.b) && !!y && y.verb; }
+  /* what may follow when the frame has its nouns: jarr phrases, words of time, the verb's own maṣdar (g), one quality in naṣb (a ḥāl), one noun joined to h. All of it, or nothing */
+  static rest(R, k, h = -1, c = "", plain = false, g = -1){ const out = []; let hal = false;
+    while (!this.closes(R, k)) { const r = R[k], x = this.pp(R, k), free = r.noun && this.shows(r, "nasb") && this.tan(r) && !this.jn(r);
+      if (x) { if (plain && R.slice(k, x[0]).some(z => this.raji(z))) return null; k = x[0]; out.push(...x[1]); }
+      else if (r.noun && this.WAQT.test(r.b) && (r.v === "nasb" || /^(?:امس|الان)$/.test(r.b))) k++;
+      else if (g >= 0 && free && r.root && Burhan495.root(r) === Burhan495.root(R[g]) && !this.quality(r)) { k++; g = -1; if (k < R.length && !R[k - 1].stop && this.shows(R[k], "nasb") && this.tan(R[k]) && !this.jn(R[k]) && this.quality(R[k])) k++; }
+      else if (!plain && !hal && free && this.quality(r)) { k++; hal = true; }
+      else if (h >= 0 && this.atf(R, h, k, c) && this.closes(R, k + 1)) { if (c !== "nasb") out.push([k, "atf", h]); k++; }   /* after an object «وَالْقَلَمَ» may be «together with the pen» */
+      else return null; } return [k, out]; }
+  /* «وَ» and a noun we know, in the case of the noun h and as definite as it, right after its phrase */
+  static atf(R, h, k, c){ const r = R[k], n = R[h]; if (!this.shows(r, c) || !/^و\u064E/.test(r.w) || r.fused) return false; if (r.al) return /^وال/.test(r.b) && n.al && !this.QASAM.test(this.stem(r));
+    let x = r.b.replace(/^و/, ""); if (/\u064B[اى]$|[اى]\u064B$/.test(r.w)) x = x.replace(/ا$/, ""); return this.tan(r) && this.tan(n) && (r.propn && n.propn || !n.propn && (this.SHAY.test(x) || this.SHAKHS.test(x))); }
+  /* the verb: its vowels are written, so its voice is known; no letter but the last and the long vowels stands bare */
+  static voiced(v){ const w = v.w; let last = -1; for (let k = 0; k < w.length; k++) if (/[ء-غف-ي]/.test(w[k])) last = k;
+    for (let k = 0; k < last; k++) { const c = w[k], p = k ? w[k - 1] : ""; if (/[ء-غف-ي]/.test(c) && !/[اىآ]/.test(c) && !/[\u064B-\u0652\u0670]/.test(w[k + 1]) && !(c === "و" && p === "\u064F") && !(c === "ي" && p === "\u0650")) return false; } return true; }
+  static verb(v){ return Burhan495.verb(v) && !Burhan495.passive(v) && this.voiced(v) && !!v.lem && !this.MASHKUK.test(v.lem) && !this.ISMFIIL.test(v.b) && !/^[وف]?ل[يتن]/.test(v.b); }
+  /* where the verb of a main clause stands, when only words that change nothing are before it */
+  static head(R, k){ const x = R[k]; if (x && x.noun && /^(?:اليوم|الليله|امس|غدا|الان)$/.test(x.b) && !x.stop) k++;
+    else if (x && !x.verb && this.HURUF.test(x.b)) { const y = this.pp(R, k), l = y && R[y[0] - 1], v = y && R[y[0]]; if (l && (l.al || l.enc) && v && v.verb && !l.stop && /فعل ماض/.test(v.L)) k = y[0]; }
+    while (R[k] && !R[k].verb && !R[k].stop && this.QADIMA.test(R[k].b)) k++; return R[k] && R[k].verb ? k : -1; }
+  /* the verb has said its doer in itself, or hides it: its object, if it has one, and the rest */
+  static sets(R, k){ const v = R[k]; if (!this.verb(v)) return null; if (v.stop) return [k + 1, []]; const x = !Burhan495.third(v) || !/وفاعله/.test(v.L) ? this.obj(R, k, k + 1) : null;
+    if (x) { const y = this.rest(R, x[0], k + 1, "nasb"); return y ? [y[0], [...x[1], ...y[1]]] : null; } return this.rest(R, k + 1); }
+  /* the noun in naṣb at i is what the act of verb k falls on: a thing or a person we know, or a name, after a verb of one object */
+  static obj(R, k, i){ const v = R[k], r = R[i]; if (r && /^(?:هذا|هذه)$/.test(r.b) && this.FIIL.test(v.lem) && !v.enc) return this.np(R, i, "nasb");
+    if (!this.shows(r, "nasb") || this.jn(r) || !this.FIIL.test(v.lem) || v.enc) return null; const x = this.np(R, i, "nasb"); if (!x || r.root && Burhan495.root(r) === Burhan495.root(v) && !(r.al || r.enc)) return null;
+    const b = this.stem(r), T = this.tan(r), thing = this.SHAY.test(b), man = this.SHAKHS.test(b), y = R[x[0]]; if (thing && T && this.ADAWAT.test(b) && x[0] === i + 1) return null;
+    if (!(thing || man && (r.al || r.enc || this.RAJUL.test(b) || x[0] > i + 1 && !T && !/فعل امر/.test(v.L)) || r.propn && (T || !r.al && !r.enc) && !this.quality(r) || this.MANA.test(b) && !T && !(b === "رب" && /فعل امر/.test(v.L)) /* «اُنْصُرْ رَبَّ الْبَيْتِ» may call him */ && !(this.KALAM.test(v.lem) && /^(?:كلام|قول|صوت|حديث)$/.test(b) && v.lem !== "سمع"))) return null;
+    return y && !R[x[0] - 1].stop && y.b === r.b ? null /* «صَفْحَةً صَفْحَةً» */ : [x[0], [[i, "maful", k], ...x[1]]]; }
+  /* the khabar in its case, right after the ism h: a quality that agrees with it and the rest, or a noun we know that ends the clause, with or without qualities */
+  static khabar(R, i, h, c, office, g){ const r = R[i]; if (!this.shows(r, c) || this.jn(r) || r.fused) return null; const x = () => this.np(R, i, c);
+    if (!this.tan(r)) { if (r.al || !(this.known(r) || this.stem(r) === "رب")) return null; const z = x(); return z && this.closes(R, z[0]) ? z : null; }   /* «إِنَّ اللهَ رَبُّ الْقَمَرِ»: it stands, and is not named */
+    if (this.WAQT.test(r.b)) return null; const me = [i, office, g];
+    if (this.quality(r) && !this.SHAKHS.test(this.stem(r))) { const n = R[i + 1], one = this.bare(r), two = this.bare(n), way = this.HALUHU.test(one); if (!this.agrees(R[h], r)) return null;
+      if (/^(?:قريب|بعيد)$/.test(one) && n && !r.stop && /^(?:من|عن)$/.test(n.b)) { const y = this.rest(R, i + 1, -1, "", true); return y ? [y[0], [me, ...y[1]]] : null; }
+      if ((this.SIFA.test(one) || this.SABIT.test(one)) && !way && n && !r.stop && this.shows(n, c) && this.tan(n) && !this.jn(n) && (this.SIFA.test(two) || this.SABIT.test(two)) && this.agrees(r, n) && this.closes(R, i + 2)) return [i + 2, [me]];   /* «كَانَ حَفِيظًا عَلِيمًا» */
+      if (way && !this.closes(R, i + (n && n.b === "جدا" ? 2 : 1))) return null; const y = this.rest(R, i + 1, -1, "", true); return y ? [y[0], [me, ...y[1]]] : null; }
+    if (!this.known(r)) return null; const z = x(); if (!z) return null; let e = z[0];
+    while (!this.closes(R, e) && this.shows(R[e], c) && this.tan(R[e]) && !this.jn(R[e]) && this.quality(R[e]) && this.agrees(r, R[e])) e++;   /* «كَانَ نُوحٌ رَجُلًا صَالِحًا»: the qualities are read, and not named */
+    if (!this.closes(R, e) && R[e].b === "من" && this.SHAKHS.test(this.stem(r)) && !/^(?:طفل|ولد|غلام|صبي|فتي|شاب|بنت)/.test(this.stem(r))) { const y = this.rest(R, e, -1, "", true); if (y) e = y[0]; }
+    return this.closes(R, e) ? [e, [me, ...z[1]]] : null; }
+  /* the noun of «كَانَ» or «إِنَّ» + its khabar: a noun, a jarr phrase, or a verb that hides its doer */
+  static nasikh(R, g, c, ism, kh, kc){ const i = g + 1, r = R[i], n = R[i + 1], x = this.np(R, i, c); if (!x || this.jn(r) || R[x[0] - 1].stop || c === "nasb" && Burhan495.zarf(r)) return null; const e = x[0], l = R[e - 1], own = r.al || r.enc || r.propn;
+    if (!own && (this.tan(r) || this.tan(l) || !(n.al || n.enc || n.propn || l.al))) return null; let y = this.khabar(R, e, i, kc, kh, g);
+    if (!y && (this.known(r) || r.propn) && R[e]) { if (this.pp(R, e)) y = this.rest(R, e, -1, "", true); else if (R[e].verb && !this.jn(R[e]) && /فعل مضارع/.test(R[e].L) && !/وفاعله/.test(R[e].L) && /^[يت]/.test(R[e].b)) y = this.sets(R, e); }
+    return y ? [y[0], [[i, ism, g], ...x[1], ...y[1]]] : null; }
+  static inna(R, k){ const r = R[k]; return r && !r.stop && !r.verb && Burhan495.INNA.test(r.b) && /\u064E\u0651$|\u0651\u064E$|لَيْتَ|لَعَلَّ/.test(r.w) ? this.nasikh(R, k, "nasb", "ismInna", "khabarInna", "raf") : null; }
+  /* the noun in jarr k is so by a letter or by the noun before it */
+  static held(R, k){ const r = R[k]; return !!r && r.noun && !r.stop && this.shows(r, "jarr") && (r.fused || k > 0 && (this.idafa(R, k) || !!this.by("jarr").at(R, k - 1))); }
+  /* THE PLANS. `ex`: the sentence of the frame, the word and the office it is asked of */
+  static CLAUSE = [
+    { id: "fiil-fail", ex: ["نَصَرَ زَيْدٌ عَمْرًا", 1, "fail"], at: (R, k) => { const T = Itar495, j = T.head(R, k), v = R[j]; if (j < 0 || !T.verb(v) || v.stop || !Burhan495.third(v)) return null;      /* [قَدْ، لَمْ …] verb + doer + [object] + rest */
+        let i = j + 1, out = [], far = false; const x = T.pp(R, i); if (x && !R[x[0] - 1].stop) { i = x[0]; out = x[1]; far = true; }                                                                           /* «دَخَلَ فِي الْبَيْتِ رَجُلٌ» */
+        const d = T.np(R, i, "raf"), r = R[i], say = T.KALAM.test(v.lem); if (!d || T.jn(r) || /^(?:نحو|مثل)$/.test(r.b)) return null; const e = d[0], n = R[e], open = !!n && !R[e - 1].stop;
+        if (far && (say || T.quality(r) && !r.al || !(T.known(r) || r.propn) || !T.closes(R, e))) return null; out = [...out, [i, "fail", j], ...d[1]];
+        const o = open ? T.obj(R, j, e) : null; if (o) { const y = T.rest(R, o[0], e, "nasb"); return y ? [y[0], [...out, ...o[1], ...y[1]]] : null; }
+        if (T.raji(r)) return T.closes(R, e) ? [e, out] : null;                                                                                                  /* «رَجَعَ يَدُهُ فَارِغَةٌ»: such a noun may open a clause of state */
+        if (open && /^(?:عرف|علم|سمع|راي|ظن|ايقن|فهم)$/.test(v.lem) && /^أَنَّ$/.test(n.w) && T.inna(R, e)) return [e, out];                                       /* «عَرَفَ زَيْدٌ أَنَّ …»: what he knew is a whole frame of its own */
+        const y = T.rest(R, e, i, "raf", false, j); return !y || say && y[0] > e && !(n.noun && n.v === "nasb") ? null : [y[0], [...out, ...y[1]]]; } },          /* «قَرَأَ الْحَمْدُ لِلَّهِ»: what was read */
+    { id: "fiil-maful", ex: ["كَتَبْتُ رِسَالَةً", 1, "maful"], at: (R, k) => { const j = Itar495.head(R, k); return j < 0 ? null : Itar495.sets(R, j); } },              /* [قَدْ، لَمْ …] a verb that carries its doer + object + rest */
+    { id: "ism-fiil", ex: ["الْوَلَدُ يَقْرَأُ كِتَابًا", 2, "maful"], at: (R, k) => { const T = Itar495, r = R[k]; if (!r || r.stop) return null; let e = k + 1;                /* a definite noun or a pronoun that opens + a verb that hides its doer + object + rest: the opening noun is not proved */
+        if (!(r.noun && Burhan495.PRON.test(r.b))) { const x = T.np(R, k, "raf"); if (!x || !(r.al || r.enc || r.propn) || R[x[0] - 1].stop) return null; e = x[0]; } while (R[e] && /^(?:قد|سوف|لم|لن|لا)$/.test(R[e].b)) e++;
+        const v = R[e]; return v && v.verb && !T.jn(v) && !(Burhan495.third(v) && /وفاعله/.test(v.L)) ? T.sets(R, e) : null; } },
+    { id: "kana", ex: ["كَانَ الْوَلَدُ نَائِمًا", 2, "khabarKana"], at: (R, k) => { const T = Itar495, j = T.head(R, k), v = R[j]; if (j < 0 || v.stop || v.enc || !Burhan495.KANA.test(v.L) || !/^[وف]?(?:كان|كانت|يكون|تكون|يكن|تكن|ليس|ليست|صار|صارت|اصبح|اصبحت|امسي|امست|ظل|ظلت|بات|باتت)$/.test(v.b)) return null;
+        const y = T.nasikh(R, j, "raf", "ismKana", "khabarKana", "nasb"); return y && !T.KAN.test(v.b) && !y[1].some(z => z[1] === "khabarKana") ? null : y; } },          /* «أَمْسَى الْمَسَاءُ عَلَيْنَا»: these are whole as well */
+    { id: "inna", ex: ["إِنَّ الْوَلَدَ نَائِمٌ", 2, "khabarInna"], at: (R, k) => Itar495.inna(R, k) },
+    { id: "hadha", ex: ["هٰذَا كِتَابٌ مُفِيدٌ", 2, "nat"], at: (R, k) => { const T = Itar495, r = R[k], n = R[k + 1]; if (!r || r.stop || !/^(?:هذا|هذه|ذلك|تلك|هو|هي)$/.test(r.b) || !T.shows(n, "raf") || !T.tan(n) || n.propn || T.quality(n) || T.jn(n)) return null;
+        const x = T.np(R, k + 1, "raf"); return x && x[0] > k + 2 && T.closes(R, x[0]) ? x : null; } } ].map(o => Object.assign({ on: true }, o));
+  static PHRASE = [
+    { id: "jarr", ex: ["الْكِتَابُ فِي الْبَيْتِ", 2, "majrur"], at: (R, k) => { const T = Itar495, p = R[k], r = R[k + 1], o = R[k - 1]; return p && r && !p.stop && !p.noun && !p.verb && T.HURUF.test(p.b) && !/\u0651\u064E$/.test(p.w) && r.noun && !T.built(r) && !r.fused && /[\u0650\u064D]\u0651?$/.test(r.w)
+        && !(o && !o.noun && T.HURUF.test(o.b)) ? [k + 2, [[k + 1, "majrur", k]]] : null; } },
+    { id: "idafa", ex: ["كِتَابُ الْوَلَدِ جَدِيدٌ", 1, "mudafIlayh"], at: (R, k) => Itar495.idafa(R, k + 1) ? [k + 2, [[k + 1, "mudafIlayh", k]]] : null },
+    { id: "nat-jarr", ex: ["الْوَلَدُ فِي بَيْتٍ كَبِيرٍ", 3, "nat"], at: (R, k) => Itar495.held(R, k) && /\u0650\u0651?$|\u064D\u0651?$|\u0650[هك]/.test(R[k].w) && Itar495.naat(R, k, k + 1, "jarr") ? [k + 2, [[k + 1, "nat", k]]] : null },
+    { id: "atf-jarr", ex: ["ذَهَبَ الْوَلَدُ إِلَى الْبَيْتِ وَالْمَدْرَسَةِ", 4, "atf"], at: (R, k) => Itar495.held(R, k) && R[k].al && Itar495.atf(R, k, k + 1, "jarr") ? [k + 2, [[k + 1, "atf", k]]] : null },
+    { id: "anna", ex: ["عَلِمْتُ أَنَّ الْوَلَدَ نَائِمٌ", 2, "ismInna"], at: (R, k) => Itar495.inna(R, k) },
+    { id: "nida", ex: ["يَا زَيْدُ", 1, "munada"], at: (R, k) => { const T = Itar495, p = R[k], r = R[k + 1]; return p && p.b === "يا" && !p.stop && r && r.noun && !r.al && !T.built(r) && !T.tan(r) && (/\u064F\u0651?$/.test(r.w) || r.v === "nasb" && (r.enc || R[k + 2] && T.idafa(R, k + 2))) ? [k + 2, [[k + 1, "munada", k]]] : null; } } ].map(o => Object.assign({ on: true }, o));
+  static ALL = [...this.CLAUSE, ...this.PHRASE];
+  static by(id){ return this.ALL.find(q => q.id === id); }
+  /* what the frames place: for each word [[office, governor, frame], …]; read once for a sentence */
+  static seen = new WeakMap();
+  static read(R){ const out = {}, put = (f, L) => { for (const [i, o, g] of L) { const z = out[i] = out[i] || []; if (!z.some(q => q[0] === o)) z.push([o, g, f.id]); } }, call = this.by("nida"); let k = 0;
+    while (k < R.length) { let x = call.on ? call.at(R, k) : null; if (x) { const e = this.np(R, k + 1, "raf") || this.np(R, k + 1, "nasb"); k = e ? e[0] : x[0]; continue; }   /* a call first, then its speech */
+      for (const f of this.CLAUSE) { x = f.on ? f.at(R, k) : null; if (x && x[0] > k) { put(f, x[1]); break; } }
+      if (!x) { while (k < R.length && !R[k].full) k++; k++; continue; } k = x[0]; }
+    for (k = 0; k < R.length; k++) for (const f of this.PHRASE) { const x = f.on ? f.at(R, k) : null; if (x) put(f, x[1]); } return out; }
+  /* the frame that gives word i this office from this governor, or "" */
+  static of(R, i, role, g){ let S = this.seen.get(R); if (!S) this.seen.set(R, S = this.read(R)); const z = (S[i] || []).find(q => Burhan495.same(q[0], role) && q[1] === g); return z ? z[2] : ""; }
+}
 class Burhan495 {
   static off = false; static err = "";
   static SAY = /^[وف]?[ايتن]?(?:قال|قالت|قالوا|قلت|قلنا|قل|قول|قولون|قيل|حكي|زعم)$/;
@@ -63780,13 +63951,13 @@ class Burhan495 {
     { id: "lafz371", lowers: true, at: (rows, i, mb, tv, y) => Alama371.cap(rows, i, mb, tv, y) },     /* a line corrected by a sign that leaves two readings, or that rests on a guessed verb */
     { id: "had373", lowers: true, at: (rows, i, mb, tv, y) => Had373.guard(rows, i, mb, tv, y) },     /* the case the line names and the case its office needs are two; a word typed bare */
     { id: "qaida492", lowers: true, at: (rows, i, mb, tv, y) => { if (y && y.tier === "certain" && mb && Nahw491.OWN.has(mb.n374)) { y.tier = "likely"; y.cap491 = mb.n374; } return y; } },
-    { id: "shakk495", lowers: true, at: (rows, i, mb, tv, y) => Burhan495.doubt(rows, i, mb, y) }     /* «kesin» of the older gauge where a hold sees two readings of the clause */
+    { id: "shakk495", lowers: true, at: (rows, i, mb, tv, y) => Burhan495.doubt(rows, i, mb, y, tv) }     /* «kesin» of the older gauge where a hold sees two readings of the clause */
   ].map(o => new BurhanQaida495(o));
   static PROOFS = this.RULES.filter(q => !q.lowers); static BRAKES = this.RULES.filter(q => q.lowers);
   static by(id){ return this.RULES.find(q => q.id === id); }
   /* the facts of a sentence are read once; the lines already asked for its earlier words are not asked again */
   static seen = new WeakMap();
-  static sent(rows){ let S = this.seen.get(rows); if (!S) { S = { L: [], R: null }; this.seen.set(rows, S); /* before the facts: they ask for the lines, and the lines for this */ S.R = Nahw374.facts(rows, j => this.line(rows, j)); S.R.forEach((r, i) => { if (r && r.noun && r.v === "nasb" && !this.def(r) && this.tan(r)) r.msd = this.msd(rows[i], r.w); }); } return S; }
+  static sent(rows){ let S = this.seen.get(rows); if (!S) { S = { L: [], R: null }; this.seen.set(rows, S); /* before the facts: they ask for the lines, and the lines for this */ S.R = Nahw374.facts(rows, j => this.line(rows, j)); S.R.forEach((r, i) => { if (r && r.noun && r.v === "nasb" && !this.def(r) && this.tan(r)) r.msd = this.msd(rows[i], r.w); if (r && r.stop && /[.!؟]\s*$/.test(String(rows[i].w || "") + String(rows[i].punct || ""))) r.full = true; }); } return S; }
   /* a maṣdar by its form or by the lexicon, or a word the lexicon does not hold */
   static msd(row, w){ try { if (/^(?:lex|shape)$/.test(MansubEngine.masdar(row, w) || "")) return true; const l = MansubEngine.lx(w); return !(l && MansubEngine.gloss(l)); } catch (e) { return false; } }
   static line(rows, j){ const S = this.sent(rows); return S.L[j] || (S.L[j] = Murib.line(rows, j) || {}); }
@@ -63797,18 +63968,23 @@ class Burhan495 {
   static same(a, b){ return !!a && !!b && (this.SAME[a] || a) === (this.SAME[b] || b); }
   /* the other half of the proof «jarr»: where the noun after it is proved to be in jarr by this very letter, the letter is no other word */
   static letter(R, i){ const r = R[i], q = this.by("jarr"), a = r && !r.noun && !r.verb && /^حرف جر/.test(r.L) ? q.read(R, i + 1) : null; return !!a && a.o[0] === i; }
+  /* a proof is «certain» only where a frame of Itar495 places the word with the same office and the same governor */
+  static framed(R, i, q, g){ return !!Itar495.of(R, i, q.office, g); }
   static harf(rows, i, mb){ return this.letter(this.facts(rows, i, mb), i) && ![i, i + 1].some(j => this.derived(rows, j)); }
   static derived(rows, i){ const f = (rows[i] || {}).fil371; return !!f && f.by === "rule"; }
   /* the proof of the office the line itself names, or nothing */
   static of(rows, i, mb, role){ const R = this.facts(rows, i, mb); if (!R[i] || !R[i].noun) return null; const d = Yaqin369.read(mb && mb.ar || ""); if (d.cls !== "noun" || d.offered.length) return null; role = role || d.role;
     for (const q of this.PROOFS) if (this.same(q.office, role)) { const a = q.read(R, i); if (a) return Object.assign({ rule: q }, a); } return null; }
   static DOUBT = ["sila", "kawn", "qata", "tamm"];
-  static doubt(rows, i, mb, y){ if (!y || y.tier !== "certain" || !/^(?:fail|ismKana)$/.test(y.role || "") || !mb || !Array.isArray(rows)) return y; const R = this.facts(rows, i, mb), r = R[i], q = this.by(y.role === "fail" ? "fail" : "kana1"), a = r && r.noun && r.v === "raf" && q.at(R, i, r);
-    if (a && this.DOUBT.some(h => !(h === "sila" && (R[a.o[0]] || {}).enc) /* «الَّذِي أَطْلَقَهُ الْوَلَدُ»: the verb has its ʿāʾid */ && q.silent.includes(h) && !this.HOLD[h].off && this.HOLD[h].at(R, i, r, a.o[0]))) { y.tier = "likely"; delete y.cert495; } return y; }
+  /* «إِنَّ دَاخِلَ الصُّنْدُوقِ كَنْزًا»: the noun of «إِنَّ» may be the later one in tanwīn */
+  static late(R, i){ for (let j = i + 1; j < R.length && !R[j - 1].stop && !R[j].verb && !(R[j].noun && R[j].v === "raf"); j++) if (R[j].noun && R[j].v === "nasb" && this.tan(R[j])) return true; return false; }
+  static doubt(rows, i, mb, y, tv){ if (!y || y.tier !== "certain" || !/^(?:fail|ismKana|ismInna)$/.test(y.role || "") || !mb || !Array.isArray(rows)) return y; const R = this.facts(rows, i, mb), r = R[i], q = this.by({ fail: "fail", ismKana: "kana1", ismInna: "inna1" }[y.role]), a = r && r.noun && r.v === q.needs && q.at(R, i, r);
+    if (a && (y.role === "ismInna" ? this.zarf(r) || this.late(R, i) /* «إِنَّ الْيَوْمَ عِنْدَنَا ضَيْفًا»: when, or its noun */ : y.role === "fail" && !tv && this.marked(r.w) && !/[\u064B-\u0652\u0670]/.test(R[a.o[0]].w) /* «كتب الدَّرْسُ»: its voice is not written */ || y.role === "fail" && (R[a.o[0] - 1] || {}).b === "ما" && this.INNA.test((R[a.o[0] - 2] || {}).b || "") /* «إِنَّ مَا يَنْفَعُكَ الْعِلْمُ»: after «إِنَّ» it is «that which» */)) { y.tier = "likely"; delete y.cert495; return y; }
+    if (a && this.DOUBT.some(h => !(h === "sila" && /^ه/.test((R[a.o[0]] || {}).enc || "")) /* «الَّذِي أَطْلَقَهُ الْوَلَدُ»: the verb has its ʿāʾid */ && q.silent.includes(h) && !this.HOLD[h].off && this.HOLD[h].at(R, i, r, a.o[0]))) { y.tier = "likely"; delete y.cert495; } return y; }
   static prove(rows, i, mb, tv, y){ if (!y || y.tier === "certain" || !mb || !Array.isArray(rows) || typeof DabtEngine !== "undefined" && DabtEngine._depth361 > 0) return y;
     if (tv || Nahw369.eng.has(rows)) return y.tier === "open" ? this.lift(rows, i, mb, y) : y;
     if (y.tier === "likely" && this.harf(rows, i, mb)) { y.tier = "certain"; y.alts = []; y.cert495 = "harf"; return y; }
-    const a = y.role && this.of(rows, i, mb, y.role); if (!a) return y; const q = a.rule; if (q.tier === "certain" && ![i, ...a.o].some(j => this.derived(rows, j))) { y.tier = "certain"; y.alts = []; y.cert495 = q.id; } else if (y.tier === "open") { y.tier = "likely"; y.cert495 = q.id; } return y; }
+    const a = y.role && this.of(rows, i, mb, y.role); if (!a) return y; const q = a.rule; if (q.tier === "certain" && this.framed(this.facts(rows, i, mb), i, q, a.o[0]) && ![i, ...a.o].some(j => this.derived(rows, j))) { y.tier = "certain"; y.alts = []; y.cert495 = q.id; } else if (y.tier === "open") { y.tier = "likely"; y.cert495 = q.id; } return y; }
   /* typed bare: the endings are ours, so nothing is proved; an open word is «likely» where a proof would hold on our own vowels, and a verb is where its doer or its object is */
   static lift(rows, i, mb, y){ const R = this.facts(rows, i, mb); if (!R[i]) return y; if (R[i].noun) { const a = y.role && this.of(rows, i, mb, y.role); if (a && a.rule.bare && !(a.rule.loose && a.rule.loose(R, i))) { y.tier = "likely"; y.cert495 = a.rule.id; } return y; }
     if (R[i].verb && !this.passive(R[i])) for (let j = i + 1; j < R.length && j <= i + 3 && !R[j - 1].stop; j++) { if (!R[j].noun) continue; const L = this.line(rows, j), a = this.of(rows, j, L); if (a && a.rule.bare && a.o[0] === i && /^(?:fail|maful)$/.test(a.rule.id) && !(a.rule.id === "fail" && !LazimEngine.lazim(String((rows[i] || {}).lemma || ""))) /* «فتح الباب», «سرقت السيارة» may be the passive: only a verb the corpus knows without an object needs none */) { y.tier = "likely"; y.cert495 = "fiil-" + a.rule.id; break; } } return y; }
