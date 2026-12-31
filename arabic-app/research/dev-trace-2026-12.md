@@ -3495,3 +3495,26 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
   - tas495 de5b1b4a: the new look of Deck, Progress, story head and story end, five steps built; two second readers at work.
 - **Disk:** 3.4 GB free; the voice trial's Python environment (1.7 GB, list of packages kept) removed.
 - **Not pushed:** all of v495 and v496. **Next:** the three v495 streams into `tmp/rel495`, records, figures, whole suite. Newest Actions run 52156989769 (27 December, success).
+## 2026-12-31 12:25 UTC — the freeze at the first letter is cut and with its second reader; the names guard mended by rule and read again; the look mended after two readers; v496's tales ready
+
+**State.** v494 is live. Nothing of v495 or v496 is pushed as code. The release tree `tmp/rel495` stands at 00e1c6b1 and still waits for three streams: mot495, the new ad495, ilk495. Nothing new from the owner since 30 Dec; the reading page still has 67 answers of 403. Newest Actions run: 52156989769 (deploy of v494, success, 27 Dec). Disk 4.8 GB free.
+
+**Landed since 10:24 (local commits, not pushed)**
+- **ilk495** 11db36ed (`scratchpad/ilk495`): the first typed letter in a room of the Atölye. Each room now names the tables its answer reads; they are built in slices and the old reading is replaced by the newer letter. Longest single task at 4x slowed processor, live v494 → now: Zabt 4,103 → 159 ms, Anla 4,260 → 212, Tertîb 4,527 → 194; rooms that froze while opening: Kavâid 6,105 → 115, Kernel 4,242 → 103. 300 texts in ten rooms give the same answers as before. A second reader is at work.
+  - Not reached: the aim of 200 ms in every run (Anla 190–258, once 340; Damîr once 305; Vücûh once 238). A whole sentence pasted on a cold page can still make one task of 554 ms in Kavâid. In Vücûh the answer itself stands about 2 to 4 s later than before, counted from the letter. Most figures are single runs on a busy machine.
+- **ad495** c8ebe710, c173f724 (`scratchpad/ad495`): the last mend by rule (Deed495). The fifth reader's rows 409 → 817 of 821 right; the older readers' lists 2,180 of 2,201; three sweeps 0 wrong (8,148 verb frames, 2,096 name answers, the 1,000 commonest words). The question «who is called?» lost 131 of its 431 rows because their word is no munādā. A fresh reader is at work; after it only one closing turn. These lists are seen lists: they do not say how the guard does on new sentences.
+  - Left open: «يَا أَبَا طَالِبٍ» and names ending in ى still get a wrong sign in the lab's nidāʾ teaching; «ما ظلمهم الله» still shows «ما» as «olan şey».
+- **tas495** (v496) 8ea2d5bc (`scratchpad/tas495`): two second readers said «mend first»; their 21 points are written as mended, the mender is closing. Heaviest: the amber star stood at the end of 18 of 21 Qurʾān stories and 5 of 6 ḥadīth stories although the design rule forbids it (it stood there before this stream too, so it is also on the live site); in the dark looks a veil dimmed the whole end of a story.
+- **kel495** 41b83a45 (8 originals of Kalīla) and **yen495** 7a37add3 (12 easy tales): both mended after their second readers, ready for v496, all marked `pending-scholarly-review`.
+
+**Running**
+- mot495 closing turn (`scratchpad/mot495`): measured, 0 false «kesin» of the new gauge on the regression file, 1,255 right; 12 files not committed yet. No reading follows it.
+- ad495 fresh reader; ilk495 second reader; tas495 mender.
+
+**Found wrong**
+- An agent of tas495 ran a recursive search for a function's name over the whole of `arabic-app/content`, so the program also read through `content/eval` with the locked files in it. It reports that three lines were printed, all page code from `content/user-uploads`, and nothing of a locked file. Nothing was used. Later searches name their files.
+- Red on the release tree itself, not from these streams: «v374-QWD» (stored record stale, 7 of 264; renewed at the end) and «v371-P» (places in al-Nadwī's Sīra, chapters 118–148, that nobody has judged yet). The second needs a judgement before v495 can be green.
+
+**Next.** Merge mot495, ad495 and ilk495 into the release tree as each closes, then the ready tables, the refit, the records, the whole suite.
+
+**Waiting on people.** The owner's open questions as in the entries before; nothing in the work waits for them.
