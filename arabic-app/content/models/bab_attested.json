@@ -1,8 +1,8 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 119,
+ "roots": 118,
  "bySrc": {
-  "text": 73,
+  "text": 72,
   "pairs+text": 42,
   "majority+text": 3,
   "majority+pairs+text": 1
@@ -12,17 +12,17 @@
   "hasiba": 7,
   "samia": 13,
   "fataha": 33,
-  "daraba": 27,
+  "daraba": 26,
   "karuma": 3
  },
  "precisionOnPackageRoots": {
-  "agree": 354,
+  "agree": 357,
   "disagree": 15,
   "agreeByMajority": 44,
   "disagreeByMajority": 7,
   "byClass": {
    "assimilated": {
-    "agree": 6,
+    "agree": 7,
     "disagree": 0
    },
    "defective": {
@@ -34,7 +34,7 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 261,
+    "agree": 263,
     "disagree": 11
    }
   }
@@ -233,19 +233,6 @@
     "insaf-ibn-al-anbari-src.txt يَجْدَعُ",
     "insaf-ibn-al-anbari-src.txt يَجْدَعُ",
     "suwar-min-hayat-al-sahaba-src.txt فَيَجْدَعُ"
-   ]
-  },
-  {
-   "root": "ج ذ ب",
-   "bab": "daraba",
-   "src": [
-    "text"
-   ],
-   "n": 4,
-   "at": [
-    "suwar-min-hayat-al-sahaba-src.txt يَجْذِبُهُمْ",
-    "suwar-min-hayat-al-sahaba-src.txt فَجَذَبْنَاهُمَا",
-    "suwar-min-hayat-al-sahaba-src.txt وَيَجْذِبُهُ"
    ]
   },
   {
@@ -1704,16 +1691,16 @@
     "i": 3
    },
    "pres": {
-    "u": 16,
+    "u": 18,
     "a": 4
    },
    "at": [
     "al-sira-al-nabawiyya-nadwi:130:s3:5 وَيَبْعُدُ",
+    "al-sira-al-nabawiyya-nadwi:147:s2:2 يَبْعُدْ",
     "muallaqat-tarafa:12:s1:12 وَيَبْعُدِ",
     "al-sira-al-nabawiyya-nadwi:130:s3 وَيَبْعُدُ",
-    "muallaqat-tarafa:12:s1 وَيَبْعُدِ",
-    "qisas-al-nabiyyin-1:16:s7 يَبْعُدَ",
-    "qisas-al-nabiyyin-1:17:s9 يَبْعُدَ"
+    "al-sira-al-nabawiyya-nadwi:147:s2 يَبْعُدْ",
+    "muallaqat-tarafa:12:s1 وَيَبْعُدِ"
    ]
   },
   {
@@ -1847,17 +1834,17 @@
     "a": 1
    },
    "pres": {
-    "u": 6,
+    "u": 8,
     "a": 131,
     "i": 28
    },
    "at": [
     "al-kafiya:21:s4:22 وَحَسِبُوا",
     "al-kafiya:24:s6:4 وَحَسِبْتُ",
+    "al-sira-al-nabawiyya-nadwi:146:s9:10 يَحْسُبُونَ",
     "al-usul-al-munifa:26:s2:26 يَحْسُبَ",
     "al-usul-al-munifa:3:s1:39 نَحْسَبُهُ",
-    "hadith-muallim-abu-rifaa-wa-al-kursi:1:s6:3 حَسِبْتُ",
-    "izhar-al-asrar:9:s3:26 وَحَسِبْتُ"
+    "hadith-muallim-abu-rifaa-wa-al-kursi:1:s6:3 حَسِبْتُ"
    ]
   },
   {
@@ -2057,7 +2044,7 @@
   {
    "root": "ص ب غ",
    "past": {
-    "a": 1
+    "a": 2
    },
    "pres": {
     "a": 1,
@@ -2066,6 +2053,7 @@
    },
    "at": [
     "qisas-al-nabiyyin-1:9:s32:4 وَصَبَغُوهُ",
+    "ulama-umm-ibn-sirin:1:s3:6 صَبَغَ",
     "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَصْبَغ",
     "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَصْبُغ",
     "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَصْبِغ",
@@ -2257,7 +2245,7 @@
    "pres": {
     "u": 80,
     "i": 70,
-    "a": 411
+    "a": 412
    },
    "at": [
     "marah-al-arwah:43:s4 فَعُلَ يَفْعُلُ",
@@ -2419,19 +2407,19 @@
   {
    "root": "ك ب ر",
    "past": {
-    "i": 4,
+    "i": 5,
     "u": 6
    },
    "pres": {
     "u": 4
    },
    "at": [
+    "hadith-sira-sahl-al-ghanam:1:s1:1 كَبِرَ",
     "musa-fi-madyan:1:s2:1 وَكَبِرَ",
     "musa-wa-firawn:2:s11:1 وَكَبِرَ",
     "zakariyya-wa-yahya:2:s3:5 كَبِرْتُ",
     "qisas-al-nabiyyin-4:4:s3 كَبُرَتْ",
-    "zakariyya-wa-yahya:2:s3 كَبِرْتُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَكْبُرُ"
+    "zakariyya-wa-yahya:2:s3 كَبِرْتُ"
    ]
   },
   {
@@ -2626,17 +2614,17 @@
     "a": 43
    },
    "pres": {
-    "i": 19,
+    "i": 22,
     "a": 4,
     "u": 2
    },
    "at": [
     "al-asad-wa-al-arnab:4:s2:10 وَهَلَكَ",
+    "al-sira-al-nabawiyya-nadwi:148:s6:12 يَهْلِكَ",
+    "al-sira-al-nabawiyya-nadwi:149:s3:10 أَهْلِكَ",
     "al-usul-al-munifa:2:s23:29 هَلَكَ",
     "ashab-al-fil:1:s8:1 فَهَلَكَ",
-    "bayan-al-rajul-fi-al-bir:1:s12:13 فَهَلَكَ",
-    "fiqh-hidaya-al-wadia:1:s1:8 هَلَكَتْ",
-    "fiqh-mukhtar-al-ariya:1:s3:3 فَهَلَكَتْ"
+    "bayan-al-rajul-fi-al-bir:1:s12:13 فَهَلَكَ"
    ]
   }
  ],
