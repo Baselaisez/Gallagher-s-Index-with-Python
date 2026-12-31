@@ -1,10 +1,10 @@
-"""al-Nadwī, al-Sīra al-Nabawiyya — chapter 146: «الحكمة البليغة في الدّعوة والتّعليم», Shamela p. 177, printed p. 186: the whole section under the editor's bracketed heading (the
+"""al-Nadwī, al-Sīra al-Nabawiyya — chapter 146: «الحكمة البليغة في الدّعوة والتّعليم», Shamela pp. 176–177, printed pp. 185–186: the whole section under the editor's bracketed heading (the
 heading not shown): what the station of prophethood is, Abū Lahab's answer, and the enemy that hides within. «وكان ذلك تعريفا بمقام النّبوّة» to «… كل فزع .». v495-NDW, round 8."""
 from sira495_common import *
 
 N_ = 146
 TITLE = {"ar": "الْحِكْمَةُ الْبَلِيغَةُ فِي الدَّعْوَةِ وَالتَّعْلِيمِ", "en": "The Eloquent Wisdom of the Call", "tr": "Dâvet ve Öğretmede Beliğ Hikmet"}
-META = {"pages": "186", "en": "that saying showed what the station of prophethood is; Abū Lahab answered rudely; and the Prophet (peace and blessings be upon him) had pointed out with wisdom that the worst enemy lies hidden within: ignorance of the Creator, shirk and the following of desires (s1–s9)",
+META = {"pages": "185–186", "en": "that saying showed what the station of prophethood is; Abū Lahab answered rudely; and the Prophet (peace and blessings be upon him) had pointed out with wisdom that the worst enemy lies hidden within: ignorance of the Creator, shirk and the following of desires (s1–s9)",
         "tr": "bu söz nübüvvet makamının ne olduğunu gösterdi; Ebû Leheb kaba bir karşılık verdi; Resûlullah (sallallâhu aleyhi ve sellem) hikmetle en azılı düşmanın insanın içinde gizlendiğine dikkat çekmişti: Yaratan'ı bilmemek, şirk ve arzulara uymak (s1–s9)"}
 NBN = "النَّبِيِّ|the Prophet|Peygamber"; QW = "الْقَوْمِ|the people|kavim"; AD = "الْعَدُوِّ|the enemy|düşman"; AL = "اللهِ|Allah|Allah"
 JHL = "الْجَهْلُ|ignorance|el-cehl"; TAR = "تَعْرِيفًا|a making known|ta'rîfen"
@@ -37,7 +37,7 @@ S = [
   O("وَلَا", "la-nafiya", "part", "atf-nasaq la-nafiya", "الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَوْكِيدِ النَّفْيِ|The waw conjoins; لَا is added to strengthen the negation|Vâv atıf; «lâ» nefyi te'kîd için ziyadedir", pre=("wa",)),
   W("أُسْلُوبٌ", "uslub", "atf", "raf", "a manner|bir üslûp", "طَرِيقٌ|a way|tarîkun"), W("أَوْضَحَ", "awdah", "atf", "nasb", "clearer|daha açık", "أَقْصَرَ|shorter|aksara", g=("ism-tafdil", "mamnu-min-sarf")), H("مِنْ", "min", "than|-den"),
   SEAT("هٰذَا", "hadha", "this", "jarr", "بِـ«مِنْ»، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«أَوْضَحَ»|after min, «this» — the phrase hangs on «clearer»|«min» ile, «bu» — câr-mecrûr «evdaha» kelimesine müteallik"), W("الْأُسْلُوبِ", "uslub", "badal", "jarr", "manner|üslûp", "هٰذَا|this|hâzâ", p=".")]),
- SEN(4, "The people fell silent, but Abū Lahab said: «Perdition to you for the rest of the day! Did you call us only for this?»", "Kavim sustu; ama Ebû Leheb dedi ki: «Bütün gün sana yazıklar olsun! Bizi yalnız bunun için mi çağırdın?»",
+ SEN(4, "The people fell silent, but Abū Lahab said: «Perdition to you for the rest of the day; did you call us only for this?»", "Kavim sustu; ama Ebû Leheb dedi ki: «Bütün gün sana yazıklar olsun; bizi yalnız bunun için mi çağırdın?»",
  [VB("فَسَكَتَ", "sakata", "fell silent|sustu", "past", pre="fa"), W("الْقَوْمُ", "qawm", "fail", "raf", "the people|kavim", p="،"),
   O("وَلٰكِنَّ", "lakinna", "part", "inna-wa-akhawatuha kaanna-lakinna-layta-laalla-fil-kafiya", "الْوَاوُ عَاطِفَةٌ، وَلٰكِنَّ حَرْفُ اسْتِدْرَاكٍ وَنَصْبٍ|The waw conjoins; «but», a particle that corrects and gives nasb|Vâv atıf; «lâkinne» istidrâk ve nasb harfi", pre=("wa",)),
   ABU("nasb", "iinna", "لٰكِنَّ|lākinna|lâkinne"), NM("لَهَبٍ", "lahab", "mi", "jarr", "Lahab|Leheb"),

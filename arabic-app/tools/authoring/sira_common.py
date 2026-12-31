@@ -90,7 +90,7 @@ CHAPTER_IDS = [
     (146, "الحكمة البليغة في الدعوة والتعليم", 176),
     (147, "إظهار قومه العداوة وحدب أبي طالب عليه", 177),
     (148, "بين رسول الله صلى الله عليه وسلم وأبي طالب", 178),
-    (149, "لو وضعوا الشمس في يميني والقمر في يساري", 178),
+    (149, "بين رسول الله صلى الله عليه وسلم وأبي طالب", 178),   # his own section goes on; the editor's bracketed heading quotes the weak report, and that is no title of ours
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "

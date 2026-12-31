@@ -18,12 +18,13 @@ Her satıra «olur», «olmaz» ya da doğrusunu yazmanız yeter.
 10. **48, 6.** «وَإِيَّاكَ»: «نُنَازِلَهُ»daki zamire ma'tûf. Mef'ûlün maah mı denmeli?
 11. **48, 7.** «وَلَمْ يَطِبْ نَفْسًا بِإِسْلَامِ رَسُولِ اللهِ»: buradaki «إِسْلَام» «teslim etme» diye çevrildi (أَسْلَمَهُ إِلَيْهِمْ).
 12. **49, 2.** «يَا عَمِّ»: kesre ile, mütekellim yâsı düşmüş.
+13. **42, 7** ve **47, 2.** «حَتَّى فَشَا …», «حَتَّى ذَكَرَ …»: mâzî fiilden önce «hattâ» ibtidâ harfi, ardındaki cümle ibtidâiyye sayıldı (eski bölümlerde de öyle). Yoksa cer harfi, ardında mukadder «en» mi denmeli?
 
 ## 49. bölümdeki zayıf hadis
 
-«Güneşi sağ elime, ayı sol elime koysalar…» sözünün (2. ve 3. cümle) yanında «Zayıf hadis» yazar; dokununca şu çıkar: *«Elbânî (Gazzâlî'nin Fıkhu's-sîre'sine notu, s. 117: «zayıf hadis», senedi kopuk; Sahîhu's-sîreti'n-nebeviyye, s. 143, ve ed-Daîfe 913)»*. Söz hiçbir sade anlatıma, oyuna ya da başlığa alınmadı.
+«Güneşi sağ elime, ayı sol elime koysalar…» sözünün (2. ve 3. cümle) yanında «Zayıf hadis» yazar; dokununca şu çıkar: *«Elbânî (Gazzâlî'nin Fıkhu's-sîre'sine notu, s. 117: «zayıf hadis», senedi kopuk; Sahîhu's-sîreti'n-nebeviyye, s. 143, ve ed-Daîfe 913)»*. Söz hiçbir sade anlatıma, oyuna, bölüm sorusuna ya da başlığa alınmadı. (Basmanın naşiri bu parçaya köşeli ayraç içinde o sözü başlık koymuş; biz Nedvî'nin kendi başlığını yazdık: «Resûlullah ﷺ ile Ebû Tâlib Arasında».)
 
-13. Not böyle uygun mu?
+14. Not böyle uygun mu?
 
 ## Dört sade anlatım
 
@@ -45,9 +46,9 @@ Peygamber ﷺ'in sözleri kaynaktaki lafzıyla durur (aşağıda koyu). Öteki c
 
 أَخْفَى النَّبِيُّ ﷺ دَعْوَتَهُ ثَلَاثَ سَنَوَاتٍ. ثُمَّ أَمَرَهُ اللَّهُ أَنْ يُظْهِرَهَا. فَصَعِدَ جَبَلَ الصَّفَا، وَنَادَى: **يَا صَبَاحَاهْ!** وَهَذَا نِدَاءُ مَنْ يَرَى الْعَدُوَّ. فَاجْتَمَعَ النَّاسُ إِلَيْهِ. وَمَنْ لَمْ يَجِئْ أَرْسَلَ رَجُلًا. فَقَالَ: **أَرَأَيْتُمْ إِنْ أَخْبَرْتُكُمْ أَنَّ خَيْلًا تَخْرُجُ مِنْ سَفْحِ هَذَا الْجَبَلِ، أَكُنْتُمْ مُصَدِّقِيَّ؟** قَالُوا: مَا جَرَّبْنَا عَلَيْكَ كَذِبًا. قَالَ: **فَإِنِّي نَذِيرٌ لَكُمْ بَيْنَ يَدَيْ عَذَابٍ شَدِيدٍ.** فَسَكَتَ الْقَوْمُ.
 
-14. Dört metin böyle kalabilir mi? Ebû Leheb'in sözü bilerek alınmadı.
-15. «Koyun Güderdi»de «ثُمَّ بَعَثَ اللَّهُ مُحَمَّدًا ﷺ نَبِيًّا» dedik. İsmi yerine yalnız «بَعَثَهُ» mü denmeli?
+15. Dört metin böyle kalabilir mi? Ebû Leheb'in sözü bilerek alınmadı.
+16. «Koyun Güderdi»de «ثُمَّ بَعَثَ اللَّهُ مُحَمَّدًا ﷺ نَبِيًّا» dedik. İsmi yerine yalnız «بَعَثَهُ» mü denmeli?
 
 ## Eski bir soru
 
-16. «Kasasü'n-nebiyyîn» 2, 12. bölümde «elek» için «مِنْخَلَة» yazılı. Sözlüklerde «مُنْخُل» geçer. Sizin basmanızda ne yazıyor? Siz söyleyene kadar değiştirilmedi.
+17. «Kasasü'n-nebiyyîn» 2, 12. bölümde «elek» için «مِنْخَلَة» yazılı. Sözlüklerde «مُنْخُل» geçer. Sizin basmanızda ne yazıyor? Siz söyleyene kadar değiştirilmedi.

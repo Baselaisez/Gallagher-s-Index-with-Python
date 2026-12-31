@@ -1,10 +1,11 @@
-"""al-Nadwī, al-Sīra al-Nabawiyya — chapter 149: «لو وضعوا الشّمس في يميني والقمر في يساري», Shamela pp. 178–179, printed pp. 187–188: the whole section. «وظنّ رسول الله …» to «فو الله لا
+"""al-Nadwī, al-Sīra al-Nabawiyya — chapter 149: «بين رسول الله صلى الله عليه وسلم وأبي طالب», the end of al-Nadwī's own section, Shamela pp. 178–179, printed pp. 187–188. The editor put a bracketed
+heading of his own here («لو وضعوا الشمس في يميني …»): it quotes the weak report, so it is not our title. «وظنّ رسول الله …» to «فو الله لا
 أسلمك لشيء أبدا». The answer «لو وضعوا الشمس في يميني …» comes from Ibn Isḥāq with a broken chain and the critics call it weak: the note is in the attribution and in
 `content/yaninda495.json`. v495-NDW, round 8."""
 from sira495_common import *
 
 N_ = 149
-TITLE = {"ar": "لَوْ وَضَعُوا الشَّمْسَ فِي يَمِينِي وَالْقَمَرَ فِي يَسَارِي", "en": "If They Put the Sun in My Right Hand and the Moon in My Left", "tr": "Güneşi Sağ Elime, Ayı Sol Elime Koysalar"}
+from sira_ch148 import TITLE   # one section, one heading (as in ch. 143–145)
 META = {"pages": "187–188", "en": "the Messenger of Allah (peace and blessings be upon him) answered that he would not leave this matter whatever they gave him; he wept and rose; and Abū Ṭālib called him back: «Go and say what you like; by Allah, I shall never give you up» (s1–s7) — the report of «If they put the sun in my right hand …» has a WEAK chain: al-Albānī (on al-Ghazālī's Fiqh al-sīra, p. 117, «a weak report», its chain broken; Ṣaḥīḥ al-sīra al-nabawiyya, p. 143, and al-Ḍaʿīfa 913)",
         "tr": "Resûlullah (sallallâhu aleyhi ve sellem) ne verseler bu işi bırakmayacağını söyledi, gözleri yaşardı ve kalktı; Ebû Tâlib onu geri çağırdı: «Git, dilediğini söyle; vallahi seni asla teslim etmem» (s1–s7) — «Güneşi sağ elime …» rivayetinin senedi ZAYIF: Elbânî (Gazzâlî'nin Fıkhu's-sîre'sine notu, s. 117: «zayıf hadis», senedi kopuk; Sahîhu's-sîreti'n-nebeviyye, s. 143, ve ed-Daîfe 913)"}
 NBN = "النَّبِيِّ|the Prophet|Peygamber"; TL = "أَبِي طَالِبٍ|Abū Ṭālib|Ebû Tâlib"; QW = "الْقَوْمِ|the people|kavim"; AM = "الْأَمْرِ|this matter|bu iş"

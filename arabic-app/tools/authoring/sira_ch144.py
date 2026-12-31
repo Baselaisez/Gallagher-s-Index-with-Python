@@ -5,7 +5,7 @@ from sira495_common import *
 
 N_ = 144
 TITLE = {"ar": "الدَّعْوَةُ جِهَارًا عَلَى جَبَلِ «الصَّفَا»", "en": "The Call Made Openly on Mount al-Ṣafā", "tr": "Safâ Tepesinde Açıktan Dâvet"}
-META = {"pages": "185", "en": "he climbed al-Ṣafā and called «Yā ṣabāḥāh!», the cry the Arabs knew for an enemy's raid; Quraysh gathered, and he asked them whether they would believe him if he told them of horsemen behind the mountain (s1–s7)",
+META = {"pages": "185", "en": "he climbed al-Ṣafā and called «Yā ṣabāḥāh!», the cry the Arabs knew for an enemy's raid; Quraysh gathered, and he asked them whether they would believe him if he told them of horsemen at the foot of the mountain (s1–s7)",
         "tr": "Safâ'ya çıkıp «Yâ sabâhâh!» diye seslendi: Arapların düşman baskını için bildiği sesleniş; Kureyş toplandı, o da dağın eteğinde atlılar olduğunu haber verse kendisine inanıp inanmayacaklarını sordu (s1–s7)"}
 NBN = "النَّبِيِّ|the Prophet|Peygamber"; INS = "إِنْسَانٌ|a man|insânün"; QR = "قُرَيْشٍ|Quraysh|Kureyş"
 HOCA = [("ch. 144: the report is in al-Bukhārī (4770, 4971) and Muslim (208); the wording here is al-Nadwī's, who joins the versions — al-Bukhārī 4971 has «أَرَأَيْتُمْ إِنْ أَخْبَرْتُكُمْ أَنَّ خَيْلًا تَخْرُجُ مِنْ سَفْحِ هَذَا الْجَبَلِ، أَكُنْتُمْ مُصَدِّقِيَّ؟»",
@@ -36,7 +36,7 @@ S = [
   PR("بِخَطَرِ", "bi", "khatar", "the danger of|tehlikesi", "v:أَحَسَّ|sensed|ehasse", mudaf=True), W("عَدُوٍّ", "aduww", "mi", "jarr", "an enemy|bir düşman", p="،"),
   VB("يُغِيرُ", "aghara", "raids|baskın yapar", "raf", "هُوَ|الْعَدُوِّ|the enemy|düşman", g=("form-iv-verbs", "hollow-verbs", "jumla-sifa"), cl="وَالْجُمْلَةُ فِي مَحَلِّ جَرٍّ نَعْتٌ لِـ«عَدُوٍّ»|the clause is an adjective of «an enemy», in the seat of jarr|cümle «adüvvin» kelimesinin na'tı, mahallen mecrûr"),
   H("عَلَى", "ala", "upon|üzerine"), W("بَلَدٍ", "balad", "maj", "jarr", "a town|bir belde", by="عَلَى", hang="v:يُغِيرُ|raids|yuğîru", p="،"),
-  O("أَوْ", "aw", "part", "atf-nasaq", "حَرْفُ عَطْفٍ لِلتَّخْيِيرِ مَبْنِيٌّ عَلَى السُّكُونِ|«Or», a conjunction|«Ev» («ya da») atıf harfi"), H("عَلَى", "ala", "upon|üzerine"),
+  O("أَوْ", "aw", "part", "atf-nasaq", "حَرْفُ عَطْفٍ لِلتَّقْسِيمِ مَبْنِيٌّ عَلَى السُّكُونِ|«Or», a conjunction (dividing the cases)|«Ev» («ya da») atıf harfi (taksim için)"), H("عَلَى", "ala", "upon|üzerine"),
   W("قَبِيلَةٍ", "qabila-tribe", "maj", "jarr", "a tribe|bir kabile", by="عَلَى", hang="x:بِـ«يُغِيرُ»، مَعْطُوفَانِ عَلَى «عَلَى بَلَدٍ»|«raids», conjoined to «upon a town»|«alâ beledin» üzerine ma'tûf olarak «yuğîru» fiiline", p="،"),
   H("عَلَى", "ala", "in (a state of)|üzere"), W("غَفْلَةٍ", "ghafla", "maj", "jarr", "unawareness|habersizlik", by="عَلَى", hang="x:بِمَحْذُوفٍ حَالٍ|an omitted ḥāl|mahzûf hâle"),
   JH("مِنْهُمَا", "min", "هُمَا", "الْبَلَدِ وَالْقَبِيلَةِ|the town and the tribe|belde ile kabile", "n:غَفْلَةٍ|unawareness|gafletin", "of both|ikisinin", p="،"),
