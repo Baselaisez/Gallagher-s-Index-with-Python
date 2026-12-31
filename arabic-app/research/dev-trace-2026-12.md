@@ -3463,3 +3463,19 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **kel495** (efe9baac): eight originals written, own checks green, hosted copy next. **yen495** (ea125db5): twelve tales written and read, last audits queued.
 - **Not reached by hiz495:** single first questions over 200 ms on a loaded machine; the shop's answer 790 ms in 1 of 8 runs; gKinds 784 ms as in v494; the complete word card about 69 s at 1.6 Mbps.
 - **Next:** mot495 merged after its reader, refit chain, whole suite on the merged tree. Newest Actions run still 52156989769 (27 December, success). Free disk 5.1 GB.
+## 2026-12-31 08:25 UTC — v495: the last mend of «kesin» done and being read, the models fitted on the merged shelf; v496: keyboard done, twelve easy tales written, design started
+
+- **The owner:** no new message; reading page 67 answers, none new.
+- **Rule engine (mot495, a89fcaec, `$S/mot495`):** the fourth reader (06:44) said «mend first»: 466 new sentences, 703 «kesin», 66 false ones of this stream in five frames (iḍāfa 21, mafʿūl bih 21, doer 15, ʿaṭf 7, kāna 2) and 17 old ones that the live page has too.
+  - Mended by conditions, not by lists of exceptions; the elatives and names read as verbs (أَكْبَرُ وَلَدٍ) mended in the older gauge as well (`Qadim495`).
+  - On the 2,077 regression sentences: ours 66 → 0 false, 537 → 509 right; older gauge 35 → 5 false, 2,119 → 2,113 right. No iʿrāb line of the shelf moved. Shelf, levels 1–3: 3,212 certain nouns by the shelf count (3,237 before the mend, 2,269 on the base page).
+  - Two last readers are at work. **Rule that ends the loop:** a frame that still breaks on an ordinary sentence loses its «kesin» in this release.
+- **Models fitted on the merged tree** (00e1c6b1, without mot495): iʿrāb 2,832 weights, 99,180 rows, held-out 66.64 / 81.58 (was 66.53 / 81.47); bāb model. The slow checks are green with it (v341, v343, v350, v354, v491-FST, Order ledger): 27 PASS, 1 FAIL (v374-QWD, the twin's record, renewed at the end). The guess of 06:31, one stale model, is confirmed. The run was cut by its own 30-minute limit; the step of the figures is run again after mot495.
+- **Names guard and games wall (ad495):** two readers with words from outside the table: 22 + 17 findings, both «mend first». Among them: يُرَبِّي taken for «Rab», بِزَيْدٌ corrected with a false rule, صَالِحٌ taken for the prophet, names pasted from a muṣḥaf not known, verses still asked in gJinas and in 66 catechism rows. Mender at work since 07:46. Their slow times (gJinas 16.4 s, gDuel 16.9 s at 4x CPU) were measured with the stale model and are to be measured again.
+- **«games: role game»** fails on the untouched base page too when only its group is run: not a fault of the merge.
+- **v496:**
+  - klv495 done (f8383430): keyboard and table, five faults of its reader mended. Seen there, not mended: the first letter in Zabt holds the page 2.5–3.4 s even on a fast machine; being measured now on the base and the merged page.
+  - yen495 (56449b82): twelve easy tales written; second reader: mend first, small (20 verbs to be named in one check, two lines of text).
+  - kel495 (51684045): four verb tables and three verbal nouns of its own put right; the originals still with their builder.
+  - tas495 started 08:05 in `/home/user/q-tas495`: step 2 of 5 (f061578a).
+- **Not pushed:** all of v495 and v496. **Next:** mot495 and ad495 into `tmp/rel495`, records, figures, whole suite. Newest Actions run still 52156989769 (27 December, success). Free disk 4.6 GB.
