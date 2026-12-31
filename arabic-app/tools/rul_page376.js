@@ -8,7 +8,8 @@ const RUN = `((PROBES, step) => {
   const Q = {}, out = { rasm: [], harf: [], kalima: [], nahw: [], word: [], asl: [], ends: [] }, seen = {}, quiet = {}; let sec = null, probe = false;
   const say = (n, k, v) => { if (sec) (Q[n] = Q[n] || {})[k] = v === undefined ? null : v; return v; };
   const keep = (k, input, rec, changed) => { const h = JSON.stringify(input); if ((seen[k] = seen[k] || new Set()).has(h)) return; if (!changed && !probe) { quiet[k] = (quiet[k] || 0) + 1; if (quiet[k] > 25) return; } seen[k].add(h); out[k].push(rec); };
-  const undo = [], wrap = (o, f, w) => { const a = o[f]; o[f] = function () { return w.call(this, a, [].slice.call(arguments)); }; undo.push(() => { o[f] = a; }); };
+  const undo = [], rest = Nahw495.RULES.filter(q => q.on), wrap = (o, f, w) => { const a = o[f]; o[f] = function () { return w.call(this, a, [].slice.call(arguments)); }; undo.push(() => { o[f] = a; }); };
+  rest.forEach(q => { q.on = false; }); undo.push(() => rest.forEach(q => { q.on = true; }));   /* (v495) the causes asked before these have their own twin and record (tools/burhan_page495.js) */
   const at = (name, f) => { const s = sec; sec = name; try { return f(); } finally { sec = s; } };
   const cellOf = c => c ? Object.assign({ tense: c.tense || '', i: c.i === undefined ? null : c.i, form: String(c.form || '') }, c.shape138 ? { shape138: true } : {}) : null;
   const noun = n => n ? { lemma: n.lemma || null, pos: String(n.pos || ''), gloss: !!n.gloss, root: n.root || null, masdar: !!n.verbal || /ma[sṣ]dar|verbal noun|\\badverb|in truth|\\b\\w+ing\\b/i.test(String((n.gloss || {}).en || '')), plural: /plural/i.test(String((n.gloss || {}).en || '')) } : null;

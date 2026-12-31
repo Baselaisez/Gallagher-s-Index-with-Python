@@ -332,6 +332,92 @@ class Mitta(Qaida):
         return {"k": "verb", "v": dict(v, cell=dict(v["cell"], form=m[2] + "\u0650" + m[3]))} if v else None
 
 
+class Khafu(Qaida):
+    """«خَافُوا»: the past and the command are written alike in the hollow verbs of fatḥa; told of someone, it is the past, unless a call or another command stands in the sentence."""
+
+    id, src = "khafu", "ibn_aqil:10356"
+
+    def at(self, x, e):
+        c = x.r.get("cell")
+        if x.k != "verb" or not c or not (c.get("tense") or "").startswith("amr") or not t("^[وف]?(?:خاف|نام|نال|هاب)وا$", x.b) or t("^(?:خافا|ناما|نالا|هابا)$", x.p1):
+            return None
+        if any(t("^[وف]?يا$", letters(Fact.word(r))) or Fact.kind(r) == "verb" and ((r.get("cell") or {}).get("tense") or "").startswith("amr") for j, r in enumerate(x.R) if j != x.i and r):
+            return None
+        return {"k": "zaman", "c": {"tense": "mazi", "i": 2, "form": sub1("^(.)ا(.)وا$", "\\1\u064eا\\2\u064fوا", sub1("^[وف]", "", x.b))}}
+
+
+class Hatta(Qaida):
+    """«حَتَّى يَلِجَ»: after «حَتَّى» a noun would be in jarr; a word on yāʾ, tāʾ or nūn that ends on a fatḥa is the muḍāriʿ in naṣb."""
+
+    id, src = "hatta", "ajurrumiyya:53"
+
+    def at(self, x, e):
+        if x.k != "noun" or x.bare or x.pe or not t("^[وف]?حتى$", x.p1) or x.r.get("gloss") or x.r.get("al") or not t("^[يتن][\u064e\u064f].*[^اةى\u064b]\u064e$", x.w) or len(x.b) < 3:
+            return None
+        return {"k": "verb", "v": {"cell": cell("mudari", PRE[x.b[0]], sub1("\u064e$", "\u064f", x.w)), "enc": None}}
+
+
+class LamKay(Qaida):
+    """«لِأُصْلِحَ»: the lām of «so that» stands before a muḍāriʿ and never before a past, so the hamza on a ḍamma is the speaker's."""
+
+    id, src = "lam-kay", "kafiya:721"
+
+    def at(self, x, e):
+        c = x.r.get("cell")
+        m = x.k == "verb" and not x.bare and not x.r.get("enc") and c and t("^majhulMazi|^mazi", c.get("tense") or "") and re.search("^لِ(أ\u064f[ء-ي]\u0652[ء-ي]\u0650[ء-ي])\u064e$", x.w)
+        return {"k": "zaman", "c": {"tense": "mudari", "i": 12, "form": m[1] + "\u064f"}} if m else None
+
+
+class Amir(Qaida):
+    """«أَمِيرُ الْمُؤْمِنِينَ»: a word annexed to the noun after it, or bearing a pronoun, is the noun «أَمِير», not «I supply»."""
+
+    id, src = "amir", "shudhur:34"
+
+    def at(self, x, e):
+        m = x.k == "verb" and re.search("^(?:[وف]\u064e)?أ\u064eم\u0650ير[\u064e-\u0650](هُ|هِ|هَا|هُمْ|هِمْ|كُمْ|كَ|نَا)?$", x.w)
+        if not m or not m[1] and not x.n1.startswith("ال"):
+            return None
+        return {"k": "ism", "n": e.noun("أَمِير") or {"lemma": "أَمِير", "gloss": None, "root": "أ م ر"}, "enc": letters(m[1]) if m[1] else None}
+
+
+class Wiqaya(Qaida):
+    """«فَكِيدُونِي»: before the nūn that shields the ending stands a verb; a hollow or sound measure on wāw is the command to many."""
+
+    id, src = "wiqaya", "kafiya:500"
+
+    def at(self, x, e):
+        if x.k != "noun" or x.bare or x.r.get("gloss") or x.r.get("al"):
+            return None
+        m = re.search("^(?:[وف]\u064e)?((?:[ء-ي]\u0650ي|[ء-ي]\u064fو|ا[\u064e-\u0650]?[ء-ي]\u0652[ء-ي][\u064e-\u0650])[ء-ي]\u064fو)نِي$", x.w)
+        if not m or e.noun(m[1] + "ن"):
+            return None
+        return {"k": "verb", "v": {"cell": {"tense": "amr", "i": 8, "form": m[1] + "ا"}, "enc": "ني"}}
+
+
+class AlamFil(Qaida):
+    """«ابْنِ يَعِيشَ»: what «ابْن» is annexed to is a name, though it wears a verb's measure."""
+
+    id, src = "alam-fil", "mufassal:56"
+
+    def at(self, x, e):
+        ok = x.k == "verb" and not x.bare and not x.r.get("enc") and t("^[وفبل]?(?:ابن|بن)$", x.p1) and t("^[يت]\u064e[^ًٌٍ]*[\u064e\u0650]$", x.w)
+        return {"k": "ism", "n": {"lemma": sub1("[\u064e\u0650]$", "", x.w), "gloss": None}, "enc": None} if ok else None
+
+
+class Faqada(Qaida):
+    """«فَقَدَ الرَّجُلُ مَالَهُ»: three written fatḥas are the verb «to lose»; «فَ» with «قَدْ» rests its dāl.  Then «مَالَهُ» is what was lost."""
+
+    id, src = "faqada", "mufassal:1927"
+
+    def at(self, x, e):
+        if x.k == "particle" and t("^ف\u064eق\u064eد\u064e$", x.w) and x.n and Fact.kind(x.n) == "noun":
+            return {"k": "verb", "v": {"cell": {"tense": "mazi", "i": 0, "form": "فَقَدَ"}, "enc": None}}
+        m = x.k == "verb" and re.search("^مَالَ(هُ|هَا|هُمْ|كَ)$", x.w)
+        if not m or x.i < 2 or Fact.kind(x.R[x.i - 2]) != "verb" or Fact.kind(x.p) != "noun":
+            return None
+        return {"k": "ism", "n": e.noun("مَال") or {"lemma": "مَال", "gloss": None, "root": "م و ل"}, "enc": letters(m[1])}
+
+
 class Sitta:
     """The five nouns by their letters: «أبو، أبا، أبي» are «أَب», «فو، فا» with a pronoun is «فَم» (al-Ājurrūmiyya 28; Awḍaḥ 165)."""
 
@@ -377,7 +463,7 @@ class Sitta:
 class Kalima376:
     """The rules in the page's order; the first that speaks of a word changes it, and the word after it sees the change."""
 
-    RULES = (Kunna, Tafdil, Inna, Maful, Yanna, Fil, Zaman, Mitta, Ba, NasbAlif, Baina, Filan, Li, Sila, Qul, Ya)
+    RULES = (Kunna, Tafdil, Inna, Maful, Yanna, Fil, Zaman, Mitta, Ba, NasbAlif, Baina, Filan, Li, Sila, Qul, Ya, Khafu, Hatta, LamKay, Amir, Wiqaya, AlamFil, Faqada)
 
     def __init__(self, oracle: Oracle):
         self.q, self.rules = oracle, [c() for c in self.RULES]

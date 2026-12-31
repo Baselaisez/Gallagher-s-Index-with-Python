@@ -58,6 +58,8 @@ class Word:
     nis: bool = False        # a nisba
     elat: bool = False       # an elative
     nt: bool = False         # read as a verb, and a noun of the lexicon less its alif
+    msd: bool = False        # a maṣdar by its form or by the lexicon, or a word the lexicon does not hold (asked of an indefinite word in naṣb only, by ``burhan495``)
+    full: bool = False       # a full stop is written after it, no comma (asked by ``itar495``)
     L: str = ""
 
     @classmethod
