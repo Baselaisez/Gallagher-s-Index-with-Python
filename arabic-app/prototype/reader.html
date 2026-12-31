@@ -64823,8 +64823,8 @@ const Joy376 = {
   count(els){ if (!Fx376.get().fx || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return; const xs = [...els].map(e => [e, +e.textContent]).filter(x => x[1] > 1 && x[1] < 1e5), t0 = performance.now(); if (!xs.length) return;
     const go = t => { const p = Math.min(1, Math.max(0, (t - t0) / 480)), q = 1 - Math.pow(1 - p, 3); for (const [e, v] of xs) e.textContent = Math.round(v * q); if (p < 1 && xs[0][0].isConnected) requestAnimationFrame(go); else for (const [e, v] of xs) e.textContent = v; }; requestAnimationFrame(go); },
   // a finished story: the star, whole; its sentences and words count up; once, not again when a word is added
-  story(st, again){ const h = sheetInner.querySelector(".se-hero"); if (!h) return; (h.querySelector(".ce-cover") || h.firstElementChild).insertAdjacentHTML("afterend", this.star(1, 1)); if (again) { sheetInner.classList.remove("fx376"); return; }
-    const calm = (st.chapters || []).some(ch => Chap376.calm(st, ch)); sheetInner.classList.toggle("fx376", Fx376.get().fx && !calm); if (calm) return; this.count(sheetInner.querySelectorAll(".se-stats b:not(.se-ac)")); this.feel(true, null, 1, true); },
+  story(st, again){ const h = sheetInner.querySelector(".se-hero"); if (!h) return; const calm = (st.chapters || []).some(ch => Chap376.calm(st, ch)); if (!calm) (h.querySelector(".ce-cover") || h.firstElementChild).insertAdjacentHTML("afterend", this.star(1, 1)); /* (v495-TAS) no star over a recited text */ if (again) { sheetInner.classList.remove("fx376"); return; }
+    sheetInner.classList.toggle("fx376", Fx376.get().fx && !calm); if (calm) return; this.count(sheetInner.querySelectorAll(".se-stats b:not(.se-ac)")); this.feel(true, null, 1, true); },
   // (v491-OYN) what the round taught, in two lines, before the lists: the answers that were known, and those to look at again (each once, four at most)
   learnt491(held, miss){ const U = ui(), L = (cls, name, xs) => { xs = [...new Set(xs)].filter(Boolean); return xs.length ? `<p class="${cls}"><b>${name}</b>${xs.slice(0, 4).map(x => this.ar(x) ? this.wrap(x) : `<span>${escapeAttr(x)}</span>`).join(" ")}${xs.length > 4 ? ` +${xs.length - 4}` : ""}</p>` : ""; };
     const plain = t => t.split(/ [·—] /).find(x => !this.ar(x)) || this.short(t), w = miss.map(x => plain(this.text(x.right.html))), k = [...held.keys()].map(plain).filter(x => !w.includes(x)); return `<div class="learn491">${L("k", U.oyn491Knew, k)}${L("w", U.oyn491Work, w)}</div>`; },
@@ -64988,6 +64988,9 @@ function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x 
    chapter's own three questions stay, but never on a sentence that says «Zayıf hadis» beside it (sound). */
 const KUTSI495 = {
   RE: /quran|hadith|deeds-are|tafsir|sira-al-nabawiyya/i, is(st){ return this.RE.test(typeof st === "string" ? st : st && st.id || ""); },
+  // (v496-TAS) quiet at the end: the source in the story's own head decides too (the line of kunye492): a tale told again from the Qurʾān or the ḥadīth, the Sīra, the books of the Companions, whatever words its sentences use
+  SRC: /^(?:Kur'ân |Hadis|Sahîh-i |Sünen-i |eş-Şemâil|el-Edebü'l-müfred|Kısasü'n-Nebiyyîn|es-Sîretü'n-Nebeviyye|Hayâtü's-sahâbe|Suver min hayâti's-sahâbe|et-Tabakātü'l-)|âyet|hadis|Mâide/,
+  quiet(st){ const k = st && st.about && st.about.k; return this.is(st) || !!k && this.SRC.test(k.r.tr[0]); },
   GAME: /(^|-)sira-/i, still(st){ return !!st && this.GAME.test(typeof st === "string" ? st : st.id || ""); },
   _l: null, _k: "", _s: new WeakSet(),
   sens(){ if (!this._l || this._l.of !== STORIES.length) { this._l = STORIES.filter(st => this.still(st)); this._l.of = STORIES.length; } const on = this._l.filter(st => storyParsed148(st, "chapters")), k = this._l.of + "|" + on.length;
@@ -65540,7 +65543,7 @@ const Chap376 = {
   nextHtml(st, ch){ const x = this.next(st, ch); return x ? `<button class="btn" data-ce-next="${chN(x)}">${ui().jy376Next}${x.title && T(x.title) ? `: ${escapeAttr(T(x.title))}` : ""}</button>` : ""; },
   bind(st, ch){ const b = sheetInner.querySelector("[data-ce-next]"); sheetInner.classList.toggle("fx376", Fx376.get().fx && !this.calm(st, ch)); if (b) b.addEventListener("click", () => { const p = storyEl.querySelector(`.ch-pill[data-ch="${b.dataset.ceNext}"]`); closeSheet(); if (p) p.click(); }); },
   text(s){ return (s.tokens || []).map(t => (t.quoteBefore || "") + (t.surface || (t.s && t.s.full) || "") + (t.punctAfter || "")).join(" "); },
-  calm(st, ch){ return KUTSI495.is(st) || ch.sentences.some(s => Joy376.sacred(this.text(s))); },   // a verse or a ḥadīth anywhere in the chapter: no motion, no sound
+  calm(st, ch){ return KUTSI495.quiet(st) || ch.sentences.some(s => Joy376.sacred(this.text(s))); },   // its source, or a verse or a ḥadīth anywhere in the chapter: no star, no motion, no sound
   fresh(st, ch){ const d = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"]`); if (!d || this.calm(st, ch)) return; if (Fx376.get().fx) d.classList.add("fresh376"); Joy376.feel(true); },
 };
 // The next level, by the level suggestion's own measure (v344): twelve answers at that level in fourteen days, three in four right.
