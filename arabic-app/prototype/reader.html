@@ -23504,7 +23504,7 @@ class FahmEngine {
   static lazim(x, lang){ try { if (!x.lemma) return ""; const u = ui(); const o = LazimEngine.of(x.lemma); if (!o.n) return ""; const v = LazimEngine.ditransitive(x.lemma) ? u.fahmDitrans : LazimEngine.transitive(x.lemma) ? u.fahmMutaaddi : LazimEngine.lazim(x.lemma) ? u.fahmLazim : u.fahmLedgerMixed; return " · " + v.replace("{o}", o.obj).replace("{d}", o.doer).replace("{n}", o.n); } catch (e) { return ""; } }
   static features(items, lang){
     const L = DabtEngine.RULE || {}; const seen = new Map();
-    items.forEach(x => { const R = L[x.rule]; if (!R) return; const key = R.note || x.rule; if (!seen.has(key)) seen.set(key, { note: R.note && GRAMMAR[R.note] ? R.note : null, ar: R.ar, lbl: R[lang] || R.en, words: [] }); seen.get(key).words.push(x.out); });
+    items.forEach(x => { const R = L[x.rule]; if (!R) return; const key = R.ar || x.rule;   /* (v495-AD) by the rule, not by its note: «هو» stood under «mâzî mebnî» */ if (!seen.has(key)) seen.set(key, { note: R.note && GRAMMAR[R.note] ? R.note : null, ar: R.ar, lbl: R[lang] || R.en, words: [] }); seen.get(key).words.push(x.out); });
     return Array.from(seen.values());
   }
   static *nearGen493(){ for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { this.nearest([{ lemma: "رَجُل", pos: "noun" }], 1, [st]); yield; } yield* Fahm495.warm(); yield* Yalin495.lexGen(); this._near493 = true; }   // (v493-SES) the first walk over every sentence, for the warm-up: a story a step
