@@ -288,11 +288,12 @@ def ending(F, i):
     f = F[i]; st = state(f)
     if not st: return None
     p, nx, g, a, tn = at(F, i - 1), at(F, i + 1), at(F, i - 2), asks(F, i), tan(f)
-    if a and "j" not in st and not f.e and not (tn and st == "a" and has("^(?:غالب|مثل|ايض|دائم|ابد|جد|كثير|قليل)$", f.c)) and (f.al or tn) and not (a == "letter" and (f.po == "propn" and not f.al or has("^[وف]?ك.*ون$", key(f.w)))): return "jarr", a
+    if a and "j" not in st and not f.e and not (tn and st == "a" and has("^(?:غالب|مثل|ايض|دائم|ابد|جد|كثير|قليل)$", f.c)) and (f.al or tn) and not (a == "letter" and (f.po == "propn" and not f.al and not (tn and st == "r" and f.l == f.c) or has("^[وف]?ك.*ون$", key(f.w)))): return "jarr", a
     if NEAR.search(f.c) and "إ" not in f.w and not f.al and not tn and st == "r" and nx and not nx.bd and nx.k == "n" and not nx.j and (nx.al or nx.e) and "j" in state(nx): return "nasb", "zarf"
     if not p or f.bd: return None
     D = data()
     if p.k == "p" and INNA.search(p.c) and not p.e and ("\u0651" in p.w or has("^(?:ليت|لعل)$", p.c)) and st == "r" and (f.al or tn): return "nasb", "inna"
+    if p.k == "n" and not p.al and not p.e and not f.j and not f.jp and not f.al and not f.e and tn and st in ("r", "j") and not adj(f) and sex(f).n != "p" and (D.known(f.c) or f.po == "noun" and f.l == f.c) and (has("^(?:عشر|ثلاث|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)$", p.c) or has("^عشرة?$", p.c) and not tan(p) and g and (has("^(?:احد|احدى|اثن[اي]|اثنت[اي])$", g.c) or re.sub("ة$", "", g.c) in NUM and state(g) == "a")): return "nasb", "count"   # what is counted after twenty to ninety, eleven to nineteen
     wh = who(p); only = not any(k != i and q.k == "n" and not q.pk and state(q) == "r" for k, q in enumerate(F))
     if p.k == "v" and p.kn and not p.e and f.al and not f.j and st == "a" and only and wh and all(x in (0, 3, 9) for x in wh) and nx and i + 2 >= len(F) and nx.k == "n" and not nx.pk and state(nx) == "a" and tan(nx): return "raf", "kanaIsm"
     if i == 1 and p.k == "n" and not p.pk and p.al and state(p) == "r" and not f.j and st == "a" and tn and adj(f) and not any(q.k == "v" or q.k == "x" or k > 1 and state(q) == "r" or q.k == "p" and q.pk != "jarr" for k, q in enumerate(F)): return "raf", "khabar"
@@ -390,7 +391,7 @@ def mood(f):
     return "" if not m else "d" if "\u0651" in w[-2:] and m[1] == "\u064E" else {"\u064F": "u", "\u064E": "a", "\u0650": "i", "\u0652": "o"}[m[1]]
 
 
-ENDS = {"letter": "jarr"}
+ENDS = {"letter": "jarr", "count": "countMany"}
 LORDS = "وزير|رئيس|استاذ|قاض|ملك|امير"
 
 
@@ -553,6 +554,6 @@ def write(f, k):
     m = re.search("^(.*[ء-ي])([\u064B-\u0650])(\u0651?)([اى]?)\\Z", w)
     if not m or m[4] == "ى": return ""
     tn = tan(f)
-    if tn and weak(f): return ""
+    if tn and weak(f) and not m[3]: return ""
     v = ("\u064D" if tn else "\u0650") if fem else "\u064E" if k == "jarr" and not tn and not f.al and name(f) else T[1 if tn else 0]
     return m[1] + v + m[3] + ("ا" if tn and v == "\u064B" and not has("ة$|اء$|أ$", m[1]) else "")
