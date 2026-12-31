@@ -59982,7 +59982,7 @@ const Office491 = {
   // (v494-CUM) the walk over the shelf, a story at a time for a caller that must leave the page free
   *walk(){ const V = Verse379.data(), Q = []; if (!V) return; for (const st of STORIES) { yield; const all = /quran|hadith|deeds-are|tafsir/i.test(st.id); for (const ch of st.chapters || []) { const x = all ? null : Verse379.ids(st, ch); if (all || (x && x.size)) for (const s of ch.sentences || []) if (all || x.has(s.id)) Q.push(" " + this.b(s.tokens.map(t => t.s.full).join(" ")) + " "); } }
     for (const r of IqtibasEngine.RECEIVED) if (/quran|hadith/.test(r.sub || "")) Q.push(" " + this.b(r.text) + " "); this._q = Q; },
-  quiet(t){ if (Joy376.sacred(t) || /[\u06D6-\u06ED]/.test(t)) return true; const x = " " + this.b(t) + " "; if (x.trim().split(" ").length < 3) return this.known().includes(x); return this.known().some(q => q.includes(x) || (q.trim().split(" ").length > 2 && x.includes(q))); },
+  quiet(t){ if (Joy376.sacred(t) || /[\u06D6-\u06ED]/.test(t)) return true; const x = " " + this.b(t) + " "; if (x.trim().split(" ").length < 3) return this.known().includes(x); return this.known().some(q => q.includes(x) || (x.includes(q) && q.trim().split(" ").length > 2)); },
   paint(){ const out = document.getElementById("jumlaOut"), a = this.at, H = Harekele377; if (!out || !a || a.s !== conjState.jumla || !H.can()) return; const L = [...out.querySelectorAll("li[data-yq]")], sum = out.querySelector(".yq-sum"); if (!sum || L.length !== a.y.filter(Boolean).length) return;
     const n = a.y.filter(y => y && y.tier === "open").length; if (!n) { try { Tanik494.alone(out, a, L, sum); } catch (e) {} return; } if (a.q === undefined) { if (!BODY341.ready()) { BODY341.wait(() => this.paint(), undefined, "office491"); return; } a.q = this.quiet(a.s); } if (a.q) return;
     const U = ui(), E = escapeAttr, tr = state.uiLang === "tr" ? 2 : 1; let el = document.getElementById("of491"); if (!el) { el = document.createElement("div"); el.id = "of491"; sum.after(el); }
@@ -67054,26 +67054,58 @@ const Zabt492 = {
   T: { tr: { wait: "Kelime sonlarına bakılıyor…", part: "Bakılan sonlar doğru. Karar verilemeyen: {w}", alif: "Yazım: «{a}» yerine «{b}» yazılır; nasb tenvininin elifi eksik.", mend: "Yazdığınız: «{a}». Burada «{b}» beklenir." }, en: { wait: "Checking the endings…", part: "The endings that were checked are right. Not judged: {w}", alif: "Spelling: write «{b}», not «{a}»; the alif of the tanwīn of naṣb is missing.", mend: "You wrote «{a}». Here «{b}» is expected." } },
   t(){ return this.T[state.uiLang === "tr" ? "tr" : "en"]; },
   toks(s){ return String(s || "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim().split(/\s+/).filter(Boolean); },
-  /* one word at a time: each question is a task of its own, so the page stays free */
-  *ask(v, text){ const W = this.toks(text); v.left492 = []; if (W.length !== v.words.length || W.length > 24) return; let R = null; try { R = SentenceAnalyzer.analyze(W.join(" ")); } catch (e) {} if (!R || R.length !== W.length) return; yield;
-    const S0 = w => w.replace(/[\u064B-\u0652]/g, ""), takes = i => { const g = R.slice(0, i).filter(r => r.kind === "verb").pop(); if (!g || !g.lemma || g.enc || R.some((r, j) => j !== i && /^noun/.test(r.kind || "") && /[\u064B\u064E]\u0651?ا?$/.test(W[j]))) return false; try { return !LazimEngine.lazim(g.lemma); } catch (e) { return false; } };   // a verb that may take an object and has none yet: «الْ…» after its doer is that object or a naʿt, only the ending tells
-    for (let i = 0; i < W.length; i++) { const x = v.words[i]; if (x.ok === false || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc) continue; const m = W[i].match(/^(.*[ء-ي])([\u064B-\u0650])(\u0651?)(ا?)$/); if (!m) continue; let y = null, z = null;
-      try { const Z = W.slice(); Z[i] = m[1] + m[3] + m[4]; const q = DabtEngine.vowel(Z.join(" "), "endings"); y = q && q.words[i]; if (m[4]) { yield; Z[i] = m[1] + m[3]; const q2 = DabtEngine.vowel(Z.join(" "), "endings"); z = q2 && q2.words[i]; } } catch (e) { y = null; }
-      const e = y && y.src !== "none" && y.src !== "kept" ? y.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) : null, K = c => "\u064C\u064F".includes(c) ? 1 : "\u064B\u064E".includes(c) ? 2 : 3;
-      if (!e) { if (x.ok !== true) v.left492.push(x); } else if ((y.rule === "nat" || y.rule === "badal") && /^ال/.test(S0(W[i])) && K(m[2]) < 3 && takes(i)) { if (K(m[2]) === 2) x.ok = true; else { x.ok = null; v.left492.push(x); } } else if (K(e[1]) === K(m[2])) { /* «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right */
-        const alt = z && z.src !== "none" && z.src !== "kept" ? (z.out.normalize("NFC").match(/([\u064B-\u0650])\u0651?ا?$/) || [])[1] : null;
-        if (alt && K(alt) !== 2) { x.ok = null; v.left492.push(x); } else x.ok = true; } else if (x.ok === true && x.rule === "innaKhabar" && K(m[2]) === 1) { /* «إِنَّ الْمُسْلِمِينَ إِخْوَةٌ»: with its ending written it was read as the khabar of «إِنَّ» */ } else if (m[2] === "\u064E" && K(e[1]) === 3 && !/^(?:[وف]َ)?ال/.test(W[i])) { if (x.ok !== true) v.left492.push(x); }
-      else { const k = [, "raf", "nasb", "jarr"][K(e[1])], w = Slip494.may(text, i, k, y.rule); /* (v494-CUM) an ending is blamed only where nothing in the sentence can carry it, and only with a word that can be written */ if (w) { x.ok = false; x.out = w; x.src = y.src; x.rule = y.rule; x.k = k; } else if (x.ok !== true) v.left492.push(x); }
+  /* one word at a time: each question is a task of its own, so the page stays free.
+     (v495-MIM) `lean`: who asks only for the blame (Cumle494.matters) asks the cheap question first: a list that says of each word whether any blame of it could be written (Cumle495.open), and
+     then whether the rules below could reach «blame» for any answer of the engine (`could`). The lab itself asks without `lean`: it needs every answer (green, «karar verilemeyen»). */
+  *ask(v, text, lean){ const W = this.toks(text); v.left492 = []; if (W.length !== v.words.length || W.length > 24) return; let R = null; try { R = SentenceAnalyzer.analyze(W.join(" ")); } catch (e) {} if (!R || R.length !== W.length) return; yield;
+    const takes = i => { const g = R.slice(0, i).filter(r => r.kind === "verb").pop(); if (!g || !g.lemma || g.enc || R.some((r, j) => j !== i && /^noun/.test(r.kind || "") && /[\u064B\u064E]\u0651?ا?$/.test(W[j]))) return false; try { return !LazimEngine.lazim(g.lemma); } catch (e) { return false; } };   // a verb that may take an object and has none yet: «الْ…» after its doer is that object or a naʿt, only the ending tells
+    for (let i = 0; i < W.length; i++) { const x = v.words[i]; if (x.ok === false || !/^noun/.test(R[i].kind || "") || R[i].pk || R[i].enc) continue; const m = W[i].match(/^(.*[ء-ي])([\u064B-\u0650])(\u0651?)(ا?)$/); if (!m) continue; if (lean && !(lean[i] && this.could(text, W[i], i, x))) continue; this.read++; let y = null, z = null;
+      try { const Z = W.slice(); Z[i] = m[1] + m[3] + m[4]; const q = DabtEngine.vowel(Z.join(" "), "endings"); y = q && q.words[i]; if (m[4] && !lean /* the second answer takes a «right» back, it blames nothing */) { yield; Z[i] = m[1] + m[3]; const q2 = DabtEngine.vowel(Z.join(" "), "endings"); z = q2 && q2.words[i]; } } catch (e) { y = null; }
+      const c = this.asked(W[i], i, x, y, z, m[2] + m[3] + m[4], () => takes(i), k => Slip494.may(text, i, k, y && y.rule)), a = this.judge(c);
+      if (a.v === "right") x.ok = true; else if (a.v === "open") { if (a.lowers) x.ok = null; if (x.ok !== true) v.left492.push(x); } else if (a.v === "blame") { x.ok = false; x.out = c.may(c.y.k); x.src = y.src; x.rule = y.rule; x.k = c.y.k; }
       yield; }
-    for (let i = 0; i < W.length; i++) if (this.letters(v, R, W, i)) yield; },
+    for (let i = 0; i < W.length; i++) { if (lean && !(lean[i] && v.words[i].ok === true && this.LETTER.test(Tutarli492.bare(W[i])) && this.seat(v, W, i).sure())) continue; if (this.letters(v, R, W, i)) yield; } },
+  /* (v495-MIM) one written ending and what the engine said of it: w, i the word; ok, rule its standing before; said the case it was written with; y the engine's answer with the ending taken off
+     { k: the case, or "" where it gave none; rule }, z the same with the alif of the tanwīn taken off as well; al: it carries «الـ»; takes(): a verb before it may take an object and has none;
+     may(k): the word as it would be written in that case, or "" (Slip494.may) */
+  asked(w, i, x, y, z, end, takes, may){ const k = q => q && q.src !== "none" && q.src !== "kept" ? q.k0 || Slip494.kase(q.out) : "", Y = k(y); return { w, i, ok: x.ok, rule: x.rule || "", said: Slip494.kase(end), y: { k: Y, rule: Y && y.rule || "" }, z: { k: k(z) }, al: /^ال/.test(w.replace(/[\u064B-\u0652]/g, "")), takes, may }; },
+  /* THE RULES OF THE GREEN AND THE RED, one object each (NahwQaida374; the names are those of Burhan495): trig(c) the cue, at(c) the verdict or nothing, `lowers`: it may take back a «right» that
+     stood before, `ex` a sentence, the place of a word this rule answers and its verdict there. In this order, the first answer wins. «right»; «open» = named as not judged; «blame» = the word in the
+     case that is expected; «leave» = nothing is said. A new exception is one more object, not one more `else if`. Off: a rule's `on = false`. Twin: qissa_core/zabt495.py; record: tools/zabt_page495.js */
+  QAWAID: [
+    // «الـ…» behind the doer of a verb that has no object yet is that object or a quality of the doer; only the ending tells, and in raf it cannot be told from a slip
+    new NahwQaida374({ id: "quality-or-object", lowers: true, ex: ["شَرِبَ الْوَلَدُ الْحَلِيبَ", 2, "right"], trig: c => /^(?:nat|badal)$/.test(c.y.rule) && c.al && c.said !== "jarr", at: c => !c.takes() ? null : c.said === "nasb" ? "right" : "open" }),
+    // «شَرِبَ الْوَلَدُ الْحَلِيبُ», «الْبَيْتُ كَبِيرًا»: the ending fits only one reading of the sentence, the less likely one: not called right
+    new NahwQaida374({ id: "less-likely", lowers: true, ex: ["قَرَأْتُ الْكِتَابَ جَدِيدًا", 2, "open"], trig: c => !!c.y.k && c.y.k === c.said, at: c => c.z.k && c.z.k !== "nasb" ? "open" : null }),
+    new NahwQaida374({ id: "same-case", ex: ["هٰذَا قَلَمٌ أَحْمَرُ", 1, "right"], at: c => c.y.k && c.y.k === c.said ? "right" : null }),
+    // «إِنَّ الْمُسْلِمِينَ إِخْوَةٌ»: with its ending written it was read as the khabar of «إِنَّ». This rule and the next are second locks: since v494 Slip494.may is silent on such words by itself, and no
+    // sentence was found (654 looked at) in which switching one of the two off changes a verdict
+    new NahwQaida374({ id: "khabar-inna", ex: ["إِنَّ الْمُسْلِمِينَ إِخْوَةٌ", 2, "leave"], trig: c => c.ok === true && c.rule === "innaKhabar", at: c => c.said === "raf" ? "leave" : null }),
+    // a fatḥa where jarr is asked, on a word without «الـ»: it may be a diptote
+    new NahwQaida374({ id: "fatha-for-jarr", ex: ["فِي بَيْتَ الرَّجُلِ كِتَابٌ", 1, "open"], trig: c => c.y.k === "jarr" && /\u064E\u0651?ا?$/.test(c.w), at: c => /^(?:[وف]\u064E)?ال/.test(c.w) ? null : "open" }),
+    // (v494-CUM) an ending is blamed only where nothing in the sentence can carry it, and only with a word that can be written
+    new NahwQaida374({ id: "other-case", ex: ["قَرَأْتُ كِتَابٍ", 1, "blame"], trig: c => !!c.y.k && c.y.k !== c.said, at: c => c.may(c.y.k) ? "blame" : null }),
+    // no answer, or one that may not be said: the word is named, unless it was found right before
+    new NahwQaida374({ id: "not-judged", ex: ["خَرَجْتُ الْبَيْتَ", 1, "open"], at: c => c.ok === true ? "leave" : "open" }),
+  ],
+  /* could any answer of the engine end in «blame»? The same rules are asked with each case as the answer. Without the name of the engine's rule Slip494.may is at its loudest and the first two rules
+     are silent, so what is refused here is refused whatever the engine says */
+  could(text, w, i, x){ return ["raf", "nasb", "jarr"].some(k => this.judge(this.asked(w, i, x, { src: "", k0: k }, null, w, () => false, q => Slip494.may(text, i, q, ""))).v === "blame"); },
+  judge(c){ for (const q of this.QAWAID) { const v = q.on && (!q.trig || q.trig(c)) ? q.at(c) : null; if (v) return { id: q.id, v, lowers: !!q.lowers }; } return { id: "", v: "leave", lowers: false }; },
+  read: 0,   // how many endings the engine was asked about since the page opened (the check counts them)
+  LETTER: /(?:ون|ين|ان)$|[أا][بخ][وا](?:ك|كما|كم|كن|ه|هما|هم|ها|هن|نا)?$/,   // words whose case may be a letter
+  INNA: /^[وف]?(?:إن|أن|كأن|لكن|ليت|لعل)$/,
+  /* what the seat of a word whose case is a letter asks for, and whether that is sure enough to blame */
+  seat(v, W, i){ const x = v.words[i], p = i ? Tutarli492.bare(W[i - 1]) : "", jp = /^[وف]?(?:في|إلى|على|عن|مع|عند|أمام|خلف|فوق|تحت|بين)$/.test(p) || /^[وف]?من$/.test(p) && /مِن/.test(W[i - 1]), inna = this.INNA.test(p), want = jp ? "jarr" : inna ? "nasb" : /^(?:raf|nasb|jarr)$/.test(x.k || "") ? x.k : null;
+    return { p, want, sure: () => (want === "jarr" && (jp || x.rule === "jarr") || want === "nasb" && inna) && !!Slip494.may(W.join(" "), i, want, "") }; },
   /* «بِالْمُسْلِمُونَ», «رَأَيْتُ أَخُوكَ»: the case is written with a letter, which the engine keeps as it was typed. The letter's case is held against the case of the seat: after a
      preposition or a sister of «إِنَّ» the other letter is asked for; elsewhere the word is named as not judged. Never green */
-  letters(v, R, W, i){ const x = v.words[i], b = Tutarli492.bare(W[i]); if (x.ok !== true || !/^noun/.test(R[i].kind || "") || !/(?:ون|ين|ان)$|[أا][بخ][وا](?:ك|كما|كم|كن|ه|هما|هم|ها|هن|نا)?$/.test(b)) return false; let ar = ""; try { ar = (Murib.line(R, i) || {}).ar || ""; } catch (e) {}
-    const how = /جمع مذكر سالم|مثنى/.test(Tutarli492.bare(ar)) ? 2 : /الأسماء (?:الخمسة|الستة)/.test(Tutarli492.bare(ar)) ? 5 : 0, k = how && Tutarli492.kase(ar); if (!k) return true; const p = i ? Tutarli492.bare(W[i - 1]) : "", jp = /^[وف]?(?:في|إلى|على|عن|مع|عند|أمام|خلف|فوق|تحت|بين)$/.test(p) || /^[وف]?من$/.test(p) && /مِن/.test(W[i - 1]);
-    const inna = /^[وف]?(?:إن|أن|كأن|لكن|ليت|لعل)$/, kana = /^[وف]?(?:كانت?|يكون|تكون|ليست?|صارت?|أصبحت?|أمسى|ظلت?|باتت?)$/, pp = i > 1 ? Tutarli492.bare(W[i - 2]) : ""; if (k === "raf" && (kana.test(p) || inna.test(pp) && /^noun/.test(R[i - 1].kind || ""))) return true;   /* «كَانَ الْمُعَلِّمُونَ», «إِنَّ الْمُعَلِّمِينَ حَاضِرُونَ» */
+  letters(v, R, W, i){ const x = v.words[i], b = Tutarli492.bare(W[i]); if (x.ok !== true || !/^noun/.test(R[i].kind || "") || !this.LETTER.test(b)) return false; let ar = ""; try { ar = (Murib.line(R, i) || {}).ar || ""; } catch (e) {}
+    const how = /جمع مذكر سالم|مثنى/.test(Tutarli492.bare(ar)) ? 2 : /الأسماء (?:الخمسة|الستة)/.test(Tutarli492.bare(ar)) ? 5 : 0, k = how && Tutarli492.kase(ar); if (!k) return true; const { p, want, sure } = this.seat(v, W, i);
+    const kana = /^[وف]?(?:كانت?|يكون|تكون|ليست?|صارت?|أصبحت?|أمسى|ظلت?|باتت?)$/, pp = i > 1 ? Tutarli492.bare(W[i - 2]) : ""; if (k === "raf" && (kana.test(p) || this.INNA.test(pp) && /^noun/.test(R[i - 1].kind || ""))) return true;   /* «كَانَ الْمُعَلِّمُونَ», «إِنَّ الْمُعَلِّمِينَ حَاضِرُونَ» */
     if (kana.test(p) && how === 2) { x.ok = null; v.left492.push(x); return true; }
-    const want = jp ? "jarr" : inna.test(p) ? "nasb" : /^(?:raf|nasb|jarr)$/.test(x.k || "") ? x.k : null; if (!want || (how === 2 ? (k === "raf") === (want === "raf") : k === want)) return true;
-    const sure = (want === "jarr" && (jp || x.rule === "jarr") || want === "nasb" && inna.test(p)) && !!Slip494.may(W.join(" "), i, want, ""); if (!sure) { x.ok = null; v.left492.push(x); return true; }
+    if (!want || (how === 2 ? (k === "raf") === (want === "raf") : k === want)) return true;
+    if (!sure()) { x.ok = null; v.left492.push(x); return true; }
     x.ok = false; x.k = want; x.out = how === 2 ? W[i].replace(/\u064F?ون(\u064E?)$/, "\u0650ين$1").replace(/\u064E?ان(\u0650?)$/, "\u064Eي\u0652ن$1") : W[i].replace(/([بخ])[\u064E\u064F]?[وا]/, want === "jarr" ? "$1\u0650ي" : "$1\u064Eا"); return true; },
   n: 0,
   /* (v494-CUM) what the lab found by comparing passes the same gate; returns how many are left */
@@ -67435,9 +67467,12 @@ const Cumle494 = {
   // the whole sentence with the new words; the marks between the words stay the learner's own. "" where the rules would still find fault with the new word
   mended(q, m){ let e = null; try { e = this.fix(q, m); } catch (x) {} if (!e) return ""; const vow = /[\u064B-\u0652]/.test(q.s), nx = q.W[e[0] + e[1]], L = e[2].length - 1; if (nx && /^ا(?:ل|[سنبم][\u0652])/.test(nx.normalize("NFC")) && /[^وي]\u0652$/.test(e[2][L])) e[2][L] = e[2][L].slice(0, -1) + (/^مِن/.test(e[2][L]) ? "\u064E" : "\u0650"); const N = e[2].map(w => vow ? w : this.bare(w)); let k = -1, out = "", done = false; for (const t of q.s.split(/(\s+|[:«»“”"؟?!.،,؛;()\[\]—–…])/)) { if (!t || /^\s+$/.test(t) || Slip494.CUT.test(t)) { if (!(done && k < e[0] + e[1] - 1)) out += t || ""; continue; } k++; if (k === e[0]) { out += N.join(" "); done = true; } else if (k > e[0] && k < e[0] + e[1]) continue; else out += t; }
     const s = out.replace(/\s+/g, " ").trim(), M = Slip494.check(s), ok = !M.some(x => x.kind === "fault" && x.r === m.r && Math.abs(x.i - m.i) < 2); Slip494._m = q; if (ok && vow && m.r === "naat") { try { const v = DabtEngine.vowel(s, "endings"); dabtCompare(v, s); Zabt492.gate(v, s, 0); if (v.words.some((x, i) => i !== m.i && x && x.ok === false)) return ""; } catch (x) {} } return ok ? s : ""; },
-  /* ── the matters of a sentence, in its order; a closed rule goes before Zabt492 on the same word. A generator: the lab's page stays free between the steps */
-  *look(s){ Slip494.data(); yield; const q = Slip494.read(s); yield; const o = { s, q, M: [], n: q.W.length, bare: !/[\u064B-\u0650]/.test(s) }; if (!q.F) return o; const M = Slip494.find(q.F, { ask: q.ask }); yield;
-    if (!o.bare) { let v = null; try { v = DabtEngine.vowel(s, "endings"); } catch (e) {} yield; if (v && v.words.length === q.W.length) { dabtCompare(v, s); Zabt492.gate(v, s, 0); yield; try { const g = Zabt492.ask(v, s); while (!g.next().done) yield; } catch (e) {}
+  /* ── the matters of a sentence, in its order; a closed rule goes before Zabt492 on the same word. A generator: the lab's page stays free between the steps.
+     (v495-MIM) Every step runs inside the object of this one sentence (Cumle495): what one step has analysed the next one is not made to analyse again */
+  *look(s){ const own = new Cumle495(s), g = this.matters(s); for (;;) { const r = own.step(() => g.next()); if (r.done) { r.value.own = own; return r.value; } yield; } },
+  *matters(s){ Slip494.data(); yield; const q = Slip494.read(s); yield; const o = { s, q, M: [], n: q.W.length, bare: !/[\u064B-\u0650]/.test(s) }; if (!q.F) return o; const M = Slip494.find(q.F, { ask: q.ask }); yield;
+    const lean = o.bare || Cumle495.off ? null : Cumle495.open(s, q, M);
+    if (lean && !lean.includes(true)) Cumle495.pass(s, q); else if (!o.bare) { yield; Cumle495.ahead(s); yield; let v = null; try { v = DabtEngine.vowel(s, "endings"); } catch (e) {} yield; if (v && v.words.length === q.W.length) { dabtCompare(v, s); Zabt492.gate(v, s, 0); yield; try { const g = Zabt492.ask(v, s, lean); while (!g.next().done) yield; } catch (e) {}
       v.words.forEach((x, i) => { if (!x || x.ok !== false || M.some(m => m.i === i && m.kind === "fault")) return; const to = Slip494.mend(s, i, x.out, x.rule), k = Slip494.kase(to); if (to && k) M.push({ r: "zabt", i, j: -1, kind: "fault", x: { to, k, rule: x.rule } }); }); } }
     M.sort((a, b) => (a.kind === "remark") - (b.kind === "remark") || a.i - b.i); o.M = M.filter(m => !this.GOD.test(q.F[m.i].c)); return o; },
   // the question of a matter as the small teacher takes it (a lesson's question); told = it is said at once, without choices
@@ -67452,11 +67487,11 @@ const Cumle494 = {
   first(s){ const g = this.look(s); let r; do r = g.next(); while (!r.done); const m = r.value.M[0]; return m ? Object.assign(this.item(r.value, m, null), { m }) : null; },
   key(o, m){ return (m.r === "zabt" && Tanik494.on() ? "2" : "") + m.r + "|" + m.i + "|" + o.q.W[m.i]; },
   text(host){ return String((host === "jumla" ? conjState.jumla : host === "fahm" ? conjState.fahm : conjState.dabt) || "").trim(); },
-  step(g){ return new Promise((ok, no) => { const go = () => { try { const t0 = performance.now(); let r; do r = g.next(); while (!r.done && performance.now() - t0 < 3); if (r.done) ok(r.value); else setTimeout(go); } catch (e) { no(e); } }; go(); }); },
-  async run(el){ const T = this.D(), box = el.querySelector(".cm-box"), go = el.querySelector(".cm-go"), host = el.dataset.cm, s = this.text(host), l = state.uiLang === "tr" ? "tr" : "en"; if (!T || !box) return; const me = el.__run = {}, seen = el.__s === s ? el.__seen : (el.__s = s, el.__seen = new Set());
+  step(g){ return new Promise((ok, no) => { const go = () => { try { const t0 = performance.now(); let r; do r = g.next(); while (!r.done && performance.now() - t0 < 3); if (r.done) ok(r.value); else next367(go); /* (v495-MIM) not a chain of timers: each is held back 4 ms after the fifth */ } catch (e) { no(e); } }; go(); }); },
+  async run(el){ const T = this.D(), box = el.querySelector(".cm-box"), go = el.querySelector(".cm-go"), host = el.dataset.cm, s = this.text(host), l = state.uiLang === "tr" ? "tr" : "en"; if (!T || !box) return; const me = el.__run = {}, seen = el.__s === s ? el.__seen : (el.__s = s, el.__look = null, el.__seen = new Set());
     const say = (t, foot) => { box.hidden = false; box.innerHTML = `<p class="cm-say" role="status" tabindex="-1">${Ilk379.mix(t)}</p>${foot ? this.foot(T, l) : ""}`; if (this.by) box.querySelector(".cm-say").focus({ preventScroll: true }); };
     if (s.split(/\s+/).filter(Boolean).length < 2) return say(T.short[l]); say(T.wait[l]); await new Promise(r => setTimeout(r)); const live = () => el.__run === me && el.isConnected && this.text(host) === s;
-    let o = null; try { if (!BODY341.ready()) await new Promise(r => BODY341.wait(r, undefined, "cumle494")); if (!Office491._q) await this.step(Office491.walk()); if (Tanik494.quiet(s)) return say(T.sacred[l]); await new Promise(r => setTimeout(r)); if (!live()) return; o = await this.step(this.look(s)); await new Promise(r => setTimeout(r)); } catch (e) { this.err = String(e && e.stack || e); } if (!live()) { if (el.__run === me && !el.isConnected && this.text(host) === s) { const x = document.querySelector(`.cm494[data-cm="${host}"]`); if (x) this.run(x); } return; } if (!o || !o.q.F) return say(T.unread[l]);
+    let o = Cumle495.off ? null : el.__look; /* (v495-MIM) «Bir daha bak» on the same text: it has been read already */ if (!o) try { if (!BODY341.ready()) await new Promise(r => BODY341.wait(r, undefined, "cumle494")); if (!Office491._q) await this.step(Office491.walk()); if (Tanik494.quiet(s)) return say(T.sacred[l]); await new Promise(r => setTimeout(r)); if (!live()) return; o = await this.step(this.look(s)); await new Promise(r => setTimeout(r)); } catch (e) { this.err = String(e && e.stack || e); } if (!live()) { if (el.__run === me && !el.isConnected && this.text(host) === s) { const x = document.querySelector(`.cm494[data-cm="${host}"]`); if (x) this.run(x); } return; } if (!o || !o.q.F) return say(T.unread[l]); el.__look = o; o.own.done();
     const m = o.M.find(x => !seen.has(this.key(o, x))); if (!m) return say((o.bare ? T.bare[l] + " " : "") + (seen.size ? T.more : T.none)[l], true); let two = null;
     if (m.r === "zabt" && o.n <= Tanik494.MAX && Tanik494.on()) { const a = await Tanik494.wait(o.q.W); if (!live()) return; if (a && a.d) { const p = Tanik494.ending(o.q.W[m.i], a.d[m.i]); two = p !== null && p < Tanik494.LOW ? 1 : 0; } }
     const it = this.item(o, m, two); await new Promise(r => setTimeout(r)); if (!live()) return; if (!it) return say(T.none[l], true); seen.add(this.key(o, m)); box.hidden = false; box.innerHTML = `<div class="cm-us"></div>${m.r === "zabt" && two === null ? `<div class="cm-hk"></div>` : ""}${it.note ? `<p class="cm-f">${escapeAttr(it.note[l])}</p>` : ""}${this.foot(T, l)}`; const u = box.querySelector(".cm-us");
@@ -67472,6 +67507,39 @@ const Cumle494 = {
 };
 document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest(".cm-go,.cm-re"), el = b && b.closest(".cm494"); if (el) { Cumle494.by = true; Cumle494.run(el); } });
 /* ==== v494-CUM END ==== */
+/* ==== v495-MIM BEGIN · one typed sentence is read once (CLAUDE.md «v495-MIM»; proof: tools/cumle_equal495.js) ====
+   Cumle495: the object that holds one sentence while it is being looked at. «Cümleme bak» asks the engine about the same letters again and again: once for the closed rules, once for the
+   vowelling, once more for every ending that is taken off, and a sentence without its endings is the same text each time. `step(fn)` runs one step with this object as the current one;
+   only inside such a step is an analysis kept, and only for this sentence. There is no keep for the page: checks and labs switch rules on and off and ask the same text again.
+   What is kept: the analysis (SentenceAnalyzer.analyze) of a text, always handed out as a copy, because its readers write on the rows. What is NOT kept: DabtEngine.vowel and decide. A
+   vowelling leaves _rows135 and _full135 behind, which the next sentence reads, and a keep of decisions by their words was wrong three times (CLAUDE.md «v371-T», «v372-ENG»).
+   Off: Cumle495.off = true. */
+class Cumle495 {
+  static off = false;
+  static now = null;                                                                   // the object whose step is running
+  /* the text AND whether a vowelling is under way: inside one, Taalluq378.of and the rules of Nahw376 are silent, so the same text has two analyses */
+  static key(text){ return (DabtEngine._depth361 > 0 ? "v|" : "|") + text; }
+  constructor(text){ this.text = text; this.kept = new Map(); this.read = 0; this.again = 0; }
+  step(fn){ const was = Cumle495.now; Cumle495.now = Cumle495.off ? null : this; try { return fn(); } finally { Cumle495.now = was; } }
+  /* the rows of a text: read once by `read`, a copy ever after */
+  rows(text, read){ const key = Cumle495.key(text), k = this.kept.get(key); if (k) { this.again++; return Cumle495.copy(k.rows); } const r = read(); this.read++; if (Array.isArray(r)) this.kept.set(key, { text, inside: DabtEngine._depth361 > 0, rows: Cumle495.copy(r) }); return r; }
+  done(){ this.kept.clear(); }
+  /* plain objects and lists are copied to the bottom, with what stands on a list beside its members (rows.sh492 is not enumerable) and with one copy for one object; an object of a class is passed as it is */
+  static copy(x, seen = new Map()){ if (!x || typeof x !== "object") return x; const p = Object.getPrototypeOf(x), list = Array.isArray(x); if (!list && p !== Object.prototype && p !== null) return x; const had = seen.get(x); if (had) return had; const o = list ? new Array(x.length) : Object.create(p); seen.set(x, o);
+    for (const k of Object.getOwnPropertyNames(x)) { if (list && k === "length") continue; const d = Object.getOwnPropertyDescriptor(x, k); if ("value" in d && d.enumerable && d.writable && d.configurable) o[k] = this.copy(d.value, seen); else { if ("value" in d) d.value = this.copy(d.value, seen); Object.defineProperty(o, k, d); } } return o; }
+  /* of each word: could a wrong ending be named here at all? What `matters` names has passed Slip494.may, and the name of the engine's rule can only turn may's answer into silence, never the other
+     way; a word on which a closed rule has spoken is not named twice. Where no word is left the sentence need not be vowelled */
+  static open(s, q, M){ return q.W.map((w, i) => !M.some(m => m.i === i && m.kind === "fault") && ["raf", "nasb", "jarr"].some(k => Slip494.may(s, i, k, ""))); }
+  /* what is left behind for the sentence that is graded next (`_youPrev135`: did the one before speak to «you»?): this sentence, as a vowelling leaves it, and not the one before it. A vowelling
+     leaves it read without its endings, where «جَلَسْتُ» may be «you»; here it is read as it was written */
+  static pass(s, q){ DabtEngine._rows135 = q.R; DabtEngine._full135 = String(s).normalize("NFC").replace(/[«»"،؛.:!؟]/g, " ").trim().split(/\s+/); }
+  /* the analysis the vowelling of `s` is about to ask for, as a step of its own: reading and deciding are then two tasks and not one */
+  static ahead(s){ if (!this.now) return; try { const q = Vekil492.memo.get(Vekil492.n(s).trim()), t = String(q ? q.text : s).replace(/[.!؟]+\s*$/, "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim(); if (!t) return; DabtEngine._depth361++; try { SentenceAnalyzer.analyze(DabtEngine.stripSentence(t, "endings")); } finally { DabtEngine._depth361--; } } catch (e) {} }
+}
+/* the outermost layer of the analysis: any new layer stands BEFORE this block, or what it adds is not kept. An analysis asked for inside an analysis is not kept either */
+{ const A0 = SentenceAnalyzer.analyze; let d = 0; SentenceAnalyzer.analyze = Object.assign(function (text) { const c = Cumle495.now; if (!c || d || arguments.length !== 1 || typeof text !== "string" || DabtEngine._receiptsOn136) return A0.apply(this, arguments); return c.rows(text, () => { d++; try { return A0.call(this, text); } finally { d--; } }); }, A0); }
+window.Cumle495 = Cumle495;
+/* ==== v495-MIM END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(e){
   if (Bag492.open(!e)) return;   // (v492-KAY)
