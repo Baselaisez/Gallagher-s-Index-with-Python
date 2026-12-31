@@ -3542,3 +3542,28 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - aty496 (`$S/aty496`): v496 Atölye; the one reader of a typed word written in page and Python, being held against the shelf.
 
 **Waiting on people:** nothing blocks the work. The owner has written nothing since 30 December. Newest Actions run is still 52156989769 (success, 27 Dec).
+## 2026-12-31 16:28 UTC — v495: the last two streams merged, every model fitted again; three leftovers of the closing chain in work
+
+(Trigger of 16:22.)
+
+**Landed since the last entry (local branches, nothing of the code pushed)**
+- `tmp/rel495`, head cbb2752a. In it now: the mends after the rule engine (29 checks pass, 0 fail); the names guard to its end (ad495, 49731d6d); the first-letter work after its second reader (ilk495, 50146ec3).
+- All models fitted on the merged shelf of 323 texts (15:08 to 16:21): i'rab, held-out 66.64 / 81.58; bab 63.23 ± 0.86; figures, top-3 22.3 % against 20.4 % for always naming the three commonest, so as weak as it was. Python: 388 tests pass, 1 fails.
+- ad495, by its own report: the 15 kinds of the last reader answered; 1,500 ordinary shelf sentences 0 changed; of 1,256 with a blessed name 43 changed in Turkish and 47 in English. The Turkish ones were read by the agent, the English ones only on the reader's list. No fresh reader has read this last turn.
+- ilk495: its second reader said «mend first». The blocking fault was real and stood in v495's tree since 13:23: opening a room on mobile data fetched the whole shelf (50 files, 10.5 MB, instead of 6 and 2.9 MB). Mended, with a check. Also mended: the lists of Waqf, Mîzân and Alâmet; a room that was left no longer holds the next one back (Waqf 5.7–6.8 s → 0.2–0.3 s at 4x CPU).
+- `tmp/rel496` e154a571: the cause of the frozen first letter is proved, the i'rab model was not fitted on the 343 texts and the page trained it in the tap. Fitted (66.82 / 81.61): 142 to 292 ms at 4x CPU, before 12 to 20 s.
+- `tmp/oyn496` ad09dfa1: of 2,107 wrong taps in the games 3 are without a reply (before: 354 without one and 812 with the same one, of 2,110). The builder's own count.
+- `tmp/aty496` 8be40b17: one reader of a typed word, faults 6, 8, 9 and 11 mended in page and Python.
+
+**Failed, or not reached**
+- The closing chain ended with three leftovers, being looked at now: the record of the four grammar books counts a sentence twice when it stands twice in the list (the tool is mended, to be proved); one failure among the 105 tests of the model tools; the inventory guard says something is gone (17 stories named).
+- ilk495 says what it did not reach: a pasted sentence of 37 words still holds a cold page 0.8 to 1.6 s at 4x CPU, and in Kernel, the Sarf ledger, İştikak and Kavâid the first answer comes later than before, in exchange for a room that opens at once.
+- A mistake of mine: after the merge I started the inventory guard on a page that was not yet built, and it waited for nothing until I stopped it.
+- The speed figures the two v496 streams took before 15:21 are not valid (the unfitted model); both were told.
+
+**Running**
+- v495: tables of the games and records made again on the merged tree (`$S/rel495/p16b.log`); then the whole suite.
+- oyn496 (`$S/oyn496`): the ledger of missed rules and the mixed round. Last sign 14:56.
+- aty496 (`$S/aty496`): older checks and speed on the merged tree, then the one field on the front page.
+
+**Waiting on people:** nothing blocks the work. 67 of 403 answers on the reading page, none new. The owner has written nothing since 30 December. Newest Actions run is still 52156989769 (success, 27 Dec).
