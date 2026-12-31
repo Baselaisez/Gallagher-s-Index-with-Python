@@ -53339,7 +53339,7 @@ function startShop(){
   if (!items.length) { openGames(); return; }
   if (SHOP_CACHE) { SHOP_CACHE.last = items; SHOP_CACHE.round = items.length < 8 ? { items, want: 8 } : null; }   /* (wave 152) the live list the drip fills during the round — the runner reads its length as it grows */
   const S = IrabShopEngine, SIGNS = Object.keys(S.SIGN);
-  const lang = state.uiLang === "tr" ? "tr" : "en"; Isin495.round(["parse", "nouns"]);
+  const lang = state.uiLang === "tr" ? "tr" : "en"; Isin495.round(["nouns"]);
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
    
     title: ui().shopGame, ask: ui().shopAsk, items, restart: startShop,
@@ -54675,7 +54675,7 @@ const Isin495 = {
      slices while the questions are read; the round closed, it stops */
   rt: false,
   round(need){ if (this.rt || window.__QISSA_RENDER_SYNC === true || RootFinder._nouns) return; this.rt = true;
-    const tick = () => { let end = !sheet.classList.contains("show") || !sheetInner.querySelector(".game-q"); try { end = end || Warm341.stepFor343(10, need); } catch (e) { end = true; } if (end) this.rt = false; else setTimeout(tick, 4); }; setTimeout(tick, 100); },
+    const tick = () => { let end = !sheet.classList.contains("show") || !sheetInner.querySelector(".game-q"); try { end = end || Warm341.stepFor343(10, need); } catch (e) { end = true; } if (end) this.rt = false; else setTimeout(tick, 4); }; setTimeout(tick, 30); },
 };
 window.Isin495 = Isin495;
 /* THE HUB'S COUNTS NEVER HOLD THE PAGE. They are counted only while the hub itself is on the screen (a round that is being played is left alone; the hub drawn again goes on where
