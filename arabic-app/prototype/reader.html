@@ -67525,7 +67525,8 @@ class Cumle495 {
   /* of each word: could a wrong ending be named here at all? What `matters` names has passed Slip494.may, and the name of the engine's rule can only turn may's answer into silence, never the other
      way; a word on which a closed rule has spoken is not named twice. Where no word is left the sentence need not be vowelled */
   static open(s, q, M){ return q.W.map((w, i) => !M.some(m => m.i === i && m.kind === "fault") && ["raf", "nasb", "jarr"].some(k => Slip494.may(s, i, k, ""))); }
-  /* what a vowelling would have left behind for the sentence that comes next */
+  /* what is left behind for the sentence that is graded next (`_youPrev135`: did the one before speak to «you»?): this sentence, as a vowelling leaves it, and not the one before it. A vowelling
+     leaves it read without its endings, where «جَلَسْتُ» may be «you»; here it is read as it was written */
   static pass(s, q){ DabtEngine._rows135 = q.R; DabtEngine._full135 = String(s).normalize("NFC").replace(/[«»"،؛.:!؟]/g, " ").trim().split(/\s+/); }
   /* the analysis the vowelling of `s` is about to ask for, as a step of its own: reading and deciding are then two tasks and not one */
   static ahead(s){ if (!this.now) return; try { const q = Vekil492.memo.get(Vekil492.n(s).trim()), t = String(q ? q.text : s).replace(/[.!؟]+\s*$/, "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim(); if (!t) return; DabtEngine._depth361++; try { SentenceAnalyzer.analyze(DabtEngine.stripSentence(t, "endings")); } finally { DabtEngine._depth361--; } } catch (e) {} }
