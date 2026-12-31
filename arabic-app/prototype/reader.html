@@ -53317,6 +53317,7 @@ function shopItems(need){
   const C = SHOP_CACHE; if (C.lv !== state.myLevel) { C.lv = state.myLevel; C.more495 = false; C.queue = []; C.refilled = !!C.whole495; if (scope === "__lib") Tur495.join(C, Tur495.shop()); }   /* (v492-DIZ) he changed his level: the sentences still unread are drawn again */
   const persist = () => { try { Relax.set("shop:" + scope, C.items.filter(it => !it.t495).slice(0, 40).map(it => ({ ...senRef32(it.st, it.ch, it.sen), ti: it.ti, e: it.e, sign: it.sign, k: it.k })), true); } catch (e) {} };
   const refill = () => { if (C.refilled) return; C.refilled = true; const key = c => c.st.id + "/" + (c.ch.n !== undefined ? c.ch.n : c.ch.chapter) + ":" + c.sen.id; const whole = SHOPC_POOL._c && SHOPC_POOL._c.scope === GamePool.scope() && SHOPC_POOL._c.full; C.queue = Oyun492.first(shortFirst142(shuffle(shopCandidates(whole ? undefined : C.seen.size + 24).slice()).filter(c => !C.seen.has(key(c)))));   /* (v492-DIZ) his level first */ if (!whole && C.queue.length) C.refilled = false; };   /* (wave 152) the pool still building is sampled a little further, not swept whole mid-round */   /* (wave 142) the sampled list ran dry: the whole pool now */
+  if (scope === "__lib" && !C.more495 && C.items.length < want) { const xs = Tur495.shopMore(16); if (xs) { C.more495 = true; Tur495.join(C, xs); } }   /* (v495-HIZ) more is asked for before the drip brought the second helping: it is ready, a sentence need not be read */
   if (!C.queue.length && C.items.length < want) refill();
   const t0w = performance.now(); let tried = 0; while (C.items.length < want && C.queue.length && (!C.items.length || Tur495.hot()) && tried < (C.items.length ? 8 : 24) && (C.items.length < 2 || performance.now() - t0w < 40)) { shopReadSentence(C.queue.shift(), C); tried++; }   /* (wave 161) forty ms after the second item */   /* a run of sentences the shop cannot read (the shortest first) is no empty round: up to twenty-four are tried until the first item */   /* (wave 152) two items at the tap, then the clock; the round fills the rest while it is played */   // (wave 140) the round's own need, now — four items at least, then the clock decides; the drip brings the rest
   if (tried) persist();
@@ -53338,7 +53339,7 @@ function startShop(){
   if (!items.length) { openGames(); return; }
   if (SHOP_CACHE) { SHOP_CACHE.last = items; SHOP_CACHE.round = items.length < 8 ? { items, want: 8 } : null; }   /* (wave 152) the live list the drip fills during the round — the runner reads its length as it grows */
   const S = IrabShopEngine, SIGNS = Object.keys(S.SIGN);
-  const lang = state.uiLang === "tr" ? "tr" : "en";
+  const lang = state.uiLang === "tr" ? "tr" : "en"; Isin495.round(["parse", "nouns"]);
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
    
     title: ui().shopGame, ask: ui().shopAsk, items, restart: startShop,
@@ -54670,6 +54671,11 @@ const Isin495 = {
       tick = () => { if (!here()) return; if (!this.met(id, this.MS)) return next367(tick); next367(() => { if (!here()) return; this.drop(); go(); }); };
     let on = false; const start = () => { if (!on) { on = true; tick(); } }; requestAnimationFrame(() => requestAnimationFrame(start)); setTimeout(start, 150); },   // the sign is drawn before the first slice
   drop(){ const p = this.pend; this.pend = null; if (!p) return; p.b.removeAttribute("aria-busy"); p.d.removeAttribute("role"); p.d.innerHTML = p.was; if (p.b.id) Hub491.done(); },
+  /* what the ANSWERS of a round read (the reason under the shop's answer asks the index of nouns: built whole in the answer's own tap it held the page for a second at 4x CPU) is made in
+     slices while the questions are read; the round closed, it stops */
+  rt: false,
+  round(need){ if (this.rt || window.__QISSA_RENDER_SYNC === true || RootFinder._nouns) return; this.rt = true;
+    const tick = () => { let end = !sheet.classList.contains("show") || !sheetInner.querySelector(".game-q"); try { end = end || Warm341.stepFor343(10, need); } catch (e) { end = true; } if (end) this.rt = false; else setTimeout(tick, 4); }; setTimeout(tick, 100); },
 };
 window.Isin495 = Isin495;
 /* THE HUB'S COUNTS NEVER HOLD THE PAGE. They are counted only while the hub itself is on the screen (a round that is being played is left alone; the hub drawn again goes on where
@@ -64269,7 +64275,7 @@ const Pick376 = {
       near = near.concat(hs); for (const it of hs) if (it.sen) sens.add(it.sen); if (f >= 1 || sens.size >= n * 3 || !hs.some(it => it.sen)) { take(shuffle(near), n); near = []; if (out.length >= n) break; } }
     if (near.length) take(shuffle(near), n);
     for (const it of last) { if (out.length >= n) break; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); }
-    return shuffle(out.concat(shuffle(rest).slice(0, Math.max(0, n - out.length)))); },
+    return shuffle(out.concat(shuffle([...new Set(rest)] /* (v495-HIZ) set aside in two heaps, it was asked twice */).slice(0, Math.max(0, n - out.length)))); },
 };
 // Where do I start? Six to ten questions from the shelf's own sentences: what a word means (the story's own glossary) and what it does (its authored
 // iʿrāb line, one office only). The next question's level is chosen by all the answers so far; it ends on a level and a first story. No score is kept,
