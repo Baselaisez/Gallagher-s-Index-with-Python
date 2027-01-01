@@ -8620,7 +8620,7 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
       const fsTabi = IrabModel.features('الْكَرِيمُ', 1, 2, null, { prevFull: 'الرَّجُلُ', nextFull: null });
       const fsNext = IrabModel.features('كِتَابُ', 0, 2, null, { prevFull: null, nextFull: 'الْوَلَدِ' });
       return {
-        n: items.length, distinct: keys.size,
+        n: items.length, distinct: keys.size, most: Math.max(...[...keys].map(k => items.filter(x => x.key === k).length)),
         gf: !!GameFactory.get('gWajh'), playable: GameFactory.playable('gWajh'),
         supply: GameFactory.supplyOf('gWajh'),
         docWhole: items.every(x => x.doc && x.doc.ar && x.doc.en && x.doc.tr),
@@ -8634,7 +8634,7 @@ async function HALF494(p, n) { const o = { n: 0, bad: [], long: 0, cut: 0, choic
     // the pool is real corpus sentences with exactly one frame each — and it
     // must stay RICH: many distinct wujuh, not one frame quizzed thirty ways
     if (r.n < 20) throw new Error('the wajh pool shrank: ' + r.n);
-    if (r.distinct < 12) throw new Error('the wajh pool lost its variety: ' + r.distinct);
+    if (r.distinct < 13 || r.most > 6) throw new Error('the wajh pool lost its variety: ' + r.distinct + ' kinds, the commonest ' + r.most + ' times');   // (v495) 4,000 draws: 14 to 24 kinds, none more than six times
     if (r.supply < 3) throw new Error('the hub count undercuts the floor: ' + r.supply);
     if (!r.docWhole) throw new Error('every item must carry its engine DOC line in all three languages');
     if (!r.noted) throw new Error('every item must anchor a real catalogue note');
