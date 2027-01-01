@@ -69,3 +69,16 @@
 - Overlap to settle at the merge: cum496 and ade496 both now decide the gloss and ending of the Names in bare lines.
 - `tmp/rel496` stands at 51aabef5; the whole suite has not run on it. Disk 4.6 GB free.
 - The owner has said nothing new since 30 December. Open with him: the word «None» in 42 stored iʿrāb lines; v495 now or v496 awaited. Reading page: 67 of 403, none new. GitHub: no new run, no deploy since 27 December.
+## 2027-01-01 12:22 UTC — the three Atölye streams are joined; two new readers are on the joined page; nothing pushed
+
+- **The last mend of the Atölye ended at 11:50** (nine agents). Names and words `tmp/ade496` c8080444, screens `tmp/ekr496` 78c402f1, judges of a sentence `tmp/cum496` 7c52577a. All three are merged into `tmp/rel496` (6104bd2d), seven conflicts resolved by hand. Both streams had solved the Name that is also a common word: the calm card was kept; the looser gloss rule of ekr496 was dropped, as it would have brought «والله الملك مات» back as a Name.
+- **Found at the joining, mended on `tmp/fix496` (e6cbdf98, not yet in `tmp/rel496`):**
+  - The Zabt and Anla rooms took their vowels by another way than the Cümle room, so two rooms could write one sentence differently. There is one way now.
+  - Older fault, so live as well: «نصر الله المؤمنين», «أحب الله المحسنين», «هدى الله الناس», «رزق الله العباد», «بعث الله النبي» were vowelled wrongly in every room, and «هزم الله الكفار», «أهلك الله الظالمين» still in Zabt and Anla. The makers' «0 of 6,186» had covered only their own verbs in one path. Mended; 42 probe sentences of our own, all read by us, so no measure of unseen ones.
+  - «كلم الله موسى على الجبل» had come back as «wound» through the joining itself. Mended.
+- **A false alarm of ours, corrected:** the 32 failing lines of the Tasgîr room (told to the owner as a fault of the joining) were the sweep reading the waiting sign «…» before the answer. The room is sound; the sweep and one check were mended, the check as strict as before.
+- Seven places of the new tales where an engine speaks against the stored line were read one by one: the line is right in all seven, recorded in `story-audit-triage-delta-sahl496.json`.
+- **Red now:** v355-N1 («مررت بزيدٍ الكريمُ», the cut naʿt told as a plain naʿt; in the mender's list), v368-ML (waits for the refit). v342 was red before its judgements were written and has not been run again.
+- Hosted copy of the joined page: split, hub and worn with 0 failures, budgets held. Live sizes of v494 and v495 are untouched.
+- **Running:** workflow wf_752dc513: two new readers (the Names and prophets; learner sentences against v495), then one mender, two other new readers, one closer. Scratch `rd496/`. The whole suite has not run on the joined tree. Disk 4.6 GB free.
+- The owner has said nothing new since 30 December. Open with him: the word «None» in 42 stored iʿrāb lines; v495 now or v496 awaited. Reading page 67 of 403, none new. GitHub: last CI run is v495's, green; no deploy since 27 December.
