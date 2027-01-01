@@ -159,3 +159,25 @@ Then follow: one joiner, two NEW readers, one closer.
 **Next.** The joiner's result, then two new readers, then the closer; then the first-answer speed, the refit, the whole suite, and only then a push.
 
 **Owner.** No message since 30 December. Reading page: 67 of 403, none new. Waiting on him: deploy v495 now or wait for v496; the «None» words in 42 stored lines.
+
+## 2027-01-01 22:22 UTC — the joined page is read by two new readers: 134 faults, 18 of them adab and new in v496; the closer is at work; v496 not pushed
+
+**State.** v495 on the dev branch, green (run 53074676306), not deployed; v494 live. Nothing of v496 pushed.
+
+**Landed since 20:22 (local, `tmp/fix496` in `/home/user/q-aty496`).**
+- Joiner finished at 21:14: 4e0bf16a, dd36a896 (scratch `rd496/join/`). Word-vowel layer and meaning layer now decide one line together. The 117 older faults were run again: none of the original firm false answers stands, by the joiner's reading; about twenty lines are still read wrongly and are listed in its report. Smoke groups it named: green after two mends of its own faults; the whole `^v496` group had one red, a control (see below). Whole suite not run.
+- It changed three checks: the control of v496-R1V from 150 to 130 lines; two spellings of the Name count as one in v496-R1N and its control allows 4 green; a word left open is not «worse» in v496-ATY. Not yet looked at by me.
+- Shelf sample of 1,476 bare sentences (11,055 words, a seen list): 1,303 words vowelled otherwise than the book, about 1,400 without the new layers.
+
+**Found by the two new readers on the joined page** (scratch `rd496/faults3.json`).
+- Names reader: 1,002 lines tried, 71 fault entries, 42 of them adab (14 new in v496, 28 also in v495).
+- Learner reader: about 2,150 typed, 63 fault entries, 7 of them adab (4 new in v496, 3 also in v495).
+- The worst, typed bare: «قتل في سبيل الله» is read with Allah as the doer of killing; «كفر الله سيئاتك» is glossed as declaring unbelief; «في كتاب الله» makes the Name mubtada; «تولاك الله» is glossed as turning away. So the mends of the day did not cover the speech about Allah; they covered the lines they were given. In the earlier report «none of 117 stands» this could not be seen.
+- False blame on right sentences: رَبِّ before a command (also in v495), and an adjective after an article written with its fetha, اَلْوَلَدُ الصَّغِيرُ.
+- Better than v495, same reader: right endings-only sentences blamed 3 of 423 (v495: 45); bare vowelling unlike the meant one in 108 sentences (v495: 197). The Sarf room was not tested by this reader.
+
+**Running.** The closer (scratch `rd496/r2/`), since about 21:50 at the faults of both readers; its work is uncommitted in `q-aty496`. No result yet.
+
+**Decided.** v496 does not go out while a bare line can show the Name with a wrong office or a disrespectful sense. If the closer mends only the lines named, the next step is a floor instead of more single rules: where the office of the Name is not sure, the page says nothing about it.
+
+**Owner.** No message since 30 December; reading page 67 of 403, none new. Waiting on him: deploy v495 now or wait; the «None» words in 42 stored lines.
