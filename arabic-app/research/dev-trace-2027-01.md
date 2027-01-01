@@ -119,3 +119,24 @@ Then follow: one joiner, two NEW readers, one closer.
 **Next:** V and N commit; joiner; two new readers; closer; then refit, whole suite, push.
 
 **Waiting on people:** the hoca's answers (67 of 403, none new); deploy v495 now or wait for v496; the word on the 42 stored lines with «None».
+## 2027-01-01 18:22 UTC — two of three menders finished, none of it merged; the container was restarted at 17:52
+
+**Running** (workflow wf_503375c7-7d7, `scratchpad/rd496/`):
+- **N**, meaning and adab (q-bes496): still not committed. It asked its fault list once more of its own page, found more to mend by cause, stopped its smoke run of 17:53 itself (21 passed, 0 red at that point) because the page was changing, and is writing its pins. The full closing run on its final page is still to come.
+
+**Finished: V**, vowels of a bare line (69aee91d on tmp/fix496; not merged with J and N, not pushed). V's own figures:
+- `cum496.js`: whole sentences 33 → 39, words 116 → 125; its own list 514 bare lines and 90 i'rab lines, 0 bad (278 bad with the new part switched off).
+- On 2,000 shelf sentences 158 words better, **50 words worse** (wrong words 1672 → 1564); measured before its last small rules and not again after them.
+- Still wrong: «جلست الأسرة حول المائدة» is read with «beds» for «family», «سكت المعلم وصمت الطلاب», «الولد مجتهد لكنه بطيء», «قتل ابن ملجم علي», «طه حسين», «اقرؤوا الكتب».
+- **Slower in two places**, against the round's rule: the first answer on a freshly opened Cümle or Zabt page about 2.0 s (1.5–1.7 before), and in Zabt about 5 ms more for the first answer to each sentence. To be won back before v496 goes out.
+- v355-N1 is green now but only by the order of the checks; its cause is not mended.
+
+**Failed / lost:** the container was restarted at 17:52. N's smoke group of that moment was lost (59 passed, 0 red so far); no file was lost. The workflow went on by itself; N was started again in the same worktree and read its own notes.
+
+**Landed on the server:** nothing but the trace. CI: newest run still v495's, green. No deploy run since 27 Dec.
+
+**The owner:** no word since 30 Dec. Told at about 17:55 of the two finished menders, the wrong readings and the slower first answer.
+
+**Next:** N commits; joiner; two new readers; closer; speed of the first answer; refit; whole suite; push.
+
+**Waiting on people:** the hoca's answers (67 of 403, none new); deploy v495 now or wait for v496; the word on the 42 stored lines with «None».
