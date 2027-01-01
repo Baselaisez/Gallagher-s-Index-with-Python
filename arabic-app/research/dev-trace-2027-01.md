@@ -82,3 +82,20 @@
 - Hosted copy of the joined page: split, hub and worn with 0 failures, budgets held. Live sizes of v494 and v495 are untouched.
 - **Running:** workflow wf_752dc513: two new readers (the Names and prophets; learner sentences against v495), then one mender, two other new readers, one closer. Scratch `rd496/`. The whole suite has not run on the joined tree. Disk 4.6 GB free.
 - The owner has said nothing new since 30 December. Open with him: the word «None» in 42 stored iʿrāb lines; v495 now or v496 awaited. Reading page 67 of 403, none new. GitHub: last CI run is v495's, green; no deploy since 27 December.
+## 2027-01-01 14:22 UTC — the joined Atölye page was not ready: two new readers found 117 fault entries; three menders at work by cause
+
+**Running** (workflow wf_503375c7-7d7, started 12:51; plan, faults and notes in `scratchpad/rd496/`; nothing of it is committed yet):
+- **V**, vowels and readings of a bare line (q-aty496, tmp/fix496 at 58913066, +341 lines uncommitted): a typed line that equals the middle of a shelf line no longer takes its first ending from there; duals and hundreds were being written at 13:58. At 14:13 it was measuring its speed.
+- **J**, the judges of what a learner wrote (q-mak496): its own count, not yet checked by anyone else: right lines stripped to their endings, blamed by any judge 82 of 590 → 0; held-out 51 of 400 → 0. Of 374 planted wrong endings it names 186 → 323 and writes the right word 174 → 314, a wrong one 10 → 1. Writing its check and its notes.
+- **N**, meaning and adab (q-bes496): a check of 506 bare lines with the Names, angels, prophets, Companions and men called after them (words of His deeds; «Hz.» and «ﷺ» only where the line shows who he is) is written; result not in yet.
+Then follow: one joiner, two NEW readers, one closer.
+
+**Found wrong since 12:22.** The two readers tried 875 + 590 inputs and wrote 117 fault entries. New in v496 and worst: «الله لا يظلم» got «اللهَ», «إن الله على كل شيء قدير» got «أنّ». Also in v495: right lines written with their endings only are called wrong; «Hz.» stands before ordinary men called Mûsâ or Yûsuf; «تاب الله عليهم» glossed «tövbe etmek». The makers' own «0 bad» sweeps had not shown these. The first workflow had one mender for all of it: stopped by me after the readers, before it changed anything, and built anew with three.
+
+**Correction to the 12:22 entry.** It said the red check v368-ML «waits for the refit». That was wrong: the check held an old pin that wanted no passive of عوّض; the page now rightly writes عُوِّضَ, يُعَوَّضُ, and the pin was rewritten (58913066). v342 is green again. v355-N1 is still red («مررت بزيدٍ الكريمُ»), given to N.
+
+**Landed on the server:** nothing but the trace. CI: newest run is still v495's (566fe529, green). No deploy run since 27 Dec.
+
+**The owner:** no word since 30 Dec. Told at about 12:55 that the joined page is worse than reported and that v496 waits for these mends.
+
+**Waiting on people:** the hoca's answers (67 of 403, none new); deploy v495 now or wait for v496; the word on the 42 stored lines with «None».
