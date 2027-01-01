@@ -3372,3 +3372,224 @@ The machine was found restarted at 22:22 UTC (uptime 0 minutes), so v362 was rep
 - **Not checked:** the site on a real phone, and an iPhone older than iOS 16.4 (v491 could not start there; mended since v492, never tried on a device). The owner was given four things to look at.
 - **At 18:22** nothing had changed, so no entry was written.
 - **Running:** nothing; no new round is started. **Waiting on the owner:** a look at the live site, the 1000 sentences, 336 of 403 questions (none new at 20:22).
+## 2026-12-30 20:22 UTC — a new round, v495, is open: twelve scouts plan, nothing is built yet
+
+- **No entries between 27 December 20:22 and now**: at every firing nothing had changed.
+- **The owner, 30 December, about 19:10 UTC:** «Keep developing / Optimisation / Better model engine and ooo / New stories / New resources / New feeders / Better design go on». Read as a new round («ooo» as OOP); it lifts his stop of 26 December.
+- **The owner, about 19:55:** «New stories from Tabaqat from Siyar of Zahabi from Nadwi texts and Abu Ghuddah stories of ulama is also crucial. Keep doing better model speed and engine-ooğ architect for Arabic rules and sentence analyses».
+- **The owner, about 20:15:** «We can put Abu Ghuddas own sentences also it is fine. Also keep fixing improving developing games and engines in atölye. Huge improvements I seek», then «Speed and optimisation included». Decided: Abū Ghudda's own sentences enter as quotations with his name and book, not whole chapters; the report itself from its classical source. That the rights are settled is the owner's word; it cannot be checked from here, and he was told so.
+- **Running: planning only** (Workflow tool, the session's setting for it is on since tonight). Base: worktree q-m495, branch tmp/v495, cut from 6d250e05. Common brief and all plans: `$S/v495/`. No agent may push, order pictures or sound, or change the source now.
+  - Briefs written (9): hiz495 speed, mot495 rules for misread sentences, bes495 feeders and model, kel495 Kalīla, yen495 new sources and easy tales, tas495 design, klv495 Arabic keyboard, ula495 scholars, ndw495 al-Nadwī. Not judged yet, so no figure of theirs is repeated as sure.
+  - Still working (3): mim495 architecture and speed of the sentence analysis, oyn495 all 51 games played by script, aty495 all Atölye tools tested by content.
+  - After them a judge refutes the plans and fixes order and overlaps; then building, at most four at a time.
+- **Found on the way, to be proved in the build:** the covers stand at 211,968 of 212,000 bytes, so no new picture fits; al-Nadwī's Sīra is not kept out of the word-order game as the ḥadīth stories are (20 of its 230 sentences could be drawn), and 11 of its 40 chapters end with motion and sound.
+- **Not to be had from here:** al-Nadwī's al-Qirāʾa al-rāshida 1–3 and Qiṣaṣ al-nabiyyīn 3 and 5. The owner was asked for the files.
+- **Disk:** eight clean, wholly merged worktrees removed and the git objects packed: 3.1 GB free before, 10.6 GB now.
+- **Waiting on the owner:** those files, the 1000 sentences, 336 of 403 questions (none new at 20:22).
+## 2026-12-30 22:22 UTC — v495 is being built: six streams, one of them built and with its second reader
+
+- **The owner:** no new message since about 20:16. He was told the plan table, the live faults below and the split in two releases; asked three questions (a hard father in the story of Abū al-Waqt; our easy retellings of the Prophet's ﷺ life; offices asked on the Sīra's sentences without ḥadīth), and later whether «Bu mübarek isimden küçültme yapılmaz» is the right line. Nothing waits for the answers.
+- **Planning is finished.** A judge refuted nine briefs (`$S/v495/ORDER.md`), a second critic the two on games and Atölye. Found: the round's 37 new packages would together break the core data budget (4,906 B left, about 8,300 needed by his estimate) though each stream passes alone, so one table goes late instead of the budget moving.
+- **Faults that are LIVE on qissapp.com today** (typed or drawn by the critic on the page of the same source):
+  - the Tasgîr room makes a diminutive of «الله», «الرحمن», «محمد», «موسى»; the Sarf room conjugates «الله» and «محمد» as verbs; Anla composes a false meaning of «قل هو الله أحد». The first three briefs' authors had missed these;
+  - of 4,839 game questions standing on a sentence 732 stand on a verse (the scout had written 371: his key lacked the chapter), 1,304 on sacred matter, 1,197 of them without the quiet frame;
+  - رأى is conjugated يَرِي; 79 first-form verbs of the shelf are said not to be on it.
+- **Decided: two releases.** v495 = scholars, al-Nadwī, rules, speed, sentence analysis, and all of the faults above (stream ad495). v496 straight after = the one field of the Atölye, the course of the games, keyboard, design, feeders and model, Kalīla, easy stories.
+- **Running** (worktrees `/home/user/q-<tag>`, branches `tmp/<tag>`, scratch `$S/<tag>/`; the figures are the builders' own, no second reader has confirmed any yet):
+  - **ula495** (0a3faf32) BUILT, now with its second reader: 13 packages in four series, 985 words, 2 of them at level 1 (there was none about a scholar), four scholars' mothers, three sentences of Abū Ghudda as named quotations. Missed: two easy texts are over the new-word limit when read alone (21.2 % against 21, 15.9 % against 12; in reading order inside). Of the shelf's spellings 42 are read otherwise, 22 of them worse. It leaves only 1,239 B of the core data slice without hiz495's room.
+  - **ndw495** (3af639ba): the guard of the Sīra first (d6b1b697), nine more chapters of al-Nadwī's Sīra (783 words), four easy retellings; last checks running.
+  - **mot495** (f6f8449e): proofs of certainty, readings that obey the written ending, causes left open; being measured, no figure yet.
+  - **hiz495** (e2f77dda): seven games ask from a ready table; the full word card on a slow line 14.7 s in its run (plan's figure before: 35.5 s). Step 4, the order of downloads, is still to come.
+  - **mim495** (f62ffbe9): one typed sentence is read once. 12,617 sentences, 0 verdicts differ; 14 vowelled words 640–841 → 81–100 ms at 4× CPU, three paired runs.
+  - **ad495** (no commit of its own yet): the guard of names is written, its check too.
+- **Not done or left out:** Abū Ghudda's paragraphs 145 and 155 (one has a doubtful word without a second copy); a weak second report on Ibn Sīrīn's mother; ula495's full hosted bundle (refused before the refit), so its start time is unmeasured.
+- **Nothing pushed but the trace.** No picture, sound or credit used. Reading page: 67 answers, none new. Newest Actions run still 52156989769 (27 December, success). Free disk 6.3 GB.
+## 2026-12-31 00:22 UTC — v495: four of six streams built, one read by a second reader who found three blocking faults
+
+- **The owner:** no new message, reading page 67 answers (none new). His four questions of the evening are open; nothing waits for them.
+- **ula495, the scholars: the second reader said «mend first»** (`$S/ula495/CHECK.md`), three findings blocking, six to mend. Blocking: «عَنْهَا» opened the card of «عَلَى»; one received sentence showed a colon the print has not, which gave a word to the wrong speaker; four iʿrāb lines called a written yāʾ «dropped». Also: Abū Ghudda's three sentences were cut at the head without «…», and the Turkish said «öldü» of the imam Ḥammād. Mended at the cause in 7eab14a2 and 695c0a52; the mender's report has not come yet. The builder's own report had called received letters and vowels equal, which was true: his check did not compare stops.
+- **Built, reports in, now with their second readers** (figures are the builders' own):
+  - **mim495** (3a7a4dca): «Cümleme bak» reads a sentence once. 12,617 sentences, 0 verdicts differ; 14 vowelled words 640–841 → 81–100 ms at 4× CPU, 7 words about 290 → 75. Missed: two of the seven rule objects have no sentence that shows their switch; one of 36 long sentences still had a task of 120 ms; the sentence lab itself is not faster.
+  - **ndw495** (5a90d8dd): the Sīra stands at 49 chapters, 295 sentences, 4,205 words, all calm, none in the word-order game; four easy retellings, each opening its own chapter. Missed: three of the four stand above the level aimed at; five unit tests are red until the refit.
+  - **mot495** (2067c8e6): on the seen open list certain words 100 → 156 of 271, 0 wrong; whole right 68 → 78 of 78 vowelled, 49 → 58 bare. Shelf levels 1–3: 2,269 → 4,269 nouns called certain, one of the new ones wrong. Case gauge 1,242 → 1,223. Missed: one line at levels 4–6 went from right to wrong; the first typed sentence still has one task of about 537 ms at 4× CPU. The closed list is the second reader's.
+- **Still being built:**
+  - **hiz495** (482a81f4): all five steps committed, the launch run green (67); last proof and report to come.
+  - **ad495** (210297db): the guard of names (74b3e557); Anla composes no sentence any more (732afd57); the hamzated and doubly weak verbs on their own bāb (ffca954d); Kavâid sets no tick beside a fault Cümle sees (b49aa8f9); a bare word is not called certain (210297db). Then a second engineer takes the verses out of ordinary games.
+- **A correction of the plan's figure:** before the first card the hosted page sends 394 KB of 400 on the base page already (measured by mim495 and mot495), not 376–377 as ORDER.md says; al-Nadwī's stream alone brings it to 395. The room is about 5 KB for everything together. To be measured on the merged tree before anything else; the budget is not moved.
+- **Found red on the base page too, without an owner yet:** v377-ART for qisas-al-nabiyyin-2, and v362's review note that lands 1 to 4 px off on some runs.
+- **Nothing pushed but the trace, nothing merged.** Newest Actions run still 52156989769 (27 December, success). Free disk 6.0 GB.
+## 2026-12-31 02:22 UTC — v495: two streams finished and merged, three being mended after their second readers, two being built
+
+- **The owner:** no new message; reading page 67 answers, none new. Nothing waits for him.
+- **Finished, read twice, merged** into the release worktree `/home/user/q-rel495` (branch `tmp/rel495`, not pushed; page built: 319 stories, 115,851 tokens):
+  - **mim495** (1cddac91): the second reader said «merge». In more than 14,000 sentences of his own no verdict changed; he measured 748 → 102 and 668 → 80 ms for 14 vowelled words at 4× CPU. Two holes he found in our checks are closed; the wider run, 14,591 sentences, 0 differ. Its worktree is removed.
+  - **ula495** (b1d9ffb9): all his findings mended; words of the shelf read otherwise 42 → 16.
+  - The guard of the Sīra (d6b1b697). The merge had one conflict, CLAUDE.md, both sides kept.
+- **«Mend first», menders at work:**
+  - **mot495** (99771929). The closed list, run once by the second reader: vowelled words right 241 → 247 of 257, certain 93 → 147 with 0 wrong, whole sentences 65 → 69 of 78; bare 42 → 44. So the seen list (78 of 78) had overstated the gain, and it is a seen list now too. **But with harder sentences of his own he made the engine say a false «kesin»**, for example «كَانَ الْوَلَدُ يَوْمًا فِي السُّوقِ» (the day as kāna's khabar) and «إِنَّ الَّذِي نَجَحَ خَالِدٌ»; and at levels 4–6 the proof of the doer is right on 90.0 % (about 96 % without quoted grammar examples), under the floor of 98.5 %. Twelve holds are written. Decided: after the mending this stream gets one more reader, whose only task is to provoke a false «kesin» with new sentences.
+  - **ndw495** (07be1ef0). Found: the weak report of ch. 149 was still drawn by several games, one asking for the ending of God's name with altered forms as choices; ch. 146 gave one printed page instead of two; «حَتَّى» read against the shelf in two places. The hoca's sheet said the weak saying stands in no title; it does, it is al-Nadwī's own heading, and the sheet now has to say so.
+  - **hiz495** (482a81f4, mending uncommitted). First tap at 4× CPU, no story open: gSign 13.2 s → longest task 139 ms, gHadhf 10.2 s → 90, gShop 8.5 s → 130; full card on a slow first visit 35.5 → 14.7 s (the head of the card; the complete card is as late as before, about 68 s); idle work 7.8 → 3.4 s; core data slice 723,094 → 686,923 B. Found wrong: with a story OPEN gShop still has a task of about 450 ms and the hub's counts freeze the round for up to a second. That case had not been measured by the builder.
+- **Being built:**
+  - **ad495**: first engineer done (7da2a49f: names, Anla, verbs, Kavâid, bare words). Second: the wall round the games (51298248), 0 of 412,460 pool places left on a verse, ḥadīth, the Sīra or a blessed name by his count; right answers called wrong are next. Then the second reader.
+  - **klv495** started 02:16 (worktree q-klv495): first the judge of typed vowels, because the live page calls 650 of 666 wrong vowels «Doğru»; that part goes into v495, the keyboard into v496.
+- **Next:** the menders' ends, a third reader for mot495, the merge of the rest, refit, whole suite.
+- **Nothing pushed but the trace.** Newest Actions run still 52156989769 (27 December, success). Free disk 5.8 GB.
+
+## 2026-12-31 04:22 UTC — v495: mot495 and ndw495 mended, the judge of typed vowels ready; the names guard failed its second reading
+
+- **The owner:** no new message; reading page 67 answers, none new. Nothing waits for him.
+- **Reported since 02:22, not merged yet:**
+  - **mot495** (cf29548f, `$S/mot495`): the second reader's six findings were all true and are answered. Every sentence he had used to provoke a false «kesin» now says «muhtemel» or less; the relative noun has its ṣila again (194 of 876 shelf lines had lost it, now 0). The proofs, measured on the whole shelf against the authored lines: levels 1–3 3,600 of 3,601; all levels doer 1,281/1,294, object 1,435/1,443, annexation 3,136/3,152. **Not reached:** at levels 4–6 alone the doer is 98.4 % and the adjective about 97.5 %, under the floor of 98.5 %; 13 lines of levels 4–6 went from right to another office (789 the other way, not each one read); the first typed sentence still has a task of 329 ms at 4× CPU, over the 200 asked. The closed list was run before this mending and is not run again.
+  - **ndw495** (e5b61af2, `$S/ndw495`): no game asks the Sīra or its four retellings any more (before: 11,554 places in the pools, and two chapter questions on the weak report). Pages of ch. 146 and «حَتَّى» mended. Its own check then found a fault of this stream: a new dictionary word made the bare «كتب الطالب درسا» read wrongly; mended and pinned. **Not reached:** three of the four retellings stay above the ease figure of 2.50 (2.80, 2.88, 3.15). Five unit tests are red until the refit.
+  - **klv495, the judge** (eab7d870, `$S/klv495`): wrong vowels let through without a word 650 → 0 of 666; its reader's three findings are mended, among them a right word from a Persian or Urdu keyboard called wrong. This part goes into v495.
+- **Correction to 02:22:** that entry called the title of ch. 149 al-Nadwī's own heading. It was the editor's, in square brackets. The chapter now carries al-Nadwī's own heading, so the weak report stands in no title.
+- **«Mend first», with six blocking findings: ad495** (63c53504, mender at work since 04:17, `$S/ad495`). The guard of blessed names gives some ordinary words a blessed name, a regression against the live page; it holds only 11 of God's Names, so others still get a diminutive; joined spellings (عبدالله, يالله) get impossible forms; compounds of other people's names are glossed as the Prophet ﷺ; and the Kavâid room «corrects» right textbook sentences. Its eight checks were all green, because they tested names from the guard's own table. The wall round the games stands.
+- **Running:** **hiz495** mending (ee0f8635): with a story open the rounds are now ≤ 180 ms by its own measure, and no question comes twice in a round. **klv495** keyboard and the table filled by hand (7b66491c first commit), for v496.
+- **Next:** the third reader for mot495 (only: provoke a false «kesin»), merge of ndw495 and the judge into `/home/user/q-rel495`, then hiz495 and ad495, refit, whole suite.
+- **Nothing pushed but the trace.** Newest Actions run still 52156989769 (27 December, success). Free disk 5.9 GB.
+
+## 2026-12-31 06:31 UTC — v495: the names guard and the walls of the games merged; «kesin» now only inside twelve named frames; the merged tree's slowness has one cause
+
+- **The owner:** no new message; reading page 67 answers, none new. He was shown the list of the chosen stories: 13 of the scholars, 4 of the Sīra (v495); 8 originals of Kalīla and 12 easy tales (v496, in the making).
+- **Merged into the release tree** (`tmp/rel495`, worktree `/home/user/q-rel495`, head c1192b22; nothing of it is pushed): ndw495 (31720b59), the judge of typed vowels (602acfd4), hiz495 (bbe28dac), ad495 (4a2772cb). With ula495 and mim495 before them only **mot495** is still outside.
+- **Checks on the merged tree:** after hiz 105 PASS, 7 FAIL; after ad 105 PASS, 3 FAIL.
+  - The slow ones have one cause: the iʿrāb model is stale (fitted on 306 packages, the shelf holds 323), so the page trains it itself in one task of 11–15 s. It goes with the refit after the last merge.
+  - **A real fault, also on the live site:** three packages (wasiyyat-abi-hanifa-L2, -L4, wasiyyat-abi-yusuf-L5) carry another id than their folder, so the list of verses never answered for them and the games asked nothing there. Mended in `tools/verse_sentences.py` (c1192b22).
+  - The floor of the vocative game went down 300 → 240, with the proof: 419 questions without the wall, 245 with it; what goes out is a verse, a prayer or a blessed name.
+  - Still open: «games: role game» fails when only that group is run; the base page is being asked the same.
+- **mot495** (94da871f, `$S/mot495`). Two fresh readers wrote 1,605 new sentences and got 353 false «kesin», 299 of them not on the base page. The first way, holds added one after another, had failed for the second time and was dropped. New way: «kesin» only inside one of twelve frames that account for every word of the clause. On the 1,630 regression sentences: false 332 → 0, right 729 → 331 (that is the price). Shelf, levels 1–3: 4,759 «kesin», 3,355 on the base page. A fresh reader is trying it now.
+- **ad495:** mended after its second reader's 12 findings (af84b688). Its own checks had been green while the guard failed, because their words came from its own table; so two fresh readers now try the merged tree with words from outside it (run wf_ba0e7c96-72e, `$S/ad495/READ4*`).
+- **klv495 keyboard** (72287fd3, for v496): the second reader says mend first, five faults: the first letter written twice while Zabt starts, a field left without any keyboard, one line of the table that says a form twice, the phone on its side, a cut line at 320 px. Mender at work.
+- **kel495** (efe9baac): eight originals written, own checks green, hosted copy next. **yen495** (ea125db5): twelve tales written and read, last audits queued.
+- **Not reached by hiz495:** single first questions over 200 ms on a loaded machine; the shop's answer 790 ms in 1 of 8 runs; gKinds 784 ms as in v494; the complete word card about 69 s at 1.6 Mbps.
+- **Next:** mot495 merged after its reader, refit chain, whole suite on the merged tree. Newest Actions run still 52156989769 (27 December, success). Free disk 5.1 GB.
+## 2026-12-31 08:25 UTC — v495: the last mend of «kesin» done and being read, the models fitted on the merged shelf; v496: keyboard done, twelve easy tales written, design started
+
+- **The owner:** no new message; reading page 67 answers, none new.
+- **Rule engine (mot495, a89fcaec, `$S/mot495`):** the fourth reader (06:44) said «mend first»: 466 new sentences, 703 «kesin», 66 false ones of this stream in five frames (iḍāfa 21, mafʿūl bih 21, doer 15, ʿaṭf 7, kāna 2) and 17 old ones that the live page has too.
+  - Mended by conditions, not by lists of exceptions; the elatives and names read as verbs (أَكْبَرُ وَلَدٍ) mended in the older gauge as well (`Qadim495`).
+  - On the 2,077 regression sentences: ours 66 → 0 false, 537 → 509 right; older gauge 35 → 5 false, 2,119 → 2,113 right. No iʿrāb line of the shelf moved. Shelf, levels 1–3: 3,212 certain nouns by the shelf count (3,237 before the mend, 2,269 on the base page).
+  - Two last readers are at work. **Rule that ends the loop:** a frame that still breaks on an ordinary sentence loses its «kesin» in this release.
+- **Models fitted on the merged tree** (00e1c6b1, without mot495): iʿrāb 2,832 weights, 99,180 rows, held-out 66.64 / 81.58 (was 66.53 / 81.47); bāb model. The slow checks are green with it (v341, v343, v350, v354, v491-FST, Order ledger): 27 PASS, 1 FAIL (v374-QWD, the twin's record, renewed at the end). The guess of 06:31, one stale model, is confirmed. The run was cut by its own 30-minute limit; the step of the figures is run again after mot495.
+- **Names guard and games wall (ad495):** two readers with words from outside the table: 22 + 17 findings, both «mend first». Among them: يُرَبِّي taken for «Rab», بِزَيْدٌ corrected with a false rule, صَالِحٌ taken for the prophet, names pasted from a muṣḥaf not known, verses still asked in gJinas and in 66 catechism rows. Mender at work since 07:46. Their slow times (gJinas 16.4 s, gDuel 16.9 s at 4x CPU) were measured with the stale model and are to be measured again.
+- **«games: role game»** fails on the untouched base page too when only its group is run: not a fault of the merge.
+- **v496:**
+  - klv495 done (f8383430): keyboard and table, five faults of its reader mended. Seen there, not mended: the first letter in Zabt holds the page 2.5–3.4 s even on a fast machine; being measured now on the base and the merged page.
+  - yen495 (56449b82): twelve easy tales written; second reader: mend first, small (20 verbs to be named in one check, two lines of text).
+  - kel495 (51684045): four verb tables and three verbal nouns of its own put right; the originals still with their builder.
+  - tas495 started 08:05 in `/home/user/q-tas495`: step 2 of 5 (f061578a).
+- **Not pushed:** all of v495 and v496. **Next:** mot495 and ad495 into `tmp/rel495`, records, figures, whole suite. Newest Actions run still 52156989769 (27 December, success). Free disk 4.6 GB.
+## 2026-12-31 10:24 UTC — v495: both closing turns running (names guard, «kesin»); a freeze of 4–5 s at the first typed letter found in the live page; v496: keyboard, tales, originals and the new look built
+
+- **The owner:** no new message; reading page 67 answers, none new.
+- **Names guard (ad495, 8c632958 + work in the tree, `$S/ad495`):**
+  - 08:36 mended (4b1dc83c): the readers' file 1,751 → 2,178 of 2,201; names 13 → 70 of 70; ordinary words taken for blessed names 10 → 17 of 17 right; gCatechism no longer asks 77 questions that quote the Qurʾān; gGhost 7,176 → 5,864. Price: the green tick on right sentences 619 → 457 of 866.
+  - 09:32 its last reader (READ5: 853 inputs, 2,285 questions) said **mend first**. Of about 125 bare sentences «verb + الله» about 45 come out wrong, most of them made wrong by this stream itself: غفر الله لي → «bağışlandı | Allah», أغرق الله فرعون → «boğulurum». المسيح الدجال was given Îsâ's title, النبي الكاذب the ﷺ, and a Name was read where the word is only the object (هزم الله الجبار). The owner had been told at 08:50 that all names were known; he was told at 09:38 that this was not the end of it.
+  - Since 09:38 the last mend, by rule and not by list: the readers' file of READ5 now 817 of 821, the older one unchanged at 2,178 of 2,201; the sweep over every verb of the lexicon is being written.
+- **Rule engine (mot495):** the two last readers: 749 + 1,027 new sentences, 1,154 + 1,879 «kesin», 27 + 40 false ones of this stream (109 with the older gauge's). Frames that fall on ordinary sentences: nidāʾ, mafʿūl bih, doer, naʿt in jarr, iḍāfa. The closing turn narrows or silences them; no reading follows it. Its own count now: 0 false on the regression file, 1,255 right; ʿaṭf in jarr silenced; the live fault «بَيْتِي الْجَدِيدِ» (read as muḍāf ilayh) mended with it.
+- **A live fault of speed, found 08:37:** typing the first letter in Zabt, Anla or Tertîb straight after opening the page holds it 3.9–5.1 s in ONE task at 4x CPU, on the live page and on the merged one. After six seconds of rest nothing is long. Cause: the typed reading does the whole warm-up itself. `ilk495` (`/home/user/q-ilk495`) works on it since 08:52, still measuring. The 2.4–2.9 s that klv495 saw at 1x came from the stale model and are gone with the fitted one (0.35–0.68 s).
+- **v496, nothing of it merged:**
+  - klv495 f8383430: keyboard and table, done.
+  - yen495 7a37add3: twelve easy tales, mended after the second reader (63 checks green).
+  - kel495 91694cdd: eight originals of Kalīla; second reader: mend first, eleven findings, the main ones cards that say another word than the iʿrāb line («بَعْدَ» glossed «some»); mender at work.
+  - tas495 de5b1b4a: the new look of Deck, Progress, story head and story end, five steps built; two second readers at work.
+- **Disk:** 3.4 GB free; the voice trial's Python environment (1.7 GB, list of packages kept) removed.
+- **Not pushed:** all of v495 and v496. **Next:** the three v495 streams into `tmp/rel495`, records, figures, whole suite. Newest Actions run 52156989769 (27 December, success).
+## 2026-12-31 12:25 UTC — the freeze at the first letter is cut and with its second reader; the names guard mended by rule and read again; the look mended after two readers; v496's tales ready
+
+**State.** v494 is live. Nothing of v495 or v496 is pushed as code. The release tree `tmp/rel495` stands at 00e1c6b1 and still waits for three streams: mot495, the new ad495, ilk495. Nothing new from the owner since 30 Dec; the reading page still has 67 answers of 403. Newest Actions run: 52156989769 (deploy of v494, success, 27 Dec). Disk 4.8 GB free.
+
+**Landed since 10:24 (local commits, not pushed)**
+- **ilk495** 11db36ed (`scratchpad/ilk495`): the first typed letter in a room of the Atölye. Each room now names the tables its answer reads; they are built in slices and the old reading is replaced by the newer letter. Longest single task at 4x slowed processor, live v494 → now: Zabt 4,103 → 159 ms, Anla 4,260 → 212, Tertîb 4,527 → 194; rooms that froze while opening: Kavâid 6,105 → 115, Kernel 4,242 → 103. 300 texts in ten rooms give the same answers as before. A second reader is at work.
+  - Not reached: the aim of 200 ms in every run (Anla 190–258, once 340; Damîr once 305; Vücûh once 238). A whole sentence pasted on a cold page can still make one task of 554 ms in Kavâid. In Vücûh the answer itself stands about 2 to 4 s later than before, counted from the letter. Most figures are single runs on a busy machine.
+- **ad495** c8ebe710, c173f724 (`scratchpad/ad495`): the last mend by rule (Deed495). The fifth reader's rows 409 → 817 of 821 right; the older readers' lists 2,180 of 2,201; three sweeps 0 wrong (8,148 verb frames, 2,096 name answers, the 1,000 commonest words). The question «who is called?» lost 131 of its 431 rows because their word is no munādā. A fresh reader is at work; after it only one closing turn. These lists are seen lists: they do not say how the guard does on new sentences.
+  - Left open: «يَا أَبَا طَالِبٍ» and names ending in ى still get a wrong sign in the lab's nidāʾ teaching; «ما ظلمهم الله» still shows «ما» as «olan şey».
+- **tas495** (v496) 8ea2d5bc (`scratchpad/tas495`): two second readers said «mend first»; their 21 points are written as mended, the mender is closing. Heaviest: the amber star stood at the end of 18 of 21 Qurʾān stories and 5 of 6 ḥadīth stories although the design rule forbids it (it stood there before this stream too, so it is also on the live site); in the dark looks a veil dimmed the whole end of a story.
+- **kel495** 41b83a45 (8 originals of Kalīla) and **yen495** 7a37add3 (12 easy tales): both mended after their second readers, ready for v496, all marked `pending-scholarly-review`.
+
+**Running**
+- mot495 closing turn (`scratchpad/mot495`): measured, 0 false «kesin» of the new gauge on the regression file, 1,255 right; 12 files not committed yet. No reading follows it.
+- ad495 fresh reader; ilk495 second reader; tas495 mender.
+
+**Found wrong**
+- An agent of tas495 ran a recursive search for a function's name over the whole of `arabic-app/content`, so the program also read through `content/eval` with the locked files in it. It reports that three lines were printed, all page code from `content/user-uploads`, and nothing of a locked file. Nothing was used. Later searches name their files.
+- Red on the release tree itself, not from these streams: «v374-QWD» (stored record stale, 7 of 264; renewed at the end) and «v371-P» (places in al-Nadwī's Sīra, chapters 118–148, that nobody has judged yet). The second needs a judgement before v495 can be green.
+
+**Next.** Merge mot495, ad495 and ilk495 into the release tree as each closes, then the ready tables, the refit, the records, the whole suite.
+
+**Waiting on people.** The owner's open questions as in the entries before; nothing in the work waits for them.
+## 2026-12-31 14:37 UTC — v495: the rule engine is merged and four older checks it broke are being mended; v496 has its joined tree and two new builds
+
+(The trigger fired at 14:22 and was read at 14:37.)
+
+**Landed since 12:25 (local branches, nothing of the code pushed)**
+- `tmp/rel495` (v495, 323 texts), head 465ae073: the names guard's difference and the first-letter work (11db36ed) merged; no star at the end of a recited text (v495-YLD); 17 case judgements; now the rule engine's five frames (mot495, 52484e1c).
+- mot495 closed: on 3,805 SEEN sentences 0 false «kesin» of its own (73 before the last turn), 1,256 true; the older gauge 26 false, 4,157 true. The frame of joined nouns in jarr is switched off whole. No reader has seen the page after its last turn.
+- `tmp/rel496` (v496, 343 texts), head 48b0c829: keyboard (klv495), new look (tas495), eight originals of Kalīla (kel495), twelve easy tales (yen495) merged; the games' ready tables made again.
+
+**Failed or found wrong**
+- mot495 had broken four older checks and said so: two attachments nobody had judged (now judged, both the engine's mistake), a comma inside «فِي مَحَلِّ رَفْعٍ خَبَرٌ مُقَدَّمٌ», «غَفُورٌ رَحِيمٌ» read as noun and quality instead of two khabars, «وَالزَّيْدَانِ الْأَفْضَلَانِ» read without a khabar. Mended in page and twin, not yet proved: the checks run now.
+- A breach the mot495 agent reported itself: its filter «^v371» also started the locked check «v371-R roles» once, on an intermediate page; it saw in the listing that the check FAILED, did not read its result line and used nothing; the filter was corrected. The check runs again in the whole suite.
+- On the joined v496 tree the first typed letter in the Atölye holds the page 12 to 20 s at 4x CPU (v495's tree: 158 to 370 ms, measured the same quarter of an hour). Cause not proved; the suspicion is the i'rab model, which is not yet fitted on the 343 texts.
+- «v377-ART served» is red only in the weeks in which qisas-al-nabiyyin-2 is the free story: its first sentence then stands 33 px lower (478 px, limit 460). Measured with the clock set to 27 Dec, 31 Dec and 6 Jan. It would be red for v494 too this week.
+- «Cümleme bak», before and after the rule engine, 1,144 sentences: 5 differ, all five now name a real fault that was missed before.
+- One proof run of mine (3,805 sentences on the merged page) stopped at a 10-minute wait for the page; to be repeated.
+
+**Running**
+- ad495, closing turn (`$S/ad495`): calm lines around a blessed name written (Edeb495); by its own count 0 of 1,500 ordinary sentences changed; checks, then commit.
+- ilk495, second reader (`$S/ilk495`): its report CHECK.md stands since 13:55, mending or still reading.
+- oyn496 (`$S/oyn496`): v496 games; baseline: 55.3 % of 2,110 wrong taps get no reply or the same one; first commit A3 in work.
+- aty496 (`$S/aty496`): v496 Atölye; the one reader of a typed word written in page and Python, being held against the shelf.
+
+**Waiting on people:** nothing blocks the work. The owner has written nothing since 30 December. Newest Actions run is still 52156989769 (success, 27 Dec).
+## 2026-12-31 16:28 UTC — v495: the last two streams merged, every model fitted again; three leftovers of the closing chain in work
+
+(Trigger of 16:22.)
+
+**Landed since the last entry (local branches, nothing of the code pushed)**
+- `tmp/rel495`, head cbb2752a. In it now: the mends after the rule engine (29 checks pass, 0 fail); the names guard to its end (ad495, 49731d6d); the first-letter work after its second reader (ilk495, 50146ec3).
+- All models fitted on the merged shelf of 323 texts (15:08 to 16:21): i'rab, held-out 66.64 / 81.58; bab 63.23 ± 0.86; figures, top-3 22.3 % against 20.4 % for always naming the three commonest, so as weak as it was. Python: 388 tests pass, 1 fails.
+- ad495, by its own report: the 15 kinds of the last reader answered; 1,500 ordinary shelf sentences 0 changed; of 1,256 with a blessed name 43 changed in Turkish and 47 in English. The Turkish ones were read by the agent, the English ones only on the reader's list. No fresh reader has read this last turn.
+- ilk495: its second reader said «mend first». The blocking fault was real and stood in v495's tree since 13:23: opening a room on mobile data fetched the whole shelf (50 files, 10.5 MB, instead of 6 and 2.9 MB). Mended, with a check. Also mended: the lists of Waqf, Mîzân and Alâmet; a room that was left no longer holds the next one back (Waqf 5.7–6.8 s → 0.2–0.3 s at 4x CPU).
+- `tmp/rel496` e154a571: the cause of the frozen first letter is proved, the i'rab model was not fitted on the 343 texts and the page trained it in the tap. Fitted (66.82 / 81.61): 142 to 292 ms at 4x CPU, before 12 to 20 s.
+- `tmp/oyn496` ad09dfa1: of 2,107 wrong taps in the games 3 are without a reply (before: 354 without one and 812 with the same one, of 2,110). The builder's own count.
+- `tmp/aty496` 8be40b17: one reader of a typed word, faults 6, 8, 9 and 11 mended in page and Python.
+
+**Failed, or not reached**
+- The closing chain ended with three leftovers, being looked at now: the record of the four grammar books counts a sentence twice when it stands twice in the list (the tool is mended, to be proved); one failure among the 105 tests of the model tools; the inventory guard says something is gone (17 stories named).
+- ilk495 says what it did not reach: a pasted sentence of 37 words still holds a cold page 0.8 to 1.6 s at 4x CPU, and in Kernel, the Sarf ledger, İştikak and Kavâid the first answer comes later than before, in exchange for a room that opens at once.
+- A mistake of mine: after the merge I started the inventory guard on a page that was not yet built, and it waited for nothing until I stopped it.
+- The speed figures the two v496 streams took before 15:21 are not valid (the unfitted model); both were told.
+
+**Running**
+- v495: tables of the games and records made again on the merged tree (`$S/rel495/p16b.log`); then the whole suite.
+- oyn496 (`$S/oyn496`): the ledger of missed rules and the mixed round. Last sign 14:56.
+- aty496 (`$S/aty496`): older checks and speed on the merged tree, then the one field on the front page.
+
+**Waiting on people:** nothing blocks the work. 67 of 403 answers on the reading page, none new. The owner has written nothing since 30 December. Newest Actions run is still 52156989769 (success, 27 Dec).
+## 2026-12-31 18:23 UTC — first whole suite of v495: 996 of 1,014 pass, 18 fail; nothing pushed
+
+- **v495 (`tmp/rel495`, c6427b95), scratch `rel495/`.** The first whole suite on the tree with every stream merged ended at 18:10: 1,014 checks, **996 pass, 18 fail** (`rel495/suite1.log`). So v495 is not ready and no code is pushed. What failed, by its first look (causes not yet proved): two readings that got worse («تُولِنِي», «طالبهِ»), one example of Ibn ʿAqīl no longer proved, one verb line that promises a hidden doer before «عَمُّهُ», the family of «فتوى» in the Sarf room, one more wrong «certain» on the retired role set (3 of 1,859, pin 2 of 1,545), 106 contradictions round «الله», the figures of two v328 rules, a case question with three choices for four, three checks of the Ustadh (it now says «certain» where «likely» was written), the nidāʾ pool at 145 (floor 180), the gaps for beginners, the hosted page 602,762 bytes (limit 600,000), the chapter jump 69 ms (limit 65), one review note one pixel off.
+- The failing checks run again alone now; each is mended at its cause, or, where the shelf or an owner's rule moved the figure, the pin is written anew with the count that proves it.
+- 16:46 the first-letter workflow closed (50146ec3, in tmp/rel495): Anla 219 ms median and Hadhf 206 at 4x CPU, against a goal of 200 it did not reach.
+- 16:58 the three leftovers of the closing chain cleared (c6427b95): a sentence that stands twice was counted twice by a tool (mended); one line of a model source brought level with the page; the inventory: five keys, two labels nobody draws any more and three stories under their manifests' ids. Older stories: no entry of glossary or morphology changed or gone; al-Nadwī's Sīra grew by nine chapters.
+- **v496, games (`tmp/oyn496`, scratch `oyn496/`):** the ledger of missed questions with a mixed round (9a8d9e98) and the hub ordered by rung (30bad43b) committed; the fitted model merged (3795c148). A second engineer writes the new round «Kur»; its build waited for the suite's lane.
+- **v496, Atölye (`tmp/aty496`, scratch `aty496/`):** the reader of a typed word is written out only for the word asked and warmed in idle time (3ecb48a4, 9aa36f30): its index 1,350 → 490 ms at 1x. The one field on the front page is not begun.
+- The owner has said nothing new since 30 December. Reading page: 67 of 403 answered, none new. GitHub: no new run since 27 December.
+## 2026-12-31 20:25 UTC — the eighteen failures of v495 mended at their cause; second whole suite running; nothing pushed
+
+- **v495 (`tmp/rel495`, 0b858e1b), scratch `fix495/`, `rel495/`.** The 18 checks were taken one by one. **Engine faults mended:** «يَا أَبَا بَكْرٍ» was told a fatḥa (now the alif of the six nouns), «يَا مُوسَى», «يَا بَنِي كَعْبٍ»; «كُلَّمَا» was read as a kāf; «أَبَدًا» lost its verb after «لَا أُسْلِمُكَ»; «تُولِنِي» was given to وَلَّى (a ḍamma before a bare wāw is the long ū: of 766 shelf forms one changes, «يُوفِ», rightly); «الْأَفْضَلَانِ» lost its sign to a newer rule; «دَخَلَ» and its place are no longer «certain».
+- **A fault a reader could meet, found by a check that had looked merely unsteady:** a sentence opened by a review note ended 60 to 380 px away from the middle in some openings (3 of 8 and 1 of 8 seen both ways of drawing). Now 60 of 60 stand in the middle, and the check asks for it.
+- **Checks written anew, each with its count** (CLAUDE.md «v495-REL»): munādā pool floor 180 → 150 (161 of 330 true calls may be asked); ẓarf + pronoun 10 → 5 of 518 after «بَيْنِي وَبَيْنَكَ» is counted by itself; the retired role set: «مِنْ عِبَادِهِ» is right as majrūr, held by its address; two sizes of the page; the Ustādh's object may be «certain» only with its proof, asked word by word (66 of them).
+- Measured on the merged page: the seen list of 3,805 sentences: the new proofs 1,249 right, 0 wrong (seen while the rules were made: no figure for the open); the older gauge 26 wrong of 4,184, as before. Unit tests 389 pass; inventory: nothing lost. The chapter jump at 4x CPU 59 to 71 ms on a busy machine against a ceiling of 65 (the base page beside it 67 to 81): it failed once by that.
+- The second whole suite started at 20:25. No code is pushed.
+- **v496, games (`oyn496/`, 633618ea):** engineer B finished: every wrong choice in the five ending games is answered (1,010,534 counted, 0 silent), the new round «Kur» with 1,970 sentences. The download before the first card on that tree is 417 KB against a budget of 400: over already on e154a571, to be mended before v496. Two readers come next.
+- **v496, Atölye (`aty496/`, ce800e7a):** the first engineer's speed work closed; the one field on the front page is being planned on paper.
+- The owner has said nothing new since 30 December. Reading page: 67 of 403 answered at the last count. GitHub: no new run since 27 December.
+## 2026-12-31 22:22 UTC — v495's second whole suite: 1,011 of 1,014; the last three mended, their rerun going
+
+- **v495 (`tmp/rel495`, 0b858e1b + uncommitted mends), scratch `rel495/suite2.out`, `fix495/`.** The second whole suite ended at 21:51: 1,014 checks, **1,011 pass, 3 fail**. Two came from my own mend of the vocative at 20:00: the game «Ey …» read glossaries of stories not yet in (the new rule asked the shelf whether «مُوسَى» is a name; now a closed list of 18 names, on the page and in the Python twin), and it asked «يَا عِيسَى ابْنَ مَرْيَمَ», whose own line allows two readings (no longer asked). The third was my new demand on the review note: it had not counted the page's top margin (36 px, the same in 47 places).
+- Rerun alone at 22:08: 58 of 59 pass. Left: one deep link 1 px off in one of four measurements: the holding rule moved by half pixels and could swing between two. Mended (it now moves only by a whole pixel or more); the check is being run three times in a row, no result yet.
+- Nothing pushed as code. After it: stamp, hosted copy, launch test, then the push.
+- **v496, games (`tmp/oyn496`, 518129ce):** the two readers have read; a third engineer committed the mends of 23 of their findings; two on speed are next. (The clock in his notes runs ahead; the times here are the machine's.) **v496, Atölye (`tmp/aty496`, 5df57c43):** the second engineer builds the one field on the front page out of parts that exist; its first letter draws no list again.
+- The owner has said nothing new since 30 December. Reading page: 67 of 403 at 20:26. GitHub: no new run since 27 December.
