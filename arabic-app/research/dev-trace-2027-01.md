@@ -140,3 +140,22 @@ Then follow: one joiner, two NEW readers, one closer.
 **Next:** N commits; joiner; two new readers; closer; speed of the first answer; refit; whole suite; push.
 
 **Waiting on people:** the hoca's answers (67 of 403, none new); deploy v495 now or wait for v496; the word on the 42 stored lines with «None».
+
+## 2027-01-01 20:22 UTC — the third mender is done, the three are joined; the joiner is still checking; v496 not pushed
+
+**State.** v495 is on the dev branch and green (run 53074676306), not deployed: no deploy run since 27 Dec. v494 is live. Nothing of v496 is pushed.
+
+**Landed since 18:22 (local branches, not pushed).**
+- Meaning and adab mender (`tmp/fix496-q-bes496`, f60a240d and 5131c10d; scratch `rd496/`, notes `NOTES-N.md`): one plan for a bare line (`Meal496`) asked by the field, Cümle, Anla and Zabt alike. 848 lines pinned, 147 that must not move. Its smoke groups: 150 PASS, 1 FAIL (the switch-off control of v373-INT); mended, and that check run again with two others: PASS. The full group was not repeated after this. Whole suite not run.
+- Joiner (`tmp/fix496` in `/home/user/q-aty496`, scratch `rd496/join/`): e4892bc6 and 5db7c284 merge the two other menders; f0aeffaa, 499d1fb5, 240a836f join their rules where they spoke of the same line. It now runs the smoke groups and the 117 faults again on the joined page. No result of that yet.
+
+**Found wrong or left.**
+- On shelf sentences typed bare, the third mender's work brings 66 words nearer the book and 41 differ. Most of the 41 were wrong before, but some were right and are now wrong: يُكْتَمِ اللهُ → يَكْتُمُ, إِحْيَاءً → إِحْيَاءٍ, وأسلمُ → وأسلمَ, وأَخْذَهُ → وَأَخَذَهُ. To be measured again on the joined page.
+- Speed: the very first answer of Zabt 843–861 → 918–976 ms, of the field 141–154 → 155–158 ms, measured while the smoke suite ran beside it. This comes on top of the two slowings already written down. To be won back before v496 goes out.
+- cum496, bare part: 31 whole lines and 114 words right, against 33 and 116 in the older reference. The drop was there on 58913066, before these mends; cause not found.
+- Not mended: «سأل محمد النبي», «حمده الله», «هدى القرآن», «قتل شهداء كثيرون», «صوت بلال حسن», lines lifted from a shelf passage that keep its jarr («سعيد بن جبير»).
+- Six older pins were rewritten by the mender (passives such as «öldürüldü»). They have not been read by me yet.
+
+**Next.** The joiner's result, then two new readers, then the closer; then the first-answer speed, the refit, the whole suite, and only then a push.
+
+**Owner.** No message since 30 December. Reading page: 67 of 403, none new. Waiting on him: deploy v495 now or wait for v496; the «None» words in 42 stored lines.
