@@ -99,3 +99,23 @@ Then follow: one joiner, two NEW readers, one closer.
 **The owner:** no word since 30 Dec. Told at about 12:55 that the joined page is worse than reported and that v496 waits for these mends.
 
 **Waiting on people:** the hoca's answers (67 of 403, none new); deploy v495 now or wait for v496; the word on the 42 stored lines with «None».
+## 2027-01-01 16:22 UTC — one of the three menders has finished (61d3f34d, not merged); the other two are in their last checks
+
+**Running** (workflow wf_503375c7-7d7, `scratchpad/rd496/`):
+- **V**, vowels of a bare line (q-aty496, +404 lines, not committed): new late object `Satir496`, which asks which readings of the words make one sentence. A run of words out of the middle of a verse keeps its words from the shelf but not its endings. Its last smoke group stopped short of the end: 86 passed, 1 red (v355-N1, red before, N's task). The rest has to be run again. No final figures yet.
+- **N**, meaning and adab (q-bes496, +372 lines, not committed): new late object `Meal496`; 593 lines read one by one, 98 more that must not move. Its fourth smoke run: 97 passed, 2 red (v374-QWD and «v495-AD the readers' lists»); mended since, fifth run going on. For its rule «a verb that takes an object and has none is the passive» it rewrote six lines of an older pin list (`tools/ad495_readers.json`): to be looked at by me at the merge.
+
+**Finished: J**, the judges of what a learner wrote (61d3f34d on tmp/fix496-q-mak496; not merged, not pushed). Figures are J's own, on lists we have seen:
+- right lines written with endings only, blamed by any judge: 82 of 590 → 0; on 400 kept back while mending 51 → 0;
+- 374 planted wrong endings: named 186 → 324, right word written 174 → 315, wrong word 10 → 1.
+- Not reached: Zabt still says «agrees» on 13 of the 374 wrong lines, mostly gender faults (75 before); about 4 % of the words in such lines get a far inner vowel, with no blame; «هذا قاضي عادلٌ» gets no answer.
+- **Slower in one place:** the first endings-only line in Zabt after the page opens gets its verdict in 0.6–0.85 s (0.3–0.39 before), because it waits once for the word index.
+- Bare-line figure of `cum496.js`: 114 words / 31 whole sentences, 116 / 33 in the older reference. The loss is older than J (same on 58913066).
+
+**Landed on the server:** nothing but the trace. CI: newest run still v495's, green. No deploy run since 27 Dec.
+
+**The owner:** no word since 30 Dec.
+
+**Next:** V and N commit; joiner; two new readers; closer; then refit, whole suite, push.
+
+**Waiting on people:** the hoca's answers (67 of 403, none new); deploy v495 now or wait for v496; the word on the 42 stored lines with «None».
