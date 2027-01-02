@@ -345,3 +345,21 @@ In his first, shorter run the model check «v368-ML» was red too. Most of 2–9
 **Not run yet.** The unopened halves, the whole suite, the refit chain. v496 is not pushed.
 
 **Waiting on people.** Reading page 67 of 403, none new. No new message from the owner. v495 (566fe529) is green and not deployed.
+## 2027-01-02 18:22 UTC — the closer's second long run: 210 green, 11 red; ten of the eleven are older than his work
+
+**Running.** Workflow `wf_94fb2412-829`, last agent: the closer `a2065aa663211b360`, in `/home/user/q-aty496` (branch `tmp/fix496`, head still b7f58d83; scratch `cls497`). He is looking for the cause of the one red check that may be his own. STILL NOTHING COMMITTED: ten changed files and `content/models/vech497.json`, `tools/kap497.js`, `tools/kap497_pins.json`, `tools/ml/vech497/` lie in the worktree.
+
+**Since 16:22.**
+- His first long run ended worse than the 16:22 entry showed: 199 green, 22 red. Several v496 checks (names, deeds, judges, cards) had fallen through his own new rules, e.g. «هاجر أم إسماعيل» read as «hicret etmek». Cause as he names it: his rules overruled older, surer ones, and two columns of a table were read one place off. He mended that.
+- Second long run (`cls497/smoke4.log`, ended 18:15): 210 green, 11 red.
+- He ran ten of the eleven again with his block switched off (`smoke_old.log`): red there too. So they came in with earlier joins of v496, not with him. Whether they are red on the pushed v495 was not looked at in this run.
+- `ustad_votes.json` was written anew by its tool (26 places, none of them a «certain»): «v491-UST certainty» is no longer among the red. Both «v495-AD» checks are no longer among the red either.
+- Python: 391 tests green.
+
+**The eleven red.** v358 speed of the Alfiyya course (301 ms in this run; 282 in the run before, ceiling then 254); v495-NDW games; v491-UST talks; v495-YEN («لا»); v492-THL; v495-ILK (first letter); four of v495-MOT; and v496-R2 lines, which the joiner had green and which is now red because of an error thrown earlier in the run, place not found yet.
+
+**Measured (his figures).** 3,310 unseen lines, 39,081 words: right 29,629 → 29,882; 240 mended, 8 made worse. The Name on seen places 945 right / 62 open / 19 wrong, unchanged. 7 of 1,000 seen right lines blamed, unchanged. Of the readers' places 94 are still named as wrong.
+
+**Next.** If he leaves the ten, a short round for them alone, by cause and without moving a pin; then the unopened halves once, the refit chain and the whole suite. v496 is not pushed.
+
+**Waiting on people.** Reading page 67 of 403, none new. No new message from the owner. No new Actions run; v495 (566fe529) is green and not deployed. Disk 3.6 GB free.
