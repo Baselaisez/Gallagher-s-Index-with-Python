@@ -220,3 +220,21 @@ Then follow: one joiner, two NEW readers, one closer.
 **Owner.** No new message since 30 December. Reading page: 67 answers of 403, none new. No Actions run since v495's green one (53074676306); no deploy since 27 December, so the live site is still v494.
 
 **Waiting on people.** As in the last entry; first of all the «None» words in 42 stored iʿrāb lines, and whether v495 goes live or waits for v496.
+## 2027-01-02 04:22 UTC — two checkers have reported; the learned decider stands in a working page
+
+**Running.** Workflow wf_94fb2412-829, «the last round on the Atölye» (started 02:27, plan rd497/PLAN.md, 8 agents at most). Two of its first four parts are done, two go on; after them come a joiner, two new readers and a closer.
+- Lafz496, the decider of the Name's closing vowel (/home/user/q-aty496, scratch rd497/lafz): in the page, not committed.
+- Speed of the first answers, the keyboard check v496-EKR, the cause of v355-N1 (/home/user/q-mak496): edits not committed, a smoke run is going; no figure yet.
+
+**Why the round was started: the closer's work did not reach unseen lines.** On 2c731134 the Name's closing vowel was wrong in 96 of 1,026 places (open half of my fresh lines), exactly as before its 246 new moulds. Whole words right on those lines: v495 4,341 of 5,751 (75.5 %), 2c731134 4,493 (78.1 %); 269 words better, 117 worse. No more single-line moulds are made.
+
+**Lafz496, scored by me on its working page (same 1,026 places, by now seen lines):** wrong 96 → 19, right 930 → 945, silent 0 → 62. Not final: the pins, the sweeps and the cost in time are not reported yet, and the closed half is unopened.
+
+**The old faults (read-only checker, 251 faults typed again as 516 lines):** mended 186, half mended 56, still wrong 9. So the earlier words «none of the firm ones stands» were too good. 15 of the 53 entries still standing touch adab, e.g. «ولي الله» is taken for a particle, «آمنتُ باللهُ» is not blamed, «الكافي» alone gets a visible damme. The largest cause, 23 of the 65 ids, is Anla choosing a meaning of its own instead of the reading the page shows.
+- It also read the changed checks: 11 rewritten lines are good Arabic and as strict as before; **four controls or counts were LOOSENED by the joiner and the closer** (R1V control 150 → 130, the R1N and R2 control margins, v496-ATY's open word). They will be made strict again before v496 goes out.
+
+**False blame, measured for the first time on 1,000 unseen right sentences from 234 classical books:** 2c731134 wrongly blames 40 (4.0 %; about 3.0 to 5.4), v495 164 (16.4 %, partly only skimmed). The whole gain is in lines typed with endings only; with all vowels typed v496 is no better than v495 (31 against 30). One reader's judgement. 500 more lines lie closed for the last measure.
+
+**Owner.** No new message. Reading page 67 of 403, none new. No new Actions run; the live site is still v494.
+
+**Waiting on people.** As in the entries before: the «None» words in 42 stored lines; v495 now or wait for v496.
