@@ -299,3 +299,27 @@ Then follow: one joiner, two NEW readers, one closer.
 **Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run, no deploy since 27 Dec. Disk 4.0 GB free.
 
 **Waiting on people.** Unchanged from 06:22.
+## 2027-01-02 14:22 UTC — the last round of the Atölye is joined; two hostile readers found a step back; the closer works
+
+**Running.** Workflow `wf_94fb2412-829`, last of its eight agents: the closer `a2065aa663211b360`, since 13:52, in `/home/user/q-aty496` (scratch `cls497`). So far: it graded the page on the readers' lines and is fitting a small learned table for the inner form of a bare word (`cls497/v`). Nothing of his is committed; the tree is clean.
+
+**Landed since 12:22 (local, NOT pushed).** `b7f58d83` on `tmp/fix496`: the speed branch `58feef5e` merged, and v497-SON (one judge for the field, Kavâid and Zabt; offices that follow the vowel shown; meanings of the reading shown).
+- Last long run, all ordered checks: 189 green, 1 red. The whole suite has not been run.
+- False blame on the 1,000 right lines we have seen: 0 counted false, 7 lines still blamed (before: 55 lines blamed by the joiner's count). On 300 lines unseen when drawn: 3 blamed at the first look (before 14).
+- Planted faults in unseen lines: 173 of 178 found with all vowels (before 170).
+- The Name on seen places: 945 right, 62 left open, 19 wrong, unchanged.
+- Before the first card: 399 KB of 400 KB allowed (measured with `--only split`, before the last small edits). It was 400.44.
+
+**Two readers on lines no maker had seen (13:21–13:52).**
+- Adab reader: 560 lines (400 from books, 160 his own). 288 had some fault, 84 of them touch adab; most stand in v495 too, some are new. Examples: bare «هاجر رسول الله إلى المدينة» read with هَاجَرُ, «برأ الله عائشة» told as «created» (new), «لعلي» after قال read as لَعَلِّي, «يعرضون عليها» blamed in a verse. Last vowel of the Name against the books: 166 right, 3 different, 2 silent (v495: 163, 8, 0). Different vowel although shown «likely»: 147 words, v495 148: no gain there.
+- Learner reader: right sentences blamed 0 of 240 (v495: 9 of 160 vowelled). Planted faults found 154 of 191 (v495 133). Bare simple sentences wholly right 77 of 80 (v495 58). Lines from books wholly right 38 of 100 (v495 36).
+
+**Found wrong, plainly.**
+- A STEP BACK against v495: as soon as the learner types one sign, for instance only a shadda («ذهب المعلّم إلى المدرسة»), the page says «Sonlarını siz yazdınız» and stops setting the endings: 28 of 28 such lines, 16 of 28 with a wrong office. v495 read these mostly rightly. v496 does not go out with this.
+- Also new in v496: «شكرا جزيلا» read as a dual verb; «تاريخ ذلك» told as certain and wrong; «كتاباً» printed with two tenvins; «وعلي» after «ذهب عمر» read as «on me» in that line; the greeting missing at «Mûsâ» and «Îsâ» in some lines where v495 had it; three planted faults v495 found are passed in silence.
+- «v496-ATY — the one field, its speed» is red: one task 269 ms at 4x against 200. It is unsteady: alone 176, 366, 180, 182. The pin stays.
+- The joiner says an early run of his had `v371-R` in its filter, which also matches a locked check; he stopped it before that check was reached, and its log holds no result of it.
+
+**Not measured yet.** The unopened halves (Name; 500 lines for false blame). The main conversation runs them once, after the closer.
+
+**Waiting on people.** Reading page: 67 answers of 403, none new. Owner: no new message; v495 (566fe529) is green on GitHub and not deployed (no run since 27 Dec).
