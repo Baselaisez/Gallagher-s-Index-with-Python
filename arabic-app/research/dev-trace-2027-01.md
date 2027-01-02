@@ -268,3 +268,20 @@ Then follow: one joiner, two NEW readers, one closer.
 **Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run, no deploy since 27 Dec. Disk 3.8 GB free.
 
 **Waiting on people.** Unchanged from 06:22.
+## 2027-01-02 10:22 UTC — The joiner: 17 red checks down to 4, false blame on the seen list to none; not committed yet
+
+**Running.** Workflow wf_94fb2412-829, still the joiner alone (since 05:27, /home/user/q-aty496, scratch rd497/join). A third long smoke run began at 10:22. The two hostile readers and the closer have not begun.
+
+**Progress, all uncommitted.**
+- Long smoke run of 09:50: 186 green, 4 red (v368-Q class Qatr368, v371-R nine rules, v374-QWD, v495-AD the readers' lists). At 08:33 it was 172 green, 17 red. Whether these four are mended since, the third run will show.
+- False blame on the 1,000 right sentences of the SEEN half: 7 lines blamed, none of them counted as false (4 misprints of the editions, 3 real faults in the line, by the earlier judging). It was 40. **This list was open to the maker while he worked, so the figure says little about new sentences**; the closed 500 will.
+- The Name on our seen lines is unchanged by his work: 945 right, 62 silent, 19 wrong of 1,026.
+- Speed of first answers on fresh pages: within about 5 % of the speed part's own page in five cases, the same work.
+
+**To be checked by the main conversation after him.** He wrote the record `nahw374_page.json` again (3 lines), rests his new part Nazar497 while it is made, and widened one clause of `tools/ad495_sweep.js` so that two-letter names («الحق», «الحي») count as the shelf's own word. Each may be right; none is taken on trust.
+
+**A near miss, handled.** His filter `v371-R` would also have matched the locked check «v371-R roles»; he saw it at 08:47 and stopped his own run before it was reached. No locked set was opened.
+
+**Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run, no deploy since 27 Dec. Disk 4.0 GB free.
+
+**Waiting on people.** Unchanged from 06:22.
