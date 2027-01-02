@@ -199,3 +199,24 @@ Then follow: one joiner, two NEW readers, one closer.
 **Left by its own list.** «ولد الطفل», «وضعت الكتب», «من البيت إلى المدرسة», «كل عام وأنتم بخير», «لو كان هنا لساعدنا».
 
 **Owner.** No message since 30 December; reading page 67 of 403, none new. Waiting on him: deploy v495 now or wait; the «None» words in 42 stored lines.
+## 2027-01-02 02:22 UTC — the closer has committed; a small decider for the Name is ready beside the page
+
+**Running.** Workflow wf_503375c7-7d7, last agent (the closer, /home/user/q-aty496, branch tmp/fix496, scratch rd496/r2 and rd496/fin). It has committed 2c731134 (01:37) and is repeating one unsteady check; it has not reported yet.
+
+**Landed since the last entry (local branch, NOT merged, NOT pushed).**
+- 2c731134 v496-R2: whole moulds for a bare line (Kalip496), prayers and deeds told as of Him, and three judges that spare right sentences. Its own pins: 246 lines, 351 that must not move, 403 right sentences.
+- Its checks on the commit: the 514 lines and 90 iʿrāb lines «bad 0»; the field finds 150 of 150 wrong sentences and blames 0 of 150 right ones (Zabt finds 133 of 150); bare lines whole 39 of 40, words 125 of 127. These are lists the makers have seen.
+- Its long smoke run: 150 PASS, 1 FAIL. The red one is v496-EKR, the Tab key at 390 px: the button «Sınıfa gönder» was reached out of sight. Run again alone: first FAIL with the same button, then PASS, a third run is going. So it is unsteady, and not yet explained.
+
+**Measured by me on fresh text (scratch allah496/, nothing of it in the page).** Unseen lines with «الله» from vowelled classical editions, typed bare; the open half only, 1,026 places of the Name:
+- closing vowel of the Name wrong: v495 118 (11.5 %), v496 before the commit 96 (9.4 %). The hand-written rules mended the lines they were shown and hardly moved unseen ones. This is the plain finding of this night.
+- a small linear decider trained on 237,110 vowelled places: 98.3 % right on held-out books, 41 KB gz. On the 909 places it covers: the engine alone wrong 95, right 814; with the decider wrong 15, right 817, silent 77. About half of the 15 look like misprints of the editions; nobody but me has looked at them.
+- the closed half (1,000 lines) has not been opened; it is for one last measure.
+
+**The figure given to the owner** was these same ones, told as «bizim gördüğümüz cümlelerdeki sonuçlar».
+
+**Next, by the plan already made.** Read the closer's report; put the decider into the page as Lafz496; the closed half once; then the slower first answers, merge, refit, the whole suite. v496 does not go out before that.
+
+**Owner.** No new message since 30 December. Reading page: 67 answers of 403, none new. No Actions run since v495's green one (53074676306); no deploy since 27 December, so the live site is still v494.
+
+**Waiting on people.** As in the last entry; first of all the «None» words in 42 stored iʿrāb lines, and whether v495 goes live or waits for v496.
