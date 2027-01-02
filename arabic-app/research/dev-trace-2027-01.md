@@ -323,3 +323,25 @@ Then follow: one joiner, two NEW readers, one closer.
 **Not measured yet.** The unopened halves (Name; 500 lines for false blame). The main conversation runs them once, after the closer.
 
 **Waiting on people.** Reading page: 67 answers of 403, none new. Owner: no new message; v495 (566fe529) is green on GitHub and not deployed (no run since 27 Dec).
+## 2027-01-02 16:22 UTC — the closer's mends are in and being tested; nine checks red in his long run so far
+
+**Running.** Workflow `wf_94fb2412-829`, last agent: the closer `a2065aa663211b360`, in `/home/user/q-aty496` (scratch `cls497`). His code has been settled since 15:54; the long run of the checks (`cls497/smoke2.log`) stands at 136 green, 9 red, and goes on. NOTHING is committed yet: nine changed files and the new `content/models/vech497.json` lie in the worktree.
+
+**What he made (v497-KAP, uncommitted; figures his, read by me in his logs).**
+- A learned table for the reading of a bare word among its neighbours: 306 word shapes, 188 KB compressed, loaded late; it speaks only from .95. On 3,310 unseen lines (39,081 words) right words went 29,629 → 29,882; 240 mended, 8 made worse.
+- Lines with one or two typed signs are read whole again when the reading bears every typed sign (the step back told at 14:22). «ملك» is left bare with its three meanings where the line does not decide.
+- The readers' lines as a pin: 241 lines, 1,185 places; 95 places in 59 lines are still wrong and are named in the file.
+- Unchanged: the Name on seen places 945 right / 62 open / 19 wrong; 7 of 1,000 seen right lines blamed, none counted false; planted faults 173 of 178 with all vowels (171 with endings only). Python: 391 tests green.
+
+**Red in the long run so far, by name.**
+1. «v358 speed: the Alfiyya course»: 282 ms against 254 (known since this morning).
+2. «v495-NDW games»: three answers empty.
+3–4. «v495-AD the readers' lists» (26 places, among them «سلیمان نبي» typed with Persian letters) and «v495-AD the default turned».
+5–6. «v491-UST talks» (one line of a talk) and «v491-UST certainty» (the kept votes are not what the engine says now: a refit).
+7. «v495-YEN»: «لا» answered «değil, -maz» where «değil» was asked (8 places).
+8. «v492-THL» (the trap list). 9. «v495-ILK»: the first letter in Anla holds the page 851 ms at 4x against 700.
+In his first, shorter run the model check «v368-ML» was red too. Most of 2–9 are older checks the joiner had named as not looked at. None is settled; no pin has been moved.
+
+**Not run yet.** The unopened halves, the whole suite, the refit chain. v496 is not pushed.
+
+**Waiting on people.** Reading page 67 of 403, none new. No new message from the owner. v495 (566fe529) is green and not deployed.
