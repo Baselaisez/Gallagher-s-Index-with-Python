@@ -238,3 +238,22 @@ Then follow: one joiner, two NEW readers, one closer.
 **Owner.** No new message. Reading page 67 of 403, none new. No new Actions run; the live site is still v494.
 
 **Waiting on people.** As in the entries before: the «None» words in 42 stored lines; v495 now or wait for v496.
+## 2027-01-02 06:22 UTC — The decider for the Name and the speed part are committed; the joiner is putting them together
+
+**Running.** Workflow wf_94fb2412-829. The joiner works in /home/user/q-aty496 since 05:27 (merge open, two files of it still in conflict state; not committed). After it: two hostile readers, then a closer. Nothing of v496 is pushed.
+
+**Landed since 04:22 (local branches, not pushed).**
+- `5d783e4c` (tmp/fix496) **v496-R3, Lafz496**: the last vowel of the Name in a bare line is decided by a small learned table. On our SEEN open lines, 1,026 places: 945 right, 62 silent, 19 wrong (before 930 right, 96 wrong). Agrees with the main conversation's own scoring at 04:22. Whole words right 1,871 of 2,333 and 2,640 of 3,418 (before 1,865 and 2,628). 26 neighbour words came out worse, 44 better. The two closed sets are unopened.
+- `58feef5e` (tmp/fix496-q-mak496) **v497-HIZ, speed**: same answers on all lists compared. Typed 1.8 s after a room opens: Cümle 190 ms, Zabt 167–182, Anla 209 (v495: 188, 172–180, 232). The keyboard fault «button behind the tab bar» had its cause in the page and is mended (10 of 10 runs). A wrongly told naʿt is mended and v355-N1 made stricter.
+
+**Failed, or not reached.**
+- **Door budget red**: 400.44 KB of 400 KB before the first card. It was already over before the decider came (which adds 10 bytes). The budget is not touched; something must go out of the door.
+- **Nine smoke checks are red on the branch** and were red before both parts: v495-NDW games, v491-UST talks, v495-YEN, v492-THL, v495-ILK, four of v495-MOT. The closer's 150 of 151 had not covered them. The speed part reports one of them (v495-ILK) as mended; the others are open.
+- **v358 speed, the Alfiyya course** red: 237–249 ms against 216–241, equally red before this change; cause not looked for.
+- **Speed aim not fully reached**: a bare or endings-only line typed at the very moment a room opens is still 113–238 ms slower than in v495. Engine time for a new line: endings-only 6.0 ms against 3.1, full vowelling 18.5 against 11.6.
+- 19 places of the Name still wrong; the maker judges about 8 of them misprints of the editions (not checked by a second reader yet). «أكرم الولد الله» is still vowelled as an annexation: an adab fault, open.
+- The whole suite has not been run on any of this.
+
+**Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run; no deploy since 27 Dec.
+
+**Waiting on people.** As in the 04:22 entry; new questions for the hoca: the sentence for an open Name («son harekesi açık bırakıldı: burada birden çok okunuş mümkün»), silence or nasb in «يسب الله», and whether «مررت بزيدٍ الكريمَ» should name the omitted verb. The maker's licence question about the weights is already answered by the owner's rulings on the classical editions of the dump.
