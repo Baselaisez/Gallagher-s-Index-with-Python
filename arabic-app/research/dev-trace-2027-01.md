@@ -181,3 +181,21 @@ Then follow: one joiner, two NEW readers, one closer.
 **Decided.** v496 does not go out while a bare line can show the Name with a wrong office or a disrespectful sense. If the closer mends only the lines named, the next step is a floor instead of more single rules: where the office of the Name is not sure, the page says nothing about it.
 
 **Owner.** No message since 30 December; reading page 67 of 403, none new. Waiting on him: deploy v495 now or wait; the «None» words in 42 stored lines.
+
+## 2027-01-02 00:22 UTC — the closer has built its mends and runs its last checks; nothing committed yet; v496 not pushed
+
+**Correction.** The closer started at 21:34 UTC on 1 Jan, not «about 21:50» as the entry of 22:22 says.
+
+**State.** v495 on the dev branch, green (run 53074676306), not deployed; v494 live. Nothing of v496 pushed.
+
+**Running.** The closer, in `/home/user/q-aty496` (branch `tmp/fix496`, head still dd36a896; scratch `rd496/r2/`, `rd496/fin/`). Its work is uncommitted; a copy of the small files is in `rd496/safe/`. By its own note in CLAUDE.md «v496-R2» it has:
+- a table of 337 whole moulds of a line (`Kalip496`: the sayings about Allah, prayers, hadith), which gives vowels, sense and office from one place;
+- `Hakem496` round the three judges: «رَبِّ» before a command, the lām after «لَوْ» and others are no longer blamed;
+- pins: 246 lines, 351 right neighbours typed bare, 403 right sentences for the judges, 55 judged ones; five older pins rewritten;
+- its last long smoke run started 00:14 and is not finished. I have not checked any of these claims yet.
+
+**What this does not prove.** The moulds are written by hand after the lines the readers named. Whether a line nobody named is safe is not shown by them. So, when the closer has committed, fresh lines with the Name will be taken from vowelled classical editions, typed bare and counted by machine: wrong vowel on the Name, wrong office beside it. If that count is not near nothing, the floor is built (silence where the office of the Name is not sure).
+
+**Left by its own list.** «ولد الطفل», «وضعت الكتب», «من البيت إلى المدرسة», «كل عام وأنتم بخير», «لو كان هنا لساعدنا».
+
+**Owner.** No message since 30 December; reading page 67 of 403, none new. Waiting on him: deploy v495 now or wait; the «None» words in 42 stored lines.
