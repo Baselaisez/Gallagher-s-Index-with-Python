@@ -285,3 +285,17 @@ Then follow: one joiner, two NEW readers, one closer.
 **Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run, no deploy since 27 Dec. Disk 4.0 GB free.
 
 **Waiting on people.** Unchanged from 06:22.
+## 2027-01-02 12:22 UTC — The joiner stands at 189 green and 1 red; the strict controls are back; still uncommitted
+
+**Running.** Workflow wf_94fb2412-829, the joiner alone since 05:27 (seven hours, longer than planned), /home/user/q-aty496, scratch rd497/join. A fifth long smoke run began at about 12:18: 42 green, none red so far. After it: commit, two hostile readers, the closer.
+
+**Progress, all uncommitted.**
+- Long smoke runs (grammar and Atölye groups, not the whole suite): 10:22 run 189 green, 1 red (v496-R1N lines); 11:42 run 189 green, 1 red (v496-ATY: one task of 203 ms against 200). Of the 17 red of 08:33 none is red in the last finished run.
+- The controls that the earlier joiner had loosened are strict again in his work tree, read in the diff by the main conversation: R1V asks 150 again (was lowered to 130), R1N and R2 have no margin any more: each line of the sample must turn red, and the exceptions stand by name. Two new checks v497-SON with their own controls.
+- Two shelf lines no longer appear in the record `nahw374_page.json`, and one line of it was corrected («وفيه ضمير هو المفعول به» in place of «والضمير مضاف إليه» after a verb). Why the two lines fell out is still to be asked.
+
+**Not reached yet.** Nothing of this is committed, no reader has seen it, the closed halves are unopened, the whole suite has not been run. The door budget (400.44 of 400 KB) and the Alfiyya course speed are not reported as settled.
+
+**Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run, no deploy since 27 Dec. Disk 4.0 GB free.
+
+**Waiting on people.** Unchanged from 06:22.
