@@ -257,3 +257,14 @@ Then follow: one joiner, two NEW readers, one closer.
 **Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run; no deploy since 27 Dec.
 
 **Waiting on people.** As in the 04:22 entry; new questions for the hoca: the sentence for an open Name («son harekesi açık bırakıldı: burada birden çok okunuş mümkün»), silence or nasb in «يسب الله», and whether «مررت بزيدٍ الكريمَ» should name the omitted verb. The maker's licence question about the weights is already answered by the owner's rulings on the classical editions of the dump.
+## 2027-01-02 08:22 UTC — The joiner is still at work; its first long run shows 17 red checks
+
+**Running.** Workflow wf_94fb2412-829, the joiner only, since 05:27, in /home/user/q-aty496 (scratch: rd497/join). Nothing committed since 06:22: the merge of `58feef5e` (speed) into `5d783e4c` (the decider) is open in the work tree, with a new part of its own on top (v497-SON: the old faults, the false blame and the adab list; new pins file `son497_pins.json`, 75 entries). After it come two hostile readers and a closer.
+
+**Found wrong.** Its long smoke run so far: 92 green, 17 red. They stand in the older grammar groups, which earlier rounds had not run as a whole: v334, four of v342, v355-N1, v368-N, two of v368-Q, v332, v371-R, v374-QWD, v491-ENG, four of v495-AD. It is not yet settled which come from its own unfinished part and which were on the branch before; the joiner is now comparing the book examples with its part on and off. Seen in its output, not yet mended: a vowelled line read as «تَفَعَّلَُونَ» (two vowels on one letter) with every v496 part rested in turn.
+
+**Failed or stopped.** No agent stopped. The red items of 06:22 (door 400.44 of 400 KB, v358 Alfiyya course speed, nine older checks) are not reported as settled.
+
+**Owner.** No message since 30 Dec. Reading page: 67 answers, none new. No new Actions run, no deploy since 27 Dec. Disk 3.8 GB free.
+
+**Waiting on people.** Unchanged from 06:22.
